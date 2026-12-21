@@ -1,0 +1,510 @@
+#include "/Engine/Public/Platform.ush"
+
+TextureCube<float4> SceneCube;
+TextureCube<float4> MovingCube;
+SamplerState NearestSampler;
+uint LayerWidth;
+uint PlateScale;
+SamplerState SceneCubeSampler;
+RWTexture2D<float4> Result;
+float3 FrontAxis;
+float3 RightAxis;
+float3 UpAxis;
+float4 Radial;
+float4 Lens;
+// Projection (0 calibrated equidistant, 1 pinhole, 2 equisolid,
+// 3 stereographic), half active rows, reference radius and fitting axis.
+float4 SensorGate;
+float ApertureRadius()
+{
+    if(SensorGate.x==1. && SensorGate.w==1.) return length(SensorGate.yz);
+    return SensorGate.z;
+}
+float PolarAngle(float target)
+{
+    if(SensorGate.x==1.) return atan(target);
+    if(SensorGate.x==2.) return 2.*asin(saturate(.5*target));
+    if(SensorGate.x==3.) return 2.*atan(.5*target);
+    return target;
+}
+float RadialLimit(float m)
+{
+    if(SensorGate.x>0.) return ApertureRadius()/Lens.w;
+    return Lens.z*(1+m*(Radial.x+m*(Radial.y+m*(Radial.z+m*Radial.w))));
+}
+float Gain;
+uint Edge;
+uint Slot;
+uint PixelGrid;
+#if OPTICS_DIRECT
+Texture2D<float4> DirectLight;
+Texture2D<float4> DirectMobile;
+float DirectTan;
+float3 DirectVisible(int2 texel)
+{
+    int3 site=int3(clamp(texel,0,int(LayerWidth)-1),0);
+    float4 b=DirectMobile.Load(site);
+    [branch] if(PlateScale==2) {
+        float3 resolved=0.;
+        [unroll] for(int i=0;i<4;i++) {
+            float4 sampleSite=DirectLight.Load(site*2+int3(i&1,i>>1,0));
+            resolved+=(b.a>0 && b.a<sampleSite.a) ? b.rgb : sampleSite.rgb;
+        }
+        return .25*resolved;
+    }
+    float4 a=DirectLight.Load(site);
+    return (b.a>0 && b.a<a.a) ? b.rgb : a.rgb;
+}
+#endif
+#if OPTICS_ACCUMULATE
+Texture2D<float4> PreviousLight;
+#endif
+uint SampleIndex;
+uint SampleCount;
+float ReadoutFraction;
+float Electrons;
+float ReadNoise;
+uint NoiseKey;
+float4 WeatherEye;
+uint CasterCount;
+float4 SunVector;
+float DiskBoost;
+float4 ShadowOrigin[5];
+float4 ShadowForward[5];
+float4 ShadowRight[5];
+uint SolarMode;
+#include "/Project/SolarAirframe.ush"
+// Approximate aircraft silhouettes, projected along the current sun vector.
+// Only receivers reconstructed from the *visible* background may be shaded.
+float3 SunShadow(float3 rgb,float3 ray,float distanceMetres)
+{
+    if(ray.z>.08 || distanceMetres>4500. || distanceMetres<1.) return rgb;
+    float3 receiver=WeatherEye.xyz+ray*distanceMetres;
+    float occluded=0.;
+    [loop] for(uint i=0;i<CasterCount;i++) {
+        float3 toBody=ShadowOrigin[i].xyz-receiver;
+        float travel=toBody.z/SunVector.z;
+        float span=ShadowRight[i].w, len=ShadowForward[i].w;
+        if(travel<=0. || travel>span*5.) continue;
+        float3 at=travel*SunVector.xyz-toBody;
+        if(dot(at,at)>span*span) continue;
+        float3 fu=ShadowForward[i].xyz, rt=ShadowRight[i].xyz;
+        float3 up=cross(fu,rt);
+        float sunZ=dot(SunVector.xyz,up);
+        if(sunZ<.06) continue;
+        float penumbra=.10+.00465*travel+.32*distanceMetres/max(80.,Lens.w);
+        float signedDist;
+        [branch] if(SolarMode>0u) {
+            float3 sunLocal=float3(dot(fu,SunVector.xyz),dot(rt,SunVector.xyz),sunZ);
+            float3 origin=float3(-dot(fu,toBody),-dot(rt,toBody),ShadowOrigin[i].w-dot(up,toBody));
+            signedDist=SolarAirframe(len,sunLocal,origin);
+        } else {
+            float3 offset=at-SunVector.xyz*(dot(up,at)/sunZ);
+            float2 p=float2(dot(offset,fu),dot(offset,rt));
+            float2 slope=float2(dot(SunVector.xyz,fu),dot(SunVector.xyz,rt))/sunZ;
+            bool jet=len>20.;
+            bool highWing=!jet && span<12.;
+            float radius=jet?1.88:.60;
+            float limb=length(float2(max(abs(p.x)-len*.5+radius,0.),p.y))-radius;
+            float2 w=p+(jet?1.2:(highWing?-.55:.35))*slope;
+            float s=abs(w.y);
+            float chord=jet?lerp(3.45,.73,saturate(2.*s/span)):lerp(.90,.39,saturate(2.*s/span));
+            float wing=max(s-.5*span,abs(w.x-.076*len+(jet?.47:.095)*s)-chord);
+            float2 tail=p-slope*(jet?2.7:.46);
+            float stabilizer=max(abs(tail.y)-.17*span,abs(tail.x+.38*len+.32*abs(tail.y))-(jet?1.32:.39));
+            signedDist=min(limb,min(wing,stabilizer));
+        }
+        float opacity=1.-smoothstep(-penumbra,penumbra,signedDist);
+        occluded=max(occluded,opacity*(1.-smoothstep(span,5.*span,travel)));
+    }
+    float amount=occluded*SunVector.w*exp(-.00039*distanceMetres);
+    return rgb*(1.-amount*float3(1.,.94,.84));
+}
+float4 Precip;
+float ParticleLight;
+
+// Independent input-referred Gaussian approximation to shot and read noise.
+// The key belongs to one instant. The atlas coordinates distinguish the six eyes.
+uint MixBits(uint x)
+{
+    x ^= x >> 16; x *= 0x7feb352du;
+    x ^= x >> 15; x *= 0x846ca68bu;
+    return x ^ (x >> 16);
+}
+float RandomUnit(uint x) { return (float(MixBits(x)>>9)+0.5)/8388608.0; }
+
+#include "/Project/RunwayAir.ush"
+#include "/Project/AircraftLights.ush"
+
+// Advect a shared world-space distribution. March only through the foreground
+// cells crossed by this ray. Wind uses UE east/south axes in metres per second.
+float Hydrometeors(float3 ray, float farM, float amount, bool snow)
+{
+    float spacing=snow?.235:.168;
+    float3 velocity=float3(Precip.zw,snow?-1.32:-7.8);
+    float3 origin=(WeatherEye.xyz-velocity*WeatherEye.w)/spacing;
+    float3 dir=sign(ray)*max(abs(ray),1.e-6)+float3(ray==0)*1.e-6;
+    float3 inv=1.0/dir;
+    float3 advance=sign(dir);
+    float3 cell=floor(origin);
+    float3 nextT=(cell+step(0,dir)-origin)*inv;
+    float result=0;
+    float3 tangent=velocity-ray*dot(velocity,ray);
+    // The inspection optics use a faster shutter. Approximate a 6.4 mm
+    // sensor at f/5.6 with focus at the runway. For particles at 0-2 m
+    // the object-space circle of confusion is close to the aperture size.
+    float zoom=smoothstep(.7,3.,Lens.w/float(Edge));
+    float pupilRadius=min(.011,.0064*Lens.w/(11.2*float(Edge)));
+    float3 sweep=tangent*min(lerp(.004,.001,zoom),.039/max(.01,length(tangent)));
+    float len2=max(1.e-10,dot(sweep,sweep));
+    [loop] for(int i=0;i<19;++i) {
+        uint3 index=asuint(int3(cell));
+        uint hash=MixBits(index.x*73856093u ^ index.y*19349663u ^ index.z*83492791u ^ (snow?973u:4093u));
+        [branch] if(RandomUnit(hash)<amount) {
+            float3 j=float3(RandomUnit(hash+1u),RandomUnit(hash+2u),RandomUnit(hash+3u));
+            float3 delta=(cell+.2+.6*j-origin)*spacing;
+            float t=dot(delta,ray);
+            float3 local=delta-t*ray;
+            local-=sweep*clamp(dot(local,sweep)/len2,-1.,1.);
+            float size=(snow?.0045:.00125)*(.55+.9*RandomUnit(hash+4u));
+            float width=sqrt(size*size+pupilRadius*pupilRadius+pow(.76*max(0.,t)/Lens.w,2.));
+            float a=saturate(1.-dot(local,local)/(width*width));
+            float fade=smoothstep(.18,.55,t)*(1.-smoothstep(1.5,2.1,t))*step(t,farM);
+            float energy=size/width;
+            energy*=lerp(1.,size/width,zoom*.65);
+            result+=a*a*fade*energy;
+        }
+        float exitT=min(nextT.x,min(nextT.y,nextT.z));
+        if(exitT*spacing>min(2.1,farM)) break;
+        float3 crossed=step(nextT,exitT);
+        nextT+=crossed*abs(inv);
+        cell+=crossed*advance;
+    }
+    return saturate(result);
+}
+
+#include "/Project/InsetDetail.ush"
+#include "/Project/PerspectiveWind.ush"
+#include "/Project/MixedResolution.ush"
+float3 WeatherRay(float3 light,float2 xy,float rim)
+{
+    float r=length(xy);
+    if(r>min(ApertureRadius(),Lens.w*rim)) return light;
+    float theta=PolarAngle(r/Lens.w);
+    if(any(Radial!=0)) {
+        float lo=0,hi=Lens.z;
+        [unroll] for(int i=0;i<14;++i) {
+            theta=.5*(lo+hi);
+            float q=theta*theta;
+            if(theta*(1+q*(Radial.x+q*(Radial.y+q*(Radial.z+q*Radial.w))))<r/Lens.w) lo=theta;
+            else hi=theta;
+        }
+    }
+    float3 ray=cos(theta)*FrontAxis+sin(theta)/max(r,1.e-6)*(xy.x*RightAxis-xy.y*UpAxis);
+    float rangeM=2.1;
+    [branch] if(LayerWidth>0) {
+#if OPTICS_DIRECT
+        float2 uv=.5+xy*(.5*tan(theta)/(max(r,1.e-6)*DirectTan));
+        float depth=DirectLight.SampleLevel(NearestSampler,uv,0).a/max(.1,cos(theta));
+        float movingDepth=DirectMobile.SampleLevel(NearestSampler,uv,0).a/max(.1,cos(theta));
+#else
+        float depth=SceneCube.SampleLevel(NearestSampler,ray,0).a/max(abs(ray.x),max(abs(ray.y),abs(ray.z)));
+        float movingDepth=MovingCube.SampleLevel(NearestSampler,ray,0).a/max(abs(ray.x),max(abs(ray.y),abs(ray.z)));
+#endif
+        // Estimated lost highlight energy, before the PSF and the film response.
+        // Only the directly visible bright core participates. Respect depth for
+        // buildings, aircraft and terrain. Require measured light in the sample
+        // so an opaque cloud cannot turn into a synthetic luminous disk.
+        [branch] if(DiskBoost>0. && SunVector.z>.02 && dot(ray,SunVector.xyz)>.999966 &&
+                     (depth<=0. || depth>2.e6) && (movingDepth<=0. || movingDepth>2.e6)) {
+            float lum=dot(light,float3(.2126,.7152,.0722));
+            float chord=length(ray-SunVector.xyz);
+            float core=1.-smoothstep(.0046,.008,chord);
+            light*=1.+DiskBoost*core*smoothstep(19500.,51500.,lum);
+        }
+        [branch] if(CasterCount>0 && SunVector.w>0. && SunVector.z>=.08 && !(movingDepth>0 && movingDepth<depth))
+        {
+#if OPTICS_DIRECT
+            // At the rooftop a single detector row can cross over ten metres
+            // of runway. Integrate seven subrows using the measured depth of
+            // the visible surface. Keep foreground and occlusion tests intact.
+            [branch] if(SolarMode==2u && ray.z<-.002 && ray.z>-.08 && depth>15000. && depth<450000.) {
+                float3 result=0.;
+                float2 slope=(uv-.5)*(2.*DirectTan);
+                [loop] for(int s=-3;s<=3;s++) {
+                    float2 offset=float2(0.,float(s)/(7.*Lens.w));
+                    float2 sampleUV=uv+offset*(.5/DirectTan);
+                    float3 dir=normalize(FrontAxis+(slope.x+offset.x)*RightAxis-(slope.y+offset.y)*UpAxis);
+                    float sampleDepth=DirectLight.SampleLevel(SceneCubeSampler,sampleUV,0).a/max(.1,dot(dir,FrontAxis));
+                    // Reject interpolation at strong depth discontinuities,
+                    // including trees, walls and the apparent horizon.
+                    float maxDelta=clamp(.95/(Lens.w*abs(ray.z)),.004,.032);
+                    if(abs(sampleDepth-depth)>maxDelta*depth) sampleDepth=depth;
+                    result+=SunShadow(light,dir,sampleDepth*.01);
+                }
+                light=result*(1./7.);
+            } else
+#endif
+            light=SunShadow(light,ray,depth*.01);
+        }
+        [branch] if(InsetDetail>0 && !(movingDepth>0 && movingDepth<depth))
+            light=InsetScatter(light,ray,depth*.01);
+        [branch] if(AirModel.x>0 && !(movingDepth>0 && movingDepth<depth))
+            light=WetSurface(light,ray,depth*.01);
+        [branch] if(AirModel.w>0.) {
+            float limitM=min(depth>0?depth*.01:10000.,movingDepth>0?movingDepth*.01:10000.);
+            light=ResolveStrands(light,ray,theta,r,limitM);
+        }
+        if(depth>0) rangeM=min(rangeM,depth*.01);
+        [branch] if(SupportDiameter>0.) {
+            float farM=min(depth>0.?depth*.01:1.e5,movingDepth>0.?movingDepth*.01:1.e5);
+            light=MastCoverage(light,ray,theta,farM);
+        }
+        [branch] if(LampClock>=0. && CasterCount>0) {
+            light+=AircraftLamps(ray,theta,depth>0.?depth*.01:1.e5,movingDepth>0.?movingDepth*.01:1.e5);
+        }
+    }
+    float3 ambient=float3(.92,.965,1)*ParticleLight;
+    [branch] if(ParticleMS>0.) {
+        [branch] if(Precip.x>0.) light=RainExposure(light,ray,rangeM,ambient,Precip.x,false);
+        [branch] if(Precip.y>0.) light=RainExposure(light,ray,rangeM,ambient,Precip.y,true);
+        return light;
+    }
+    [branch] if(Precip.x>0) light=lerp(light,.225*ambient,.34*Hydrometeors(ray,rangeM,Precip.x,false));
+    [branch] if(Precip.y>0) light=lerp(light,.38*ambient,.86*Hydrometeors(ray,rangeM,Precip.y,true));
+    return light;
+}
+float3 ShotNormal(uint2 px)
+{
+    uint a=MixBits((px.x+8192u*px.y)^MixBits(NoiseKey));
+    float2 radius=sqrt(-2.0*log(float2(RandomUnit(a),RandomUnit(a+1u))));
+    float2 phase=6.28318530718*float2(RandomUnit(a+2u),RandomUnit(a+3u));
+    return float3(radius.x*cos(phase.x),radius.x*sin(phase.x),radius.y*cos(phase.y));
+}
+
+// Compare at the original samples before colour interpolation. Interpolating depths
+// first would blend distant aircraft with the sky or leak them through a rooftop.
+float3 VisibleColour(float3 ray)
+{
+    float4 fixedSample=SceneCube.SampleLevel(NearestSampler,ray,0);
+    float4 mobile=MovingCube.SampleLevel(NearestSampler,ray,0);
+    if(mobile.a>0 && mobile.a<fixedSample.a) return mobile.rgb;
+    [branch] if(CloudOffset.w>0.) return DriftingSky(fixedSample,ray);
+    return fixedSample.rgb;
+}
+float3 LayeredColour(float3 ray)
+{
+    [branch] if(EyeDeltaCM.w>0.) return FleetParallax(ray);
+    float3 a=abs(ray);
+    float major=max(a.x,max(a.y,a.z));
+    float3 n=ray/major;
+    float3 u=major==a.x ? float3(0,1,0) : float3(1,0,0);
+    float3 v=major==a.z ? float3(0,1,0) : float3(0,0,1);
+    float2 uv=float2(dot(n,u),dot(n,v));
+    float2 f=frac((uv+1.0)*0.5*LayerWidth-0.5);
+    float3 dx=u*(2.0/LayerWidth),dy=v*(2.0/LayerWidth);
+    float3 p=n-f.x*dx-f.y*dy;
+    [branch] if(PlateScale==3u) return SplitLayers(n,dx,dy,f,p);
+    return lerp(lerp(VisibleColour(p),VisibleColour(p+dx),f.x),
+                lerp(VisibleColour(p+dy),VisibleColour(p+dx+dy),f.x),f.y);
+}
+// Pixel centre (0,0) is the centre of the top-left pixel. Lens = cx,cy,thetaMax,f.
+float3 PixelRay(float2 xy,float rim)
+{
+    float radius = length(xy);
+    float target = radius/Lens.w;
+    if(radius > ApertureRadius() || target > rim) return float3(0,0,0);
+    float theta = PolarAngle(target);
+    if(any(Radial != 0)) {
+        float lo=0, hi=Lens.z;
+        [unroll] for(int i=0; i<17; ++i) {
+            theta=(lo+hi)*0.5;
+            float q=theta*theta;
+            float r=theta*(1+q*(Radial.x+q*(Radial.y+q*(Radial.z+q*Radial.w))));
+            if(r<target) lo=theta; else hi=theta;
+        }
+    }
+#if OPTICS_DIRECT
+    // The auxiliary perspective pass shares the current sensor pose. Map
+    // its high-density angular samples through the very same lens model.
+    float2 uv=0.5+xy*(0.5*tan(theta)/(max(radius,1e-6)*DirectTan));
+    [branch] if(LayerWidth>0) {
+        [branch] if(CloudOffset.w>0.) {
+            float3 shifted;
+            if(PerspectiveWind(uv,shifted)) return shifted;
+        }
+        float2 sampleAt=uv*LayerWidth-0.5;
+        int2 p=int2(floor(sampleAt));
+        float2 f=frac(sampleAt);
+        return lerp(lerp(DirectVisible(p),DirectVisible(p+int2(1,0)),f.x),
+                    lerp(DirectVisible(p+int2(0,1)),DirectVisible(p+int2(1,1)),f.x),f.y);
+    }
+    return DirectLight.SampleLevel(SceneCubeSampler,uv,0).rgb;
+#else
+    float3 dir=cos(theta)*FrontAxis+sin(theta)/max(radius,1e-6)*(xy.x*RightAxis-xy.y*UpAxis);
+    float3 radiance;
+    [branch] if(LayerWidth>0) radiance=LayeredColour(dir);
+    else radiance=SceneCube.SampleLevel(SceneCubeSampler,dir,0).rgb;
+    return radiance;
+#endif
+}
+// Use the same noise realization and film curve with and without aberrations.
+float SensorShoulder;
+float4 Develop(float3 x,float2 xy,uint2 dst,float gate)
+{
+    if(abs(float(dst.y%Edge)+.5-.5*Edge)>SensorGate.y) return float4(0,0,0,1);
+    [branch] if(Electrons>0 && length(xy)<=gate) {
+        float3 sigma=sqrt(x*Electrons+ReadNoise*ReadNoise)/Electrons;
+        x=max(0,x+ShotNormal(dst)*sigma);
+    }
+    float3 rgb=saturate(x*(2.51*x+0.03)/(x*(2.43*x+0.59)+0.14));
+    [branch] if(SensorShoulder>0.) {
+        // Alternative monotone output transform in linear light. Preserve black,
+        // open the toe and roll toward display white without a hard white clip.
+        float3 level=min(x,65504.);
+        float3 response=level*(3.6*level+1.24)/(level*(3.6*level+1.60)+1.);
+        rgb=lerp(rgb,response,SensorShoulder);
+    }
+    return float4(rgb,1);
+}
+uint DeferResponse;
+float FalloffEV;
+// Uniform square sensor sites integrate linear light before exposure and tone mapping.
+// Rays outside the optical gate contribute zero, including at the circular rim.
+[numthreads(8,8,1)]
+void ProjectCS(uint3 tid:SV_DispatchThreadID)
+{
+    if(any(tid.xy >= Edge)) return;
+    uint2 dst = tid.xy + uint2(Slot%3, Slot/3)*Edge;
+    float2 xy = float2(tid.xy)-Lens.xy;
+    float m=Lens.z*Lens.z;
+    float rim=RadialLimit(m);
+    float3 radiance=0;
+    float2 refracted=RunwayRefraction(xy);
+    [branch] if(PixelGrid==1) radiance=PixelRay(refracted,rim);
+    else {
+        float stepSize=rcp(float(PixelGrid));
+        [loop] for(uint j=0;j<PixelGrid;++j) {
+            [loop] for(uint i=0;i<PixelGrid;++i) {
+                float2 delta=(float2(i,j)+0.5)*stepSize-0.5;
+                radiance+=PixelRay(refracted+delta,rim);
+            }
+        }
+        radiance*=stepSize*stepSize;
+    }
+    [branch] if(Precip.x+Precip.y>0 || CasterCount>0 || DiskBoost>0. || AirModel.x+AirModel.w+SupportDiameter+InsetDetail>0.) radiance=WeatherRay(radiance,refracted,rim);
+    float3 x=max(0,radiance)*Gain;
+    // Normalize the row exposure by bin overlap, not by ray count.
+    // All samples are linear light. The center time bin is rendered last.
+    [branch] if(ReadoutFraction!=0.) {
+        uint middle=SampleCount/2u;
+        uint chronological=SampleIndex+1u==SampleCount ? middle :
+            (SampleIndex<middle ? SampleIndex : SampleIndex+1u);
+        float row=clamp((float(tid.y)+.5-.5*float(Edge))/max(1.,2.*SensorGate.y-1.),-.5,.5);
+        float duration=1.-abs(ReadoutFraction);
+        float earliest=.5+row*ReadoutFraction-.5*duration;
+        float a=float(chronological)/float(SampleCount);
+        float b=float(chronological+1u)/float(SampleCount);
+        float overlap=max(0.,min(earliest+duration,b)-max(earliest,a));
+        x*=overlap/duration;
+    }
+#if OPTICS_ACCUMULATE
+    float3 previous=PreviousLight.Load(int3(dst,0)).rgb;
+    x=ReadoutFraction!=0. ? previous+x : lerp(previous,x,rcp(float(SampleIndex+1)));
+#endif
+    // The intermediate atlas accumulates linear light. Do not
+    // tone map intermediate samples or draw independent read noise per ray.
+    if (SampleIndex+1 < SampleCount) {
+        Result[dst]=float4(x,1);
+        return;
+    }
+    float gate=min(ApertureRadius(),Lens.w*rim);
+    [branch] if(FalloffEV>0) x*=exp2(-FalloffEV*saturate(dot(xy,xy)/(gate*gate)));
+    if(DeferResponse!=0) Result[tid.xy]=float4(x,1);
+    else Result[dst]=Develop(x,xy,dst,gate);
+}
+
+// Each lens owns a separate scratch image. Texture clamp can never sample a
+// neighbouring camera. Outer gate pixels of the projection already contain zero.
+Texture2D<float4> FocusInput;
+SamplerState FocusSampler;
+float4 Response;
+uint FocusStage;
+// Scatter a small amount of the captured linear signal. Horizontal
+// luminance uses spare alpha during the first pass. The vertical pass
+// completes the separable kernel before fringe, noise and the film curve.
+// The radius scales with gate resolution, in fractions of sensor width.
+float VeilFraction;
+float VeilAxis(int2 p,int2 axis)
+{
+    float2 uv=(float2(p)+.5)/float(Edge);
+    float2 stepUV=float2(axis)/float(Edge);
+    float4 channel=FocusStage==0u ? float4(.2126,.7152,.0722,0.) : float4(0.,0.,0.,1.);
+    float sum=dot(FocusInput.Load(int3(p,0)),channel);
+    float sigma=clamp(float(Edge)/256.,1.5,5.);
+    float exponent=-.72134752/(sigma*sigma);
+    float weight=1.;
+    // Each bilinear fetch combines two taps at their exact weight ratio.
+    [unroll] for(int k=1;k<16;k+=2) {
+        float a=exp2(float(k*k)*exponent);
+        float b=exp2(float((k+1)*(k+1))*exponent);
+        float2 offset=stepUV*(float(k)+b/(a+b));
+        float4 lo=FocusInput.SampleLevel(FocusSampler,uv-offset,0);
+        float4 hi=FocusInput.SampleLevel(FocusSampler,uv+offset,0);
+        sum+=(a+b)*dot(lo+hi,channel);
+        weight+=2.*(a+b);
+    }
+    return sum/weight;
+}
+
+float3 FilterEye(int2 p,int2 axis,float sigma)
+{
+    float3 sum=FocusInput.Load(int3(p,0)).rgb;
+    if(sigma<0.1) return sum;
+    float scale=-0.72134752/(sigma*sigma);
+    float norm=1;
+    [unroll] for(int i=1;i<=5;++i) {
+        float weight=exp2(float(i*i)*scale);
+        float3 a=FocusInput.Load(int3(clamp(p-i*axis,0,int(Edge)-1),0)).rgb;
+        float3 b=FocusInput.Load(int3(clamp(p+i*axis,0,int(Edge)-1),0)).rgb;
+        sum+=(a+b)*weight;
+        norm+=2*weight;
+    }
+    return sum/norm;
+}
+
+[numthreads(8,8,1)]
+void FocusCS(uint3 tid:SV_DispatchThreadID)
+{
+    if(any(tid.xy>=Edge)) return;
+    int2 p=int2(tid.xy);
+    float2 xy=float2(p)-Lens.xy;
+    float m=Lens.z*Lens.z;
+    float rim=RadialLimit(m);
+    float gate=min(ApertureRadius(),Lens.w*rim);
+    float2 radial=xy/gate;
+    float3 x;
+    [branch] if(FocusStage<2) {
+        float sigma=lerp(Response.x,Response.y,saturate(dot(radial,radial)));
+        x=FilterEye(p,FocusStage==0 ? int2(1,0) : int2(0,1),sigma);
+        float wing=1.;
+        [branch] if(VeilFraction>0.) {
+            wing=VeilAxis(p,FocusStage==0 ? int2(1,0) : int2(0,1));
+            if(FocusStage==1u) x=lerp(x,float3(wing,wing,wing),VeilFraction);
+        }
+        if(FocusStage==0 || Response.w!=0) {
+            Result[tid.xy]=float4(x,wing);
+            return;
+        }
+    } else {
+        // Positive displacement moves a red feature away from the principal point.
+        float2 uv=(float2(p)+.5)/Edge;
+        float2 d=radial*Response.w/Edge;
+        x=float3(FocusInput.SampleLevel(FocusSampler,uv-d,0).r,
+                 FocusInput.Load(int3(p,0)).g,
+                 FocusInput.SampleLevel(FocusSampler,uv+d,0).b);
+    }
+    // Keep the antialiased circular aperture, with a maximum half diagonal.
+    uint2 dst=tid.xy+uint2(Slot%3,Slot/3)*Edge;
+    Result[dst]=length(xy)>gate+.707107 ? float4(0,0,0,1) : Develop(x,xy,dst,gate);
+}

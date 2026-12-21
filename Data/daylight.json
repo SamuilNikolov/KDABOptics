@@ -1,0 +1,5 @@
+{
+  "reference":{"t":1,"sun_azimuth":43,"sun_elevation":39,"sun_lux":65000,"fog_density":0.007,"sky_factor":1.25},
+  "haze":{"t":1,"sun_azimuth":43,"sun_elevation":39,"sun_lux":65000,"fog_density":0.092,"sky_factor":1.25},
+  "late":{"t":1,"sun_azimuth":259,"sun_elevation":12,"sun_lux":38000,"fog_density":0.018,"sky_factor":1.45}
+}

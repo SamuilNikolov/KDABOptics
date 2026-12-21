@@ -1,0 +1,18 @@
+newmtl Blue
+Kd 0.5 0.5 0.5
+d 1
+newmtl Demonstrator
+Kd 0.5 0.5 0.5
+d 1
+newmtl Texture_81184f59a8
+Kd 0.5 0.5 0.5
+d 1
+newmtl Paint
+Kd 0.5 0.5 0.5
+d 1
+newmtl Glass
+Kd 0.5 0.5 0.5
+d 1
+newmtl Texture_ede4421b09
+Kd 0.5 0.5 0.5
+d 1

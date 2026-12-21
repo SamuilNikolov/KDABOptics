@@ -1,0 +1,14 @@
+{
+  "C172P": {
+    "file": "Trim_C172P.png",
+    "sha256": "ec8cd26c8a21c779c0e637ba7855f874828305c81c51fd8e4edb187ee3e3a241"
+  },
+  "DA42": {
+    "file": "Trim_DA42.png",
+    "sha256": "5576af901e42e977e0721942402e253d0fe45109b1094c5f0e04a2b539d10e5e"
+  },
+  "DA62": {
+    "file": "Trim_DA62.png",
+    "sha256": "2560abe6b82edfe5407bfad22cacf02d86a8cc2b70c46a92de2dfff09c8ae0fc"
+  }
+}

@@ -1,0 +1,39 @@
+// Coverage of local lidar mast axes. Dimensions of the tube are approximate.
+// Apply only between the two sampled endpoints and in front of the closest
+// depth. The roof view usually resolves much less than one pixel per post.
+float SupportDiameter;
+float3 MastCoverage(float3 light,float3 ray,float theta,float farM)
+{
+    float3 dir=ray*float3(1.,-1.,1.);
+    float3 eye=WeatherEye.xyz*float3(1.,-1.,1.);
+    float xy2=dot(dir.xy,dir.xy);
+    if(xy2<.1 || farM<1.) return light;
+    // Reject the vast majority of the rays with a single guarded slab test.
+    float3 inv=rcp((sign(dir)+float3(dir==0))*max(abs(dir),.000001));
+    float3 a=(float3(-1665.,-194.,-7.)-eye)*inv;
+    float3 b=(float3(-890.,180.,34.)-eye)*inv;
+    float3 nearT=min(a,b),farT=max(a,b);
+    if(max(max(0.,nearT.x),max(nearT.y,nearT.z))>min(min(farM,farT.x),min(farT.y,farT.z))) return light;
+    float2 side=float2(-dir.y,dir.x)*rsqrt(xy2);
+    float focal=Lens.w;
+    if(SensorGate.x==1.) focal/=max(.1,cos(theta));
+    else if(SensorGate.x==3.) focal*=2./max(.2,1.+cos(theta));
+    float transmission=1.;
+    [loop] for(uint k=0;k<SupportCount;k++) {
+        float3 p=SupportSites[k];
+        float2 delta=p.xy-eye.xy;
+        float t=dot(delta,dir.xy)/xy2;
+        float pitch=max(.0001,t/max(.1,focal));
+        float offset=abs(dot(delta,side));
+        if(t<=0. || t>farM || offset>.5*(pitch+SupportDiameter)) continue;
+        float z=eye.z+t*dir.z;
+        float top=p.z-.58;
+        float base=4.4;
+        float ends=saturate((min(z-base,top-z)/pitch)+.5);
+        float halfWidth=SupportDiameter*(.5-.21*saturate((z-base)/(top-base)));
+        float strip=saturate((halfWidth-offset)/pitch+.5)-saturate((-halfWidth-offset)/pitch+.5);
+        float fog=exp(-t*(.00032+.043*AirModel.z));
+        transmission*=1.-strip*ends*fog;
+    }
+    return lerp(ParticleLight*float3(.0034,.0036,.0039),light,transmission);
+}

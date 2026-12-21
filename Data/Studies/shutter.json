@@ -1,0 +1,343 @@
+{
+  "times": [
+    11.008,
+    11.016,
+    11.024,
+    11.032,
+    11.04,
+    11.047999999999998,
+    11.056,
+    11.063999999999998,
+    11.072,
+    11.04,
+    11.04,
+    11.04,
+    11.04,
+    11.04,
+    11.04,
+    11.04,
+    11.04,
+    11.04,
+    11.04,
+    11.04,
+    28.448,
+    28.456,
+    28.464000000000002,
+    28.472,
+    28.48,
+    28.488,
+    28.496,
+    28.504,
+    28.512,
+    28.48,
+    28.48,
+    28.48,
+    28.48,
+    28.48,
+    28.48,
+    28.48,
+    28.48,
+    28.48,
+    28.48,
+    28.48
+  ],
+  "edge": 1152,
+  "cube": 2048,
+  "grid": 2,
+  "clips": [
+    {
+      "first": 0,
+      "frames": 20,
+      "subject": "A320neo",
+      "center_s": 11.04
+    },
+    {
+      "first": 20,
+      "frames": 20,
+      "subject": "C172P",
+      "center_s": 28.48
+    }
+  ],
+  "exposures": [
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 72.0,
+      "samples": 3,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 72.0,
+      "samples": 5,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 72.0,
+      "samples": 9,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 72.0,
+      "samples": 15,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 4,
+      "samples": 3,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 16,
+      "samples": 5,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 1150,
+      "read_e": 3,
+      "seed": 707
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 1150,
+      "read_e": 3,
+      "seed": 901
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 1150,
+      "read_e": 3,
+      "seed": 707
+    },
+    {
+      "shutter_ms": 16,
+      "samples": 5,
+      "electrons": 1150,
+      "read_e": 3,
+      "seed": 707
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 72.0,
+      "samples": 3,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 72.0,
+      "samples": 5,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 72.0,
+      "samples": 9,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 72.0,
+      "samples": 15,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 4,
+      "samples": 3,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 16,
+      "samples": 5,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 1150,
+      "read_e": 3,
+      "seed": 707
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 1150,
+      "read_e": 3,
+      "seed": 901
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 1150,
+      "read_e": 3,
+      "seed": 707
+    },
+    {
+      "shutter_ms": 16,
+      "samples": 5,
+      "electrons": 1150,
+      "read_e": 3,
+      "seed": 707
+    },
+    {
+      "shutter_ms": 0,
+      "samples": 1,
+      "electrons": 0,
+      "read_e": 0,
+      "seed": 0
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+newmtl Fuselage
+Kd 0.5 0.5 0.5
+d 1
+newmtl Glass
+Kd 0.5 0.5 0.5
+d 1
+newmtl Paint
+Kd 0.5 0.5 0.5
+d 1
+newmtl Exhaust
+Kd 0.5 0.5 0.5
+d 1
+newmtl Nacelle
+Kd 0.5 0.5 0.5
+d 1
+newmtl Lip
+Kd 0.5 0.5 0.5
+d 1
+newmtl Mount
+Kd 0.5 0.5 0.5
+d 1
+newmtl Fin
+Kd 0.5 0.5 0.5
+d 1
+newmtl LeadingEdge
+Kd 0.5 0.5 0.5
+d 1
+newmtl Elevator
+Kd 0.5 0.5 0.5
+d 1

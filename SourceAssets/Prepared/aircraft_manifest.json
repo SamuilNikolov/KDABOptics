@@ -1,0 +1,201 @@
+{
+  "C172P": {
+    "parts": [
+      "Models\\c172-common.ac"
+    ],
+    "source_bounds_m": {
+      "min": [
+        -2.14067006,
+        -5.65943003,
+        -1.36792004
+      ],
+      "max": [
+        6.0922699,
+        5.66096973,
+        1.09001005
+      ]
+    },
+    "source_extents_m": [
+      8.23293996,
+      11.32039976,
+      2.45793009
+    ],
+    "target_extents_m": [
+      8.2042,
+      10.9728,
+      2.6797
+    ],
+    "scale_xyz": [
+      0.9965091498128696,
+      0.9692943917733166,
+      1.0902262887387493
+    ],
+    "vertices": 26814,
+    "faces": 21520,
+    "materials": [
+      "Glass",
+      "Metal",
+      "Paint",
+      "Red",
+      "Texture_9ab3328055",
+      "Texture_e1a2a859b2"
+    ],
+    "obj": "C172P.obj",
+    "axis_map_determinant": 1
+  },
+  "DA52_Prototype_Mock": {
+    "parts": [
+      "Models\\da62.ac"
+    ],
+    "source_bounds_m": {
+      "min": [
+        -4.58628988,
+        -7.28567982,
+        -1.57916999
+      ],
+      "max": [
+        4.49704981,
+        7.28567982,
+        1.24232996
+      ]
+    },
+    "source_extents_m": [
+      9.083339689999999,
+      14.57135964,
+      2.8214999499999998
+    ],
+    "target_extents_m": [
+      9.2,
+      14.6,
+      2.82
+    ],
+    "scale_xyz": [
+      1.012843327892761,
+      1.0019655242000465,
+      0.9994683856010701
+    ],
+    "vertices": 12377,
+    "faces": 11478,
+    "materials": [
+      "Glass",
+      "Metal",
+      "Paint",
+      "Texture_81184f59a8",
+      "Texture_ede4421b09"
+    ],
+    "obj": "DA52_Prototype_Mock.obj",
+    "axis_map_determinant": 1
+  },
+  "A320neo": {
+    "parts": [
+      "Models\\Fuselages\\A320neo\\res\\fuselage.ac",
+      "Models\\LandingGears\\res\\a320.nlg.ac",
+      "Models\\LandingGears\\res\\a320.nlg.tires.ac",
+      "Models\\LandingGears\\res\\a320.mlg.left.ac",
+      "Models\\LandingGears\\res\\a320.mlg.tires.ac",
+      "Models\\LandingGears\\res\\a320.mlg.right.ac",
+      "Models\\LandingGears\\res\\a320.mlg.tires.ac",
+      "Models\\Wings\\res\\a320.wings.ac",
+      "Models\\Engines\\NEO\\res\\a320.nacelle.cfmleapx.ac",
+      "Models\\Engines\\NEO\\res\\cfmleapx.ac",
+      "Models\\Engines\\NEO\\res\\a320.pylon.cfmleapx.left.ac",
+      "Models\\Engines\\NEO\\res\\a320.nacelle.cfmleapx.ac",
+      "Models\\Engines\\NEO\\res\\cfmleapx.ac",
+      "Models\\Engines\\NEO\\res\\a320.pylon.cfmleapx.right.ac",
+      "Models\\Wings\\a320neo.sharklets.ac",
+      "Models\\Fuselages\\A320neo\\res\\hstab.ac",
+      "Models\\Fuselages\\A320neo\\res\\vstab.ac"
+    ],
+    "source_bounds_m": {
+      "min": [
+        -16.324069970000004,
+        -17.6081505,
+        -2.8379420030000007
+      ],
+      "max": [
+        21.242400399999998,
+        17.6081982,
+        9.54550067
+      ]
+    },
+    "source_extents_m": [
+      37.566470370000005,
+      35.2163487,
+      12.383442673
+    ],
+    "target_extents_m": [
+      37.57,
+      35.8,
+      11.76
+    ],
+    "scale_xyz": [
+      1.00009395692396,
+      1.0165733053409935,
+      0.9496551411862785
+    ],
+    "vertices": 32260,
+    "faces": 42494,
+    "materials": [
+      "Glass",
+      "Paint",
+      "Texture_0209a7a5a7",
+      "Texture_03d43803e7",
+      "Texture_3a8a48f85e",
+      "Texture_a65d2f09fb",
+      "Texture_b17d1ffc60",
+      "Texture_c00e312561",
+      "Texture_df66f72a9f"
+    ],
+    "obj": "A320neo.obj",
+    "axis_map_determinant": 1
+  },
+  "B737_800": {
+    "parts": [
+      "Models\\737-800.ac",
+      "Models\\LWing.ac",
+      "Models\\nosegear.ac",
+      "Models\\RWing.ac",
+      "Models\\VertStab.ac",
+      "Models\\HorzStab.ac",
+      "Models\\winglet2.ac"
+    ],
+    "source_bounds_m": {
+      "min": [
+        -19.8099995,
+        -18.0132999,
+        -3.06889009
+      ],
+      "max": [
+        19.6107006,
+        17.8535004,
+        9.91810989
+      ]
+    },
+    "source_extents_m": [
+      39.420700100000005,
+      35.8668003,
+      12.98699998
+    ],
+    "target_extents_m": [
+      39.5,
+      35.8,
+      12.5
+    ],
+    "scale_xyz": [
+      1.0020116309400602,
+      0.9981375450432917,
+      0.9625009639832155
+    ],
+    "vertices": 23201,
+    "faces": 31950,
+    "materials": [
+      "Glass",
+      "Paint",
+      "Texture_523a1a901c",
+      "Texture_844947ec1b",
+      "Texture_c2bbab2391"
+    ],
+    "obj": "B737_800.obj",
+    "axis_map_determinant": 1
+  }
+}

@@ -1,0 +1,41 @@
+// Experimental distant fleet cache. Only the mobile geometry is reprojected.
+// Static color and depth always come from the actual eye. A CPU guard requires
+// disjoint aircraft cones and a maximum shift below 0.48 cube texel per axis.
+float4 EyeDeltaCM;
+float3 FleetParallax(float3 ray)
+{
+    float3 a=abs(ray);
+    float major=max(a.x,max(a.y,a.z));
+    float3 n=ray/major;
+    float3 u=major==a.x?float3(0,1,0):float3(1,0,0);
+    float3 v=major==a.z?float3(0,1,0):float3(0,0,1);
+    float3 face=n-u*dot(n,u)-v*dot(n,v);
+    float2 st=float2(dot(n,u),dot(n,v));
+    float2 center=.5*(st+1.)*LayerWidth-.5;
+    float2 residual=round(center)-center;
+    float3 background=SceneCube.SampleLevel(SceneCubeSampler,ray,0).rgb;
+    float coverage=0.;
+    float3 integrated=0.;
+    [unroll] for(int i=0;i<9;++i) {
+        float2 d=residual+float2(i%3-1,i/3-1);
+        float3 tap=n+(u*d.x+v*d.y)*(2./LayerWidth);
+        float4 cell=MovingCube.SampleLevel(NearestSampler,tap,0);
+        [branch] if(cell.a>0. && cell.a<8000000.) {
+            float3 pointCM=tap*(cell.a/max(abs(tap.x),max(abs(tap.y),abs(tap.z))))-EyeDeltaCM.xyz;
+            float planeCM=dot(pointCM,face);
+            if(planeCM<=1.) continue;
+            float3 local=pointCM/planeCM;
+            float2 q=.5*LayerWidth*(float2(dot(local,u),dot(local,v))-st);
+            float2 w=saturate(1.-abs(q));
+            float weight=w.x*w.y;
+            if(weight>0.) {
+                float surface=SceneCube.SampleLevel(NearestSampler,local,0).a;
+                if(max(abs(pointCM.x),max(abs(pointCM.y),abs(pointCM.z)))<surface) {
+                    integrated+=weight*cell.rgb;
+                    coverage+=weight;
+                }
+            }
+        }
+    }
+    return integrated/max(1.,coverage)+background*saturate(1.-coverage);
+}

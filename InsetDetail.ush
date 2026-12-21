@@ -1,0 +1,46 @@
+// Optional BRDF variation on the near, locally surveyed inset. All inputs
+// use metres. No sampling of map colours to generate the field, no UV drift.
+float InsetDetail;
+float FilteredInsetBand(float2 site,float2 along,float2 across,float2 pitch,float2 basisFrequency)
+{
+    float2 du=along*pitch.x*basisFrequency;
+    float2 dv=across*pitch.y*basisFrequency;
+    float filterWidth=max(length(du),length(dv));
+    float attenuation=1.-smoothstep(.40,1.65,filterWidth);
+    return attenuation*(FieldValue(site*basisFrequency)-.5);
+}
+float3 InsetScatter(float3 signal,float3 ray,float metres)
+{
+    if(ray.z>-.018 || metres<65. || metres>960.) return signal;
+    float3 hit=WeatherEye.xyz+ray*metres;
+    float2 en=hit.xy*float2(1.,-1.);
+    // Conservative rectangle entirely inside hybrid_site.boundary. Suppress
+    // elevated roofs, the mast, and the neighbourhood beyond the airfield.
+    float2 border=min(en-float2(560.,142.),float2(1358.,572.)-en);
+    float mask=smoothstep(0.,78.,min(border.x,border.y));
+    mask*=smoothstep(-4.8,-3.3,hit.z)*(1.-smoothstep(-.35,.17,hit.z));
+    mask*=1.-smoothstep(640.,960.,metres);
+    if(mask<=0.) return signal;
+    float2 aim=normalize(ray.xy*float2(1.,-1.));
+    float2 U=float2(.90794645,.41908620);
+    float2 V=float2(-U.y,U.x);
+    float2 site=float2(dot(U,en),dot(V,en));
+    float2 along=float2(dot(U,aim),dot(V,aim));
+    float2 across=float2(-along.y,along.x);
+    // The footprint is strongly elongated on the ground near the horizon.
+    // Preserve cross-row detail only at angles where it can be resolved.
+    float2 pitch=metres/max(1.,Lens.w)*float2(rcp(max(.018,-ray.z)),1.);
+    float patch=FilteredInsetBand(site,along,across,pitch,float2(.123,.235));
+    float cut=FilteredInsetBand(site+55.7,along,across,pitch,float2(.257,1.61));
+    float clump=FilteredInsetBand(site-39.1,along,across,pitch,float2(.94,1.32));
+    float tuft=FilteredInsetBand(site+214.,along,across,pitch,float2(1.6,3.95));
+    // Green turf receives stronger changes. Keep asphalt subtle, and protect
+    // high-albedo markings by reducing neutral-surface variation.
+    float green=smoothstep(.012,.115,(signal.g-.5*(signal.r+signal.b))/max(.000001,signal.g));
+    float wetLoss=1.-.5*saturate(AirModel.x);
+    float amount=InsetDetail*mask*wetLoss*exp(-metres*(.00027+.035*AirModel.z));
+    float micro=.132*patch+.225*cut+.177*clump+.245*tuft;
+    float3 tint=float3(.042,.013,-.044)*green*patch;
+    float3 variation=lerp(.32,1.,green)*micro+tint;
+    return signal*(1.+amount*clamp(variation,-.28,.28));
+}

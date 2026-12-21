@@ -1,0 +1,16 @@
+{
+  "camera_lon_lat": [
+    -81.04348,
+    29.18364
+  ],
+  "ground_orthometric_m": 7.992353916168213,
+  "roof_above_ground_m_assumed": 11.0,
+  "mast_above_roof_m_assumed": 1.5,
+  "camera_orthometric_m_assumed": 20.492353916168213,
+  "camera_unreal_cm": [
+    141640.7852604916,
+    -41363.777823675286,
+    992.1735524189216
+  ],
+  "footprint_source": "OpenStreetMap way 711549853, MicaPlex"
+}

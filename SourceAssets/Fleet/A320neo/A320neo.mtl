@@ -1,0 +1,79 @@
+newmtl Glass
+Kd 0.04 0.11 0.17
+Ka 0.2 0.2 0.2
+Ks 0.2 0.2 0.2
+Ns 20
+d 1
+illum 2
+
+newmtl Paint
+Kd 0.85 0.88 0.90
+Ka 0.2 0.2 0.2
+Ks 0.2 0.2 0.2
+Ns 20
+d 1
+illum 2
+
+newmtl Texture_0209a7a5a7
+Kd 0.95 0.95 0.95
+Ka 0.2 0.2 0.2
+Ks 0.2 0.2 0.2
+Ns 20
+d 1
+illum 2
+map_Kd Texture_0209a7a5a7.png
+
+newmtl Texture_03d43803e7
+Kd 0.95 0.95 0.95
+Ka 0.2 0.2 0.2
+Ks 0.2 0.2 0.2
+Ns 20
+d 1
+illum 2
+map_Kd Texture_03d43803e7.png
+
+newmtl Texture_3a8a48f85e
+Kd 0.95 0.95 0.95
+Ka 0.2 0.2 0.2
+Ks 0.2 0.2 0.2
+Ns 20
+d 1
+illum 2
+map_Kd Texture_3a8a48f85e.png
+
+newmtl Texture_a65d2f09fb
+Kd 0.95 0.95 0.95
+Ka 0.2 0.2 0.2
+Ks 0.2 0.2 0.2
+Ns 20
+d 1
+illum 2
+map_Kd Texture_a65d2f09fb.png
+
+newmtl Texture_b17d1ffc60
+Kd 0.95 0.95 0.95
+Ka 0.2 0.2 0.2
+Ks 0.2 0.2 0.2
+Ns 20
+d 1
+illum 2
+map_Kd Texture_b17d1ffc60.png
+
+newmtl Texture_c00e312561
+Kd 0.95 0.95 0.95
+Ka 0.2 0.2 0.2
+Ks 0.2 0.2 0.2
+Ns 20
+d 1
+illum 2
+map_Kd Texture_c00e312561.png
+
+newmtl Texture_df66f72a9f
+Kd 0.95 0.95 0.95
+Ka 0.2 0.2 0.2
+Ks 0.2 0.2 0.2
+Ns 20
+d 1
+illum 2
+map_Kd Texture_df66f72a9f.png
+

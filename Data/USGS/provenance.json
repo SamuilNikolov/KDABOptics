@@ -1,0 +1,10 @@
+{
+  "bbox_wgs84": [
+    -81.0885,
+    29.1545,
+    -81.0275,
+    29.2055
+  ],
+  "imagery_url": "https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer/export?bbox=-81.0885%2C29.1545%2C-81.0275%2C29.2055&bboxSR=4326&imageSR=4326&f=image&size=4096%2C4096&format=png32&transparent=false",
+  "elevation_url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=-81.0885%2C29.1545%2C-81.0275%2C29.2055&bboxSR=4326&imageSR=4326&f=image&size=513%2C513&format=tiff&pixelType=F32&interpolation=%2BRSP_BilinearInterpolation"
+}

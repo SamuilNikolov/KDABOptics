@@ -1,0 +1,17 @@
+// Optional independent fleet cube. Interpolate four depth-tested foreground
+// taps on its own grid while the static scene keeps its native resolution.
+float4 FleetTap(float3 v)
+{
+    float4 moving=MovingCube.SampleLevel(NearestSampler,v,0);
+    if(moving.a<=0. || moving.a>=800000.) return 0.;
+    float back=SceneCube.SampleLevel(NearestSampler,v,0).a;
+    return (moving.a<back)?float4(moving.rgb,1.):0.;
+}
+float3 SplitLayers(float3 n,float3 dx,float3 dy,float2 f,float3 p)
+{
+    float4 cover=lerp(lerp(FleetTap(p),FleetTap(p+dx),f.x),
+                      lerp(FleetTap(p+dy),FleetTap(p+dx+dy),f.x),f.y);
+    float4 bg=SceneCube.SampleLevel(SceneCubeSampler,n,0);
+    [branch] if(CloudOffset.w>0.) bg.rgb=DriftingSky(bg,n);
+    return cover.rgb+(1.-cover.a)*bg.rgb;
+}

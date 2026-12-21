@@ -1,0 +1,43 @@
+// Generated with lamp_stations.py, metres forward, starboard and up.
+// 0/1 starboard/port tips, 2/3 forward fixtures, 4 crown.
+float3 LightAnchor(float bodyM, uint lamp) {
+    if(bodyM>40.0f) {
+        if(lamp==0u) return float3(-3.42630,17.07000,3.97706);
+        if(lamp==1u) return float3(-3.49975,-17.07000,3.97279);
+        if(lamp==2u) return float3(4.56253,2.75000,2.51312);
+        if(lamp==3u) return float3(4.43413,-2.75000,2.54029);
+        if(lamp==4u) return float3(1.30000,0.06253,5.41793);
+        return 0.;
+    }
+    if(bodyM>30.0f) {
+        if(lamp==0u) return float3(-2.03415,17.27000,4.63794);
+        if(lamp==1u) return float3(-2.03415,-17.27000,4.63795);
+        if(lamp==2u) return float3(5.39270,3.15000,3.42498);
+        if(lamp==3u) return float3(5.39076,-3.15000,3.42530);
+        if(lamp==4u) return float3(1.10000,-0.00002,6.21285);
+        return 0.;
+    }
+    if(bodyM>9.0f) {
+        if(lamp==0u) return float3(0.92013,7.23000,1.80929);
+        if(lamp==1u) return float3(0.92013,-7.23000,1.80929);
+        if(lamp==2u) return float3(1.58251,4.75000,1.37635);
+        if(lamp==3u) return float3(1.58251,-4.75000,1.37635);
+        return 0.;
+    }
+    if(bodyM>8.4f) {
+        if(lamp==0u) return float3(1.21491,6.69000,1.39442);
+        if(lamp==1u) return float3(1.21491,-6.69000,1.39442);
+        if(lamp==2u) return float3(1.38329,4.94000,1.27651);
+        if(lamp==3u) return float3(1.38329,-4.94000,1.27651);
+        return 0.;
+    }
+    if(bodyM>0.0f) {
+        if(lamp==0u) return float3(1.95442,5.46000,2.11019);
+        if(lamp==1u) return float3(1.96900,-5.46000,2.10991);
+        if(lamp==2u) return float3(2.07453,3.80000,2.07276);
+        if(lamp==3u) return float3(2.07459,-3.80000,2.07273);
+        if(lamp==4u) return float3(-3.68000,-0.00075,2.60572);
+        return 0.;
+    }
+    return 0.;
+}

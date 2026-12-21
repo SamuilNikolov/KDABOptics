@@ -1,0 +1,157 @@
+// Optical experiments. x is wet coverage, y is refraction in microradians.
+// Only the locally modeled pavement receives wet highlights. Angles and
+// coordinates for the three strips use the same frame as the local tiles.
+float4 AirModel;
+float ParticleMS;
+// Two shared wind fields, each with its own settling speed and size range.
+// Integrate a soft defocused disc along a finite exposure, conserving
+// approximate projected energy as the blur radius and streak length grow.
+float ParticleField(float3 ray,float farM,float amount,bool snow,bool fine)
+{
+    float spacing=snow?(fine?.247:.319):(fine?.146:.21);
+    float fall=snow?(fine?.82:1.68):(fine?4.9:8.04);
+    float3 velocity=float3(Precip.zw*(fine?1.:.82),-fall);
+    float3 origin=(WeatherEye.xyz-velocity*WeatherEye.w)/spacing;
+    float3 dir=sign(ray)*max(abs(ray),1.e-6)+float3(ray==0)*1.e-6;
+    float3 inv=1./dir;
+    float3 advance=sign(dir);
+    float3 cell=floor(origin);
+    float3 nextT=(cell+step(0,dir)-origin)*inv;
+    float3 tangent=velocity-ray*dot(velocity,ray);
+    float speed=length(tangent);
+    float3 motion=tangent/max(speed,.0001);
+    float halfTrail=min(.0005*ParticleMS*speed,.155*spacing);
+    float aperture=min(.012,.0064*Lens.w/(11.2*float(Edge)));
+    float sum=0.;
+    [loop] for(int k=0;k<28;k++) {
+        uint3 id=asuint(int3(cell));
+        uint bits=MixBits((id.x*73856093u ^ id.y*19349663u ^ id.z*83492791u) + (fine?127u:4873u) + (snow?3889u:0u));
+        [branch] if(RandomUnit(bits)<amount) {
+            float3 j=float3(RandomUnit(bits+1u),RandomUnit(bits+2u),RandomUnit(bits+3u));
+            float3 delta=(cell-origin+.24+.52*j)*spacing;
+            float t=dot(delta,ray);
+            float3 local=delta-t*ray;
+            float along=dot(local,motion);
+            float3 crossTrack=local-along*motion;
+            float r=(snow?(fine?.0022:.0043):(fine?.00062:.00132))*(.63+.77*RandomUnit(bits+4u));
+            float sigma2=.36*(r*r+aperture*aperture)+pow(.59*max(0.,t)/Lens.w,2.);
+            float inner=sqrt(sigma2);
+            float section=max(0.,halfTrail-.42*inner);
+            float end=max(0.,abs(along)-section);
+            float power=(dot(crossTrack,crossTrack)+end*end)/sigma2;
+            float fade=smoothstep(.21,.60,t)*(1.-smoothstep(1.48,2.1,t))*step(t,farM);
+            // Two Gaussian end halves and a constant-brightness centre.
+            float density=r*r/(2.*sigma2+1.59576912*inner*section);
+            sum+=exp2(-.72135*power)*fade*density*(.67+.63*RandomUnit(bits+5u));
+        }
+        float exitT=min(nextT.x,min(nextT.y,nextT.z));
+        if(exitT*spacing>min(2.1,farM)) break;
+        float3 crossed=step(nextT,exitT);
+        nextT+=crossed*abs(inv);
+        cell+=crossed*advance;
+    }
+    return sum;
+}
+float3 RainExposure(float3 light,float3 ray,float rangeM,float3 ambient,float amount,bool snow)
+{
+    float coarse=ParticleField(ray,rangeM,amount,snow,false);
+    float fine=ParticleField(ray,rangeM,amount,snow,true);
+    float alpha=1.-exp(-(coarse+fine)*(snow?.83:.54));
+    return lerp(light,ambient*(snow?.285:.176),alpha);
+}
+// Short-take horizontal transport of the cached UE cloud illumination.
+// Shift = wind * elapsed / effective cloud height. Sky only, in cube
+// space before sensor projection. Keep the sun, ground and aircraft fixed.
+float4 CloudOffset;
+float3 DriftingSky(float4 still,float3 v)
+{
+    if(CloudOffset.w==0. || v.z<=0. || (still.a>0. && still.a<800000.)) return still.rgb;
+    float3 ray=normalize(v);
+    float w=smoothstep(.08,.22,ray.z);
+    float3 src=ray-float3(CloudOffset.xy,0.)*ray.z;
+    float nearSun=min(length(ray-SunVector.xyz),length(normalize(src)-SunVector.xyz));
+    w*=smoothstep(.035,.19,nearSun);
+    if(w<=0.) return still.rgb;
+    float3 sampleRay=lerp(ray,src,w);
+    float z=SceneCube.SampleLevel(NearestSampler,sampleRay,0).a;
+    if(z>0. && z<800000.) return still.rgb;
+    return SceneCube.SampleLevel(SceneCubeSampler,sampleRay,0).rgb;
+}
+float FieldValue(float2 xy)
+{
+    int2 cell=int2(floor(xy));
+    float2 f=frac(xy);
+    f=f*f*(3.-2.*f);
+    uint k=asuint(cell.x)*73856093u+asuint(cell.y)*19349663u;
+    return lerp(lerp(RandomUnit(k),RandomUnit(k+73856093u),f.x),
+        lerp(RandomUnit(k+19349663u),RandomUnit(k+93205756u),f.x),f.y);
+}
+float RunwayMask(float2 en,float2 origin,float2 axis,float len,float halfWidth)
+{
+    float2 a=en-origin;
+    float lateral=abs(dot(a,float2(axis.y,-axis.x)));
+    float along=dot(a,axis);
+    float clearance=min(min(along,len-along),halfWidth-lateral);
+    return smoothstep(.20,1.45,clearance);
+}
+float3 WetSurface(float3 groundLight,float3 ray,float metres)
+{
+    if(ray.z>=0. || metres<10. || metres>4400.) return groundLight;
+    float3 hit=WeatherEye.xyz+ray*metres;
+    if(hit.z< -3.2 || hit.z>.35) return groundLight;
+    float2 en=hit.xy*float2(1.,-1.);
+    float mainStrip=RunwayMask(en,float2(-1920.771591,-815.505315),float2(.90794645,.41908620),3200.3515,22.86);
+    float secondary=RunwayMask(en,float2(116.795762,-429.677249),float2(.90733438,.42040972),973.9409,15.24);
+    float crossStrip=RunwayMask(en,float2(166.1,1216.7),float2(.38805,-.92163832),1828.8,22.86);
+    float mask=max(mainStrip,max(secondary,crossStrip))*AirModel.x;
+    if(mask<=0.) return groundLight;
+    // Average the unresolved ripples at shallow incidence. Pool distribution
+    // is anchored to pavement coordinates and shared between all the cameras.
+    float2 basis=crossStrip>.5?float2(.38805,-.92163832):float2(.90794645,.41908620);
+    float2 q=float2(dot(en,basis),dot(en,float2(basis.y,-basis.x)));
+    float footprint=metres/(max(1.,Lens.w)*max(.008,-ray.z));
+    float broad=FieldValue(q*float2(.025,.16));
+    float narrow=FieldValue(q*float2(.14,1.1));
+    float pool=lerp(.5,broad,1.-smoothstep(6.,70.,footprint));
+    pool+=.33*(narrow-.5)*(1.-smoothstep(.7,9.,footprint));
+    float coverage=smoothstep(.26,.86,pool+.17*AirModel.x);
+    float fresnel=.0204+.9796*pow(saturate(1.+ray.z),5.);
+    float3 sky=ParticleLight*float3(.175,.207,.248);
+    // Use actual reflected sky colour when it is available. Do not mirror
+    // distant terrain or aircraft into the wrong ground position.
+    float3 mirror=float3(ray.xy,-ray.z);
+#if OPTICS_DIRECT
+    float z=dot(mirror,FrontAxis);
+    float2 st=.5+.5*float2(dot(mirror,RightAxis),-dot(mirror,UpAxis))/(max(.02,z)*DirectTan);
+    float4 skyPixel=DirectLight.SampleLevel(NearestSampler,saturate(st),0);
+    float limit=smoothstep(0.,.1,min(min(st.x,1.-st.x),min(st.y,1.-st.y)))*step(.02,z);
+#else
+    float4 skyPixel=SceneCube.SampleLevel(NearestSampler,mirror,0);
+    float limit=1.;
+#endif
+    if(skyPixel.a>650000. || skyPixel.a==0.)
+        sky=lerp(sky,min(skyPixel.rgb,ParticleLight*.45),.40*limit);
+    float fog=exp(-metres*(.00015+AirModel.z*.018));
+    float3 wet=lerp(groundLight*.76,sky,fresnel*(.10+.39*coverage));
+    return lerp(groundLight,wet,mask*fog);
+}
+float2 RunwayRefraction(float2 xy)
+{
+    // Approximate locally correlated air displacement near the horizon.
+    // A common angular field is advected across the sightline. The strength
+    // is an experimental sensitivity parameter, not a measured local Cn².
+    if(AirModel.y<=0. || Lens.w<1.2*Edge || SensorGate.x!=1.) return xy;
+    float3 ray=normalize(FrontAxis+(xy.x*RightAxis-xy.y*UpAxis)/Lens.w);
+    if(abs(ray.z)>.065 || ray.z<-.055) return xy;
+    float margin=min(ApertureRadius()-length(xy),SensorGate.y-abs(xy.y));
+    float envelope=smoothstep(1.,5.,margin)*(1.-smoothstep(.008,.054,abs(ray.z+.006)));
+    if(envelope<=0.) return xy;
+    float2 p=float2(dot(ray.xy,float2(.28,-.96)),ray.z)*float2(440.,820.);
+    float t=WeatherEye.w;
+    float drift=dot(Precip.zw,float2(.28,-.96));
+    p-=float2(t*(.75+drift*.29),t*1.83);
+    float2 large=float2(FieldValue(p),FieldValue(p+float2(133.,49.)))-.5;
+    float2 small=float2(FieldValue(p*2.31+t*.7),FieldValue(p*2.13-t*.44+48.))-.5;
+    float2 displacement=(large*1.55+.75*small)*float2(.55,1.);
+    return xy+clamp(displacement*(envelope*AirModel.y*1.e-6*Lens.w),-1.6,1.6);
+}

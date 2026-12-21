@@ -1,0 +1,33 @@
+// Wind moves only the cached distant sky in an independent perspective
+// camera. Keep the capture fixed at the horizon and near the sun. Compare
+// depth before interpolation so aircraft and terrain have priority.
+#if OPTICS_DIRECT
+bool PerspectiveWind(float2 uv,out float3 result)
+{
+    result=0.;
+    float2 plane=2.*DirectTan*(uv-.5);
+    float3 ray=normalize(FrontAxis+plane.x*RightAxis-plane.y*UpAxis);
+    if(ray.z<=.08 || CloudOffset.w==0.) return false;
+    float4 fixedZ=DirectLight.GatherAlpha(NearestSampler,uv);
+    if(any((fixedZ>0.)&(fixedZ<800000.))) return false;
+    float4 frontZ=DirectMobile.GatherAlpha(NearestSampler,uv);
+    if(any((frontZ>0.)&(frontZ<800000.))) return false;
+    float3 moved=ray-float3(CloudOffset.xy,0.)*ray.z;
+    float nearSun=min(length(ray-SunVector.xyz),length(normalize(moved)-SunVector.xyz));
+    float strength=smoothstep(.08,.22,ray.z)*smoothstep(.035,.19,nearSun);
+    // Approach the overscan boundary smoothly. Never fetch past the edge.
+    float z=dot(moved,FrontAxis);
+    if(z<=.02 || strength<=0.) return false;
+    float2 target=.5+.5*float2(dot(moved,RightAxis),-dot(moved,UpAxis))/(z*DirectTan);
+    float2 headroom=min(uv,1.-uv)-2./float(LayerWidth);
+    float2 motion=abs(target-uv)/max(headroom,.00001);
+    float aspect=max(motion.x,motion.y);
+    strength*=1.-smoothstep(.35,1.,aspect);
+    if(strength<=0.) return false;
+    float2 pos=lerp(uv,target,strength);
+    float4 sourceZ=DirectLight.GatherAlpha(NearestSampler,pos);
+    if(any((sourceZ>0.)&(sourceZ<800000.))) return false;
+    result=DirectLight.SampleLevel(SceneCubeSampler,pos,0).rgb;
+    return true;
+}
+#endif

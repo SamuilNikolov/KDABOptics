@@ -1,0 +1,6 @@
+newmtl Tire
+Kd 0.5 0.5 0.5
+d 1
+newmtl Hub
+Kd 0.5 0.5 0.5
+d 1

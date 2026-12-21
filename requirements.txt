@@ -1,0 +1,13 @@
+# Python 3.13 x64 on Windows. Versions from the capture workstation.
+numpy==2.1.3
+opencv-python==4.11.0.86
+pillow==11.0.0
+scipy==1.15.1
+matplotlib==3.9.2
+numba==0.61.0
+requests>=2.32.3,<3
+laspy==2.7.0
+lazrs==0.9.0
+mapbox-earcut==2.1.0
+pyproj==3.8.0
+shapely==2.2.0

@@ -1,0 +1,15 @@
+{
+ "FileVersion":3, "EngineAssociation":"5.6", "Category":"Simulation",
+ "Description":"KDAB optical integrity laboratory",
+ "Modules":[{"Name":"OpticsImaging","Type":"Runtime","LoadingPhase":"PostConfigInit"},
+            {"Name":"KDABOptics","Type":"Runtime","LoadingPhase":"Default"}],
+ "Plugins":[
+  {"Name":"CesiumForUnreal","Enabled":true},
+  {"Name":"PythonScriptPlugin","Enabled":true},
+  {"Name":"EditorScriptingUtilities","Enabled":true},
+  {"Name":"PythonAutomationTest","Enabled":true},
+  {"Name":"SunPosition","Enabled":true},
+  {"Name":"ProceduralMeshComponent","Enabled":true}
+ ]
+}
+

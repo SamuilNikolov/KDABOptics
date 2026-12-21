@@ -1,0 +1,5 @@
+{
+  "scattered":{"t":0,"coverage":0.55,"density":1,"base_m":1400,"thickness_m":1900},
+  "broken":{"t":0,"coverage":0.68,"density":1,"base_m":1400,"thickness_m":1900},
+  "dense":{"t":0,"coverage":0.9,"density":1,"base_m":1400,"thickness_m":1900}
+}

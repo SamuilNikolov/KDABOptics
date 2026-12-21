@@ -1,0 +1,71 @@
+// Supplemental, approximate point-source lighting. No claims of certification
+// or photometric calibration. LampClock is negative for the unmodified pass.
+float LampClock;
+float LightPulse(float cycle,float halfWidth)
+{
+    return 1.-smoothstep(.48*halfWidth,halfWidth,abs(frac(cycle+.5)-.5));
+}
+float3 AircraftLamps(float3 ray,float theta,float staticM,float mobileM)
+{
+    float3 sum=0.;
+    [loop] for(uint i=0;i<CasterCount;i++) {
+        float3 centre=ShadowOrigin[i].xyz-WeatherEye.xyz;
+        float len=ShadowForward[i].w, span=ShadowRight[i].w;
+        float along=dot(centre,ray);
+        if(along<4. || along>min(6200.,staticM+len)) continue;
+        float3 miss=centre-along*ray;
+        float bound=.79*max(span,len)+along*5./max(1.,Lens.w);
+        if(dot(miss,miss)>bound*bound) continue;
+        float3 f=ShadowForward[i].xyz;
+        float3 r=ShadowRight[i].xyz;
+        float3 u=cross(f,r);
+        float3 base=centre-ShadowOrigin[i].w*u;
+        float cycle=LampClock*(.94+.002*len)+frac(len*.217);
+        float flash=LightPulse(cycle,.045);
+        if(len>36. && len<40.) flash+=LightPulse(cycle-.128,.038);
+        float beacon=LightPulse(cycle-.47,.093);
+        // Radial and tangential local pixel density. Equivalently, area
+        // per solid angle is their product on the ideal undistorted sensor.
+        float c=max(.08,cos(theta));
+        float h=max(.08,cos(theta*.5));
+        float focal=Lens.w;
+        if(SensorGate.x==1.) focal/=c*sqrt(c);
+        else if(SensorGate.x==3.) focal/=h*h;
+        else if(SensorGate.x==0.) focal*=sqrt(max(.001,theta)/max(.001,sin(theta)));
+        [loop] for(uint k=0;k<5;k++) {
+            float3 mount=LightAnchor(len,k);
+            if(mount.z==0.) continue;
+            float3 toLamp=base+f*mount.x+r*mount.y+u*mount.z;
+            float d=dot(ray,toLamp);
+            if(d<=.5 || d>staticM+.02 || d>mobileM+min(.5,.12+.00014*d)) continue;
+            float3 perpendicular=toLamp-ray*d;
+            float pitch=d/max(.01,focal);
+            float radius=k<2?.032:(k<4?(len>20.?.082:.048):.046);
+            float sigma2=.32*pitch*pitch+.25*radius*radius;
+            float q=dot(perpendicular,perpendicular)/sigma2;
+            if(q>24.) continue;
+            float3 view=-normalize(toLamp);
+            float cosF=dot(view,f),cosU=dot(view,u),cosR=dot(view,r);
+            float3 power=0.;
+            if(k<2) {
+                float s=k==0?cosR:-cosR;
+                float sector=smoothstep(-.04,.025,s)*smoothstep(-.42,-.28,cosF);
+                float3 nav=k==0?float3(.018,1.,.095):float3(1.,.011,.004);
+                power=nav*sector*49.*exp(-5.*cosU*cosU);
+                power+=float3(.92,.96,1.)*flash*1330.*smoothstep(-.22,.01,s)*exp(-2.8*cosU*cosU);
+            } else if(k<4) {
+                // Broad spill around a narrow forward lobe aimed slightly down.
+                float vertical=cosU+.052;
+                float off=cosR*cosR+.86*vertical*vertical;
+                float lobe=exp(-94.*off)+.012*exp(-16.*off);
+                power=float3(1.,.926,.791)*(len>20.?59000.:19700.)*lobe*step(.65,cosF);
+            } else {
+                power=float3(1.,.016,.004)*beacon*790.*smoothstep(-.23,.01,cosU);
+            }
+            // I [cd] / projected Gaussian area [m²] -> added apparent luminance.
+            float trans=exp(-d*(.00021+.043*AirModel.z));
+            sum+=power*exp(-.5*q)*(trans/(6.2831853*sigma2));
+        }
+    }
+    return sum;
+}

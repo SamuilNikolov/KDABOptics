@@ -1,0 +1,171 @@
+{
+  "name": "MicaPlex west • virtual v1",
+  "mount_lon_lat": [
+    -81.04348,
+    29.18364
+  ],
+  "roof_msl_m": 22.38,
+  "mast_m": 1.5,
+  "datum_note": "2018 Volusia USGS EPT, median of 598 class-6 returns in 3 m. Assume local orthometric metres. Unsurveyed mast.",
+  "heading_deg": 258.128,
+  "face_px": 1536,
+  "face_fov": 92,
+  "cameras": [
+    {
+      "id": "cam0",
+      "yaw": 0,
+      "pitch": 12,
+      "roll": 0,
+      "offset_fru_m": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "fov": 190,
+      "principal_px": [
+        1023.5,
+        1023.5
+      ],
+      "k": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cam1",
+      "yaw": 60,
+      "pitch": 12,
+      "roll": 0,
+      "offset_fru_m": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "fov": 190,
+      "principal_px": [
+        1023.5,
+        1023.5
+      ],
+      "k": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cam2",
+      "yaw": 120,
+      "pitch": 12,
+      "roll": 0,
+      "offset_fru_m": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "fov": 190,
+      "principal_px": [
+        1023.5,
+        1023.5
+      ],
+      "k": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cam3",
+      "yaw": 180,
+      "pitch": 12,
+      "roll": 0,
+      "offset_fru_m": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "fov": 190,
+      "principal_px": [
+        1023.5,
+        1023.5
+      ],
+      "k": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cam4",
+      "yaw": 240,
+      "pitch": 12,
+      "roll": 0,
+      "offset_fru_m": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "fov": 190,
+      "principal_px": [
+        1023.5,
+        1023.5
+      ],
+      "k": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "cam5",
+      "yaw": 300,
+      "pitch": 12,
+      "roll": 0,
+      "offset_fru_m": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        2048,
+        2048
+      ],
+      "fov": 190,
+      "principal_px": [
+        1023.5,
+        1023.5
+      ],
+      "k": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

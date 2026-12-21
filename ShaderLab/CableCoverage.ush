@@ -1,0 +1,58 @@
+// Evaluate the same two measured spans at the receiving sensor's angular scale.
+// All geometry below uses local east/north/up in metres. The silhouette of a
+// cylinder is a strip orthogonal to the projected tangent in the ray plane.
+float StrandAppearance(float3 origin, float3 dir, float maxM, bool second,
+                       float2 delta, float3 radialDir, float2 pitch)
+{
+    float2 plane=second?float2(-.53,1.):float2(1.,.031);
+    float rate=dot(plane,dir.xy);
+    if(abs(rate)<.0001) return 0.;
+    float t=((second?43.:118.)+delta.x-dot(plane,origin.xy))/rate;
+    if(t<=.1 || t>maxM) return 0.;
+    float3 pt=origin+t*dir;
+    float sampleAt=.5*(second?pt.x+56.:pt.y+246.);
+    int last=second?94:189;
+    if(sampleAt<0 || sampleAt>float(last)) return 0.;
+    int j=min(int(sampleAt),last-1);
+    float f=sampleAt-float(j);
+    j+=second?190:0;
+    float za=LineElevation[j];
+    float zb=LineElevation[j+1];
+    float dz=pt.z-(lerp(za,zb,f)+delta.y);
+    if(abs(dz)>4.) return 0.;
+    float3 tangent=float3(second?float2(1.,.53):float2(-.031,1.),.5*(zb-za));
+    float3 n=normalize(cross(dir,tangent));
+    float offset=abs(dz*n.z);
+    float radialCos=dot(n,radialDir);
+    float width=t*sqrt(lerp(pitch.y*pitch.y,pitch.x*pitch.x,saturate(radialCos*radialCos)));
+    width=max(width,.0001);
+    // Area of the strip in a box-filtered pixel along its normal. The camera
+    // point spread function and sensor response are applied after coverage.
+    float a=saturate((.017-offset)/width+.5)-saturate((-.017-offset)/width+.5);
+    return a*exp(-t*(.00018+.018*AirModel.z));
+}
+float3 ResolveStrands(float3 light,float3 ray,float theta,float radius,float farM)
+{
+    float3 axes=float3(1.,-1.,1.);
+    float3 origin=WeatherEye.xyz*axes-float3(LineReference,0.);
+    if((origin.z>14.5 && ray.z>.01) || (origin.z>2. && ray.z<-.9)) return light;
+    float3 dir=ray*axes;
+    float st=sin(theta),ct=cos(theta);
+    float3 radialDir=(ct*ray-FrontAxis)*axes/max(st,1.e-6);
+    float d=1.;
+    if(SensorGate.x==1.) d=ct*ct;
+    else if(SensorGate.x==2.) d=rcp(max(.2,cos(.5*theta)));
+    else if(SensorGate.x==3.) d=.5*(1.+ct);
+    else {
+        float q=theta*theta;
+        d=rcp(max(.1,1.+q*(3.*Radial.x+q*(5.*Radial.y+q*(7.*Radial.z+9.*q*Radial.w)))));
+    }
+    float2 pitch=float2(d/Lens.w,radius>.001?st/max(.001,radius):1./Lens.w);
+    float transmission=1.;
+    [loop] for(int strand=0;strand<8;strand++) {
+        int idx=strand%4;
+        float2 shift=idx==0?float2(0.,0.):idx==1?float2(-.75,-.91):idx==2?float2(.75,-.91):float2(-.12,-3.9);
+        transmission*=1.-StrandAppearance(origin,dir,farM,strand>=4,shift,radialDir,pitch);
+    }
+    return lerp(ParticleLight*float3(.0021,.0022,.00225),light,transmission);
+}

@@ -1,0 +1,10 @@
+{
+  "display_aircraft": "Diamond DA52 prototype",
+  "source_aircraft": "FlightGear Diamond DA62 (the DA52 was renamed DA62)",
+  "source_url": "https://mirrors.ibiblio.org/flightgear/ftp/Aircraft-trunk/DA62.zip",
+  "source_archive": "SourceAssets/FlightGear/DA62.zip",
+  "source_geometry": "SourceAssets/FlightGear/DA52_Prototype/Models/da62.ac",
+  "license_notice": "SourceAssets/FlightGear/DA52_Prototype/DA62-set.xml (Benedikt Wolf, GPL v2 or later)",
+  "adaptation": "Exterior mesh converted to Unreal coordinates with positive axis-map determinant and scaled to 9.20 m length, 14.60 m span, 2.82 m height.",
+  "limitation": "A DA62 FlightGear visual airframe, not a surveyed mesh of the 2012 DA52 prototype."
+}

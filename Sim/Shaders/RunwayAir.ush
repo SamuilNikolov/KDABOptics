@@ -1,0 +1,299 @@
+// Optical experiments. x is wet coverage, y is refraction in microradians.
+// Only the locally modeled pavement receives wet highlights. Angles and
+// coordinates for the three strips use the same frame as the local tiles.
+float4 AirModel;
+float ParticleMS;
+// Two shared wind fields, each with its own settling speed and size range.
+// Integrate a soft defocused disc along a finite exposure, conserving
+// approximate projected energy as the blur radius and streak length grow.
+float ParticleField(float3 ray,float farM,float amount,bool snow,bool fine)
+{
+    float spacing=snow?(fine?.247:.319):(fine?.146:.21);
+    float fall=snow?(fine?.82:1.68):(fine?4.9:8.04);
+    float3 velocity=float3(Precip.zw*(fine?1.:.82),-fall);
+    float3 origin=(WeatherEye.xyz-velocity*WeatherEye.w)/spacing;
+    float3 dir=sign(ray)*max(abs(ray),1.e-6)+float3(ray==0)*1.e-6;
+    float3 inv=1./dir;
+    float3 advance=sign(dir);
+    float3 cell=floor(origin);
+    float3 nextT=(cell+step(0,dir)-origin)*inv;
+    float3 tangent=velocity-ray*dot(velocity,ray);
+    float speed=length(tangent);
+    float3 motion=tangent/max(speed,.0001);
+    float halfTrail=min(.0005*ParticleMS*speed,.155*spacing);
+    float aperture=min(.012,.0064*Lens.w/(11.2*float(Edge)));
+    float sum=0.;
+    [loop] for(int k=0;k<28;k++) {
+        uint3 id=asuint(int3(cell));
+        uint bits=MixBits((id.x*73856093u ^ id.y*19349663u ^ id.z*83492791u) + (fine?127u:4873u) + (snow?3889u:0u));
+        [branch] if(RandomUnit(bits)<amount) {
+            float3 j=float3(RandomUnit(bits+1u),RandomUnit(bits+2u),RandomUnit(bits+3u));
+            float3 delta=(cell-origin+.24+.52*j)*spacing;
+            float t=dot(delta,ray);
+            float3 local=delta-t*ray;
+            float along=dot(local,motion);
+            float3 crossTrack=local-along*motion;
+            float r=(snow?(fine?.0022:.0043):(fine?.00062:.00132))*(.63+.77*RandomUnit(bits+4u));
+            float sigma2=.36*(r*r+aperture*aperture)+pow(.59*max(0.,t)/Lens.w,2.);
+            float inner=sqrt(sigma2);
+            float section=max(0.,halfTrail-.42*inner);
+            float end=max(0.,abs(along)-section);
+            float power=(dot(crossTrack,crossTrack)+end*end)/sigma2;
+            float fade=smoothstep(.21,.60,t)*(1.-smoothstep(1.48,2.1,t))*step(t,farM);
+            // Two Gaussian end halves and a constant-brightness centre.
+            float density=r*r/(2.*sigma2+1.59576912*inner*section);
+            sum+=exp2(-.72135*power)*fade*density*(.67+.63*RandomUnit(bits+5u));
+        }
+        float exitT=min(nextT.x,min(nextT.y,nextT.z));
+        if(exitT*spacing>min(2.1,farM)) break;
+        float3 crossed=step(nextT,exitT);
+        nextT+=crossed*abs(inv);
+        cell+=crossed*advance;
+    }
+    return sum;
+}
+float3 RainExposure(float3 light,float3 ray,float rangeM,float3 ambient,float amount,bool snow)
+{
+    float coarse=ParticleField(ray,rangeM,amount,snow,false);
+    float fine=ParticleField(ray,rangeM,amount,snow,true);
+    float alpha=1.-exp(-(coarse+fine)*(snow?.83:.54));
+    return lerp(light,ambient*(snow?.285:.176),alpha);
+}
+// Short-take horizontal transport of the cached UE cloud illumination.
+// Shift = wind * elapsed / effective cloud height. Sky only, in cube
+// space before sensor projection. Keep the sun, ground and aircraft fixed.
+float4 CloudOffset;
+float3 DriftingSky(float4 still,float3 v)
+{
+    if(CloudOffset.w==0. || v.z<=0. || (still.a>0. && still.a<800000.)) return still.rgb;
+    float3 ray=normalize(v);
+    float w=smoothstep(.08,.22,ray.z);
+    float3 src=ray-float3(CloudOffset.xy,0.)*ray.z;
+    float nearSun=min(length(ray-SunVector.xyz),length(normalize(src)-SunVector.xyz));
+    w*=smoothstep(.035,.19,nearSun);
+    if(w<=0.) return still.rgb;
+    float3 sampleRay=lerp(ray,src,w);
+    float z=SceneCube.SampleLevel(NearestSampler,sampleRay,0).a;
+    if(z>0. && z<800000.) return still.rgb;
+    return SceneCube.SampleLevel(SceneCubeSampler,sampleRay,0).rgb;
+}
+float FieldValue(float2 xy)
+{
+    int2 cell=int2(floor(xy));
+    float2 f=frac(xy);
+    f=f*f*(3.-2.*f);
+    uint k=asuint(cell.x)*73856093u+asuint(cell.y)*19349663u;
+    return lerp(lerp(RandomUnit(k),RandomUnit(k+73856093u),f.x),
+        lerp(RandomUnit(k+19349663u),RandomUnit(k+93205756u),f.x),f.y);
+}
+float RunwayMask(float2 en,float2 origin,float2 axis,float len,float halfWidth)
+{
+    float2 a=en-origin;
+    float lateral=abs(dot(a,float2(axis.y,-axis.x)));
+    float along=dot(a,axis);
+    float clearance=min(min(along,len-along),halfWidth-lateral);
+    return smoothstep(.20,1.45,clearance);
+}
+float3 WetSurface(float3 groundLight,float3 ray,float metres)
+{
+    if(ray.z>=0. || metres<10. || metres>4400.) return groundLight;
+    float3 hit=WeatherEye.xyz+ray*metres;
+    if(hit.z< -3.2 || hit.z>.35) return groundLight;
+    float2 en=hit.xy*float2(1.,-1.);
+    float mainStrip=RunwayMask(en,float2(-1920.771591,-815.505315),float2(.90794645,.41908620),3200.3515,22.86);
+    float secondary=RunwayMask(en,float2(116.795762,-429.677249),float2(.90733438,.42040972),973.9409,15.24);
+    float crossStrip=RunwayMask(en,float2(166.1,1216.7),float2(.38805,-.92163832),1828.8,22.86);
+    float mask=max(mainStrip,max(secondary,crossStrip))*AirModel.x;
+    if(mask<=0.) return groundLight;
+    // Average the unresolved ripples at shallow incidence. Pool distribution
+    // is anchored to pavement coordinates and shared between all the cameras.
+    float2 basis=crossStrip>.5?float2(.38805,-.92163832):float2(.90794645,.41908620);
+    float2 q=float2(dot(en,basis),dot(en,float2(basis.y,-basis.x)));
+    float footprint=metres/(max(1.,Lens.w)*max(.008,-ray.z));
+    float broad=FieldValue(q*float2(.025,.16));
+    float narrow=FieldValue(q*float2(.14,1.1));
+    float pool=lerp(.5,broad,1.-smoothstep(6.,70.,footprint));
+    pool+=.33*(narrow-.5)*(1.-smoothstep(.7,9.,footprint));
+    float coverage=smoothstep(.26,.86,pool+.17*AirModel.x);
+    float fresnel=.0204+.9796*pow(saturate(1.+ray.z),5.);
+    float3 sky=ParticleLight*float3(.175,.207,.248);
+    // Use actual reflected sky colour when it is available. Do not mirror
+    // distant terrain or aircraft into the wrong ground position.
+    float3 mirror=float3(ray.xy,-ray.z);
+#if OPTICS_DIRECT
+    float z=dot(mirror,FrontAxis);
+    float2 st=.5+.5*float2(dot(mirror,RightAxis),-dot(mirror,UpAxis))/(max(.02,z)*DirectTan);
+    float4 skyPixel=DirectLight.SampleLevel(NearestSampler,saturate(st),0);
+    float limit=smoothstep(0.,.1,min(min(st.x,1.-st.x),min(st.y,1.-st.y)))*step(.02,z);
+#else
+    float4 skyPixel=SceneCube.SampleLevel(NearestSampler,mirror,0);
+    float limit=1.;
+#endif
+    if(skyPixel.a>650000. || skyPixel.a==0.)
+        sky=lerp(sky,min(skyPixel.rgb,ParticleLight*.45),.40*limit);
+    float fog=exp(-metres*(.00015+AirModel.z*.018));
+    float3 wet=lerp(groundLight*.76,sky,fresnel*(.10+.39*coverage));
+    return lerp(groundLight,wet,mask*fog);
+}
+float2 RunwayRefraction(float2 xy)
+{
+    // Approximate locally correlated air displacement near the horizon.
+    // A common angular field is advected across the sightline. The strength
+    // is an experimental sensitivity parameter, not a measured local Cn².
+    if(AirModel.y<=0. || Lens.w<1.2*Edge || SensorGate.x!=1.) return xy;
+    float3 ray=normalize(FrontAxis+(xy.x*RightAxis-xy.y*UpAxis)/Lens.w);
+    if(abs(ray.z)>.065 || ray.z<-.055) return xy;
+    float margin=min(ApertureRadius()-length(xy),SensorGate.y-abs(xy.y));
+    float envelope=smoothstep(1.,5.,margin)*(1.-smoothstep(.008,.054,abs(ray.z+.006)));
+    if(envelope<=0.) return xy;
+    float2 p=float2(dot(ray.xy,float2(.28,-.96)),ray.z)*float2(440.,820.);
+    float t=WeatherEye.w;
+    float drift=dot(Precip.zw,float2(.28,-.96));
+    p-=float2(t*(.75+drift*.29),t*1.83);
+    float2 large=float2(FieldValue(p),FieldValue(p+float2(133.,49.)))-.5;
+    float2 small=float2(FieldValue(p*2.31+t*.7),FieldValue(p*2.13-t*.44+48.))-.5;
+    float2 displacement=(large*1.55+.75*small)*float2(.55,1.);
+    return xy+clamp(displacement*(envelope*AirModel.y*1.e-6*Lens.w),-1.6,1.6);
+}
+
+// Generated by cable_lab.py. Heights in the local ENU frame.
+static const float LineElevation[285]={
+12.948892,12.932378,12.887504,12.821913,12.732162,12.624842,12.517434,12.421069,
+12.339331,12.269453,12.201385,12.131898,12.075261,12.025797,11.982572,11.950762,
+11.926105,11.899967,11.848715,11.736522,11.560271,11.375913,11.202963,11.028008,
+10.867862,10.713367,10.555588,10.411487,10.282423,10.164382,10.054862,9.946507,
+9.842606,9.743444,9.656642,9.582234,9.509645,9.441689,9.384251,9.336388,
+9.292370,9.260126,9.245924,9.240633,9.229528,9.206779,9.178187,9.139919,
+9.089051,9.044319,9.014347,8.988288,8.962758,8.943236,8.932615,8.930035,
+8.934055,8.943336,8.957913,8.984929,9.025374,9.075409,9.134699,9.195254,
+9.251753,9.318052,9.390957,9.467247,9.555583,9.667706,9.795931,9.924086,
+10.047387,10.172690,10.299645,10.429227,10.563377,10.662374,10.703282,10.704165,
+10.688263,10.674080,10.670053,10.672644,10.675369,10.674016,10.663524,10.640854,
+10.607589,10.564425,10.525441,10.494191,10.463346,10.439172,10.425485,10.418760,
+10.419740,10.431600,10.452890,10.478273,10.509127,10.547874,10.591773,10.638691,
+10.693535,10.758855,10.832392,10.908264,10.972662,11.040269,11.120426,11.193270,
+11.251628,11.311096,11.379587,11.440309,11.478607,11.478793,11.441679,11.387658,
+11.334292,11.287221,11.235779,11.182781,11.141036,11.115247,11.098682,11.087612,
+11.076716,11.066285,11.065250,11.074010,11.086617,11.104586,11.128579,11.161464,
+11.211286,11.268203,11.311935,11.341467,11.353110,11.333817,11.280135,11.217000,
+11.163687,11.117670,11.079241,11.054612,11.044072,11.044914,11.054036,11.070614,
+11.096933,11.125740,11.154785,11.192355,11.247194,11.320314,11.400344,11.486644,
+11.582936,11.687633,11.794925,11.911477,12.037947,12.134103,12.165573,12.131285,
+12.021220,11.841070,11.641561,11.453404,11.268905,11.087355,10.924022,10.778785,
+10.648685,10.532495,10.423846,10.316549,10.208092,10.113630,10.037921,9.969398,
+9.905540,9.851651,9.807595,9.776810,9.759095,9.752502,8.213336,8.278358,
+8.424574,8.557218,8.633596,8.703616,8.889943,9.201703,9.468900,9.681797,
+9.871122,9.947909,9.897945,9.791869,9.704018,9.648111,9.607601,9.558662,
+9.489723,9.429964,9.390683,9.352246,9.307384,9.256466,9.212370,9.192899,
+9.196096,9.223488,9.286067,9.364100,9.399994,9.377641,9.318235,9.261274,
+9.220507,9.199682,9.193003,9.191505,9.192657,9.199949,9.214920,9.237904,
+9.277783,9.331767,9.385402,9.444488,9.513227,9.608002,9.714704,9.809908,
+9.887223,9.934409,9.920861,9.830517,9.692570,9.556802,9.437284,9.328987,
+9.232411,9.137996,9.046753,8.969389,8.900610,8.838360,8.793278,8.762659,
+8.738201,8.713484,8.691245,8.673775,8.665470,8.665183,8.676136,8.707803,
+8.754762,8.798999,8.840799,8.886803,8.948495,9.019363,9.090123,9.171436,
+9.325977,9.744547,10.369653,10.679621,10.519990,10.145130,9.946938,9.983445,
+9.898448,9.036058,7.513054,6.580078,6.371902
+};
+static const float2 LineReference=float2(1416.4082715,413.6379012);
+
+// Evaluate the same two measured spans at the receiving sensor's angular scale.
+// All geometry below uses local east/north/up in metres. The silhouette of a
+// cylinder is a strip orthogonal to the projected tangent in the ray plane.
+float StrandAppearance(float3 origin, float3 dir, float maxM, bool second,
+                       float2 delta, float3 radialDir, float2 pitch)
+{
+    float2 plane=second?float2(-.53,1.):float2(1.,.031);
+    float rate=dot(plane,dir.xy);
+    if(abs(rate)<.0001) return 0.;
+    float t=((second?43.:118.)+delta.x-dot(plane,origin.xy))/rate;
+    if(t<=.1 || t>maxM) return 0.;
+    float3 pt=origin+t*dir;
+    float sampleAt=.5*(second?pt.x+56.:pt.y+246.);
+    int last=second?94:189;
+    if(sampleAt<0 || sampleAt>float(last)) return 0.;
+    int j=min(int(sampleAt),last-1);
+    float f=sampleAt-float(j);
+    j+=second?190:0;
+    float za=LineElevation[j];
+    float zb=LineElevation[j+1];
+    float dz=pt.z-(lerp(za,zb,f)+delta.y);
+    if(abs(dz)>4.) return 0.;
+    float3 tangent=float3(second?float2(1.,.53):float2(-.031,1.),.5*(zb-za));
+    float3 n=normalize(cross(dir,tangent));
+    float offset=abs(dz*n.z);
+    float radialCos=dot(n,radialDir);
+    float width=t*sqrt(lerp(pitch.y*pitch.y,pitch.x*pitch.x,saturate(radialCos*radialCos)));
+    width=max(width,.0001);
+    // Area of the strip in a box-filtered pixel along its normal. The camera
+    // point spread function and sensor response are applied after coverage.
+    float a=saturate((.017-offset)/width+.5)-saturate((-.017-offset)/width+.5);
+    return a*exp(-t*(.00018+.018*AirModel.z));
+}
+float3 ResolveStrands(float3 light,float3 ray,float theta,float radius,float farM)
+{
+    float3 axes=float3(1.,-1.,1.);
+    float3 origin=WeatherEye.xyz*axes-float3(LineReference,0.);
+    if((origin.z>14.5 && ray.z>.01) || (origin.z>2. && ray.z<-.9)) return light;
+    float3 dir=ray*axes;
+    float st=sin(theta),ct=cos(theta);
+    float3 radialDir=(ct*ray-FrontAxis)*axes/max(st,1.e-6);
+    float d=1.;
+    if(SensorGate.x==1.) d=ct*ct;
+    else if(SensorGate.x==2.) d=rcp(max(.2,cos(.5*theta)));
+    else if(SensorGate.x==3.) d=.5*(1.+ct);
+    else {
+        float q=theta*theta;
+        d=rcp(max(.1,1.+q*(3.*Radial.x+q*(5.*Radial.y+q*(7.*Radial.z+9.*q*Radial.w)))));
+    }
+    float2 pitch=float2(d/Lens.w,radius>.001?st/max(.001,radius):1./Lens.w);
+    float transmission=1.;
+    [loop] for(int strand=0;strand<8;strand++) {
+        int idx=strand%4;
+        float2 shift=idx==0?float2(0.,0.):idx==1?float2(-.75,-.91):idx==2?float2(.75,-.91):float2(-.12,-3.9);
+        transmission*=1.-StrandAppearance(origin,dir,farM,strand>=4,shift,radialDir,pitch);
+    }
+    return lerp(ParticleLight*float3(.0021,.0022,.00225),light,transmission);
+}
+
+// Experimental distant fleet cache. Only the mobile geometry is reprojected.
+// Static color and depth always come from the actual eye. A CPU guard requires
+// disjoint aircraft cones and a maximum shift below 0.48 cube texel per axis.
+float4 EyeDeltaCM;
+float3 FleetParallax(float3 ray)
+{
+    float3 a=abs(ray);
+    float major=max(a.x,max(a.y,a.z));
+    float3 n=ray/major;
+    float3 u=major==a.x?float3(0,1,0):float3(1,0,0);
+    float3 v=major==a.z?float3(0,1,0):float3(0,0,1);
+    float3 face=n-u*dot(n,u)-v*dot(n,v);
+    float2 st=float2(dot(n,u),dot(n,v));
+    float2 center=.5*(st+1.)*LayerWidth-.5;
+    float2 residual=round(center)-center;
+    float3 background=SceneCube.SampleLevel(SceneCubeSampler,ray,0).rgb;
+    float coverage=0.;
+    float3 integrated=0.;
+    [unroll] for(int i=0;i<9;++i) {
+        float2 d=residual+float2(i%3-1,i/3-1);
+        float3 tap=n+(u*d.x+v*d.y)*(2./LayerWidth);
+        float4 cell=MovingCube.SampleLevel(NearestSampler,tap,0);
+        [branch] if(cell.a>0. && cell.a<8000000.) {
+            float3 pointCM=tap*(cell.a/max(abs(tap.x),max(abs(tap.y),abs(tap.z))))-EyeDeltaCM.xyz;
+            float planeCM=dot(pointCM,face);
+            if(planeCM<=1.) continue;
+            float3 local=pointCM/planeCM;
+            float2 q=.5*LayerWidth*(float2(dot(local,u),dot(local,v))-st);
+            float2 w=saturate(1.-abs(q));
+            float weight=w.x*w.y;
+            if(weight>0.) {
+                float surface=SceneCube.SampleLevel(NearestSampler,local,0).a;
+                if(max(abs(pointCM.x),max(abs(pointCM.y),abs(pointCM.z)))<surface) {
+                    integrated+=weight*cell.rgb;
+                    coverage+=weight;
+                }
+            }
+        }
+    }
+    return integrated/max(1.,coverage)+background*saturate(1.-coverage);
+}

@@ -1,0 +1,94 @@
+{
+  "DA42VI_Proxy": {
+    "parts": [
+      "Models\\da42.ac"
+    ],
+    "source_bounds_m": {
+      "min": [
+        -4.27517509,
+        -6.65646982,
+        -1.23106003
+      ],
+      "max": [
+        4.27051973,
+        6.65646982,
+        1.23025
+      ]
+    },
+    "source_extents_m": [
+      8.545694820000001,
+      13.31293964,
+      2.46131003
+    ],
+    "target_extents_m": [
+      8.56,
+      13.55,
+      2.49
+    ],
+    "scale_xyz": [
+      1.0016739633583123,
+      1.0178067629246759,
+      1.011656382028395
+    ],
+    "vertices": 13910,
+    "faces": 14073,
+    "materials": [
+      "Glass",
+      "Paint",
+      "Texture_22a52d1203",
+      "Texture_25e86744d4"
+    ],
+    "obj": "DA42VI_Proxy.obj",
+    "axis_map_determinant": 1
+  },
+  "B737_900ER": {
+    "parts": [
+      "Models\\737-900.ac",
+      "Models\\LWing.ac",
+      "Models\\nosegear.ac",
+      "Models\\RWing.ac",
+      "Models\\VertStab.ac",
+      "Models\\HorzStab.ac",
+      "Models\\winglet2.ac"
+    ],
+    "source_bounds_m": {
+      "min": [
+        -20.8243008,
+        -18.0132999,
+        -3.06889009
+      ],
+      "max": [
+        21.160700600000002,
+        17.8535004,
+        9.91810989
+      ]
+    },
+    "source_extents_m": [
+      41.9850014,
+      35.8668003,
+      12.98699998
+    ],
+    "target_extents_m": [
+      42.1,
+      35.8,
+      12.5
+    ],
+    "scale_xyz": [
+      1.002739040042047,
+      0.9981375450432917,
+      0.9625009639832155
+    ],
+    "vertices": 23551,
+    "faces": 31978,
+    "materials": [
+      "Glass",
+      "Paint",
+      "Texture_6b2e988e9f",
+      "Texture_8201c4f0f2",
+      "Texture_89262cede3",
+      "Texture_92ab5aad99"
+    ],
+    "obj": "B737_900ER.obj",
+    "axis_map_determinant": 1
+  }
+}
