@@ -8,6 +8,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Watch without installing Unreal
 
+**Short downloads** · [Runway film, 12.7 MB](https://github.com/SamuilNikolov/KDABOptics/releases/download/v1.0.0/Rooftop.mp4) · [Lens grid, 2 MB](https://github.com/SamuilNikolov/KDABOptics/releases/download/v1.0.0/LensGrid.mp4) · [Scene comparison, 27.4 MB](https://github.com/SamuilNikolov/KDABOptics/releases/download/v1.0.0/RoofPair.mp4)
+
 Download **KDAB-Review.zip** from the [private release](https://github.com/SamuilNikolov/KDABOptics/releases/tag/v1.0.0). Extract the entire archive into a short path such as `C:\KDABReview`. Open `Results\Overnight\Review\index.html` locally. No engine, API key or tile streaming is required for playback.
 
 | Start with | What to look for |
@@ -23,7 +25,7 @@ The main archive contains the full MP4 gallery, original live MP4 takes, camera 
 
 ## Run the simulation
 
-The tested environment uses Windows x64, Unreal Engine **5.6**, Cesium for Unreal **2.18.0**, Python **3.13** and DX12. Follow [the setup guide](docs/SETUP.md) for compiler requirements, the local build and private ion configuration. These commands run from the repository root after setup. Close each viewer with **Esc** before opening another.
+The tested environment uses Windows x64, Unreal Engine **5.6.1**, Cesium for Unreal **2.18.0**, Python **3.13** and DX12. Follow [the setup guide](docs/SETUP.md) for compiler requirements, the local build and private ion configuration. These commands run from the repository root after setup. Close each viewer with **Esc** before opening another.
 
 ```powershell
 # Validate a lens setup without launching Unreal or streaming tiles
@@ -63,6 +65,7 @@ No paired recording from the physical rooftop was available. The imagery has **n
 | [Data](Data) · [SourceAssets](SourceAssets) | Georeference, rig, aircraft geometry, source notices, articulation and flight circuits |
 | [Runtime guide](docs/RUNTIME.md) | Capture pipeline, coordinate conventions, HTTP and UDP controls, frame alignment |
 | [Measurement tables](docs/metrics) | Native camera parameters, per-pass timings, geometry checks and recording inventories |
+| [Repeat a recording](docs/RUNTIME.md#repeat-a-recorded-configuration) | Inspect the 13 saved configurations offline or record an individual pass |
 | [Research reference](REFERENCE.md) | Earlier experiments, optional analysis tools and detailed API notes. Some paths refer to historical local outputs. |
 | [Setup and verification](docs/SETUP.md) | Fresh checkout, checks, troubleshooting and recording archives |
 

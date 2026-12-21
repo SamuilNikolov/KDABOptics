@@ -57,10 +57,12 @@ Projection IDs 0 through 3 select equidistant, rectilinear, equisolid and stereo
 
 ## Repeat a recorded configuration
 
-The 2026 overnight scheduler contains a fixed end time. Use its saved plan to inspect or repeat an individual take instead of starting that scheduler. For example, this prints the first showcase configuration without launching anything.
+The original overnight schedule has ended. [reproduce.py](../reproduce.py) reads the [saved arguments](metrics/capture_presets.json) of the 13 recordings in the camera table. The first two commands only inspect settings. The third records a new take using your configured ion account. Close the viewer and other simulators first.
 
 ```powershell
-python -c "from night_line import plans; print(plans()['showcase'][0])"
+python reproduce.py
+python reproduce.py R5_array5
+python reproduce.py M6_roof_B739 --record my_departure_01
 ```
 
-For a live repeat, supply a new tag and the printed option string to `python overnight.py <new_tag> --seconds 900 <options>`. Check the options with `python overnight.py --help` first. Allow for tile access, write space and changes in streaming data. Preserve the original reference files. The workstation measurements include recording and use a warmed scene.
+Choose a unique tag for each new recording. The example writes under `Results/Overnight/my_departure_01`. Each archived configuration has a 900-second runtime budget including warmup. Scene readiness, available storage, streaming data and hardware affect results. Reproducing parameters cannot guarantee identical pixels or throughput. The scheduled entry point retains the original deadline.

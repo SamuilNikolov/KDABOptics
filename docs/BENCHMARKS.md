@@ -4,6 +4,8 @@ The [camera records](metrics/camera_records.json) describe 43 simulated camera c
 
 Live capture rates include rendering, sensor processing, transfer and recording on this PC after tile loading. Each test ran at normal simulation speed. A six-camera update delivers all six sensors together. Measurements exclude monitor refresh.
 
+The final capture log identified Unreal Engine 5.6.1, a Direct3D 12 SM5 renderer on an NVIDIA GeForce RTX 4060 Laptop GPU, an Intel Core i5-13450HX CPU and about 16 GB of system memory on Windows 11. The studio presets and recorded benchmark settings can differ. Use the [recording arguments](metrics/capture_presets.json) to compare matching runs.
+
 The 30 fps videos reuse the latest complete frame when necessary. Age measures time from capture to receipt. The 95th percentile shows the age at or below which 95% of samples arrived. Each setting used one pass unless noted.
 
 ## [Runway at 1280 × 720](https://github.com/SamuilNikolov/KDABOptics/releases/tag/v1.0.0)

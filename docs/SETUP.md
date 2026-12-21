@@ -5,7 +5,7 @@ For playback alone, follow the [gallery instructions](../README.md#watch-without
 ## 1. Install the workstation dependencies
 
 * Unreal Engine 5.6 under `C:\Program Files\Epic Games\UE_5.6`. That path is used by the build and capture tools. The project is [Sim/KDABOptics.uproject](../Sim/KDABOptics.uproject).
-* Matching Visual Studio 2022 C++ game development tools and Windows SDK for the Unreal Editor target.
+* Matching Visual Studio 2022 C++ game development tools and Windows SDK for the Unreal Editor target. The clean checkout build used MSVC 14.38.33130 and Windows SDK 10.0.22621.0.
 * Cesium for Unreal 2.18.0, the engine plugin used on the capture workstation. Install it for UE 5.6. Avoid loading two copies. Additional enabled plugins are listed in the project descriptor.
 * PowerShell, Git, 64-bit Python 3.13 and pip. For recording, transcoding and frame checks install FFmpeg and FFprobe on PATH. The interactive visual viewer uses OpenCV.
 * Allow extra local disk for Unreal's compiled modules, derived data, streaming cache and your captures. Use a short local path outside a sync folder if possible.

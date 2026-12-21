@@ -32,6 +32,8 @@ def check_docs():
             links += 1
     print(f'{links} checked local documentation links')
     cases = json.loads((METRICS / 'camera_records.json').read_text(encoding='utf8'))['cases']
+    presets = json.loads((METRICS / 'capture_presets.json').read_text(encoding='utf8'))
+    require(len(presets) == 13 and set(presets) == {c['run'] for c in cases}, 'capture presets')
     require(sum(len(c['cameras']) for c in cases) == len(rows('camera_records')) == 43, 'camera count')
     require(len(rows('reel_inventory')) == 67, 'reel count')
     require(sum(int(r['decoded_frames']) for r in rows('reel_inventory')) == 88551, 'frame count')

@@ -330,23 +330,29 @@ def parse_trial(args=None):
     if not a.offline and a.city_error<16:raise ValueError('Limit city detail to the verified streaming budget')
     assert 256<=a.edge<=1536 and 256<=a.cube<=1536 and 1<=a.grid<=4 and 1<=a.hz<=90 and 1<=a.cap<=120
     return a
-def main():
-    a=parse_trial()
+def run_trial(arguments, *, scheduled=True):
+    a=parse_trial(arguments)
+    if scheduled:
+        a.seconds=min(a.seconds,int(STOP-time()-60))
+        if a.seconds<60:raise TimeoutError('end of overnight window')
+    elif not 60<=a.seconds<=900:
+        raise ValueError('manual trial requires a 60 to 900 second limit')
     a.out=BASE/a.tag
     a.out.mkdir(exist_ok=False,parents=True)
-    save_json(a.out/'request.json',dict(arguments=sys.argv[1:],utc=now(),edge=a.edge,cube=a.cube,
+    save_json(a.out/'request.json',dict(arguments=arguments,utc=now(),edge=a.edge,cube=a.cube,
         grid=a.grid,active=a.active,cap=a.cap,hz=a.hz,finish=a.finish,detail=a.detail,low_lag=a.low_lag,offline=a.offline,program=a.program))
     a.hybrid=not a.offline
     a.light_check=False;a.radius=.12;a.mast=6.;a.start=470;a.mode='trials';a.subject='B739'
-    a.seconds=min(a.seconds,int(STOP-time()-60))
-    if a.seconds<60:raise TimeoutError('end of overnight window')
     a.end=monotonic()+a.seconds-12
     cv2.setNumThreads(3)
-    status(a,'starting',args=sys.argv[1:])
+    status(a,'starting',args=arguments)
     try:
         w.run(a,sys.modules[__name__])
         status(a,'complete')
     except Exception as exc:
         status(a,'failed',reason=type(exc).__name__)
         raise
+def main():
+    run_trial(sys.argv[1:])
+
 if __name__=='__main__':main()
