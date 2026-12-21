@@ -99,8 +99,11 @@ with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as sink,bridge.ThreadingHTT
         assert json.loads(sink.recv(4096))==dict(clouds,kind='clouds',id='site')
         for field,value in [('density',0),('coverage',1.01),('base_m',-4),('thickness_m',False)]:
             post('clouds/site',{**clouds,field:value,'t':2},400)
-        for field,value in [('sun_elevation',0),('sun_lux',float('inf')),('fog_density',-.1),('sky_factor',True)]:
-            post('weather/site',{**weather,field:value,'t':2},400)
+        twilight=dict(weather,t=2,sun_elevation=0,sun_lux=0)
+        post('weather/site',twilight,202)
+        assert json.loads(sink.recv(4096))==dict(twilight,kind='weather',id='site')
+        for field,value in [('sun_elevation',-91),('sun_lux',float('inf')),('fog_density',-.1),('sky_factor',True)]:
+            post('weather/site',{**weather,field:value,'t':3},400)
         # A bad final member must never leak a good first pose, even into the cache.
         plane=dict(kind='truth',id='C172P',lon=-81.05,lat=29.18,h=15,pitch=1,heading=30,roll=-8)
         eye=dict(kind='camera',id='cam0',heading=25,pitch=0,roll=0,forward=0,right=0,up=0)
@@ -125,6 +128,13 @@ with socket.socket(socket.AF_INET,socket.SOCK_DGRAM) as sink,bridge.ThreadingHTT
         assert len(item['inputSchema']['properties']['items']['items']['oneOf'])==3
         connection=optics_mcp.http.client.HTTPConnection
         with patch('optics_mcp.http.client.HTTPConnection',lambda *args,**kwargs:connection(*service.server_address,timeout=2)):
+            fmt=next(x for x in optics_mcp.tools if x['name']=='set_format')['inputSchema']
+            spec=dict(t=4,id='cam2',projection=3,fit=1,aspect=1.0,fov=180)
+            assert set(fmt['required'])==set(spec)
+            assert all(fmt['properties'][k]['type']=='integer' for k in ('projection','fit'))
+            assert optics_mcp.call('set_format',spec.copy())==dict(spec,kind='format')
+            assert json.loads(sink.recv(4096))==dict(spec,kind='format')
+            post('format/cam2',dict(t=5,projection=1,fit=0,aspect=1,fov=90),400)
             caltool=next(x for x in optics_mcp.tools if x['name']=='set_calibration')
             assert set(caltool['inputSchema']['required'])=={'id',*full}
             assert optics_mcp.call('set_calibration',dict(full,t=4,id='cam5'))==dict(full,t=4,id='cam5',kind='calibration')

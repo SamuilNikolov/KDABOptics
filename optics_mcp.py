@@ -20,6 +20,7 @@ for kind,ids in targets.items():
     if kind!='report':keys+=['heading','pitch','roll']
     if kind=='calibration':keys=intrinsic_fields
     if kind=='lens':keys=['t','fov','ev']
+    if kind=='format':keys=['t','projection','fit','aspect','fov']
     if kind=='response':keys=response_keys
     if kind=='noise':keys=['t','electrons','read_e','seed']
     if kind=='replay':keys=['t','seconds','rate']
@@ -30,12 +31,15 @@ for kind,ids in targets.items():
     fields={'id':{'type':'string','enum':sorted(ids)}}
     for k in keys:fields[k]=dict(type='number',minimum=limits[k][0],maximum=limits[k][1])
     if kind=='noise':fields['seed']['type']='integer'
+    if kind=='format':
+        for field in ('projection','fit'):fields[field]['type']='integer'
     desc={'report':'Submit simulated report only. Aircraft position is unaffected.',
           'truth':'Update the aircraft in Unreal.',
           'animation':'Set instantaneous gear extension, 0 fully stowed or 1 deployed, and fan or propeller RPM. C172P requires 1. A fleet seek restores automatic motion.',
           'camera':'Set rig-relative camera pose. Heading is clockwise relative yaw. Offsets are meters.',
           'calibration':'Set one complete sensor model. cx_norm and cy_norm are center fractions, focal_norm is focal length divided by sensor width, or zero for auto. k1 through k4 are angular radial coefficients. Use a common increasing timestamp for lens and calibration.',
           'lens':'Set full circular FOV and exposure EV. Higher EV darkens the sensor.',
+          'format':'Set sensor width/height ratio (aspect), FOV in degrees, projection (0 equidistant, 1 rectilinear, 2 equisolid, 3 stereographic) and fit (0 circle, 1 width, 2 diagonal). Rectilinear requires width or diagonal and at most 155 degrees.',
           'response':'Set center and rim Gaussian blur sigma in pixels, edge light loss in stops and red edge displacement in pixels. Blue displacement is the opposite. Zero all four to disable.',
           'noise':'Set electrons per unit of linear signal (64 to 1000000) and RMS read noise in electrons for this camera. Zero both to disable. Seed advances per game frame.',
           'replay':'Return all aircraft to the circuit plan at seconds. Rate 0 pauses, 1 is real time.',
