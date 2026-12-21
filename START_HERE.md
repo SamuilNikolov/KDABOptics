@@ -28,7 +28,7 @@ An offline Unreal and Cesium testbed for comparing aircraft observations from th
 
 **Airport and fleet, 46 s (`Results/FlightReview/KDAB.mp4`)** · **Fisheye comparison, 30 s (`Results/FieldFilm/FOV.mp4`)** · **Live monitor, 29 s (`Results/Monitor/Control.mp4`)**
 
-[Review package](KDAB_Review.zip) includes the films, measurements, annotated examples and file checksums. Extract it and open REVIEW.md. The executable project stays in this folder.
+Download **KDAB-Review.zip** from the [private release](https://github.com/SamuilNikolov/KDABOptics/releases/tag/v1.0.0). Extract the archive and open `Results/Overnight/Review/index.html`. The Unreal project is in this repository.
 
 The airport film uses inspection cameras. The fisheye comparison shows six alternative lenses at a single fixed position per shot. Its circles and crops follow the projected aircraft for inspection. The monitor recording shows real-time fisheye images, labels and performance. The analysis runs on raw images before display marks and video compression.
 

@@ -1,6 +1,6 @@
 # MicaPlex camera performance
 
-The [camera records](metrics/camera_records.json) describe 43 simulated camera configurations in 13 recordings. Their relative video and metadata paths resolve from the extracted `Results/Overnight/Review` folder. The [reel inventory](metrics/reel_inventory.csv) covers 67 H.264 reels and 88,551 decoded frames. The [chapter comparison](metrics/chapter_proof.csv) matched 8,296 decoded frames in Rooftop, FineGate, SquareArray and Conditions to the original live recordings. This checks assembly fidelity, not agreement with physical footage.
+The [camera records](metrics/camera_records.json) describe 43 simulated camera configurations in 13 recordings. Their relative video and metadata paths resolve from the extracted `Results/Overnight/Review` folder. The [reel inventory](metrics/reel_inventory.csv) covers 67 H.264 reels and 88,551 decoded frames. The [chapter comparison](metrics/chapter_proof.csv) matched 8,296 decoded frames in Rooftop, FineGate, SquareArray and Conditions to the original live recordings. This checks assembly fidelity. Physical validation requires a separate rooftop recording.
 
 Live capture rates include rendering, sensor processing, transfer and recording on this PC after tile loading. Each test ran at normal simulation speed. A six-camera update delivers all six sensors together. Measurements exclude monitor refresh.
 
