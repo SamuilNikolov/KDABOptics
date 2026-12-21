@@ -1,0 +1,7 @@
+﻿tag,eye,start_frame,frames,fov,model,fit,pitch_deg,width,height,delivery_fps,held,spread_p95_ms,spread_max_ms,first_frame_y_mae
+R5_array0,1,12,420,190,Equisolid,width,18.0,768,768,25.742,60,55.085,66.359,0.3279
+R5_array1,1,12,420,145,Equidistant,width,25.0,768,768,28.462,28,55.085,66.359,0.2688
+R5_array5,1,12,420,180,Stereographic,width,17.0,768,768,29.42,9,55.085,66.359,0.3352
+R5_array2,1,11,420,175,Equidistant,width,16.0,768,576,29.457,17,55.085,66.359,0.3833
+R5_array3,1,12,420,108,Rectilinear,width,20.0,768,432,29.636,26,55.085,66.359,0.2853
+R5_array4,1,12,420,210,Equidistant,circle,12.0,768,768,28.643,22,55.085,66.359,0.3723

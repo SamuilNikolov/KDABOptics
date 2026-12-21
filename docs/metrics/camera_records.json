@@ -1,0 +1,2160 @@
+{
+  "note": "Simulation settings. No measured rooftop camera calibration. Full precision reproduces the model only.",
+  "origin_lon_lat_ellipsoid_m": [
+    -81.0580422,
+    29.1799089,
+    -17.969
+  ],
+  "assumed_geoid_m": -28.369,
+  "axes": "East, north, up in metres. Heading clockwise from local north. Elevation positive upward.",
+  "convention": "Integer pixel centers. Top left pixel is (0,0) in each active aperture. Add video_x and video_y for the matching source video pixel. Footer excluded.",
+  "projection": "For angle t radians from forward, radius = focal_px times the radial law. Use positive right and negative up in the image plane.",
+  "radial_law": {
+    "equidistant": "t * (1 + k0*t^2 + k1*t^4 + k2*t^6 + k3*t^8)",
+    "rectilinear": "tan(t)",
+    "equisolid": "2 sin(t/2)",
+    "stereographic": "2 tan(t/2)"
+  },
+  "timing": "Use film.serials to join each video frame to timestamps.serial. Repeated values denote holds. Time in scene_s is synthetic.",
+  "tests": "Pixel to ray and back on a 17 pixel grid, limited to the aperture. Numerical consistency only.",
+  "cases": [
+    {
+      "run": "M6_roof_A320neo",
+      "video": "../M6_roof_A320neo/00_A320neo_landing/Live.mp4",
+      "film": "../M6_roof_A320neo/00_A320neo_landing/film.json",
+      "times": "../M6_roof_A320neo/00_A320neo_landing/timestamps.csv",
+      "metadata": "../M6_roof_A320neo/00_A320neo_landing/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 0,
+          "video_y": 0,
+          "width": 1280,
+          "height": 720,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 4.5,
+          "focal_px": 16289.087890625,
+          "principal_x_px": 639.5,
+          "principal_y_px": 359.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 251.29751598144531,
+          "elevation_deg": -0.2083200000000147,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.9471901161552858,
+            -0.3206519364764128,
+            -0.0036358618869995396
+          ],
+          "right": [
+            -0.3206540559252266,
+            0.9471963769032798,
+            -1.0842021724855044e-19
+          ],
+          "up": [
+            -0.003443875206286689,
+            -0.0011658538608503508,
+            0.9999933902323248
+          ],
+          "test_pixels": 3268,
+          "max_reprojection_error_px": 5.876982885311549e-09
+        }
+      ]
+    },
+    {
+      "run": "M6_roof_B739",
+      "video": "../M6_roof_B739/00_B739_departure/Live.mp4",
+      "film": "../M6_roof_B739/00_B739_departure/film.json",
+      "times": "../M6_roof_B739/00_B739_departure/timestamps.csv",
+      "metadata": "../M6_roof_B739/00_B739_departure/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 0,
+          "video_y": 0,
+          "width": 1280,
+          "height": 720,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 8,
+          "focal_px": 9152.42578125,
+          "principal_x_px": 639.5,
+          "principal_y_px": 359.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 254.29174598144533,
+          "elevation_deg": 0.12653999999999999,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.9626504060515662,
+            -0.27073846806348456,
+            0.002208537840061156
+          ],
+          "right": [
+            -0.27073912834820824,
+            0.9626527537909249,
+            -5.421010862427522e-20
+          ],
+          "up": [
+            0.002126055033586334,
+            0.0005979376097421921,
+            0.9999975611773306
+          ],
+          "test_pixels": 3268,
+          "max_reprojection_error_px": 1.735055331226943e-08
+        }
+      ]
+    },
+    {
+      "run": "M6_roof_C172P",
+      "video": "../M6_roof_C172P/00_C172P_departure/Live.mp4",
+      "film": "../M6_roof_C172P/00_C172P_departure/film.json",
+      "times": "../M6_roof_C172P/00_C172P_departure/timestamps.csv",
+      "metadata": "../M6_roof_C172P/00_C172P_departure/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 0,
+          "video_y": 0,
+          "width": 1280,
+          "height": 720,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 5,
+          "focal_px": 14658.41015625,
+          "principal_x_px": 639.5,
+          "principal_y_px": 359.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 234.6778359814453,
+          "elevation_deg": -0.5164800000000013,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.815880844199139,
+            -0.5781498015986811,
+            -0.009014154442079566
+          ],
+          "right": [
+            -0.5781732918055843,
+            0.8159139934102702,
+            0.0
+          ],
+          "up": [
+            -0.007354774748054065,
+            -0.005211743346621074,
+            0.9999593716845172
+          ],
+          "test_pixels": 3268,
+          "max_reprojection_error_px": 7.142734912612486e-09
+        }
+      ]
+    },
+    {
+      "run": "M6_roof_DA42",
+      "video": "../M6_roof_DA42/00_DA42_landing/Live.mp4",
+      "film": "../M6_roof_DA42/00_DA42_landing/film.json",
+      "times": "../M6_roof_DA42/00_DA42_landing/timestamps.csv",
+      "metadata": "../M6_roof_DA42/00_DA42_landing/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 0,
+          "video_y": 0,
+          "width": 1280,
+          "height": 720,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 6,
+          "focal_px": 12211.9267578125,
+          "principal_x_px": 639.5,
+          "principal_y_px": 359.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 234.94247598144523,
+          "elevation_deg": -0.7078300000000008,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.818513305351412,
+            -0.57435473037076,
+            -0.01235364980224362
+          ],
+          "right": [
+            -0.574398562290383,
+            0.8185757702489977,
+            -1.3010426069826053e-18
+          ],
+          "up": [
+            -0.010112398402257958,
+            -0.00709591868544761,
+            0.9999236907567315
+          ],
+          "test_pixels": 3268,
+          "max_reprojection_error_px": 1.0232070555555182e-08
+        }
+      ]
+    },
+    {
+      "run": "M6_roof_DA62",
+      "video": "../M6_roof_DA62/00_DA62_departure/Live.mp4",
+      "film": "../M6_roof_DA62/00_DA62_departure/film.json",
+      "times": "../M6_roof_DA62/00_DA62_departure/timestamps.csv",
+      "metadata": "../M6_roof_DA62/00_DA62_departure/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 0,
+          "video_y": 0,
+          "width": 1280,
+          "height": 720,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 9.5,
+          "focal_px": 7702.158203125,
+          "principal_x_px": 639.5,
+          "principal_y_px": 359.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 232.34019598144533,
+          "elevation_deg": -0.5879699999999842,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.7916106727228736,
+            -0.6109396350125627,
+            -0.010261832290361969
+          ],
+          "right": [
+            -0.6109718051141682,
+            0.7916523563759121,
+            -4.336808689942018e-19
+          ],
+          "up": [
+            -0.00812380371339948,
+            -0.0062696901982213105,
+            0.9999473460128011
+          ],
+          "test_pixels": 3268,
+          "max_reprojection_error_px": 2.46167677560805e-08
+        }
+      ]
+    },
+    {
+      "run": "M7_gate_A320neo",
+      "video": "../M7_gate_A320neo/00_A320neo_landing/Live.mp4",
+      "film": "../M7_gate_A320neo/00_A320neo_landing/film.json",
+      "times": "../M7_gate_A320neo/00_A320neo_landing/timestamps.csv",
+      "metadata": "../M7_gate_A320neo/00_A320neo_landing/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 0,
+          "video_y": 0,
+          "width": 1536,
+          "height": 864,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 4.5,
+          "focal_px": 19546.904296875,
+          "principal_x_px": 767.5,
+          "principal_y_px": 431.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 251.29751598144531,
+          "elevation_deg": -0.2083200000000147,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.9471901161552858,
+            -0.3206519364764128,
+            -0.0036358618869995396
+          ],
+          "right": [
+            -0.3206540559252266,
+            0.9471963769032798,
+            -1.0842021724855044e-19
+          ],
+          "up": [
+            -0.003443875206286689,
+            -0.0011658538608503508,
+            0.9999933902323248
+          ],
+          "test_pixels": 4641,
+          "max_reprojection_error_px": 7.19359298859201e-09
+        }
+      ]
+    },
+    {
+      "run": "M7_gate_B739",
+      "video": "../M7_gate_B739/00_B739_departure/Live.mp4",
+      "film": "../M7_gate_B739/00_B739_departure/film.json",
+      "times": "../M7_gate_B739/00_B739_departure/timestamps.csv",
+      "metadata": "../M7_gate_B739/00_B739_departure/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 0,
+          "video_y": 0,
+          "width": 1536,
+          "height": 864,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 8,
+          "focal_px": 10982.9111328125,
+          "principal_x_px": 767.5,
+          "principal_y_px": 431.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 254.29174598144533,
+          "elevation_deg": 0.12653999999999999,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.9626504060515662,
+            -0.27073846806348456,
+            0.002208537840061156
+          ],
+          "right": [
+            -0.27073912834820824,
+            0.9626527537909249,
+            -5.421010862427522e-20
+          ],
+          "up": [
+            0.002126055033586334,
+            0.0005979376097421921,
+            0.9999975611773306
+          ],
+          "test_pixels": 4641,
+          "max_reprojection_error_px": 2.0736858258808346e-08
+        }
+      ]
+    },
+    {
+      "run": "R5_array0",
+      "video": "../R5_array0/00_B739_ring/Live.mp4",
+      "film": "../R5_array0/00_B739_ring/film.json",
+      "times": "../R5_array0/00_B739_ring/timestamps.csv",
+      "metadata": "../R5_array0/00_B739_ring/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 16,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "equisolid",
+          "fit": "width",
+          "field_deg": 190,
+          "focal_px": 260.4176025390625,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 258.1280059814453,
+          "elevation_deg": 18.000000000000004,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.9307130941531891,
+            -0.19565692821688807,
+            0.30901699437494745
+          ],
+          "right": [
+            -0.2057258689305561,
+            0.9786096601059922,
+            6.938893903907228e-18
+          ],
+          "up": [
+            0.30240701583224294,
+            0.06357278968209487,
+            0.9510565162951535
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 4.888131139405887e-07
+        },
+        {
+          "eye": 1,
+          "video_x": 800,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "equisolid",
+          "fit": "width",
+          "field_deg": 190,
+          "focal_px": 260.4176025390625,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 318.1280059814453,
+          "elevation_deg": 17.999999999999996,
+          "lon_deg": -81.04348083362716,
+          "lat_deg": 29.183640803631963,
+          "ellipsoid_m": 0.010984586551785469,
+          "approx_msl_m": 28.379984586551785,
+          "enu_m": [
+            1416.3285080703583,
+            413.72735554157794,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.6348004173388473,
+            0.7081927190630362,
+            0.30901699437494734
+          ],
+          "right": [
+            0.7446378915753664,
+            0.6674686587624847,
+            1.3877787807814457e-17
+          ],
+          "up": [
+            0.20625915877026077,
+            -0.2301057631523179,
+            0.9510565162951535
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 4.888117317579861e-07
+        },
+        {
+          "eye": 2,
+          "video_x": 1584,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "equisolid",
+          "fit": "width",
+          "field_deg": 190,
+          "focal_px": 260.4176025390625,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 18.128005981445284,
+          "elevation_deg": 17.999999999999996,
+          "lon_deg": -81.04347962625774,
+          "lat_deg": 29.183641026230454,
+          "ellipsoid_m": 0.011012252420186996,
+          "approx_msl_m": 28.380012252420187,
+          "enu_m": [
+            1416.4459412295712,
+            413.7520426458496,
+            17.80937817633152
+          ],
+          "forward": [
+            0.2959126768143412,
+            0.9038496472799246,
+            0.30901699437494734
+          ],
+          "right": [
+            0.9503637605059229,
+            -0.31114100134350664,
+            0.0
+          ],
+          "up": [
+            -0.09614785706198177,
+            -0.29367855283441274,
+            0.9510565162951535
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 4.888025656521153e-07
+        },
+        {
+          "eye": 3,
+          "video_x": 16,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "equisolid",
+          "fit": "width",
+          "field_deg": 190,
+          "focal_px": 260.4176025390625,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 78.12800598144531,
+          "elevation_deg": 17.999999999999996,
+          "lon_deg": -81.04347880289691,
+          "lat_deg": 29.183640219956185,
+          "ellipsoid_m": 0.011024204082787037,
+          "approx_msl_m": 28.380024204082787,
+          "enu_m": [
+            1416.5260374686227,
+            413.6626860988605,
+            17.80937817633152
+          ],
+          "forward": [
+            0.9307130941531903,
+            0.19565692821688813,
+            0.30901699437494734
+          ],
+          "right": [
+            0.20572586893055617,
+            -0.9786096601059933,
+            0.0
+          ],
+          "up": [
+            -0.30240701583224283,
+            -0.06357278968209487,
+            0.9510565162951535
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 4.888112324002341e-07
+        },
+        {
+          "eye": 4,
+          "video_x": 800,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "equisolid",
+          "fit": "width",
+          "field_deg": 190,
+          "focal_px": 260.4176025390625,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 138.12800598144528,
+          "elevation_deg": 17.999999999999996,
+          "lon_deg": -81.04347918690553,
+          "lat_deg": 29.183639191083437,
+          "ellipsoid_m": 0.011008492670953274,
+          "approx_msl_m": 28.380008492670953,
+          "enu_m": [
+            1416.4887005484613,
+            413.5486424475998,
+            17.80937817633152
+          ],
+          "forward": [
+            0.6348004173388486,
+            -0.7081927190630364,
+            0.30901699437494734
+          ],
+          "right": [
+            -0.7446378915753666,
+            -0.6674686587624861,
+            1.3877787807814457e-17
+          ],
+          "up": [
+            -0.20625915877026071,
+            0.2301057631523179,
+            0.9510565162951535
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 4.888116722978476e-07
+        },
+        {
+          "eye": 5,
+          "video_x": 1584,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "equisolid",
+          "fit": "width",
+          "field_deg": 190,
+          "focal_px": 260.4176025390625,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 198.1280059814452,
+          "elevation_deg": 18.000000000000004,
+          "lon_deg": -81.04348039427492,
+          "lat_deg": 29.18363896848494,
+          "ellipsoid_m": 0.010980825871229172,
+          "approx_msl_m": 28.37998082587123,
+          "enu_m": [
+            1416.3712673892485,
+            413.5239553433281,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.29591267681433964,
+            -0.9038496472799242,
+            0.30901699437494745
+          ],
+          "right": [
+            -0.9503637605059225,
+            0.3111410013435052,
+            -2.7755575615628914e-17
+          ],
+          "up": [
+            0.09614785706198178,
+            0.2936785528344128,
+            0.9510565162951535
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 4.88802473280065e-07
+        }
+      ]
+    },
+    {
+      "run": "R5_array1",
+      "video": "../R5_array1/00_B739_ring/Live.mp4",
+      "film": "../R5_array1/00_B739_ring/film.json",
+      "times": "../R5_array1/00_B739_ring/timestamps.csv",
+      "metadata": "../R5_array1/00_B739_ring/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 16,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 145,
+          "focal_px": 303.4700622558594,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 258.1280059814453,
+          "elevation_deg": 25.0,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.8869215554233505,
+            -0.18645095700664427,
+            0.42261826174069944
+          ],
+          "right": [
+            -0.20572586893055617,
+            0.9786096601059928,
+            -6.938893903907228e-18
+          ],
+          "up": [
+            0.4135783134766516,
+            0.08694350912252663,
+            0.9063077870366499
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 3.5939833153062394e-11
+        },
+        {
+          "eye": 1,
+          "video_x": 800,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 145,
+          "focal_px": 303.4700622558594,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 318.12800598144537,
+          "elevation_deg": 24.99999999999998,
+          "lon_deg": -81.04348083362716,
+          "lat_deg": 29.183640803631963,
+          "ellipsoid_m": 0.010984586551785469,
+          "approx_msl_m": 28.379984586551785,
+          "enu_m": [
+            1416.3285080703583,
+            413.72735554157794,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.6049320430393481,
+            0.6748711196573073,
+            0.42261826174069905
+          ],
+          "right": [
+            0.7446378915753665,
+            0.6674686587624845,
+            -2.7755575615628914e-17
+          ],
+          "up": [
+            0.2820844443325977,
+            -0.3146975713638407,
+            0.90630778703665
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 3.9192001801386524e-11
+        },
+        {
+          "eye": 2,
+          "video_x": 1584,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 145,
+          "focal_px": 303.4700622558594,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 18.128005981445277,
+          "elevation_deg": 24.99999999999999,
+          "lon_deg": -81.04347962625774,
+          "lat_deg": 29.183641026230454,
+          "ellipsoid_m": 0.011012252420186996,
+          "approx_msl_m": 28.380012252420187,
+          "enu_m": [
+            1416.4459412295712,
+            413.7520426458496,
+            17.80937817633152
+          ],
+          "forward": [
+            0.28198951238400083,
+            0.8613220766639519,
+            0.4226182617406993
+          ],
+          "right": [
+            0.9503637605059231,
+            -0.31114100134350664,
+            0.0
+          ],
+          "up": [
+            -0.13149386914405325,
+            -0.4016410804863676,
+            0.9063077870366499
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 4.365078640723776e-11
+        },
+        {
+          "eye": 3,
+          "video_x": 16,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 145,
+          "focal_px": 303.4700622558594,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 78.12800598144531,
+          "elevation_deg": 24.999999999999986,
+          "lon_deg": -81.04347880289691,
+          "lat_deg": 29.183640219956185,
+          "ellipsoid_m": 0.011024204082787037,
+          "approx_msl_m": 28.380024204082787,
+          "enu_m": [
+            1416.5260374686227,
+            413.6626860988605,
+            17.80937817633152
+          ],
+          "forward": [
+            0.8869215554233509,
+            0.18645095700664432,
+            0.42261826174069916
+          ],
+          "right": [
+            0.20572586893055622,
+            -0.9786096601059933,
+            0.0
+          ],
+          "up": [
+            -0.4135783134766513,
+            -0.08694350912252663,
+            0.90630778703665
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 3.602675617443784e-11
+        },
+        {
+          "eye": 4,
+          "video_x": 800,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 145,
+          "focal_px": 303.4700622558594,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 138.1280059814453,
+          "elevation_deg": 24.999999999999986,
+          "lon_deg": -81.04347918690553,
+          "lat_deg": 29.183639191083437,
+          "ellipsoid_m": 0.011008492670953274,
+          "approx_msl_m": 28.380008492670953,
+          "enu_m": [
+            1416.4887005484613,
+            413.5486424475998,
+            17.80937817633152
+          ],
+          "forward": [
+            0.6049320430393492,
+            -0.6748711196573077,
+            0.4226182617406992
+          ],
+          "right": [
+            -0.744637891575367,
+            -0.6674686587624856,
+            -2.7755575615628914e-17
+          ],
+          "up": [
+            -0.28208444433259755,
+            0.314697571363841,
+            0.90630778703665
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 4.0532068182982426e-11
+        },
+        {
+          "eye": 5,
+          "video_x": 1584,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 145,
+          "focal_px": 303.4700622558594,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 198.12800598144526,
+          "elevation_deg": 24.99999999999999,
+          "lon_deg": -81.04348039427492,
+          "lat_deg": 29.18363896848494,
+          "ellipsoid_m": 0.010980825871229172,
+          "approx_msl_m": 28.37998082587123,
+          "enu_m": [
+            1416.3712673892485,
+            413.5239553433281,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.2819895123840006,
+            -0.8613220766639516,
+            0.4226182617406993
+          ],
+          "right": [
+            -0.9503637605059227,
+            0.31114100134350653,
+            5.551115123125783e-17
+          ],
+          "up": [
+            0.13149386914405362,
+            0.40164108048636743,
+            0.90630778703665
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 4.478200876804126e-11
+        }
+      ]
+    },
+    {
+      "run": "R5_array2",
+      "video": "../R5_array2/00_B739_ring/Live.mp4",
+      "film": "../R5_array2/00_B739_ring/film.json",
+      "times": "../R5_array2/00_B739_ring/timestamps.csv",
+      "metadata": "../R5_array2/00_B739_ring/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 16,
+          "video_y": 96,
+          "width": 768,
+          "height": 576,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 175,
+          "focal_px": 251.44662475585938,
+          "principal_x_px": 383.5,
+          "principal_y_px": 287.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 258.1280059814453,
+          "elevation_deg": 15.999999999999996,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.9406999815351071,
+            -0.1977563976665706,
+            0.2756373558169991
+          ],
+          "right": [
+            -0.20572586893055606,
+            0.9786096601059915,
+            0.0
+          ],
+          "up": [
+            0.2697413790885882,
+            0.056705734535173045,
+            0.9612616959383189
+          ],
+          "test_pixels": 1378,
+          "max_reprojection_error_px": 3.0337349154777574e-11
+        },
+        {
+          "eye": 1,
+          "video_x": 800,
+          "video_y": 96,
+          "width": 768,
+          "height": 576,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 175,
+          "focal_px": 251.44662475585938,
+          "principal_x_px": 383.5,
+          "principal_y_px": 287.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 318.1280059814453,
+          "elevation_deg": 15.999999999999991,
+          "lon_deg": -81.04348083362716,
+          "lat_deg": 29.183640803631963,
+          "ellipsoid_m": 0.010984586551785469,
+          "approx_msl_m": 28.379984586551785,
+          "enu_m": [
+            1416.3285080703583,
+            413.72735554157794,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.6416120549077005,
+            0.7157918825156698,
+            0.275637355816999
+          ],
+          "right": [
+            0.7446378915753656,
+            0.6674686587624841,
+            -1.3877787807814457e-17
+          ],
+          "up": [
+            0.18397929619201053,
+            -0.20525001947497928,
+            0.9612616959383189
+          ],
+          "test_pixels": 1378,
+          "max_reprojection_error_px": 3.393680643950324e-11
+        },
+        {
+          "eye": 2,
+          "video_x": 1584,
+          "video_y": 96,
+          "width": 768,
+          "height": 576,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 175,
+          "focal_px": 251.44662475585938,
+          "principal_x_px": 383.5,
+          "principal_y_px": 287.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 18.128005981445355,
+          "elevation_deg": 15.999999999999991,
+          "lon_deg": -81.04347962625774,
+          "lat_deg": 29.183641026230454,
+          "ellipsoid_m": 0.011012252420186996,
+          "approx_msl_m": 28.380012252420187,
+          "enu_m": [
+            1416.4459412295712,
+            413.7520426458496,
+            17.80937817633152
+          ],
+          "forward": [
+            0.299087926627407,
+            0.9135482801822409,
+            0.275637355816999
+          ],
+          "right": [
+            0.950363760505922,
+            -0.31114100134350775,
+            0.0
+          ],
+          "up": [
+            -0.08576208289657758,
+            -0.2619557540101524,
+            0.9612616959383189
+          ],
+          "test_pixels": 1378,
+          "max_reprojection_error_px": 3.395489180565986e-11
+        },
+        {
+          "eye": 3,
+          "video_x": 16,
+          "video_y": 728,
+          "width": 768,
+          "height": 576,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 175,
+          "focal_px": 251.44662475585938,
+          "principal_x_px": 383.5,
+          "principal_y_px": 287.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 78.12800598144531,
+          "elevation_deg": 15.999999999999991,
+          "lon_deg": -81.04347880289691,
+          "lat_deg": 29.183640219956185,
+          "ellipsoid_m": 0.011024204082787037,
+          "approx_msl_m": 28.380024204082787,
+          "enu_m": [
+            1416.5260374686227,
+            413.6626860988605,
+            17.80937817633152
+          ],
+          "forward": [
+            0.9406999815351088,
+            0.1977563976665706,
+            0.275637355816999
+          ],
+          "right": [
+            0.20572586893055606,
+            -0.9786096601059933,
+            -3.469446951953614e-18
+          ],
+          "up": [
+            -0.2697413790885881,
+            -0.05670573453517305,
+            0.9612616959383189
+          ],
+          "test_pixels": 1378,
+          "max_reprojection_error_px": 3.0534824869460305e-11
+        },
+        {
+          "eye": 4,
+          "video_x": 800,
+          "video_y": 728,
+          "width": 768,
+          "height": 576,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 175,
+          "focal_px": 251.44662475585938,
+          "principal_x_px": 383.5,
+          "principal_y_px": 287.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 138.12800598144526,
+          "elevation_deg": 15.999999999999991,
+          "lon_deg": -81.04347918690553,
+          "lat_deg": 29.183639191083437,
+          "ellipsoid_m": 0.011008492670953274,
+          "approx_msl_m": 28.380008492670953,
+          "enu_m": [
+            1416.4887005484613,
+            413.5486424475998,
+            17.80937817633152
+          ],
+          "forward": [
+            0.6416120549077026,
+            -0.7157918825156706,
+            0.275637355816999
+          ],
+          "right": [
+            -0.7446378915753664,
+            -0.6674686587624862,
+            0.0
+          ],
+          "up": [
+            -0.1839792961920104,
+            0.20525001947497937,
+            0.9612616959383189
+          ],
+          "test_pixels": 1378,
+          "max_reprojection_error_px": 3.402960598483364e-11
+        },
+        {
+          "eye": 5,
+          "video_x": 1584,
+          "video_y": 728,
+          "width": 768,
+          "height": 576,
+          "model": "equidistant",
+          "fit": "width",
+          "field_deg": 175,
+          "focal_px": 251.44662475585938,
+          "principal_x_px": 383.5,
+          "principal_y_px": 287.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 198.12800598144526,
+          "elevation_deg": 15.999999999999995,
+          "lon_deg": -81.04348039427492,
+          "lat_deg": 29.18363896848494,
+          "ellipsoid_m": 0.010980825871229172,
+          "approx_msl_m": 28.37998082587123,
+          "enu_m": [
+            1416.3712673892485,
+            413.5239553433281,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.29908792662740513,
+            -0.913548280182241,
+            0.27563735581699905
+          ],
+          "right": [
+            -0.9503637605059221,
+            0.31114100134350586,
+            0.0
+          ],
+          "up": [
+            0.08576208289657768,
+            0.2619557540101524,
+            0.9612616959383189
+          ],
+          "test_pixels": 1378,
+          "max_reprojection_error_px": 3.4064577773963136e-11
+        }
+      ]
+    },
+    {
+      "run": "R5_array3",
+      "video": "../R5_array3/00_B739_ring/Live.mp4",
+      "film": "../R5_array3/00_B739_ring/film.json",
+      "times": "../R5_array3/00_B739_ring/timestamps.csv",
+      "metadata": "../R5_array3/00_B739_ring/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 16,
+          "video_y": 96,
+          "width": 768,
+          "height": 432,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 108,
+          "focal_px": 278.9923400878906,
+          "principal_x_px": 383.5,
+          "principal_y_px": 215.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 258.1280059814453,
+          "elevation_deg": 20.000000000000007,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.9195922762314068,
+            -0.19331908093881256,
+            0.3420201433256688
+          ],
+          "right": [
+            -0.2057258689305561,
+            0.9786096601059924,
+            0.0
+          ],
+          "up": [
+            0.3347042162093358,
+            0.0703623911774266,
+            0.9396926207859083
+          ],
+          "test_pixels": 1196,
+          "max_reprojection_error_px": 5.680164160616333e-06
+        },
+        {
+          "eye": 1,
+          "video_x": 800,
+          "video_y": 96,
+          "width": 768,
+          "height": 432,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 108,
+          "focal_px": 278.9923400878906,
+          "principal_x_px": 383.5,
+          "principal_y_px": 215.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 318.1280059814453,
+          "elevation_deg": 19.99999999999999,
+          "lon_deg": -81.04348083362716,
+          "lat_deg": 29.183640803631963,
+          "ellipsoid_m": 0.010984586551785469,
+          "approx_msl_m": 28.379984586551785,
+          "enu_m": [
+            1416.3285080703583,
+            413.72735554157794,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.6272153732449746,
+            0.6997307318709493,
+            0.34202014332566855
+          ],
+          "right": [
+            0.7446378915753665,
+            0.667468658762485,
+            2.7755575615628914e-17
+          ],
+          "up": [
+            0.2282877263353372,
+            -0.25468115840233074,
+            0.9396926207859084
+          ],
+          "test_pixels": 1196,
+          "max_reprojection_error_px": 5.680124893274555e-06
+        },
+        {
+          "eye": 2,
+          "video_x": 1584,
+          "video_y": 96,
+          "width": 768,
+          "height": 432,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 108,
+          "focal_px": 278.9923400878906,
+          "principal_x_px": 383.5,
+          "principal_y_px": 215.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 18.128005981445323,
+          "elevation_deg": 19.99999999999999,
+          "lon_deg": -81.04347962625774,
+          "lat_deg": 29.183641026230454,
+          "ellipsoid_m": 0.011012252420186996,
+          "approx_msl_m": 28.380012252420187,
+          "enu_m": [
+            1416.4459412295712,
+            413.7520426458496,
+            17.80937817633152
+          ],
+          "forward": [
+            0.29237690298643226,
+            0.8930498128097617,
+            0.34202014332566855
+          ],
+          "right": [
+            0.9503637605059225,
+            -0.3111410013435073,
+            -5.551115123125783e-17
+          ],
+          "up": [
+            -0.10641648987399817,
+            -0.32504354957975723,
+            0.9396926207859084
+          ],
+          "test_pixels": 1196,
+          "max_reprojection_error_px": 5.680101511054531e-06
+        },
+        {
+          "eye": 3,
+          "video_x": 16,
+          "video_y": 584,
+          "width": 768,
+          "height": 432,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 108,
+          "focal_px": 278.9923400878906,
+          "principal_x_px": 383.5,
+          "principal_y_px": 215.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 78.12800598144531,
+          "elevation_deg": 19.999999999999986,
+          "lon_deg": -81.04347880289691,
+          "lat_deg": 29.183640219956185,
+          "ellipsoid_m": 0.011024204082787037,
+          "approx_msl_m": 28.380024204082787,
+          "enu_m": [
+            1416.5260374686227,
+            413.6626860988605,
+            17.80937817633152
+          ],
+          "forward": [
+            0.9195922762314078,
+            0.1933190809388126,
+            0.3420201433256685
+          ],
+          "right": [
+            0.20572586893055614,
+            -0.9786096601059933,
+            -1.3877787807814457e-17
+          ],
+          "up": [
+            -0.3347042162093355,
+            -0.07036239117742657,
+            0.9396926207859084
+          ],
+          "test_pixels": 1196,
+          "max_reprojection_error_px": 5.68016442465453e-06
+        },
+        {
+          "eye": 4,
+          "video_x": 800,
+          "video_y": 584,
+          "width": 768,
+          "height": 432,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 108,
+          "focal_px": 278.9923400878906,
+          "principal_x_px": 383.5,
+          "principal_y_px": 215.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 138.12800598144528,
+          "elevation_deg": 19.99999999999999,
+          "lon_deg": -81.04347918690553,
+          "lat_deg": 29.183639191083437,
+          "ellipsoid_m": 0.011008492670953274,
+          "approx_msl_m": 28.380008492670953,
+          "enu_m": [
+            1416.4887005484613,
+            413.5486424475998,
+            17.80937817633152
+          ],
+          "forward": [
+            0.6272153732449758,
+            -0.6997307318709493,
+            0.34202014332566855
+          ],
+          "right": [
+            -0.7446378915753665,
+            -0.6674686587624861,
+            0.0
+          ],
+          "up": [
+            -0.22828772633533714,
+            0.2546811584023307,
+            0.9396926207859084
+          ],
+          "test_pixels": 1196,
+          "max_reprojection_error_px": 5.6801259641424e-06
+        },
+        {
+          "eye": 5,
+          "video_x": 1584,
+          "video_y": 584,
+          "width": 768,
+          "height": 432,
+          "model": "rectilinear",
+          "fit": "width",
+          "field_deg": 108,
+          "focal_px": 278.9923400878906,
+          "principal_x_px": 383.5,
+          "principal_y_px": 215.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 198.12800598144528,
+          "elevation_deg": 19.99999999999999,
+          "lon_deg": -81.04348039427492,
+          "lat_deg": 29.18363896848494,
+          "ellipsoid_m": 0.010980825871229172,
+          "approx_msl_m": 28.37998082587123,
+          "enu_m": [
+            1416.3712673892485,
+            413.5239553433281,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.2923769029864314,
+            -0.8930498128097616,
+            0.34202014332566855
+          ],
+          "right": [
+            -0.9503637605059224,
+            0.3111410013435063,
+            -2.7755575615628914e-17
+          ],
+          "up": [
+            0.1064164898739984,
+            0.32504354957975723,
+            0.9396926207859084
+          ],
+          "test_pixels": 1196,
+          "max_reprojection_error_px": 5.680100721606915e-06
+        }
+      ]
+    },
+    {
+      "run": "R5_array4",
+      "video": "../R5_array4/00_B739_ring/Live.mp4",
+      "film": "../R5_array4/00_B739_ring/film.json",
+      "times": "../R5_array4/00_B739_ring/timestamps.csv",
+      "metadata": "../R5_array4/00_B739_ring/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 16,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "circle",
+          "field_deg": 210,
+          "focal_px": 209.53884887695312,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 258.1280059814453,
+          "elevation_deg": 11.999999999999993,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.9572246910875994,
+            -0.20123026510330064,
+            0.2079116908177592
+          ],
+          "right": [
+            -0.20572586893055592,
+            0.9786096601059904,
+            0.0
+          ],
+          "up": [
+            0.2034643890832297,
+            0.04277281325430466,
+            0.9781476007338057
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 2.7129560088351348e-11
+        },
+        {
+          "eye": 1,
+          "video_x": 800,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "circle",
+          "field_deg": 210,
+          "focal_px": 209.53884887695312,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 318.1280059814453,
+          "elevation_deg": 11.999999999999996,
+          "lon_deg": -81.04348083362716,
+          "lat_deg": 29.183640803631963,
+          "ellipsoid_m": 0.010984586551785469,
+          "approx_msl_m": 28.379984586551785,
+          "enu_m": [
+            1416.3285080703583,
+            413.72735554157794,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.6528828671335356,
+            0.728365767059924,
+            0.20791169081775926
+          ],
+          "right": [
+            0.744637891575366,
+            0.6674686587624847,
+            1.3877787807814457e-17
+          ],
+          "up": [
+            0.1387745374111705,
+            -0.1548189230844058,
+            0.9781476007338057
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 3.806884013289929e-11
+        },
+        {
+          "eye": 2,
+          "video_x": 1584,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "circle",
+          "field_deg": 210,
+          "focal_px": 209.53884887695312,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 18.12800598144536,
+          "elevation_deg": 11.999999999999991,
+          "lon_deg": -81.04347962625774,
+          "lat_deg": 29.183641026230454,
+          "ellipsoid_m": 0.011012252420186996,
+          "approx_msl_m": 28.380012252420187,
+          "enu_m": [
+            1416.4459412295712,
+            413.7520426458496,
+            17.80937817633152
+          ],
+          "forward": [
+            0.30434182395406595,
+            0.9295960321632246,
+            0.20791169081775918
+          ],
+          "right": [
+            0.9503637605059219,
+            -0.31114100134350775,
+            -2.7755575615628914e-17
+          ],
+          "up": [
+            -0.06468985167205915,
+            -0.19759173633871047,
+            0.9781476007338057
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 4.2030701962092394e-11
+        },
+        {
+          "eye": 3,
+          "video_x": 16,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "circle",
+          "field_deg": 210,
+          "focal_px": 209.53884887695312,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 78.12800598144531,
+          "elevation_deg": 11.999999999999998,
+          "lon_deg": -81.04347880289691,
+          "lat_deg": 29.183640219956185,
+          "ellipsoid_m": 0.011024204082787037,
+          "approx_msl_m": 28.380024204082787,
+          "enu_m": [
+            1416.5260374686227,
+            413.6626860988605,
+            17.80937817633152
+          ],
+          "forward": [
+            0.9572246910876023,
+            0.2012302651033008,
+            0.2079116908177593
+          ],
+          "right": [
+            0.20572586893055608,
+            -0.9786096601059933,
+            0.0
+          ],
+          "up": [
+            -0.20346438908322978,
+            -0.04277281325430471,
+            0.9781476007338056
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 2.6880446814299954e-11
+        },
+        {
+          "eye": 4,
+          "video_x": 800,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "circle",
+          "field_deg": 210,
+          "focal_px": 209.53884887695312,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 138.12800598144528,
+          "elevation_deg": 11.999999999999995,
+          "lon_deg": -81.04347918690553,
+          "lat_deg": 29.183639191083437,
+          "ellipsoid_m": 0.011008492670953274,
+          "approx_msl_m": 28.380008492670953,
+          "enu_m": [
+            1416.4887005484613,
+            413.5486424475998,
+            17.80937817633152
+          ],
+          "forward": [
+            0.652882867133537,
+            -0.7283657670599245,
+            0.20791169081775923
+          ],
+          "right": [
+            -0.7446378915753665,
+            -0.6674686587624861,
+            1.3877787807814457e-17
+          ],
+          "up": [
+            -0.1387745374111704,
+            0.15481892308440587,
+            0.9781476007338057
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 3.806884013289929e-11
+        },
+        {
+          "eye": 5,
+          "video_x": 1584,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "equidistant",
+          "fit": "circle",
+          "field_deg": 210,
+          "focal_px": 209.53884887695312,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 198.12800598144523,
+          "elevation_deg": 11.999999999999995,
+          "lon_deg": -81.04348039427492,
+          "lat_deg": 29.18363896848494,
+          "ellipsoid_m": 0.010980825871229172,
+          "approx_msl_m": 28.37998082587123,
+          "enu_m": [
+            1416.3712673892485,
+            413.5239553433281,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.30434182395406384,
+            -0.9295960321632246,
+            0.20791169081775923
+          ],
+          "right": [
+            -0.9503637605059221,
+            0.31114100134350564,
+            1.3877787807814457e-17
+          ],
+          "up": [
+            0.0646898516720593,
+            0.19759173633871047,
+            0.9781476007338057
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 4.1671537793064025e-11
+        }
+      ]
+    },
+    {
+      "run": "R5_array5",
+      "video": "../R5_array5/00_B739_ring/Live.mp4",
+      "film": "../R5_array5/00_B739_ring/film.json",
+      "times": "../R5_array5/00_B739_ring/timestamps.csv",
+      "metadata": "../R5_array5/00_B739_ring/trial.json",
+      "cameras": [
+        {
+          "eye": 0,
+          "video_x": 16,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "stereographic",
+          "fit": "width",
+          "field_deg": 180,
+          "focal_px": 192.0,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 258.1280059814453,
+          "elevation_deg": 17.0,
+          "lon_deg": -81.04348121763573,
+          "lat_deg": 29.183639774759193,
+          "ellipsoid_m": 0.010968875139951706,
+          "approx_msl_m": 28.37996887513995,
+          "enu_m": [
+            1416.291171150197,
+            413.6133118903172,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.9358490721907293,
+            -0.19673662688291882,
+            0.29237170472273677
+          ],
+          "right": [
+            -0.20572586893055606,
+            0.9786096601059917,
+            0.0
+          ],
+          "up": [
+            0.2861177745833272,
+            0.06014842300479302,
+            0.9563047559630354
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 1.720845773671902e-06
+        },
+        {
+          "eye": 1,
+          "video_x": 800,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "stereographic",
+          "fit": "width",
+          "field_deg": 180,
+          "focal_px": 192.0,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 318.12800598144537,
+          "elevation_deg": 17.0,
+          "lon_deg": -81.04348083362716,
+          "lat_deg": 29.183640803631963,
+          "ellipsoid_m": 0.010984586551785469,
+          "approx_msl_m": 28.379984586551785,
+          "enu_m": [
+            1416.3285080703583,
+            413.72735554157794,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.638303452830832,
+            0.7121007571838098,
+            0.29237170472273677
+          ],
+          "right": [
+            0.7446378915753662,
+            0.6674686587624843,
+            0.0
+          ],
+          "up": [
+            0.1951489496113867,
+            -0.21771104976103445,
+            0.9563047559630354
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 1.7208291681729716e-06
+        },
+        {
+          "eye": 2,
+          "video_x": 1584,
+          "video_y": 96,
+          "width": 768,
+          "height": 768,
+          "model": "stereographic",
+          "fit": "width",
+          "field_deg": 180,
+          "focal_px": 192.0,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 18.128005981445337,
+          "elevation_deg": 17.0,
+          "lon_deg": -81.04347962625774,
+          "lat_deg": 29.183641026230454,
+          "ellipsoid_m": 0.011012252420186996,
+          "approx_msl_m": 28.380012252420187,
+          "enu_m": [
+            1416.4459412295712,
+            413.7520426458496,
+            17.80937817633152
+          ],
+          "forward": [
+            0.29754561935989743,
+            0.9088373840667286,
+            0.29237170472273677
+          ],
+          "right": [
+            0.9503637605059224,
+            -0.3111410013435074,
+            2.7755575615628914e-17
+          ],
+          "up": [
+            -0.09096882497194039,
+            -0.27785947276582745,
+            0.9563047559630354
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 1.7208172979902993e-06
+        },
+        {
+          "eye": 3,
+          "video_x": 16,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "stereographic",
+          "fit": "width",
+          "field_deg": 180,
+          "focal_px": 192.0,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 78.12800598144531,
+          "elevation_deg": 16.999999999999996,
+          "lon_deg": -81.04347880289691,
+          "lat_deg": 29.183640219956185,
+          "ellipsoid_m": 0.011024204082787037,
+          "approx_msl_m": 28.380024204082787,
+          "enu_m": [
+            1416.5260374686227,
+            413.6626860988605,
+            17.80937817633152
+          ],
+          "forward": [
+            0.9358490721907309,
+            0.19673662688291887,
+            0.29237170472273666
+          ],
+          "right": [
+            0.2057258689305561,
+            -0.9786096601059933,
+            -3.469446951953614e-18
+          ],
+          "up": [
+            -0.2861177745833271,
+            -0.060148423004793033,
+            0.9563047559630354
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 1.7208456597889627e-06
+        },
+        {
+          "eye": 4,
+          "video_x": 800,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "stereographic",
+          "fit": "width",
+          "field_deg": 180,
+          "focal_px": 192.0,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 138.12800598144526,
+          "elevation_deg": 16.999999999999993,
+          "lon_deg": -81.04347918690553,
+          "lat_deg": 29.183639191083437,
+          "ellipsoid_m": 0.011008492670953274,
+          "approx_msl_m": 28.380008492670953,
+          "enu_m": [
+            1416.4887005484613,
+            413.5486424475998,
+            17.80937817633152
+          ],
+          "forward": [
+            0.638303452830834,
+            -0.71210075718381,
+            0.2923717047227366
+          ],
+          "right": [
+            -0.7446378915753664,
+            -0.6674686587624862,
+            0.0
+          ],
+          "up": [
+            -0.19514894961138654,
+            0.2177110497610344,
+            0.9563047559630354
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 1.7208294516183246e-06
+        },
+        {
+          "eye": 5,
+          "video_x": 1584,
+          "video_y": 920,
+          "width": 768,
+          "height": 768,
+          "model": "stereographic",
+          "fit": "width",
+          "field_deg": 180,
+          "focal_px": 192.0,
+          "principal_x_px": 383.5,
+          "principal_y_px": 383.5,
+          "k": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "heading_deg": 198.12800598144526,
+          "elevation_deg": 16.99999999999999,
+          "lon_deg": -81.04348039427492,
+          "lat_deg": 29.18363896848494,
+          "ellipsoid_m": 0.010980825871229172,
+          "approx_msl_m": 28.37998082587123,
+          "enu_m": [
+            1416.3712673892485,
+            413.5239553433281,
+            17.80937817633152
+          ],
+          "forward": [
+            -0.297545619359896,
+            -0.9088373840667286,
+            0.29237170472273655
+          ],
+          "right": [
+            -0.9503637605059222,
+            0.3111410013435061,
+            0.0
+          ],
+          "up": [
+            0.09096882497194049,
+            0.27785947276582723,
+            0.9563047559630355
+          ],
+          "test_pixels": 1592,
+          "max_reprojection_error_px": 1.7208173637942955e-06
+        }
+      ]
+    }
+  ]
+}

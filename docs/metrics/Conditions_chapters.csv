@@ -1,0 +1,6 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,veil,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+737-900ER / departure / clear,M4_departure_B739_clear/00_B739_departure/Live.mp4,0.0,541,9,44.92,57.16,0,0,1.0,69.92,0,0.0028,2.15,14.15,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+A320neo / landing / scattered,M4_landing_A320neo_scattered/00_A320neo_landing/Live.mp4,18.0333,541,2,43.18,61.3,0,0,1.0,11.0,0.64,0.0036,2.25,12.407,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+DA42 / departure / rain,M4_departure_DA42_rain/00_DA42_departure/Live.mp4,36.0667,541,2,40.03,66.2,0,0,1.0,80.47,0.72,0.009,2.3,14.185,0.38,0,0,0,1,0,0,1.350000023841858,2,0.36,0
+C172P / landing / haze,M4_landing_C172P_haze/00_C172P_landing/Live.mp4,54.1,541,4,40.9,61.6,0,0,1.0,48.64,0.23,0.008,2.25,13.697,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+DA62 / departure / overcast,M4_departure_DA62_overcast/00_DA62_departure/Live.mp4,72.1333,541,5,38.85,64.59,0,0,1.0,81.81,1,0.004,2.5,13.504,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0

@@ -1,0 +1,6 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,rain,snow
+Boeing 737-900ER,T2_light1_2350/00_B739_outbound/Live.mp4,0.0,241,0,38.86,62.8,0,0,1.0,10.39,0.64,0.0036,1.4,13.375,0.63,0,0,0
+Airbus A320neo,T2_light1_2350/01_A320neo_outbound/Live.mp4,8.0333,241,0,38.51,63.26,0,0,1.0,10.39,0.64,0.0036,1.4,13.375,0.63,0,0,0
+Diamond DA42,T2_light1_2350/02_DA42_outbound/Live.mp4,16.0667,241,0,39.63,61.47,0,0,1.0,10.39,0.64,0.0036,1.4,13.375,0.63,0,0,0
+Cessna 172P,T2_light1_2350/03_C172P_outbound/Live.mp4,24.1,241,6,36.96,63.98,0,0,1.0,10.39,0.64,0.0036,1.4,13.375,0.63,0,0,0
+Diamond DA62,T2_light1_2350/04_DA62_outbound/Live.mp4,32.1333,241,0,37.72,62.43,0,0,1.0,10.39,0.64,0.0036,1.4,13.375,0.63,0,0,0

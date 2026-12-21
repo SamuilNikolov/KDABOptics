@@ -1,0 +1,7 @@
+﻿tag,model,fit,fov,width,height,pitch_deg,sky_pct,stereo_sky_pct,min_sky_eyes,min_horizon_eyes,zenith_eyes,horizon_pct,min_observed_eyes,center_min_views,center_2plus_pct,delivery_fps,p95_age_ms,unique_recorded_frames,recorded_frames,held
+R5_array0,equisolid,width,190,768,768,18.0,100.0,100.0,3,3,6,100.0,3,3,100.0,25.742,84.97,387,451,64
+R5_array1,equidistant,width,145,768,768,25.0,100.0,100.0,2,2,6,100.0,2,2,100.0,28.462,77.84,421,451,30
+R5_array2,equidistant,width,175,768,576,16.0,99.0139,98.0069,0,2,0,100.0,0,3,100.0,29.457,94.78,432,451,19
+R5_array3,rectilinear,width,108,768,432,20.0,83.2986,67.8958,0,1,0,100.0,0,2,100.0,29.636,91.5,419,451,32
+R5_array4,equidistant,inscribed,210,768,768,12.0,100.0,100.0,3,3,6,100.0,3,3,100.0,28.643,94.66,427,451,24
+R5_array5,stereographic,width,180,768,768,17.0,100.0,100.0,3,3,6,100.0,3,3,100.0,29.42,72.14,440,451,11

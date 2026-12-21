@@ -1,0 +1,5 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,rain,snow
+Calm,S2_cone0/00_DA42_rotate/Live.mp4,0.0,271,3,44.27,36.69,0,0,1.0,63.44,0.64,0.0036,1.4,14.299,0.63,0,0,0
+4 m/s toward northwest,S2_cone1/00_DA42_rotate/Live.mp4,9.0333,271,1,43.91,38.09,0,0,1.0,63.44,0.64,0.0036,1.4,14.299,0.63,0,0,0
+8 m/s toward northwest,S2_cone2/00_DA42_rotate/Live.mp4,18.0667,271,0,41.95,40.97,0,0,1.0,63.44,0.64,0.0036,1.4,14.299,0.63,0,0,0
+8 m/s toward southeast,S2_cone3/00_DA42_rotate/Live.mp4,27.1,271,0,41.9,40.07,0,0,1.0,63.44,0.64,0.0036,1.4,14.299,0.63,0,0,0

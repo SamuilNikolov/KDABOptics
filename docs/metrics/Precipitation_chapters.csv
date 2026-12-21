@@ -1,0 +1,7 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,rain,snow
+Runway shower,M_shower/00_B739_rotate/Live.mp4,0.0,241,2,41.57,46.03,0,0,1.0,80.47,0.72,0.009,0.36,0
+Twin departure on wet pavement,M_shower/01_DA42_rotate/Live.mp4,8.0333,241,0,39.75,41.25,0,0,1.0,80.47,0.72,0.009,0.36,0
+Longer rain exposure,M_passing/02_A320neo_land/Live.mp4,16.0667,241,9,33.7,60.6,0,0,1.0,80.47,0.72,0.009,0.36,0
+Reduced visibility,M_ceiling/00_B739_rotate/Live.mp4,24.1,241,0,41.38,41.11,0,0,1.0,80.47,0.72,0.023,0.65,0
+Squall,M_squall/01_DA42_rotate/Live.mp4,32.1333,241,0,38.4,45.73,0,0,1.0,68.22,0.87,0.019,1,0
+Synthetic snow stress test,M_flakes/00_B739_rotate/Live.mp4,40.1667,241,1,39.53,40.96,0,0,1.0,81.81,0.7,0.016,0,0.95

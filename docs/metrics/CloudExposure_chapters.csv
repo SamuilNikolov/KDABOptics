@@ -1,0 +1,4 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+Overcast / +0 EV,X5_level0_rigfilm/00_B739_ring/Live.mp4,0.0,241,56,23.09,118.54,6,0,1.0,56.91,1,0.016,2.2,14.077,0.38,0,0,1,0,0,0,0,0,0
+Overcast / +0.67 EV,X5_level1_rigfilm/00_B739_ring/Live.mp4,8.0333,241,62,22.31,122.5,5,0,1.0,56.91,1,0.016,2.5,13.407,0.38,0,0,1,0,0,0,0,0,0
+Overcast / +1.33 EV,X5_level2_rigfilm/00_B739_ring/Live.mp4,16.0667,241,58,22.78,121.83,1,0,1.0,56.91,1,0.016,2.7,12.747,0.38,0,0,1,0,0,0,0,0,0

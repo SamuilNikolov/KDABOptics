@@ -1,0 +1,9 @@
+﻿session,original_tilt_deg,candidate_tilt_deg,original_two_view_pct,candidate_two_view_pct,original_min,candidate_min,candidate_horizon_min,candidate_zenith
+P_ring0,25.0,25.0,100.0,100.0,2,2,2,6
+P_ring1,18.0,18.0,100.0,100.0,2,2,2,6
+P_ring2,12.0,12.0,100.0,100.0,3,3,3,6
+P_ring3,12.0,59,100.0,100.0,3,4,4,6
+P_ring4,17.0,17.0,100.0,100.0,3,3,3,6
+P_ring5,20.0,42,82.6181,98.7778,0,0,2,0
+P_ring6,16.0,49,98.0069,100.0,0,2,2,6
+P_ring7,20.0,37,67.8958,85.1389,0,0,1,0

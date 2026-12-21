@@ -1,0 +1,5 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,rain,snow
+Original sky fill,E_fill0_rigfilm/00_B739_ring/Live.mp4,0.0,211,59,21.58,132.26,5,0,1.0,48.64,0.64,0.0036,1.4,14.197,0.63,0.0,0,0
+Additional sky fill,E_fill1_rigfilm/00_B739_ring/Live.mp4,7.0333,212,63,21.16,137.31,0,0,1.0,48.64,0.64,0.0036,2.25,14.197,0.63,0.0,0,0
+One third stop brighter and reduced falloff,E_fill2_rigfilm/00_B739_ring/Live.mp4,14.1,211,58,21.82,131.84,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0.0,0,0
+Brighter with stronger haze,E_fill3_rigfilm/00_B739_ring/Live.mp4,21.1333,211,59,21.66,133.49,0,0,1.0,48.64,0.64,0.008,2.25,13.867,0.38,0.0,0,0

@@ -1,0 +1,7 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,veil,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+737-900ER / Reference,N4_rgb_runwayB739/00_B739_departure/Live.mp4,0.0,541,0,36.74,71.28,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,2,3,0,1,1.350000023841858,0,0,0
+737-900ER / Light haze,C5_vis0_B739/00_B739_departure/Live.mp4,18.0333,541,1,38.68,69.65,0,0,1.0,48.64,0.64,0.0018,2.25,13.867,0.38,0,0,2,3,0,1,1.350000023841858,0,0,0
+737-900ER / Low haze,C5_vis1_B739/00_B739_departure/Live.mp4,36.0667,541,6,37.61,72.24,0,0,1.0,48.64,0.64,0.00075,2.25,13.867,0.38,0,0,2,3,0,1,1.350000023841858,0,0,0
+Cessna 172P / Reference,N4_rgb_runwayC172P/00_C172P_departure/Live.mp4,54.1,541,0,38.49,70.15,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,2,3,0,1,1.350000023841858,0,0,0
+Cessna 172P / Light haze,C5_vis0_C172P/00_C172P_departure/Live.mp4,72.1333,541,0,38.11,72.14,0,0,1.0,48.64,0.64,0.0018,2.25,13.867,0.38,0,0,2,3,0,1,1.350000023841858,0,0,0
+Cessna 172P / Low haze,C5_vis1_C172P/00_C172P_departure/Live.mp4,90.1667,541,0,38.01,70.43,0,0,1.0,48.64,0.64,0.00075,2.25,13.867,0.38,0,0,2,3,0,1,1.350000023841858,0,0,0

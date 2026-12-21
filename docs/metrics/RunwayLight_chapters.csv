@@ -1,0 +1,5 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,rain,snow
+Original sky fill,E_fill0_foliage/00_B739_rotate/Live.mp4,0.0,211,0,45.01,31.74,0,0,1.0,48.64,0.64,0.0036,1.4,14.197,0.63,0.0,0,0
+Additional sky fill,E_fill1_foliage/00_B739_rotate/Live.mp4,7.0333,211,4,43.28,40.99,0,0,1.0,48.64,0.64,0.0036,2.25,14.197,0.63,0.0,0,0
+One third stop brighter and reduced falloff,E_fill2_foliage/00_B739_rotate/Live.mp4,14.0667,211,8,44.96,32.43,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0.0,0,0
+Brighter with stronger haze,E_fill3_foliage/00_B739_rotate/Live.mp4,21.1,211,4,43.78,36.63,0,0,1.0,48.64,0.64,0.008,2.25,13.867,0.38,0.0,0,0

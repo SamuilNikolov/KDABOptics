@@ -1,0 +1,5 @@
+﻿actor,kind,run,scene_s,fov,sensor_width,crop_x,crop_y,span_px,fps,fog,sun_elevation
+B739,departure,M6_roof_B739,464.553541,8,1280,73,316,155.65,35.92,0.0018,48.64
+B739,departure,M7_gate_B739,464.553541,8,1536,160,404,186.77,33.66,0.0018,48.64
+A320neo,landing,M6_roof_A320neo,342.328103,4.5,1280,193,257,206.55,40.64,0.0018,63.44
+A320neo,landing,M7_gate_A320neo,342.328103,4.5,1536,303,333,247.86,37.9,0.0018,63.44

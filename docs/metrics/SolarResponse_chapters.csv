@@ -1,0 +1,6 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,veil,disk_ev,cloud_study,solar_mode,fan_finish,patina,sensor_width,sensor_height,sensor_field,sensor_model,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+Reference,E5_disk0/00_B739_ring/Live.mp4,0.0,272,75,21.77,131.63,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0.5,0,0,0,0,False,False,1024,1024,190,2,0,1,0,0,0,0,0,0
+4 stops,E5_disk1/00_B739_ring/Live.mp4,9.0667,271,82,20.95,131.59,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0.5,0,4,0,0,False,False,1024,1024,190,2,0,1,0,0,0,0,0,0
+4 stops + 1.2% wing,E5_disk2/00_B739_ring/Live.mp4,18.1,271,86,20.54,134.48,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0.5,0.012,4,0,0,False,False,1024,1024,190,2,0,1,0,0,0,0,0,0
+6 stops + 1.2% wing,E5_disk3/00_B739_ring/Live.mp4,27.1333,272,89,20.22,138.3,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0.5,0.012,6,0,0,False,False,1024,1024,190,2,0,1,0,0,0,0,0,0
+8 stops + 1.2% wing,E5_disk4/00_B739_ring/Live.mp4,36.2,272,87,20.47,136.2,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0.5,0.012,8,0,0,False,False,1024,1024,190,2,0,1,0,0,0,0,0,0

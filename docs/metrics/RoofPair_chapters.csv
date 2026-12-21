@@ -1,0 +1,6 @@
+﻿title,start_s,frames,earlier_frame,revised_frame,earlier,revised,earlier_holds,revised_holds,p50_ms,p95_ms,max_ms
+Boeing 737-900ER   /   Departure,0.0,330,195,195,A4_departure1/00_B739_departure,M6_roof_B739/00_B739_departure,0,0,8.349,21.982,29.042
+Airbus A320neo   /   Landing,11.0,330,195,195,A4_landing1/01_A320neo_landing,M6_roof_A320neo/00_A320neo_landing,0,0,16.067,34.99,47.247
+Diamond DA42   /   Landing,22.0,330,195,195,A4_landing1/02_DA42_landing,M6_roof_DA42/00_DA42_landing,3,0,7.823,20.533,31.039
+Cessna 172P   /   Departure,33.0,330,195,196,A4_departure1/03_C172P_departure,M6_roof_C172P/00_C172P_departure,0,0,15.361,33.968,40.109
+Diamond DA62   /   Departure,44.0,330,195,195,A4_departure1/04_DA62_departure,M6_roof_DA62/00_DA62_departure,2,0,6.276,25.217,30.22

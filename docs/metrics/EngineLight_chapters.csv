@@ -1,0 +1,5 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,veil,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+A320neo / landing / Original fan,F5_fan0_landing/00_A320neo_landing/Live.mp4,0.0,541,0,43.35,62.95,0,0,1.0,63.44,0.64,0.0036,2.25,13.969,0.38,0,0,2,3,0,1,1.350000023841858,0,0,0
+A320neo / landing / Matte blades,F5_fan1_landing/00_A320neo_landing/Live.mp4,18.0333,541,0,41.01,66.14,0,0,1.0,63.44,0.64,0.0036,2.25,13.969,0.38,0,0,2,3,0,1,1.350000023841858,0,0,0
+A320neo / departure / Original fan,F5_fan0_departure/00_A320neo_departure/Live.mp4,36.0667,541,0,39.31,67.97,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,2,3,0,1,1.350000023841858,0,0,0
+A320neo / departure / Matte blades,F5_fan1_departure/00_A320neo_departure/Live.mp4,54.1,541,2,38.71,67.58,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,2,3,0,1,1.350000023841858,0,0,0

@@ -1,0 +1,3 @@
+﻿phase,first_left,first_right,frames,median_offset_ms,p95_offset_ms,max_offset_ms
+landing,60,61,480,15.86,31.836,39.459
+departure,61,61,480,4.32,22.07,27.294

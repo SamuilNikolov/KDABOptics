@@ -1,0 +1,13 @@
+﻿edge,method,median_ms,max_delta,changed_channels
+1024,tiles,23.811,0,0
+1024,array,15.135,0,0
+1024,threaded,13.358,0,0
+768,tiles,18.105,0,0
+768,array,11.085,0,0
+768,threaded,8.955,0,0
+896,tiles,19.432,0,0
+896,array,13.092,0,0
+896,threaded,11.226,0,0
+1280,tiles,30.569,0,0
+1280,array,21.134,0,0
+1280,threaded,16.676,0,0

@@ -1,0 +1,5 @@
+﻿case,samples,ms,fps,changing_pixels,integrated_mae,integrated_p95,instantaneous_mae,preference
+00_B739_outbound,3,2,42.52,2389,0.2847,0.6211,5.7775,integrated
+00_B739_outbound,5,5,33.39,4830,0.2716,0.5906,7.105,integrated
+01_DA42_outbound,3,2,37.4,1740,0.2831,0.6296,11.4841,integrated
+01_DA42_outbound,5,5,31.38,3228,0.28,0.6251,12.4733,integrated

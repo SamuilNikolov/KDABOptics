@@ -1,0 +1,7 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+15h UTC / Reference,G3_grain0_1500/00_B739_rotate/Live.mp4,0.0,211,0,44.95,35.58,0,0,1.0,56.91,0,0.0036,2.25,14.083,0.38,0,0,1,0,0,0,0,0,0
+15h UTC / Field texture,G3_grain2_1500/00_B739_rotate/Live.mp4,7.0333,211,5,44.1,37.07,0,0,1.0,56.91,0,0.0036,2.25,14.083,0.38,0,0,1,0,0,1.350000023841858,0,0,0
+15h UTC / Finer foliage without field texture,Q3_sprout1_1500/00_B739_rotate/Live.mp4,14.0667,211,0,43.81,39.77,0,0,1.0,56.91,0,0.0036,2.25,14.083,0.38,0,0,1,0,0,0,0,0,0
+20h30 UTC / Reference,G3_grain0_2050/00_B739_rotate/Live.mp4,21.1,211,1,43.52,38.83,0,0,1.0,48.64,0,0.0036,2.25,14.019,0.38,0,0,1,0,0,0,0,0,0
+20h30 UTC / Field texture,G3_grain2_2050/00_B739_rotate/Live.mp4,28.1333,211,2,43.94,38.61,0,0,1.0,48.64,0,0.0036,2.25,14.019,0.38,0,0,1,0,0,1.350000023841858,0,0,0
+20h30 UTC / Finer foliage without field texture,Q3_sprout1_2050/00_B739_rotate/Live.mp4,35.1667,211,4,42.77,54.73,0,0,1.0,48.64,0,0.0036,2.25,14.019,0.38,0,0,1,0,0,0,0,0,0

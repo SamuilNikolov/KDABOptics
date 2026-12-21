@@ -1,0 +1,5 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,veil,disk_ev,cloud_study,solar_mode,fan_finish,patina,sensor_width,sensor_height,sensor_field,sensor_model,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+20h30 UTC / Original sheets,Z5_park0_2050/00_C172P_outbound/Live.mp4,0.0,181,0,36.77,76.53,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,0,2,0,False,False,1024,576,6,1,2,3,0,1,1.350000023841858,0,0,0
+20h30 UTC / Aged panels,Z5_park1_2050/00_C172P_outbound/Live.mp4,6.0333,181,0,32.98,86.35,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,0,2,0,False,True,1024,576,6,1,2,3,0,1,1.350000023841858,0,0,0
+14h30 UTC / Original sheets,Z5_park0_1450/00_C172P_outbound/Live.mp4,12.0667,181,0,33.13,83.0,0,0,1.0,50.36,0.64,0.0036,2.25,13.882,0.38,0,0,0,2,0,False,False,1024,576,6,1,2,3,0,1,1.350000023841858,0,0,0
+14h30 UTC / Aged panels,Z5_park1_1450/00_C172P_outbound/Live.mp4,18.1,181,0,33.11,84.78,0,0,1.0,50.36,0.64,0.0036,2.25,13.882,0.38,0,0,0,2,0,False,True,1024,576,6,1,2,3,0,1,1.350000023841858,0,0,0

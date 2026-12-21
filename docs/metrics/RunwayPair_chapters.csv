@@ -1,0 +1,11 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,veil,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+737-900ER / departure,A4_departure2/00_B739_departure/Live.mp4,0.0,541,0,42.32,61.98,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+737-900ER / landing,A4_landing2/00_B739_landing/Live.mp4,18.0333,541,0,41.86,61.97,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+A320neo / departure,A4_departure2/01_A320neo_departure/Live.mp4,36.0667,541,1,42.25,63.02,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+A320neo / landing,A4_landing2/01_A320neo_landing/Live.mp4,54.1,541,0,41.56,64.13,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+DA42 / departure,A4_departure2/02_DA42_departure/Live.mp4,72.1333,541,0,42.5,63.32,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+DA42 / landing,A4_landing2/02_DA42_landing/Live.mp4,90.1667,542,6,41.62,62.93,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+C172P / departure,A4_departure2/03_C172P_departure/Live.mp4,108.2333,541,4,41.19,63.82,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+C172P / landing,A4_landing2/03_C172P_landing/Live.mp4,126.2667,541,0,41.74,63.8,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+DA62 / departure,A4_departure2/04_DA62_departure/Live.mp4,144.3,541,1,42.33,63.19,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+DA62 / landing,A4_landing2/04_DA62_landing/Live.mp4,162.3333,541,1,40.57,65.4,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0

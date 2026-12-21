@@ -1,0 +1,6 @@
+﻿eye,angle,law,width,height,fit,span_px,x,y
+0,8,Rectilinear,1024,576,width,191.32,511,280
+1,24,Rectilinear,1024,576,width,62.94,511,287
+5,135,Equidistant,1024,576,diagonal,13.03,733,312
+2,150,Equidistant,1024,1024,width,10.24,507,553
+3,190,Equisolid,1024,1024,width,7.98,177,527

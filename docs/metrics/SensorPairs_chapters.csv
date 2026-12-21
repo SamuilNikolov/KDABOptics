@@ -1,0 +1,9 @@
+﻿chapter,start_s,left,right,left_first,right_first,median_ms,p95_ms,max_ms
+Lens projection,0.0,N3_eye1024_0,N3_eye1024_2,0,0,13.53,40.719,50.758
+Wide versus narrow,10.0,N3_eye1024_1,N3_eye1024_7,0,0,17.382,34.118,47.396
+Fit inside the sensor,20.0,N3_eye1024_4,N3_eye1024_5,0,0,13.931,38.723,52.214
+Fit to the corners,30.0,N3_eye1024_5,N3_eye1024_6,0,0,14.914,37.733,49.588
+Sensor shape,40.0,N3_eye1024_8,N3_eye1024_9,0,1,9.731,43.223,51.564
+Fisheye resolution,50.0,N3_eye768_0,N3_eye1024_0,0,0,14.597,37.024,47.773
+Rectilinear resolution,60.0,N3_eye768_7,N3_eye1024_7,0,0,16.001,42.237,48.891
+Sensor noise,70.0,N3_eye1024_0,N3_eye1024_3,0,0,15.908,35.676,44.918

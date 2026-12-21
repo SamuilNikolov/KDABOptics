@@ -1,0 +1,49 @@
+﻿tag,shot,eye,area,tested,changed_1plus,changed_4plus,changed_12plus,mean_abs_peak,p99_abs_peak
+G3_grain1_1500,00_B739_rotate,cam0,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain1_1500,00_B739_rotate,cam0,middle,204800,11892,0,0,0.0591,1.0
+G3_grain1_1500,00_B739_rotate,cam0,foreground,204800,133753,10284,0,1.1179,5.0
+G3_grain1_1500,00_B739_rotate,cam1,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain1_1500,00_B739_rotate,cam1,middle,204800,85174,4042,0,0.6667,4.0
+G3_grain1_1500,00_B739_rotate,cam1,foreground,204800,92137,13037,0,0.8968,6.0
+G3_grain1_1500,01_A320neo_land,cam0,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain1_1500,01_A320neo_land,cam0,middle,204800,58,0,0,0.0003,0.0
+G3_grain1_1500,01_A320neo_land,cam0,foreground,204800,44908,2447,0,0.3187,4.0
+G3_grain1_1500,01_A320neo_land,cam1,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain1_1500,01_A320neo_land,cam1,middle,204800,59971,2126,0,0.4433,4.0
+G3_grain1_1500,01_A320neo_land,cam1,foreground,204800,69744,7614,0,0.616,5.0
+G3_grain2_1500,00_B739_rotate,cam0,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain2_1500,00_B739_rotate,cam0,middle,204800,17365,41,0,0.0947,1.0
+G3_grain2_1500,00_B739_rotate,cam0,foreground,204800,148375,40888,311,1.9996,9.0
+G3_grain2_1500,00_B739_rotate,cam1,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain2_1500,00_B739_rotate,cam1,middle,204800,96997,23053,124,1.1932,8.0
+G3_grain2_1500,00_B739_rotate,cam1,foreground,204800,100297,34745,1232,1.6371,11.0
+G3_grain2_1500,01_A320neo_land,cam0,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain2_1500,01_A320neo_land,cam0,middle,204800,125,0,0,0.0006,0.0
+G3_grain2_1500,01_A320neo_land,cam0,foreground,204800,54647,8386,65,0.5532,7.0
+G3_grain2_1500,01_A320neo_land,cam1,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain2_1500,01_A320neo_land,cam1,middle,204800,69269,13851,10,0.7836,7.0
+G3_grain2_1500,01_A320neo_land,cam1,foreground,204800,77054,21252,804,1.1127,10.0
+G3_grain1_2050,00_B739_rotate,cam0,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain1_2050,00_B739_rotate,cam0,middle,204800,11607,0,0,0.0576,1.0
+G3_grain1_2050,00_B739_rotate,cam0,foreground,204800,133178,9823,0,1.1027,5.0
+G3_grain1_2050,00_B739_rotate,cam1,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain1_2050,00_B739_rotate,cam1,middle,204800,84772,3595,0,0.653,4.0
+G3_grain1_2050,00_B739_rotate,cam1,foreground,204800,90680,11629,0,0.8556,5.0
+G3_grain1_2050,01_A320neo_land,cam0,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain1_2050,01_A320neo_land,cam0,middle,204800,66,0,0,0.0003,0.0
+G3_grain1_2050,01_A320neo_land,cam0,foreground,204800,44720,2345,0,0.3157,4.0
+G3_grain1_2050,01_A320neo_land,cam1,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain1_2050,01_A320neo_land,cam1,middle,204800,59255,1934,0,0.4339,3.0
+G3_grain1_2050,01_A320neo_land,cam1,foreground,204800,68366,6661,0,0.5836,5.0
+G3_grain2_2050,00_B739_rotate,cam0,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain2_2050,00_B739_rotate,cam0,middle,204800,17242,32,0,0.0933,1.0
+G3_grain2_2050,00_B739_rotate,cam0,foreground,204800,147983,39926,278,1.9699,9.0
+G3_grain2_2050,00_B739_rotate,cam1,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain2_2050,00_B739_rotate,cam1,middle,204800,96708,22061,98,1.1644,8.0
+G3_grain2_2050,00_B739_rotate,cam1,foreground,204800,99471,32864,970,1.5555,10.0
+G3_grain2_2050,01_A320neo_land,cam0,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain2_2050,01_A320neo_land,cam0,middle,204800,109,0,0,0.0005,0.0
+G3_grain2_2050,01_A320neo_land,cam0,foreground,204800,54324,8223,57,0.5459,7.0
+G3_grain2_2050,01_A320neo_land,cam1,sky and aircraft,512000,0,0,0,0.0,0.0
+G3_grain2_2050,01_A320neo_land,cam1,middle,204800,68660,13354,4,0.7648,6.0
+G3_grain2_2050,01_A320neo_land,cam1,foreground,204800,76328,19679,609,1.0484,9.0

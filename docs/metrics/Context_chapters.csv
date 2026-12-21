@@ -1,0 +1,6 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+737-900ER / Instantaneous,P3_full1280_2_1/00_B739_outbound/Live.mp4,0.0,181,7,45.0,44.9,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,1,0,0,0,0,0,0
+A320neo / Instantaneous,P3_full1280_2_1/01_A320neo_outbound/Live.mp4,6.0333,181,0,45.04,45.25,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,1,0,0,0,0,0,0
+DA42 / Instantaneous,P3_full1280_2_1/02_DA42_outbound/Live.mp4,12.0667,181,0,45.1,33.07,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,1,0,0,0,0,0,0
+C172P / Instantaneous,P3_full1280_2_1/03_C172P_outbound/Live.mp4,18.1,181,2,43.99,36.71,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,1,0,0,0,0,0,0
+DA62 / Instantaneous,P3_full1280_2_1/04_DA62_outbound/Live.mp4,24.1333,181,3,31.59,52.88,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0,0,1,0,0,0,0,0,0

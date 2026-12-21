@@ -1,0 +1,3 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,veil,disk_ev,cloud_study,solar_mode,fan_finish,patina,sensor_width,sensor_height,sensor_field,sensor_model,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+737-900ER / Departure,M7_gate_B739/00_B739_departure/Live.mp4,0.0,541,0,33.66,77.36,0,0,1.0,48.64,0.64,0.0018,2.25,13.867,0.38,0,0,0,6,2,True,True,1536,864,8,1,2,3,0,1,1.350000023841858,0,0,0
+A320neo / Landing,M7_gate_A320neo/00_A320neo_landing/Live.mp4,18.0333,541,4,37.9,71.67,5,0,1.0,63.44,0.64,0.0018,2.25,13.969,0.38,0,0,0,6,2,True,True,1536,864,4.5,1,2,3,0,1,1.350000023841858,0,0,0

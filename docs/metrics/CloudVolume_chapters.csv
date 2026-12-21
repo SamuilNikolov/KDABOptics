@@ -1,0 +1,7 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,veil,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+Standard sampling / noise x1.00 / layout x1.00,X6_volume0/00_B739_outbound/Live.mp4,0.0,181,6,44.95,52.09,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+Higher sampling / noise x1.00 / layout x1.00,X6_volume1/00_B739_outbound/Live.mp4,6.0333,181,7,45.0,54.16,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+Higher sampling / noise x1.45 / layout x1.00,X6_volume2/00_B739_outbound/Live.mp4,12.0667,181,4,44.98,55.46,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+Higher sampling / noise x1.00 / layout x0.64,X6_volume3/00_B739_outbound/Live.mp4,18.1,181,3,44.97,56.0,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+Higher sampling / noise x1.00 / layout x1.65,X6_volume4/00_B739_outbound/Live.mp4,24.1333,181,4,44.99,56.3,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0
+Higher sampling / noise x1.45 / layout x1.65,X6_volume5/00_B739_outbound/Live.mp4,30.1667,181,5,44.67,55.89,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,1,0,0,1.350000023841858,0,0,0

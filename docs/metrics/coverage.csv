@@ -1,0 +1,9 @@
+﻿tag,model,fit,fov,width,height,pitch_deg,sky_pct,stereo_sky_pct,min_sky_eyes,min_horizon_eyes,zenith_eyes,horizon_pct,min_observed_eyes,center_min_views,center_2plus_pct,delivery_fps,p95_age_ms,unique_recorded_frames,recorded_frames,held
+P_ring0,equidistant,width,145,1024,1024,25.0,100.0,100.0,2,2,6,100.0,2,2,100.0,21.114,124.61,359,511,152
+P_ring1,equidistant,width,170,1024,1024,18.0,100.0,100.0,2,2,6,100.0,2,3,100.0,21.098,133.85,359,512,153
+P_ring2,equisolid,width,190,1024,1024,12.0,100.0,100.0,3,3,6,100.0,3,3,100.0,21.524,137.29,366,511,145
+P_ring3,equidistant,inscribed,210,1024,1024,12.0,100.0,100.0,3,3,6,100.0,3,3,100.0,21.663,135.88,369,511,142
+P_ring4,stereographic,width,180,1024,1024,17.0,100.0,100.0,3,3,6,100.0,3,3,100.0,22.196,130.8,378,511,133
+P_ring5,equisolid,diagonal,185,1024,576,20.0,87.125,82.6181,0,2,0,100.0,0,2,100.0,21.929,128.66,373,511,138
+P_ring6,equidistant,width,175,1024,768,16.0,99.0139,98.0069,0,2,0,100.0,0,3,100.0,21.992,130.0,375,511,136
+P_ring7,rectilinear,width,108,1024,576,20.0,83.2986,67.8958,0,1,0,100.0,0,1,95.35,22.671,122.62,386,511,125

@@ -1,0 +1,4 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,rain,snow
+Daylight with scattered clouds,X_sky0/00_B739_ring/Live.mp4,0.0,572,159,21.71,132.44,0,0,1.0,48.64,0.64,0.0036,0,0
+Denser cloud layer,X_sky2/00_B739_ring/Live.mp4,19.0667,572,140,22.73,127.98,0,0,1.0,56.91,0.77,0.0036,0,0
+Low sun,X_sky1/00_B739_ring/Live.mp4,38.1333,571,168,21.24,136.36,0,0,1.0,9.78,0.64,0.0036,0,0

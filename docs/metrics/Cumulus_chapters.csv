@@ -1,0 +1,5 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,veil,disk_ev,cloud_study,solar_mode,fan_finish,patina,sensor_width,sensor_height,sensor_field,sensor_model,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+Standard sky,X6_volume0/00_B739_outbound/Live.mp4,0.0,181,6,44.95,52.09,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0.0,0,0,False,False,1280,720,20,1,0,1,0,0,1.350000023841858,0,0,0
+Close cloud field,X6_volume3/00_B739_outbound/Live.mp4,6.0333,181,3,44.97,56.0,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0.0,3,0,False,False,1280,720,20,1,0,1,0,0,1.350000023841858,0,0,0
+Close with detail,X8_volume6/00_B739_outbound/Live.mp4,12.0667,181,3,44.93,52.61,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,6,0,False,False,1280,720,20,1,0,1,0,0,1.350000023841858,0,0,0
+Intermediate with detail,X8_volume7/00_B739_outbound/Live.mp4,18.1,181,10,44.88,55.51,0,0,1.0,81.81,0.64,0.0036,2.25,14.029,0.38,0,0,0,7,0,False,False,1280,720,20,1,0,1,0,0,1.350000023841858,0,0,0

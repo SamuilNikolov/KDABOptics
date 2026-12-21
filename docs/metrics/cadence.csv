@@ -1,0 +1,4 @@
+﻿run,frames,fully_inside,partial,outside,full_seconds,start_scene_s,end_scene_s,width_min_px,width_median_px,width_max_px,height_min_px,height_median_px,height_max_px,source_start,updates_s,held,across_runs_p95_ms,across_runs_max_ms
+N5_pace768_1,348,348,0,0,11.6,480.01,491.593,9.8,15.48,24.73,3.2,8.98,22.03,20,29.569,5,37.96,45.756
+N5_pace896_0,348,348,0,0,11.6,480.002,491.568,11.43,18.05,28.85,3.73,10.45,25.7,20,25.218,54,37.96,45.756
+N5_pace1024_2,348,348,0,0,11.6,480.028,491.567,13.08,20.64,32.97,4.27,11.96,29.37,20,21.075,103,37.96,45.756

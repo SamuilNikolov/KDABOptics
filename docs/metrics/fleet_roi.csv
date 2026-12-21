@@ -1,0 +1,7 @@
+﻿mode,band,views,poses,median_mae,worst_mae,peak,worst_p99,worst_area_pct_above_8,total_variation_ratio
+independent,all,9,3,0.0,0.0,0,0.0,0.0,1.0
+independent,near,6,2,0.0,0.0,0,0.0,0.0,1.0
+independent,far,3,1,0.0,0.0,0,0.0,0.0,1.0
+reprojected,all,25,8,0.0593,0.1432,134,3.0,0.728,0.99239
+reprojected,near,15,5,0.081,0.1432,134,3.0,0.728,0.9897
+reprojected,far,10,3,0.0213,0.0508,44,2.0,0.178,1.00529

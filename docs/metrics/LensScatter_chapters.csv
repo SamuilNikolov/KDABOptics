@@ -1,0 +1,5 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,veil,aircraft_exposure_ms,aircraft_samples,aircraft_readout_ms,exposure_sync,inset,particle_ms,rain,snow
+Lens scatter 0%,E4_wing0/00_B739_ring/Live.mp4,0.0,271,65,22.85,126.37,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0.5,0,0,1,0,0,0,0,0,0
+Lens scatter 0.1%,E4_wing1/00_B739_ring/Live.mp4,9.0333,271,85,20.58,136.1,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0.5,0.001,0,1,0,0,0,0,0,0
+Lens scatter 0.4%,E4_wing2/00_B739_ring/Live.mp4,18.0667,271,86,20.49,135.55,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0.5,0.004,0,1,0,0,0,0,0,0
+Lens scatter 1.2%,E4_wing3/00_B739_ring/Live.mp4,27.1,271,89,20.18,139.19,0,0,1.0,48.64,0.64,0.0036,2.25,13.867,0.38,0.5,0.012,0,1,0,0,0,0,0,0

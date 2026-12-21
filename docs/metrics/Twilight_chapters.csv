@@ -1,0 +1,5 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,aircraft_exposure_ms,aircraft_samples,exposure_sync,inset,rain,snow
+Original sunset,X2_dusk0/00_B739_ring/Live.mp4,0.0,361,67,24.36,95.77,0,0,1.0,9.78,0.64,0.0036,1.4,13.341,0.63,0,0,1,0,0.0,0,0
+Additional skylight,X2_dusk1/00_B739_ring/Live.mp4,12.0333,361,46,26.28,88.1,0,0,1.0,9.78,0.64,0.0036,2.7,13.341,0.63,0,0,1,0,0.0,0,0
+Two thirds stop lift,X2_dusk2/00_B739_ring/Live.mp4,24.0667,361,18,28.91,70.31,0,0,1.0,9.78,0.64,0.0036,2.7,12.671,0.4,0,0,1,0,0.0,0,0
+One and one third stops lift,X2_dusk3/00_B739_ring/Live.mp4,36.1,361,27,27.77,76.96,0,0,1.0,9.78,0.64,0.0036,2.7,12.011,0.4,0,0,1,0,0.0,0,0

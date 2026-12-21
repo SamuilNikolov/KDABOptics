@@ -1,0 +1,7 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,aircraft_exposure_ms,aircraft_samples,exposure_sync,inset,rain,snow
+DA42 / Instantaneous,I2_aa1_0/01_DA42_outbound/Live.mp4,0.0,181,8,44.7,30.02,0,0,1.0,63.44,0,0.0036,1.25,14.451,0.63,0,0,1,0,0.0,0,0
+DA42 / Five samples over five milliseconds,I2_aa5_5/01_DA42_outbound/Live.mp4,6.0333,181,0,37.2,69.98,0,0,1.0,63.44,0,0.0036,1.25,14.451,0.63,0,5,5,0,0.0,0,0
+C172P / Instantaneous,I2_aa1_0/02_C172P_outbound/Live.mp4,12.0667,181,4,44.58,30.86,0,0,1.0,63.44,0,0.0036,1.25,14.451,0.63,0,0,1,0,0.0,0,0
+C172P / Five samples over five milliseconds,I2_aa5_5/02_C172P_outbound/Live.mp4,18.1,181,0,36.62,71.53,0,0,1.0,63.44,0,0.0036,1.25,14.451,0.63,0,5,5,0,0.0,0,0
+737-900ER / Instantaneous,I2_aa1_0/00_B739_outbound/Live.mp4,24.1333,181,2,45.03,25.3,0,0,1.0,63.44,0,0.0036,1.25,14.451,0.63,0,0,1,0,0.0,0,0
+737-900ER / Five samples over five milliseconds,I2_aa5_5/00_B739_outbound/Live.mp4,30.1667,181,0,35.03,75.32,0,0,1.0,63.44,0,0.0036,1.25,14.451,0.63,0,5,5,0,0.0,0,0

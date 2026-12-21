@@ -1,0 +1,5 @@
+﻿run,edge,study,samples,detail_sd,rms_static,rms_wind,rms_reversed,wind_consistent,max_pair_p95,fps,held
+X8_sky0,768,0,17000,0.572,0.5061,0.16,0.9079,True,1.0,27.53,26
+X8_sky3,768,3,17000,2.455,1.6481,0.1801,2.6053,True,0.531,29.25,9
+X8_sky6,768,6,17000,3.403,2.6529,0.1945,3.9553,True,0.643,28.9,14
+X8_sky7,768,7,17000,1.383,1.1302,0.155,1.7595,True,0.719,28.94,14

@@ -1,0 +1,5 @@
+﻿title,source,start_s,frames,held,fps,age95_ms,source_skips,gpu_skips,wall_speed,sun_elevation_deg,cloud_input,fog,fill,ev,falloff_ev,shoulder,aircraft_exposure_ms,aircraft_samples,exposure_sync,inset,rain,snow
+Coverage setting 0.77,X3_cover0/00_B739_ring/Live.mp4,0.0,271,18,29.12,72.03,0,0,1.0,56.91,0.77,0.016,2.2,14.077,0.63,0,0,1,0,0.0,0,0
+Coverage setting 0.90,X3_cover1/00_B739_ring/Live.mp4,9.0333,271,22,27.79,77.32,0,0,1.0,56.91,0.9,0.016,2.2,14.077,0.63,0,0,1,0,0.0,0,0
+Full setting,X3_cover2/00_B739_ring/Live.mp4,18.0667,271,15,28.35,72.85,0,0,1.0,56.91,1,0.016,2.2,14.077,0.63,0,0,1,0,0.0,0,0
+Full setting with denser clouds,X3_cover3/00_B739_ring/Live.mp4,27.1,271,15,29.64,69.04,0,0,1.0,56.91,1,0.016,2.2,14.077,0.63,0,0,1,0,0.0,0,0

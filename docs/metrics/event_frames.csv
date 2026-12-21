@@ -1,0 +1,26 @@
+﻿movie,frame,video_s,actor,event,serial,event_s,replay_s,offset_ms,fov,still,source,fps,label
+Rotation.mp4,360,12.0,B739,liftoff,902,467.553541,467.561916,8.375,8,Events/Rotation_B739_liftoff.png,A4_departure1/00_B739_departure/Live.mp4,39.59,737-900ER / departure
+Rotation.mp4,901,30.033333,A320neo,liftoff,1705,945.154292,945.133351,-20.941,6.5,Events/Rotation_A320neo_liftoff.png,A4_departure1/01_A320neo_departure/Live.mp4,36.9,A320neo / departure
+Rotation.mp4,1442,48.066667,DA42,liftoff,2460,394.534761,394.533894,-0.867,8,Events/Rotation_DA42_liftoff.png,A4_departure1/02_DA42_departure/Live.mp4,37.72,DA42 / departure
+Rotation.mp4,1983,66.1,C172P,liftoff,3229,592.262017,592.263431,1.413,5,Events/Rotation_C172P_liftoff.png,A4_departure1/03_C172P_departure/Live.mp4,37.04,C172P / departure
+Rotation.mp4,2524,84.133333,DA62,liftoff,3978,195.887385,195.877138,-10.247,9.5,Events/Rotation_DA62_liftoff.png,A4_departure1/04_DA62_departure/Live.mp4,36.42,DA62 / departure
+Touchdown.mp4,180,6.0,B739,touchdown,679,834.327671,834.33957,11.898,4.5,Events/Touchdown_B739_touchdown.png,A4_landing1/00_B739_landing/Live.mp4,38.2,737-900ER / landing
+Touchdown.mp4,721,24.033333,A320neo,touchdown,1456,339.328103,339.346398,18.294,4.5,Events/Touchdown_A320neo_touchdown.png,A4_landing1/01_A320neo_landing/Live.mp4,38.16,A320neo / landing
+Touchdown.mp4,1262,42.066667,DA42,touchdown,2232,63.645938,63.645655,-0.283,6,Events/Touchdown_DA42_touchdown.png,A4_landing1/02_DA42_landing/Live.mp4,37.8,DA42 / landing
+Touchdown.mp4,1803,60.1,C172P,touchdown,3013,267.222803,267.222273,-0.53,4.5,Events/Touchdown_C172P_touchdown.png,A4_landing1/03_C172P_landing/Live.mp4,38.97,C172P / landing
+Touchdown.mp4,2345,78.166667,DA62,touchdown,3796,476.350626,476.363635,13.009,6.5,Events/Touchdown_DA62_touchdown.png,A4_landing1/04_DA62_landing/Live.mp4,36.79,DA62 / landing
+RunwayPair.mp4,360,12.0,B739,liftoff,970,467.553541,467.572551,19.009,8,Events/RunwayPair_B739_liftoff.png,A4_departure2/00_B739_departure/Live.mp4,42.32,737-900ER / departure
+RunwayPair.mp4,721,24.033333,B739,touchdown,720,834.327671,834.321301,-6.37,4.5,Events/RunwayPair_B739_touchdown.png,A4_landing2/00_B739_landing/Live.mp4,41.86,737-900ER / landing
+RunwayPair.mp4,1442,48.066667,A320neo,liftoff,1837,945.154292,945.154736,0.444,6.5,Events/RunwayPair_A320neo_liftoff.png,A4_departure2/01_A320neo_departure/Live.mp4,42.25,A320neo / departure
+RunwayPair.mp4,1803,60.1,A320neo,touchdown,1571,339.328103,339.316654,-11.449,4.5,Events/RunwayPair_A320neo_touchdown.png,A4_landing2/01_A320neo_landing/Live.mp4,41.56,A320neo / landing
+RunwayPair.mp4,2524,84.133333,DA42,liftoff,2714,394.534761,394.538036,3.275,8,Events/RunwayPair_DA42_liftoff.png,A4_departure2/02_DA42_departure/Live.mp4,42.5,DA42 / departure
+RunwayPair.mp4,2885,96.166667,DA42,touchdown,2434,63.645938,63.647816,1.878,6,Events/RunwayPair_DA42_touchdown.png,A4_landing2/02_DA42_landing/Live.mp4,41.62,DA42 / landing
+RunwayPair.mp4,3607,120.233333,C172P,liftoff,3567,592.262017,592.26076,-1.258,5,Events/RunwayPair_C172P_liftoff.png,A4_departure2/03_C172P_departure/Live.mp4,41.19,C172P / departure
+RunwayPair.mp4,3968,132.266667,C172P,touchdown,3287,267.222803,267.217592,-5.212,4.5,Events/RunwayPair_C172P_touchdown.png,A4_landing2/03_C172P_landing/Live.mp4,41.74,C172P / landing
+RunwayPair.mp4,4689,156.3,DA62,liftoff,4444,195.887385,195.891848,4.463,9.5,Events/RunwayPair_DA62_liftoff.png,A4_departure2/04_DA62_departure/Live.mp4,42.33,DA62 / departure
+RunwayPair.mp4,5050,168.333333,DA62,touchdown,4163,476.350626,476.344112,-6.514,6.5,Events/RunwayPair_DA62_touchdown.png,A4_landing2/04_DA62_landing/Live.mp4,40.57,DA62 / landing
+Conditions.mp4,360,12.0,B739,liftoff,1022,467.553541,467.537662,-15.88,8,Events/Conditions_B739_liftoff.png,M4_departure_B739_clear/00_B739_departure/Live.mp4,44.92,737-900ER / departure / clear
+Conditions.mp4,721,24.033333,A320neo,touchdown,752,339.328103,339.340953,12.85,4.5,Events/Conditions_A320neo_touchdown.png,M4_landing_A320neo_scattered/00_A320neo_landing/Live.mp4,43.18,A320neo / landing / scattered
+Conditions.mp4,1442,48.066667,DA42,liftoff,961,394.534761,394.546628,11.867,8,Events/Conditions_DA42_liftoff.png,M4_departure_DA42_rain/00_DA42_departure/Live.mp4,40.03,DA42 / departure / rain
+Conditions.mp4,1803,60.1,C172P,touchdown,1526,267.222803,267.223537,0.733,4.5,Events/Conditions_C172P_touchdown.png,M4_landing_C172P_haze/00_C172P_landing/Live.mp4,40.9,C172P / landing / haze
+Conditions.mp4,2524,84.133333,DA62,liftoff,1035,195.887385,195.881036,-6.349,9.5,Events/Conditions_DA62_liftoff.png,M4_departure_DA62_overcast/00_DA62_departure/Live.mp4,38.85,DA62 / departure / overcast
