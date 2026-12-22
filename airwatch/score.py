@@ -12,6 +12,7 @@ from .infer import Network
 from .images import SWEEPS
 from .shape import CROP_MODES,motion_option
 from .run import Analyzer
+from .release import publication_options
 from .geometry import unit, direction
 
 
@@ -29,18 +30,22 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
            segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,exposures=None,pair=None,
            recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
            startup_margin=False,retain=False,sustain=False,motion_scale=None,half_detail=False,single_decoder=False,
-           anchor_mode=None,outline_sampling=None):
+           anchor_mode=None,outline_sampling=None,release_policy=None,outline_coverage=None,
+           frame_margin=None,min_msl_m=None):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
     kind = truth['model']
     # Conditional experiment only. The runway is supplied, never inferred from the report.
     runway = runway_view(lens) if centerline else None
+    publication = {k:v for k,v in dict(release_policy=release_policy,frame_margin=frame_margin,
+                                       min_msl_m=min_msl_m,outline_coverage=outline_coverage).items()
+                   if v is not None}
     engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s,
                       pair=pair,recheck=recheck,confirmations=confirmations,clutter_check=clutter_check,
                       reference_gates=reference_gates,reference_sweep=reference_sweep,startup_margin=startup_margin,
                       retain=retain,sustain=sustain,motion_scale=motion_scale,half_detail=half_detail,
-                      anchor_mode=anchor_mode,outline_sampling=outline_sampling)
+                      anchor_mode=anchor_mode,outline_sampling=outline_sampling,**publication)
     times = []
     rows = []
     tracks = set()
@@ -109,6 +114,7 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
                   timed_frames=len(times),over_30hz_budget=sum(ms>1000/30 for ms in times))
     report.update(method=method,sweep=sweep,crop_mode=crop_mode,history_s=history_s,stride=stride,
                   normalized=normalize)
+    report.update(publication)
     if recheck:
         report.update(recheck=True,rechecked=sum(int(r.get('rechecked',0)) for r in rows))
     if confirmations:
@@ -178,6 +184,7 @@ def main():
     parser.add_argument('--startup-margin',action='store_true')
     parser.add_argument('--retain',action='store_true')
     parser.add_argument('--sustain',action='store_true')
+    publication_options(parser)
     motion_option(parser)
     parser.add_argument('--normalize',action='store_true')
     parser.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')
@@ -199,7 +206,9 @@ def main():
                                  args.segment,args.outline,args.sweep,args.crop_mode,args.history,
                                  pair=args.pair,recheck=args.recheck,confirmations=args.confirmations,
                                  clutter_check=args.clutter_check,startup_margin=args.startup_margin,
-                                 retain=args.retain,sustain=args.sustain,motion_scale=args.motion_scale)
+                                 retain=args.retain,sustain=args.sustain,motion_scale=args.motion_scale,
+                                 release_policy=args.release_policy,outline_coverage=args.outline_coverage,
+                                 frame_margin=args.frame_margin,min_msl_m=args.min_msl_m)
             report['opencv_threads'] = cv2.getNumThreads()
             summaries.append(report)
             allrows.extend(dict(clip=key,**r) for r in rows)

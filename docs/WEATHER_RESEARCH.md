@@ -1128,6 +1128,33 @@ Compared with [ordinary sustained tracking](metrics/search_delta_summary_811.csv
 
 The three secondary errors occurred on track 13 behind the repeated DA62 departure. The system called a DA42 a DA62 on frames 261, 263 and 276. All three were direct detections. With the longer silhouette residual the same track favored DA62 but withheld the label on these frames. Run `python -m airwatch.release_study ReleaseSearch811 SlowSearchHD811` to repeat the [startup policy comparison](metrics/release_search_summary_811.csv). The two-second ramp withheld all three errors at a cost of 23 correct primary and 25 correct secondary calls, with up to 400 ms additional delay. This result comes from one encounter and the sweep remains experimental.
 
+#### Delaying decisions on intermittent tracks
+
+The three wrong secondary calls above came from a track seen just 15 times over frames 239–277. A conventional startup margin decays with elapsed time even if the camera keeps producing frames without a detection. The `observed` policy instead credits the time since the preceding processed frame only when the track is observed, including recovered detections. The first observation gets zero credit. A gap over 450 ms clears its history.
+
+The `half_rate` policy lets the original 1.5-second startup margin relax normally for tracks seen during at least half the elapsed time. Otherwise it uses twice the accumulated observed time. The input frame rate is unchanged. Both policies can only withhold existing labels. The same flags work in `airwatch.run` and `airwatch.score`, which records enabled options in its summary.
+
+```powershell
+python -m airwatch.release_study SupportSearch811 SlowSearchHD811
+python -m airwatch.floor_study FloorSearch811 --paint SlowSearchHD811
+python -m airwatch.coverage_study CombinedSearch811 --combined --paint SlowSearchHD811 --weather SustainWeather811
+python -m airwatch.coverage_study CombinedSustain811 --combined --paint SustainHD811 SustainLand811
+```
+
+Apply `--outline-coverage 0.5 --frame-margin 0.1 --min-msl-m 0` to the sustained paired silhouette settings for the filters row. Add `--release-policy half_rate` to reproduce the final row.
+
+| Full HD long search with short silhouettes | Correct primary | Correct secondary | Wrong secondary | Partial or unexplained calls |
+|---|---:|---:|---:|---:|
+| Original | 9,190 | 2,949 | 3 | 253 |
+| Filters | 9,190 | 2,949 | 3 | 0 |
+| Filters and ramp2 | 9,167 | 2,924 | 0 | 0 |
+| Filters and observed | 9,185 | 2,920 | 0 | 0 |
+| Filters and half_rate | 9,190 | 2,949 | 0 | 0 |
+
+The [geometry checks](metrics/floorsearch_summary_811.csv) accounted for the 238 partial and 15 unexplained calls. The [timing policy alone](metrics/supportsearch_summary_811.csv) removed three wrong secondary labels without delaying a sustained primary identification. A 320-frame CLI replay of the repeated DA62 departure matched the combined offline decisions and metric availability on all 511 observations. The only three newly withheld labels were the errors on track 13. The [combined results](metrics/combinedsearch_summary_811.csv) still include 184 missed and 1,426 withheld primary instances, and 5,027 missed and 334 withheld secondary instances. No primary recognition was recovered on the weakest blue paint cases. The [ordinary sustained paint control](metrics/combinedsustain_summary_811.csv) retained its one unexplained label. These checks were developed on the same recordings and need independent evaluation.
+
+On the separate B739 landing in heavy rain, the scoring pipeline with all four options matched the offline screen for all 698 observations. It processed 532 exposures with a 24.22 ms median, 35.93 ms p95 and 47 inference steps over 33.3 ms on the Windows CPU under concurrent training and replay. Decoding and rendering are excluded. The difference from earlier timing runs cannot be attributed to the filters without a controlled comparison.
+
 #### Comparing sweeps that produce different tracks
 
 Use `airwatch.sweep_delta` to compare the same projected aircraft at the same scene time across two saved analyses. Each tracker assigns its own IDs. Misses by both arms stay in the denominator. Angles are compared only on shared primary matches. Timing columns come from each original inference run and are sensitive to other work on the laptop.

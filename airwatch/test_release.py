@@ -80,6 +80,43 @@ class CoverageTests(unittest.TestCase):
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_fraction_uses_time_between_processed_exposures(self):
+        # Four observations over one second. Intervening camera frames do
+        # not count towards evidence when the aircraft goes undetected.
+        for policy,want in [('observed',.3),('half_rate',.6)]:
+            gate = ReleaseGuard(policy)
+            for t in (0.,.25,.35,.6,.7,.9,1.):
+                o = observation(.33)
+                gate.step([o] if t in (0.,.35,.7,1.) else [],t)
+            self.assertAlmostEqual(o['supported_age_s'],want)
+            self.assertIsNone(o['visual_model'])
+            after = observation()
+            gate.step([after],1.6)
+            self.assertEqual(after['supported_age_s'],0.)
+
+    def test_dense_track_no_extra_delay(self):
+        for policy in ('observed','half_rate'):
+            gate = ReleaseGuard(policy)
+            for i in range(21):
+                o = observation(.27)
+                gate.step([o],i*.1)
+                self.assertAlmostEqual(o['supported_age_s'],i*.1)
+                self.assertEqual(bool(o['visual_model']),i>=11)
+
+    def test_combined_screen_preserves_raw_data(self):
+        frames = []
+        for i in range(13):
+            o = observation(.31)
+            o.update(type_method='silhouette',center_px=[50.,50.],width_px=40.,height_px=10.)
+            o['metric']['approx_msl_m'] = 12.
+            frames.append(dict(frame=i,t=i/10,observations=[o] if i%4==0 else []))
+        before = deepcopy(frames)
+        result = coverage_screen(frames,lens=SimpleNamespace(w=100,h=100))
+        self.assertEqual(frames,before)
+        self.assertEqual(result[12,2]['filters'],('DA62',True))
+        self.assertEqual(result[12,2]['half_rate'],(None,False))
+        self.assertEqual(result[12,2]['observed'],(None,False))
+
     def test_drop_type_and_range_only(self):
         o = observation()
         ReleaseGuard('ramp2').step([o],3.)

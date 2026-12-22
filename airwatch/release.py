@@ -5,7 +5,14 @@ from math import isfinite
 from .recheck import early_margin,withhold
 
 
-POLICIES = {'ramp2':2.,'ramp2_5':2.5,'ramp3':3.,'recent':3.}
+POLICIES = {'ramp2':2.,'ramp2_5':2.5,'ramp3':3.,'recent':3.,'observed':1.5,'half_rate':1.5}
+
+
+def publication_options(p):
+    p.add_argument('--release-policy',choices=tuple(POLICIES),help='filter weak early labels after tracking')
+    p.add_argument('--frame-margin',type=float,help='withhold type and pose near an edge, in box widths and heights')
+    p.add_argument('--min-msl-m',type=float,help='withhold type and pose if the conditional altitude falls below this local MSL bound in metres')
+    p.add_argument('--outline-coverage',type=float,help='minimum usable outline fraction in the preceding second, including this observation')
 
 
 class OutlineCoverage:
@@ -51,6 +58,7 @@ class ReleaseGuard:
     def step(self,observations,t):
         if not isfinite(t) or t<=self.last:
             raise ValueError('expected increasing exposure times')
+        interval = t-self.last
         self.last = t
         self.history = {k:entry for k,entry in self.history.items() if t-entry[1]<=.45}
         seen = set()
@@ -59,8 +67,15 @@ class ReleaseGuard:
             if key is None or key in seen:
                 raise ValueError('missing or repeated track')
             seen.add(key)
-            start,_,n,q = self.history.get(key,(t,t,0,deque()))
+            start,_,n,q,observed = self.history.get(key,(t,t,0,deque(),0.))
             age = t-start
+            # Credit the latest processed exposure interval only to tracks seen
+            # now. Empty exposures advance the camera clock without warming a track.
+            if age>0:
+                observed += interval
+            if self.policy in ('observed','half_rate'):
+                age = min(age,observed*(2 if self.policy=='half_rate' else 1))
+                o['supported_age_s'] = age
             scores = o['model_scores']
             if o['candidate'] is not None:
                 n += 1
@@ -68,7 +83,7 @@ class ReleaseGuard:
                     q.append((t,n,scores.copy()))
             while q and t-q[0][0]>.55:
                 q.popleft()
-            self.history[key] = (start,t,n,q)
+            self.history[key] = (start,t,n,q,observed)
             label = o['visual_model']
             if label is None:
                 continue

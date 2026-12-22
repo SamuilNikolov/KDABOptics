@@ -22,7 +22,7 @@ from .wide import Ring
 from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES,motion_option
 from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin,check_frame,check_floor
-from .release import POLICIES,ReleaseGuard,OutlineCoverage
+from .release import publication_options,ReleaseGuard,OutlineCoverage
 
 
 class Analyzer:
@@ -444,10 +444,7 @@ def main():
     p.add_argument('--confirmations',type=int,default=0,help='full-frame hits before accepting a silhouette type')
     p.add_argument('--clutter-check',action='store_true',help='require coherent movement and no strong overlap')
     p.add_argument('--startup-margin',action='store_true',help='require more evidence for the first 1.5 seconds')
-    p.add_argument('--release-policy',choices=tuple(POLICIES),help='filter weak early labels after tracking')
-    p.add_argument('--frame-margin',type=float,help='withhold type and pose near an edge, in box widths and heights')
-    p.add_argument('--min-msl-m',type=float,help='withhold type and pose if the conditional altitude falls below this local MSL bound in metres')
-    p.add_argument('--outline-coverage',type=float,help='minimum usable outline fraction in the preceding second, including this observation')
+    publication_options(p)
     p.add_argument('--retain',action='store_true',help='allow weaker current margins for recently confirmed tracks')
     p.add_argument('--sustain',action='store_true',help='also test sustained margins after three seconds')
     motion_option(p)

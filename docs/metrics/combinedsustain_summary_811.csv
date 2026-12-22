@@ -1,0 +1,6 @@
+run,group,policy,target_observations,target_metrics,target_calls,target_correct,target_wrong,secondary_observations,secondary_metrics,secondary_calls,secondary_correct,secondary_wrong,edge_observations,edge_metrics,edge_calls,unexplained_observations,unexplained_metrics,unexplained_calls,duplicate_observations,duplicate_metrics,duplicate_calls
+SustainHD811+SustainLand811,paint,off,10609,9258,9258,9258,0,729,500,500,500,0,32,0,0,1346,1,1,0,0,0
+SustainHD811+SustainLand811,paint,filters,10609,9258,9258,9258,0,729,500,500,500,0,32,0,0,1346,1,1,0,0,0
+SustainHD811+SustainLand811,paint,ramp2,10609,9237,9237,9237,0,729,498,498,498,0,32,0,0,1346,1,1,0,0,0
+SustainHD811+SustainLand811,paint,observed,10609,9257,9257,9257,0,729,500,500,500,0,32,0,0,1346,1,1,0,0,0
+SustainHD811+SustainLand811,paint,half_rate,10609,9258,9258,9258,0,729,500,500,500,0,32,0,0,1346,1,1,0,0,0
