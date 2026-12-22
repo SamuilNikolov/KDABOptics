@@ -1,0 +1,9 @@
+base,variant,actor,phase,rule,ticks,exposures,missed,base_correct,base_wrong,base_all_correct,base_controls_correct,base_paint_wrong_with_controls,base_paint_missing_with_controls,base_repeat_changes,base_paint_changes,base_abstained,variant_correct,variant_wrong,variant_all_correct,variant_controls_correct,variant_paint_wrong_with_controls,variant_paint_missing_with_controls,variant_repeat_changes,variant_paint_changes,variant_abstained,gained,lost,new_errors,removed_errors
+FullHDStep811+TwinHDStep811,HDPol811,DA42,departure,baseline,540,2700,58,2384,0,283,523,0,240,4,250,258,2379,0,278,523,0,245,4,255,263,0,5,0,0
+FullHDStep811+TwinHDStep811,HDPol811,DA42,departure,hold,540,2700,58,2216,0,269,483,0,214,4,218,426,2211,0,264,483,0,219,4,223,431,0,5,0,0
+FullHDStep811+TwinHDStep811,HDPol811,DA42,departure,ramp,540,2700,58,2371,0,283,523,0,240,4,263,271,2365,0,278,523,0,245,4,269,277,0,6,0,0
+FullHDStep811+TwinHDStep811,HDPol811,DA42,departure,ramp_short,540,2700,58,2375,0,283,523,0,240,4,259,267,2369,0,278,523,0,245,4,265,273,0,6,0,0
+FullHDStep811+TwinHDStep811,HDPol811,DA62,departure,baseline,540,2700,51,1972,47,329,432,0,103,35,274,630,1972,46,322,429,0,107,37,260,631,15,15,0,1
+FullHDStep811+TwinHDStep811,HDPol811,DA62,departure,hold,540,2700,51,1934,0,291,432,0,141,32,264,715,1944,0,294,429,0,135,33,240,705,15,5,0,0
+FullHDStep811+TwinHDStep811,HDPol811,DA62,departure,ramp,540,2700,51,1953,0,310,432,0,122,32,245,696,1956,1,306,429,0,123,33,229,692,15,12,1,0
+FullHDStep811+TwinHDStep811,HDPol811,DA62,departure,ramp_short,540,2700,51,1960,37,317,432,0,115,32,275,652,1968,39,318,429,0,111,33,255,642,15,7,2,0

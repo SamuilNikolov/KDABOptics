@@ -72,15 +72,16 @@ def fit(times, series):
     return np.linalg.lstsq(A*w,series*w,rcond=None)[0]
 
 
-def accept_outline(result,track_length,width):
+def accept_outline(result,track_length,width,margin=.18):
     if result is None or result[1]<4 or track_length<5 or width<60:
         return False
     scores = result[0]
     best = float(scores.max())
-    return bool(best>=.39 and best-np.partition(scores,-2)[-2]>=.18)
+    return bool(best>=.39 and best-np.partition(scores,-2)[-2]>=margin)
 
 
-def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape_result=None,gate_scale=1.):
+def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape_result=None,gate_scale=1.,
+             retain=None):
     times = np.array([t for t,_ in track.history])
     boxes = [b for _,b in track.history]
     scores = track.distribution() if not shape_only else (
@@ -105,6 +106,9 @@ def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape
         # No appearance-based fallback when the silhouette is weak.
         mature = mature and shape_result is not None and shape_result[1]>=4
         confirmed = accept_outline(shape_result,len(times),decision_width)
+        retained = (not confirmed and retain==MODELS[top] and
+                    accept_outline(shape_result,len(times),decision_width,.10))
+        confirmed = confirmed or retained
         shared = mature and top>=3 and scores[3:].sum()>=.75 and scores[:3].max()<.25
     family = ('narrowbody_jet' if top>=3 else 'light_twin' if top else 'light_single')
     shape_model = MODELS[top] if confirmed else None
@@ -131,6 +135,8 @@ def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape
                 width_px=float(last.width),height_px=float(last.height),
                 azimuth_deg=az,elevation_deg=el,ray_enu=ray.tolist(),eye_enu=lens.eye.tolist(),
                 status='bearing_only', metric=None, attitude=None)
+    if shape_only and retained:
+        data['retained'] = True
     if not confirmed and not shared:
         return data
     # The detail model was trained on narrow near-frontal runway passes. All metric

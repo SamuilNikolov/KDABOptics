@@ -132,7 +132,7 @@ def group(actor,phase,net,opts):
         dump = ROOT/opts.name/f'{actor}_{phase}_{coat}.json' if opts.save else None
         summary,results = assess(rec.path,net,1,segment=opts.segment,outline=opts.outline,
                                  dump=dump,normalize=opts.normalize,reference_gates=opts.reference_gates,
-                                 reference_sweep=opts.reference_sweep,startup_margin=opts.startup_margin,
+                                 reference_sweep=opts.reference_sweep,startup_margin=opts.startup_margin,retain=opts.retain,
                                  sweep=opts.sweep,crop_mode=opts.crop_mode,exposures=selection,
                                  pair=opts.pair,history_s=opts.history,recheck=opts.recheck,
                                  confirmations=opts.confirmations,clutter_check=opts.clutter_check)
@@ -185,6 +185,7 @@ def main():
     p.add_argument('--confirmations',type=int,default=0)
     p.add_argument('--clutter-check',action='store_true')
     p.add_argument('--startup-margin',action='store_true')
+    p.add_argument('--retain',action='store_true')
     p.add_argument('--hz',type=int,default=10)
     p.add_argument('--skew-ms',type=float,default=40.)
     p.add_argument('--sweep',choices=SWEEPS,default='timed')

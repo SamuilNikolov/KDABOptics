@@ -63,7 +63,7 @@ def verify_replay(original,replayed,outcomes):
     return count
 
 
-def study(folder,verify_folder=None):
+def study(folder,verify_folder=None,*,trials=None):
     p = read(folder/'params.json')
     if p.get('startup_margin') or not (p['stepped'] and p['save'] and p['clock']=='grid' and p['hz']==30):
         raise ValueError('expected a saved 30 Hz stepped run')
@@ -92,6 +92,11 @@ def study(folder,verify_folder=None):
         for rule in RULES:
             samples = [(i,t,outcomes[i][track][rule] if track is not None else '')
                        for (i,t,_),track in zip(base,tracks)]
+            if trials is not None:
+                key = actor,phase,rule,coat
+                if key in trials:
+                    raise ValueError('duplicate recording')
+                trials[key] = [(t,track,label) for (_,t,label),track in zip(samples,tracks)]
             stats = timeline(samples,actor)
             if rule=='baseline' and samples!=base:
                 raise ValueError('baseline mismatch')

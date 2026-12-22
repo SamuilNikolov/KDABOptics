@@ -37,6 +37,42 @@ def early_margin(scores,age,seconds=1.5):
     return first-second>=.18+.32*(1-age/seconds)
 
 
+class Retention:
+    """Only strong calls can refresh the retention window."""
+    def __init__(self):
+        self.support = {}
+
+    def prune(self,active):
+        self.support = {k:self.support[k] for k in active if k in self.support}
+
+    def eligible(self,ident,t):
+        prev = self.support.get(ident)
+        if prev and t-prev[1]<=.35 and t-prev[2]<=1.5 and prev[3]>=5:
+            return prev[0]
+        return None
+
+    def step(self,o,t,accepted,scale):
+        ident = o['track']
+        prev = self.support.get(ident)
+        candidate = o['candidate']
+        if prev and (candidate!=prev[0] or t-prev[1]>.35 or t-prev[2]>1.5):
+            self.support.pop(ident)
+            prev = None
+        if accepted:
+            n = prev[3]+1 if prev else 1
+            self.support[ident] = (accepted,t,t,n)
+            return None
+        if prev is None:
+            return None
+        self.support[ident] = (candidate,t,prev[2],prev[3])
+        if prev[3]<5 or o['clutter_check'] or o['width_px']*scale<60:
+            return None
+        first,second = sorted(o['model_scores'].values(),reverse=True)[:2]
+        if first<.39 or first-second>=.18 or o['model_scores'][candidate]!=first:
+            return None
+        return first-second
+
+
 class StartupMargin:
     def __init__(self):
         self.starts = {}

@@ -365,6 +365,31 @@ python -m airwatch.traffic_campaign Pol811 --polarity --until $until
 
 Secondary crop caches are versioned by extraction code and library versions. When comparing to a legacy control, the loader checks every regenerated array against the original and recomputes its manifest fingerprint before training. The two model runs must also agree on which secondary aircraft replaced which training rows.
 
+In [matched 1080p departures](metrics/polarity_pairs_hd_811.csv) the contrast-pooled training variant made 4351 correct and 46 wrong calls before applying the early decision rule. The earlier head had 4356 correct and 47 wrong calls. With the startup rule, the variant had 4321 correct and one wrong versus 4324 correct and zero wrong. Agreement across all five finishes fell from 593 to 584 of 1080 ticks. In [720p departures and landings](metrics/polarity_pairs_720_811.csv) the variant had a mixed effect. With the startup rule, DA62 landing gained 65 correct labels but departure lost 34. Keep the earlier head as the reference.
+
+```powershell
+python -m airwatch.paint_pairs PolPairs811 --base FullHDStep811 TwinHDStep811 --variant HDPol811
+python -m airwatch.paint_pairs PolPairs720811 --base TrafficStep811 --variant PaintPol811
+```
+
+Each comparison requires the same scene clock and associated track IDs. Only the primary outline head changes. The CSV counts output changes between stock and the repeated stock render separately from changes between stock and the three other finishes. A transition to or from an unanswered frame also counts as a change. Use the single-repeat denominator for repeat changes and three times that denominator for paint changes.
+
+### Retaining a recent classification
+
+The [offline threshold screen](metrics/retention_screen_811.csv) tests a lower margin only when the same candidate has already had five accepted calls. A change of candidate, a tracking gap over 0.35 seconds, or 1.5 seconds without a strong decision clears support. A weaker decision cannot extend the window. The model must still see a current silhouette and pass the motion, overlap, width and early confidence checks. Detections and estimated bearing are unchanged.
+
+The experimental `--retain` option uses a margin of 0.10 after confirmation. It requires `--startup-margin --clutter-check`, a history of at least 3.5 seconds and no separate hit threshold. On the saved development decisions, this setting recovered 43 correct blue DA42 departure labels at Full HD with no added wrong primary calls. It recovered no labels on Full HD DA62 departures. Correlated estimates from one track do not provide independent confirmation.
+
+```powershell
+python -m airwatch.retention Retention811 TrafficStep811 FullHDStep811 TwinHDStep811 HDPol811
+```
+
+Use `--verify` with a corresponding direct replay name to check the predicted 0.10 behavior on every saved track. The [direct departure run](metrics/retention_hd_811.csv) matched all 6033 saved observations. Correct primary labels increased to 4367 of 5400, with zero wrong, 924 withheld and 109 missed. All five DA42 finishes were now correct together on 326 of 540 ticks, up from 283. DA62 remained at 310. Under concurrent load, 37 frames exceeded the CPU time budget and the largest clip p95 was 32.34 ms. These are exploratory results on the flights used to choose the rule.
+
+```powershell
+python -m airwatch.retention VerifyRetention811 FullHDStep811 TwinHDStep811 --verify RetainHD811
+```
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

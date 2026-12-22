@@ -1,0 +1,17 @@
+base,variant,actor,phase,rule,ticks,exposures,missed,base_correct,base_wrong,base_all_correct,base_controls_correct,base_paint_wrong_with_controls,base_paint_missing_with_controls,base_repeat_changes,base_paint_changes,base_abstained,variant_correct,variant_wrong,variant_all_correct,variant_controls_correct,variant_paint_wrong_with_controls,variant_paint_missing_with_controls,variant_repeat_changes,variant_paint_changes,variant_abstained,gained,lost,new_errors,removed_errors
+TrafficStep811,PaintPol811,DA42,departure,baseline,540,2700,90,2107,0,127,516,0,389,8,507,503,2107,1,135,516,0,381,8,508,502,8,8,1,0
+TrafficStep811,PaintPol811,DA42,departure,hold,540,2700,90,1925,0,75,480,0,405,5,500,685,1919,0,77,480,0,403,5,506,691,2,8,0,0
+TrafficStep811,PaintPol811,DA42,departure,ramp,540,2700,90,2058,0,96,516,0,420,8,554,552,2057,0,105,516,0,411,8,555,553,9,10,0,0
+TrafficStep811,PaintPol811,DA42,departure,ramp_short,540,2700,90,2095,0,117,516,0,399,8,519,515,2099,0,129,516,0,387,8,515,511,12,8,0,0
+TrafficStep811,PaintPol811,DA42,landing,baseline,540,2700,49,2055,0,180,525,0,345,2,579,596,2041,0,170,525,0,355,2,593,610,2,16,0,0
+TrafficStep811,PaintPol811,DA42,landing,hold,540,2700,49,1886,0,171,485,0,314,2,548,765,1878,0,165,485,0,320,2,556,773,2,10,0,0
+TrafficStep811,PaintPol811,DA42,landing,ramp,540,2700,49,2029,0,171,524,0,353,3,603,622,2018,0,165,525,0,360,2,616,633,3,14,0,0
+TrafficStep811,PaintPol811,DA42,landing,ramp_short,540,2700,49,2043,0,171,525,0,354,2,591,608,2032,0,165,525,0,360,2,602,619,2,13,0,0
+TrafficStep811,PaintPol811,DA62,departure,baseline,540,2700,93,1840,5,262,407,0,145,45,636,762,1803,3,252,396,0,144,48,628,801,10,47,0,2
+TrafficStep811,PaintPol811,DA62,departure,hold,540,2700,93,1826,0,262,407,0,145,31,589,781,1789,0,252,396,0,144,34,583,818,10,47,0,0
+TrafficStep811,PaintPol811,DA62,departure,ramp,540,2700,93,1832,0,262,407,0,145,37,607,775,1798,0,252,396,0,144,43,610,809,13,47,0,0
+TrafficStep811,PaintPol811,DA62,departure,ramp_short,540,2700,93,1840,4,262,407,0,145,45,635,763,1803,2,252,396,0,144,48,627,802,10,47,0,2
+TrafficStep811,PaintPol811,DA62,landing,baseline,540,2700,47,2349,0,365,460,0,95,67,185,304,2407,0,404,470,0,66,57,137,246,58,0,0,0
+TrafficStep811,PaintPol811,DA62,landing,hold,540,2700,47,2122,0,296,420,0,124,67,212,531,2173,0,329,430,0,101,57,171,480,51,0,0,0
+TrafficStep811,PaintPol811,DA62,landing,ramp,540,2700,47,2307,0,340,454,0,114,73,207,346,2372,0,383,465,0,82,62,156,281,65,0,0,0
+TrafficStep811,PaintPol811,DA62,landing,ramp_short,540,2700,47,2333,0,360,456,0,96,71,189,320,2388,0,395,466,0,71,61,144,265,55,0,0,0

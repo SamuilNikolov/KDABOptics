@@ -22,6 +22,7 @@ def config(folder,actor,phase):
         raise ValueError('use --reference-gates to preserve angular decision thresholds')
     signature.pop('reference_gates',None)
     signature.setdefault('startup_margin',False)
+    signature.setdefault('retain',False)
     norm = p.get('normalize',False)
     sweep = signature.pop('reference_sweep',False)
     if sweep and (norm or p['sweep']!='rank'):

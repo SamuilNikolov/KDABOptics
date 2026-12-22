@@ -14,6 +14,57 @@ def observation(ident,label='DA42',top=.65):
 
 
 class StartupTests(unittest.TestCase):
+    def test_retention_requires_evidence(self):
+        from .retention import Retention
+        rule = Retention()
+        obs = dict(observation(1,top=.56),candidate='DA42',width_px=95.,clutter_check=None)
+        strong = dict(obs,model_scores=observation(1,top=.8)['model_scores'])
+        for i in range(4):
+            self.assertIsNone(rule.step(strong,i*.05,'DA42',2/3))
+        self.assertIsNone(rule.step(obs,.2,'',2/3))
+        rule.step(strong,.25,'DA42',2/3)
+        self.assertAlmostEqual(rule.step(obs,.3,'',2/3),.12)
+        self.assertIsNone(rule.step(dict(obs,clutter_check='overlap'),.35,'',2/3))
+        self.assertIsNone(rule.step(dict(obs,width_px=88.),.4,'',2/3))
+        self.assertIsNone(rule.step(dict(obs,track=2),.45,'',2/3))
+        for i in range(5,18):
+            self.assertAlmostEqual(rule.step(obs,i*.1,'',2/3),.12)
+        self.assertIsNone(rule.step(obs,1.8,'',2/3))
+
+    def test_verify_retention(self):
+        from .retention import verify_replay
+        original = dict(observation(1,None),center_px=[76.,21.],width_px=90.)
+        released = dict(original,visual_model='DA42',retained=True)
+        source = [dict(frame=1,t=2.,observations=[original])]
+        replay = [dict(frame=1,t=2.,observations=[released])]
+        proposals = [{1:('','DA42',.105)}]
+        self.assertEqual(verify_replay(source,replay,proposals),1)
+        with self.assertRaisesRegex(ValueError,'decision mismatch'):
+            verify_replay(source,replay,[{1:('','DA42',.09)}])
+        released['track'] = 3
+        with self.assertRaisesRegex(ValueError,'evidence'):
+            verify_replay(source,replay,proposals)
+
+    def test_paint_pairs(self):
+        from .paint_pairs import COATS,compare
+        base = {('DA42','departure','baseline',c):[(0,1,'DA42'),(.1,None,'')] for c in COATS}
+        v = base.copy()
+        blue = ('DA42','departure','baseline','blue')
+        v[blue] = [(0,1,'DA62'),(.1,None,'')]
+        row, = compare(base,v)
+        self.assertEqual(row['missed'],5)
+        self.assertEqual(row['variant_abstained'],0)
+        self.assertEqual((row['base_all_correct'],row['variant_all_correct']),(1,0))
+        self.assertEqual((row['lost'],row['gained'],row['new_errors']),(1,0,1))
+        self.assertEqual(row['variant_paint_wrong_with_controls'],1)
+        self.assertEqual(row['variant_repeat_changes'],0)
+        rev, = compare(v,base)
+        self.assertEqual((rev['gained'],rev['removed_errors']),(1,1))
+        for bad in [(0,2,'DA62'),(.003,1,'DA62')]:
+            v[blue] = [bad,(.1,None,'')]
+            with self.assertRaisesRegex(ValueError,'clocks or localized'):
+                list(compare(base,v))
+
     def test_live_and_replay(self):
         gate = StartupMargin()
         frames = []

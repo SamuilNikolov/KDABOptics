@@ -138,6 +138,21 @@ class OpticsTest(unittest.TestCase):
         self.assertTrue(moving(samples))
         self.assertFalse(moving(samples,1280/1536))
 
+    def test_retention_tracks_current_candidate(self):
+        tr = Track(42)
+        scores = np.array([0.,.56,.44,0.,0.])
+        for i in range(6):
+            tr.push(i*.1,Box(self.lens.center,self.lens.center,108,18,scores,np.zeros(3)))
+        def decision(label):
+            return describe(tr,self.lens,shape_only=True,shape_result=(scores,6),retain=label)
+        self.assertIsNone(decision(None)['visual_model'])
+        self.assertIsNone(decision('DA62')['visual_model'])
+        self.assertTrue(decision('DA42')['retained'])
+        self.assertEqual(decision('DA42')['visual_model'],'DA42')
+        self.assertIsNotNone(decision('DA42')['metric'])
+        scores[1:3] = [.54,.46]
+        self.assertIsNone(decision('DA42')['visual_model'])
+
     def test_span_fit_and_projection_reuse(self):
         from . import geometry
         from unittest.mock import Mock
