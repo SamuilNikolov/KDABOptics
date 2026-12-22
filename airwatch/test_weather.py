@@ -15,6 +15,29 @@ from .weather_trials import plan,arguments
 
 
 class WeatherTests(unittest.TestCase):
+    def test_follow_dependencies(self):
+        from .weather_follow import tasks
+        done = {'Edge811_segment','Twin811_outline','Robust812_detector'}
+        self.assertEqual([name for name,_ in tasks(done)],['LiveRateDetect812','PaintCheckDetect812'])
+        done.add('Robust811_detector')
+        jobs = dict(tasks(done))
+        self.assertEqual(len(jobs),6)
+        self.assertIn('LiveRateTwin811',jobs)
+        self.assertIn('PaintCheckTwin811',jobs)
+        for key,cmd in jobs.items():
+            self.assertEqual(cmd[cmd.index('--groups')+1],'WX_Heavy')
+            self.assertEqual(cmd[cmd.index('--stride')+1],'1' if key.startswith('LiveRate') else '3')
+            self.assertFalse(any('Reserve' in s for s in cmd))
+
+    def test_handoff_gaps(self):
+        from .weather_follow import transitions
+        stages = ['starting','running','complete','running','complete','awaiting capture',
+                  'running','interrupted','starting','running']
+        def record(second,stage):
+            return dict(t=f'2026-12-22T12:00:{second:02}+00:00',stage=stage)
+        gaps,waits,restarts = transitions(record(t,s) for t,s in zip([0,1,5,6,11,12,22,40,49,50],stages))
+        self.assertEqual((gaps,waits,restarts),([1.],[10.],[9.]))
+
     def test_contrast_change_cannot_freeze_segmenter(self):
         rng = np.random.default_rng(317)
         dark = np.full((56,96),64,'u1')

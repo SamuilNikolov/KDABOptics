@@ -44,6 +44,18 @@ python -m airwatch.track_audit --name weather/Timed811
 python -m airwatch.paint_replay @models --groups WX_Heavy --sweep timed --stride 1 --name Repaint811
 ```
 
+## Continuous evaluation
+
+While the training campaign runs, an optional second process evaluates newly exported models. Start it from a separate terminal in the same environment, using the same deadline. The example follows a campaign ending at 00:30 UTC on December 23, 2026. Use a future time within 24 hours.
+
+```powershell
+python -m airwatch.weather_follow --until 2026-12-23T00:30:00Z
+```
+
+The evaluator checks completion records every five seconds when idle. Its separate lock prevents a second evaluator from joining. It takes one job at a time, runs below normal priority on Windows and finishes the active job at the deadline. Each detector gets a run with the bundled silhouette classifier, then matched mask and outline exports get their own runs. The timed motion filter is fixed across these comparisons. Each run includes full-rate heavy-rain replay and a stride-3 Diamond paint test. Training never waits for this queue. Concurrent latency numbers are screening measurements.
+
+Open `Results/Recognition/weather/ACTIVITY.md` to see the current model, log freshness and completed replay results. Reload the file to see the latest snapshot. A 180-second log silence calls for inspection. It does not prove a hang. A failed replay leaves a marker in `follow/*.error` and the next experiment proceeds. Review the matching log and archive the error marker after correcting the cause to requeue that job. Preserve job names and weights during the campaign.
+
 ## Read the results
 
 The first Windows replay is archived in [scores](metrics/weather_initial.csv), [frame outcomes by flight](metrics/weather_initial_confusion.csv) and [paint tests](metrics/weather_initial_paint.csv). BasicFull used the bundled networks and the basic sweep. TimedCorrected paired FourWeather (seed 809 trained on the first four training sets) with the timed sweep and bundled outline networks. Both processed every frame of WX_Heavy on CPU with other jobs running. Across visible frames the correct type rate went from 31.1% to 74.7% and the wrong type rate from 1.7% to 3.8%. The detector and motion filter changed together. These are development results before the runway veto.

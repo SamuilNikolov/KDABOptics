@@ -22,9 +22,9 @@ def now():
 
 
 @contextmanager
-def lock():
+def lock(filename='worker.lock'):
     LOGS.mkdir(parents=True,exist_ok=True)
-    with (LOGS/'worker.lock').open('a+b') as f:
+    with (LOGS/filename).open('a+b') as f:
         f.seek(0)
         if os.name=='nt':
             import msvcrt
