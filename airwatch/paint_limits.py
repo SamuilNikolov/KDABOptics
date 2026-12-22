@@ -120,7 +120,7 @@ def validate_counts(summary, saved):
         raise ValueError('expected 540 timed and visible exposures')
 
 
-def study(folder):
+def study(folder, *, normalized=False):
     params = read(folder / 'params.json')
     actors, phases = set(params['actors']), set(params['phases'])
     if not actors or not phases or actors.difference(AIRFRAMES) or phases.difference(PASSES):
@@ -138,8 +138,8 @@ def study(folder):
         grouped[name] = entries
     for actor, phase in sorted(product(actors, phases)):
         _, edge, norm, _ = config(folder, actor, phase)
-        if edge != 1920 or norm:
-            raise ValueError('expected native Full HD decisions')
+        if edge != 1920 or norm != normalized:
+            raise ValueError('unexpected Full HD search scale')
         reference = None
         for coat in COATS:
             key = actor, phase, coat

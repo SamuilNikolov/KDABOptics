@@ -940,6 +940,24 @@ python -m airwatch.run --recording $clip --backend cpu --normalize --sweep rank 
 
 Set `$clip` to the folder containing the original video and sensor metadata. The ordinary reader has its own decode and threading settings. Use the paired benchmark for timing comparisons. Neither native option is enabled by default.
 
+#### Checking the same settings across Full HD paint trials
+
+The UHD study covers one departure. To check whether its two native crop settings help other finishes and maneuvers, replay both Diamond models through departures and landings using all five existing Full HD finishes. Each arm uses a 1280-wide search on the same 1920 × 1080 recordings. Keep the history and acceptance policy fixed. The first pass uses reduced pixels for both tasks. The second pass takes the bearing and silhouette crops from the original sensor.
+
+```powershell
+$r = 'Results/Recognition/weather'
+$shared = @('--stepped','--hz','30','--skew-ms','2','--edge','1920','--reference-gates','--normalize',
+            '--weights',"$r/Robust811/detail.onnx",'--segment',"$r/Edge811/mask.onnx",
+            '--outline',"$r/TrafficMix811/outline.onnx",'--pair',"$r/Standard811/mask.onnx",
+            "$r/Standard811/outline.onnx",'--backend','cpu','--sweep','rank','--crop-mode','polarity',
+            '--history','6','--recheck','--clutter-check','--startup-margin','--retain','--save')
+python -m airwatch.material_cadence TransferNormalize811 @shared
+python -m airwatch.material_cadence TransferJoint811 @shared --anchor-mode native --outline-sampling grid
+python -m airwatch.sensor_transfer TransferAudit811 TransferNormalize811 TransferJoint811
+```
+
+The audit checks calibration, clocks, timing counts, saved decisions, model settings and every track box. Both arms must locate the same primary tracks. Their anchor points and accepted labels may differ. Read `summary.csv` for pooled errors and decisions, `groups.csv` for simultaneous agreement across all five finishes and `clips.csv` for individual failures. The two stock renders provide a repeatability check. Other tracks are counted separately. Their labels are not scored against fleet truth by this audit.
+
 #### Decoding a saved UHD recording
 
 Run `python -m airwatch.uhd_decode UHDDecode811` with a fresh output name. Before timing, the test checks all 540 native apertures against each other across decoder settings and verifies the normalized one-thread sequence against the earlier pixel study. All native hashes matched. To use the two-thread setting on the replay command above, add `--decoder-threads 2`. Saved recordings accept one through four threads. The default remains automatic.
