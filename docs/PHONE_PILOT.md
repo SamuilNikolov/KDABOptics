@@ -26,6 +26,12 @@ For a centered, unforeshortened 13.55 m DA42 span on an ideal rectilinear lens, 
 
 The current detail reader accepts rectilinear views up to 22°. The default type gate requires a detected width of 60 pixels. With `--reference-gates` that threshold is expressed at 1280-wide scale, equivalent to 180 native pixels at 3840. Width alone cannot guarantee identification. Preserve native regions around detections for a separate experiment. Treat the wide view as a search or review aid.
 
+### First lens comparison at the rooftop
+
+Try one fixed telephoto view near 233.33° true for the simulated trainer passes. Start with the closest available physical lens to a 10° horizontal field and compare with a wider 14–15° view if available. Record the measured field after any stabilization crop. A second telephoto view near 253.49° covers the other simulated runway segment. An additional wide camera is useful for context. Check the runway actually in use before aiming.
+
+In the [fixed-view projection study](WEATHER_RESEARCH.md#fixed-micaplex-camera-layouts), the nominal 10° pair placed all 2,133 simulated Diamond exposures above 180 px at UHD. A −2° yaw shift lost 433 complete outlines. At 14° the pair kept every Diamond in frame through both yaw shifts but only 1,024 reached 180 px at nominal aim. Check actual sharpness and tracking on a borrowed device before buying equipment.
+
 ## 2 · Calibrate the installed camera
 
 - [ ] Save original full frames and a camera log. Include phone and physical lens IDs, mode, native dimensions, actual output crop, frame presentation times, exposure times with clock source, exposure duration, focus, gain, zoom, rolling shutter information where available and all changes during the session.

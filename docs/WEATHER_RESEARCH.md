@@ -8,6 +8,37 @@ The [development camera audit](metrics/wx_development_views.csv) covers 40 clips
 
 The camera framing varies by pass. The DA42 and DA62 departures use 8° and 9.5° horizontal fields respectively. Their landings use 6° and 6.5°. Across all five aircraft the range is 4.5° to 9.5°. The recorded geometry passes the centered 1280 × 720 pinhole, orthonormal axis and focal length checks. These tests measure classification in preselected views. Differences in framing and apparent size can correlate with the target. Repeat with a fixed physical lens across aircraft to measure transfer to a stationary phone. Evaluate wide-view acquisition separately.
 
+## Model errors by aircraft angle and size
+
+Run `python -m airwatch.view_bench ViewAspect817 --seeds 811 812 813 814 815 816 817` in a fresh output directory. The [432 measured groups](metrics/aspect_models_817.csv) come from 42 completed full-rate CPU replays on the same ten heavy-rain clips. The scorer checks every frame index against the visible original exposures and reconciles all four outcomes with each saved summary. Each family produced 37,429 decisions on 5,347 unique primary exposures. The seven trainings repeat the same flights. The groups overlap and cannot be summed across variables.
+
+| Training configuration | Correct per exposure | Wrong | Withheld | Missed |
+|---|---:|---:|---:|---:|
+| Detect | 75.12% | 1,241 | 6,173 | 1,897 |
+| Standard | 83.44% | 801 | 3,500 | 1,897 |
+| Balanced | 85.15% | 501 | 3,161 | 1,897 |
+| Twin | 83.03% | 568 | 3,887 | 1,897 |
+| Unpaired | 84.78% | 814 | 2,986 | 1,897 |
+| Wide | 86.15% | 540 | 2,748 | 1,897 |
+
+These use the 1.2-second baseline with the timed motion search. Compared with Balanced, Wide gained 374 correct answers at a cost of 39 more errors. All six shared a 0.03318° p95 bearing error among localized targets. See [training recipes](../airwatch/weather_campaign.py) and [replay settings](../airwatch/weather_follow.py). These scores are separate from the six-second guarded candidate.
+
+Aspect is the 3D angle between the aircraft nose and the vector toward the camera. Zero is head-on. Bins include the lower edge and exclude the upper edge. On the DA62 landing at 8–10°, Balanced made 347 wrong decisions on 244 frames repeated seven times. Correct coverage was 28.86% at a median 1,413 m and 115 px. At 10–12° it reached 88.13% with zero errors at 1,152 m and 140 px. The departure at 8–10° had zero errors but 469 missed and 139 withheld decisions out of 1,071. These passes couple angle, range, background, pose and time in track. An angular cutoff alone would discard useful answers.
+
+## Fixed MicaPlex camera layouts
+
+The same command projects aircraft hull vertices at the 5,347 original times into proposed cameras. It first checks the original projected widths to 0.001 px. The [geometry table](metrics/fixed_views_817.csv) contains the fleet and Diamond subsets. The local output adds each aircraft separately. It compares three sensor widths, nine horizontal pinhole fields on 16∶9 sensors and a circular 180° equidistant fisheye on square sensors. Each mount is level, then tested independently at ±2° yaw, ±1° pitch and +5° roll. The 07R and 07L headings are 233.33° and 253.49° true. The middle view aims at 243.41°. The pair counts a complete outline once at the larger available image width.
+
+| Two 3840-wide detail cameras | Full outline at nominal aim | At least 180 px wide | Full outline at −2° / +2° yaw |
+|---|---:|---:|---:|
+| 8° | 5,226 | 5,226 | 3,557 / 3,998 |
+| 10° | 5,347 | 4,871 | 4,532 / 4,803 |
+| 12° | 5,347 | 3,960 | 5,260 / 5,313 |
+| 14° | 5,347 | 2,901 | 5,347 / 5,347 |
+| 20° | 5,347 | 580 | 5,347 / 5,347 |
+
+At 10° the pair had median projected widths of 87, 130 and 261 px at 720p, Full HD and UHD. The centered 3840-wide 65° camera had a median width of 37 px. The square 3840-wide fisheye had 15 px. These estimates assume complete optical sampling without terrain occlusion, blur or weather. The 180 px count is a planning reference. Only the original recordings have measured recognition outcomes. All denominators are limited to the preselected portions of these flights.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.
