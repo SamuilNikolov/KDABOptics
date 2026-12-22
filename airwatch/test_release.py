@@ -4,7 +4,8 @@ from copy import deepcopy
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from .release import ReleaseGuard
+from .release import ReleaseGuard,OutlineCoverage
+from .coverage_study import screen as coverage_screen
 from .release_study import screen,score
 from .run import Analyzer,main
 
@@ -13,6 +14,69 @@ def observation(gap=.22,ident=2):
     return dict(track=ident,candidate='DA62',visual_model='DA62',model='DA62',
                 model_scores={'DA62':.5+gap/2,'DA42':.5-gap/2},metric={'range_m':90.},
                 size_range_m=95.,attitude={'pitch_deg':2.},retained=True,ray_enu=[0.,1.,0.])
+
+
+class CoverageTests(unittest.TestCase):
+    @staticmethod
+    def sample(usable=True,track=1):
+        o = dict(observation(ident=track),type_method='silhouette')
+        if not usable:
+            o.update(candidate=None,visual_model=None,model=None,metric=None)
+        return o
+
+    def test_mask_failures_separate_tracks_and_recovery(self):
+        gate = OutlineCoverage(.5)
+        for i in range(2):
+            gate.step([self.sample(False)],i/10)
+        a,b = self.sample(),self.sample(track=2)
+        gate.step([a,b],.2)
+        self.assertEqual(a['outline_coverage'],1/3)
+        self.assertTrue(a['outline_limited'])
+        self.assertEqual(a['candidate'],'DA62')
+        self.assertEqual(a['ray_enu'],[0.,1.,0.])
+        for key in ('visual_model','model','metric','attitude'):
+            self.assertIsNone(a[key])
+        self.assertNotIn('retained',a)
+        self.assertEqual(b['visual_model'],'DA62')
+        c = self.sample()
+        gate.step([c],.3)
+        self.assertEqual(c['outline_coverage'],.5)
+        self.assertEqual(c['visual_model'],'DA62')
+
+    def test_exact_window_and_gaps(self):
+        gate = OutlineCoverage(1.)
+        gate.step([self.sample(False)],0.)
+        for i in range(1,5):
+            o = self.sample()
+            gate.step([o],i*.25)
+            self.assertEqual(bool(o['visual_model']),i==4)
+        gate.step([self.sample(False)],1.1)
+        o = self.sample()
+        gate.step([o],1.6)
+        self.assertEqual(o['outline_coverage'],1.)
+        with self.assertRaises(ValueError):
+            gate.step([],1.6)
+
+    def test_validation(self):
+        for v in (0.,float('nan'),1.01):
+            with self.assertRaises(ValueError):
+                OutlineCoverage(v)
+        with self.assertRaises(ValueError):
+            Analyzer({0:None},method='ridge',outline_coverage=.5)
+        with self.assertRaises(ValueError):
+            OutlineCoverage(.5).step([self.sample(),self.sample()],1.)
+        with patch('sys.argv',['airwatch.run','--pid','1','--outline-coverage','.5']),patch('airwatch.run.run') as run:
+            main()
+            self.assertEqual(run.call_args.args[0].outline_coverage,.5)
+
+    def test_archive_screen(self):
+        frames = [dict(t=i*.1,frame=i,observations=[self.sample(i==2)]) for i in range(3)]
+        original = deepcopy(frames)
+        result = coverage_screen(frames)
+        self.assertEqual(frames,original)
+        self.assertEqual(result[2,1][None],('DA62',True))
+        self.assertEqual(result[2,1][.25],('DA62',True))
+        self.assertEqual(result[2,1][.4],(None,False))
 
 
 class ReleaseTests(unittest.TestCase):

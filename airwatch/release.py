@@ -8,6 +8,37 @@ from .recheck import early_margin,withhold
 POLICIES = {'ramp2':2.,'ramp2_5':2.5,'ramp3':3.,'recent':3.}
 
 
+class OutlineCoverage:
+    """Measure the fraction of track observations yielding a usable silhouette."""
+    def __init__(self,minimum):
+        if not 0<minimum<=1:
+            raise ValueError('outline coverage must be in (0, 1]')
+        self.minimum = minimum
+        self.samples = {}
+        self.last = float('-inf')
+
+    def step(self,observations,t):
+        if not isfinite(t) or t<=self.last:
+            raise ValueError('expected increasing exposure times')
+        self.last = t
+        self.samples = {k:q for k,q in self.samples.items() if t-q[-1][0]<=.45}
+        for o in observations:
+            key = o['track']
+            q = self.samples.setdefault(key,deque())
+            if key is None or (q and q[-1][0]==t) or o['type_method']!='silhouette':
+                raise ValueError('expected unique silhouette tracks')
+            while q and q[0][0]<=t-1.:
+                q.popleft()
+            q.append((t,o['candidate'] is not None))
+            coverage = sum(usable for _,usable in q)/len(q)
+            o['outline_coverage'] = coverage
+            if coverage<self.minimum:
+                o['outline_limited'] = True
+                withhold(o)
+                o.pop('retained',None)
+                o.pop('sustained',None)
+
+
 class ReleaseGuard:
     """Suppress uncertain early labels without feeding the decision back to the tracker."""
     def __init__(self,policy):

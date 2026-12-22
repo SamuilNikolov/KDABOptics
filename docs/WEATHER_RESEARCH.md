@@ -1062,6 +1062,35 @@ The [development sweep](metrics/floor_slow_summary_811.csv) used the same data t
 
 On [ordinary sustained replay](metrics/floor_sustain_summary_811.csv) the floor left all call counts unchanged, including one unexplained paint call and four incorrect secondary calls in heavy rain. Both sensor margins removed the five partial-view labels in the mixed weather set. See the [clip breakdown](metrics/floor_sustain_clips_811.csv). These controls leave most missed background aircraft unresolved.
 
+#### Sparse silhouettes in heavy rain
+
+All four incorrect secondary calls in the sustained heavy-rain replay came from track 28 during the B739 landing. Visual inspection showed a low-contrast aircraft behind the arriving jet. The detection spanned 94–102 pixels against a projected A320neo width of about 187 pixels. The four DA62 calls were direct detections. Their estimated heights were plausible at 14–16 m MSL. Each had very few usable silhouettes in the previous second.
+
+| Frame | Usable outlines / track observations | DA62 score |
+|---|---:|---:|
+| 511 | 3 / 30 | 0.49 |
+| 519 | 6 / 29 | 0.44 |
+| 520 | 7 / 29 | 0.45 |
+| 521 | 8 / 30 | 0.44 |
+
+The experimental single-camera `--outline-coverage 0.5` requires at least half of the track observations in the trailing second to yield a silhouette candidate. Both direct and recovered observations count. Missing detections contribute to neither count. The current exposure is included and a gap over 450 ms starts a new window. This checks whether the classifier received usable inputs. It does not require agreement on a particular class. Failed checks preserve bearing and diagnostic candidate while withholding type, attitude and metric position. The filter never changes tracker history.
+
+```powershell
+python -m airwatch.coverage_study Coverage811 --paint SustainHD811 SustainLand811 --weather SustainWeather811 Pair811ControlWeather Pair811ContourWeather MotionWeather811
+python -m airwatch.coverage_study CoverageSlow811 --paint SlowHD811
+```
+
+| Heavy rain | Primary correct before and after | Secondary correct before and after | Secondary wrong before | Secondary wrong at 50% |
+|---|---:|---:|---:|---:|
+| Sustained | 4,980 | 51 | 4 | 0 |
+| Paired control | 4,908 | 237 | 2 | 0 |
+| Paired contour | 4,928 | 240 | 3 | 0 |
+| Motion normalization | 4,976 | 50 | 4 | 0 |
+
+The [coverage sweep](metrics/coverage_summary_811.csv) shows that 25% left one error per model and 40%, 50% and 75% withheld every wrong secondary label. The [clip breakdown](metrics/coverage_clips_811.csv) places all these errors in the same synthetic encounter. This is one development failure case across four models. The sustained model still withheld 428 of 479 localized secondary observations at 50%. It missed 91 of 5,347 primary projections and withheld 276 primary labels. Neither the ordinary nor [long-history paint replay](metrics/coverage_slow_summary_811.csv) lost correct calls. The [long-history clips](metrics/coverage_slow_clips_811.csv) retained the same partial and unexplained calls. Use separate geometry checks for those cases.
+
+An independent CLI run of the B739 heavy-rain landing with the sustained settings and `--outline-coverage 0.5` matched the offline screen on 698 observations across 532 distinct exposure times. Four wrong DA62 labels became abstentions. No corrected A320neo labels were produced.
+
 #### Separating motion detection from silhouette classification
 
 The `--sweep slow_search` experiment uses the same long motion history as `slow` for detection and track recovery, then supplies the original short motion signal to the silhouette models. This isolates whether longer history helps to locate slow aircraft while changing the mask used to distinguish the two Diamonds. The two stages share the grayscale frame history. The second motion image is calculated once per frame with active detections.

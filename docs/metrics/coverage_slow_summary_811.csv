@@ -1,0 +1,6 @@
+run,group,coverage,target_observations,target_metrics,target_calls,target_correct,target_wrong,secondary_observations,secondary_metrics,secondary_calls,secondary_correct,secondary_wrong,edge_observations,edge_metrics,edge_calls,unexplained_observations,unexplained_metrics,unexplained_calls,duplicate_observations,duplicate_metrics,duplicate_calls
+SlowHD811,paint,off,10616,8841,8841,8841,0,3283,2950,2950,2950,0,1106,740,740,625,17,17,0,0,0
+SlowHD811,paint,0.25,10616,8841,8841,8841,0,3283,2950,2950,2950,0,1106,740,740,625,17,17,0,0,0
+SlowHD811,paint,0.4,10616,8841,8841,8841,0,3283,2950,2950,2950,0,1106,740,740,625,17,17,0,0,0
+SlowHD811,paint,0.5,10616,8841,8841,8841,0,3283,2950,2950,2950,0,1106,740,740,625,17,17,0,0,0
+SlowHD811,paint,0.75,10616,8841,8841,8841,0,3283,2950,2950,2950,0,1106,740,740,625,17,17,0,0,0
