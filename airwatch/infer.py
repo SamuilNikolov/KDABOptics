@@ -197,9 +197,9 @@ class Track:
         return scores.mean(axis=0)
 
 
-def gap_matches(tracks,boxes,last,t):
+def gap_matches(tracks,boxes,last,t,*,limit=.45):
     """Associate isolated detections across a short camera outage, never an ordinary miss."""
-    if last is None or not .35<=t-last<=.45 or not boxes:
+    if last is None or not .35<=t-last<=limit or not boxes:
         return []
     # Only use uninterrupted, recent image motion. Do not consult type or report data.
     pairs = []
@@ -238,14 +238,27 @@ def gap_matches(tracks,boxes,last,t):
 
 
 class Tracker:
-    def __init__(self,*,bridge_gaps=False):
+    def __init__(self,*,bridge_gaps=False,retry_gap=False):
+        if retry_gap and not bridge_gaps:
+            raise ValueError('retry requires gap association')
         self.tracks = []
         self.counter = 0
         self.bridge_gaps = bridge_gaps
+        self.retry_gap = retry_gap
+        self.pending = None
         self.last = None
 
     def step(self,t,boxes):
         linked = gap_matches(self.tracks,boxes,self.last,t) if self.bridge_gaps else []
+        if self.retry_gap and self.last is not None:
+            # A long interruption can leave the first residual exactly zero.
+            # Keep one private attempt, with no prediction on the empty frame.
+            pending,self.pending = self.pending,None
+            if pending and 0<t-self.last<=.067 and not self.tracks:
+                origin,tracks = pending
+                linked = gap_matches(tracks,boxes,origin,t,limit=.50)
+            if not boxes and self.tracks and .35<=t-self.last<=.45:
+                self.pending = self.last,self.tracks
         self.last = t
         self.tracks = [tr for tr in self.tracks if 0<t-tr.history[-1][0]<.35]
         unmatched = set(range(len(boxes)))

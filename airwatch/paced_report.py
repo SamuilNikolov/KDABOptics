@@ -136,6 +136,7 @@ def report(runs):
             for base,control,source in pairs:
                 meta = dict(run=name,edge=params['edge'],backend=params['backend'],threads=params['threads'],
                             bridge_gaps=params.get('bridge_gaps',False),
+                            retry_gap=params.get('retry_gap',False),
                             sustain=params.get('sustain',False),
                             pattern=pattern,baseline=base,control=control)
                 left,right = [],[]

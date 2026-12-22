@@ -32,7 +32,7 @@ def matched(runs):
     if (a['edge'],b['edge'])!=(1280,1920):
         raise ValueError('expected 720p followed by Full HD')
     if any(a.get(k,False)!=b.get(k,False) for k in
-           ('hashes','backend','threads','bridge_gaps','sustain')):
+           ('hashes','backend','threads','bridge_gaps','retry_gap','sustain')):
         raise ValueError('inconsistent model or policy')
     for actor,phase,coat,pattern,first,count,x,y in SHOTS:
         key = actor,phase,coat,pattern

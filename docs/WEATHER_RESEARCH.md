@@ -572,6 +572,29 @@ In the [Full HD backend comparison](metrics/backend_paced_811.csv) the two detec
 
 Across all three playback patterns the [agreement audit](metrics/backend_agreement_811.csv) counted 17,280 common processed frames. All 12,796 jointly answered exposures had identical type predictions, including 98 errors after interruptions. OpenCV gained 17 answers and lost 15. Both backends delivered 12,709 correct answers by deadline. The [four changes in answer availability during steady playback](metrics/backend_differences_811.csv) all had independently replayed baseline margins within 0.0024 of the 0.18 cutoff. This suggests sensitivity near the boundary. The saved data do not establish which individual operation caused the change.
 
+### First exposure after an outage
+
+The motion filter compares each frame with a frame close to 185 ms in the past. After a 433 ms camera gap the nearest timestamp to that target is the current exposure itself. Subtracting the image from itself produces a zero residual. This explains why matching only the first exposure after this interruption cannot restore identity.
+
+The experimental `--retry-gap` setting allows one more attempt when the first exposure after the gap produced no boxes. That attempt expires after 67 ms or 500 ms since the last measurement, whichever comes first. It needs a real detection and the same motion, isolation and size checks as the first attempt. The empty exposure receives no answer. Ambiguous matches on the first attempt cannot trigger a retry.
+
+```powershell
+python -m airwatch.paced_replay PacedRetry811 --bridge-gaps --retry-gap --coats blue white stock --patterns steady periodic burst
+python -m airwatch.paced_report RetryDelta811 PacedBridge811 PacedRetry811
+python -m airwatch.outage_report RetryOutage811 PacedHD811 PacedBridge811 PacedRetry811
+```
+
+### Controlled rendering comparison
+
+Use two take numbers on the same single-eye transfer path. The blue DA42 departure runs 720p, Full HD, Full HD, 720p. The blue DA62 landing reverses that order. The two cases were chosen because earlier results showed gains on one and losses on the other. The control checks the weather settings, lens, scene times, reference poses and delivery sequence. It records GPU readback and reader timing separately. It compares each pair of resolutions and also measures variation between repeated captures at the same resolution.
+
+```powershell
+python -m airwatch.capture_control --first 2
+python -m airwatch.capture_control --capture --first 2 --score CaptureControl811
+```
+
+The first command prints the schedule. The second uses the offline Unreal command-line renderer with one active detail camera and a 30 Hz cap. A matching completed capture is reused after validation. Choose new take numbers for a fresh comparison. Rendering and recognition are measured in separate passes. A capped result near 30 fps does not indicate maximum throughput.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

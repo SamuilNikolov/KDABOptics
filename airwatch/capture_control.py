@@ -1,0 +1,163 @@
+"""Counterbalanced single-eye captures for two contrasting development maneuvers."""
+import argparse
+from collections import defaultdict
+from hashlib import sha256
+import json
+from shutil import disk_usage
+
+import cv2
+import numpy as np
+
+from .infer import Network
+from .material_trials import setup,verify
+from .recordings import Recording,STORE,evaluation_labels,read
+from .score import assess,table
+from .sensor_delta import angle_stats,camera,validate_clock
+from .weather_data import ROOT
+
+CASES = (('DA42','departure'),('DA62','landing'))
+SIZES = (1280,1920)
+
+
+def schedule(first):
+    if not 2<=first<=98:
+        raise ValueError('use two fresh take numbers starting at 2 through 98')
+    for k,(actor,phase) in enumerate(CASES):
+        for j in range(2):
+            for edge in (SIZES if (j+k)%2==0 else SIZES[::-1]):
+                take = first+j
+                yield actor,phase,take,edge,setup(actor,phase,'blue',take,True,edge)
+
+
+def conditions(metadata):
+    """Absolute publication times change, optical and weather settings must match."""
+    def stable(d):
+        return {k:stable(v) if isinstance(v,dict) else v for k,v in d.items() if k!='t'}
+    return stable({k:v for k,v in metadata.items() if k not in ('stats','edge','lenses')})
+
+
+def timing(info,timestamps):
+    stats = info['stats']
+    if stats.get('first_eye_only') is not True:
+        raise ValueError('full atlas transfer cannot be paired with first-eye transfer')
+    if stats['n']!=541 or timestamps.shape!=(541,6) or not np.isfinite(timestamps).all():
+        raise ValueError('expected 540 recorded exposures and one closing timestamp')
+    capture,publish,receive,scene,serial,ue_frame = timestamps.T
+    if (np.any(capture>publish) or np.any(publish>receive)
+            or np.any(np.diff(timestamps,axis=0)<=0) or stats['skipped'] or stats['gpu_skips']
+            or not np.all(np.diff(serial)==1)
+            or not np.allclose(scene-scene[0],np.arange(541)/30,atol=1.1e-8,rtol=0)):
+        raise ValueError('incomplete or reordered render stream')
+    latency = (receive-capture)*1000
+    if (abs(np.percentile(latency,95)-stats['p95_age_ms'])>.001 or
+            abs(540/(receive[-1]-receive[0])-stats['delivery_fps'])>.001):
+        raise ValueError('capture statistics disagree with timestamps')
+    result = dict(delivery_fps=round(stats['delivery_fps'],4),wall_speed=round(stats['wall_speed'],5))
+    for prefix,values in [('readback',publish-capture),('reader',receive-publish),
+                          ('age',receive-capture),('gap',np.diff(receive))]:
+        for q in (50,95):
+            result[f'{prefix}_ms{q}'] = round(float(np.percentile(values*1000,q)),4)
+    return result
+
+
+def check(args,edge):
+    rec = Recording(verify(args))
+    validate_clock(rec.scene,rec.serials)
+    if rec.fps!=30 or set(rec.lenses)!={0} or rec.lenses[0].w!=edge:
+        raise ValueError('unexpected active camera')
+    info = read(rec.path/'trial.json')
+    raw = np.loadtxt(rec.path/'timestamps.csv',delimiter=',',skiprows=1)
+    stats = timing(info,raw)
+    if (not np.array_equal(raw[:540,3],rec.scene)
+            or not np.array_equal(raw[:540,4],rec.serials)):
+        raise ValueError('video and capture stream disagree')
+    return rec,conditions(info),stats
+
+
+def compare(left,right):
+    if (len(left)!=len(right) or not left or
+            any(a['frame']!=i or b['frame']!=i for i,(a,b) in enumerate(zip(left,right)))):
+        raise ValueError('mismatched exposures')
+    result = {}
+    for side,group in [('base',left),('other',right)]:
+        n = len(group)
+        found = sum(r['found'] for r in group)
+        accepted = sum(bool(r.get('visual_identified')) for r in group)
+        correct = sum(bool(r.get('visual_correct')) for r in group)
+        result.update({side+'_correct':correct,side+'_wrong':accepted-correct,
+                       side+'_missed':n-found,side+'_abstained':found-accepted})
+    def label(r):
+        return r['candidate'] if r.get('visual_identified') else ''
+    a,b = angle_stats([[r.get('angle',np.nan) for r in group] for group in (left,right)])
+    return dict(**result,common=a['paired'],base_angle95=a['paired_deg95'],other_angle95=b['paired_deg95'],
+                gains=sum(not x.get('visual_correct') and bool(y.get('visual_correct')) for x,y in zip(left,right)),
+                losses=sum(not y.get('visual_correct') and bool(x.get('visual_correct')) for x,y in zip(left,right)),
+                changes=sum(label(x)!=label(y) for x,y in zip(left,right)))
+
+
+def score(name,first):
+    weights = [ROOT/model/file for model,file in [('Robust811','detail.onnx'),('Edge811','mask.onnx'),
+               ('TrafficMix811','outline.onnx'),('Standard811','mask.onnx'),('Standard811','outline.onnx')]]
+    cv2.setNumThreads(1)
+    net = Network(weights[0],backend='cpu')
+    captures,comparisons = [],[]
+    reference = {}
+    trials = defaultdict(dict)
+    for order,(actor,phase,take,edge,args) in enumerate(schedule(first),1):
+        rec,meta,stats = check(args,edge)
+        summary,decisions = assess(rec.path,net,1,segment=weights[1],outline=weights[2],sweep='rank',
+                                   crop_mode='polarity',history_s=6,pair=weights[3:],recheck=True,
+                                   clutter_check=True,reference_gates=True,startup_margin=True,retain=True)
+        truth = evaluation_labels(rec)
+        other,settings,state = reference.setdefault(actor,(rec,meta,truth['state']))
+        if (truth['model']!=actor or not truth['visible'].all() or len(decisions)!=540
+                or not np.array_equal(state,truth['state']) or settings!=meta
+                or not np.array_equal(rec.scene,other.scene)
+                or not np.allclose(camera(rec),camera(other),atol=1e-6,rtol=0)):
+            raise ValueError('unmatched aircraft, conditions, camera or scene time')
+        trials[actor][take,edge] = decisions
+        captures.append(dict(order=order,actor=actor,phase=phase,take=take,edge=edge,**stats,
+                             compute95_ms=summary['ms95'],over_budget=summary['over_30hz_budget']))
+        print(args[0],stats['delivery_fps'],summary['ms95'],flush=True)
+    for actor,phase in CASES:
+        for take in (first,first+1):
+            a,b = [trials[actor][take,e] for e in SIZES]
+            comparisons.append(dict(actor=actor,phase=phase,comparison='720p_to_1080p',take=take,
+                                    **compare(a,b)))
+        for edge in SIZES:
+            a,b = [trials[actor][t,edge] for t in (first,first+1)]
+            comparisons.append(dict(actor=actor,phase=phase,comparison='repeat_'+str(edge),take=first,
+                                    **compare(a,b)))
+    folder = ROOT/name
+    folder.mkdir(exist_ok=False)
+    hashes = {w.relative_to(ROOT).as_posix():sha256(w.read_bytes()).hexdigest() for w in weights}
+    (folder/'weights.json').write_text(json.dumps(hashes,indent=2),encoding='utf8')
+    table(folder/'capture.csv',captures)
+    table(folder/'paired.csv',comparisons)
+
+
+def main():
+    from overnight import parse_trial,run_trial
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--first',type=int,default=2)
+    p.add_argument('--capture',action='store_true')
+    p.add_argument('--score',help='score the completed recordings in a fresh output folder')
+    a = p.parse_args()
+    if a.score and (not a.score.isidentifier() or (ROOT/a.score).exists()):
+        p.error('use a new local results folder')
+    for _,_,_,edge,args in schedule(a.first):
+        parse_trial(args)
+        print(args[0],flush=True)
+        if not a.capture:
+            continue
+        if not (STORE/args[0]).exists():
+            if disk_usage(STORE).free<12*1024**3:
+                raise RuntimeError('less than 12 GiB free')
+            run_trial(args,scheduled=False)
+        check(args,edge)
+    if a.score:
+        score(a.score,a.first)
+
+
+if __name__=='__main__':
+    main()

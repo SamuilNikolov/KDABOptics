@@ -12,8 +12,8 @@ def detection(t,shift=0.,width=100.,confidence=.95):
 
 
 class GapTests(unittest.TestCase):
-    def recent(self,bridge=True,frames=19):
-        tracker = Tracker(bridge_gaps=bridge)
+    def recent(self,bridge=True,frames=19,retry=False):
+        tracker = Tracker(bridge_gaps=bridge,retry_gap=retry)
         for i in range(frames):
             t = (i-frames+1)/30
             tracker.step(t,[detection(t)])
@@ -57,3 +57,37 @@ class GapTests(unittest.TestCase):
             found = tracker.step(.03,[detection(.03,shift=18)])
             self.assertEqual(found[0].ident,1)
             self.assertEqual(len(found[0].history),20)
+
+    def test_empty_first_exposure(self):
+        from .images import Sweep
+        sweep = Sweep('rank')
+        for i in range(18):
+            sweep.update(np.zeros((64,96),'u1'),(i-17)/30)
+        sweep.update(np.full((64,96),100,'u1'),13/30)
+        self.assertFalse(sweep.raw[1].any())
+        sweep.update(np.full((64,96),140,'u1'),14/30)
+        self.assertTrue(sweep.raw[1].any())
+        for retry in (True,False):
+            tr = self.recent(retry=retry)
+            self.assertEqual(tr.step(13/30,[]),[])
+            self.assertFalse(tr.tracks)
+            linked = tr.step(14/30,[detection(14/30)])
+            self.assertEqual(len(linked),int(retry))
+            if retry:
+                self.assertEqual(linked[0].ident,1)
+                self.assertEqual(linked[0].history[-2][0],0.)
+            self.assertIsNone(tr.pending)
+
+    def test_only_one_retry_after_complete_miss(self):
+        with self.assertRaises(ValueError):
+            Tracker(retry_gap=True)
+        for extra in (.49,.52):
+            tr = self.recent(retry=True)
+            tr.step(.44,[])
+            if extra<.5:
+                tr.step(.46,[])
+            self.assertEqual(tr.step(extra,[detection(extra)]),[])
+        tr = self.recent(retry=True)
+        tr.step(.43,[detection(.43,shift=22)])
+        self.assertIsNone(tr.pending)
+        self.assertEqual(tr.step(.46,[detection(.46)]),[])
