@@ -27,7 +27,7 @@ def runway_view(lens):
 
 def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette',normalize=False,
            segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,exposures=None,pair=None,
-           recheck=False,confirmations=0,clutter_check=False,reference_gates=False):
+           recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
@@ -36,7 +36,7 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
     runway = runway_view(lens) if centerline else None
     engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s,
                       pair=pair,recheck=recheck,confirmations=confirmations,clutter_check=clutter_check,
-                      reference_gates=reference_gates)
+                      reference_gates=reference_gates,reference_sweep=reference_sweep)
     times = []
     rows = []
     tracks = set()

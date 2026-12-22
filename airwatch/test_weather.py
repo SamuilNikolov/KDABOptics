@@ -15,6 +15,21 @@ from .weather_trials import plan,arguments
 
 
 class WeatherTests(unittest.TestCase):
+    def test_sensor_queue(self):
+        from .sensor_campaign import stages
+        q = list(stages('FullHD',1920,'DA62','departure',811,['DetailStep811','DetailNorm811']))
+        self.assertEqual([job[1] for job in q],['--check','FullHDStep811','FullHDNorm811',
+                                                'FullHDRank811','FullHDCompare811'])
+        self.assertEqual(q[1][2:],q[2][2:-1])
+        self.assertEqual(q[1][2:],q[3][2:-1])
+        self.assertEqual(q[2][-1],'--normalize')
+        self.assertEqual(q[3][-1],'--reference-sweep')
+        self.assertEqual(q[-1][2:8],['TrafficStep811','DetailStep811','DetailNorm811',
+                                      'FullHDStep811','FullHDNorm811','FullHDRank811'])
+        for job in q[1:4]:
+            self.assertIn('--reference-gates',job)
+            self.assertIn('--save',job)
+
     def test_sensor_pairing(self):
         from .sensor_delta import angle_stats,validate_clock
         a,b = angle_stats([[1.,2.,np.nan,4.],[np.nan,5.,6.,7.]])
@@ -28,6 +43,22 @@ class WeatherTests(unittest.TestCase):
         ticks[20] += .001
         with self.assertRaises(ValueError):
             validate_clock(ticks,range(540))
+
+    def test_pooled_sensor_percentiles(self):
+        from .sensor_delta import pooled,COATS
+        groups = []
+        for i,coat in enumerate(COATS):
+            row = dict(run='A',actor='DA42',phase='departure',coat=coat,
+                       correct=1,wrong=0,missed=1,abstained=0,over_30hz_budget=0,
+                       timed_frames=2,capture_fps=30-i,infer_ms95=str(i+9))
+            groups.append(([row],[[float(i),np.nan]]))
+        result, = pooled(groups)
+        self.assertEqual(result['paired'],5)
+        self.assertEqual(result['paired_deg95'],3.8)
+        self.assertEqual(result['worst_infer_ms95'],13.)
+        self.assertEqual(result['min_capture_fps'],26)
+        with self.assertRaises(ValueError):
+            list(pooled(groups[::-1]))
 
     def test_sustained_answer(self):
         from .decision_timeline import timeline

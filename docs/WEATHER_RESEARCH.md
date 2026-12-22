@@ -318,6 +318,23 @@ Run `python -m airwatch.sensor_delta DetailNative811 TrafficStep811 DetailStep81
 
 At 1536, the median paired angular error fell on all five finishes. Correct calls rose from 1840 to 2064 of 2700, while wrong calls rose from 5 to 75. The white finish alone had 53 wrong calls at 1536. Model selection remains open. Both captures used the same 2048-wide source plates. Separate capture and inference timings reflect different concurrent workloads on the laptop. Use a matched load for throughput comparisons.
 
+### Full HD departures
+
+In the [three native resolutions](metrics/native_departure_811.csv) comparison, 2583 of 2700 DA62 exposures had a measured bearing in every run. The median angular error on this subset was 0.00938° at 720p, 0.00822° at 864p and 0.00743° at 1080p. The lowest 95th percentile was 0.02678° at 864p. The CSV pools raw angular errors across the five recordings before calculating percentiles. It also reports the minimum capture rate and the highest per-clip inference p95 separately.
+
+At Full HD, the model made 1972 correct calls and 47 wrong calls, withheld 630 and missed 51. The [white finish](metrics/native_departure_coats_811.csv) accounted for 37 of the wrong calls. All five recordings reached 29.99 fps or better with the active square copied by the reader. On separate CPU replay, 20 of 2700 exposures exceeded 33.33 ms. This does not establish end-to-end throughput. The earlier captures used a full atlas copy and ran under different loads.
+
+Use the following commands after completing all five captures at each requested size. Pick unused output names. The queue processes one replay at a time and stops on a failed stage. It needs the existing local 811 models, TrafficStep811 baseline and a deadline within 24 hours.
+
+```powershell
+python -m airwatch.sensor_delta HDNative811 TrafficStep811 DetailStep811 FullHDStep811
+$until = [DateTimeOffset]::UtcNow.AddHours(2).ToString('o')
+python -m airwatch.sensor_campaign FullHD --previous DetailStep811 DetailNorm811 --until $until
+python -m airwatch.sensor_campaign TwinHD --actor DA42 --until $until
+```
+
+Each campaign compares the native detector, a 1280-wide resampled image and the optional `--reference-sweep` mode. The latter ranks peaks on the reduced motion residual, maps their centers back with the pixel-center offset and scales the initial search windows. Both detector passes and the silhouette classifier then sample native-resolution pixels. All modes share the same weights, trajectory and angular decision thresholds. The paired subset may shrink as modes are added.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

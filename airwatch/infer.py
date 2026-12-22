@@ -107,9 +107,12 @@ def fuse(boxes):
 
 
 class DetailDetector:
-    def __init__(self, net, scale=1., mode='basic'):
+    def __init__(self, net, scale=1., mode='basic', *, reference_sweep=False):
+        if reference_sweep and (mode!='rank' or scale!=1.):
+            raise ValueError('reference sweep requires native resolution and rank mode')
         self.net = net
         self.scale = scale
+        self.reference_sweep = reference_sweep
         self.sweep = Sweep(mode)
 
     def detect(self, image, t):
@@ -121,8 +124,19 @@ class DetailDetector:
             return []
         planes = self.planes if self.sweep.mode=='rank' else search
         responsive = self.sweep.mode!='basic'
-        points = self.sweep.peaks(search[1],limit=5,sensitive=responsive)
         scales = (45,64,96,144,216,324) if responsive else SCALES
+        if self.reference_sweep and image.shape[1]!=1280:
+            # Rank peaks at the reference resolution. Both network passes and
+            # outline sampling still use the original native-resolution planes.
+            h,w = search[1].shape
+            sx = w/1280
+            residual = cv2.resize(search[1],(1280,max(1,round(h/sx))),interpolation=cv2.INTER_AREA)
+            sy = h/residual.shape[0]
+            peaks = self.sweep.peaks(residual,limit=5,sensitive=True)
+            points = [((x+.5)*sx-.5,(y+.5)*sy-.5) for x,y in peaks]
+            scales = tuple(width*sx for width in scales)
+        else:
+            points = self.sweep.peaks(search[1],limit=5,sensitive=responsive)
         params = [(*p,w) for p in points for w in scales]
         if not params:
             return []

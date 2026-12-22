@@ -27,15 +27,17 @@ class Analyzer:
     """One stationary calibration epoch. Only images, camera calibration and time enter."""
     def __init__(self, lenses, net=None, runway=None, method='silhouette',normalize=False,
                  segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
-                 recheck=False,confirmations=0,clutter_check=False,reference_gates=False):
+                 recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
         self.recheck = recheck
         if clutter_check and (self.ring or method!='silhouette'):
             raise ValueError('clutter check requires a single silhouette detail lens')
-        if reference_gates and self.ring:
-            raise ValueError('reference gates require one detail camera')
+        if (reference_gates or reference_sweep) and self.ring:
+            raise ValueError('reference gates and sweeps require one detail camera')
+        if reference_sweep and normalize:
+            raise ValueError('reference sweep requires native images')
         self.gate_scale = 1280/next(iter(lenses.values())).w if reference_gates else 1.
         self.clutter = ClutterCheck(self.gate_scale) if clutter_check else None
         if not 0<=confirmations<=60 or (confirmations and (self.ring or method!='silhouette')):
@@ -52,7 +54,8 @@ class Analyzer:
             self.lens = next(iter(lenses.values()))
             if self.lens.model!=1 or self.lens.spec['fov']>22:
                 raise ValueError('Detail estimates require a rectilinear runway lens of 22 degrees or less')
-            self.search = DetailDetector(net,1280/self.lens.w if normalize else 1.,sweep)
+            self.search = DetailDetector(net,1280/self.lens.w if normalize else 1.,sweep,
+                                         reference_sweep=reference_sweep)
             self.tracker = Tracker()
             self.refiner = Refiner() if method=='jet-hog' else None
             if (segment or outline) and method!='silhouette':

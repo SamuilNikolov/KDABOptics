@@ -1,0 +1,4 @@
+run,actor,phase,correct,wrong,missed,abstained,over_30hz_budget,timed_frames,found,found_deg50,found_deg95,paired,paired_deg50,paired_deg95,min_capture_fps,worst_infer_ms95
+TrafficStep811,DA62,departure,1840,5,93,762,273,2700,2607,0.009431,0.033218,2583,0.009384,0.033229,16.716,75.31
+DetailStep811,DA62,departure,2064,75,69,492,0,2700,2631,0.008232,0.026763,2583,0.008223,0.026775,25.308,15.31
+FullHDStep811,DA62,departure,1972,47,51,630,20,2700,2649,0.00749,0.029695,2583,0.007426,0.029776,29.995,26.74

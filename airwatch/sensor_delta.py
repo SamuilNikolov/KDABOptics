@@ -22,7 +22,10 @@ def config(folder,actor,phase):
         raise ValueError('use --reference-gates to preserve angular decision thresholds')
     signature.pop('reference_gates',None)
     norm = p.get('normalize',False)
-    return signature,edge,norm
+    sweep = signature.pop('reference_sweep',False)
+    if sweep and (norm or p['sweep']!='rank'):
+        raise ValueError('invalid reference sweep')
+    return signature,edge,norm,sweep
 
 
 def camera(rec):
@@ -83,11 +86,29 @@ def angle_stats(series):
         yield summary
 
 
-def compare(folders,actor,phase):
+def pooled(groups):
+    """Pool exposure errors, never average per-finish percentiles."""
+    if len(groups)!=len(COATS):
+        raise ValueError('expected every finish')
+    errors = np.concatenate([g[1] for g in groups],axis=1)
+    for j,angles in enumerate(angle_stats(errors)):
+        records = [g[0][j] for g in groups]
+        if [r['coat'] for r in records]!=list(COATS) or len({r['run'] for r in records})!=1:
+            raise ValueError('incomplete or reordered sensor runs')
+        totals = {key:sum(r[key] for r in records) for key in
+                  ('correct','wrong','missed','abstained','over_30hz_budget','timed_frames')}
+        if totals['timed_frames']!=errors.shape[1] or totals['missed']+angles['found']!=errors.shape[1]:
+            raise ValueError('timed and measured counts disagree')
+        yield dict(run=records[0]['run'],actor=records[0]['actor'],phase=records[0]['phase'],
+                   **totals,**angles,min_capture_fps=min(r['capture_fps'] for r in records),
+                   worst_infer_ms95=max(float(r['infer_ms95']) for r in records))
+
+
+def compare(folders,actor,phase,*,groups=None):
     configs = [config(f,actor,phase) for f in folders]
     sig = configs[0][0]
-    paths = [(edge,norm) for _,edge,norm in configs]
-    if (any(s!=sig for s,_,_ in configs) or paths[0]!=(1280,False)
+    paths = [c[1:] for c in configs]
+    if (any(c[0]!=sig for c in configs) or paths[0]!=(1280,False,False)
             or len(paths)<2 or len(set(paths))!=len(paths)):
         raise ValueError('use matched models and distinct sensor modes starting at 1280')
     def select(folder,name):
@@ -98,7 +119,7 @@ def compare(folders,actor,phase):
     for coat in COATS:
         reference = None
         summaries,angles = [],[]
-        for f,(_,edge,norm),samples,stats in zip(folders,configs,ticks,timing):
+        for f,(_,edge,norm,sweep),samples,stats in zip(folders,configs,ticks,timing):
             key = edge,coat
             if key not in captures:
                 rec = Recording(verify(setup(actor,phase,coat,sig['take'],True,edge)))
@@ -125,6 +146,7 @@ def compare(folders,actor,phase):
                 raise ValueError('timing and track totals differ')
             capture = read(rec.path/'trial.json')['stats']
             summaries.append(dict(run=f.name,actor=actor,phase=phase,coat=coat,edge=edge,normalize=norm,
+                                  reference_sweep=sweep,
                                   first_eye_only=capture.get('first_eye_only',False),
                                   correct=d['correct'],wrong=d['wrong'],missed=missed,
                                   abstained=d['unanswered']-missed,first_sustained_ms=d['first_sustained_ms'],
@@ -132,6 +154,8 @@ def compare(folders,actor,phase):
                                   capture_age95_ms=round(capture['p95_age_ms'],3),
                                   infer_ms95=t['ms95'],over_30hz_budget=int(t['over_30hz_budget']),
                                   timed_frames=int(t['timed_frames'])))
+        if groups is not None:
+            groups.append((summaries,angles))
         for summary,angular in zip(summaries,angle_stats(angles)):
             yield {**summary,**angular}
 
@@ -145,10 +169,13 @@ def main():
     a = p.parse_args()
     if not all(s.isidentifier() for s in [a.name,*a.runs]):
         p.error('use local experiment identifiers')
-    result = list(compare([ROOT/r for r in a.runs],a.actor,a.phase))
+    groups = []
+    result = list(compare([ROOT/r for r in a.runs],a.actor,a.phase,groups=groups))
+    totals = list(pooled(groups))
     folder = ROOT/a.name
     folder.mkdir(exist_ok=False)
     table(folder/'sensor.csv',result)
+    table(folder/'pooled.csv',totals)
     for run in a.runs:
         print(run,{k:sum(r[k] for r in result if r['run']==run) for k in
                    ['correct','wrong','missed','abstained','over_30hz_budget']})
