@@ -19,21 +19,52 @@ CASES = (('DA42','departure'),('DA62','landing'))
 SIZES = (1280,1920)
 
 
-def schedule(first):
+def schedule(first,cube=1024):
+    if cube not in (1024,1120):
+        raise ValueError('unsupported detail source')
     if not 2<=first<=98:
         raise ValueError('use two fresh take numbers starting at 2 through 98')
     for k,(actor,phase) in enumerate(CASES):
         for j in range(2):
             for edge in (SIZES if (j+k)%2==0 else SIZES[::-1]):
                 take = first+j
-                yield actor,phase,take,edge,setup(actor,phase,'blue',take,True,edge)
+                args = setup(actor,phase,'blue',take,True,edge)
+                if cube!=1024:
+                    args[0] += f'_C{cube}'
+                    args[args.index('--cube')+1] = str(cube)
+                yield actor,phase,take,edge,args
 
 
 def conditions(metadata):
     """Absolute publication times change, optical and weather settings must match."""
     def stable(d):
         return {k:stable(v) if isinstance(v,dict) else v for k,v in d.items() if k!='t'}
-    return stable({k:v for k,v in metadata.items() if k not in ('stats','edge','lenses')})
+    signature = stable({k:v for k,v in metadata.items() if k not in ('stats','edge','lenses')})
+    if 'lenses' in metadata:
+        # Geometric calibration is separately checked in units of sensor widths.
+        signature['response'] = {k:v for k,v in metadata['lenses']['cam0'].items()
+                                 if k not in ('height','f_px','format_t','cx','cy','moving_samples_across',
+                                              'enu','forward','right','up')}
+    return signature
+
+
+def verify_source(info,cube):
+    lens = info['lenses']['cam0']
+    if (info['cube']!=cube or info['fleet_cube']!=cube or lens['direct'] is not True
+            or lens['cached_detail'] is not True or lens['moving_samples_across']!=2*cube):
+        raise ValueError('unexpected detail capture source')
+
+
+def input_hashes(path):
+    """Bind each score to the actual encoded pixels, frame times and camera record."""
+    result = {}
+    for name in ('Live.mp4','film.json','trial.json','timestamps.csv'):
+        with (path/name).open('rb') as f:
+            digest = sha256()
+            for chunk in iter(lambda:f.read(1024*1024),b''):
+                digest.update(chunk)
+            result[name] = digest.hexdigest()
+    return result
 
 
 def timing(info,timestamps):
@@ -66,6 +97,7 @@ def check(args,edge):
     if rec.fps!=30 or set(rec.lenses)!={0} or rec.lenses[0].w!=edge:
         raise ValueError('unexpected active camera')
     info = read(rec.path/'trial.json')
+    verify_source(info,int(args[args.index('--cube')+1]))
     raw = np.loadtxt(rec.path/'timestamps.csv',delimiter=',',skiprows=1)
     stats = timing(info,raw)
     if (not np.array_equal(raw[:540,3],rec.scene)
@@ -127,7 +159,7 @@ def compare(left,right):
                 changes=sum(label(x)!=label(y) for x,y in zip(left,right)))
 
 
-def score(name,first):
+def score(name,first,cube=1024):
     weights = [ROOT/model/file for model,file in [('Robust811','detail.onnx'),('Edge811','mask.onnx'),
                ('TrafficMix811','outline.onnx'),('Standard811','mask.onnx'),('Standard811','outline.onnx')]]
     cv2.setNumThreads(1)
@@ -139,8 +171,10 @@ def score(name,first):
         poses.extend({**key,**row} for row in paired_pose(a,b))
     reference = {}
     trials = defaultdict(dict)
-    for order,(actor,phase,take,edge,args) in enumerate(schedule(first),1):
+    inputs = {}
+    for order,(actor,phase,take,edge,args) in enumerate(schedule(first,cube),1):
         rec,meta,stats = check(args,edge)
+        inputs[args[0]] = input_hashes(rec.path)
         summary,decisions = assess(rec.path,net,1,segment=weights[1],outline=weights[2],sweep='rank',
                                    crop_mode='polarity',history_s=6,pair=weights[3:],recheck=True,
                                    clutter_check=True,reference_gates=True,startup_margin=True,retain=True)
@@ -154,7 +188,8 @@ def score(name,first):
         trials[actor][take,edge] = decisions
         frames.extend(dict(order=order,actor=actor,phase=phase,take=take,edge=edge,**row)
                       for row in decisions)
-        captures.append(dict(order=order,actor=actor,phase=phase,take=take,edge=edge,**stats,
+        captures.append(dict(order=order,actor=actor,phase=phase,take=take,edge=edge,cube=cube,
+                             moving_samples=2*cube,**stats,
                              compute95_ms=summary['ms95'],over_budget=summary['over_30hz_budget']))
         print(args[0],stats['delivery_fps'],summary['ms95'],flush=True)
     for actor,phase in CASES:
@@ -168,6 +203,7 @@ def score(name,first):
     folder.mkdir(exist_ok=False)
     hashes = {w.relative_to(ROOT).as_posix():sha256(w.read_bytes()).hexdigest() for w in weights}
     (folder/'weights.json').write_text(json.dumps(hashes,indent=2),encoding='utf8')
+    (folder/'inputs.json').write_text(json.dumps(inputs,indent=2),encoding='utf8')
     table(folder/'capture.csv',captures)
     table(folder/'paired.csv',comparisons)
     table(folder/'pose.csv',poses)
@@ -178,12 +214,13 @@ def main():
     from overnight import parse_trial,run_trial
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--first',type=int,default=2)
+    p.add_argument('--cube',type=int,choices=(1024,1120),default=1024)
     p.add_argument('--capture',action='store_true')
     p.add_argument('--score',help='score the completed recordings in a fresh output folder')
     a = p.parse_args()
     if a.score and (not a.score.isidentifier() or (ROOT/a.score).exists()):
         p.error('use a new local results folder')
-    for _,_,_,edge,args in schedule(a.first):
+    for _,_,_,edge,args in schedule(a.first,a.cube):
         parse_trial(args)
         print(args[0],flush=True)
         if not a.capture:
@@ -194,7 +231,7 @@ def main():
             run_trial(args,scheduled=False)
         check(args,edge)
     if a.score:
-        score(a.score,a.first)
+        score(a.score,a.first,a.cube)
 
 
 if __name__=='__main__':

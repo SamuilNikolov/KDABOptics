@@ -576,6 +576,16 @@ Across all three playback patterns the [agreement audit](metrics/backend_agreeme
 
 The motion filter compares each frame with a frame close to 185 ms in the past. After a 433 ms camera gap the nearest timestamp to that target is the current exposure itself. Subtracting the image from itself produces a zero residual. This explains why matching only the first exposure after this interruption cannot restore identity.
 
+In the [first-attempt comparison](metrics/bridge_811.csv), allowing a constrained match on the first returning exposure changed **zero** labels across 17,280 processed exposures. The [outage windows](metrics/outage_compare_811.csv) show that none of 72 interruptions retained the previous track ID. Both Full HD policies achieved five consecutive timely correct decisions in the first 30 slots after 44 of 72 interruptions. The matched uninterrupted windows reached 61 of 72. The first post-gap localization took a median 119 ms from the scheduled return, versus 19 ms with no outage. The Full HD baseline reached five timely correct decisions in 57 windows overall. The remaining 15 have no recovery time and are excluded from its reported median of 521 ms.
+
+All 98 Full HD errors came from two DA62 landing windows beginning at frame 150. The stock finish was misidentified for 51 consecutive exposures and the white finish for 47. At 720p there were 138 errors in three affected windows. The comparison uses 12 simulated clips with six gaps per clip. Repeated observations of the same maneuver are correlated.
+
+```powershell
+python -m airwatch.paced_replay PacedBridge811 --bridge-gaps --coats blue white stock --patterns steady periodic burst
+python -m airwatch.paced_report PacedGap811 PacedHD811 PacedBridge811
+python -m airwatch.outage_report OutageCompare811 PacedHD811 Paced720811 PacedCV811 PacedBridge811
+```
+
 The experimental `--retry-gap` setting allows one more attempt when the first exposure after the gap produced no boxes. That attempt expires after 67 ms or 500 ms since the last measurement, whichever comes first. It needs a real detection and the same motion, isolation and size checks as the first attempt. The empty exposure receives no answer. Ambiguous matches on the first attempt cannot trigger a retry.
 
 ```powershell
@@ -610,6 +620,15 @@ Run `python -m airwatch.detail_budget` to reproduce these geometric bounds. The 
 | 3840 | 4480 | 3981 | 3881 | Proposed UHD control |
 
 The UHD rows are projections. The current stream rejects 3840. At 4480 the two color and depth textures alone require 612.5 MiB. At 3840 a six-view half-float atlas requires 675 MiB, even with five idle cameras. A single square view requires 112.5 MiB in the same format. Transferring one square BGRA8 view at 30 Hz would copy 1687.5 MiB/s before conversion or encoding. These calculations exclude auxiliary targets, staging buffers and shared memory. They cannot predict frame rate. Benchmark a single eye first and keep the six-camera path separate.
+
+After the regular eight control captures, repeat their order with a 1120-pixel cube face. Dense static and aircraft textures then span 2240 pixels each. The cube changes along with both textures, and this second block runs later. Account for both effects when interpreting differences.
+
+```powershell
+python -m airwatch.capture_control --first 2 --cube 1120 --capture --score CaptureSource811
+python -m airwatch.source_delta SourceDelta811 CaptureControl811 CaptureSource811
+```
+
+The second command pairs equal sensor sizes, actors, take numbers and times. It checks model hashes, the video and metadata hashes recorded at scoring, sensor response, camera calibration, recorded sampling width and timing. Each trial has a separate output directory. Only offline scoring reads the reference poses.
 
 ### Compatibility
 

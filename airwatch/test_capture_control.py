@@ -1,14 +1,96 @@
 """No renderer or recordings needed for the controlled sensor comparison tests."""
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
-from .capture_control import schedule,conditions,timing,compare,paired_pose
+from .capture_control import schedule,conditions,timing,compare,paired_pose,verify_source,input_hashes,score
+from .source_delta import decision,contrast,load
 from .detail_budget import budget
 
 
 class CaptureControlTests(unittest.TestCase):
+    def test_control_roundtrip(self):
+        def capture(args,edge):
+            actor = args[args.index('--runway-actor')+1]
+            cube = int(args[args.index('--cube')+1])
+            return (SimpleNamespace(path=tmp,actor=actor,scene=np.arange(540)/30),
+                    dict(cube=cube,fleet_cube=cube),dict(delivery_fps=30,age_ms95=45))
+        def labels(rec):
+            return dict(state=np.zeros((540,6)),model=rec.actor,visible=np.ones(540,bool))
+        events = [dict(frame=i,found=False,correct=False) for i in range(540)]
+        events[2].update(found=True,visual_identified=True,visual_correct=False,angle=.02,candidate='C172P')
+        result = dict(ms95=12,over_30hz_budget=0),events
+        with TemporaryDirectory() as tmpdir:
+            tmp = Path(tmpdir)
+            for model,files in [('Robust811',['detail']),('Edge811',['mask']),('TrafficMix811',['outline']),
+                                ('Standard811',['mask','outline'])]:
+                (tmp/model).mkdir()
+                for file in files:
+                    (tmp/model/(file+'.onnx')).write_bytes(b'test')
+            for name in ('Live.mp4','film.json','trial.json','timestamps.csv'):
+                (tmp/name).write_bytes(b'sample')
+            with (patch('airwatch.capture_control.ROOT',tmp),patch('airwatch.capture_control.Network'),
+                  patch('airwatch.capture_control.cv2.setNumThreads'),patch('airwatch.capture_control.check',capture),
+                  patch('airwatch.capture_control.camera',return_value=np.zeros(3)),
+                  patch('airwatch.capture_control.evaluation_labels',labels),
+                  patch('airwatch.capture_control.assess',return_value=result),
+                  patch('airwatch.source_delta.check',capture),
+                  patch('airwatch.source_delta.camera',return_value=np.zeros(3)),patch('builtins.print')):
+                score('base',2)
+                score('other',2,1120)
+                pairs = [contrast(a,b) for a,b in zip(load(tmp/'base',2,1024),load(tmp/'other',2,1120),strict=True)]
+                self.assertEqual(len(pairs),8)
+                self.assertEqual(pairs[0][0]['base_wrong'],1)
+                self.assertEqual(pairs[0][0]['other_missed'],539)
+                (tmp/'film.json').write_bytes(b'modified')
+                with self.assertRaisesRegex(ValueError,'changed source'):
+                    next(load(tmp/'base',2,1024))
+
+    def test_variant_and_input_hash(self):
+        base,high = list(schedule(2)),list(schedule(2,1120))
+        for a,b in zip(base,high):
+            self.assertEqual(a[:-1],b[:-1])
+            args = b[-1]
+            self.assertEqual(args[0],a[-1][0]+'_C1120')
+            self.assertEqual(args[args.index('--cube')+1],'1120')
+            self.assertEqual([x.replace('1120','1024') for x in args[1:]],a[-1][1:])
+        with self.assertRaises(ValueError):
+            list(schedule(2,512))
+        info = dict(cube=1120,fleet_cube=1120,lenses=dict(cam0=dict(direct=True,cached_detail=True,
+                                                              moving_samples_across=2240)))
+        verify_source(info,1120)
+        info['lenses']['cam0']['moving_samples_across'] = 2048
+        with self.assertRaises(ValueError):
+            verify_source(info,1120)
+        with TemporaryDirectory() as tmp:
+            for name in ('Live.mp4','film.json','trial.json','timestamps.csv'):
+                (Path(tmp)/name).write_bytes(b'xyz')
+            hashes = input_hashes(Path(tmp))
+            (Path(tmp)/'Live.mp4').write_bytes(b'new')
+            self.assertNotEqual(hashes,input_hashes(Path(tmp)))
+
+    @patch('airwatch.source_delta.camera',return_value=np.zeros(4))
+    def test_source_contrast(self,_camera):
+        stats = dict(cube=1024,moving_samples=2048,delivery_fps=30,age_ms95=40,compute95_ms=10,over_budget=0)
+        f = dict(frame='0',found='True',correct='True',visual_correct='True',angle='0.01',
+                 visual_identified='True',candidate='DA42')
+        a = ({},SimpleNamespace(scene=np.array([10.])),{'rain':1},stats,[decision(f)])
+        b = deepcopy(a)
+        b[-1][0] = decision(dict(frame='0',found='False',correct='False'))
+        summary,poses = contrast(a,b)
+        self.assertEqual((summary['losses'],summary['other_missed'],poses[0]['paired']),(1,1,0))
+        b[1].scene[0] += .01
+        with self.assertRaises(ValueError):
+            contrast(a,b)
+        for bad in [dict(f,found='False'),dict(f,visual_correct='0'),dict(f,angle='')]:
+            with self.assertRaises(ValueError):
+                decision(bad)
+
     def test_guard_band_and_readback_budget(self):
         a = budget(1920,6.5,2048)
         b = budget(3840,6.5,4096)
