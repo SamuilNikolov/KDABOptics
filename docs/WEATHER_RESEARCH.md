@@ -715,6 +715,19 @@ The first command prints the schedule. The second uses the offline Unreal comman
 
 The local `decisions.csv` retains the frame-level scores. The `pose.csv` comparison measures absolute range, position, height and attitude errors on the same exposures where both runs correctly identify the target and return a metric estimate. Each row reports the number available on each side and their intersection. Always read these alongside the missed, abstained and wrong counts in `paired.csv`. These estimates assume a near-frontal view and known wingspan for the predicted class. The control does not assume a runway centerline or infer speed.
 
+#### Two repeats per maneuver, 2048-pixel source
+
+All eight [single-eye captures](metrics/control_capture_811.csv) sustained the 30 Hz cap. The Windows replay used the same frozen models, angular gates and retention policy on every clip. The two passes on each maneuver replay the same synthetic flight. Adjacent frames are correlated.
+
+| Output | Correct | Wrong | Missed | Abstained | Frame age p95 across clips | Replay compute p95 across clips |
+|---|---:|---:|---:|---:|---:|---:|
+| 1280 × 720 | 1350 | 0 | 134 | 676 | 39.0–39.4 ms | 11.09–12.28 ms |
+| 1920 × 1080 | 1591 | 0 | 77 | 492 | 40.9–41.4 ms | 17.26–17.95 ms |
+
+The [matched exposures](metrics/control_paired_811.csv) show 116 and 85 additional correct answers for the DA42 departure. Its paired p95 ray error improved on both takes. On the DA62 landing Full HD gained 45 correct answers on one take and lost five on the other. Ray error worsened on both takes. Repeating 720p alone changed the DA42 count by 92 and the DA62 count by 40. These two maneuvers cannot establish a general gain.
+
+On [jointly available, correctly typed views](metrics/control_pose_811.csv), median absolute range error fell from 5.4–5.7% to about 2.4% on the DA42 and from 2.5–2.9% to 2.0–2.1% on the DA62. Only 116 of 540 frames qualified on the first departure. This comparison excludes the difficult frames where either estimate was unavailable.
+
 ### Sampling limits of the detail camera
 
 Run `python -m airwatch.detail_budget` to reproduce these geometric bounds. The measured cameras use centered 16∶9 rectilinear gates. Unreal adds one degree of horizontal field of view to each square source texture for interpolation. The horizontal sample count inside the gate is the texture width multiplied by `tan(FOV/2) / tan((FOV + 1°)/2)`. This is an upper bound on source detail before filtering, rain, optical blur and video encoding.
@@ -727,7 +740,7 @@ Run `python -m airwatch.detail_budget` to reproduce these geometric bounds. The 
 | 3840 | 4096 | 3639 | 3549 | Both undersampled |
 | 3840 | 4480 | 3981 | 3881 | Proposed UHD control |
 
-The UHD rows are projections. The current stream rejects 3840. At 4480 the two color and depth textures alone require 612.5 MiB. At 3840 a six-view half-float atlas requires 675 MiB, even with five idle cameras. A single square view requires 112.5 MiB in the same format. Transferring one square BGRA8 view at 30 Hz would copy 1687.5 MiB/s before conversion or encoding. These calculations exclude auxiliary targets, staging buffers and shared memory. They cannot predict frame rate. Benchmark a single eye first and keep the six-camera path separate.
+The UHD rows are projections. At 4480 the two color and depth textures alone require 612.5 MiB. At 3840 a six-view half-float atlas requires 675 MiB, even with five idle cameras. A single square view requires 112.5 MiB in the same format. Transferring one square BGRA8 view at 30 Hz would copy 1687.5 MiB/s before conversion or encoding. These calculations exclude auxiliary targets, staging buffers and shared memory. They cannot predict frame rate. Benchmark a single eye first and keep the six-camera path separate.
 
 After the regular eight control captures, repeat their order with a 1120-pixel cube face. Dense static and aircraft textures then span 2240 pixels each. The cube changes along with both textures, and this second block runs later. Account for both effects when interpreting differences.
 
@@ -743,6 +756,15 @@ The second command pairs equal sensor sizes, actors, take numbers and times. It 
 Run `python -m airwatch.uhd_trial --first 2 --repeat` to print the four proposed pairings without starting Unreal. This requires a renderer supporting `-OpticsSingleUHD` for actual capture. The reader accepts a separate `KDABFR02` header only for a single 3840 × 3840 camera-zero buffer. Its centered 16∶9 aperture is 3840 × 2160. The two shared pixel slots together use 112.5 MiB. Existing `KDABFR01` streams keep the six-cell layout, and the reader rejects a UHD six-cell atlas.
 
 The experiment requires a completed Full HD control with cube width 1120. The expected UHD aircraft source width is 4480. Each trial checks projection, sensor response, matched scene times and the absence of lost exposures. The 30 fps wall cap is the first choice. Separate 15 and 10 fps capture limits are available to study matched imagery if the pipeline cannot hold 30 fps. The simulator still advances by one thirtieth of a second per frame. A slowed capture played back at 30 fps cannot establish real-time performance.
+
+After rebuilding the renderer, use the following for the first departure only.
+
+```powershell
+python -m airwatch.uhd_trial --first 2 --actor DA42 --capture
+python -m airwatch.uhd_trial --first 2 --actor DA42 --score UHDDeparture811
+```
+
+Scoring reruns the 720p and Full HD controls at the same 1120 cube setting alongside UHD with identical model weights. It saves all three pairwise comparisons, per-exposure decisions, source digests, pose availability and processing times. Keep the same `--cap`, `--actor` and `--repeat` options between capture and scoring. The wall cap is recorded in the UHD recording name. Failed or incomplete takes are preserved and rejected on reuse.
 
 ### Compatibility
 

@@ -1,0 +1,9 @@
+actor,phase,comparison,take,base_correct,base_wrong,base_missed,base_abstained,other_correct,other_wrong,other_missed,other_abstained,common,base_angle95,other_angle95,gains,losses,changes
+DA42,departure,720p_to_1080p,2,131,0,46,363,247,0,34,259,494,0.031893,0.024869,131,15,146
+DA42,departure,720p_to_1080p,3,223,0,64,253,308,0,27,205,469,0.03499,0.021971,88,3,91
+DA42,departure,repeat_1280,2,131,0,46,363,223,0,64,253,470,0.032257,0.034987,105,13,118
+DA42,departure,repeat_1920,2,247,0,34,259,308,0,27,205,499,0.025564,0.021786,64,3,67
+DA62,landing,720p_to_1080p,2,478,0,12,50,523,0,8,9,528,0.017616,0.021994,46,1,47
+DA62,landing,720p_to_1080p,3,518,0,12,10,513,0,8,19,528,0.01809,0.024911,2,7,9
+DA62,landing,repeat_1280,2,478,0,12,50,518,0,12,10,525,0.017491,0.017893,43,3,46
+DA62,landing,repeat_1920,2,523,0,8,9,513,0,8,19,532,0.021979,0.024657,1,11,12

@@ -2,6 +2,7 @@
 import argparse
 from collections import defaultdict
 from hashlib import sha256
+from itertools import combinations
 import json
 from shutil import disk_usage
 
@@ -160,7 +161,20 @@ def compare(left,right):
                 changes=sum(label(x)!=label(y) for x,y in zip(left,right)))
 
 
-def score(name,first,cube=1024):
+def score(name,first,cube=1024,*,uhd_trials=None):
+    runs = list(schedule(first,cube))
+    sizes = SIZES
+    if uhd_trials is not None:
+        # Re-run the same frozen weights on all three sensor sizes together.
+        # A slower UHD wall clock is allowed. The scene clock may never change.
+        if cube!=1120 or not uhd_trials:
+            raise ValueError('expected UHD pairs for the 1120 control')
+        selected = {(actor,phase,take):args for actor,phase,take,_,args in uhd_trials}
+        runs = [r for r in runs if r[:3] in selected]
+        if len(selected)!=len(uhd_trials) or len(runs)!=2*len(selected):
+            raise ValueError('duplicate or unmatched UHD capture')
+        runs.extend((*key,3840,args) for key,args in selected.items())
+        sizes = (*SIZES,3840)
     weights = [ROOT/model/file for model,file in [('Robust811','detail.onnx'),('Edge811','mask.onnx'),
                ('TrafficMix811','outline.onnx'),('Standard811','mask.onnx'),('Standard811','outline.onnx')]]
     cv2.setNumThreads(1)
@@ -173,7 +187,7 @@ def score(name,first,cube=1024):
     reference = {}
     trials = defaultdict(dict)
     inputs = {}
-    for order,(actor,phase,take,edge,args) in enumerate(schedule(first,cube),1):
+    for order,(actor,phase,take,edge,args) in enumerate(runs,1):
         rec,meta,stats = check(args,edge)
         inputs[args[0]] = input_hashes(rec.path)
         summary,decisions = assess(rec.path,net,1,segment=weights[1],outline=weights[2],sweep='rank',
@@ -190,16 +204,19 @@ def score(name,first,cube=1024):
         frames.extend(dict(order=order,actor=actor,phase=phase,take=take,edge=edge,**row)
                       for row in decisions)
         captures.append(dict(order=order,actor=actor,phase=phase,take=take,edge=edge,cube=cube,
-                             moving_samples=2*cube,**stats,
+                             moving_samples=(4 if edge==3840 else 2)*cube,**stats,
                              compute95_ms=summary['ms95'],over_budget=summary['over_30hz_budget']))
         print(args[0],stats['delivery_fps'],summary['ms95'],flush=True)
     for actor,phase in CASES:
-        for take in (first,first+1):
-            a,b = [trials[actor][take,e] for e in SIZES]
-            compare_trials(actor,phase,'720p_to_1080p',take,a,b)
-        for edge in SIZES:
-            a,b = [trials[actor][t,edge] for t in (first,first+1)]
-            compare_trials(actor,phase,'repeat_'+str(edge),first,a,b)
+        takes = sorted({t for t,e in trials[actor]})
+        for take in takes:
+            for lo,hi in combinations(sizes,2):
+                label = f'{lo*9//16}p_to_{hi*9//16}p'
+                compare_trials(actor,phase,label,take,trials[actor][take,lo],trials[actor][take,hi])
+        if len(takes)==2:
+            for edge in sizes:
+                a,b = [trials[actor][t,edge] for t in takes]
+                compare_trials(actor,phase,'repeat_'+str(edge),first,a,b)
     folder = ROOT/name
     folder.mkdir(exist_ok=False)
     hashes = {w.relative_to(ROOT).as_posix():sha256(w.read_bytes()).hexdigest() for w in weights}

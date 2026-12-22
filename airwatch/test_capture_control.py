@@ -9,7 +9,7 @@ from unittest.mock import patch
 import numpy as np
 
 from .capture_control import schedule,conditions,timing,compare,paired_pose,verify_source,input_hashes,score
-from .source_delta import decision,contrast,load
+from .source_delta import decision,contrast,load,rows
 from .uhd_trial import plan
 from .detail_budget import budget
 
@@ -89,6 +89,17 @@ class CaptureControlTests(unittest.TestCase):
                 self.assertEqual(len(pairs),8)
                 self.assertEqual(pairs[0][0]['base_wrong'],1)
                 self.assertEqual(pairs[0][0]['other_missed'],539)
+                subset = list(plan(2,15,True))[:2]
+                score('uhd',2,1120,uhd_trials=subset)
+                self.assertEqual([int(r['moving_samples']) for r in rows(tmp/'uhd','capture.csv')],
+                                 [2240]*4+[4480]*2)
+                labels = [r['comparison'] for r in rows(tmp/'uhd','paired.csv')]
+                self.assertEqual(labels,['720p_to_1080p','720p_to_2160p','1080p_to_2160p']*2+
+                                 ['repeat_1280','repeat_1920','repeat_3840'])
+                with self.assertRaisesRegex(ValueError,'duplicate'):
+                    score('invalid',2,1120,uhd_trials=subset*2)
+                with self.assertRaisesRegex(ValueError,'unmatched'):
+                    score('invalid',4,1120,uhd_trials=subset)
                 (tmp/'film.json').write_bytes(b'modified')
                 with self.assertRaisesRegex(ValueError,'changed source'):
                     next(load(tmp/'base',2,1024))
