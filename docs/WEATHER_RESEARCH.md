@@ -25,6 +25,25 @@ These use the 1.2-second baseline with the timed motion search. Compared with Ba
 
 Aspect is the 3D angle between the aircraft nose and the vector toward the camera. Zero is head-on. Bins include the lower edge and exclude the upper edge. On the DA62 landing at 8–10°, Balanced made 347 wrong decisions on 244 frames repeated seven times. Correct coverage was 28.86% at a median 1,413 m and 115 px. At 10–12° it reached 88.13% with zero errors at 1,152 m and 140 px. The departure at 8–10° had zero errors but 469 missed and 139 withheld decisions out of 1,071. These passes couple angle, range, background, pose and time in track. An angular cutoff alone would discard useful answers.
 
+### Eighth training repeat and sensitivity to paint
+
+Run `python -m airwatch.recipe_repeat RecipeRepeat818 --seeds 811 812 813 814 815 816 817 818` to reconcile the [per-training records](metrics/recipe_samples_811_818.csv), [totals](metrics/recipe_totals_811_818.csv) and [within-seed changes](metrics/recipe_deltas_811_818.csv). The checks compare the segmentation weight hashes, training settings, shared input cache names and completed replay summaries. Each training sees the same ten development flights. The full-rate rain totals pool 42,776 primary decisions per family. All six methods missed 2,169.
+
+| Method | Correct | Wrong | Withheld | Tail switches / jointly answered | Body switches / jointly answered |
+|---|---:|---:|---:|---:|---:|
+| Detect | 32,227 | 1,401 | 6,979 | 862 / 9,664 | 568 / 7,295 |
+| Standard | 35,566 | 886 | 4,155 | 136 / 9,884 | 413 / 7,327 |
+| Balanced | 36,618 | 550 | 3,439 | 54 / 11,163 | 323 / 8,141 |
+| Twin | 35,750 | 621 | 4,236 | 35 / 10,653 | 263 / 7,724 |
+| Unpaired | 36,574 | 867 | 3,166 | 363 / 10,673 | 374 / 7,724 |
+| Wide | 36,955 | 601 | 3,051 | 41 / 11,372 | 321 / 8,087 |
+
+The tail and body columns use separate every-third-frame Diamond image edits. Comparing Unpaired with Balanced changes both training augmentation and consistency loss. Across all eight seeds, Balanced improved correct coverage and reduced wrong calls for each edit family. Its mean correct-coverage gains were 8.39 percentage points on tails and 8.79 on bodies. On the original rain recordings its gain averaged only 0.10 points. Unpaired surpassed Balanced on the unedited DA42 in seven seeds.
+
+Twin increases both Diamond weighting and consistency strength from Balanced. It lost DA62 correct coverage in every seed, averaging a 7.01-point drop. Doubling outline network width from Twin to Wide with those settings fixed increased overall rain coverage by 0.71–4.84 points in every seed. Against Balanced, Wide gained 337 correct calls overall but added 51 errors. Its DA62 wrong rate increased in six seeds.
+
+Changes in availability remain important. Balanced switched type on 54 jointly answered tail edits, yet 3,531 of 17,376 comparisons changed once new and missing answers were included. For body edits the corresponding count was 2,811 of 11,584. The delta table divides every metric by all opportunities in its matching subset, including switches, to keep denominators constant across methods. Neither these repeated trainings nor the edited images provide independent field validation.
+
 ## Fixed MicaPlex camera layouts
 
 The same command projects aircraft hull vertices at the 5,347 original times into proposed cameras. It first checks the original projected widths to 0.001 px. The [geometry table](metrics/fixed_views_817.csv) contains the fleet and Diamond subsets. The local output adds each aircraft separately. It compares three sensor widths, nine horizontal pinhole fields on 16∶9 sensors and a circular 180° equidistant fisheye on square sensors. Each mount is level, then tested independently at ±2° yaw, ±1° pitch and +5° roll. The 07R and 07L headings are 233.33° and 253.49° true. The middle view aims at 243.41°. The pair counts a complete outline once at the larger available image width.
