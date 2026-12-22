@@ -1,0 +1,5 @@
+mode,base_correct,base_wrong,base_missed,base_abstained,other_correct,other_wrong,other_missed,other_abstained,common,base_angle95,other_angle95,gains,losses,changes
+native,123,0,252,165,123,0,252,165,288,0.022092,0.022092,0,0,0
+half,123,0,252,165,341,0,17,182,288,0.022092,0.026788,230,12,242
+normalize,123,0,252,165,368,0,20,152,286,0.022119,0.031609,261,16,277
+reference,123,0,252,165,346,0,19,175,286,0.022119,0.033177,241,18,259

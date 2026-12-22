@@ -49,6 +49,10 @@ def verify_lens(c,p,edge):
     assert math.isclose(ref/r,c['f_px'],rel_tol=2e-6)
 def get_eye(f,i):
     m=f.meta;e=m['edge'];c=m['cameras'][f'cam{i}'];h=c.get('height',e)
+    if getattr(f,'row_offset',0):
+        if i!=0 or f.bgr.shape!=(h,e,3) or f.row_offset*2+h!=e:
+            raise ValueError('inconsistent active aperture')
+        return f.bgr
     j,x=divmod(i,3);start=j*e+(e-h)//2
     return f.bgr[start:start+h,x*e:(x+1)*e]
 def check_frame(a,f,configs):
@@ -74,8 +78,10 @@ def check_frame(a,f,configs):
             if min(j.mean() for j in cells)<.2:raise ValueError(('black corner',i))
         elif p['fit']==0:assert img[0,0].max()<=1
     if a.edge==3840:
-        if a.active!=1 or f.bgr.shape!=(3840,3840,3):
-            raise ValueError('expected one square UHD buffer')
+        cropped=getattr(a,'window_uhd',False)
+        if (a.active!=1 or f.bgr.shape!=((2160 if cropped else 3840),3840,3)
+                or getattr(f,'row_offset',0)!=(840 if cropped else 0)):
+            raise ValueError('unexpected UHD stream dimensions')
         return
     for i in range(a.active,6):
         y,x=divmod(i,3);e=a.edge

@@ -14,6 +14,7 @@ HEADER=128
 OFFSET=16384
 MAGIC=b'KDABFR01'
 SINGLE_MAGIC=b'KDABFR02'
+WINDOW_MAGIC=b'KDABFR03'
 @dataclass
 class Frame:
     serial:int
@@ -23,11 +24,14 @@ class Frame:
     received:float
     meta:dict
     bgr:np.ndarray
+    row_offset:int=0
 
 def layout(data,pid):
     magic,w,h,stride,offset,owner,live=struct.unpack_from('<8s6I',data)
-    if magic not in (MAGIC,SINGLE_MAGIC) or owner!=pid or not live:raise ValueError('not an active optics producer')
-    if magic==SINGLE_MAGIC:
+    if magic not in (MAGIC,SINGLE_MAGIC,WINDOW_MAGIC) or owner!=pid or not live:raise ValueError('not an active optics producer')
+    if magic==WINDOW_MAGIC:
+        if (w,h)!=(3840,2160):raise ValueError('invalid UHD aperture')
+    elif magic==SINGLE_MAGIC:
         if (w,h)!=(3840,3840):raise ValueError('invalid single-eye layout')
     elif w%3 or 2*w!=3*h or not (256<=w//3<=1536 or w//3==1920):raise ValueError('invalid image dimensions')
     if offset!=OFFSET or stride!=((offset+w*h*4+63)//64)*64:raise ValueError('invalid slot boundaries')
@@ -76,7 +80,8 @@ class Subscriber:
         self.mapping=MappedView(pid)
         self.buf=(ct.c_ubyte*self.mapping.size).from_address(self.mapping.ptr)
         self.width,self.height,self.stride=layout(self.buf,pid)
-        self.single_eye=self.width==self.height
+        self.window=bytes(self.buf[:8])==WINDOW_MAGIC
+        self.single_eye=self.window or self.width==self.height
         self.edge=self.width if self.single_eye else self.width//3
         self.latest=latest
         self.last=self.retries=self.skipped=0
@@ -125,9 +130,9 @@ class Subscriber:
         self.skipped+=gap
         self.previous_clock=stamp
         self.previous_frame=frame
-        return Frame(n,gap,stamp,pub,now,meta,bgr)
+        return Frame(n,gap,stamp,pub,now,meta,bgr,(self.edge-self.height)//2 if self.window else 0)
     def read(self,timeout=1.,*,first_eye_only=False):
-        """Copy the atlas or first eye. A single-eye producer always returns one square."""
+        """Copy the atlas or first eye. A windowed frame starts at row_offset in the square."""
         if not 0<=timeout<=120:raise ValueError('timeout must be in [0,120]')
         deadline=time.monotonic()+timeout
         while True:

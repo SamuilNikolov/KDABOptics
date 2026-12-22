@@ -30,6 +30,7 @@ def flags(a):
     paint=getattr(a,'diamond_paint',None)
     if getattr(a,'edge',None)==3840:
         switches['SingleUHD']=True
+        switches['WindowUHD']=getattr(a,'window_uhd',False)
     if getattr(a,'diamond_step',False):
         switches['MatchNoise']=True
         switches['StepHz=30']=True
@@ -103,6 +104,8 @@ def measure(a,sub,folder,seconds,writer=None,lead=.45):
         if a.hybrid and not m.get('hybrid_ready'):raise ValueError('city changed during live test')
         if stepped:
             if m.get('step_hz')!=30:raise ValueError('expected stepped optical replay')
+            if getattr(a,'window_uhd',False) and (f.row_offset!=840 or m['cameras']['cam0'].get('height')!=2160):
+                raise ValueError('expected centered UHD aperture')
             if m['time_s']<a.step_origin-1e-5:continue
             if not data and m['time_s']-a.step_origin>.11:raise ValueError('missed start of stepped replay')
             if data and m['time_s']<=data[-1][3]:raise ValueError('non-increasing replay time')
@@ -213,6 +216,7 @@ def parse_trial(args=None):
     p.add_argument('--compact',action='store_true')
     p.add_argument('--ordered',action='store_true')
     p.add_argument('--transport-only',action='store_true',help='time stepped readback without encoding video')
+    p.add_argument('--window-uhd',action='store_true',help='transfer only the centered 3840 x 2160 aperture')
     p.add_argument('--fill',type=float)
     p.add_argument('--compensation',type=float,default=0.,help='Positive stops increase exposure')
     p.add_argument('--meadow',action='store_true')
@@ -347,7 +351,10 @@ def parse_trial(args=None):
         raise ValueError('live exposure requires a dry direct camera and replay')
     if a.ridge and (a.offline or not a.detail or a.horizon or a.active>2 or a.cube>1280):
         raise ValueError('focused city streaming requires up to two hybrid detail cameras at cube <= 1280, without horizon hints')
-    if a.fleet_aa and (not a.dense or not a.detail or a.active>2 or a.grid<2):
+    # The UHD timing probe can measure one ray per native pixel while retaining
+    # the same 4480-wide aircraft texture. Keep scored video at its normal grid.
+    probe_ray=a.window_uhd and a.transport_only and a.edge==3840 and a.grid==1
+    if a.fleet_aa and (not a.dense or not a.detail or a.active>2 or (a.grid<2 and not probe_ray)):
         raise ValueError('fleet supersampling requires --dense --detail, up to two eyes and grid >= 2')
     if a.drift and (a.program not in ('rigfilm','rigbench','passage','surface','departure','landing') or a.parallax or a.preset=='clear' or a.model==1 or not a.detail):
         raise ValueError('cloud motion needs independent cached views in a cloudy rigfilm, passage or surface trial')
@@ -361,6 +368,8 @@ def parse_trial(args=None):
     if not -2<=a.compensation<=2 or (a.fill is not None and not 0<=a.fill<=3):
         raise ValueError('exposure compensation outside ±2 or sky factor outside 0 to 3')
     if not a.offline and a.city_error<16:raise ValueError('Limit city detail to the verified streaming budget')
+    if a.window_uhd and a.edge!=3840:
+        raise ValueError('window transfer requires UHD')
     if a.edge==3840:
         if not (a.diamond_step and a.compact and a.dense and a.fleet_aa and a.cube==1120
                 and (a.plates or a.active)==1 and a.temporal==1 and a.parallel_film and a.prime):

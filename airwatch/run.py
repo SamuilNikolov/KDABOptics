@@ -207,7 +207,9 @@ def unreal(pid,ring,eye,clock='scene'):
             for j,l in lenses.items():
                 n = m['edge']
                 left = j%3*n
-                top = j//3*n+(n-l.h)//2
+                top = j//3*n+(n-l.h)//2-getattr(f,'row_offset',0)
+                if top<0 or top+l.h>f.bgr.shape[0]:
+                    raise ValueError('camera aperture extends beyond the supplied pixels')
                 images[j] = f.bgr[top:top+l.h,left:left+l.w]
             yield f.serial, m['pose_time_s' if clock=='poses' else 'time_s'], f.captured, lenses, images
 

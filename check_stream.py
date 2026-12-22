@@ -4,7 +4,7 @@ import json,struct,time,unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 import numpy as np
-from stream import Frame,Subscriber,MAGIC,SINGLE_MAGIC,HEADER,OFFSET,layout
+from stream import Frame,Subscriber,MAGIC,SINGLE_MAGIC,WINDOW_MAGIC,HEADER,OFFSET,layout
 from live_vision import Vision
 from monitor import Monitor
 from sitegeo import origin
@@ -52,6 +52,10 @@ class LocalReadback(unittest.TestCase):
         def header(w,h,magic=SINGLE_MAGIC):
             return struct.pack('<8s6I',magic,w,h,OFFSET+4*w*h,OFFSET,8888,1)
         self.assertEqual(layout(header(3840,3840),8888),(3840,3840,OFFSET+58982400))
+        self.assertEqual(layout(header(3840,2160,WINDOW_MAGIC),8888),(3840,2160,OFFSET+33177600))
+        for bad in (header(3840,3840,WINDOW_MAGIC),header(3840,2159,WINDOW_MAGIC),
+                    header(1920,1080,WINDOW_MAGIC),header(3840,2160,MAGIC)):
+            with self.assertRaises(ValueError):layout(bad,8888)
         for bad in (header(3840,3840,MAGIC),header(1920,1920),header(3840,2160),
                     header(11520,7680),header(5760,3840),header(0,0)):
             with self.assertRaises(ValueError):layout(bad,8888)
@@ -83,6 +87,27 @@ class LocalReadback(unittest.TestCase):
         self.assertTrue(np.all(f.bgr==[7,3,8]))
         self.put(2)
         self.assertEqual(self.reader.read(0).bgr.shape,(512,768,3))
+    def test_active_window_rows(self):
+        from rooftop_trials import get_eye
+        self.reader.width=self.reader.edge=256
+        self.reader.height=144
+        self.reader.single_eye=self.reader.window=True
+        slot=self.put(1)
+        meta=test_frame(1).meta
+        meta.update(active_sensors=1,cameras=dict(cam0=dict(meta['cameras']['cam0'],height=144)))
+        raw=json.dumps(meta).encode()
+        struct.pack_into('<I',self.buf,slot+8,len(raw))
+        ct.memmove(ct.addressof(self.buf)+slot+64,raw,len(raw))
+        data=np.frombuffer(self.buf,np.uint8,count=256*144*4,offset=slot+OFFSET).reshape(144,256,4)
+        data[:,:,0]=np.arange(144)[:,None]
+        f=self.reader.read(0,first_eye_only=True)
+        data[:]=0
+        self.assertEqual(f.row_offset,56)
+        self.assertEqual(f.bgr.shape,(144,256,3))
+        self.assertIs(get_eye(f,0),f.bgr)
+        np.testing.assert_array_equal(f.bgr[:,127,0],np.arange(144))
+        f.meta['cameras']['cam0']['height']=142
+        with self.assertRaises(ValueError):get_eye(f,0)
     def test_backpressure_and_ownership(self):
         self.put(1)
         frame=self.reader.read(0)

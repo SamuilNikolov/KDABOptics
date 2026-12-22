@@ -14,11 +14,21 @@ from .uhd_trial import plan
 from .weather_data import ROOT
 
 
-def runs(first,actor):
+def runs(first,actor,window=False,single_ray=False):
+    if single_ray and not window:
+        raise ValueError('single-ray trial needs the compact UHD path')
     full = [r for r in schedule(first,1120) if r[0]==actor and r[2]==first]
     uhd, = [r for r in plan(first,30) if r[0]==actor]
     for a,p,t,e,args in [*full,(*uhd[:3],3840,uhd[-1])]:
-        yield e,[args[0]+'_Transport',*args[1:],'--transport-only']
+        if window:
+            if e==3840:
+                tag = '_WindowOneRay' if single_ray else '_WindowTransport'
+                request = [args[0]+tag,*args[1:],'--transport-only','--window-uhd']
+                if single_ray:
+                    request[request.index('--grid')+1] = '1'
+                yield e,request
+        else:
+            yield e,[args[0]+'_Transport',*args[1:],'--transport-only']
 
 
 def summarize(info,ticks,reference):
@@ -62,7 +72,8 @@ def measure(args,edge,base,settings):
     info = read(trial)
     verify_source(info,1120)
     lens = lens_from_record(dict(edge=edge,cameras=info['lenses']),0,True)
-    if (info['edge']!=edge or conditions(info)!=settings or (trial.parent/'Live.mp4').exists()
+    expected = dict(settings,grid=int(args[args.index('--grid')+1]))
+    if (info['edge']!=edge or conditions(info)!=expected or (trial.parent/'Live.mp4').exists()
             or not np.allclose(camera(SimpleNamespace(lenses={0:lens})),camera(base),atol=1e-6,rtol=0)):
         raise ValueError('different camera or encoding enabled')
     ticks = np.loadtxt(trial.parent/'timestamps.csv',delimiter=',',skiprows=1)
@@ -77,21 +88,27 @@ def main():
     p.add_argument('--actor',choices=[s[0] for s in CASES],default='DA42')
     p.add_argument('--capture',action='store_true')
     p.add_argument('--edge',type=int,choices=(1280,1920,3840))
+    p.add_argument('--window',action='store_true',help='only measure the compact UHD stream')
+    p.add_argument('--single-ray',action='store_true',help='experimental one sample per UHD pixel instead of a 2 by 2 grid')
     a = p.parse_args()
+    if a.window and a.edge not in (None,3840):
+        p.error('window transfer requires UHD')
+    if a.single_ray and not a.window:
+        p.error('use --window with --single-ray')
     if not a.name.isidentifier() or (ROOT/a.name).exists():
         p.error('choose a new local folder name')
     control, = [r[3] for r in plan(a.first,30) if r[0]==a.actor]
     base,settings,_ = check(control,1920)
     results = []
-    for edge,args in runs(a.first,a.actor):
+    for edge,args in runs(a.first,a.actor,a.window,a.single_ray):
         if a.edge and a.edge!=edge:
             continue
-        parse_trial(args)
+        config = parse_trial(args)
         if a.capture and not (STORE/args[0]).exists():
             if disk_usage(STORE).free<12*1024**3:
                 raise RuntimeError('less than 12 GiB free')
             run_trial(args,scheduled=False)
-        result = dict(tag=args[0],edge=edge,**measure(args,edge,base,settings))
+        result = dict(tag=args[0],edge=edge,rays_per_pixel=config.grid**2,**measure(args,edge,base,settings))
         print(result,flush=True)
         results.append(result)
     folder = ROOT/a.name

@@ -369,6 +369,15 @@ float4 Develop(float3 x,float2 xy,uint2 dst,float gate)
 }
 uint DeferResponse;
 float FalloffEV;
+// A 16:9 UHD lens never reads the far top and bottom of its square source.
+// Retain 32 rows beyond each active edge for the 16-tap-radius scatter,
+// five-pixel focus kernel, two-pixel fringe and bilinear sampling footprint.
+// Keep all coordinates in the original sensor for ray, noise and rain parity.
+bool OutsideUHDWindow(uint y)
+{
+    return Edge==3840u && SensorGate.x==1. && SensorGate.w==1. && SensorGate.y==1080.
+        && (y<808u || y>=3032u);
+}
 // Uniform square sensor sites integrate linear light before exposure and tone mapping.
 // Rays outside the optical gate contribute zero, including at the circular rim.
 [numthreads(8,8,1)]
@@ -376,6 +385,10 @@ void ProjectCS(uint3 tid:SV_DispatchThreadID)
 {
     if(any(tid.xy >= Edge)) return;
     uint2 dst = tid.xy + uint2(Slot%3, Slot/3)*Edge;
+    [branch] if(OutsideUHDWindow(tid.y)) {
+        Result[dst]=float4(0,0,0,1);
+        return;
+    }
     float2 xy = float2(tid.xy)-Lens.xy;
     float m=Lens.z*Lens.z;
     float rim=RadialLimit(m);
@@ -477,6 +490,10 @@ float3 FilterEye(int2 p,int2 axis,float sigma)
 void FocusCS(uint3 tid:SV_DispatchThreadID)
 {
     if(any(tid.xy>=Edge)) return;
+    [branch] if(OutsideUHDWindow(tid.y)) {
+        Result[tid.xy]=float4(0,0,0,1);
+        return;
+    }
     int2 p=int2(tid.xy);
     float2 xy=float2(p)-Lens.xy;
     float m=Lens.z*Lens.z;

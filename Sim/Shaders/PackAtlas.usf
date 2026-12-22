@@ -3,13 +3,14 @@ Texture2D<float4> LinearAtlas;
 RWStructuredBuffer<uint> Packed;
 uint Width;
 uint Height;
+uint FirstRow;
 
 // The inverse transfer matches the saved PNGs. The source is already tone mapped.
 [numthreads(16,16,1)]
 void PackCS(uint3 tid:SV_DispatchThreadID)
 {
     if(tid.x>=Width || tid.y>=Height) return;
-    float3 x=saturate(LinearAtlas.Load(int3(tid.xy,0)).rgb);
+    float3 x=saturate(LinearAtlas.Load(int3(tid.x,tid.y+FirstRow,0)).rgb);
     float3 hi=1.055*pow(max(x,0.000001),1.0/2.4)-.055;
     float3 encoded=lerp(12.92*x,hi,step(.0031308,x));
     uint3 q=(uint3)round(saturate(encoded)*255.0);

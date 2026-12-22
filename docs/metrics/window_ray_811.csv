@@ -1,0 +1,2 @@
+tag,edge,rays_per_pixel,continuous,missing,gpu_skips,skipped,render_hz,delivery_fps,age_ms95,readback_ms95,reader_ms95
+CoatStep3E3840_DA42_departure_blue_C1120_Cap30_WindowOneRay,3840,1,True,0,0,0,13.7829,13.7769,452.6586,411.1917,50.3362

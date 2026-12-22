@@ -65,8 +65,25 @@ class CaptureControlTests(unittest.TestCase):
             list(replay_summary(series,reports))
 
     def test_no_encoder_probe(self):
-        from overnight import parse_trial
+        from overnight import parse_trial,flags
+        [(width,command)] = list(runs(2,'DA42',window=True))
+        self.assertEqual(width,3840)
+        self.assertIn('-OpticsWindowUHD',flags(parse_trial(command)))
+        [(width,fast)] = list(runs(2,'DA42',window=True,single_ray=True))
+        self.assertEqual(parse_trial(fast).grid,1)
+        self.assertEqual(parse_trial(command).grid,2)
+        self.assertNotEqual(fast[0],command[0])
+        self.assertEqual([i for i,(x,y) in enumerate(zip(command,fast,strict=True)) if x!=y],
+                         [0,command.index('--grid')+1])
+        with self.assertRaises(ValueError):
+            list(runs(2,'DA42',single_ray=True))
+        for key in ('--window-uhd','--transport-only'):
+            with self.assertRaises(ValueError):
+                parse_trial([arg for arg in fast if arg!=key])
         items = list(runs(2,'DA42'))
+        self.assertNotIn('-OpticsWindowUHD',flags(parse_trial(items[-1][1])))
+        with self.assertRaises(ValueError):
+            parse_trial(items[0][1]+['--window-uhd'])
         self.assertEqual([e for e,_ in items],[1280,1920,3840])
         for edge,args in items:
             parsed = parse_trial(args)

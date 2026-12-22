@@ -1,0 +1,2 @@
+tag,edge,continuous,missing,gpu_skips,skipped,render_hz,delivery_fps,age_ms95,readback_ms95,reader_ms95
+CoatStep3E3840_DA42_departure_blue_C1120_Cap30_WindowTransport,3840,True,0,0,0,23.405,23.3983,108.3691,98.2591,11.7093

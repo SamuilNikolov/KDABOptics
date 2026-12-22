@@ -706,6 +706,8 @@ This offline pass reproduces each burst schedule and requires the primary track 
 
 All [56 observed crossings](metrics/gap_audit_links_811.csv) under retry linked the same primary aircraft before and after the gap. No secondary aircraft crossed a gap with a persistent track, so the test gives no evidence about secondary continuity. The [audit totals](metrics/gap_audit_summary_811.csv) show 172 correct secondary calls out of 315 secondary observations for each policy. Both had one unexplained visual call among 643 unmatched observations. This occurred in the [blue DA62 departure](metrics/gap_audit_clips_811.csv) at frame 304, when the box width rose from 161 to 295 pixels in one frame. Its type was DA62, but the projected center failed the association test. Investigate width and center stability on other clips before changing the tracker.
 
+In the outage example, suppressing a type after a one-frame change in box width by a factor above 1.4 and center displacement above 0.15 previous widths would remove that unexplained call. On the separate sustained weather replay the same rule would suppress six associated primary calls, including four on the DA62 departure. The running tracker therefore keeps its existing behavior.
+
 ### Controlled rendering comparison
 
 Use two take numbers on the same single-eye transfer path. The blue DA42 departure runs 720p, Full HD, Full HD, 720p. The blue DA62 landing reverses that order. The two cases were chosen because earlier results showed gains on one and losses on the other. The control checks the weather settings, lens, scene times, reference poses and delivery sequence. It records GPU readback and reader timing separately. It compares each pair of resolutions and also measures variation between repeated captures at the same resolution.
@@ -801,11 +803,50 @@ UHD improved angular precision where all three found the aircraft, but missed 25
 
 Run `python -m airwatch.uhd_replay UHDScale811 UHDDeparture811` to compare four search modes on that saved UHD recording. Native uses a full-size motion history. Half uses 1920 × 1080 for detection and outlines. Normalize uses 1280 × 720. Reference ranks a reduced residual and samples the networks at native resolution. All report points in the original camera coordinates. The comparison fixes the model and recording hashes, limits decoding to one FFmpeg thread and requires that native decisions match the original replay. The live `--half-detail` option accepts one UHD aperture only.
 
+The [four searches](metrics/uhd_scales_811.csv) all used the same 540 stored UHD images. The p95 angles below use only the 286 frames localized in all four runs. Compute includes the resize, search and tracking. It excludes the decoder, recording and renderer.
+
+| Search | Correct | Wrong | Missed | Abstained | Common ray error p95 | Compute p95 | Over 33.3 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Native | 123 | 0 | 252 | 165 | 0.0221° | 55.61 ms | 529 |
+| Half | 341 | 0 | 17 | 182 | 0.0265° | 35.36 ms | 60 |
+| Normalize | 368 | 0 | 20 | 152 | 0.0316° | 28.87 ms | 5 |
+| Reference | 346 | 0 | 19 | 175 | 0.0332° | 60.47 ms | 534 |
+
+On this departure, [normalizing the detector input](metrics/uhd_scale_pairs_811.csv) gained 261 correct answers and lost 16 compared with native. Half improved median absolute range error from 4.15% to 2.19% on the [111 common metric estimates](metrics/uhd_scale_pose_811.csv). The one recorded departure cannot establish performance on landings, other colors or other aircraft. All modes used the same 10 fps recording with a 30 Hz scene clock. Even a fast offline replay cannot establish real-time capture.
+
 #### Timing without video encoding
 
 Use `python -m airwatch.transport_probe Transport811 --capture` to repeat the DA42 maneuver at all three sizes with a 30 Hz wall cap. Add `--edge 3840` for a single UHD check. This requires the matched Full HD control. These local trials still read and convert every delivered frame. They skip video composition and encoding. Only stills, metadata and timestamps are saved. No recognition runs on this stream.
 
 The report separates renderer ticks, reader throughput, frame age and lost exposures. The `missing` count covers only the 540 planned scene slots. The `skipped` count covers lost serial numbers between the first and last received frames, including any overrun beyond the intended end time. A continuous result requires the complete 30 Hz scene grid with one closing timestamp, independent of wall speed. A capped readback benchmark cannot establish simultaneous recording and recognition performance.
+
+#### Compact UHD transfer
+
+Run `python -m airwatch.transport_probe Window811 --capture --window` for the centered 16∶9 gate. For the square control, use `python -m airwatch.transport_probe Square811 --capture --edge 3840`. Both request one 30 Hz camera with 4480-pixel static and moving sources. They leave the rendered lighting, filtering and aperture unchanged.
+
+The optional `-OpticsWindowUHD` switch packs atlas rows 840 through 2999. Its `KDABFR03` header carries a 3840 × 2160 BGRA buffer, 33,177,600 bytes per frame, down 43.75% from 58,982,400. The two shared slots together save 49,152,000 pixel bytes. The subscriber sets `row_offset=840` so image consumers apply the vertical crop exactly once. The render target itself remains square. This mode is specific to a single offline UHD sensor and requires a rebuilt renderer. The older formats retain their original layouts.
+
+The [first compact trial](metrics/window_transport_811.csv) delivered 19.82 fps with one missing exposure. A shader guard now skips distant unused rows on this UHD lens. It keeps 32 extra rows around the aperture for scattering, blur and color filtering. [Take 3](metrics/window_guard_811.csv) delivered all 540 exposures at 23.40 fps and 108.37 ms p95 frame age. Use `--first 3 --window` with the probe for that take. Take 2 predates the shader change. Both use a 2 × 2 sampling grid.
+
+With `--first 3 --window --single-ray`, the [one-sample experiment](metrics/window_ray_811.csv) delivered all exposures at 13.78 fps. Its p95 frame age rose to 452.66 ms. Available memory fell below 1 GiB during the run. The changing system load prevents assigning these timing differences to shader work alone. Keep the four-sample grid for recordings. None of these probes ran simultaneous inference or established 30 fps.
+
+### Five-seed Diamond check
+
+```powershell
+python -m airwatch.seed_stability SeedFive815 --seeds 811 812 813 814 815
+python -m airwatch.paint_stability PaintFive815 --seeds 811 812 813 814 815
+```
+
+These [heavy rain results](metrics/seed_stability_811_815.csv) use the single foreground models and fixed weather clips described above. The percentages cover all visible primary exposures, including misses. The [paint probes](metrics/paint_stability_811_815.csv) count a switch only when both images received a label. An edit that causes abstention appears in the separate changed-answer counts.
+
+| Model | Aircraft | Correct | Wrong | Abstained | Type switches after body edits | Type switches after tail edits |
+|---|---|---:|---:|---:|---:|---:|
+| Balanced | DA42 | 88.47% | 0.00% | 3.96% | 20 / 2995 | 0 / 4365 |
+| Balanced | DA62 | 56.45% | 5.35% | 25.68% | 150 / 2101 | 15 / 2738 |
+| Wide | DA42 | 90.10% | 0.00% | 2.32% | 2 / 3042 | 0 / 4523 |
+| Wide | DA62 | 55.38% | 6.77% | 25.33% | 186 / 2010 | 18 / 2626 |
+
+The Wide model has a slightly higher overall correct rate across all five aircraft types. Balanced has fewer wrong DA62 answers and fewer DA62 type switches under body edits. Report both Diamonds separately when evaluating the paired contour experiment. Variations in seed and paint reuse the same flight paths.
 
 ### Compatibility
 
