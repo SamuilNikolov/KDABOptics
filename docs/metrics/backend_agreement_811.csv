@@ -1,0 +1,5 @@
+baseline,variant,backend,alternative,pattern,scheduled,input_changes,common,matched_history,gained,lost,switch,localization,changed_after_input_difference,both_answered,both_located,error_delta_deg95,error_delta_deg_max,on_time_gains,on_time_losses,deadline_only_gains,deadline_only_losses
+PacedHD811,PacedCV811,cpu,opencv,all,19440,0,17280,17280,17,15,0,0,0,12796,16711,2.6511e-05,0.002868422,21,21,4,6
+PacedHD811,PacedCV811,cpu,opencv,burst,6480,0,5616,5616,6,6,0,0,0,3442,5259,2.1829e-05,0.002025783,6,10,0,4
+PacedHD811,PacedCV811,cpu,opencv,periodic,6480,0,5184,5184,8,8,0,0,0,4223,5090,2.8769e-05,0.002868422,11,8,3,0
+PacedHD811,PacedCV811,cpu,opencv,steady,6480,0,6480,6480,3,1,0,0,0,5131,6362,2.9514e-05,0.002025783,4,3,1,2

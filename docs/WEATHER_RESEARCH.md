@@ -568,6 +568,10 @@ The [numerical probe](metrics/detector_probe_811.csv) uses a fixed selection of 
 
 On an Apple Silicon machine with the same model and recordings, run the probe with `--backend coreml` and use a fresh output name. The provider must be available in the local ONNX Runtime build. Check the recorded providers and compare window digests before comparing results. These Windows measurements do not predict Mac performance.
 
+In the [Full HD backend comparison](metrics/backend_paced_811.csv) the two detectors consumed identical exposure sequences. OpenCV DNN had a steady p95 replay age of 24.60 ms versus 22.73 ms for ONNX Runtime CPU. Both runs shared the machine with training. A short single-threaded video export also overlapped part of the OpenCV run. Use these as loaded-system observations. ONNX Runtime CPU remains the Windows reference.
+
+Across all three playback patterns the [agreement audit](metrics/backend_agreement_811.csv) counted 17,280 common processed frames. All 12,796 jointly answered exposures had identical type predictions, including 98 errors after interruptions. OpenCV gained 17 answers and lost 15. Both backends delivered 12,709 correct answers by deadline. The [four changes in answer availability during steady playback](metrics/backend_differences_811.csv) all had independently replayed baseline margins within 0.0024 of the 0.18 cutoff. This suggests sensitivity near the boundary. The saved data do not establish which individual operation caused the change.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.
