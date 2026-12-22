@@ -1,0 +1,4 @@
+mode,base_correct,base_wrong,base_missed,base_abstained,other_correct,other_wrong,other_missed,other_abstained,common,base_angle95,other_angle95,gains,losses,changes
+normalize,368,0,20,152,368,0,20,152,520,0.028115,0.028115,0,0,0
+point,368,0,20,152,349,0,20,171,520,0.028115,0.028115,0,19,19
+grid,368,0,20,152,404,0,20,116,520,0.028115,0.028115,36,0,36

@@ -864,6 +864,16 @@ Run `python -m airwatch.uhd_replay UHDOutline811 UHDScale811 --outlines` to isol
 
 The control uses the 1280-wide luminance image for each 96 × 56 window. The point variant samples that window directly from the UHD color image, then converts it to grayscale. The grid variant averages four evenly spaced samples per output pixel before conversion. All three use the same extent centered on the same aircraft detection. The type heads continue to see binary silhouettes only. Read `normalize_pairs.csv` for gains, losses and type changes at identical frame indices. Counts are correlated within the same simulated pass.
 
+The [UHD silhouette replay](metrics/uhd_outline_811.csv) localized the same 520 of 540 frames in each arm. All three had zero incorrect primary classifications and a matched p95 bearing error of 0.02812°. The normalized baseline issued 368 correct labels with 152 abstentions. Single-point native sampling fell to 349 correct with 171 abstentions. The four-sample grid rose to 404 with 116 abstentions. All 36 [additional correct frames](metrics/uhd_outline_pairs_811.csv) came from earlier abstentions, with no previously correct frames lost.
+
+This is a promising result on one blue DA42 departure. No arm had an incorrect leading candidate on localized exposures. Additional maneuver, paint and type trials are necessary to check discrimination. P95 processing spanned 64.41 to 347.50 ms under varying concurrent load. Use these timings to document missed deadlines only. They do not isolate the processing cost of grid sampling.
+
+#### Three-to-one detail search
+
+The normalized 3840 × 2160 detector path can take the central pixel of each 3 × 3 cell directly. With the existing resize convention the source coordinate of output pixel `x` is `(x + 0.5) × 3 − 0.5 = 3x + 1`. The exact nearest-neighbor kernel samples the same location as bilinear interpolation for this integer ratio. The half-size and Full HD paths keep linear interpolation. This shortcut preserves the original aliasing behavior.
+
+Use `python -m airwatch.uhd_decimation UHDDecimate811 UHDScale811` for an isolated CPU comparison. Both resize kernels run on each decoded BGR aperture in alternating order on one OpenCV thread. After four warmups, every output must match pixel for pixel. The test records elapsed and calling-thread CPU durations separately. Decode, equality checks and hashing are outside the timed sections. The resulting hash covers all normalized images in frame order.
+
 #### Timing without video encoding
 
 Use `python -m airwatch.transport_probe Transport811 --capture` to repeat the DA42 maneuver at all three sizes with a 30 Hz wall cap. Add `--edge 3840` for a single UHD check. This requires the matched Full HD control. These local trials still read and convert every delivered frame. They skip video composition and encoding. Only stills, metadata and timestamps are saved. No recognition runs on this stream.

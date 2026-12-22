@@ -135,6 +135,16 @@ def refine_anchors(search,image,tracks,mode):
     return changed
 
 
+def search_image(image,scale):
+    """At exact 3:1 reduction every linear sample is already a pixel center."""
+    if scale==1.:
+        return image
+    method = cv2.INTER_LINEAR
+    if scale==1/3 and image.shape[:2]==(2160,3840) and image.dtype==np.uint8:
+        method = cv2.INTER_NEAREST_EXACT
+    return cv2.resize(image,None,fx=scale,fy=scale,interpolation=method)
+
+
 class DetailDetector:
     def __init__(self, net, scale=1., mode='basic', *, reference_sweep=False):
         if reference_sweep and (mode!='rank' or scale!=1.):
@@ -145,8 +155,7 @@ class DetailDetector:
         self.sweep = Sweep(mode)
 
     def detect(self, image, t):
-        if self.scale!=1.:
-            image = cv2.resize(image,None,fx=self.scale,fy=self.scale,interpolation=cv2.INTER_LINEAR)
+        image = search_image(image,self.scale)
         search = self.sweep.update(image,t)
         self.planes = self.sweep.raw if self.sweep.raw is not None else search
         if search is None:
