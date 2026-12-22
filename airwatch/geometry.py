@@ -106,11 +106,12 @@ def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape
         confirmed = accept_outline(shape_result,len(times),last.width)
         shared = mature and top>=3 and scores[3:].sum()>=.75 and scores[:3].max()<.25
     family = ('narrowbody_jet' if top>=3 else 'light_twin' if top else 'light_single')
-    rays = lens.rays(anchors)[0]
-    widths = np.array([b.width for b in boxes])
     shape_model = MODELS[top] if confirmed else None
     measured = None
+    if runway or confirmed or shared:
+        widths = np.array([b.width for b in boxes])
     if runway:
+        rays = lens.rays(anchors)[0]
         along = intersections(lens.eye,rays,runway)
         good = (times>=times[-1]-.8)&np.isfinite(along)
         if shape_only and mature and good.sum()>=4 and good[-1]:
@@ -133,7 +134,7 @@ def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape
         return data
     # The detail model was trained on narrow near-frontal runway passes. All metric
     # hypotheses assume that viewing regime and the selected aircraft dimensions.
-    orientation = np.median(np.stack([b.orientation for b in boxes])[recent],axis=0)
+    orientation = np.median(np.stack([b.orientation for b,use in zip(boxes,recent) if use]),axis=0)
     data['attitude'] = dict(heading_deg=float((az+180+orientation[0])%360),
                             pitch_deg=float(orientation[1]),roll_deg=float(orientation[2]))
     span = SPAN[top]
@@ -147,16 +148,16 @@ def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape
         select &= np.isfinite(along)
         if not select[-1] or select.sum()<3:
             return data
-        distances = along
+        t = times[select]
+        values = along[select]
+        distance = float(fit(t,values[:,None])[0,0])
         method = 'assumed_centerline_'+runway
     else:
-        distances = ranges
+        # The span fit above already used this exact set of exposures.
+        if select.sum()<3:
+            return data
+        distance = span_range
         method = 'frontal_span'
-    t = times[select]
-    values = distances[select]
-    if len(values)<3:
-        return data
-    distance = float(fit(t,values[:,None])[0,0])
     if not 50<=distance<=10000 or not .65<distance/span_range<1.55:
         return data
     point = lens.eye+ray*distance

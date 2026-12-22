@@ -1,0 +1,3 @@
+clip,opencv_threads,warmup_frames,warmup_total_ms,timed_frames,ms50,ms95,ms99,over_30hz_budget,compared_frames,observations,mismatches,first_mismatch
+WX_Heavy_departure/00_B739_departure,1,30,582.525,60,24.488,33.746,39.986,5,90,82,0,
+WX_Heavy_departure/00_B739_departure,2,30,644.934,60,24.337,26.457,28.251,0,90,82,0,

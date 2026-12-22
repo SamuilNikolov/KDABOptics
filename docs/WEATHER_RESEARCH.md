@@ -268,6 +268,18 @@ Inspect `Results/Recognition/weather/TrafficMix811/traffic.json` for every repla
 
 The [timing repeat](metrics/motion_retime_811.csv) reproduced all 12,892 observations, but the slowest M6 clip still reached 47.78 ms p95. New replay summaries report `timed_frames`, `over_30hz_budget`, p99 and OpenCV thread count. Use the timed frame count as the latency denominator. Accuracy uses only frames with a visible reference target. `airwatch.score --opencv-threads 1` enables a single-thread OpenCV comparison with ONNX Runtime settings unchanged.
 
+### Matched OpenCV timing
+
+Use `airwatch.paired_timing` to compare one and two OpenCV threads within a single replay. Each configuration has separate detector, tracker and classifier state. Both receive the same decoded frames in chronological order. The first configuration alternates every eight frames. Timings include the crop and analysis, excluding decoding, thread changes, serialization and verification. The first 30 samples of each clip count toward exact output comparison but are excluded from steady-state latency. The script exits with an error after saving the measurements if any observation differs.
+
+```powershell
+python -m airwatch.paired_timing @models --groups WX_Heavy --name TimingSmoke --max-clips 1 --limit 90 --warmup 30 --block 8 --history 6 --recheck --clutter-check
+```
+
+The [Windows smoke test](metrics/thread_smoke_811.csv) compared 90 frames of the first B739 departure clip, with 82 observations and no mismatches. Of the 60 timed frames, five exceeded 33.33 ms with one thread and none with two. Training was active during this short check. For a full comparison, omit the clip and frame limits, use a new output name and repeat under a recorded load. The mismatch count appears on both rows of each clip. Count it once.
+
+The monocular estimate now reuses the robust range fit and skips projecting historical rays unless a runway constraint needs them. Runway-conditioned speed still uses the ray history. These changes preserve the original decision and range formulas.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

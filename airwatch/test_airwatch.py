@@ -121,6 +121,30 @@ class OpticsTest(unittest.TestCase):
         self.assertEqual(o['metric']['span_m'],35.8)
         self.assertIsNone(o['metric']['ground_speed_mps'])
 
+    def test_span_fit_and_projection_reuse(self):
+        from . import geometry
+        from unittest.mock import Mock
+        lens = Mock(wraps=self.lens)
+        for k in ('f','eye','w','h'):
+            setattr(lens,k,getattr(self.lens,k))
+        tr = Track(9)
+        for i in range(40):
+            p = self.lens.center+np.array([i*.2,i*.1])
+            tr.push(i*.05,Box(p,p,130+i,32,np.eye(5)[2],np.array([i,0.,0.])))
+        with patch.object(geometry,'fit',wraps=geometry.fit) as fit:
+            result = describe(tr,lens)
+            self.assertEqual(fit.call_count,2)
+        self.assertEqual(lens.rays.call_count,1)
+        self.assertEqual(result['size_range_m'],result['metric']['range_m'])
+        self.assertEqual(result['metric']['method'],'frontal_span')
+        lens.rays.reset_mock()
+        describe(tr,lens,runway='07L')
+        self.assertEqual(lens.rays.call_count,2)
+        self.assertEqual(lens.rays.call_args.args[0].shape,(40,2))
+        # A long gap leaves fewer than three usable span samples.
+        tr.push(4.55,tr.history[-1][1])
+        self.assertIsNone(describe(tr,lens)['metric'])
+
     def test_camera_epoch(self):
         meta = read(SPEC)
         key = calibration_key(meta)
