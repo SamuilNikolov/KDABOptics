@@ -1,0 +1,6 @@
+clip,frame,track,role,reference,previous,score,metric_removed
+WX_Heavy_departure/03_C172P_departure,396,3,secondary,DA62,DA42,0.51701,True
+WX_Heavy_departure/03_C172P_departure,397,3,secondary,DA62,DA42,0.519299,True
+WX_Heavy_departure/03_C172P_departure,399,3,secondary,DA62,DA42,0.518025,True
+WX_Heavy_departure/03_C172P_departure,400,3,secondary,DA62,DA42,0.51621,True
+WX_Heavy_departure/03_C172P_departure,403,3,secondary,DA62,DA42,0.516196,True

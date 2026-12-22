@@ -19,7 +19,8 @@ from .weather_data import ROOT
 
 
 FALLBACKS = ('residual_fallback','selective_fallback','demand_fallback')
-RELEASE_SETTINGS = ('release_policy','frame_margin','min_msl_m','outline_coverage','motion_support',*FALLBACKS)
+RELEASE_SETTINGS = ('release_policy','frame_margin','min_msl_m','outline_coverage','motion_support',
+                    'guard_demand',*FALLBACKS)
 
 
 def release_settings(opts):
@@ -28,6 +29,8 @@ def release_settings(opts):
 
 
 def validate_release(opts):
+    if opts.guard_demand and not (opts.demand_fallback and opts.sustain):
+        raise ValueError('--guard-demand requires --demand-fallback and --sustain')
     if any(getattr(opts,k) for k in FALLBACKS) and (not opts.pair or opts.sweep!='slow_search'):
         raise ValueError('motion fallback needs paired slow_search outlines')
     if opts.motion_support is not None and (not opts.clutter_check or not 0<opts.motion_support<=1):

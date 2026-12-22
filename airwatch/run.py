@@ -23,7 +23,7 @@ from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES,motion_option
 from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin,check_frame,check_floor
 from .release import publication_options,ReleaseGuard,OutlineCoverage,MotionSupport,interior,request_backup
-from .release import needs_confirmation,geometry_only
+from .release import needs_confirmation,geometry_only,guard_demand
 
 
 class _Evidence:
@@ -47,7 +47,7 @@ class Analyzer:
                  startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False,
                  motion_scale=None,half_detail=False,anchor_mode=None,outline_sampling=None,release_policy=None,
                  frame_margin=None,min_msl_m=None,outline_coverage=None,residual_fallback=False,
-                 selective_fallback=False,motion_support=None,demand_fallback=False):
+                 selective_fallback=False,motion_support=None,demand_fallback=False,guard_demand=False):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
@@ -69,6 +69,9 @@ class Analyzer:
         if fallback>1:
             raise ValueError('choose one motion fallback policy')
         self.demand = demand_fallback
+        if guard_demand and not (demand_fallback and sustain):
+            raise ValueError('guarding on-demand votes requires demand fallback and sustained margins')
+        self.guard_demand = guard_demand
         self.selective = selective_fallback
         self.backup_samples = 0
         if fallback and (not self.short_outline or not pair):
@@ -176,6 +179,8 @@ class Analyzer:
             result = [interior(a,b,self.lens) for a,b in zip(result,other,strict=True)]
         if self.support:
             self.support.step(result,t)
+        if self.guard_demand:
+            result = [guard_demand(o) for o in result]
         return result
 
     def _classify(self,path,image,planes,tracks,t,selected=None):
@@ -434,6 +439,7 @@ def run(args,out):
                                   residual_fallback=getattr(args,'residual_fallback',False),
                                   selective_fallback=getattr(args,'selective_fallback',False),
                                   demand_fallback=getattr(args,'demand_fallback',False),
+                                  guard_demand=getattr(args,'guard_demand',False),
                                   motion_scale=getattr(args,'motion_scale',None),
                                     anchor_mode=getattr(args,'anchor_mode',None),
                                     outline_sampling=getattr(args,'outline_sampling',None),
@@ -531,6 +537,8 @@ def main():
         p.error('--min-msl-m needs one detail camera and a finite elevation')
     if args.outline_coverage is not None and (args.ring or args.method!='silhouette' or not 0<args.outline_coverage<=1):
         p.error('--outline-coverage requires one silhouette camera and a fraction in (0, 1]')
+    if args.guard_demand and not (args.demand_fallback and args.sustain):
+        p.error('--guard-demand requires --demand-fallback and --sustain')
     if args.motion_support is not None and (args.ring or not args.clutter_check or not 0<args.motion_support<=1):
         p.error('--motion-support requires one detail camera, --clutter-check and a fraction in (0, 1]')
     if (args.decoder_threads is not None or args.prefetch) and not args.recording:

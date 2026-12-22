@@ -32,7 +32,7 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
            startup_margin=False,retain=False,sustain=False,motion_scale=None,half_detail=False,single_decoder=False,
            anchor_mode=None,outline_sampling=None,release_policy=None,outline_coverage=None,
            frame_margin=None,min_msl_m=None,residual_fallback=False,selective_fallback=False,motion_support=None,
-           demand_fallback=False):
+           demand_fallback=False,guard_demand=False):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
@@ -49,6 +49,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
         publication['selective_fallback'] = True
     if demand_fallback:
         publication['demand_fallback'] = True
+    if guard_demand:
+        publication['guard_demand'] = True
     engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s,
                       pair=pair,recheck=recheck,confirmations=confirmations,clutter_check=clutter_check,
                       reference_gates=reference_gates,reference_sweep=reference_sweep,startup_margin=startup_margin,
@@ -202,6 +204,8 @@ def main():
     parser.add_argument('--save',action='store_true')
     parser.add_argument('--name',default='score')
     args = parser.parse_args()
+    if args.guard_demand and not (args.demand_fallback and args.sustain):
+        parser.error('--guard-demand requires --demand-fallback and --sustain')
     cv2.setNumThreads(args.opencv_threads)
     net = Network(args.weights,backend=args.backend)
     print(net.providers)
@@ -221,7 +225,7 @@ def main():
                                  motion_support=args.motion_support,
                                  frame_margin=args.frame_margin,min_msl_m=args.min_msl_m,
                                  residual_fallback=args.residual_fallback,selective_fallback=args.selective_fallback,
-                                 demand_fallback=args.demand_fallback)
+                                 demand_fallback=args.demand_fallback,guard_demand=args.guard_demand)
             report['opencv_threads'] = cv2.getNumThreads()
             summaries.append(report)
             allrows.extend(dict(clip=key,**r) for r in rows)

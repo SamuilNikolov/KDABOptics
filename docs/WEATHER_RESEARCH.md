@@ -1290,6 +1290,21 @@ python -m airwatch.track_audit --name weather/DemandWeather811
 python -m airwatch.weather_fleet DemandFleet811 SustainWeather811 SearchWeather811 DemandWeather811
 ```
 
+#### Guarding the on-demand result
+
+Add `--guard-demand` to a `--demand-fallback --sustain` run to keep only a bearing when the second branch would publish solely through sustained support. This optional final check runs after track and motion processing. It clears the class, range, position, attitude and dependent estimates. The observation retains the pixel location, direction, provisional candidate and score for diagnostics and records `demand_withheld=true`. Use `visual_model` for the accepted type. Never present `candidate` as a confirmed classification.
+
+The [direct replay](metrics/guard_review_runtime_811.csv) checked every output field on all 1,104 observations in the C172P departure against the saved unguarded stream with only that final check applied. The guard removed the [five DA62 errors](metrics/guard_review_changes_811.csv) and their positions. Median CPU analysis took 36.68 ms and p95 took 45.95 ms with 345 of 536 frames over 33.33 ms. This measures the full analyzer on one clip with concurrent jobs. It excludes decoding, rendering and delivery.
+
+Applying the same check to [15,736 saved observations](metrics/guard_review_clips_811.csv) across 20 development clips changed only those five. In rain the primary counts remained 5,027 correct, 86 missed and 234 withheld. Secondary coverage was 813 correct, 990 missed and 413 withheld. No assigned type errors or unmatched calls remained in this development set. Secondary coverage was only 36.7% of projected instances. The guard was chosen on these failures. Testing on other flights remains essential.
+
+First generate the unguarded weather scores and tracking audit above. The first command below reruns inference on one clip. The verifier checks that replay and evaluates the entire development set from saved observations.
+
+```powershell
+$r = 'Results/Recognition/weather';$clip = 'Results/Overnight/WX_Heavy_departure/03_C172P_departure';python -m airwatch.run --recording $clip --backend cpu --sweep slow_search --weights "$r/Robust811/detail.onnx" --segment "$r/Edge811/mask.onnx" --outline "$r/TrafficMix811/outline.onnx" --pair "$r/Standard811/mask.onnx" "$r/Standard811/outline.onnx" --crop-mode polarity --history 6 --recheck --clutter-check --startup-margin --retain --sustain --decoder-threads 1 --output "$r/DemandWeather811/guarded.jsonl" --limit 540 --motion-support 0.5 --demand-fallback --guard-demand --outline-coverage 0.5 --release-policy half_rate --min-msl-m 0 --frame-margin 0.1
+python -m airwatch.guard_review GuardAudit811 DemandWeather811 --verify-clip WX_Heavy_departure/03_C172P_departure --runtime guarded
+```
+
 #### Whole-fleet weather replay
 
 These are development replays of ten 720p heavy rain passes, five 944 × 531 mixed M4 passes and five 720p rooftop M6 passes. All counts are correlated aircraft exposures. The interior fallback combines two recorded histories on identical tracks. It is an offline decision test. Only the individual sweeps have measured timings here.

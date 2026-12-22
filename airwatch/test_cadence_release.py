@@ -70,6 +70,7 @@ class CadenceReleaseTests(unittest.TestCase):
 
     def test_invalid_before_loading_any_images(self):
         for args in (['--motion-support','.5'],['--motion-support','0','--clutter-check'],
+                     ['--guard-demand'],['--guard-demand','--demand-fallback'],
                      ['--min-msl-m','nan'],['--frame-margin','.7'],['--outline-coverage','-1'],
                      ['--demand-fallback'],['--release-policy','recent'],
                      ['--demand-fallback','--selective-fallback']):

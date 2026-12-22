@@ -30,7 +30,7 @@ def conditions(a,b,*,weather=False):
         # require the source experiment log. Also verify every detection and ray.
         keys = ('actor','clip','method','sweep','crop_mode','history_s','stride','normalized',
                 'pair_mask','pair_head','opencv_threads','recheck','startup_margin','retain',
-                'sustain','clutter_check','motion_scale','selective_fallback','residual_fallback')
+                'sustain','clutter_check','motion_scale','selective_fallback','residual_fallback','guard_demand')
         if any(other.get(k)!=a.get(k) for k in keys):
             raise ValueError('inconsistent weather replay settings')
     elif other!=a:
