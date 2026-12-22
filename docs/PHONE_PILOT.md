@@ -37,6 +37,23 @@ The current detail reader accepts rectilinear views up to 22°. The default type
 
 Apple exposes [per-frame intrinsics on supported configurations](https://developer.apple.com/documentation/avfoundation/avcaptureconnection/iscameraintrinsicmatrixdeliverysupported) and a [heading uncertainty](https://developer.apple.com/documentation/corelocation/clheading/headingaccuracy). Android [Camera2 capture metadata](https://developer.android.com/reference/android/hardware/camera2/CaptureResult#SENSOR_TIMESTAMP) describes exposure timing and the clock source. Check what the selected phone and recorder actually preserve. A stock video file alone may be sufficient for visual trials.
 
+### Fit the pointing direction and check independent landmarks
+
+The local `airwatch.landmarks` command estimates forward, right and up directions for one stationary rectified camera. Supply a surveyed optical center, calibrated pixel focal length and known stationary landmarks. It uses no aircraft observations or flight reports. The tool assumes a rectified pinhole lens with square pixels, landscape orientation and at most 22° horizontal field. It cannot correct an inaccurate mount survey, optical distortion, changing image crop or a moving camera.
+
+1. Measure each landmark in the rectified video. Pixel centers start at (0, 0) in the top left. Use the camera and landmark positions in the same local east, north and up coordinates in metres as [sitegeo.py](../sitegeo.py). The local up coordinate differs from elevation above sea level.
+2. Prepare a CSV following the [synthetic example](examples/synthetic_landmarks.csv). Assign at least three noncollinear points to `fit` and reserve separate points for `check` before calibration. Spread points over the view and include several independent checks in practice. Each ID, position and image point must be unique.
+3. Supply the width, height, focal length and local optical center. The default principal point is the frame center. For an off-center rectified image, use `--principal X Y` with coordinates in the actual video. The command accounts for the internal square sensor crop.
+4. Inspect `residuals.json` before using the resulting `field.json` with the video reader. Pixel vectors are predicted minus measured. The angular statistics include every point, while pixel RMSE excludes projections outside the aperture. Investigate any outside point, unexplained error or drift. The tool gives a candidate calibration and has no automatic pass threshold.
+
+This example uses generated coordinates for a software check only. The last check point was displaced two pixels to the right.
+
+```sh
+python -m airwatch.landmarks docs/examples/synthetic_landmarks.csv Results/Recognition/weather/LandmarkExample811 --eye 1416.29117115 413.61331189 17.80937818 --size 1280 720 --focal-px 9152.42578125
+```
+
+Expected independent results are 1.414 px RMSE and a maximum angular residual near 0.01249°. The four fit points have effectively zero error. Use a fresh output directory each time and replace all example inputs before testing physical hardware.
+
 ### How much does a camera survey matter?
 
 In the [simulated calibration check](metrics/field_sensitivity_811.csv), assuming the camera was 3 m higher than the actual virtual mount pushed 557 of 2,114 measured bearings above the current experimental 0.16° comparison threshold. A 3 m underestimate pushed 552 above it. An accurately registered camera had zero such samples. This happened with unchanged aircraft trajectories and visual detections. Measure lens height relative to the surveyed reference, include the mount offset and reconcile the vertical datum before interpreting discrepancies.
