@@ -25,12 +25,21 @@ def matches(cost,limit=.25):
     return {i:j for i,j in zip(a,b) if cost[i,j]<limit}
 
 
-def audit(path,rows,*,projected=None):
+def reference_scene(path):
+    """Prepare the offline reference fleet once for matched replay comparisons."""
     from flight import Fleet
     rec = Recording(path)
     target = read(path/'trial.json')['actor']
     fleet = Fleet().at(rec.scene)
     gt = {k:evaluation_labels(rec,actor=k,fleet=fleet,hull=hull(k)) for k in MODELS}
+    return rec,target,gt
+
+
+def audit(path,rows,*,projected=None):
+    return associate(*reference_scene(path),rows,projected=projected)
+
+
+def associate(rec,target,gt,rows,*,projected=None):
     seen = Counter()
     details = []
     prev = {}

@@ -1091,6 +1091,23 @@ The [coverage sweep](metrics/coverage_summary_811.csv) shows that 25% left one e
 
 An independent CLI run of the B739 heavy-rain landing with the sustained settings and `--outline-coverage 0.5` matched the offline screen on 698 observations across 532 distinct exposure times. Four wrong DA62 labels became abstentions. No corrected A320neo labels were produced.
 
+#### How many other aircraft were in frame?
+
+Run `python -m airwatch.weather_fleet FleetWeather811 SustainWeather811 Pair811ControlWeather Pair811ContourWeather MotionWeather811` after scoring and auditing each development replay. This comparison uses the original model decisions before the optional coverage or geometry filters. All methods share the same motion detector here.
+
+The evaluator reconstructs the fleet once per recording, checks that every replay has the expected increasing sequence of exposure times and assigns detections one-to-one. The denominator includes each fully projected aircraft on each distinct exposure, even if every replay missed it. Projection alone cannot establish whether trees, buildings or nearer aircraft hide part of a silhouette. Each angle compares the optical bearing with the direction from the surveyed camera position in the simulation to the aircraft reference point. Paired percentiles use the same localized exposures in every run. Observations with withheld labels contribute bearing errors.
+
+| Sustained replay | Projected | Localized | Correct | Wrong | Withheld | Paired angular p95 |
+|---|---:|---:|---:|---:|---:|---:|
+| Heavy rain primary, 1280 × 720 | 5,347 | 5,256 | 4,980 | 0 | 276 | 0.03297° |
+| Heavy rain secondary, 1280 × 720 | 2,216 | 479 | 51 | 4 | 424 | 0.05396° |
+| M6 secondary, 1280 × 720 | 1,544 | 564 | 348 | 0 | 216 | 0.02122° |
+| M4 secondary, 944 × 531 detail cell | 1,327 | 162 | 114 | 0 | 48 | 0.10307° |
+
+The [pooled results](metrics/weather_fleet_group_811.csv) separate limited detection from type uncertainty. In heavy rain the detector missed 1,737 of 2,216 secondary projections. The [aircraft breakdown](metrics/weather_fleet_aircraft_811.csv) shows that only 51 of 530 secondary DA42 projections were localized. DA62 localization was higher at 372 of 849, yet the sustained classifier labeled only one correctly. The contour model reached 190 correct secondary DA62 calls with the same localizations, while primary DA62 correct calls fell from 832 to 801. The [clip results](metrics/weather_fleet_clip_811.csv) trace the entire 189-call secondary gain to the single C172P departure. It needs replication across independent trajectories.
+
+The [original timing records](metrics/weather_fleet_timing_811.csv) include unassigned calls, track identity changes and inference times. In the sustained heavy rain run no inference step exceeded 33.3 ms and the slowest clip p95 was 17.19 ms. These figures exclude rendering, transfer and decoding. Other runs had different training contention, so the times do not establish a model speed ranking.
+
 #### Separating motion detection from silhouette classification
 
 The `--sweep slow_search` experiment uses the same long motion history as `slow` for detection and track recovery, then supplies the original short motion signal to the silhouette models. This isolates whether longer history helps to locate slow aircraft while changing the mask used to distinguish the two Diamonds. The two stages share the grayscale frame history. The second motion image is calculated once per frame with active detections.
