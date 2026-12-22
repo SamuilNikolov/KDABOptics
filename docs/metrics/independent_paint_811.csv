@@ -1,0 +1,5 @@
+actor,phase,rule,ticks,exposures,missed,base_correct,base_wrong,base_all_correct,base_controls_correct,base_paint_wrong_with_controls,base_paint_missing_with_controls,base_repeat_changes,base_paint_changes,base_abstained,variant_correct,variant_wrong,variant_all_correct,variant_controls_correct,variant_paint_wrong_with_controls,variant_paint_missing_with_controls,variant_repeat_changes,variant_paint_changes,variant_abstained,gained,lost,new_errors,removed_errors,motion_scale,observations
+DA42,departure,published,540,2700,58,2414,0,326,523,0,197,4,220,228,2439,0,351,524,0,173,3,196,203,25,0,0,0,0.6425966959300031,3022
+DA42,landing,published,540,2700,41,2392,0,316,526,0,210,1,242,267,2403,0,327,526,0,199,1,231,256,12,1,0,0,0.6425966959300031,3202
+DA62,departure,published,540,2700,51,1953,0,310,432,0,122,32,245,696,1973,0,311,430,0,119,58,235,676,31,11,0,0,0.6425966959300031,3011
+DA62,landing,published,540,2700,41,2499,0,420,527,0,107,0,136,160,2613,0,513,526,0,13,1,18,46,115,1,0,0,0.6425966959300031,3481

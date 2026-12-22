@@ -702,6 +702,18 @@ The [landing comparison](metrics/finish_continuity_land_811.csv) matches 540 tic
 
 Across these four DA62 trials there were no published wrong labels and each had nine ticks with at least one missed detection. Separately scaling motion reduced abstention-only ticks from 111 to 18. The DA42 landing improvement was smaller, from 277 to 288 complete 30-frame windows. The paired control reached 291 and produced its first five-frame run after 4.80 seconds, compared with 7.20 seconds for separately scaled motion. These comparisons cover one simulated landing per type. They do not establish a preferred setting for departures or other conditions.
 
+For the [corresponding departures](metrics/finish_continuity_departure_811.csv), use the following command.
+
+```powershell
+python -m airwatch.finish_continuity ContinuityHD811 SustainHD811 Pair811ControlDeparture Pair811ContourDeparture MotionHD811
+```
+
+On the DA62 departure, separate motion scaling increased complete 30-frame windows from 188 to 253 while the count of individual all-correct ticks moved only from 310 to 311. Internal gaps fell from four to one, but the longest gap grew from 29 to 32 frames. On the DA42 departure, complete windows increased from 95 to 119. The longest internal gap still lasted 137 frames, over four seconds at 30 Hz.
+
+In the [20-clip comparison](metrics/independent_paint_811.csv), separate motion scaling changed 183 exposures to correct answers and lost 13 previously correct answers. It raised the total from 9,258 to 9,428 correct, with 191 missed, 1,181 withheld and zero wrong. Correct classifications across all five renders increased from 1,372 to 1,502 of 2,160 aligned ticks.
+
+The [individual passes](metrics/independent_clips_811.csv) show how concentrated this gain was. Blue and white DA62 landings contributed 70 and 40 additional correct labels respectively. The DA62 departure gained 24 on the repeated stock render but lost two on the first stock render and three on red. The blue DA42 departure still trailed stock by 170 answers. Treat the recorded timings as load diagnostics because the laptop switched to battery during the replay.
+
 ### Detector backend comparison
 
 Keep weights and the two silhouette classifiers fixed. Change the detail detector between ONNX Runtime CPU and OpenCV DNN. The paired report counts differences in delivered inputs. After the first such mismatch it excludes the rest of that clip from the comparison of identical delivery histories. A change of answer availability is distinct from switching the predicted type. The angular comparison is the absolute difference between the two errors relative to the reference ray. It does not measure the separation between the estimated rays.
