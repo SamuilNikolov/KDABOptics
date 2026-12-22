@@ -39,6 +39,20 @@ The same command projects aircraft hull vertices at the 5,347 original times int
 
 At 10° the pair had median projected widths of 87, 130 and 261 px at 720p, Full HD and UHD. The centered 3840-wide 65° camera had a median width of 37 px. The square 3840-wide fisheye had 15 px. These estimates assume complete optical sampling without terrain occlusion, blur or weather. The 180 px count is a planning reference. Only the original recordings have measured recognition outcomes. All denominators are limited to the preselected portions of these flights.
 
+## Full HD on-demand processing across 20 paint clips
+
+The [matched comparison](metrics/demand_hd_summary_811.csv) covers the two Diamonds, two flight phases and five rendered finishes including a stock repeat. The long-history backup ran only on selected observations. On 10,800 primary exposures it returned 9,437 correct, 184 missed, 1,179 withheld and zero wrong calls. Of 8,310 secondary projections it returned 2,944 correct, 5,027 missed, 339 withheld and zero wrong calls. An independent fleet audit counted no unmatched, duplicate or edge type calls.
+
+Against evaluating both histories, selective processing gained 113 primary calls, lost 42 and lost four secondary calls. The [individual clips](metrics/demand_hd_clips_811.csv) show a 71-call gain on the white DA62 landing and a 37-call loss on the blue DA42 departure. The selective result on that departure was only 289 correct of 540. The blue DA42 landing returned 262 of 540. The aggregate gain does not establish paint invariance.
+
+The [Windows CPU measurements](metrics/demand_hd_timing_811.csv) had per-clip p95 processing times of 21.52–29.00 ms. A total of 27 frames took longer than 33.33 ms. Rendering, transport and decoding are excluded. These are concurrent laptop runs. Use `python -m airwatch.demand_delta DemandPaintDelta811 SlowSearchHD811 SlowHD811 DemandHD811` to compare the saved streams and `python -m airwatch.paint_fleet DemandPaintFleet811 DemandHD811` to check assignments.
+
+## Image detail at a fixed field of view
+
+Run `python -m airwatch.detail_loss DetailLoss811` to compare the same 20 stepped Full HD Diamond films at 30 Hz. The four treatments are the original image, area reduction to 1280 × 720 or 960 × 540 with bilinear restoration, and a 9 × 9 Gaussian with 1.2 px sigma. The calibration, six-second rank configuration, detector weights and output pixel grid stay fixed. These filtered movies isolate sensitivity to fine image structure. Native sensor benchmarks address the separate question of capturing at another resolution.
+
+The first clip uses a blue DA62 landing. The order rotates after each clip and each treatment starts with an empty tracker. Use `--limit 1` for a smoke test and rerun without the limit to finish. Resume verifies the original recordings, model and source hashes and previous observation records. Check the completed receipt before reporting totals. The summary pairs angular error on the intersection of all four localization sets. Analysis and filter times are recorded separately. Keep the original-input outcomes and all mistakes in the comparison.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.

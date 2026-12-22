@@ -1,0 +1,5 @@
+group,mode,metric_changes,target_observations,target_metrics,target_calls,target_correct,target_wrong,secondary_observations,secondary_metrics,secondary_calls,secondary_correct,secondary_wrong,edge_observations,edge_metrics,edge_calls,unexplained_observations,unexplained_metrics,unexplained_calls,duplicate_observations,duplicate_metrics,duplicate_calls,target_projected,target_missed,target_abstained,secondary_projected,secondary_missed,secondary_abstained,target_gained,target_lost,secondary_gained,secondary_lost
+paint,short_50,180,10616,9190,9190,9190,0,3283,2944,2944,2944,0,1106,0,0,625,0,0,0,0,0,10800,184,1426,8310,5027,339,0,176,0,4
+paint,interior_50,0,10616,9366,9366,9366,0,3283,2948,2948,2948,0,1106,0,0,625,0,0,0,0,0,10800,184,1250,8310,5027,335,0,0,0,0
+paint,demand,159,10616,9437,9437,9437,0,3283,2944,2944,2944,0,1106,0,0,625,0,0,0,0,0,10800,184,1179,8310,5027,339,113,42,0,4
+paint,demand_no_sustain,159,10616,9437,9437,9437,0,3283,2944,2944,2944,0,1106,0,0,625,0,0,0,0,0,10800,184,1179,8310,5027,339,113,42,0,4
