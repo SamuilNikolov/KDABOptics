@@ -1,0 +1,9 @@
+mode,actor,phase,coat,rule,secondary_n,secondary_missed,target_n,target_missed,target_withheld,target_lost_correct,target_gained_correct,target_removed_wrong,target_added_wrong,target_correct,unexplained_calls,link_same,link_unverified,link_mismatch,edge_calls,duplicate_calls,target_wrong,secondary_correct,secondary_wrong,secondary_withheld,secondary_lost_correct,secondary_gained_correct,secondary_removed_wrong,secondary_added_wrong
+center,all,all,all,raw,8310,7742,10800,420,1534,0,0,0,0,8742,3,7648,33,0,0,0,104,459,0,109,0,0,0,0
+center,all,all,all,veto,8310,7742,10800,420,1534,0,0,0,0,8742,3,7648,33,0,0,0,104,459,0,109,0,0,0,0
+center,all,all,all,confirm,8310,7742,10800,420,3662,2024,0,104,0,6718,2,7648,33,0,0,0,0,14,0,554,445,0,0,0
+center,all,all,all,fill,8310,7742,10800,420,1426,0,108,0,0,8850,4,7648,33,0,0,0,104,459,0,109,0,0,0,0
+fixed,all,all,all,raw,8310,7742,10800,420,1534,0,0,0,0,8742,3,8318,28,0,0,0,104,459,0,109,0,0,0,0
+fixed,all,all,all,veto,8310,7742,10800,420,1544,10,0,0,0,8732,3,8318,28,0,0,0,104,459,0,109,0,0,0,0
+fixed,all,all,all,confirm,8310,7742,10800,420,3776,2198,0,44,0,6544,2,8318,28,0,0,0,60,79,0,489,380,0,0,0
+fixed,all,all,all,fill,8310,7742,10800,420,1138,10,365,0,41,9097,3,8318,28,0,0,0,145,469,0,99,0,10,0,0

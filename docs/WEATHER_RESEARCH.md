@@ -210,6 +210,27 @@ Across the entire fixed view, 64 DA42 observations were called DA62 and 60 DA62 
 
 Under concurrent training, [analysis alone](metrics/fixed_timing_811.csv) took 9.98–10.62 ms at the median and 59.91–64.80 ms at the 95th percentile. The fixed view exceeded 33.33 ms on 1,341 frames. These replay timings include an interrupted session with verified completed clips reused on restart. They cannot establish sustained live throughput.
 
+### Can a second crop confirm the aircraft type?
+
+On the white DA62 departure, **both views agreed on the wrong type 60 times**. The same source pixels feed both analyzers, so agreement alone cannot establish an independent identification.
+
+Run `python -m airwatch.view_support_audit FixedReplay811 ViewSupport811` after the fixed camera experiment. Each wider track keeps its own detection. A simultaneous narrow detection can support at most one wider track. The optical check requires a common camera position, a 5% border margin around the narrow box relative to its dimensions, apparent angular widths within a factor of 1.67 and a ray separation within 20% of the smaller estimated width. Ambiguous matches receive no support. Only subsequent scoring sees the reference fleet.
+
+The [paired results](metrics/view_support_results_811.csv) cover 10,800 primary exposures in each row, including 420 missed detections. Veto withholds explicit disagreements. Confirmation requires two matching labels. Fill also accepts a single available label, including one from the narrow view when the wider view abstains.
+
+| Detail view and rule | Correct | Wrong | Withheld | Secondary correct of 8,310 |
+|---|---:|---:|---:|---:|
+| Wider view alone | 8,742 | 104 | 1,534 | 459 |
+| Centered 5° confirmation | 6,718 | 0 | 3,662 | 14 |
+| Centered 5° fill | 8,850 | 104 | 1,426 | 459 |
+| Fixed 5° veto | 8,732 | 104 | 1,544 | 459 |
+| Fixed 5° confirmation | 6,544 | 60 | 3,776 | 79 |
+| Fixed 5° fill | 9,097 | 145 | 1,138 | 469 |
+
+The fixed pair had 8,318 matches with the same assigned reference, 28 without a complete reference and no verified cross-aircraft match. [Averaging the rays](metrics/view_support_angles_811.csv) reduced the 95th percentile angular error from 0.022273° to 0.019360° on 8,153 linked primary detections. On 46 secondary links with the centered crop, it increased from 0.033638° to 0.053415°. Each comparison uses its own matched subset.
+
+Two runs reproduced the counts and angles. [Matching cost](metrics/view_support_timing_811.csv) stayed below 0.02 ms at the 95th percentile. Adding both saved analysis and reprojection times to that cost put over 4,300 frames per pair beyond 33.33 ms under concurrent workloads. This estimates serial cost. Live dual-camera timing and independent physical sensors remain untested. Keep this experiment separate from the selected single-view pipeline.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.

@@ -1,0 +1,3 @@
+mode,frames,join_ms95,summed_ms50,summed_ms95,summed_over
+center,10800,0.012,28.733,155.655,4404
+fixed,10800,0.0121,28.673,152.409,4364

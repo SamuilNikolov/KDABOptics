@@ -1,0 +1,5 @@
+mode,actor,phase,coat,role,linked,wide_deg95,mean_ray_deg95
+center,all,all,all,target,7602,0.031404,0.025774
+center,all,all,all,secondary,46,0.033638,0.053415
+fixed,all,all,all,target,8153,0.022273,0.01936
+fixed,all,all,all,secondary,166,0.023332,0.020443
