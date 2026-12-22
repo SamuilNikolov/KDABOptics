@@ -37,6 +37,23 @@ The current detail reader accepts rectilinear views up to 22°. The default type
 
 Apple exposes [per-frame intrinsics on supported configurations](https://developer.apple.com/documentation/avfoundation/avcaptureconnection/iscameraintrinsicmatrixdeliverysupported) and a [heading uncertainty](https://developer.apple.com/documentation/corelocation/clheading/headingaccuracy). Android [Camera2 capture metadata](https://developer.android.com/reference/android/hardware/camera2/CaptureResult#SENSOR_TIMESTAMP) describes exposure timing and the clock source. Check what the selected phone and recorder actually preserve. A stock video file alone may be sufficient for visual trials.
 
+### How much does a camera survey matter?
+
+In the [simulated calibration check](metrics/field_sensitivity_811.csv), assuming the camera was 3 m higher than the actual virtual mount pushed 557 of 2,114 measured bearings above the current experimental 0.16° comparison threshold. A 3 m underestimate pushed 552 above it. An accurately registered camera had zero such samples. This happened with unchanged aircraft trajectories and visual detections. Measure lens height relative to the surveyed reference, include the mount offset and reconcile the vertical datum before interpreting discrepancies.
+
+Run `python -m airwatch.field_sensitivity Field811` on the saved SustainHD811 and SustainLand811 results. This offline calculation uses the four stock-paint Full HD Diamond passes in simulated heavy rain. It reads saved optical rays and checks each unperturbed angular error against the independent trajectory. The reference never changes the detections or labels. The first and last three exposures of each clip are excluded from every case to support both directions of time shift. Of 2,136 interior exposures, 22 missed localization and 114 of the remaining 2,114 had a bearing with no published type.
+
+| Assumed change, one at a time | Range of p95 angular error across passes | Samples above 0.16° |
+|---|---:|---:|
+| None | 0.0135–0.0326° | 0 |
+| Reference position 100 ms later | 0.0357–0.0935° | 0 |
+| Camera yaw 0.1° clockwise | 0.1091–0.1311° | 0 |
+| Camera 3 m north | 0.1299–0.1762° | 88 |
+| Camera 1 m higher | 0.0559–0.0799° | 0 |
+| Camera 3 m higher | 0.1626–0.2196° | 557 |
+
+The time experiment interpolates the simulated ENU trajectory between adjacent observations. The direction and speed of each pass affect the result. A small clock bias can even partially cancel an existing bearing error. Use an independent timing reference in the field. These are single-frame exceedances on correlated trajectories. Operational false-alarm rates would require testing association, consecutive measurements and independent real flights. No phone accuracy was measured.
+
 ## 3 · Replay with the correct timebase
 
 The local reader supports a file with one measured time per decoded frame in display order. A separate capture or conversion tool must supply this CSV. No phone application is included. Use a single clock in seconds for exposures and the later reports. The following times are illustrative.
