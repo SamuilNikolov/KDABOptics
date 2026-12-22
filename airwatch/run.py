@@ -21,7 +21,7 @@ from .recordings import Recording, read, prefetch_one
 from .wide import Ring
 from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES,motion_option
-from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin
+from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin,check_frame
 from .release import POLICIES,ReleaseGuard
 
 
@@ -31,10 +31,14 @@ class Analyzer:
                  segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
                  recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
                  startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False,
-                 motion_scale=None,half_detail=False,anchor_mode=None,outline_sampling=None,release_policy=None):
+                 motion_scale=None,half_detail=False,anchor_mode=None,outline_sampling=None,release_policy=None,
+                 frame_margin=None):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
+        if frame_margin is not None and (self.ring or not 0<=frame_margin<=.5):
+            raise ValueError('frame margin requires one detail aperture and a value in [0, 0.5]')
+        self.frame_margin = frame_margin
         if sweep=='slow_search' and (self.ring or method!='silhouette'):
             raise ValueError('slow_search needs a single silhouette detail camera')
         self.short_outline = sweep=='slow_search'
@@ -164,6 +168,9 @@ class Analyzer:
             self.refiner.identify(next(iter(images.values())),t,results)
         if self.release:
             self.release.step(results,t)
+        if self.frame_margin is not None:
+            for o in results:
+                check_frame(o,self.lens.w,self.lens.h,self.frame_margin)
         return results
 
 
@@ -358,6 +365,7 @@ def run(args,out):
                                   retain=getattr(args,'retain',False),
                                   sustain=getattr(args,'sustain',False),
                                   release_policy=getattr(args,'release_policy',None),
+                                  frame_margin=getattr(args,'frame_margin',None),
                                   motion_scale=getattr(args,'motion_scale',None),
                                     anchor_mode=getattr(args,'anchor_mode',None),
                                     outline_sampling=getattr(args,'outline_sampling',None),
@@ -424,6 +432,7 @@ def main():
     p.add_argument('--clutter-check',action='store_true',help='require coherent movement and no strong overlap')
     p.add_argument('--startup-margin',action='store_true',help='require more evidence for the first 1.5 seconds')
     p.add_argument('--release-policy',choices=tuple(POLICIES),help='filter weak early labels after tracking')
+    p.add_argument('--frame-margin',type=float,help='withhold type and pose near an edge, in box widths and heights')
     p.add_argument('--retain',action='store_true',help='allow weaker current margins for recently confirmed tracks')
     p.add_argument('--sustain',action='store_true',help='also test sustained margins after three seconds')
     motion_option(p)
@@ -449,6 +458,8 @@ def main():
     args = p.parse_args()
     if args.grouped and args.ring:
         p.error('--grouped requires single-camera detail analysis')
+    if args.frame_margin is not None and (args.ring or not 0<=args.frame_margin<=.5):
+        p.error('--frame-margin needs one detail camera and a value from 0 to 0.5')
     if (args.decoder_threads is not None or args.prefetch) and not args.recording:
         p.error('--decoder-threads and --prefetch are only for --recording')
     if (args.anchor_mode or args.outline_sampling) and (args.sweep!='rank' or not args.normalize):

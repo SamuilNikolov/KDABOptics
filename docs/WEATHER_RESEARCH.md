@@ -1018,6 +1018,28 @@ The [full long-history replay](metrics/fleet_slow_summary_811.csv) localized 3,2
 
 The [per-aircraft data](metrics/fleet_slow_models_811.csv) show that 2,409 of those secondary correct calls were C172P, 526 were DA42 and just 15 were DA62. The [width breakdown](metrics/fleet_slow_widths_811.csv) uses the same geometric denominator as the earlier test. Keep long history experimental while investigating the primary losses and partial views.
 
+The [paired comparison](metrics/slow_delta_summary_811.csv) finds 400 newly correct primary calls and 817 lost. All 817 losses were withheld types on localized aircraft. On 10,609 shared primary localizations the 95th percentile angular error rose from 0.023192° to 0.030204°. The [paint comparison](metrics/slow_delta_paint_811.csv) finds 1,128 timestamps correct across all five recordings of a trajectory, down from 1,372. The largest primary loss was the DA62 landing at 326 fewer correct calls. Secondary targets gained 2,450 correct calls and lost none, although 5,019 projected secondary instances went unlocalized in both methods. See the [clip transitions](metrics/slow_delta_clips_811.csv) and [unassigned calls](metrics/slow_delta_unmatched_811.csv).
+
+#### Withholding labels at the sensor boundary
+
+The optional single-camera `--frame-margin 0.1` requires space on both sides of the predicted box equal to 10% of its width, with the equivalent check vertically against its height. The check runs after track processing and leaves the bearing and diagnostic candidate available. It suppresses the reported type, pose and scale-dependent measurements. It uses only sensor dimensions and image detections. A zero margin still requires the entire predicted box inside the frame. Omitting the flag disables the check.
+
+```powershell
+python -m airwatch.frame_study FrameSlow811 SlowHD811
+python -m airwatch.frame_study FrameSustain811 SustainHD811 SustainLand811
+```
+
+| Margin | Correct primary | Correct secondary | Calls on partial views | Unexplained calls |
+|---|---:|---:|---:|---:|
+| Off | 8,841 | 2,950 | 740 | 17 |
+| 0 | 8,841 | 2,950 | 385 | 17 |
+| 0.10 | 8,841 | 2,949 | 22 | 17 |
+| 0.25 | 8,841 | 2,941 | 1 | 17 |
+
+These are [long-history development results](metrics/frame_slow_summary_811.csv) with [per-clip counts](metrics/frame_slow_clips_811.csv). The [ordinary sustained replay](metrics/frame_sustain_summary_811.csv) retained all 9,258 correct primary and 500 correct secondary calls at every margin, with [one unexplained call](metrics/frame_sustain_clips_811.csv). An undersized detection can pass this check. For example, in frames 153, 157 and 159 of the blue DA42 landing a DA62 detection spanned roughly 92–104 pixels against a 236-pixel projected span. The estimated center missed the association gate. Withholding labels near a boundary left these unexplained calls intact. Keep the option experimental.
+
+An independent CLI run with `--sweep slow --frame-margin 0.1 --limit 360` on the stock DA42 landing matched the offline filter on all 514 observations for track ID, type, retention flags and availability of metric, attitude and size-based range. It suppressed 75 labels.
+
 #### Separating motion detection from silhouette classification
 
 The `--sweep slow_search` experiment uses the same long motion history as `slow` for detection and track recovery, then supplies the original short motion signal to the silhouette models. This isolates whether longer history helps to locate slow aircraft while changing the mask used to distinguish the two Diamonds. The two stages share the grayscale frame history. The second motion image is calculated once per frame with active detections.

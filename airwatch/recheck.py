@@ -18,6 +18,25 @@ def withhold(observation):
     # Candidate and score remain available as unconfirmed diagnostics.
 
 
+def frame_clearance(o,width,height):
+    """Minimum signed space from the estimated box to a sensor boundary, in box units."""
+    x,y = o['center_px']
+    w,h = o['width_px'],o['height_px']
+    if min(w,h,width,height)<=0 or not np.isfinite([x,y,w,h,width,height]).all():
+        raise ValueError('invalid sensor or detection geometry')
+    return min((x+.5)/w,(width-.5-x)/w,(y+.5)/h,(height-.5-y)/h)-.5
+
+
+def check_frame(o,width,height,margin):
+    if not 0<=margin<=.5:
+        raise ValueError('frame margin must be in [0, 0.5]')
+    if frame_clearance(o,width,height)<margin:
+        o['frame_limited'] = True
+        withhold(o)
+        o.pop('retained',None)
+        o.pop('sustained',None)
+
+
 def confirm(observation,counts,required):
     """Require repeated full-frame localizations before releasing a type or pose."""
     key = observation['track']
