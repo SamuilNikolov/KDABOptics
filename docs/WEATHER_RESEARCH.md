@@ -638,6 +638,17 @@ Both models learn from Dice and boundary-weighted binary cross entropy. The cont
 
 Feathered luminance replacement and scaled motion approximate a repaint. The projected mask can still supply boundary cues. Compare the two arms with the same frozen detector, outline classifier, secondary pair and policy on physical material renders and heavy rain. A comparison against Edge811 alone would confound the new training loss with the different augmentation.
 
+After training, use the following commands for the controlled replay.
+
+```powershell
+python -m airwatch.contour_replay Pair811
+python -m airwatch.contour_replay Pair811 --execute
+```
+
+The first command prints the plan. The second requires fresh output names and runs one job at a time. It checks the shared initial parameters, training batch digest, clip set and exported mask hashes. The detector is Robust811, the primary type classifier is TrafficMix811 and the secondary silhouette model is Standard811. The six-second history, startup checks, retention, sustained decision rule and primary polarity setting remain fixed. The experiment reverses execution order for departures. Measure any timing differences against background load.
+
+The local `Pair811Comparison` directory stores the training and model manifest, per-clip timings and scores, common exposure results across all five material finishes, and the weather and secondary comparisons. Both arms must reproduce the same detections, track geometry and clocks before comparing decisions. An increase in correct answers can hide a regression on a particular finish. Inspect both the all-finish counts and per-clip misses, wrong answers and abstentions. Keep the two reserved weather groups out of this comparison.
+
 ### Detector backend comparison
 
 Keep weights and the two silhouette classifiers fixed. Change the detail detector between ONNX Runtime CPU and OpenCV DNN. The paired report counts differences in delivered inputs. After the first such mismatch it excludes the rest of that clip from the comparison of identical delivery histories. A change of answer availability is distinct from switching the predicted type. The angular comparison is the absolute difference between the two errors relative to the reference ray. It does not measure the separation between the estimated rays.

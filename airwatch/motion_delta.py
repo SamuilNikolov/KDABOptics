@@ -61,28 +61,35 @@ def gather(folders,ratio):
     return signature,trials,paths,clips
 
 
-def report(base,other,ratio):
-    if not math.isfinite(ratio) or ratio<=0:
-        raise ValueError('invalid calibration')
-    b,source,x,before = gather(base,None)
-    v,variant,y,after = gather(other,ratio)
-    if b!=v:
-        raise ValueError('only motion normalization may change')
+def paired_results(left,right,metadata):
+    """Call only after checking the allowed difference in replay configurations."""
+    _,source,x,before = left
+    _,variant,y,after = right
     observations = defaultdict(int)
     detail = []
     for key in sorted(x):
         actor,phase,coat = key
         n = check_tracks(read(x[key]),read(y[key]))
         observations[actor,phase] += n
-        row = dict(actor=actor,phase=phase,coat=coat,motion_scale=ratio,observations=n)
+        row = dict(actor=actor,phase=phase,coat=coat,**metadata,observations=n)
         for side,data in [('base',before),('variant',after)]:
             row.update({side+'_'+k:value for k,value in data[key].items()})
         detail.append(row)
     totals = []
     for r in compare(source,variant):
         key = r['actor'],r['phase']
-        totals.append(dict(**r,motion_scale=ratio,observations=observations[key]))
+        totals.append(dict(**r,**metadata,observations=observations[key]))
     return totals,detail
+
+
+def report(base,other,ratio):
+    if not math.isfinite(ratio) or ratio<=0:
+        raise ValueError('invalid calibration')
+    left = gather(base,None)
+    right = gather(other,ratio)
+    if left[0]!=right[0]:
+        raise ValueError('only motion normalization may change')
+    return paired_results(left,right,dict(motion_scale=ratio))
 
 
 def main():
