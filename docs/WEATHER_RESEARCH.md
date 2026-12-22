@@ -67,6 +67,23 @@ Doubling Balanced’s width added 219 correct calls but also 68 errors. [By seed
 
 The [recurrence table](metrics/width_persistence_813.csv) counts each visible exposure once across all twelve runs. At least one run was wrong on 144 exposures. On 357 none reported a type. All twelve misidentified the DA62 as DA42 on landing frames 188–209, a continuous run of 22 frames. Median projected width there was 120 px and median nose-to-camera angle was 9.825°. This is a useful development failure to replay across the remaining seeds. The single flight cannot establish a general angular threshold.
 
+#### Eight width repeats
+
+Use `python -m airwatch.broad_audit BroadCheck818 811 812 813 814 815 816 817 818` and `python -m airwatch.landing_window ReleasePair811 LandingWindow818 811 812 813 814 815 816 817 818`. The [full comparison](metrics/width_totals_818.csv) includes 42,776 opportunities per recipe on the same 5,347 rain exposures. Every recipe missed 2,169 times.
+
+| Recipe | Correct | Wrong | Withheld | DA62 correct of 8,528 | DA62 wrong |
+|---|---:|---:|---:|---:|---:|
+| Balanced | 36,618 | 550 | 3,439 | 4,743 | 471 |
+| Broad | 37,400 | 585 | 2,622 | 4,961 | 533 |
+| Twin | 35,750 | 621 | 4,236 | 4,145 | 532 |
+| Wide | 36,955 | 601 | 3,051 | 4,683 | 570 |
+
+The wider model gained correct calls in seven of eight Balanced repeats and all eight Twin repeats. The [paired width effects](metrics/width_effects_818.csv) are measured in percentage points per exposure within each seed. The interaction subtracts the Balanced width effect from the Twin width effect. The latter was larger by 0.99 points on average. The Twin recipe changes the consistency penalty and Diamond weighting together.
+
+The additional repeats changed the DA62 result. Across eight seeds Broad gained 218 correct DA62 calls over Balanced, but added 62 errors. On the departure Broad reduced errors by 29. On the landing it added 91. On Diamond tail edits Broad changed fewer decisions overall (3,165 versus 3,531), yet returned more wrong types (638 versus 574). On body edits it switched type on 301 of 8,361 paired calls versus 323 of 8,141. The results do not establish livery independence.
+
+Across the [32 runs](metrics/width_persistence_818.csv), 276 distinct exposures received at least one wrong call and 297 never received a type. All 32 misidentified the same 22 DA62 landing frames as DA42. In [the five additional repeats](metrics/width_cohorts_818.csv) Standard also made 77 errors in 110 opportunities there and withheld the other 33. These are repeated trainings on one test scene. Changing width alone did not fix the failure. [Per-run CPU timings](metrics/width_timing_818.csv) include large workload-dependent stalls and should not be used to rank model speed.
+
 ## Fixed MicaPlex camera layouts
 
 The same command projects aircraft hull vertices at the 5,347 original times into proposed cameras. It first checks the original projected widths to 0.001 px. The [geometry table](metrics/fixed_views_817.csv) contains the fleet and Diamond subsets. The local output adds each aircraft separately. It compares three sensor widths, nine horizontal pinhole fields on 16∶9 sensors and a circular 180° equidistant fisheye on square sensors. Each mount is level, then tested independently at ±2° yaw, ±1° pitch and +5° roll. The 07R and 07L headings are 233.33° and 253.49° true. The middle view aims at 243.41°. The pair counts a complete outline once at the larger available image width.

@@ -5,6 +5,17 @@ from . import broad_audit as audit
 
 
 class BroadAuditTests(TestCase):
+    def test_width_interaction_pairs_seeds_before_aggregation(self):
+        data = [dict(family=f,seed=s,n=20,correct=n)
+                for f,ns in [('Balanced',[3,7]),('Broad',[5,6]),('Twin',[2,4]),('Wide',[4,9])]
+                for s,n in enumerate(ns,1)]
+        lo,hi,cross = audit.width_effects(data[::-1],[1,2],'correct')
+        self.assertEqual((lo['mean_pp'],hi['mean_pp'],cross['mean_pp']),(2.5,17.5,15))
+        self.assertEqual((cross['increased'],cross['tied'],cross['decreased']),(1,1,0))
+        for bad in (data[:-1],data+[data[0]],[dict(data[0],n=19),*data[1:]]):
+            with self.assertRaises(ValueError):
+                audit.width_effects(bad,[1,2],'correct')
+
     def test_totals_reconcile_repeated_and_unique_exposures(self):
         row = dict(actor='DA62',phase='landing',n=2,correct=1,wrong=1,missed=0,abstained=0,seed=811)
         rain = [dict(row,family=f) for f in (*audit.CONTROLS,'Broad')]

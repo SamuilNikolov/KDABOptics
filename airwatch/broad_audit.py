@@ -1,9 +1,11 @@
 """Paired width experiment on the ten development films and their Diamond repaint probes."""
 import argparse
+from statistics import mean,median
 import numpy as np
 
 from .broad_trial import inputs,plan,receipt
 from .paint_stability import PROBES,aggregate,load_paint,read_probes
+from .recipe_repeat import paired as paired_rates
 from .recordings import read
 from .score import table
 from .seed_stability import OUTCOMES,SUBSETS,completed,read_clips
@@ -137,6 +139,38 @@ def totals(report,seeds):
                 raise ValueError('exposure and training counts disagree')
 
 
+def width_effects(samples,seeds,metric):
+    """Measure the two width changes separately, then their difference within seed."""
+    index = {(r['family'],r['seed']):(r[metric],r['n']) for r in samples}
+    if (len(index)!=len(samples) or len(set(seeds))!=len(seeds)
+            or set(index)!={(f,s) for f in (*CONTROLS,'Broad') for s in seeds}
+            or len({r['n'] for r in samples})!=1):
+        raise ValueError('expected matched width experiments')
+    shifts = []
+    effects = []
+    for base,wide in (('Balanced','Broad'),('Twin','Wide')):
+        a,b = [{s:index[f,s] for s in seeds} for f in (base,wide)]
+        effects.append(dict(contrast=wide+'-'+base,**paired_rates(a,b)))
+        shifts.append([b[s][0]-a[s][0] for s in seeds])
+    n = samples[0]['n']
+    diff = [100*(high-low)/n for low,high in zip(*shifts,strict=True)]
+    effects.append(dict(contrast='interaction',mean_pp=round(mean(diff),4),median_pp=round(median(diff),4),
+                        min_pp=round(min(diff),4),max_pp=round(max(diff),4),
+                        increased=sum(x>0 for x in diff),tied=diff.count(0),decreased=sum(x<0 for x in diff)))
+    return effects
+
+
+def effects(report,seeds):
+    for actor,phase in SUBSETS:
+        for area in ('rain',*PROBES):
+            data = [r for r in report['rain' if area=='rain' else 'paint']
+                    if (r['actor'],r['phase'],r.get('area','rain'))==(actor,phase,area)]
+            for metric in OUTCOMES+(() if area=='rain' else ('changed','switches')):
+                for change in width_effects(data,seeds,metric):
+                    yield dict(actor=actor,phase=phase,area=area,metric=metric,
+                               seeds=' '.join(map(str,seeds)),**change)
+
+
 def study(seeds):
     if not seeds or len(set(seeds))!=len(seeds):
         raise ValueError('use distinct completed seeds')
@@ -178,6 +212,8 @@ def study(seeds):
             report['persistence'].append(dict(actor=actor,phase=phase,seeds=' '.join(map(str,seeds)),**row))
         offset+=len(idx)
     report['totals'] = list(totals(report,seeds))
+    if len(seeds)>1:
+        report['effects'] = list(effects(report,seeds))
     return report
 
 

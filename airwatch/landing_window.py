@@ -110,6 +110,35 @@ def study(folder,seeds):
     return rows
 
 
+def cohorts(rows,seeds):
+    """Separate the seeds that revealed the failure from later retrainings on the same film."""
+    if len(set(seeds))!=len(seeds) or not seeds:
+        raise ValueError('expected distinct training seeds')
+    families = (*FAMILIES,'Broad')
+    index = {}
+    for r in rows:
+        if r['method'] in ('rank','guarded'):
+            continue
+        key = r['method'],r['seed'],r['window']
+        if (key in index or key[0] not in families or key[1] not in seeds or key[2] not in WINDOWS
+                or r['n']!=len(WINDOWS[key[2]]) or sum(r[k] for k in OUTCOMES)!=r['n']
+                or not 0<=r['called_DA42']<=r['wrong']):
+            raise ValueError('invalid landing comparison')
+        index[key] = r
+    if len(index)!=len(families)*len(seeds)*len(WINDOWS):
+        raise ValueError('incomplete landing comparison')
+    for label,subset in [('initial',[s for s in seeds if s in (811,812,813)]),
+                         ('additional',[s for s in seeds if s not in (811,812,813)])]:
+        if not subset:
+            continue
+        for family in families:
+            for window in WINDOWS:
+                batch = [index[family,s,window] for s in subset]
+                yield dict(group=label,seeds=' '.join(map(str,subset)),method=family,window=window,
+                           all_DA42_runs=sum(r['called_DA42']==r['n'] for r in batch),
+                           **{k:sum(r[k] for r in batch) for k in ('n',*OUTCOMES,'called_DA42')})
+
+
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('source')
@@ -120,8 +149,10 @@ if __name__=='__main__':
     if not a.source.isidentifier() or not a.name.isidentifier() or dest.exists():
         p.error('provide a local comparison and new output name')
     rows = study(ROOT/a.source,a.seeds)
+    grouped = list(cohorts(rows,a.seeds))
     dest.mkdir()
     table(dest/'windows.csv',rows)
+    table(dest/'cohorts.csv',grouped)
     for r in rows:
         if r['window']=='failure':
             print(*(r[k] for k in ('method','seed','correct','wrong','missed','abstained','found_deg95')))

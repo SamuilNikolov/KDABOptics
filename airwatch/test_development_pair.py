@@ -7,11 +7,22 @@ from unittest.mock import patch
 import numpy as np
 
 from . import development_pair as pair
-from .landing_window import replay,summarize,history
+from .landing_window import replay,summarize,history,cohorts,FAMILIES
 from .score import table
 
 
 class DevelopmentPairTests(TestCase):
+    def test_cohorts_separate_failure_selection_from_repeats(self):
+        samples = {i:('wrong','DA42',.01) for i in range(166,232)}
+        rows = [r for name in (*FAMILIES,'Broad','guarded') for seed in (811,814,815)
+                for r in summarize(name,seed,samples)]
+        data = list(cohorts(rows,[811,814,815]))
+        first,second = [r for r in data if r['method']=='Broad' and r['window']=='failure']
+        self.assertEqual((first['n'],second['n'],second['all_DA42_runs']),(22,44,2))
+        for bad in [rows[1:],rows+[rows[0]],[dict(rows[0],called_DA42=23),*rows[1:]]]:
+            with self.assertRaises(ValueError):
+                list(cohorts(bad,[811,814,815]))
+
     def test_development_manifest_separate_from_reserve(self):
         with TemporaryDirectory() as temp:
             store = Path(temp)

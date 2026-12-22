@@ -1,0 +1,43 @@
+group,seeds,method,window,all_DA42_runs,n,correct,wrong,missed,abstained,called_DA42
+initial,811 812 813,Detect,before,0,66,8,17,0,41,17
+initial,811 812 813,Detect,failure,0,66,0,0,0,66,0
+initial,811 812 813,Detect,after,0,66,15,0,3,48,0
+initial,811 812 813,Standard,before,2,66,0,47,0,19,47
+initial,811 812 813,Standard,failure,2,66,0,61,0,5,61
+initial,811 812 813,Standard,after,0,66,0,42,3,21,42
+initial,811 812 813,Balanced,before,1,66,0,51,0,15,51
+initial,811 812 813,Balanced,failure,3,66,0,66,0,0,66
+initial,811 812 813,Balanced,after,0,66,0,13,3,50,13
+initial,811 812 813,Twin,before,2,66,0,44,0,22,44
+initial,811 812 813,Twin,failure,3,66,0,66,0,0,66
+initial,811 812 813,Twin,after,0,66,0,26,3,37,26
+initial,811 812 813,Unpaired,before,3,66,0,66,0,0,66
+initial,811 812 813,Unpaired,failure,3,66,0,66,0,0,66
+initial,811 812 813,Unpaired,after,0,66,0,53,3,10,53
+initial,811 812 813,Wide,before,3,66,0,66,0,0,66
+initial,811 812 813,Wide,failure,3,66,0,66,0,0,66
+initial,811 812 813,Wide,after,0,66,0,28,3,35,28
+initial,811 812 813,Broad,before,3,66,0,66,0,0,66
+initial,811 812 813,Broad,failure,3,66,0,66,0,0,66
+initial,811 812 813,Broad,after,0,66,0,29,3,34,29
+additional,814 815 816 817 818,Detect,before,0,110,16,0,0,94,0
+additional,814 815 816 817 818,Detect,failure,0,110,4,0,0,106,0
+additional,814 815 816 817 818,Detect,after,0,110,45,0,5,60,0
+additional,814 815 816 817 818,Standard,before,3,110,0,66,0,44,66
+additional,814 815 816 817 818,Standard,failure,3,110,0,77,0,33,77
+additional,814 815 816 817 818,Standard,after,0,110,4,63,5,38,63
+additional,814 815 816 817 818,Balanced,before,3,110,0,77,0,33,77
+additional,814 815 816 817 818,Balanced,failure,5,110,0,110,0,0,110
+additional,814 815 816 817 818,Balanced,after,0,110,1,45,5,59,45
+additional,814 815 816 817 818,Twin,before,4,110,0,96,0,14,96
+additional,814 815 816 817 818,Twin,failure,5,110,0,110,0,0,110
+additional,814 815 816 817 818,Twin,after,0,110,0,53,5,52,53
+additional,814 815 816 817 818,Unpaired,before,3,110,0,85,0,25,85
+additional,814 815 816 817 818,Unpaired,failure,4,110,0,108,0,2,108
+additional,814 815 816 817 818,Unpaired,after,0,110,1,53,5,51,53
+additional,814 815 816 817 818,Wide,before,3,110,0,103,0,7,103
+additional,814 815 816 817 818,Wide,failure,5,110,0,110,0,0,110
+additional,814 815 816 817 818,Wide,after,0,110,0,62,5,43,62
+additional,814 815 816 817 818,Broad,before,3,110,0,102,0,8,102
+additional,814 815 816 817 818,Broad,failure,5,110,0,110,0,0,110
+additional,814 815 816 817 818,Broad,after,0,110,2,57,5,46,57
