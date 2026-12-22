@@ -13,14 +13,19 @@ from .traffic_views import eligible
 from .weather_data import MODES,ROOT,TRAIN
 
 
+def recipe_hash():
+    recipe = sha256(str((MODELS,cv2.__version__,np.__version__)).encode())
+    for script in ('traffic_cache','traffic_views','images','masks','recordings'):
+        recipe.update(Path(__file__).with_name(script+'.py').read_bytes())
+    return recipe
+
+
 def _sources(groups):
     groups = tuple(groups)
     if not groups or not set(groups)<=set(TRAIN) or len(set(groups))!=len(groups):
         raise ValueError('use unique training groups only')
     runs = {g+'_'+m for g in groups for m in MODES}
-    recipe = sha256(str((MODELS,cv2.__version__,np.__version__)).encode())
-    for script in ('traffic_cache','traffic_views','images','masks','recordings'):
-        recipe.update(Path(__file__).with_name(script+'.py').read_bytes())
+    recipe = recipe_hash()
     for rec,primary,candidates in eligible(groups):
         run = rec.path.parent.name
         if run not in runs or primary not in MODELS or set(candidates)!=set(MODELS)-{primary}:
@@ -41,7 +46,7 @@ def _sources(groups):
             key.update(valid.tobytes())
             for field in ('state','center','size','aspect'):
                 key.update(gt[field][valid].tobytes())
-        dest = ROOT/'traffic'/run/(rec.path.name+'.npz')
+        dest = ROOT/'traffic'/recipe.hexdigest()/run/(rec.path.name+'.npz')
         yield rec,candidates,source,key.hexdigest(),dest
 
 
@@ -151,6 +156,28 @@ def fingerprint(groups=TRAIN):
     for _,signature,_ in _checked(groups):
         digest.update(signature.encode())
     return digest.hexdigest()
+
+
+def verify_legacy_crops(expected,groups=TRAIN):
+    """Recompute the original manifest fingerprint using freshly validated arrays."""
+    digest = sha256()
+    for source,_,data in _checked(groups):
+        old = ROOT/'traffic'/(source+'.npz')
+        with np.load(old,allow_pickle=False) as prior:
+            if prior['source'].item()!=source:
+                raise ValueError('legacy recording mismatch')
+            proof = sha256(prior['key'].item().encode())
+            for field in ('raw','mask','y','t','frame','aspect'):
+                values = np.ascontiguousarray(data[field])
+                orig = prior[field]
+                if orig.dtype!=values.dtype or not np.array_equal(orig,values):
+                    raise ValueError('legacy crop differs from fresh extraction')
+                proof.update(values)
+            if proof.hexdigest()!=prior['signature'].item():
+                raise ValueError('invalid legacy signature')
+            digest.update(proof.hexdigest().encode())
+    if digest.hexdigest()!=expected:
+        raise ValueError('legacy manifest differs from control')
 
 
 if __name__=='__main__':

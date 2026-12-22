@@ -24,7 +24,8 @@ class TrafficCacheTests(unittest.TestCase):
         (folder.parent/'request.json').write_bytes(b'{}')
         for name in ('trial.json','film.json','timestamps.csv','Live.mp4'):
             (folder/name).write_bytes(name.encode())
-        self.dest = root/'traffic'/run/'one.npz'
+        self.dest = root/'traffic'/cache.recipe_hash().hexdigest()/run/'one.npz'
+        self.old = root/'traffic'/run/'one.npz'
         times = np.repeat([0.,.1,.2,.2,.3,.4,.95,1.15],2)
         self.pixels = np.arange(112*192,dtype='u1').reshape(112,192)
         def frames(step):
@@ -110,6 +111,21 @@ class TrafficCacheTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'invalid secondary'):
             cache.prepare(self.groups)
         self.assertFalse(self.dest.exists())
+
+    def test_legacy_compatibility_requires_identical_features(self):
+        cache.prepare(self.groups)
+        self.old.parent.mkdir(parents=True,exist_ok=True)
+        self.old.write_bytes(self.dest.read_bytes())
+        key = cache.fingerprint(self.groups)
+        cache.verify_legacy_crops(key,self.groups)
+        with self.assertRaisesRegex(ValueError,'manifest'):
+            cache.verify_legacy_crops('unrelated',self.groups)
+        with np.load(self.old,allow_pickle=False) as f:
+            changed = dict(f)
+        changed['raw'][0,0,0,0] ^= 1
+        np.savez(self.old,**changed)
+        with self.assertRaisesRegex(ValueError,'legacy crop differs'):
+            cache.verify_legacy_crops(key,self.groups)
 
 
 if __name__=='__main__':

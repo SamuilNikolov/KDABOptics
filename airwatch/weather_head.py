@@ -14,9 +14,9 @@ from .weather_train import augment_planes
 from .shape_train import train
 
 
-def cache(path,data,segment,seed,plain=False):
+def cache(path,data,segment,seed,plain=False,*,polarity=False):
     rng = np.random.default_rng(seed)
-    masker = Shape(segment,classifier=None)
+    masker = Shape(segment,classifier=None,crop_mode='polarity' if polarity else 'native')
     groups = []
     for n,raw in enumerate(data['raw']):
         mask = data['mask'][n]

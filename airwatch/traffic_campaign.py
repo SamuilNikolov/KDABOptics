@@ -10,7 +10,7 @@ from .weather_campaign import lock,now
 from .weather_data import ROOT
 
 
-def stages(seed,tag,rate):
+def stages(seed,tag,rate,polarity=False):
     suffix = str(seed)
     head = 'Traffic'+tag
     run = 'TrafficReplay'+tag
@@ -23,10 +23,17 @@ def stages(seed,tag,rate):
             '--history','6','--recheck','--clutter-check','--sweep','rank','--crop-mode','polarity','--backend','cpu']
     groups = ['--groups','WX_Heavy','M4','M6']
     yield ['traffic_cache']
-    yield ['traffic_head',head,'Balanced'+suffix,'Edge'+suffix,'--fraction',str(rate)]
+    options = ['--polarity-control','TrafficMix'+suffix] if polarity else []
+    yield ['traffic_head',head,'Balanced'+suffix,'Edge'+suffix,'--fraction',str(rate),*options]
+    if polarity:
+        settings = ['--stepped','--hz','30','--skew-ms','2','--reference-gates','--save',*nets]
+        yield ['material_cadence','HD'+tag,'--edge','1920','--phases','departure',*settings]
+        yield ['material_cadence','Paint'+tag,*settings]
+        yield ['material_report','PaintDelta'+tag,'TrafficStep'+suffix,'Paint'+tag,'--direct']
     yield ['score','--name','weather/'+run,'--stride','1','--save',*nets,*groups]
     yield ['track_audit','--name','weather/'+run]
-    yield ['replay_delta','TrafficDelta'+tag,'MovingSix'+suffix,run,*groups]
+    baseline = ('TrafficReplayMix' if polarity else 'MovingSix')+suffix
+    yield ['replay_delta','TrafficDelta'+tag,baseline,run,*groups]
 
 
 def main():
@@ -34,6 +41,7 @@ def main():
     p.add_argument('tag')
     p.add_argument('--seed',type=int,default=811)
     p.add_argument('--fraction',type=float,default=.25)
+    p.add_argument('--polarity',action='store_true',help='match mask preprocessing to the polarity replay')
     p.add_argument('--until',type=datetime.fromisoformat,required=True)
     a = p.parse_args()
     if (not a.tag.isalnum() or not 0<a.fraction<=.5 or a.until.tzinfo is None
@@ -41,11 +49,16 @@ def main():
         p.error('use an alphanumeric tag, valid fraction and a deadline within 24 h')
     env = dict(os.environ,OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
     with lock('traffic_campaign.lock'):
-        if not (ROOT/('MovingSix'+str(a.seed))/'tracks.csv').exists():
-            raise ValueError('score and audit the matching primary-only baseline first')
+        baseline = ('TrafficReplayMix' if a.polarity else 'MovingSix')+str(a.seed)
+        if not (ROOT/baseline/'tracks.csv').exists():
+            raise ValueError('score and audit the matching baseline first')
+        if a.polarity:
+            for prefix in ('HD','Paint','PaintDelta','TrafficReplay'):
+                if (ROOT/(prefix+a.tag)).exists():
+                    raise FileExistsError('choose an unused experiment tag')
         if (ROOT/('TrafficDelta'+a.tag)).exists():
             raise FileExistsError('comparison already exists')
-        for stage in stages(a.seed,a.tag,a.fraction):
+        for stage in stages(a.seed,a.tag,a.fraction,a.polarity):
             if now()>=a.until:
                 print(now(),'time reached before',stage[0],flush=True)
                 return
