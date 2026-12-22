@@ -134,6 +134,7 @@ def group(actor,phase,net,opts):
                                  dump=dump,normalize=opts.normalize,reference_gates=opts.reference_gates,
                                  reference_sweep=opts.reference_sweep,startup_margin=opts.startup_margin,retain=opts.retain,
                                  sustain=opts.sustain,motion_scale=opts.motion_scale,
+                                 anchor_mode=opts.anchor_mode,outline_sampling=opts.outline_sampling,
                                  sweep=opts.sweep,crop_mode=opts.crop_mode,exposures=selection,
                                  pair=opts.pair,history_s=opts.history,recheck=opts.recheck,
                                  confirmations=opts.confirmations,clutter_check=opts.clutter_check)
@@ -171,6 +172,8 @@ def main():
     p.add_argument('--stepped',action='store_true')
     p.add_argument('--edge',type=int,choices=(1280,1536,1920),default=1280)
     p.add_argument('--normalize',action='store_true',help='score using the 1280-wide recognition path')
+    p.add_argument('--anchor-mode',choices=('control','native'))
+    p.add_argument('--outline-sampling',choices=('point','grid'))
     p.add_argument('--reference-gates',action='store_true',help='measure minimum type width and motion in 1280-wide pixels')
     p.add_argument('--reference-sweep',action='store_true',help='rank peaks at 1280 and classify native crops')
     p.add_argument('--save',action='store_true',help='save every visual track for offline video review')
@@ -196,6 +199,10 @@ def main():
     p.add_argument('--crop-mode',choices=CROP_MODES,default='native')
     p.add_argument('--backend',choices=['cpu','opencv','coreml'],default='cpu')
     a = p.parse_args()
+    if (a.anchor_mode or a.outline_sampling) and (a.edge<=1280 or not a.normalize or a.sweep!='rank'):
+        p.error('native sensor crops require a larger sensor and --normalize --sweep rank')
+    if a.outline_sampling and not a.pair:
+        p.error('sensor outline sampling requires a paired model')
     if a.reference_sweep and (a.normalize or a.sweep!='rank'):
         p.error('reference sweep requires rank mode without normalization')
     if not 1<=a.hz<=60 or not 0<a.skew_ms<500/a.hz:
@@ -215,8 +222,9 @@ def main():
     net = Network(a.weights,backend=a.backend)
     settings = {k:dict(file=v.name,sha256=sha256(v.read_bytes()).hexdigest()) if isinstance(v,Path)
                 else v for k,v in vars(a).items()}
-    if a.motion_scale is None:
-        settings.pop('motion_scale')
+    for key in ('motion_scale','anchor_mode','outline_sampling'):
+        if settings[key] is None:
+            settings.pop(key)
     if a.pair:
         settings['pair'] = [dict(file=v.name,sha256=sha256(v.read_bytes()).hexdigest()) for v in a.pair]
     folder.mkdir(parents=True,exist_ok=False)

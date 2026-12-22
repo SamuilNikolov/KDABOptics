@@ -17,7 +17,7 @@ from .compare import Compare, Reports
 from .infer import DetailDetector, Tracker, Network, refine_anchors
 from .images import SWEEPS
 from .geometry import describe
-from .recordings import Recording, read
+from .recordings import Recording, read, prefetch_one
 from .wide import Ring
 from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES,motion_option
@@ -307,6 +307,8 @@ def run(args,out):
     cv2.setNumThreads(2)
     if args.recording:
         frames = saved(args.recording,getattr(args,'decoder_threads',None))
+        if getattr(args,'prefetch',False):
+            frames = prefetch_one(frames)
     elif args.source is not None:
         if not args.calibration:
             raise ValueError('--source needs --calibration')
@@ -388,6 +390,7 @@ def main():
     p.add_argument('--calibration',type=Path)
     p.add_argument('--decoder-threads',type=int,choices=range(1,5),
                    help='bound the FFmpeg decoder pool for a saved --recording')
+    p.add_argument('--prefetch',action='store_true',help='decode one saved frame ahead during inference')
     clock_origin = p.add_mutually_exclusive_group()
     clock_origin.add_argument('--start',type=float,default=0.)
     clock_origin.add_argument('--exposures',type=Path,help='CSV frame,exposure_s in report seconds for --source video')
@@ -429,8 +432,8 @@ def main():
     p.add_argument('--delay',type=float,default=.25,help='Buffer UDP comparison by this many capture seconds')
     p.add_argument('--clock',choices=['scene','capture','poses'],default='scene')
     args = p.parse_args()
-    if args.decoder_threads is not None and not args.recording:
-        p.error('--decoder-threads is only for --recording')
+    if (args.decoder_threads is not None or args.prefetch) and not args.recording:
+        p.error('--decoder-threads and --prefetch are only for --recording')
     if (args.anchor_mode or args.outline_sampling) and (args.sweep!='rank' or not args.normalize):
         p.error('anchor and outline sampling need --normalize --sweep rank')
     if args.outline_sampling and not args.pair:

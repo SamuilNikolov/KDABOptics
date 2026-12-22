@@ -94,16 +94,7 @@ def arm_scores(rec,truth,observed,identity,bearing):
                 angle_deg95=round(float(np.nanpercentile(angles,95)),6))
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('name')
-    p.add_argument('--anchors',default='UHDAnchor811')
-    p.add_argument('--outlines',default='UHDOutline811')
-    args = p.parse_args()
-    out = ROOT/args.name
-    if not all(k.isidentifier() for k in vars(args).values()) or out.exists():
-        p.error('provide local experiment names and a new destination')
-    anchor,outline = ROOT/args.anchors,ROOT/args.outlines
+def validated_inputs(anchor,outline):
     sa,so = (read(f/'settings.json') for f in (anchor,outline))
     if sa['modes']!=ANCHORS or so['modes']!=OUTLINES or any(
             sa[k]!=so[k] for k in ('first','cap','actor','source','inputs','weights','backend')):
@@ -114,13 +105,33 @@ def main():
     hashes = {w.relative_to(ROOT).as_posix():sha256(w.read_bytes()).hexdigest() for w in weights}
     if hashes!=sa['weights'] or input_hashes(rec.path)!=sa['inputs'] or sa['backend']!='cpu':
         raise ValueError('different models, input data or backend')
-    cv2.setNumThreads(1)
-    net = Network(weights[0],backend='cpu')
-    engines = {k:Analyzer(rec.lenses,net,normalize=True,segment=weights[1],outline=weights[2],
+    return rec,sa,weights
+
+
+def analyzer(rec,net,weights,k):
+    if k not in ARMS:
+        raise ValueError('unknown arm')
+    return Analyzer(rec.lenses,net,normalize=True,segment=weights[1],outline=weights[2],
                           sweep='rank',crop_mode='polarity',history_s=6,pair=weights[3:],
                           recheck=True,clutter_check=True,reference_gates=True,startup_margin=True,
                           retain=True,anchor_mode='native' if k=='joint' else None,
-                          outline_sampling='grid' if k=='joint' else None) for k in ARMS}
+                          outline_sampling='grid' if k=='joint' else None)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('name')
+    p.add_argument('--anchors',default='UHDAnchor811')
+    p.add_argument('--outlines',default='UHDOutline811')
+    args = p.parse_args()
+    out = ROOT/args.name
+    if not all(k.isidentifier() for k in vars(args).values()) or out.exists():
+        p.error('provide local experiment names and a new destination')
+    anchor,outline = ROOT/args.anchors,ROOT/args.outlines
+    rec,sa,weights = validated_inputs(anchor,outline)
+    cv2.setNumThreads(1)
+    net = Network(weights[0],backend='cpu')
+    engines = {k:analyzer(rec,net,weights,k) for k in ARMS}
     observations,durations = replay(rec,engines)
     truth = evaluation_labels(rec)
     def subset(folder,mode):
@@ -132,7 +143,7 @@ def main():
         stats[arm] = arm_scores(rec,truth,observations[arm],types,rays)
     report = [dict(**row,**stats[row['arm']]) for row in timing(durations) if row['first']=='all']
     meta = dict(**vars(args),backend=net.providers,opencv=cv2.__version__,system=platform.system(),
-                inputs=sa['inputs'],weights=hashes,actor=sa['actor'],refinements=engines['joint'].refined_anchors)
+                inputs=sa['inputs'],weights=sa['weights'],actor=sa['actor'],refinements=engines['joint'].refined_anchors)
     out.mkdir(exist_ok=False)
     table(out/'frames.csv',durations)
     table(out/'timing.csv',list(timing(durations)))

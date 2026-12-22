@@ -952,6 +952,21 @@ Run `python -m airwatch.uhd_decode UHDDecode811` with a fresh output name. Befor
 
 The [raw totals](metrics/uhd_decode_811.csv) include opening and closing the recording. First reads took 133–166 ms. This was one fixed-order trial per setting on Windows during other compute. Two threads look sufficient for file decoding. Rendering, inference, tracking and display were excluded. A serial pipeline would still have to add vision time to each read.
 
+#### Reading one frame ahead during UHD inference
+
+Use `--decoder-threads 2 --prefetch` on the saved recording command to overlap decoding with vision. A single reader can work on one subsequent frame while the current frame goes through the tracker. Slow analysis blocks further reads. This option is disabled by default and restricted to file replay.
+
+Run `python -m airwatch.uhd_pipeline UHDPipeline811` once per fresh destination to reproduce the [four ordered trials](metrics/uhd_pipeline_811.csv). These use one OpenCV processing thread and two FFmpeg decoder threads throughout. Each trial starts with a fresh tracker and the joint native anchor and shape settings. The complete observation sequences hashed identically. Each scored 404 correct, zero wrong, 116 withheld and 20 missed on the 540 blue DA42 departure exposures. The angular error p95 stayed at 0.019967°.
+
+| Trial | Read ahead | Frames/s | Decision interval p95, ms | Read start to decision p95, ms | Intervals over 33.33 ms |
+|---|---|---:|---:|---:|---:|
+| 1 | Off | 17.49 | 67.85 | 67.85 | 540 |
+| 2 | On | 22.95 | 60.64 | 114.54 | 529 |
+| 3 | On | 24.04 | 52.03 | 99.88 | 521 |
+| 4 | Off | 16.65 | 71.50 | 71.49 | 535 |
+
+Across equal frame counts, read-ahead increased throughput by 38% but lengthened the time each image spent in the pipeline. The two stages competed for CPU time during concurrent training and evaluation. Even the fastest trial exceeded the 30 Hz interval on 521 of 540 frames. Prefer this option for faster offline review. The measurements include file open, first decision and shutdown in overall throughput, and exclude loading network weights, rendering, writing results, display and scoring. This experiment does not establish live camera performance.
+
 #### Timing without video encoding
 
 Use `python -m airwatch.transport_probe Transport811 --capture` to repeat the DA42 maneuver at all three sizes with a 30 Hz wall cap. Add `--edge 3840` for a single UHD check. This requires the matched Full HD control. These local trials still read and convert every delivered frame. They skip video composition and encoding. Only stills, metadata and timestamps are saved. No recognition runs on this stream.

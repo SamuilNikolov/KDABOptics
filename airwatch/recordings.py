@@ -1,5 +1,6 @@
 """Read the sensor area only. Labels are generated separately for scoring and offline training."""
 import csv
+from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 
@@ -17,6 +18,23 @@ SPAN = np.array([10.9728, 13.55, 14.60, 35.8, 35.8])
 
 def read(path):
     return json.loads(path.read_text(encoding="utf8"))
+
+
+def prefetch_one(frames):
+    """Overlap the next file read with the current step. Never skip or read two ahead."""
+    end = object()
+    try:
+        with ThreadPoolExecutor(max_workers=1,thread_name_prefix='video-reader') as pool:
+            pending = pool.submit(next,frames,end)
+            while (item := pending.result()) is not end:
+                pending = pool.submit(next,frames,end)
+                yield item
+                del item
+    finally:
+        # On a short replay, finish any outstanding read before closing its generator.
+        close = getattr(frames,'close',None)
+        if close is not None:
+            close()
 
 
 class Recording:
