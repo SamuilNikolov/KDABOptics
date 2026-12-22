@@ -1,0 +1,5 @@
+run,actor,phase,correct,wrong,missed,abstained,over_30hz_budget,timed_frames,found,found_deg50,found_deg95,paired,paired_deg50,paired_deg95,min_capture_fps,worst_infer_ms95
+TrafficStep811,DA42,departure,2107,0,90,503,119,2700,2610,0.01172,0.031944,2559,0.011723,0.031985,22.09,36.12
+TwinHDStep811,DA42,departure,2384,0,58,258,0,2700,2642,0.00889,0.024805,2559,0.008934,0.024844,28.836,18.89
+TwinHDNorm811,DA42,departure,2212,0,110,378,0,2700,2590,0.010232,0.029885,2559,0.010259,0.02995,28.836,14.92
+TwinHDRank811,DA42,departure,2253,0,104,343,0,2700,2596,0.010836,0.030564,2559,0.010856,0.030725,28.836,19.22

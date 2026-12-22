@@ -20,17 +20,21 @@ from .recordings import Recording, read
 from .wide import Ring
 from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES
-from .recheck import recover,Rechecked,confirm,ClutterCheck
+from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin
 
 
 class Analyzer:
     """One stationary calibration epoch. Only images, camera calibration and time enter."""
     def __init__(self, lenses, net=None, runway=None, method='silhouette',normalize=False,
                  segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
-                 recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False):
+                 recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
+                 startup_margin=False):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
+        if startup_margin and (self.ring or method!='silhouette'):
+            raise ValueError('startup margin requires a single silhouette detail camera')
+        self.startup = StartupMargin() if startup_margin else None
         self.recheck = recheck
         if clutter_check and (self.ring or method!='silhouette'):
             raise ValueError('clutter check requires a single silhouette detail lens')
@@ -94,6 +98,8 @@ class Analyzer:
         results = [o for o in obs if o is not None]
         if self.clutter:
             self.clutter.step(results,t)
+        if self.startup:
+            self.startup.step(results,t,(tr.ident for tr in self.tracker.tracks))
         if self.confirmations:
             self.hits = {tr.ident:self.hits.get(tr.ident,0) for tr in self.tracker.tracks}
             for o in results:
@@ -256,7 +262,10 @@ def run(args,out):
                                   args.segment,args.outline,args.sweep,args.crop_mode,args.history,
                                   pair=getattr(args,'pair',None),recheck=getattr(args,'recheck',False),
                                   confirmations=getattr(args,'confirmations',0),
-                                  clutter_check=getattr(args,'clutter_check',False))
+                                  clutter_check=getattr(args,'clutter_check',False),
+                                  startup_margin=getattr(args,'startup_margin',False),
+                                  reference_gates=getattr(args,'reference_gates',False),
+                                  reference_sweep=getattr(args,'reference_sweep',False))
                 compare = Compare(3.,1.6,.45) if engine.ring else Compare()
                 if epoch>1 and isinstance(feed,LocalReports):
                     feed.stamps.clear()
@@ -309,6 +318,9 @@ def main():
     p.add_argument('--recheck',action='store_true',help='search current pixels near unmatched detail tracks')
     p.add_argument('--confirmations',type=int,default=0,help='full-frame hits before accepting a silhouette type')
     p.add_argument('--clutter-check',action='store_true',help='require coherent movement and no strong overlap')
+    p.add_argument('--startup-margin',action='store_true',help='require more evidence for the first 1.5 seconds')
+    p.add_argument('--reference-gates',action='store_true',help='scale minimum type width and motion to the sensor')
+    p.add_argument('--reference-sweep',action='store_true',help='rank peaks at 1280 and classify native crops')
     p.add_argument('--normalize',action='store_true',help='Resample detail sweep to 1280 px width')
     p.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')
     p.add_argument('--backend',choices=['auto','cpu','opencv','coreml','cuda'],default='auto')

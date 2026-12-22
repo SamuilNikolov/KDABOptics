@@ -29,6 +29,27 @@ def confirm(observation,counts,required):
     return n
 
 
+def early_margin(scores,age,seconds=1.5):
+    """Require a wider gap between the best two outline scores on a new track."""
+    if age>=seconds:
+        return True
+    first,second = sorted(scores.values(),reverse=True)[:2]
+    return first-second>=.18+.32*(1-age/seconds)
+
+
+class StartupMargin:
+    def __init__(self):
+        self.starts = {}
+
+    def step(self,observations,t,active):
+        self.starts = {k:self.starts[k] for k in active if k in self.starts}
+        for o in observations:
+            age = t-self.starts.setdefault(o['track'],t)
+            o['startup_withheld'] = bool(o['visual_model'] and not early_margin(o['model_scores'],age))
+            if o['startup_withheld']:
+                withhold(o)
+
+
 def nested(o,others):
     """A small apparent target overlaps a much larger projected silhouette."""
     x,y = o['center_px']

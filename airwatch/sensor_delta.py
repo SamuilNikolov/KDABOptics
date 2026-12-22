@@ -21,6 +21,7 @@ def config(folder,actor,phase):
     if edge!=1280 and not signature.get('reference_gates',False):
         raise ValueError('use --reference-gates to preserve angular decision thresholds')
     signature.pop('reference_gates',None)
+    signature.setdefault('startup_margin',False)
     norm = p.get('normalize',False)
     sweep = signature.pop('reference_sweep',False)
     if sweep and (norm or p['sweep']!='rank'):
@@ -44,7 +45,7 @@ def validate_clock(scene,serials):
         raise ValueError('incomplete, held or irregular capture')
 
 
-def measure(rec,predictions,ticks,truth):
+def measure(rec,predictions,ticks,truth,*,matched_tracks=None):
     if len(predictions)!=540 or len(ticks)!=540 or not truth['visible'].all():
         raise ValueError('expected all 540 visible exposures')
     angles = np.full(540,np.nan)
@@ -68,6 +69,8 @@ def measure(rec,predictions,ticks,truth):
             angles[i] = np.degrees(np.arccos(np.clip(rays[i]@unit(ray),-1,1)))
         if str(found)!=r['found'] or label!=r['prediction']:
             raise ValueError('saved track and scored decision disagree')
+        if matched_tracks is not None:
+            matched_tracks.append(o['track'] if found else None)
         decisions.append((i,p['t'],label))
     return angles,decisions
 

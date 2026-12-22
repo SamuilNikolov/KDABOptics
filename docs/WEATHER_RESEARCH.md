@@ -335,6 +335,36 @@ python -m airwatch.sensor_campaign TwinHD --actor DA42 --until $until
 
 Each campaign compares the native detector, a 1280-wide resampled image and the optional `--reference-sweep` mode. The latter ranks peaks on the reduced motion residual, maps their centers back with the pixel-center offset and scales the initial search windows. Both detector passes and the silhouette classifier then sample native-resolution pixels. All modes share the same weights, trajectory and angular decision thresholds. The paired subset may shrink as modes are added.
 
+### Early decisions in heavy rain
+
+The [DA42](metrics/da42_modes_811.csv) and [DA62](metrics/da62_modes_811.csv) departure comparisons use 540 scene ticks per finish. Each table recomputes its paired bearing statistics over the intersection of all its modes. Use only the rows within a table for direct angle comparisons.
+
+* Full HD increased DA42 correct calls from 2107 to 2384 of 2700, with zero wrong calls in both modes. Blue accounted for 289 correct at Full HD versus 129 at 720p. The other 251 blue exposures still lacked a correct identification.
+* Full HD native processing produced more correct primary calls on each aircraft than either resizing the entire image or resizing just the motion residual. The residual-only mode reduced wrong DA62 calls from 47 to 37 at the cost of 28 correct calls.
+* All 47 native Full HD DA62 errors occurred in frames 14 through 51. The optional `--startup-margin` requires a gap of 0.50 between the strongest two visual scores on first observation. The requirement decreases linearly to the usual 0.18 by 1.5 seconds. A new track starts its own clock. Withheld observations keep the bearing and remove type-dependent pose estimates. A missing decision cannot turn into an identification.
+
+The [startup screen](metrics/startup_screen_811.csv) compares the existing policy, a fixed 1.5-second hold, the declining margin, and a shorter 0.75-second decline. The declining 1.5-second rule withheld all 47 wrong primary calls and 32 correct calls on the ten Full HD departures. The fixed delay lost 206 correct calls. Earlier 720p development clips lost 125 correct calls in exchange for five fewer wrong calls with the declining margin. The rule was selected after examining these errors. Reserve flights and real footage are needed to establish transfer.
+
+```powershell
+python -m airwatch.decision_age StartPolicy811 TrafficStep811 FullHDStep811 TwinHDStep811
+python -m airwatch.decision_age VerifyStart811 FullHDStep811 TwinHDStep811 --verify StartupHD811
+```
+
+For verification, first reproduce the native Full HD departures with both actors in one saved run named StartupHD811, adding `--startup-margin`. The verifier checks every observed track, including secondary aircraft, against the original timestamps, centers, widths, bearing rays and scores. It then checks the accepted labels and withholding behavior. Only the downstream evaluator uses the simulated aircraft positions to select primary tracks.
+
+The [direct Full HD replay](metrics/startup_hd_811.csv) matched the screened decisions on all 6033 track observations across 5400 frames. The primary aircraft received 4324 correct labels, zero wrong labels, 967 abstentions and 109 missed detections. One CPU processing time exceeded 33.33 ms. The largest individual clip p95 was 22.57 ms. Capture, decoding, display and report comparison are excluded. The lower deadline miss count than the baseline cannot be attributed to the rule because concurrent load varied.
+
+### Contrast treatment during training
+
+The replay applies the primary segmenter to the original contrast and its inverse before extracting the silhouette. The baseline training cache used only the original sign. The optional command below regenerates training silhouettes with the replay treatment while holding the seed, class order, replacement list, augmentation sequence and secondary classifier fixed. It schedules native Full HD departures, all 720p paint passes, and the development weather and transfer clips. Use a fresh tag and a deadline within 24 hours.
+
+```powershell
+$until = [DateTimeOffset]::UtcNow.AddHours(3).ToString('o')
+python -m airwatch.traffic_campaign Pol811 --polarity --until $until
+```
+
+Secondary crop caches are versioned by extraction code and library versions. When comparing to a legacy control, the loader checks every regenerated array against the original and recomputes its manifest fingerprint before training. The two model runs must also agree on which secondary aircraft replaced which training rows.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

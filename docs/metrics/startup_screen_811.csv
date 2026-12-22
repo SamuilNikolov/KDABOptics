@@ -1,0 +1,13 @@
+run,rule,visible,correct,wrong,missed,abstained,lost_correct,suppressed_wrong
+TrafficStep811,baseline,10800,8351,5,279,2165,0,0
+TrafficStep811,hold,10800,7759,0,279,2762,592,5
+TrafficStep811,ramp,10800,8226,0,279,2295,125,5
+TrafficStep811,ramp_short,10800,8311,4,279,2206,40,1
+FullHDStep811,baseline,2700,1972,47,51,630,0,0
+FullHDStep811,hold,2700,1934,0,51,715,38,47
+FullHDStep811,ramp,2700,1953,0,51,696,19,47
+FullHDStep811,ramp_short,2700,1960,37,51,652,12,10
+TwinHDStep811,baseline,2700,2384,0,58,258,0,0
+TwinHDStep811,hold,2700,2216,0,58,426,168,0
+TwinHDStep811,ramp,2700,2371,0,58,271,13,0
+TwinHDStep811,ramp_short,2700,2375,0,58,267,9,0
