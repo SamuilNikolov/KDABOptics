@@ -1,7 +1,8 @@
 """Regressions for common-support paint and confidence comparisons."""
 import unittest
 
-from .contour_sensitivity import COATS,MODELS,compare
+from .contour_sensitivity import COATS,MODELS,compare,matched_response
+from .sweep_sensitivity import persistence
 
 
 def fixture():
@@ -10,6 +11,33 @@ def fixture():
 
 
 class SensitivityTests(unittest.TestCase):
+    def test_different_search_shared_direct_support(self):
+        data = fixture()
+        data['Edge']['stock'][0].update(track=2,rechecked=True)
+        data['Edge']['blue'][1].update(track=None,twin_gap=None,outcome='missed')
+        data['Control']['repeat'][2]['rechecked'] = True
+        with self.assertRaises(ValueError):
+            list(matched_response(data,MODELS,MODELS[1:]))
+        data['Contour']['repeat'][2]['rechecked'] = True
+        for row in matched_response(data,MODELS,MODELS[1:]):
+            self.assertEqual((row['common_n'],row['direct_n']),(3,1))
+
+    def test_leader_runs(self):
+        obs = [dict(frame=i,tick=i/30,track=2,candidate='DA42',prediction='',twin_gap=.05)
+               for i in range(101)]
+        obs[90]['prediction'] = 'DA42'
+        obs[91].update(candidate='DA62',twin_gap=-.03)
+        obs[92].update(track=3)
+        obs[93].update(track=None,candidate=None,twin_gap=None)
+        obs[94].update(candidate=None,twin_gap=None)
+        r = persistence('DA42',obs)
+        self.assertEqual((r['right_longest'],r['right_published'],r['right_withheld_90plus']),(91,1,1))
+        self.assertEqual((r['switches'],r['missed'],r['no_candidate'],r['wrong_longest']),(1,1,1,1))
+        self.assertEqual((r['right'],r['wrong']),(98,1))
+        obs[99]['frame'] = 98
+        with self.assertRaises(ValueError):
+            persistence('DA42',obs)
+
     def test_distinct_denominators(self):
         data = fixture()
         data['Contour']['white'][0].update(twin_gap=None,outcome='abstained')

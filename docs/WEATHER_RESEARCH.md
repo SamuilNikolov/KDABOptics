@@ -1155,6 +1155,20 @@ The [geometry checks](metrics/floorsearch_summary_811.csv) accounted for the 238
 
 On the separate B739 landing in heavy rain, the scoring pipeline with all four options matched the offline screen for all 698 observations. It processed 532 exposures with a 24.22 ms median, 35.93 ms p95 and 47 inference steps over 33.3 ms on the Windows CPU under concurrent training and replay. Decoding and rendering are excluded. The difference from earlier timing runs cannot be attributed to the filters without a controlled comparison.
 
+#### When the wrong Diamond leads for several seconds
+
+Run `python -m airwatch.sweep_sensitivity SweepSigns811 --rank SustainHD811 SustainLand811 --slow SlowHD811 --slow-search SlowSearchHD811`. This matches the three processing methods across the five physical finishes per maneuver. The two long-search arms must also share detection geometry. A signed score is the reference Diamond score minus the other Diamond score. Positive values favor the correct twin. These diagnostic comparisons use reference labels after recognition.
+
+For the blue DA42 landing, 524 of 540 timestamps had scores in all fifteen streams. The [matched shifts](metrics/sweep_signs_shifts_811.csv) compare the blue score with the midpoint of stock and repeat scores. The reversal count includes only timestamps where both stock recordings favored the correct aircraft and the blue version favored the other twin.
+
+| Motion history | Median signed shift | Reversals | Reversals on 454 common direct detections |
+|---|---:|---:|---:|
+| Short throughout | −0.468 | 57 | 42 |
+| Long throughout | −0.371 | 122 | 115 |
+| Long search and short silhouette | −0.513 | 13 | 11 |
+
+The [candidate histories](metrics/sweep_signs_leaders_811.csv) cover all exposures. Streaks break on a different track, a changed leader, a miss or an unavailable score. Long history throughout produced an uninterrupted 122-frame wrong leader on the blue DA42 landing and 102 frames on the white DA62 departure. The confidence checks withheld those labels. Resolving every case after 90 consecutive identical candidates would risk publishing 46 wrong labels across those two clips. The long-search and short-silhouette combination had 340 withheld correct candidates at or beyond 90 frames and no such wrong candidates on these clips. That difference makes a fixed time threshold unreliable as the only safeguard.
+
 #### Comparing sweeps that produce different tracks
 
 Use `airwatch.sweep_delta` to compare the same projected aircraft at the same scene time across two saved analyses. Each tracker assigns its own IDs. Misses by both arms stay in the denominator. Angles are compared only on shared primary matches. Timing columns come from each original inference run and are sensitive to other work on the laptop.
