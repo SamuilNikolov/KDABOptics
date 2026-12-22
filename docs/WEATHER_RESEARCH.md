@@ -1014,6 +1014,20 @@ Longer motion history changed the detector response much more than the number of
 
 The opt-in `--sweep slow` applies the longer residual to both detector stages and silhouette processing. It starts with ordinary rank sampling, then compares against frames nearest 0.6 and 1.2 seconds in the past when the bounded history spans 1.2 seconds. High input rates that cannot fit that interval in 48 frames retain short sampling. To test the full pipeline, repeat the native sustained-margin paint replay with this sweep, save all 20 clips together as `SlowHD811` and run `python -m airwatch.paint_fleet FleetSlow811 SlowHD811`. A strong first-pass box alone does not establish a correct label.
 
+#### Separating motion detection from silhouette classification
+
+The `--sweep slow_search` experiment uses the same long motion history as `slow` for detection and track recovery, then supplies the original short motion signal to the silhouette models. This isolates whether longer history helps to locate slow aircraft while changing the mask used to distinguish the two Diamonds. The two stages share the grayscale frame history. The second motion image is calculated once per frame with active detections.
+
+For a 90-frame CLI replay of the stock DA62 departure, the 160 observations preserved track IDs and detection geometry within 0.0001 pixels of the long-history replay. Type scores changed on 106 observations, all after warmup. This is a wiring check. For the full comparison, replay the same twenty clips using `--sweep slow_search` in place of `--sweep slow`, keeping the native resolution and sustained margins, and use these commands.
+
+```powershell
+python -m airwatch.paint_fleet FleetSearch811 SlowSearchHD811
+python -m airwatch.sweep_delta SearchDelta811 --change search --base SustainHD811 SustainLand811 --variant SlowSearchHD811
+python -m airwatch.sweep_delta OutlineDelta811 --change outline --base SlowHD811 --variant SlowSearchHD811
+```
+
+The outline comparison requires an identical digest of all saved frame numbers, times, track IDs, centers, anchors, box sizes, bearing rays and recovery flags. It includes tracks without a fleet association. Classification scores and accepted labels can change.
+
 #### Comparing sweeps that produce different tracks
 
 Use `airwatch.sweep_delta` to compare the same projected aircraft at the same scene time across two saved analyses. Each tracker assigns its own IDs. Misses by both arms stay in the denominator. Angles are compared only on shared primary matches. Timing columns come from each original inference run and are sensitive to other work on the laptop.

@@ -35,6 +35,9 @@ class Analyzer:
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
+        if sweep=='slow_search' and (self.ring or method!='silhouette'):
+            raise ValueError('slow_search needs a single silhouette detail camera')
+        self.short_outline = sweep=='slow_search'
         if anchor_mode is not None and (anchor_mode not in ('control','native') or self.ring or
                 not normalize or sweep!='rank' or next(iter(lenses.values())).w<=1280):
             raise ValueError('anchor refinement requires normalized rank detection on a larger detail image')
@@ -123,11 +126,12 @@ class Analyzer:
         if self.sustain:
             self.sustain.prune(t)
         sampling = dict(sensor=image,sampling=self.outline_sampling) if self.outline_sampling else {}
+        planes = self.search.sweep.short_planes() if self.short_outline and tracks else self.search.planes
         obs = [describe(tr,self.lens,self.runway,shape_only=self.shape is not None,gate_scale=self.gate_scale,
                         retain=self.retention.eligible(tr.ident,t) if self.retention else None,
                         sustain=self.sustain.eligible(tr.ident,t,isinstance(tr.history[-1][1],Rechecked))
                         if self.sustain else None,
-                        shape_result=self.shape.step(self.search.planes,t,tr,self.search.scale,**sampling)
+                        shape_result=self.shape.step(planes,t,tr,self.search.scale,**sampling)
                         if self.shape else None)
                for tr in tracks]
         if self.recheck:

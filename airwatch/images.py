@@ -6,7 +6,7 @@ import numpy as np
 
 W, H = 96, 56
 SCALES = (64, 96, 144, 216, 324)
-SWEEPS = ('basic','persistent','sensitive','timed','split','rank','slow')
+SWEEPS = ('basic','persistent','sensitive','timed','split','rank','slow','slow_search')
 
 
 class Sweep:
@@ -26,24 +26,25 @@ class Sweep:
         q.append((t,gray))
         if t-q[0][0] < .18:
             return None
-        horizon = 1.2 if self.mode=='slow' else .56
+        extended = self.mode in ('slow','slow_search')
+        horizon = 1.2 if extended else .56
         while len(q)>3 and t-q[1][0]>horizon:
             q.popleft()
-        slow = self.mode=='slow' and t-q[0][0]>=1.2-1.e-7
+        slow = extended and t-q[0][0]>=1.2-1.e-7
         near = .6 if slow else .185
         past = min(q,key=lambda entry:abs(t-entry[0]-near))[1]
         old = q[0][1]
         if slow:
             old = min(q,key=lambda entry:abs(t-entry[0]-1.2))[1]
-        elif self.mode=='slow':
+        elif extended:
             # During warmup, reproduce the ordinary short rank sweep.
             old = next((g for stamp,g in reversed(q) if t-stamp>.56),old)
         change = cv2.min(cv2.absdiff(gray,past),cv2.absdiff(gray,old))
         # Both learned stages were trained with the unfiltered residual. Preserve
         # that signal for outline extraction (split) or both networks (rank).
-        if self.mode in ('split','rank','slow'):
+        if self.mode in ('split','rank') or extended:
             self.raw = gray,change
-        if self.mode in ('persistent','timed','split','rank','slow') and len(q)>=5:
+        if (self.mode in ('persistent','timed','split','rank') or extended) and len(q)>=5:
             # Rain streaks rarely persist at the same pixel on adjacent frames.
             # Retain attenuated new details when a moving edge crosses between frames.
             support_frame = (min(q,key=lambda entry:abs(t-entry[0]-.1))[1]
@@ -52,6 +53,19 @@ class Sweep:
             support = cv2.dilate(prev,np.ones((3,5),'u1'))
             change = cv2.addWeighted(cv2.min(change,support),.78,change,.22,0)
         return gray,change
+
+    def short_planes(self):
+        """Recover the original rank residual from the same history for silhouette voting."""
+        if self.mode!='slow_search':
+            raise ValueError('only available with slow_search')
+        if self.raw is None:
+            return None
+        t,gray = self.history[-1]
+        if t-self.history[0][0]<1.2-1.e-7:
+            return self.raw
+        old = next(g for stamp,g in reversed(self.history) if t-stamp>.56)
+        past = min(self.history,key=lambda entry:abs(t-entry[0]-.185))[1]
+        return gray,cv2.min(cv2.absdiff(gray,past),cv2.absdiff(gray,old))
 
     @staticmethod
     def peaks(change, limit=6, sensitive=False):

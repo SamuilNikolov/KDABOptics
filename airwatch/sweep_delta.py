@@ -1,12 +1,15 @@
 """Compare Full HD paint replays when detections and track IDs can differ."""
 import argparse
 from collections import Counter,defaultdict
+from hashlib import sha256
 from itertools import product
+import json
 
 import numpy as np
 
 from .decision_timeline import timeline
 from .material_trials import AIRFRAMES,COATS,PASSES
+from .motion_delta import geometry
 from .paint_fleet import trials,OTHER
 from .paint_pairs import metrics
 from .recordings import evaluation_labels
@@ -17,15 +20,19 @@ from .sensor_transfer import timing
 from .weather_data import ROOT
 
 
+CHANGES = {'sweep':('sweep','rank','slow'),'sustain':('sustain',False,True),
+           'search':('sweep','rank','slow_search'),'outline':('sweep','slow','slow_search')}
+
+
 def validate(base,variant,change):
-    choices = {'sweep':('rank','slow'),'sustain':(False,True)}
-    if change not in choices:
+    if change not in CHANGES:
         raise ValueError('unsupported change')
+    field,original,changed = CHANGES[change]
     values = []
-    for settings,want in zip((base,variant),choices[change]):
+    for settings,want in zip((base,variant),(original,changed)):
         config,edge,norm,reference = settings
         cfg = dict(config)
-        if (edge!=1920 or norm or reference or cfg.pop(change)!=want):
+        if (edge!=1920 or norm or reference or cfg.pop(field)!=want):
             raise ValueError('expected two native Full HD replays and the specified treatment')
         values.append(cfg)
     if values[0]!=values[1]:
@@ -46,6 +53,15 @@ def outcomes(projected,links):
     return result
 
 
+def track_digest(frames):
+    """Include all saved tracks, even those without a matched aircraft."""
+    h = sha256()
+    for record in geometry(frames):
+        h.update(json.dumps(record,allow_nan=False,separators=(',',':')).encode('utf8'))
+        h.update(b'\n')
+    return h.hexdigest()
+
+
 def collect(folders):
     runs = {}
     times = {f:timing(f) for f in folders}
@@ -62,6 +78,7 @@ def collect(folders):
         runs[key] = dict(clock=[t for _,t,_ in labels],angles=angles,labels=[s for _,_,s in labels],
                          timing=times[trial['folder']][key],timeline=timeline(labels,actor),
                          states=states,settings=trial['settings'],projected=trial['projected'],
+                         digest=track_digest(trial['frames']),
                          extras={k:trial['counts'][k+'_visual_calls'] for k in OTHER},
                          identity_changes=trial['identity_changes'])
     return runs
@@ -92,6 +109,8 @@ def compare(left,right,change):
         actor,phase,coat = key
         a,b = left[key],right[key]
         validate(a['settings'],b['settings'],change)
+        if change=='outline' and a['digest']!=b['digest']:
+            raise ValueError('changed tracking geometry in silhouette comparison')
         if (a['clock']!=b['clock'] or a['projected']!=b['projected'] or
                 any(r['states'].keys()!=r['projected'].keys() for r in (a,b))):
             raise ValueError('different exposure clock or reference coverage')
@@ -131,7 +150,7 @@ def compare(left,right,change):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('name')
-    p.add_argument('--change',choices=('sweep','sustain'),default='sweep')
+    p.add_argument('--change',choices=tuple(CHANGES),default='sweep')
     p.add_argument('--base',nargs='+',required=True)
     p.add_argument('--variant',nargs='+',required=True)
     a = p.parse_args()
