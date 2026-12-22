@@ -1,0 +1,7 @@
+group,policy,target_observations,target_metrics,target_calls,target_correct,target_wrong,secondary_observations,secondary_metrics,secondary_calls,secondary_correct,secondary_wrong,edge_observations,edge_metrics,edge_calls,unexplained_observations,unexplained_metrics,unexplained_calls,duplicate_observations,duplicate_metrics,duplicate_calls
+paint,off,10616,8841,8841,8841,0,3283,2950,2950,2950,0,1106,740,740,625,17,17,0,0,0
+paint,sea,10616,8841,8841,8841,0,3283,2949,2949,2949,0,1106,740,740,625,0,0,0,0,0
+paint,margin10,10616,8841,8841,8841,0,3283,2949,2949,2949,0,1106,22,22,625,17,17,0,0,0
+paint,both10,10616,8841,8841,8841,0,3283,2948,2948,2948,0,1106,22,22,625,0,0,0,0,0
+paint,margin25,10616,8841,8841,8841,0,3283,2941,2941,2941,0,1106,1,1,625,17,17,0,0,0
+paint,both25,10616,8841,8841,8841,0,3283,2940,2940,2940,0,1106,1,1,625,0,0,0,0,0

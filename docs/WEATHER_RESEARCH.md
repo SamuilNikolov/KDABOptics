@@ -1040,6 +1040,28 @@ These are [long-history development results](metrics/frame_slow_summary_811.csv)
 
 An independent CLI run with `--sweep slow --frame-margin 0.1 --limit 360` on the stock DA42 landing matched the offline filter on all 514 observations for track ID, type, retention flags and availability of metric, attitude and size-based range. It suppressed 75 labels.
 
+#### Checking conditional altitude at KDAB
+
+The 17 unexplained DA62 labels in the long-history replay came from three separate tracks. The blue and repeat clips had estimates near the background aircraft. The two red calls were near x = 1,175 and 1,168 pixels, far from the other two clusters. Their common issue was geometric. All 17 positions from apparent wingspan placed the aircraft roughly 14.5 to 20.2 m below mean sea level.
+
+The opt-in `--min-msl-m 0` vetoes a published type, attitude and position when the estimated MSL altitude falls below zero. The KDAB runway endpoints in `sitegeo.py` are roughly 8.6–10.0 m above MSL. The extra tolerance allows some camera and span error. This bound uses the calibrated optical ray, conditional range and local geoid offset. The camera still reports a bearing and an unconfirmed candidate. An observation without a position is unchanged. The check precedes the sensor margin and feed comparison, and never changes tracker state. A different site, datum or view requires independent validation. An implausible range can accompany a correct class, particularly with an oblique or obscured wing.
+
+```powershell
+python -m airwatch.floor_study FloorSlow811 --paint SlowHD811
+python -m airwatch.floor_study FloorSustain811 --paint SustainHD811 SustainLand811 --weather SustainWeather811
+```
+
+| Long history | Correct primary | Correct secondary | Partial calls | Unexplained |
+|---|---:|---:|---:|---:|
+| Original | 8,841 | 2,950 | 740 | 17 |
+| Sea level only | 8,841 | 2,949 | 740 | 0 |
+| Sea level and 10% margin | 8,841 | 2,948 | 22 | 0 |
+| Sea level and 25% margin | 8,841 | 2,940 | 1 | 0 |
+
+The [development sweep](metrics/floor_slow_summary_811.csv) used the same data that motivated the floor. The [individual clips](metrics/floor_slow_clips_811.csv) show a lost correct DA42 call in the stock DA62 departure. Frame 425 had an estimated height of −7.49 m MSL. An independent CLI replay with both the zero metre bound and 10% margin on the first 180 frames of the blue DA42 landing reproduced the offline publication decisions for all 187 observations, including the three floor vetoes.
+
+On [ordinary sustained replay](metrics/floor_sustain_summary_811.csv) the floor left all call counts unchanged, including one unexplained paint call and four incorrect secondary calls in heavy rain. Both sensor margins removed the five partial-view labels in the mixed weather set. See the [clip breakdown](metrics/floor_sustain_clips_811.csv). These controls leave most missed background aircraft unresolved.
+
 #### Separating motion detection from silhouette classification
 
 The `--sweep slow_search` experiment uses the same long motion history as `slow` for detection and track recovery, then supplies the original short motion signal to the silhouette models. This isolates whether longer history helps to locate slow aircraft while changing the mask used to distinguish the two Diamonds. The two stages share the grayscale frame history. The second motion image is calculated once per frame with active detections.

@@ -3,7 +3,7 @@ import argparse
 from collections import Counter
 
 from .paint_fleet import trials
-from .recheck import check_frame
+from .recheck import check_floor,check_frame
 from .score import table
 from .weather_data import ROOT
 
@@ -11,8 +11,12 @@ MARGINS = (None,0.,.1,.25)
 ROLES = ('target','secondary','edge','unexplained','duplicate')
 
 
-def screens(frames,width,height):
+def screens(frames,width,height,*,policies=None):
     """Only image detections and sensor size participate in publication."""
+    if policies is None:
+        policies = {m:(None,m) for m in MARGINS}
+    if policies.get(None)!=(None,None):
+        raise ValueError('expected unfiltered control')
     data = {}
     for f in frames:
         for o in f['observations']:
@@ -20,24 +24,28 @@ def screens(frames,width,height):
             if key in data:
                 raise ValueError('duplicate track')
             cases = {}
-            for margin in MARGINS:
+            for name,(floor,margin) in policies.items():
                 r = dict(o)
+                if floor is not None:
+                    check_floor(r,floor)
                 if margin is not None:
                     check_frame(r,width,height,margin)
-                cases[margin] = r['visual_model'],r['metric'] is not None
+                cases[name] = r['visual_model'],r['metric'] is not None
             data[key] = cases
     return data
 
 
-def counts(data,links):
+def counts(data,links,*,policies=MARGINS):
     seen = set()
-    totals = {m:Counter() for m in MARGINS}
+    totals = {m:Counter() for m in policies}
     for r in links:
         key = r['frame'],r['track']
         role = r['match']
         if key in seen or role not in ROLES or key not in data or data[key][None][0]!=r['visual']:
             raise ValueError('inconsistent association')
         seen.add(key)
+        if data[key].keys()!=totals.keys():
+            raise ValueError('inconsistent screen policies')
         for margin,(label,metric) in data[key].items():
             c = totals[margin]
             c[role+'_observations'] += 1

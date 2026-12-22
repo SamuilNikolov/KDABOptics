@@ -4,7 +4,9 @@ import unittest
 from unittest.mock import patch
 
 from .frame_study import counts,screens
-from .recheck import check_frame,frame_clearance
+from .recheck import check_frame,frame_clearance,check_floor
+from .floor_study import compare
+from types import SimpleNamespace
 from .run import Analyzer,main
 
 
@@ -15,6 +17,49 @@ def observation(x,y=50.):
 
 
 class FrameTests(unittest.TestCase):
+    def test_height_uses_approximate_msl(self):
+        o = observation(50)
+        o['metric'].update(approx_msl_m=0.,ellipsoid_m=-28.)
+        check_floor(o,0.)
+        self.assertEqual(o['visual_model'],'DA62')
+        check_floor(o,.1)
+        self.assertTrue(o['below_floor'])
+        for k in ('model','visual_model','family','metric','attitude'):
+            self.assertIsNone(o[k])
+        for k in ('retained','sustained','size_range_m'):
+            self.assertNotIn(k,o)
+        self.assertEqual(o['candidate'],'DA62')
+        self.assertEqual(o['ray_enu'],[1.,0.,0.])
+
+    def test_height_without_position(self):
+        o = observation(50)
+        o['metric'] = None
+        check_floor(o,0.)
+        self.assertEqual(o['visual_model'],'DA62')
+        with self.assertRaises(ValueError):
+            check_floor(o,float('nan'))
+        o['metric'] = dict(approx_msl_m=float('inf'))
+        with self.assertRaises(ValueError):
+            check_floor(o,0.)
+        with self.assertRaises(ValueError):
+            Analyzer({0:None,1:None},min_msl_m=0.)
+        with patch('sys.argv',['airwatch.run','--pid','1','--min-msl-m','0']),patch('airwatch.run.run') as run:
+            main()
+            self.assertEqual(run.call_args.args[0].min_msl_m,0.)
+
+    def test_combined_checks(self):
+        frames,links = [],[]
+        for i,(x,h) in enumerate([(50,-1),(50,0),(23,3),(24,-1)]):
+            o = observation(x)
+            o['metric']['approx_msl_m'] = h
+            frames.append(dict(frame=i,observations=[o]))
+            links.append(dict(frame=i,track=1,match='secondary',reference='DA62',visual='DA62'))
+        original = deepcopy(frames)
+        rows = list(compare(frames,SimpleNamespace(w=100,h=100),links))
+        self.assertEqual({r['policy']:r['secondary_correct'] for r in rows},
+                         dict(off=4,sea=2,margin10=3,both10=1,margin25=2,both25=1))
+        self.assertEqual(original,frames)
+
     def test_symmetric_pixel_centers(self):
         for x in (19.5,79.5):
             o = observation(x)

@@ -21,7 +21,7 @@ from .recordings import Recording, read, prefetch_one
 from .wide import Ring
 from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES,motion_option
-from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin,check_frame
+from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin,check_frame,check_floor
 from .release import POLICIES,ReleaseGuard
 
 
@@ -32,13 +32,16 @@ class Analyzer:
                  recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
                  startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False,
                  motion_scale=None,half_detail=False,anchor_mode=None,outline_sampling=None,release_policy=None,
-                 frame_margin=None):
+                 frame_margin=None,min_msl_m=None):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
         if frame_margin is not None and (self.ring or not 0<=frame_margin<=.5):
             raise ValueError('frame margin requires one detail aperture and a value in [0, 0.5]')
         self.frame_margin = frame_margin
+        if min_msl_m is not None and (self.ring or not np.isfinite(min_msl_m)):
+            raise ValueError('minimum MSL requires one detail aperture and a finite lower bound')
+        self.min_msl_m = min_msl_m
         if sweep=='slow_search' and (self.ring or method!='silhouette'):
             raise ValueError('slow_search needs a single silhouette detail camera')
         self.short_outline = sweep=='slow_search'
@@ -168,6 +171,9 @@ class Analyzer:
             self.refiner.identify(next(iter(images.values())),t,results)
         if self.release:
             self.release.step(results,t)
+        if self.min_msl_m is not None:
+            for o in results:
+                check_floor(o,self.min_msl_m)
         if self.frame_margin is not None:
             for o in results:
                 check_frame(o,self.lens.w,self.lens.h,self.frame_margin)
@@ -366,6 +372,7 @@ def run(args,out):
                                   sustain=getattr(args,'sustain',False),
                                   release_policy=getattr(args,'release_policy',None),
                                   frame_margin=getattr(args,'frame_margin',None),
+                                  min_msl_m=getattr(args,'min_msl_m',None),
                                   motion_scale=getattr(args,'motion_scale',None),
                                     anchor_mode=getattr(args,'anchor_mode',None),
                                     outline_sampling=getattr(args,'outline_sampling',None),
@@ -433,6 +440,7 @@ def main():
     p.add_argument('--startup-margin',action='store_true',help='require more evidence for the first 1.5 seconds')
     p.add_argument('--release-policy',choices=tuple(POLICIES),help='filter weak early labels after tracking')
     p.add_argument('--frame-margin',type=float,help='withhold type and pose near an edge, in box widths and heights')
+    p.add_argument('--min-msl-m',type=float,help='withhold type and pose if the conditional altitude falls below this local MSL bound in metres')
     p.add_argument('--retain',action='store_true',help='allow weaker current margins for recently confirmed tracks')
     p.add_argument('--sustain',action='store_true',help='also test sustained margins after three seconds')
     motion_option(p)
@@ -460,6 +468,8 @@ def main():
         p.error('--grouped requires single-camera detail analysis')
     if args.frame_margin is not None and (args.ring or not 0<=args.frame_margin<=.5):
         p.error('--frame-margin needs one detail camera and a value from 0 to 0.5')
+    if args.min_msl_m is not None and (args.ring or not np.isfinite(args.min_msl_m)):
+        p.error('--min-msl-m needs one detail camera and a finite elevation')
     if (args.decoder_threads is not None or args.prefetch) and not args.recording:
         p.error('--decoder-threads and --prefetch are only for --recording')
     if (args.anchor_mode or args.outline_sampling) and (args.sweep!='rank' or not args.normalize):

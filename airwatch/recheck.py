@@ -37,6 +37,22 @@ def check_frame(o,width,height,margin):
         o.pop('sustained',None)
 
 
+def check_floor(o,min_msl_m):
+    """Veto a reported position below a user-specified local lower bound."""
+    if not np.isfinite(min_msl_m):
+        raise ValueError('invalid site floor')
+    if o['metric'] is None:
+        return
+    height = o['metric']['approx_msl_m']
+    if not np.isfinite(height):
+        raise ValueError('invalid estimated altitude')
+    if height<min_msl_m:
+        o['below_floor'] = True
+        withhold(o)
+        o.pop('retained',None)
+        o.pop('sustained',None)
+
+
 def confirm(observation,counts,required):
     """Require repeated full-frame localizations before releasing a type or pose."""
     key = observation['track']
