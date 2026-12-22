@@ -1,0 +1,17 @@
+arm,minimum_history_gap,group,target_correct_010,target_correct_005,target_wrong_010,target_wrong_005,secondary_correct_010,secondary_correct_005,secondary_wrong_010,secondary_wrong_005,edge_calls_010,edge_calls_005,unexplained_calls_010,unexplained_calls_005,duplicate_calls_010,duplicate_calls_005
+Control,,paint,8279,8581,0,0,489,489,0,0,1,1,1,1,0,0
+Control,,WX_Heavy,4760,4784,0,0,235,235,5,5,0,0,0,0,0,0
+Control,,M4,2180,2222,0,0,0,0,0,0,0,0,0,0,0,0
+Control,,M6,2622,2622,0,0,349,349,0,0,5,5,0,0,0,0
+Control,0.3,paint,8279,8581,0,0,489,489,0,0,1,1,1,1,0,0
+Control,0.3,WX_Heavy,4760,4784,0,0,235,235,5,5,0,0,0,0,0,0
+Control,0.3,M4,2180,2222,0,0,0,0,0,0,0,0,0,0,0,0
+Control,0.3,M6,2622,2622,0,0,349,349,0,0,5,5,0,0,0,0
+Contour,,paint,8796,8919,0,0,483,483,0,0,1,1,1,1,0,0
+Contour,,WX_Heavy,4919,4992,0,0,233,233,3,3,0,0,0,0,0,0
+Contour,,M4,2481,2579,0,0,0,0,0,0,0,0,0,0,0,0
+Contour,,M6,2603,2603,0,0,349,349,0,0,5,5,0,0,0,0
+Contour,0.3,paint,8796,8910,0,0,483,483,0,0,1,1,1,1,0,0
+Contour,0.3,WX_Heavy,4919,4992,0,0,233,233,3,3,0,0,0,0,0,0
+Contour,0.3,M4,2481,2569,0,0,0,0,0,0,0,0,0,0,0,0
+Contour,0.3,M6,2603,2603,0,0,349,349,0,0,5,5,0,0,0,0

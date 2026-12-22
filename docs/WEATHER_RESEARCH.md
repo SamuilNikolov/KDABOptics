@@ -72,6 +72,27 @@ At 960 the DA42 remained the leading candidate on all 528 exposures with scores.
 
 The effect also depends on maneuver. On the blue DA62 departure the same 960 treatment reduced correct answers from 358 to 316. Keep the unfiltered input and the existing thresholds while evaluating the other finishes. A suppressed label still provides a bearing when localization succeeds.
 
+## Replication with a third segmentation training
+
+The three-second rule requires unanimous published types for the first three seconds of a track. Afterward it requires every provisional leader to agree and at least one published type. The first two trainings informed the rule. Seed 813 repeats it on the same development flights with a different training initialization and minibatch sequence. This tests sensitivity to training, with no independent flights added.
+
+The [vote audit](metrics/vote_repeat_813.csv) checks 66 combinations against the per-clip counts, individual model outputs and bounds on simultaneous correct calls. Each row below covers 10,800 primary exposures. The final column requires a correct type at the same instant on stock, white, blue, red and a second stock render, out of 2,160 instants.
+
+| Seeds | Control correct | Contour correct | Correct across all finishes, control / contour |
+|---|---:|---:|---:|
+| 811 + 812 | 9,437 | 9,286 | 1,527 / 1,402 |
+| 811 + 813 | 9,363 | 9,452 | 1,525 / 1,466 |
+| 812 + 813 | 8,974 | 9,073 | 1,304 / 1,249 |
+| 811 + 812 + 813 | 9,435 | 9,351 | 1,544 / 1,443 |
+
+All eight combinations missed 191 primary exposures and made zero incorrect assigned primary calls. Each also produced one unexplained type call. The three-seed control withheld 1,174 primary labels, returned just 479 correct on 8,310 secondary projections and made one edge call. It changed decisions on 636 of 6,480 paint substitutions and 47 of 2,160 stock repeats, including switches between a label and no answer. Its weakest clip was the red DA62 departure at 363 of 540. The three-seed contour vote reached only 292 of 540 on the blue DA42 departure. These are offline decisions. No ensemble latency or updated position is implied.
+
+In the [paired training comparison](metrics/contour_summary_813.csv), the contour loss improved DA62 landing coverage by 100 to 165 calls across all three seeds. It lost 86 to 190 DA42 departure calls in every seed. The DA62 departure delta ranged from −155 to +458. See the [individual counts](metrics/contour_seeds_813.csv). Keep both methods in comparisons.
+
+The [seed 813 margin repeat](metrics/low_gap_repeat_813.csv) compared the fixed 0.05 and 0.10 floors. Requiring five strong earlier calls with at least a 0.30 score gap, the lower floor added 302 control and 114 contour primary calls on the paint recordings, and 24 and 73 in heavy rain. Neither added a wrong type in these runs. Heavy rain still had five incorrect secondary control calls and three contour errors. Earlier failures on other seeds still argue against changing the default.
+
+Use `python -m airwatch.seed_votes` with the output name and `--seeds` for each row, respectively `SeedStart812`, `SeedStartA813`, `SeedStartB813` and `SeedStartAll813`. Then run `python -m airwatch.replicate_votes VoteRepeat813` and `python -m airwatch.contour_stability PairedSeeds813 --seeds 811 812 813`. For each of Control and Contour, run `python -m airwatch.low_gap GapControl813 --weather Pair813ControlWeather --paint Pair813ControlDeparture Pair813ControlLand` and repeat under a new output name with `--prior-gap 0.30`.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.
