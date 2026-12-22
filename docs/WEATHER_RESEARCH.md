@@ -958,6 +958,20 @@ python -m airwatch.sensor_transfer TransferAudit811 TransferNormalize811 Transfe
 
 The audit checks calibration, clocks, timing counts, saved decisions, model settings and every track box. Both arms must locate the same primary tracks. Their anchor points and accepted labels may differ. Read `summary.csv` for pooled errors and decisions, `groups.csv` for simultaneous agreement across all five finishes and `clips.csv` for individual failures. The two stock renders provide a repeatability check. Other tracks are counted separately. Their labels are not scored against fleet truth by this audit.
 
+#### Background traffic in the Full HD rain trials
+
+Run `python -m airwatch.paint_fleet FleetWidths811 SustainHD811 SustainLand811` for a downstream fleet audit of the native Full HD sustained-margin runs. The same command accepts a single combined 20-clip recording analysis. It assigns each observation to at most one fully projected aircraft within one quarter of its reference width, then separates duplicate tracks, partial views and unexplained observations. Each frame and aircraft can contribute one hit. These geometric projections do not measure occlusion, contrast or the number of usable images.
+
+| Geometric reference | Projected | Missed | Withheld | Correct | Wrong |
+|---|---:|---:|---:|---:|---:|
+| Primary Diamond | 10,800 | 191 | 1,351 | 9,258 | 0 |
+| Other aircraft under 30 px | 1,265 | 1,265 | 0 | 0 | 0 |
+| Other aircraft at least 150 px | 7,045 | 6,316 | 229 | 500 | 0 |
+
+The [full counts](metrics/fleet_summary_811.csv) expose a major coverage gap. Only 729 of 8,310 secondary projections had a matching observation. The [width bands](metrics/fleet_widths_811.csv) show that many missed secondary aircraft were already large in the frame. No secondary widths fell between 30 and 150 pixels. The [per-model results](metrics/fleet_models_811.csv) include 269 correct secondary C172P and 231 correct secondary DA42 decisions. All 1,590 secondary DA62 projections were missed. Both Diamonds receive the body material change on edited passes, so their paint changes are correlated.
+
+Among 1,346 unexplained observations there was [one accepted label](metrics/fleet_review_811.csv). On frame 304 of the blue DA62 departure the DA62 track center was 0.275 reference widths from the projected center, outside the 0.25 matching threshold. The track had matched on frame 303. The label remains unexplained in this count. The 32 partial-view observations received no labels. Visual and final labels agreed on all 12,716 observations.
+
 #### Decoding a saved UHD recording
 
 Run `python -m airwatch.uhd_decode UHDDecode811` with a fresh output name. Before timing, the test checks all 540 native apertures against each other across decoder settings and verifies the normalized one-thread sequence against the earlier pixel study. All native hashes matched. To use the two-thread setting on the replay command above, add `--decoder-threads 2`. Saved recordings accept one through four threads. The default remains automatic.

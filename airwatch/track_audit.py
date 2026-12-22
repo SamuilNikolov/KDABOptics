@@ -25,7 +25,7 @@ def matches(cost,limit=.25):
     return {i:j for i,j in zip(a,b) if cost[i,j]<limit}
 
 
-def audit(path,rows):
+def audit(path,rows,*,projected=None):
     from flight import Fleet
     rec = Recording(path)
     target = read(path/'trial.json')['actor']
@@ -38,6 +38,9 @@ def audit(path,rows):
         i = r['frame']
         obs = r['observations']
         names = [k for k in MODELS if gt[k]['visible'][i]]
+        if projected is not None:
+            # Geometric inclusion only. This cannot establish visibility through occlusion.
+            projected.update({(i,k):float(gt[k]['size'][i,0]) for k in names})
         partial = [k for k in MODELS if gt[k]['partial'][i] and k not in names]
         cost = np.empty((len(obs),len(names)))
         for j,o in enumerate(obs):
