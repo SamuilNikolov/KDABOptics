@@ -53,6 +53,25 @@ Run `python -m airwatch.detail_loss DetailLoss811` to compare the same 20 steppe
 
 The first clip uses a blue DA62 landing. The order rotates after each clip and each treatment starts with an empty tracker. Use `--limit 1` for a smoke test and rerun without the limit to finish. Resume verifies the original recordings, model and source hashes and previous observation records. Check the completed receipt before reporting totals. The summary pairs angular error on the intersection of all four localization sets. Analysis and filter times are recorded separately. Keep the original-input outcomes and all mistakes in the comparison.
 
+### Why the two blue landings respond differently
+
+Run `python -m airwatch.detail_diagnosis DetailLoss811 DetailBlue811 --blue-only` once the four blue clips have all four treatments. This [interim diagnosis](metrics/detail_blue_811.csv) uses only verified blue records. For all finishes, omit the flag and use a fresh destination after completion. The signed gap is the known target score minus the strongest alternative. Only the evaluator uses the target. The median change uses differences on exposures with scores under both treatments.
+
+| Blue landing, 540 exposures each | Correct | Wrong | Missed | Withheld | Median change in signed gap |
+|---|---:|---:|---:|---:|---:|
+| DA42 original | 316 | 0 | 9 | 215 | 0 |
+| DA42 reduced to 1280 | 71 | 0 | 9 | 460 | −0.0195 |
+| DA42 reduced to 960 | 0 | 0 | 9 | 531 | −0.0378 |
+| DA42 Gaussian | 0 | 0 | 11 | 529 | −0.0381 |
+| DA62 original | 454 | 0 | 9 | 77 | 0 |
+| DA62 reduced to 1280 | 521 | 0 | 11 | 8 | +0.0771 |
+| DA62 reduced to 960 | 523 | 0 | 9 | 8 | +0.0678 |
+| DA62 Gaussian | 516 | 0 | 9 | 15 | +0.0898 |
+
+At 960 the DA42 remained the leading candidate on all 528 exposures with scores. Of the 316 previously correct calls, two lost their leader, 114 retained a gap below 0.10 and 200 retained a gap from 0.10 to below 0.18. The ordinary release requires 0.18. The relaxed path requires earlier strong answers, which never arrived on this pass. The DA62 gained 70 calls and lost one. Its stronger score separation coincided with a median 1.76 px center shift, so this experiment cannot isolate crop alignment from segmentation or shape classification.
+
+The effect also depends on maneuver. On the blue DA62 departure the same 960 treatment reduced correct answers from 358 to 316. Keep the unfiltered input and the existing thresholds while evaluating the other finishes. A suppressed label still provides a bearing when localization succeeds.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.
