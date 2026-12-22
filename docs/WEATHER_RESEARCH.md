@@ -1155,6 +1155,29 @@ The [geometry checks](metrics/floorsearch_summary_811.csv) accounted for the 238
 
 On the separate B739 landing in heavy rain, the scoring pipeline with all four options matched the offline screen for all 698 observations. It processed 532 exposures with a 24.22 ms median, 35.93 ms p95 and 47 inference steps over 33.3 ms on the Windows CPU under concurrent training and replay. Decoding and rendering are excluded. The difference from earlier timing runs cannot be attributed to the filters without a controlled comparison.
 
+#### Training seed sensitivity in the Diamond passes
+
+Run `python -m airwatch.seed_votes SeedStart812 --seeds 811 812` after both paired training runs finish all twenty Full HD paint replays. This offline comparison checks the training schedule, distinct initialization and batch streams, exported mask hashes, frozen network hashes and identical tracking geometry. Only the primary foreground mask changes across the independently trained seeds. The detector, secondary mask and outline classifiers are shared. Voting uses only the labels and leaders available at each exposure. Reference associations and paint names enter the evaluation afterward.
+
+Each arm had 10,800 primary projections and missed 191. The last column counts timestamps where all five finishes were correct out of 2,160. The table uses the original startup rules before any additional release filter.
+
+| Mask training | Decision rule | Correct | Wrong | Withheld | All five correct |
+|---|---|---:|---:|---:|---:|
+| Control | Seed 811 | 9,436 | 0 | 1,173 | 1,532 |
+| Control | Seed 812 | 8,797 | 90 | 1,722 | 1,209 |
+| Control | Both publish the same type | 8,690 | 0 | 1,919 | 1,197 |
+| Control | Strict for 3 s | 9,437 | 0 | 1,172 | 1,527 |
+| Contour consistency | Seed 811 | 9,408 | 0 | 1,201 | 1,424 |
+| Contour consistency | Seed 812 | 8,615 | 61 | 1,933 | 1,136 |
+| Contour consistency | Both publish the same type | 8,586 | 0 | 2,023 | 1,120 |
+| Contour consistency | Strict for 3 s | 9,286 | 0 | 1,323 | 1,402 |
+
+The [error records](metrics/seed_start_errors_812.csv) locate every wrong primary call in a DA62 departure labeled DA42. Seed 812 made 15 stock and 75 white errors with control training. With contour consistency it made 37 white and 24 red errors. The latest wrong call occurred 2.67 seconds into its track. The white control errors reached a top-two score gap of 0.596. A large margin alone can therefore support a wrong call. These are correlated observations on one trajectory.
+
+In the [agreement comparison](metrics/seed_start_summary_812.csv), allowing a single accepted label whenever both models shared its provisional leader still admitted 72 control errors and 44 contour errors. The strict rule requires unanimous publication for the first three seconds, then at least one accepted call with all provisional leaders in agreement. A track gap above 450 ms restarts the clock. This removed the observed primary errors at a cost in coverage relative to the most permissive combination. The strict rule still left one unexplained label in each arm and one partial-view call in the control arm. It recovered just 482 and 466 correct secondary calls respectively across 8,310 projected secondary exposures. See [per-clip results](metrics/seed_start_clips_812.csv).
+
+The three-second rule was chosen after inspecting these errors. For the next training repeat, keep that rule fixed and compare seeds 811 and 813, seeds 812 and 813, then all three. Report both arms, missed and withheld observations, wrong labels and all-five coverage even if the rule fails. A new training seed tests sensitivity to training randomness on the same scenes. Independent flights remain necessary. These label-only comparisons exclude the inference cost of multiple primary masks.
+
 #### When the wrong Diamond leads for several seconds
 
 Run `python -m airwatch.sweep_sensitivity SweepSigns811 --rank SustainHD811 SustainLand811 --slow SlowHD811 --slow-search SlowSearchHD811`. This matches the three processing methods across the five physical finishes per maneuver. The two long-search arms must also share detection geometry. A signed score is the reference Diamond score minus the other Diamond score. Positive values favor the correct twin. These diagnostic comparisons use reference labels after recognition.
