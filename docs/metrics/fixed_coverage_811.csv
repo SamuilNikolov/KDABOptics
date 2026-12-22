@@ -1,0 +1,16 @@
+actor,phase,coat,mode,frames,partial,outside,projected,correct,wrong,missed,abstained,secondary_projected,secondary_correct,secondary_wrong,secondary_missed,secondary_abstained,edge_calls,duplicate_calls,unexplained_calls,identity_changes
+DA42,departure,all,center,2700,660,355,1685,1281,0,3,401,2700,18,0,2628,54,109,0,0,0
+DA42,departure,all,fixed,2700,230,290,2180,1917,0,47,216,2700,4,0,2637,59,109,0,0,0
+DA42,departure,all,resize,2700,0,0,2700,2225,0,159,316,2975,90,0,2816,69,0,0,1,0
+DA42,landing,all,center,2700,135,0,2565,2130,0,0,435,0,0,0,0,0,25,0,0,0
+DA42,landing,all,fixed,2700,390,55,2255,1714,64,0,477,0,0,0,0,0,50,0,0,0
+DA42,landing,all,resize,2700,0,0,2700,2216,0,45,439,1315,0,0,1315,0,0,0,0,0
+DA62,departure,all,center,2700,555,870,1275,1270,0,3,2,0,0,0,0,0,260,0,1,0
+DA62,departure,all,fixed,2700,230,560,1910,1229,60,44,577,2700,94,1,2529,76,163,0,2,0
+DA62,departure,all,resize,2700,0,0,2700,1758,104,169,669,3690,369,0,3281,40,0,0,2,0
+DA62,landing,all,center,2700,385,0,2315,2314,0,0,1,0,0,0,0,0,252,0,0,0
+DA62,landing,all,fixed,2700,430,25,2245,2239,0,1,5,0,0,0,0,0,173,0,0,0
+DA62,landing,all,resize,2700,0,0,2700,2543,0,47,110,330,0,0,330,0,0,0,0,0
+all,all,all,center,10800,1735,1225,7840,6995,0,6,839,2700,18,0,2628,54,646,0,1,0
+all,all,all,fixed,10800,1280,930,8590,7099,124,92,1275,5400,98,1,5166,135,495,0,2,0
+all,all,all,resize,10800,0,0,10800,8742,104,420,1534,8310,459,0,7742,109,0,0,3,0

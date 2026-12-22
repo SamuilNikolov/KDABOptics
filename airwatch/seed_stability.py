@@ -19,6 +19,28 @@ OUTCOMES = ('correct','wrong','missed','abstained')
 SUBSETS = [('all','all'),*product(('DA42','DA62'),('all',*MODES))]
 
 
+def read_clips(folder):
+    with (folder/'summary.csv').open(encoding='utf8') as f:
+        rows = list(csv.DictReader(f))
+    clips = {}
+    for r in rows:
+        run,name = r['clip'].split('/')
+        phase = run.removeprefix('WX_Heavy_')
+        key = r['actor'],phase
+        if (run!='WX_Heavy_'+phase or phase not in MODES or not name or
+                'Reserve' in name or r['actor'] not in MODELS or key in clips):
+            raise ValueError('unexpected or duplicate development clip in '+folder.name)
+        if (r['runway'] or r['method']!='silhouette' or r['normalized']!='False' or
+                r['crop_mode']!='native' or float(r['history_s'])!=1.2):
+            raise ValueError('unexpected recognition settings in '+folder.name)
+        n,found,called,right = (int(r[k]) for k in ('frames','found','visual_identified','visual_correct'))
+        if not 0<=right<=called<=found<=n or n<=0:
+            raise ValueError('invalid decision counts in '+folder.name)
+        clips[key] = dict(clip=r['clip'],visible=n,correct=right,wrong=called-right,
+                          missed=n-found,abstained=found-called)
+    return clips
+
+
 def completed(root,families):
     """Only weather_follow publishes the completion marker, after scoring."""
     runs = {family:{} for family in families}
@@ -37,24 +59,7 @@ def completed(root,families):
                 'Standard'+seed+'_segment',family+seed+'_outline'}
         if info['args']!=dict(tasks(done))[marker.stem]:
             raise ValueError('unexpected follow command for '+marker.stem)
-        with (folder/'summary.csv').open(encoding='utf8') as f:
-            rows = list(csv.DictReader(f))
-        clips = {}
-        for r in rows:
-            run,name = r['clip'].split('/')
-            phase = run.removeprefix('WX_Heavy_')
-            key = r['actor'],phase
-            if (run!='WX_Heavy_'+phase or phase not in MODES or not name or
-                    'Reserve' in name or r['actor'] not in MODELS or key in clips):
-                raise ValueError('unexpected or duplicate development clip in '+marker.stem)
-            if (r['runway'] or r['method']!='silhouette' or r['normalized']!='False' or
-                    r['crop_mode']!='native' or float(r['history_s'])!=1.2):
-                raise ValueError('unexpected recognition settings in '+marker.stem)
-            n,found,called,right = (int(r[k]) for k in ('frames','found','visual_identified','visual_correct'))
-            if not 0<=right<=called<=found<=n or n<=0:
-                raise ValueError('invalid decision counts in '+marker.stem)
-            clips[key] = dict(clip=r['clip'],visible=n,correct=right,wrong=called-right,
-                              missed=n-found,abstained=found-called)
+        clips = read_clips(folder)
         if len(clips)<len(MODELS)*len(MODES):
             continue
         if len({r['clip'] for r in clips.values()})!=len(clips) or metrics(folder,False)!=info['metrics']:

@@ -1,0 +1,16 @@
+actor,phase,coat,mode,frames,ms50,ms95,filter_ms50,over_budget
+DA42,departure,all,center,2700,9.531,12.173,4.008,0
+DA42,departure,all,fixed,2700,9.522,11.482,3.99,0
+DA42,departure,all,resize,2700,10.071,13.014,4.026,0
+DA42,landing,all,center,2700,9.272,10.488,3.96,0
+DA42,landing,all,fixed,2700,9.102,10.451,3.98,0
+DA42,landing,all,resize,2700,9.437,10.62,3.988,1
+DA62,departure,all,center,2700,17.147,64.661,7.558,543
+DA62,departure,all,fixed,2700,20.447,80.717,7.513,723
+DA62,departure,all,resize,2700,24.986,66.423,7.618,835
+DA62,landing,all,center,2700,28.456,101.804,9.481,1087
+DA62,landing,all,fixed,2700,24.487,80.308,8.688,618
+DA62,landing,all,resize,2700,27.84,91.037,9.092,974
+all,all,all,center,10800,10.086,64.799,4.091,1630
+all,all,all,fixed,10800,9.984,59.912,4.094,1341
+all,all,all,resize,10800,10.623,61.793,4.146,1810

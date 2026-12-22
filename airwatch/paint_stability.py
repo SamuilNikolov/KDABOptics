@@ -49,10 +49,16 @@ def load_paint(root,family,seed):
         raise ValueError(f'unexpected paint configuration for {name}')
     if metrics(root/name,True)!=marker['metrics']:
         raise ValueError(f'stale paint summary for {name}')
+    return read_probes(root/name)
+
+
+def read_probes(folder):
     data = {}
-    with (root/name/'full_paint.csv').open(encoding='utf8') as f:
+    with (folder/'full_paint.csv').open(encoding='utf8') as f:
         for row in csv.DictReader(f):
             key = row['model'],row['group'].removeprefix('WX_Heavy_'),row['variant']
+            if key in data or not row['group'].startswith('WX_Heavy_'):
+                raise ValueError('unexpected or duplicate development paint trial')
             data[key] = {k:int(row[k]) for k in COUNTS}
     if set(data)!=set(product(('DA42','DA62'),MODES,VARIANTS)):
         raise ValueError('expected complete Diamond trials')

@@ -50,6 +50,8 @@ Run `python -m airwatch.broad_trial 811` to check the existing training inputs a
 
 Broad doubles Balanced’s hidden width while keeping the same seed, training groups, 20 epochs, consistency penalty of 1.5 and Diamond weight of 1.0. Twin and Wide provide the corresponding width comparison with a penalty of 3 and weight of 1.8. Compare each pair on identical heavy-rain clips at every frame and on Diamond repaint probes every third frame. Count missing detections, withheld calls and wrong types separately. A paint switch requires a type decision on both views. The same flights appear in every comparison. Concurrent training can affect processor timings. This study stays separate from the reserved flights.
 
+After the three stages finish, run `python -m airwatch.broad_audit BroadAudit811 811`. Append completed seed numbers and choose a fresh output name for a repeat. The audit checks the receipts and matches the frame indices to each film’s unique visible exposures. The transitions table distinguishes newly correct answers, lost correct answers and direct swaps between right and wrong. The angular percentile includes all detections, even if the classifier withheld the type. The paint table measures changes relative to each model’s own unedited replay. Its counts span several edits per exposure. The timing table reports the slowest clip’s 95th percentile for each run.
+
 ## Fixed MicaPlex camera layouts
 
 The same command projects aircraft hull vertices at the 5,347 original times into proposed cameras. It first checks the original projected widths to 0.001 px. The [geometry table](metrics/fixed_views_817.csv) contains the fleet and Diamond subsets. The local output adds each aircraft separately. It compares three sensor widths, nine horizontal pinhole fields on 16∶9 sensors and a circular 180° equidistant fisheye on square sensors. Each mount is level, then tested independently at ±2° yaw, ±1° pitch and +5° roll. The 07R and 07L headings are 233.33° and 253.49° true. The middle view aims at 243.41°. The pair counts a complete outline once at the larger available image width.
@@ -115,7 +117,7 @@ Run `python -m airwatch.confidence_study DetailLoss811 ConfidenceSpread811` for 
 
 Strong evidence means a direct ordinary call whose leading score exceeds the runner-up by at least the specified gap. Five such calls must occur within six seconds with a stable leader. History resets after a gap longer than 150 ms, a change in leader or a clutter flag. The spaced version accepts at most one supporting observation per half second. This avoids counting five adjacent frames as sustained evidence.
 
-Consecutive strong calls were common during errors. Spacing at 0.30 suppressed all 487 observed mistakes but also cost 10,292 correct answers and every one of the 163 correct secondary calls in the filtered replays. On these data it is too costly for general use. These comparisons followed inspection of the development failures. Keep the existing candidate unchanged. Repeat the same rules on the fixed camera outputs with `python -m airwatch.confidence_study FixedReplay811 FixedConfidence811 --fixed` when those runs finish. Record any remaining errors and lost coverage.
+Consecutive strong calls were common during errors. Spacing at 0.30 suppressed all 487 observed mistakes but also cost 10,292 correct answers and every one of the 163 correct secondary calls in the filtered replays. On these data it is too costly for general use. These comparisons followed inspection of the development failures. Keep the existing candidate unchanged. Repeat the same rules on the fixed camera outputs with `python -m airwatch.confidence_study FixedReplay811 FixedConfidence811 --fixed`.
 
 ### Why the two blue landings respond differently
 
@@ -191,6 +193,22 @@ After all 60 records are complete, run `python -m airwatch.fixed_audit FixedRepl
 * Inspect `errors.csv` when generated for incorrect assigned labels and calls without a complete association. The separate `timing.csv` pools per-frame costs before taking percentiles. Its processing budget excludes the camera transformation and decoding.
 
 The tracker sees each continuous film, including the time before the target fits. This preserves acquisition delays. Framing changes what the tracker previously saw, even in a later comparison restricted to common frames.
+
+### Fixed camera results across 60 replays
+
+The narrow views localized the aircraft more precisely but lost coverage. Each [complete pass comparison](metrics/fixed_coverage_811.csv) includes frames where the aircraft was clipped or outside the aperture. Only fully visible aircraft can count as correct, wrong, missed or withheld.
+
+| Framing | Fully visible of 10,800 | Correct over whole pass | Wrong | Missed | Withheld |
+|---|---:|---:|---:|---:|---:|
+| Original aim and zoom | 10,800 | 8,742 (80.94%) | 104 | 420 | 1,534 |
+| Original aim, 5° | 7,840 | 6,995 (64.77%) | 0 | 6 | 839 |
+| Fixed aim, 5° | 8,590 | 7,099 (65.73%) | 124 | 92 | 1,275 |
+
+On [6,450 shared full projections](metrics/fixed_paired_811.csv), the three views gave 5,847, 5,727 and 5,740 correct answers respectively. The fixed view made 64 wrong calls here. The other two made none. For the 6,415 observations localized in all three views, angular error at the 95th percentile fell from 0.023273° to 0.020004° and 0.019738°. A fixed 5° crop alone would sacrifice too much coverage. Keep wider acquisition and narrow detail views for separate evaluation.
+
+Across the entire fixed view, 64 DA42 observations were called DA62 and 60 DA62 observations were called DA42. Another error occurred on secondary traffic. The audit counted 495 edge calls and two unexplained calls separately. A [three-second release delay](metrics/fixed_confidence_811.csv) left two primary errors and cost 833 correct primary answers. The spaced 0.30 rule removed all assigned errors here but lost 2,929 correct primary answers and all 98 correct secondary answers.
+
+Under concurrent training, [analysis alone](metrics/fixed_timing_811.csv) took 9.98–10.62 ms at the median and 59.91–64.80 ms at the 95th percentile. The fixed view exceeded 33.33 ms on 1,341 frames. These replay timings include an interrupted session with verified completed clips reused on restart. They cannot establish sustained live throughput.
 
 ## Before the sealed comparison
 
