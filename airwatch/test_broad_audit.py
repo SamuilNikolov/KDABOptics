@@ -5,6 +5,41 @@ from . import broad_audit as audit
 
 
 class BroadAuditTests(TestCase):
+    def test_totals_reconcile_repeated_and_unique_exposures(self):
+        row = dict(actor='DA62',phase='landing',n=2,correct=1,wrong=1,missed=0,abstained=0,seed=811)
+        rain = [dict(row,family=f) for f in (*audit.CONTROLS,'Broad')]
+        paint = [dict(r,area=area,paired=1,switches=1,gained_calls=0,lost_calls=0,changed=1)
+                 for r in rain for area in audit.PROBES]
+        hist = [dict(row,frames=2,correct=4,wrong=4)]
+        report = dict(rain=rain,paint=paint,persistence=hist)
+        with patch.object(audit,'SUBSETS',[('DA62','landing')]):
+            self.assertEqual(len(list(audit.totals(report,[811]))),12)
+            with self.assertRaises(ValueError):
+                list(audit.totals(report,[811,812]))
+            paint[0]['changed'] = 0
+            with self.assertRaisesRegex(ValueError,'paint transitions'):
+                list(audit.totals(report,[811]))
+            hist[0]['frames'] = 3
+            with self.assertRaisesRegex(ValueError,'exposure and training'):
+                list(audit.totals(report,[811]))
+
+    def test_persistence_counts_frames_once_and_respects_gaps(self):
+        rows = audit.persistence([['wrong','wrong','wrong','correct','missed','correct'],
+                                  ['wrong','wrong','wrong','abstained','abstained','wrong']],
+                                 [0,1,4,5,6,7],[10]*6,[100]*6)
+        clean,mixed,repeated = rows
+        self.assertEqual((clean['frames'],clean['no_calls'],clean['any_correct']),(2,1,1))
+        self.assertEqual((mixed['any_correct'],mixed['wrong_per_frame']),(1,1))
+        self.assertEqual((repeated['frames'],repeated['wrong'],repeated['longest_consecutive_frames']),(3,6,2))
+        self.assertEqual(sum(row['frames'] for row in rows),6)
+
+    def test_persistence_rejects_bad_outcomes_or_geometry(self):
+        cases = [(['correct','extra'],[1,2],[20,45]),(['correct','wrong'],[2,2],[10,10]),
+                 (['wrong'],[2],[1,1]),(['missed','correct'],[1,2],[1,float('nan')])]
+        for states,indices,width in cases:
+            with self.assertRaises(ValueError):
+                audit.persistence([states],indices,[10,10],width)
+
     def test_improved_coverage_can_still_introduce_errors(self):
         row = audit.paired(['abstained','missed','correct','wrong','correct','abstained'],
                            ['correct','correct','wrong','correct','correct','wrong'])

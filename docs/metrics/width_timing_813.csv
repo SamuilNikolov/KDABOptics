@@ -1,0 +1,13 @@
+seed,family,worst_clip_ms95
+811,Balanced,30.36
+811,Twin,13.41
+811,Wide,38.06
+811,Broad,14.28
+812,Balanced,96.2
+812,Twin,15.22
+812,Wide,204.22
+812,Broad,13.12
+813,Balanced,11.76
+813,Twin,14.98
+813,Wide,12.46
+813,Broad,12.36

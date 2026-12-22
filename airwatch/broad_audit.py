@@ -79,14 +79,76 @@ def compare(clips,seed,results,paint,pairs):
                 paint=[dict(seed=seed,**r) for r in probe_rows(paint)])
 
 
+def persistence(states,indices,aspect,width):
+    """Count exposures once, separating recurring mistakes from unanswered frames."""
+    y = np.asarray(states)
+    idx = np.asarray(indices)
+    geometry = np.asarray([aspect,width],float)
+    if (y.ndim!=2 or not y.size or idx.shape!=(y.shape[1],) or np.any(np.diff(idx)<=0)
+            or not np.isin(y,OUTCOMES).all() or geometry.shape!=(2,len(idx))
+            or not np.isfinite(geometry).all() or np.any(geometry[1]<=0)
+            or np.any((geometry[0]<0)|(geometry[0]>180))):
+        raise ValueError('invalid development exposure matrix')
+    hist = {k:(y==k).sum(axis=0) for k in OUTCOMES}
+    n = len(y)
+    wrong = hist['wrong']
+    rows = []
+    for count in np.unique(wrong):
+        mask = wrong==count
+        runs = np.split(idx[mask],np.flatnonzero(np.diff(idx[mask])!=1)+1)
+        rows.append(dict(runs=n,wrong_per_frame=int(count),frames=int(mask.sum()),
+                         any_correct=int((hist['correct'][mask]>0).sum()),
+                         all_correct=int((hist['correct'][mask]==n).sum()),
+                         no_calls=int(((hist['correct'][mask]+count)==0).sum()),
+                         longest_consecutive_frames=max(map(len,runs)),
+                         median_aspect_deg=round(float(np.median(geometry[0,mask])),3),
+                         median_width_px=round(float(np.median(geometry[1,mask])),2),
+                         **{k:int(v[mask].sum()) for k,v in hist.items()}))
+    return rows
+
+
+def totals(report,seeds):
+    """Reconcile unique-exposure counts with per-training and per-aircraft totals."""
+    if not seeds or len(set(seeds))!=len(seeds):
+        raise ValueError('use distinct seeds')
+    for actor,phase in SUBSETS:
+        part = [r for r in report['persistence'] if actor in ('all',r['actor']) and phase in ('all',r['phase'])]
+        for area in ('rain',*PROBES):
+            sums = []
+            for family in (*CONTROLS,'Broad'):
+                data = [r for r in report['rain' if area=='rain' else 'paint']
+                        if (r['family'],r['actor'],r['phase'],r.get('area','rain'))==(family,actor,phase,area)]
+                if sorted(r['seed'] for r in data)!=sorted(seeds) or len({r['n'] for r in data})!=1:
+                    raise ValueError('missing or mismatched seed')
+                fields = ('n',*OUTCOMES)
+                if area!='rain':
+                    fields+=('paired','switches','lost_calls','gained_calls','changed')
+                row = {k:sum(r[k] for r in data) for k in fields}
+                if sum(row[k] for k in OUTCOMES)!=row['n'] or row['n']<=0:
+                    raise ValueError('inconsistent decision counts')
+                if area!='rain' and row['changed']!=row['switches']+row['lost_calls']+row['gained_calls']:
+                    raise ValueError('inconsistent paint transitions')
+                sums.append(row)
+                yield dict(actor=actor,phase=phase,area=area,family=family,seeds=' '.join(map(str,seeds)),**row)
+            if len({r['n'] for r in sums})!=1:
+                raise ValueError('unequal opportunities across recipes')
+            if area=='rain' and (sum(r['frames'] for r in part)*len(seeds)!=sums[0]['n']
+                    or any(sum(r[k] for r in part)!=sum(r[k] for r in sums) for k in OUTCOMES)):
+                raise ValueError('exposure and training counts disagree')
+
+
 def study(seeds):
     if not seeds or len(set(seeds))!=len(seeds):
         raise ValueError('use distinct completed seeds')
     for seed in seeds:
         verify(seed)
     controls = completed(ROOT,CONTROLS)
-    clips = {k:(a,p,idx) for k,a,p,idx,*_ in observations()}
-    report = dict(rain=[],transitions=[],paint=[],timing=[])
+    clips,geometry = {},{}
+    for k,a,p,idx,aspect,width,*_ in observations():
+        clips[k] = (a,p,idx)
+        geometry[k] = (aspect,width)
+    report = dict(rain=[],transitions=[],paint=[],timing=[],persistence=[])
+    decisions = []
     for seed in seeds:
         results,paint = {},{}
         for family in (*CONTROLS,'Broad'):
@@ -98,10 +160,24 @@ def study(seeds):
                 expected = controls[family][seed]
                 paint[family] = load_paint(ROOT,family,seed)
             results[family] = load_results(folder,clips,expected)
+            states,angles = zip(*results[family])
+            if family==CONTROLS[0]:
+                reference = angles
+            elif not np.array_equal(reference,angles,equal_nan=True):
+                raise ValueError('width comparison changed localized observations')
+            decisions.append(states)
             report['timing'].append(dict(seed=seed,family=family,
                                          worst_clip_ms95=metrics(folder,False)['p95']))
         for key,rows in compare(clips,seed,results,paint,PAIRS).items():
             report[key].extend(rows)
+    offset = 0
+    matrix = np.array(decisions)
+    for k,(actor,phase,idx) in clips.items():
+        part = matrix[:,offset:offset+len(idx)]
+        for row in persistence(part,idx,*geometry[k]):
+            report['persistence'].append(dict(actor=actor,phase=phase,seeds=' '.join(map(str,seeds)),**row))
+        offset+=len(idx)
+    report['totals'] = list(totals(report,seeds))
     return report
 
 

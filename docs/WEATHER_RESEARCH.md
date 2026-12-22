@@ -52,6 +52,21 @@ Broad doubles Balanced’s hidden width while keeping the same seed, training gr
 
 After the three stages finish, run `python -m airwatch.broad_audit BroadAudit811 811`. Append completed seed numbers and choose a fresh output name for a repeat. The audit checks the receipts and matches the frame indices to each film’s unique visible exposures. The transitions table distinguishes newly correct answers, lost correct answers and direct swaps between right and wrong. The angular percentile includes all detections, even if the classifier withheld the type. The paint table measures changes relative to each model’s own unedited replay. Its counts span several edits per exposure. The timing table reports the slowest clip’s 95th percentile for each run.
 
+#### First three width repeats
+
+Run `python -m airwatch.broad_audit BroadCheck813 811 812 813`. The [paired totals](metrics/width_totals_813.csv) cover the same 5,347 visible frames in each training repeat. All four recipes missed 810 of the 16,041 opportunities across seeds. The detector and localization matched frame for frame within each seed. These are single-mask development comparisons with 1.2 seconds of history.
+
+| Recipe | Correct | Wrong | Withheld | DA62 correct of 3,198 | DA62 wrong |
+|---|---:|---:|---:|---:|---:|
+| Balanced | 13,780 | 172 | 1,279 | 1,782 | 162 |
+| Broad | 13,999 | 240 | 992 | 1,745 | 231 |
+| Twin | 13,384 | 211 | 1,636 | 1,539 | 203 |
+| Wide | 13,782 | 242 | 1,207 | 1,629 | 233 |
+
+Doubling Balanced’s width added 219 correct calls but also 68 errors. [By seed](metrics/width_rain_813.csv), correct answers changed by −38, +115 and +142. Wrong calls increased on all three. On tail edits, Broad produced 274 errors versus 191 for Balanced. On body edits, the published label switched 145 times in 3,094 paired calls versus 117 in 3,049. These results give no reason to promote Broad for livery robustness. The [CPU measurements](metrics/width_timing_813.csv) are the maximum clip p95 per run under varying concurrent workloads.
+
+The [recurrence table](metrics/width_persistence_813.csv) counts each visible exposure once across all twelve runs. At least one run was wrong on 144 exposures. On 357 none reported a type. All twelve misidentified the DA62 as DA42 on landing frames 188–209, a continuous run of 22 frames. Median projected width there was 120 px and median nose-to-camera angle was 9.825°. This is a useful development failure to replay across the remaining seeds. The single flight cannot establish a general angular threshold.
+
 ## Fixed MicaPlex camera layouts
 
 The same command projects aircraft hull vertices at the 5,347 original times into proposed cameras. It first checks the original projected widths to 0.001 px. The [geometry table](metrics/fixed_views_817.csv) contains the fleet and Diamond subsets. The local output adds each aircraft separately. It compares three sensor widths, nine horizontal pinhole fields on 16∶9 sensors and a circular 180° equidistant fisheye on square sensors. Each mount is level, then tested independently at ±2° yaw, ±1° pitch and +5° roll. The 07R and 07L headings are 233.33° and 253.49° true. The middle view aims at 243.41°. The pair counts a complete outline once at the larger available image width.
