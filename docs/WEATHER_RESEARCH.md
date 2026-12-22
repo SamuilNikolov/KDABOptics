@@ -438,6 +438,24 @@ One additional correct Full HD answer arrived late. The [per-clip comparisons](m
 
 The [original render logs](metrics/paced_capture_811.csv) record Full HD delivery at 29.99–30.00 fps with only the first eye enabled. Its clip-level p95 frame age was 40.97–42.35 ms before recognition. The older 720p captures delivered 16.07–30.00 fps with a different camera configuration and concurrent workload. These recordings support matched scene-time recognition comparisons. Isolating the rendering cost of resolution requires a new controlled capture with the same eyes and load. Neither these timings nor the single-camera replay establish six-feed real-time performance.
 
+### Reviewing the matched clips
+
+Generate a 13-second comparison with the following command. The two views are stacked so both can use the full width of the video. The 720p crop is enlarged three times and the Full HD crop twice. Both show the same angular region. Each crop stays fixed throughout its shot. The source credit strips remain visible. The optional encoding limit reduces CPU contention while keeping playback at 30 fps.
+
+```powershell
+python -m airwatch.resolution_review ResolutionReview811 --max-fps 6
+```
+
+Open `Results/Recognition/weather/ResolutionReview811/KDAB_resolution.mp4`. The header identifies the simulated aircraft for review. Each estimate comes from the corresponding stored replay. Type withheld means the system localized the aircraft and declined to identify it. During injected outages the skipped image area stays blank. Replay age includes scheduled playback, decoding and recognition.
+
+| Time | Scene | What to check |
+| --- | --- | --- |
+| 0–4 s | Blue DA42 departure | Full HD accepts the type while 720p withholds it. |
+| 4–8 s | Blue DA62 landing | Full HD temporarily withholds the type while 720p retains it. |
+| 8–13 s | Stock DA62 landing | Both sensors misidentify the DA62 as a DA42 after a 400 ms gap. |
+
+These excerpts were selected to show contrasting outcomes. Use the full matched benchmark for rates. Individual rain streaks differ between renders.
+
 ### Short camera interruptions
 
 The default tracker expires after 350 ms. Skipping 12 consecutive exposures at 30 Hz leaves 433 ms between measurements. In the Full HD burst trial the stock and white DA62 each acquired a new track that briefly accepted DA42 during landing. This motivates a separate experiment.
