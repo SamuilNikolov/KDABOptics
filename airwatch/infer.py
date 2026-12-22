@@ -197,12 +197,56 @@ class Track:
         return scores.mean(axis=0)
 
 
+def gap_matches(tracks,boxes,last,t):
+    """Associate isolated detections across a short camera outage, never an ordinary miss."""
+    if last is None or not .35<=t-last<=.45 or not boxes:
+        return []
+    # Only use uninterrupted, recent image motion. Do not consult type or report data.
+    pairs = []
+    for tr in tracks:
+        if tr.history[-1][0]!=last:
+            continue
+        recent = [(s,b) for s,b in tr.history if s>=last-.6]
+        if len(recent)<8 or last-recent[0][0]<.3:
+            continue
+        times = np.array([s-last for s,b in recent])
+        if np.max(np.diff(times))>.1:
+            continue
+        centers = np.stack([b.center for s,b in recent])
+        width = np.median([b.width for s,b in recent])
+        offsets = times-times.mean()
+        velocity = (offsets@centers)/(offsets@offsets)
+        origin = centers.mean(axis=0)-times.mean()*velocity
+        err = np.linalg.norm(centers-origin-times[:,None]*velocity,axis=1)
+        if np.percentile(err,90)>.06*width:
+            continue
+        projected = origin+(t-last)*velocity
+        candidates = [i for i,b in enumerate(boxes)
+                      if np.linalg.norm(b.center-projected)<.4*width]
+        if len(candidates)!=1:
+            continue
+        i, = candidates
+        b = boxes[i]
+        if (b.prob.sum()<.73 or abs(np.log(b.width/width))>.2
+                or np.linalg.norm((b.center-projected)*[1,1.4])>.15*width):
+            continue
+        # A competing track, even one too short to fit, makes this association unsafe.
+        if any(other is not tr and other.cost(t,b)<1e3 for other in tracks):
+            continue
+        pairs.append((tr,i))
+    return [(tr,i) for tr,i in pairs if sum(j==i for _,j in pairs)==1]
+
+
 class Tracker:
-    def __init__(self):
+    def __init__(self,*,bridge_gaps=False):
         self.tracks = []
         self.counter = 0
+        self.bridge_gaps = bridge_gaps
+        self.last = None
 
     def step(self,t,boxes):
+        linked = gap_matches(self.tracks,boxes,self.last,t) if self.bridge_gaps else []
+        self.last = t
         self.tracks = [tr for tr in self.tracks if 0<t-tr.history[-1][0]<.35]
         unmatched = set(range(len(boxes)))
         if self.tracks and boxes:
@@ -211,6 +255,11 @@ class Tracker:
                 if cost[i,j]<1e3:
                     self.tracks[i].push(t,boxes[j])
                     unmatched.remove(j)
+        # A gap of at least 350 ms expired all previous tracks in the normal assignment.
+        for tr,i in linked:
+            tr.push(t,boxes[i])
+            self.tracks.append(tr)
+            unmatched.remove(i)
         for i in sorted(unmatched):
             if boxes[i].prob.sum()<.73:
                 continue

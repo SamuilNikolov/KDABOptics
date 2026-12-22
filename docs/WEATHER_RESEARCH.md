@@ -414,6 +414,28 @@ python -m airwatch.paced_replay PacedHD811 --coats blue white stock --patterns s
 
 The output includes one row per scheduled exposure, the model file hashes and a summary by clip and loss pattern. Age runs from the scheduled exposure through local decode and inference. The 33.33 ms deadline includes first-frame processing. It excludes loading the model, opening the file, live rendering, transport, scoring and display. The scorer only receives reference labels after inference on the entire clip. Compare on-time correct answers against all scheduled exposures to include the cost of dropped frames.
 
+Use separate run names for the 720p reference, Full HD, and the portable OpenCV detail detector. The first input to each report acts as the reference. The silhouette networks use OpenCV in both cases. The machine running the benchmark must have the original recordings to verify the camera and scene clock.
+
+```powershell
+python -m airwatch.paced_replay Paced720811 --edge 1280 --coats blue white stock --patterns steady periodic burst
+python -m airwatch.paced_report PacedEdge811 Paced720811 PacedHD811
+python -m airwatch.paced_replay PacedCV811 --backend opencv --coats blue white stock --patterns steady periodic burst
+python -m airwatch.paced_report PacedBackend811 PacedHD811 PacedCV811
+```
+
+The report checks the stored counts, event timing, camera alignment, scene times, trial sets and weight hashes. Read the baseline and control columns together. Each run is compared to its own steady playback. Later runs are also compared to the first run with the same loss pattern. Times are pooled across processed exposures. The paired angle percentiles use only targets found in both runs. Gained and lost correct counts use exposures processed in both runs, while dropped correct counts describe baseline successes skipped in the comparison. Label changes include transitions to or from an unanswered frame.
+
+### Short camera interruptions
+
+The default tracker expires after 350 ms. Skipping 12 consecutive exposures at 30 Hz leaves 433 ms between measurements. In the Full HD burst trial the stock and white DA62 each acquired a new track that briefly accepted DA42 during landing. This motivates a separate experiment.
+
+```powershell
+python -m airwatch.paced_replay PacedBridge811 --bridge-gaps --coats blue white stock --patterns steady periodic burst
+python -m airwatch.paced_report PacedGap811 PacedHD811 PacedBridge811
+```
+
+This opt-in replay setting allows association across a 350–450 ms camera gap only when the track was measured at the previous camera exposure. It requires a stable motion fit, one isolated detection close to the predicted center with similar width and no competing track. It preserves the track's outline history and leaves the stricter 350 ms expiry for relaxed classification margins in place. It emits nothing during the gap. A newly arriving lookalike on the same path could still be misassociated. Check crossings and secondary tracks before using it in other settings.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

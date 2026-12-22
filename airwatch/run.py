@@ -28,10 +28,12 @@ class Analyzer:
     def __init__(self, lenses, net=None, runway=None, method='silhouette',normalize=False,
                  segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
                  recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
-                 startup_margin=False,retain=False):
+                 startup_margin=False,retain=False,bridge_gaps=False):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
+        if bridge_gaps and self.ring:
+            raise ValueError('gap association requires a single camera')
         if startup_margin and (self.ring or method!='silhouette'):
             raise ValueError('startup margin requires a single silhouette detail camera')
         self.startup = StartupMargin() if startup_margin else None
@@ -63,7 +65,7 @@ class Analyzer:
                 raise ValueError('Detail estimates require a rectilinear runway lens of 22 degrees or less')
             self.search = DetailDetector(net,1280/self.lens.w if normalize else 1.,sweep,
                                          reference_sweep=reference_sweep)
-            self.tracker = Tracker()
+            self.tracker = Tracker(bridge_gaps=bridge_gaps)
             self.refiner = Refiner() if method=='jet-hog' else None
             if (segment or outline) and method!='silhouette':
                 raise ValueError('foreground and outline candidates require silhouette mode')
