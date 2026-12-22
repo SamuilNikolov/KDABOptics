@@ -1,0 +1,13 @@
+{
+  "name": "DetectorProbe811",
+  "model": "Robust811",
+  "backend": "opencv",
+  "platform": "Windows",
+  "arch": "AMD64",
+  "opencv": "4.11.0",
+  "numpy": "2.1.3",
+  "providers": [
+    "OpenCV"
+  ],
+  "weights": "23520b763e70992708476e7d1279445d4e718c8dc87867f0ee27a504af5231f7"
+}

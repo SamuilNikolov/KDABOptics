@@ -553,6 +553,21 @@ python -m airwatch.paced_report PacedSustainDelta811 PacedHD811 PacedSustain811
 python -m airwatch.outage_report OutageSustain811 PacedHD811 PacedSustain811
 ```
 
+### Detector backend comparison
+
+Keep weights and the two silhouette classifiers fixed. Change the detail detector between ONNX Runtime CPU and OpenCV DNN. The paired report counts differences in delivered inputs. After the first such mismatch it excludes the rest of that clip from the comparison of identical delivery histories. A change of answer availability is distinct from switching the predicted type. The angular comparison is the absolute difference between the two errors relative to the reference ray. It does not measure the separation between the estimated rays.
+
+```powershell
+python -m airwatch.backend_agreement Agreement811 PacedHD811 PacedCV811 --evidence Limits811
+python -m airwatch.backend_probe DetectorProbe811
+```
+
+The optional evidence file contributes baseline margins only after the separate direct replay reproduces the frame times, associated track IDs, accepted labels and outcomes for every steady exposure. Neither the detector nor the classifier receives those results.
+
+The [numerical probe](metrics/detector_probe_811.csv) uses a fixed selection of first-pass windows at frames 16, 24 and 32 of four blue Diamond Full HD clips. Each batch is byte-identical at the two detector inputs. On this Windows laptop, the raw outputs differed slightly in all 360 windows. The largest logit difference was 0.00000763. Both implementations kept the same 30 proposals at the background threshold. The largest center adjustment difference was 0.000013 pixels. This limited check covers the first pass only. Small differences may affect subsequent crops and temporal decisions.
+
+On an Apple Silicon machine with the same model and recordings, run the probe with `--backend coreml` and use a fresh output name. The provider must be available in the local ONNX Runtime build. Check the recorded providers and compare window digests before comparing results. These Windows measurements do not predict Mac performance.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.
