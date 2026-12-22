@@ -1275,6 +1275,21 @@ The two delta commands require completed replays. The weather command also requi
 
 The summary compares short, full and on-demand decisions under 50% motion support. Gains and losses use the full second silhouette as the reference policy. Misses count aircraft absent from the tracks, including misses in all arms. Withheld labels count localized aircraft without a published type. The changes file, when present, also records differences in metric availability. Timings come from the on-demand replay alone. Use the alternating timing tool for relative speed claims.
 
+#### Sparse history under heavy rain
+
+On the [development weather replay](metrics/demand_weather_group_811.csv), requesting the second residual only when needed recovered 5,027 of 5,347 rain primary exposures with zero wrong, 86 missed and 234 withheld. Secondary rain results were 813 correct, five wrong, 990 missed and 408 withheld across 2,216 projections. The resulting history can produce different decisions even when both methods see the same track.
+
+All five errors occurred during the C172P departure on track 3 at frames 396, 397, 399, 400 and 403. The secondary DA62 was called DA42. Both full histories withheld at those times. The short silhouette gap was below 0.01 each time. The sparse second branch sustained the conflicting type with a gap of 0.100–0.106. These were the only five sustained backup calls across the 20 weather clips. The offline `demand_no_sustain` comparison withholds their type and dependent pose, leaving ordinary and retained fallback calls eligible. This screen was motivated by the observed errors. It requires an independent check.
+
+There were no unmatched or duplicate publications. [Per-clip analysis timing](metrics/demand_weather_timing_811.csv) exceeded 33.33 ms on 8,123 of 10,735 frames across M4, M6 and heavy rain. The laptop switched to battery before this run completed. Use the paired replay for speed comparisons.
+
+```powershell
+$r = 'Results/Recognition/weather'
+python -m airwatch.score --name weather/DemandWeather811 --groups WX_Heavy M4 M6 --stride 1 --save --backend cpu --weights "$r/Robust811/detail.onnx" --segment "$r/Edge811/mask.onnx" --outline "$r/TrafficMix811/outline.onnx" --pair "$r/Standard811/mask.onnx" "$r/Standard811/outline.onnx" --history 6 --recheck --clutter-check --startup-margin --retain --sustain --crop-mode polarity --sweep slow_search --release-policy half_rate --outline-coverage 0.5 --motion-support 0.5 --min-msl-m 0 --frame-margin 0.1 --demand-fallback
+python -m airwatch.track_audit --name weather/DemandWeather811
+python -m airwatch.weather_fleet DemandFleet811 SustainWeather811 SearchWeather811 DemandWeather811
+```
+
 #### Whole-fleet weather replay
 
 These are development replays of ten 720p heavy rain passes, five 944 × 531 mixed M4 passes and five 720p rooftop M6 passes. All counts are correlated aircraft exposures. The interior fallback combines two recorded histories on identical tracks. It is an offline decision test. Only the individual sweeps have measured timings here.
@@ -1462,6 +1477,12 @@ python -m airwatch.low_gap GapRain812 --weather SustainWeather811 SearchWeather8
 python -m airwatch.low_gap GapControl812 --paint Pair812ControlDeparture Pair812ControlLand
 python -m airwatch.low_gap GapContour812 --paint Pair812ContourDeparture Pair812ContourLand
 ```
+
+### Requiring a stronger history before a weak decision
+
+Repeat each `low_gap` command above with a fresh destination and `--prior-gap 0.30`. This [additional screen](metrics/prior_gap_summary_812.csv) requires five earlier direct, ordinary calls with at least a 0.30 gap within the preceding six seconds. It resets support when the leading candidate changes, motion becomes uncertain, the target becomes too small or the continuous observation window breaks.
+
+At a 0.05 final floor, the stronger requirement blocked all 12 additional M6 B739 errors. The 122 existing errors remained. The rank rain primary gain stayed at 52. The short silhouette retained its 32 extra correct primary calls in rain but lost all 31 additional correct secondary calls. On the Full HD short silhouette the primary gain fell from 92 to 64. At 0.025 the two additional white DA62 errors persisted. Keep the 0.10 default. For seed 813 report the guarded and unguarded 0.05 screens against that default.
 
 ### Compatibility
 

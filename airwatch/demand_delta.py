@@ -17,7 +17,7 @@ from .weather_fleet import manifest,verify_clock
 
 SETTINGS = dict(release_policy='half_rate',outline_coverage=.5,motion_support=.5,
                 min_msl_m=0.,frame_margin=.1,demand_fallback=True)
-MODES = (None,'short_50','interior_50','demand')
+MODES = (None,'short_50','interior_50','demand','demand_no_sustain')
 
 
 def conditions(a,b,*,weather=False):
@@ -51,8 +51,12 @@ def compare(left,right,demand,lens,actor,projected,links):
                 raise ValueError('invalid demand observation')
             if o['motion_support']<.5 and (o['visual_model'] or o['metric'] is not None):
                 raise ValueError('unresolved motion was published')
-            events[k] = {m:cases[k][m] for m in MODES[:-1]}
+            events[k] = {m:cases[k][m] for m in MODES[:3]}
             events[k]['demand'] = o['visual_model'],o['metric'] is not None
+            # A sparse sample history can cross the sustained threshold when
+            # both full-rate residuals abstain. Screen withholding only that output.
+            blocked = o.get('residual_fallback') and o.get('sustained')
+            events[k]['demand_no_sustain'] = (None,False) if blocked else events[k]['demand']
     result = []
     n = sum(ref==actor for i,ref in projected)
     changed = []

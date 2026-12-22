@@ -50,11 +50,16 @@ class CadenceReleaseTests(unittest.TestCase):
             return compare(frame(a,c),frame(b,c),frame(trial,dict(c,motion_support=1.)),
                            lens,'DA42',projected,links)
         records,changes = audit(dict(a,motion_support=.9))
-        self.assertEqual([r['target_correct'] for r in records],[0,1,0])
-        self.assertEqual([r['target_lost'] for r in records],[1,0,1])
-        self.assertEqual([r['secondary_missed'] for r in records],[1,1,1])
+        self.assertEqual([r['target_correct'] for r in records],[0,1,0,0])
+        self.assertEqual([r['target_lost'] for r in records],[1,0,1,1])
+        self.assertEqual([r['secondary_missed'] for r in records],[1,1,1,1])
         self.assertEqual(records[-1]['target_abstained'],1)
-        self.assertEqual(len(changes),2)
+        self.assertEqual(len(changes),3)
+        for sparse,sustained in ((True,True),(True,False),(False,True)):
+            records,_ = audit(dict(b,motion_support=.8,residual_fallback=sparse,sustained=sustained))
+            self.assertEqual(records[-2]['target_correct'],1)
+            self.assertEqual(records[-1]['target_correct'],int(not (sparse and sustained)))
+            self.assertEqual(records[-1]['target_metrics'],int(not (sparse and sustained)))
         with self.assertRaises(ValueError):
             audit(dict(b,motion_support=.2))
         with self.assertRaises(ValueError):

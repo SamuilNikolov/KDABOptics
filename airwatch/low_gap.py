@@ -1,6 +1,6 @@
 """Audit DA62 landing recovery and screen weaker sustained decisions without changing the tracker."""
 import argparse
-from collections import Counter,defaultdict
+from collections import Counter,defaultdict,deque
 from math import isfinite
 from statistics import median
 
@@ -17,8 +17,11 @@ LANDING = 'WX_Heavy_landing/04_DA62_landing'
 WINDOWS = (('full',0,None),('before',0,146),('failure',146,210),('after',210,300),('late',300,None))
 
 
-def screen(frames,scale):
+def screen(frames,scale,prior_gap=None):
     """Only prior track evidence and a fresh direct silhouette may generate a proposal."""
+    if prior_gap is not None and not .18<=prior_gap<=1:
+        raise ValueError('expected a prior score gap from .18 to 1')
+    anchors = {}
     state = SustainedMargin()
     last,stamp = -1,float('-inf')
     events = {}
@@ -28,6 +31,7 @@ def screen(frames,scale):
             raise ValueError('invalid replay clock')
         last,stamp = i,t
         state.prune(t)
+        anchors = {k:v for k,v in anchors.items() if k in state.state}
         for o in f['observations']:
             key = i,o['track']
             if key in events or key[1] is None:
@@ -45,6 +49,17 @@ def screen(frames,scale):
             if o.get('sustained') and (not ready or not label):
                 raise ValueError('cannot reconstruct the recorded sustained support')
             opportunity = bool(ready and not label and .025<=gap<.10)
+            if prior_gap is not None:
+                previous = state.state.get(key[1])
+                if not previous or previous[0]!=leader:
+                    anchors.pop(key[1],None)
+                strong = anchors.setdefault(key[1],deque(maxlen=5))
+                while strong and t-strong[0]>6.:
+                    strong.popleft()
+                opportunity = opportunity and len(strong)==5
+                if (label and gap>=prior_gap and not o.get('rechecked') and not o.get('retained')
+                        and not o.get('sustained') and not o['clutter_check'] and o['width_px']*scale>=60):
+                    strong.append(t)
             source = ('withheld' if not label else 'retained' if o.get('retained') else
                       'sustained' if o.get('sustained') else 'ordinary')
             events[key] = (label,leader,gap,source,opportunity)
@@ -110,7 +125,7 @@ def validate(settings):
         raise ValueError('use a replay without subsequent release filters')
 
 
-def weather(folder):
+def weather(folder,prior_gap=None):
     clips,metadata,_ = manifest(folder)
     links = defaultdict(list)
     for r in rows(folder,'associations.csv'):
@@ -123,7 +138,7 @@ def weather(folder):
         frames = read(folder/(clip.replace('/','_')+'.json'))
         if len(frames)!=n:
             raise ValueError('incorrect frame count')
-        data,assigned = audit(screen(frames,1.),links[clip])
+        data,assigned = audit(screen(frames,1.,prior_gap),links[clip])
         if (len(assigned)!=int(metadata[clip]['found']) or
                 data[.1,'target_correct']!=int(metadata[clip]['visual_correct'])):
             raise ValueError('control disagrees with summary')
@@ -135,10 +150,10 @@ def weather(folder):
         yield group,clip,data,detail
 
 
-def paint(folders):
+def paint(folders,prior_gap=None):
     for item in trials(folders):
         validate(item['settings'][0])
-        data,_ = audit(screen(item['frames'],1280/1920),item['links'])
+        data,_ = audit(screen(item['frames'],1280/1920,prior_gap),item['links'])
         yield 'paint','_'.join(item['key']),data,None
 
 
@@ -147,6 +162,7 @@ def main():
     p.add_argument('name')
     p.add_argument('--weather',nargs='+',default=[])
     p.add_argument('--paint',nargs='+',default=[])
+    p.add_argument('--prior-gap',type=float,help='also require five direct ordinary votes at this gap within six seconds')
     a = p.parse_args()
     dest = ROOT/a.name
     names = [*a.weather,*a.paint]
@@ -156,9 +172,9 @@ def main():
     groups = defaultdict(Counter)
     episodes,clips = [],[]
     clock = None
-    runs = [(name,weather(ROOT/name)) for name in a.weather]
+    runs = [(name,weather(ROOT/name,a.prior_gap)) for name in a.weather]
     if a.paint:
-        runs.append(('+'.join(a.paint),paint([ROOT/k for k in a.paint])))
+        runs.append(('+'.join(a.paint),paint([ROOT/k for k in a.paint],a.prior_gap)))
     for run,source in runs:
         for group,clip,data,detail in source:
             groups[run,group].update(data)
@@ -170,6 +186,9 @@ def main():
             clips.extend(dict(run=run,group=group,clip=clip,**r) for r in report(data))
     summary = [dict(run=k,group=g,**r) for (k,g),data in groups.items() for r in report(data)]
     dest.mkdir(exist_ok=False)
+    if a.prior_gap is not None:
+        for r in [*summary,*clips,*episodes]:
+            r['prior_gap'] = a.prior_gap
     table(dest/'summary.csv',summary)
     table(dest/'clips.csv',clips)
     if episodes:
