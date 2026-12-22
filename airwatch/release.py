@@ -12,6 +12,7 @@ def publication_options(p):
     fallback = p.add_mutually_exclusive_group()
     fallback.add_argument('--residual-fallback',action='store_true',help='also test the long motion silhouette on shared slow_search tracks')
     fallback.add_argument('--selective-fallback',action='store_true',help='skip backup silhouettes near the frame boundary or after a confident call')
+    fallback.add_argument('--demand-fallback',action='store_true',help='only run backup silhouettes on unresolved interior candidates with usable motion')
     p.add_argument('--release-policy',choices=tuple(POLICIES),help='filter weak early labels after tracking')
     p.add_argument('--frame-margin',type=float,help='withhold type and pose near an edge, in box widths and heights')
     p.add_argument('--min-msl-m',type=float,help='withhold type and pose if the conditional altitude falls below this local MSL bound in metres')
@@ -27,6 +28,22 @@ def request_backup(o,lens):
         return True
     first,second = sorted(o['model_scores'].values(),reverse=True)[:2]
     return first-second<.3
+
+
+def needs_confirmation(o,lens):
+    """An accepted backup may only fill an unresolved, matching primary candidate."""
+    return (o['visual_model'] is None and o['candidate'] is not None and not o.get('clutter_check')
+            and frame_clearance(o,lens.w,lens.h)>=.25)
+
+
+def geometry_only(o):
+    """Give a dormant branch the detection history without copying type evidence."""
+    observation = {k:o[k] for k in ('track','center_px','anchor_px','width_px','height_px','type_method')}
+    if 'rechecked' in o:
+        observation['rechecked'] = o['rechecked']
+    withhold(observation)
+    observation.update(candidate=None,model_scores={},score=0.)
+    return observation
 
 
 def select(short,long,consensus=False):

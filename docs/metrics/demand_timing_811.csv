@@ -1,0 +1,5 @@
+actor,phase,coat,backup_samples,policy,frames,warmup,timed,ms50,ms95,total_ms,over_budget,observations,calls,fallback,target_correct,target_wrong,secondary_correct,secondary_wrong,edge_calls,duplicate_calls,unexplained_calls,metrics,gained,lost,changed
+DA42,landing,blue,863,interior,540,30,510,50.951,78.922,27037.949,510,863,263,94,263,0,0,0,0,0,0,263,0,0,0
+DA42,landing,blue,364,demand,540,30,510,45.387,64.402,23836.371,510,863,262,93,262,0,0,0,0,0,0,262,0,1,0
+DA62,departure,white,812,interior,540,30,510,51.447,65.703,25834.782,510,812,511,0,342,0,169,0,0,0,0,511,0,0,0
+DA62,departure,white,225,demand,540,30,510,43.179,58.412,22326.851,498,812,511,0,342,0,169,0,0,0,0,511,0,0,0

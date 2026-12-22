@@ -18,7 +18,7 @@ from .weather_data import ROOT
 
 
 def make(lenses,params,policies=('short','interior')):
-    if any(k not in ('short','interior','selective') for k in policies):
+    if any(k not in ('short','interior','selective','demand') for k in policies):
         raise ValueError('unknown fallback policy')
     paths = [ROOT/k for k in ('Robust811/detail.onnx','Edge811/mask.onnx','TrafficMix811/outline.onnx',
                               'Standard811/mask.onnx','Standard811/outline.onnx')]
@@ -30,7 +30,8 @@ def make(lenses,params,policies=('short','interior')):
                      sweep='slow_search',crop_mode='polarity',reference_gates=True,recheck=True,
                      clutter_check=True,startup_margin=True,retain=True,sustain=True,
                      release_policy='half_rate',outline_coverage=.5,min_msl_m=0.,frame_margin=.1,
-                     residual_fallback=policy=='interior',selective_fallback=policy=='selective')
+                     residual_fallback=policy=='interior',selective_fallback=policy=='selective',
+                     demand_fallback=policy=='demand')
             for policy in policies]
 
 

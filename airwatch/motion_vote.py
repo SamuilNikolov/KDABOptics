@@ -91,7 +91,8 @@ def check_weather(short,long):
             any(row.get(k)!='True' for k in ('recheck','startup_margin','retain','sustain','clutter_check')
                 for row in (short,long)) or
             any(row.get(k) for row in (short,long) for k in ('frame_margin','min_msl_m',
-                'outline_coverage','motion_support','release_policy','selective_fallback','residual_fallback'))):
+                'outline_coverage','motion_support','release_policy','selective_fallback','residual_fallback',
+                'demand_fallback'))):
         raise ValueError('expected matching unfiltered long-search weather runs')
 
 

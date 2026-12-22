@@ -18,10 +18,10 @@ from .weather_data import ROOT
 POLICIES = ('interior','selective')
 
 
-def evaluate(outputs,short,long,rec):
+def evaluate(outputs,short,long,rec,policies=POLICIES):
     cases = screen(short,long,rec.lenses[0])
     events = {}
-    for batches,policy in zip(outputs,POLICIES,strict=True):
+    for batches,policy in zip(outputs,policies,strict=True):
         frames = [dict(frame=i,t=f['t'],observations=batch)
                   for i,(f,batch) in enumerate(zip(short,batches,strict=True))]
         check_tracks(short,frames)
@@ -33,7 +33,7 @@ def evaluate(outputs,short,long,rec):
         raise ValueError('control replay does not reproduce the full second branch')
     _,links = audit(rec.path,short)
     report = {}
-    for policy in POLICIES:
+    for policy in policies:
         counter = Counter()
         for r in links:
             key = r['frame'],r['track']
@@ -59,6 +59,7 @@ def main():
     p.add_argument('--actor',choices=AIRFRAMES,default='DA42')
     p.add_argument('--phase',choices=PASSES,default='landing')
     p.add_argument('--coat',choices=COATS,default='blue')
+    p.add_argument('--demand',action='store_true',help='run the second silhouette only for unresolved interior candidates')
     a = p.parse_args()
     out = ROOT/a.name
     if not a.name.isidentifier() or out.exists():
@@ -69,12 +70,13 @@ def main():
     validate(config(long,*key[:2]),config(short,*key[:2]),'outline')
     rec = Recording(verify(setup(*key,1,True,1920)))
     left,right = [read(d/('_'.join(key)+'.json')) for d in (short,long)]
-    engines = make(rec.lenses,read(short/'params.json'),POLICIES)
+    policies = ('interior','demand') if a.demand else POLICIES
+    engines = make(rec.lenses,read(short/'params.json'),policies)
     outputs,timing = replay(rec,engines,[r['t'] for r in left])
-    quality = evaluate(outputs,left,right,rec)
+    quality = evaluate(outputs,left,right,rec,policies)
     reports = [dict(actor=a.actor,phase=a.phase,coat=a.coat,backup_samples=e.backup_samples,
                     **r,**quality[r['policy']]) for e,r in
-               zip(engines,summarize(timing,outputs,policies=POLICIES),strict=True)]
+               zip(engines,summarize(timing,outputs,policies=policies),strict=True)]
     out.mkdir(exist_ok=False)
     table(out/'summary.csv',reports)
     table(out/'timing.csv',timing)

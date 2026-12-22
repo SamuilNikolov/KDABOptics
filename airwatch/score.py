@@ -31,7 +31,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
            recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
            startup_margin=False,retain=False,sustain=False,motion_scale=None,half_detail=False,single_decoder=False,
            anchor_mode=None,outline_sampling=None,release_policy=None,outline_coverage=None,
-           frame_margin=None,min_msl_m=None,residual_fallback=False,selective_fallback=False,motion_support=None):
+           frame_margin=None,min_msl_m=None,residual_fallback=False,selective_fallback=False,motion_support=None,
+           demand_fallback=False):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
@@ -46,6 +47,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
         publication['residual_fallback'] = True
     if selective_fallback:
         publication['selective_fallback'] = True
+    if demand_fallback:
+        publication['demand_fallback'] = True
     engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s,
                       pair=pair,recheck=recheck,confirmations=confirmations,clutter_check=clutter_check,
                       reference_gates=reference_gates,reference_sweep=reference_sweep,startup_margin=startup_margin,
@@ -120,7 +123,7 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
     report.update(method=method,sweep=sweep,crop_mode=crop_mode,history_s=history_s,stride=stride,
                   normalized=normalize)
     report.update(publication)
-    if residual_fallback or selective_fallback:
+    if residual_fallback or selective_fallback or demand_fallback:
         report['backup_samples'] = engine.backup_samples
     if recheck:
         report.update(recheck=True,rechecked=sum(int(r.get('rechecked',0)) for r in rows))
@@ -217,7 +220,8 @@ def main():
                                  release_policy=args.release_policy,outline_coverage=args.outline_coverage,
                                  motion_support=args.motion_support,
                                  frame_margin=args.frame_margin,min_msl_m=args.min_msl_m,
-                                 residual_fallback=args.residual_fallback,selective_fallback=args.selective_fallback)
+                                 residual_fallback=args.residual_fallback,selective_fallback=args.selective_fallback,
+                                 demand_fallback=args.demand_fallback)
             report['opencv_threads'] = cv2.getNumThreads()
             summaries.append(report)
             allrows.extend(dict(clip=key,**r) for r in rows)

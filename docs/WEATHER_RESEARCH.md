@@ -1241,6 +1241,24 @@ The timing commands alternate the full and selective branches on the same decode
 
 Both methods made the same type calls in these two clips. All 94 backup calls on the blue landing survived. The white departure used no backup calls in either run. Both methods were too slow for 30 Hz under the concurrent Windows workload. Across 1,020 timed frames per method, the full method exceeded 33.3 ms on all 1,020 and the selective method on 1,018. Leave this experimental until more independent cases establish the coverage cost.
 
+#### Running a second silhouette on demand
+
+The optional `--demand-fallback` mode for paired `slow_search` replays spends a second inference only when the first outline has a candidate but withholds the type, motion checks have passed and the detection has a quarter box of clearance on all sides. Skipped observations supply only detection geometry to the second branch. They still count against outline coverage. When an estimate is requested the second branch must produce a matching type from fresh imagery. The tracker and the first branch remain unchanged.
+
+```powershell
+python -m airwatch.selective_timing DemandBlue811 --demand
+python -m airwatch.selective_timing DemandWhite811 --demand --actor DA62 --phase departure --coat white
+```
+
+These [paired Windows timings](metrics/demand_timing_811.csv) alternate which arm runs first on identical decoded Full HD frames. The control reproduced the stored interior fallback decisions. Both arms matched all tracking geometry. Each pass has 540 frames with the first 30 excluded from timings only. These comparisons precede the optional motion support filter.
+
+| Flight | Full → requested backup samples | Correct primary calls | Median ms | p95 ms | Total analysis time saved |
+|---|---:|---:|---:|---:|---:|
+| Blue DA42 landing | 863 → 364 | 263 → 262 | 50.95 → 45.39 | 78.92 → 64.40 | 11.8% |
+| White DA62 departure | 812 → 225 | 342 → 342 | 51.45 → 43.18 | 65.70 → 58.41 | 13.6% |
+
+The on-demand arm lost one correct DA42 label. Both arms retained 169 correct secondary labels on the white departure and issued no wrong or unmatched labels on these two passes. Under concurrent load 1,008 of 1,020 timed on-demand frames exceeded the 30 Hz budget before rendering or delivery. The speed gain is insufficient for live Full HD at that rate.
+
 #### Whole-fleet weather replay
 
 These are development replays of ten 720p heavy rain passes, five 944 × 531 mixed M4 passes and five 720p rooftop M6 passes. All counts are correlated aircraft exposures. The interior fallback combines two recorded histories on identical tracks. It is an offline decision test. Only the individual sweeps have measured timings here.

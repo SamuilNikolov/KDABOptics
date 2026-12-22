@@ -11,7 +11,7 @@ from .motion_vote import select,screen,interior,weather_study,check_weather
 from .fallback_timing import check,summarize,replay
 from .run import Analyzer
 from .shape import PairedShape
-from .release import MotionSupport,request_backup
+from .release import MotionSupport,request_backup,needs_confirmation,geometry_only
 from .selective_timing import evaluate
 
 
@@ -24,6 +24,67 @@ def obs(candidate='DA42',confirmed=True):
 
 
 class VoteTests(unittest.TestCase):
+    def test_only_request_possible_confirmations(self):
+        lens = SimpleNamespace(w=120,h=100)
+        a = obs(confirmed=False)
+        self.assertTrue(needs_confirmation(a,lens))
+        for item in (obs(),dict(a,candidate=None),dict(a,center_px=[28.,50.]),
+                     dict(a,clutter_check='uncertain_motion')):
+            self.assertFalse(needs_confirmation(item,lens))
+        with self.assertRaises(ValueError):
+            Analyzer({0:lens},demand_fallback=True,selective_fallback=True)
+        with self.assertRaises(ValueError):
+            Analyzer({0:lens},demand_fallback=True)
+
+    def test_dormant_history_has_no_type_or_pose(self):
+        a = dict(obs(),retained=True,rechecked=True,sustained=True,size_range_m=300.)
+        b = geometry_only(a)
+        self.assertEqual(b['center_px'],a['center_px'])
+        self.assertTrue(b['rechecked'])
+        self.assertFalse(b['model_scores'])
+        for key in ('candidate','model','visual_model','metric','attitude'):
+            self.assertIsNone(b[key])
+        for key in ('retained','sustained','size_range_m'):
+            self.assertNotIn(key,b)
+        self.assertEqual(a['model'],'DA42')
+
+    def test_on_demand_uses_fresh_observation_or_keeps_primary(self):
+        lens = SimpleNamespace(model=1,spec={'fov':8},w=120,h=100)
+        with patch('airwatch.run.Shape') as shape,patch('airwatch.shape.Shape'):
+            shape.return_value.crop_mode = 'native'
+            shape.return_value.history_s = 6.
+            engine = Analyzer({0:lens},sweep='slow_search',pair=('x','y.onnx'),
+                              demand_fallback=True,outline_coverage=.5)
+        engine.search.planes = object()
+        tracks = [SimpleNamespace(ident=i) for i in (2,3)]
+        left = [obs(),dict(obs(confirmed=False),track=3)]
+        both = [obs(),dict(obs(),track=3)]
+        outputs = [both,[],left,[dict(obs(),track=3)],left,[dict(obs('DA62'),track=3)]]
+        with patch.object(engine.search,'detect',return_value=[]), \
+             patch.object(engine.tracker,'step',return_value=tracks), \
+             patch.object(engine.search.sweep,'short_planes'), \
+             patch.object(engine,'_describe',side_effect=deepcopy(outputs)) as describe:
+            for i in range(3):
+                a,b = engine.step({0:np.zeros((100,120),'u1')},i*.1)
+                self.assertEqual(a['model'],'DA42')
+                self.assertEqual(describe.call_args.args[3],tracks[1:] if i else [])
+                self.assertEqual(b['visual_model'],None if i==2 else 'DA42')
+                self.assertEqual(bool(b.get('residual_fallback')),i==1)
+                if i==1:
+                    self.assertEqual(b['outline_coverage'],.5)
+        self.assertEqual(engine.backup_samples,2)
+
+    def test_refiner_receives_current_image(self):
+        lens = SimpleNamespace(model=1,spec={'fov':8},w=120,h=100)
+        with patch('airwatch.run.Refiner') as refiner:
+            engine = Analyzer({0:lens},method='jet-hog')
+        engine.search.planes = object()
+        image = np.zeros((100,120),'u1')
+        with patch.object(engine.search,'detect',return_value=[]), \
+             patch.object(engine.tracker,'step',return_value=[]):
+            engine.step({0:image},.5)
+        refiner.return_value.identify.assert_called_once_with(image,.5,[])
+
     def test_motion_support_only_counts_direct_assessments(self):
         gate = MotionSupport(.5)
         def sample(t,reason=None,checked=False):
