@@ -619,8 +619,8 @@ $scale = (Get-Content "$r/MotionCal811/motion.json" -Raw | ConvertFrom-Json).mot
 $motion = $common + @("--motion-scale", $scale.ToString("R", [cultureinfo]::InvariantCulture))
 python -m airwatch.material_cadence MotionLand811 --stepped --hz 30 --skew-ms 2 --edge 1920 --reference-gates --phases landing @motion
 python -m airwatch.material_cadence MotionHD811 --stepped --hz 30 --skew-ms 2 --edge 1920 --reference-gates --phases departure @motion
-python -m airwatch.motion_delta MotionDelta811 MotionCal811 --base SustainHD811 SustainLand811 --variant MotionHD811 MotionLand811
-python -m airwatch.score --name weather/MotionWeather811 --groups WX_Heavy M4 M6 --stride 1 @motion
+python -m airwatch.motion_delta MotionPaintDelta811 MotionCal811 --base SustainHD811 SustainLand811 --variant MotionHD811 MotionLand811
+python -m airwatch.score --name weather/MotionWeather811 --groups WX_Heavy M4 M6 --stride 1 --opencv-threads 1 @motion
 python -m airwatch.track_audit --name weather/MotionWeather811
 python -m airwatch.replay_delta MotionWeatherDelta811 SustainWeather811 MotionWeather811 --groups WX_Heavy M4 M6
 python -m airwatch.secondary_delta MotionSecondary811 SustainWeather811 MotionWeather811
@@ -650,6 +650,8 @@ python -m airwatch.contour_replay Pair811 --execute
 The first command prints the plan. The second requires fresh output names and runs one job at a time. It checks the shared initial parameters, training batch digest, clip set and exported mask hashes. The detector is Robust811, the primary type classifier is TrafficMix811 and the secondary silhouette model is Standard811. The six-second history, startup checks, retention, sustained decision rule and primary polarity setting remain fixed. The experiment reverses execution order for departures. Measure any timing differences against background load.
 
 The local `Pair811Comparison` directory stores the training and model manifest, per-clip timings and scores, common exposure results across all five material finishes, and the weather and secondary comparisons. Both arms must reproduce the same detections, track geometry and clocks before comparing decisions. An increase in correct answers can hide a regression on a particular finish. Inspect both the all-finish counts and per-clip misses, wrong answers and abstentions. Keep the two reserved weather groups out of this comparison.
+
+Run `python -m airwatch.contour_baseline Pair811` after the head-to-head replay to compare each arm separately against the earlier Edge811 segmenter. The script checks the training receipt, fixed model hashes in the material runs, identical primary and secondary tracking geometry and the saved weather settings. The original weather summary records the secondary weights but lacks full primary weight provenance. Its two OpenCV threads also differ from the newer single-thread replay. Treat weather comparisons against that older run as descriptive. Use the two matched, freshly trained models to assess the contour loss itself.
 
 ### Detector backend comparison
 

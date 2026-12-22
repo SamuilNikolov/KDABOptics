@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from . import contour_replay as study
+from .contour_baseline import paired_settings,weather_settings
 
 
 class ContourReplayTests(unittest.TestCase):
@@ -54,9 +55,31 @@ class ContourReplayTests(unittest.TestCase):
         original = deepcopy(cfg)
         study.check_settings(cfg,manifest)
         self.assertEqual(cfg,original)
+        base = dict(cfg[0],segment=dict(sha256='edge'))
+        paired_settings(base,cfg,manifest,'edge')
+        for change in (dict(history=2),dict(segment=dict(sha256='unverified'))):
+            with self.assertRaises(ValueError):
+                paired_settings(dict(base,**change),cfg,manifest,'edge')
+        self.assertEqual(cfg,original)
         for change in ({'segment':cfg[0]['segment']},{'outline':weights[2]},{'history':3}):
             with self.assertRaises(ValueError):
                 study.check_settings([cfg[0],dict(cfg[1],**change)],manifest)
+
+    def test_baseline_weather_receipts(self):
+        keys = ('actor','frames','stride','method','sweep','crop_mode','history_s','normalized',
+                'recheck','clutter_check','startup_margin','retain','sustain','pair_mask','pair_head')
+        records = [dict(dict.fromkeys(keys,'ok'),clip='WX_Heavy_departure/'+str(i),opencv_threads='2')
+                   for i in range(20)]
+        reference = weather_settings(records)
+        other = [dict(r,opencv_threads='1') for r in records]
+        self.assertEqual(weather_settings(other),reference)
+        other[0]['pair_head'] = 'different'
+        self.assertNotEqual(weather_settings(other),reference)
+        for invalid in (records[:-1],records+[records[0]],
+                        [dict(records[0],clip='WX_ReserveLight_00'),*records[1:]],
+                        [dict(records[0],motion_scale='.6'),*records[1:]]):
+            with self.assertRaises(ValueError):
+                weather_settings(invalid)
 
     def test_arguments_are_paired_and_development_only(self):
         tasks = list(study.jobs('Toy'))
