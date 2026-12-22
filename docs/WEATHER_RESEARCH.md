@@ -253,6 +253,21 @@ python -m airwatch.material_cadence SteppedMotion @models --stepped --hz 30 --sk
 python -m airwatch.traffic_views TrainCoverage
 ```
 
+### Secondary-view training comparison
+
+`airwatch.traffic_campaign` runs one ordered comparison under a single-process lock. Each stage begins when its predecessor finishes. The queue stops starting new stages at the explicit UTC deadline. It checks for at least 10 GiB of free disk space before each stage. The independently running main training queue can continue with its own seeds.
+
+The first trial uses the existing MovingSix811 baseline, Balanced811 training features and Edge811 foreground network. It replaces 25% of the training exposures for each of C172P, DA42 and DA62 with same-class secondary views. The full number and order of class labels, the eight transformations per exposure, seed and number of optimization steps remain fixed. Secondary training crops come only from the five training groups. The second classifier, detector and inference settings stay unchanged. This is a test of viewpoint coverage on repeated synthetic trajectories. It does not measure generalization to new meshes or real rooftop cameras.
+
+```powershell
+$deadline = [DateTimeOffset]::UtcNow.AddHours(3).ToString('o')
+python -m airwatch.traffic_campaign Mix811 --seed 811 --fraction .25 --until $deadline
+```
+
+Inspect `Results/Recognition/weather/TrafficMix811/traffic.json` for every replacement, `TrafficReplayMix811/tracks.csv` for the multi-aircraft audit, and `TrafficDeltaMix811/delta.csv` for paired errors and abstentions. Use a new tag for different settings. Completed crop files are checked against their source recordings and projection metadata on resume. Geometry-based selection cannot exclude building occlusions.
+
+The [timing repeat](metrics/motion_retime_811.csv) reproduced all 12,892 observations, but the slowest M6 clip still reached 47.78 ms p95. New replay summaries report `timed_frames`, `over_30hz_budget`, p99 and OpenCV thread count. Use the timed frame count as the latency denominator. Accuracy uses only frames with a visible reference target. `airwatch.score --opencv-threads 1` enables a single-thread OpenCV comparison with ONNX Runtime settings unchanged.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

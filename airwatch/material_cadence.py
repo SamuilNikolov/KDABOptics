@@ -155,7 +155,8 @@ def group(actor,phase,net,opts):
         stats['max_offset_ms'] = round(float(abs(actual[mask]-observed[0,mask]).max())*1000,3)
         rows.append(dict(actor=actor,phase=phase,coat=coat,take=opts.take,clock=opts.clock,hz=opts.hz,grid=n,
                          kept=len(grid),max_gap_s=round(float(np.diff(grid).max()),3),
-                         ms95=summary['ms95'],**stats))
+                         ms95=summary['ms95'],ms99=summary['ms99'],timed_frames=summary['timed_frames'],
+                         over_30hz_budget=summary['over_30hz_budget'],opencv_threads=cv2.getNumThreads(),**stats))
     return rows,decisions
 
 

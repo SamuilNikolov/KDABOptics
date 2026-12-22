@@ -99,7 +99,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
         dump.write_text(json.dumps(predictions,allow_nan=False))
     report = dict(clip=clip.parent.name+'/'+clip.name,actor=kind,runway=runway,frames=len(rows),
                   tracks=len(tracks),ms50=round(float(np.median(times)),2),
-                  ms95=round(float(np.percentile(times,95)),2))
+                  ms95=round(float(np.percentile(times,95)),2),ms99=round(float(np.percentile(times,99)),2),
+                  timed_frames=len(times),over_30hz_budget=sum(ms>1000/30 for ms in times))
     report.update(method=method,sweep=sweep,crop_mode=crop_mode,history_s=history_s,stride=stride,
                   normalized=normalize)
     if recheck:
@@ -143,6 +144,7 @@ def main():
     parser.add_argument('--groups',nargs='+',default=['M6','M7'])
     parser.add_argument('--stride',type=int,default=3)
     parser.add_argument('--backend',default='auto')
+    parser.add_argument('--opencv-threads',type=int,choices=(1,2),default=2)
     parser.add_argument('--weights')
     parser.add_argument('--segment')
     parser.add_argument('--outline')
@@ -159,7 +161,7 @@ def main():
     parser.add_argument('--save',action='store_true')
     parser.add_argument('--name',default='score')
     args = parser.parse_args()
-    cv2.setNumThreads(2)
+    cv2.setNumThreads(args.opencv_threads)
     net = Network(args.weights,backend=args.backend)
     print(net.providers)
     folder = WORK/args.name
@@ -173,6 +175,7 @@ def main():
                                  args.segment,args.outline,args.sweep,args.crop_mode,args.history,
                                  pair=args.pair,recheck=args.recheck,confirmations=args.confirmations,
                                  clutter_check=args.clutter_check)
+            report['opencv_threads'] = cv2.getNumThreads()
             summaries.append(report)
             allrows.extend(dict(clip=key,**r) for r in rows)
     if not summaries:
