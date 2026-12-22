@@ -68,7 +68,9 @@ def compare(paths,group):
             changed = transition(a,b)
             hist = Counter(b.values())
             audits = {field:sum(int(tracks[k][field]) for k in selected) for field in
-                      ('observations','secondary','edge','unexplained','unexplained_calls','duplicate','identity_changes')}
+                      ('observations','secondary','secondary_calls','secondary_correct','edge','edge_calls',
+                       'unexplained','unexplained_calls','duplicate','identity_changes')}
+            audits['secondary_wrong'] = audits['secondary_calls']-audits['secondary_correct']
             yield dict(group=group,actor=actor,baseline=paths[0].name,run=path.name,visible=len(b),
                        correct=hist['right'],wrong=hist['wrong'],missed=hist['miss'],abstained=hist['abstain'],
                        worst_clip_p95_ms=max(float(keys[k]['ms95']) for k in selected),**audits,**changed)

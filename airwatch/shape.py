@@ -44,7 +44,7 @@ def descriptor(mask):
 class OutlineHistory:
     """One causal window per tracker ID, independent of network weights."""
     def __init__(self,history_s=1.2):
-        if not .3<=history_s<=3:
+        if not .3<=history_s<=12:
             raise ValueError('invalid outline history')
         self.history_s = history_s
         self.tracks = defaultdict(deque)

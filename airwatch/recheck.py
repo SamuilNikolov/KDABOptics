@@ -1,5 +1,6 @@
 """Optional image search at recent unmatched tracks. Never synthesize a detection."""
 from dataclasses import dataclass
+from collections import deque
 import numpy as np
 
 from .images import extract
@@ -11,6 +12,13 @@ class Rechecked(Box):
     """An image-based measurement that cannot extend the search horizon."""
 
 
+def withhold(observation):
+    observation.update(model=None,visual_model=None,conditional_span_m=None,family=None,
+                       status='bearing_only',metric=None,attitude=None)
+    observation.pop('size_range_m',None)
+    # Candidate and score remain available as unconfirmed diagnostics.
+
+
 def confirm(observation,counts,required):
     """Require repeated full-frame localizations before releasing a type or pose."""
     key = observation['track']
@@ -18,11 +26,73 @@ def confirm(observation,counts,required):
     counts[key] = n
     observation['independent_hits'] = n
     if n<required:
-        observation.update(model=None,visual_model=None,conditional_span_m=None,family=None,
-                           status='bearing_only',metric=None,attitude=None)
-        observation.pop('size_range_m',None)
-        # Candidate and score remain available as unconfirmed diagnostics.
+        withhold(observation)
     return n
+
+
+def nested(o,others):
+    """A small apparent target overlaps a much larger projected silhouette."""
+    x,y = o['center_px']
+    for other in others:
+        w = other['width_px']
+        if w<2*o['width_px']:
+            continue
+        a,b = other['center_px']
+        if abs(x-a)<=.55*w and abs(y-b)<=.4*other['height_px']:
+            return True
+    return False
+
+
+def moving(samples):
+    """Translation or expansion over the recent window, compared to regression jitter."""
+    if len(samples)<6:
+        return False
+    points = np.asarray(samples,float)
+    times = points[:,0]
+    duration = times[-1]-times[0]
+    if duration<.12:
+        return False
+    relative = (times-times.mean())/duration
+    values = points[:,1:]
+    avg = values.mean(axis=0)
+    width = avg[2]
+    delta = relative@values/(relative@relative)
+    residual = values-avg-relative[:,None]*delta
+    jitter = np.sqrt(np.mean(residual**2,axis=0))
+    # The absolute screen position and predicted aircraft type play no role.
+    return (np.hypot(*delta[:2])>=max(2.,.015*width,1.5*np.hypot(*jitter[:2])) or
+            abs(delta[2])>=max(.10*width,4.*jitter[2]))
+
+
+class ClutterCheck:
+    """Withhold labels on unresolved scene motion without altering the detector."""
+    def __init__(self):
+        self.traces = {}
+        self.overlap_until = {}
+        self.last = None
+
+    def step(self,observations,t):
+        if self.last is not None and (t<=self.last or t-self.last>.45):
+            self.traces.clear()
+            self.overlap_until.clear()
+        self.last = t
+        self.traces = {k:q for k,q in self.traces.items() if q and t-q[-1][0]<=1.5}
+        self.overlap_until = {k:expiry for k,expiry in self.overlap_until.items() if t<expiry}
+        for o in observations:
+            trace = self.traces.setdefault(o['track'],deque(maxlen=96))
+            while trace and t-trace[0][0]>1.5:
+                trace.popleft()
+            if not o.get('rechecked'):
+                trace.append((t,*o['center_px'],o['width_px']))
+            # Keep a short hold across isolated misses of the larger object.
+            if nested(o,observations):
+                self.overlap_until[o['track']] = t+.15
+            reason = ('overlap' if o['track'] in self.overlap_until else
+                      'limited_support' if len(trace)<6 else
+                      None if moving(trace) else 'uncertain_motion')
+            o['clutter_check'] = reason
+            if reason:
+                withhold(o)
 
 
 def windows(track,t,scale,shape):

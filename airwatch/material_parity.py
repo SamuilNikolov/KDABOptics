@@ -21,7 +21,7 @@ def unique(rows):
 def compare(matrix,direct,head):
     a = json.loads((matrix/'inputs.json').read_text(encoding='utf8'))
     b = json.loads((direct/'params.json').read_text(encoding='utf8'))
-    if b.get('recheck') or b.get('confirmations'):
+    if b.get('recheck') or b.get('confirmations') or b.get('clutter_check'):
         raise ValueError('screen does not include recovery or extra confirmation')
     if b.get('pair'):
         first,second = a['options']['first'],a['options']['second']

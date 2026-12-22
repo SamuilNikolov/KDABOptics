@@ -1,0 +1,13 @@
+name,group,match,observations,original_abstentions,kept_correct,kept_wrong,kept_unmatched,limited_support_correct,limited_support_wrong,limited_support_unmatched,overlap_correct,overlap_wrong,overlap_unmatched,uncertain_motion_correct,uncertain_motion_wrong,uncertain_motion_unmatched
+Six811,WX_Heavy,edge,129,129,0,0,0,0,0,0,0,0,0,0,0,0
+Six811,WX_Heavy,secondary,479,351,50,56,0,11,1,0,0,0,0,10,0,0
+Six811,WX_Heavy,target,5256,326,4897,2,0,25,6,0,0,0,0,0,0,0
+Six811,WX_Heavy,unexplained,163,143,0,0,0,0,0,1,0,0,19,0,0,0
+Six811,M4,edge,1,1,0,0,0,0,0,0,0,0,0,0,0,0
+Six811,M4,secondary,162,24,112,5,0,2,2,0,0,0,0,17,0,0
+Six811,M4,target,2641,15,2616,0,0,10,0,0,0,0,0,0,0,0
+Six811,M4,unexplained,8,8,0,0,0,0,0,0,0,0,0,0,0,0
+Six811,M6,edge,102,71,0,0,10,0,0,4,0,0,0,0,0,17
+Six811,M6,secondary,564,262,287,0,0,15,0,0,0,0,0,0,0,0
+Six811,M6,target,2665,24,2632,0,0,9,0,0,0,0,0,0,0,0
+Six811,M6,unexplained,722,691,0,0,3,0,0,10,0,0,7,0,0,11

@@ -223,6 +223,36 @@ python -m airwatch.material_report PairedFinishes AllDirect Recovered Longer --d
 
 For the hybrid comparison, repeat the scoring and track audit with fresh names and `--groups M4 M6`. Compare the reference, a reference with `--history 2.4` and the ten-hit trial via `airwatch.replay_delta` with the same group option.
 
+### Longer histories and ambiguous scene motion
+
+The 6 s candidate uses the same equal pair with `--history 6 --recheck`. The history is a rolling average on a single tracker ID. It can start reporting as soon as the standard confidence, mask and track gates pass. The 12 s upper bound permits further trials. Longer memory can preserve a wrong identity after a track swap.
+
+The optional `--clutter-check` withholds type, range and pose when a smaller observation overlaps a much larger silhouette, has fewer than six independent recent hits or lacks coherent displacement or expansion. It retains the bearing and marks the reason. Local recoveries never count as independent hits. The motion fit spans up to 1.5 s. The overlap condition persists for 150 ms following a match. This is intended for a stationary detail camera. It may withhold legitimate stationary, distant, head-on or closely crossing aircraft.
+
+Inspection of M6 crops showed a windsock oscillating at the same location and a separate detection on part of a larger aircraft wing. The check uses relative motion and overlap without memorizing scene coordinates. The [matched replays](metrics/motion_811.csv) show the effect of the longer window separately from the motion check. The [replay audit](metrics/motion_reasons_811.csv) reproduced all 12,892 observations, including bearings and withheld decisions, from saved six-second outputs.
+
+| WX_Heavy setting | Primary correct | Primary wrong | Misses | Localized abstentions | Wrong secondary calls | Unexplained calls |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2.4 s | 4,897 | 60 | 91 | 299 | 57 | 20 |
+| 6 s | 4,922 | 8 | 91 | 326 | 57 | 20 |
+| 6 s plus clutter check | 4,897 | 2 | 91 | 357 | 56 | 0 |
+
+**Primary-only accuracy misses a significant failure.** Under the motion check only 50 of 106 accepted secondary type calls on WX_Heavy were correct. The DA62 in the C172P departure recording was frequently called DA42. On M6 the check reduced unexplained type calls from 31 to 3 but lost 15 correct secondary calls and 9 correct primary calls. M4 lost 19 correct secondary calls and 10 correct primary calls. Unexplained observations and secondary calls are distinct from the primary error count.
+
+The [20 stepped renders](metrics/motion_paint_811.csv) yielded 8,399 correct, 50 wrong, 279 missed and 2,072 localized abstentions with the motion check. A total of 1,002 of 2,160 ticks were correct under every finish. All 15 stock-to-variant label disagreements among 4,330 paired decisions came from the white DA62 departure. The blue DA42 departure still had only 148 correct of 540. These results preclude claiming livery independence. Timings under simultaneous training and multiple full-rate replays reached 58.98 ms p95 on the slowest M6 clip, exceeding a 30 Hz budget.
+
+Run the following after creating the local models. Each output name must be fresh. The training-only coverage survey counts projected secondary airframes at least 60 pixels wide with no projected overlap with other airframes. Buildings and terrain can still occlude these candidates. It neither trains a model nor uses the reserve recordings.
+
+```powershell
+python -m airwatch.score @models --groups WX_Heavy M4 M6 --stride 1 --save --name weather/Six --history 6 --recheck
+python -m airwatch.score @models --groups WX_Heavy M4 M6 --stride 1 --save --name weather/MovingSix --history 6 --recheck --clutter-check
+foreach ($run in 'Six','MovingSix') { python -m airwatch.track_audit --name "weather/$run" }
+python -m airwatch.replay_delta MotionStudy Six MovingSix --groups WX_Heavy M4 M6
+python -m airwatch.clutter_audit MotionReasons Six --verify MovingSix --groups WX_Heavy M4 M6
+python -m airwatch.material_cadence SteppedMotion @models --stepped --hz 30 --skew-ms 2 --recheck --history 6 --clutter-check
+python -m airwatch.traffic_views TrainCoverage
+```
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

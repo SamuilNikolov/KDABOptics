@@ -15,6 +15,72 @@ from .weather_trials import plan,arguments
 
 
 class WeatherTests(unittest.TestCase):
+    def test_auxiliary_coverage_excludes_reserve_and_overlap(self):
+        from .traffic_views import eligible,isolated
+        for group in (*VALIDATION,*TEST):
+            with self.assertRaises(ValueError):
+                next(eligible([group]))
+        target = dict(visible=np.array([1,1,1,0],bool),size=np.array([[70,15],[70,15],[40,10],[90,25]]),
+                      center=np.zeros((4,2)))
+        other = dict(partial=np.ones(4,bool),size=np.full((4,2),60),
+                     center=np.array([[40,5],[70,0],[0,200],[0,200]]))
+        np.testing.assert_array_equal(isolated(target,[other]),[False,True,False,False])
+        np.testing.assert_array_equal(target['visible'],[True,True,True,False])
+
+    def test_clutter_replay_compares_all_outputs(self):
+        from copy import deepcopy
+        from .clutter_audit import checked
+        from .recheck import ClutterCheck
+        frames = [dict(t=i/30,frame=i,observations=[dict(track=3,center_px=[20+i,42],
+                       width_px=60,height_px=12,visual_model='DA42',model='DA42')]) for i in range(9)]
+        expected = deepcopy(frames)
+        gate = ClutterCheck()
+        for row in expected:
+            gate.step(row['observations'],row['t'])
+        calls = list(checked(deepcopy(frames),expected))
+        self.assertEqual(calls[0],((0,3),'DA42','limited_support'))
+        self.assertEqual(calls[-1],((8,3),'DA42','kept'))
+        with self.assertRaises(ValueError):
+            list(checked(deepcopy(frames),expected[:-1]))
+        expected[-1]['observations'][0]['model'] = 'DA62'
+        with self.assertRaises(ValueError):
+            list(checked(deepcopy(frames),expected))
+
+    def test_motion_check_withholds_clutter(self):
+        from .recheck import ClutterCheck
+        gate = ClutterCheck()
+        def sample(k,x,w):
+            return dict(track=k,center_px=[x,120.],width_px=w,height_px=30.,
+                        visual_model='DA62',model='DA62',size_range_m=600.,metric={'range_m':600.})
+        for i in range(24):
+            a,b,c,d = sample(1,200+i,80),sample(2,400+.2*(-1)**i,75),sample(3,550,65+2*i),sample(4,750+i,65)
+            d['rechecked'] = True
+            gate.step([a,b,c,d],i/30)
+        self.assertEqual((a['model'],c['model']),('DA62','DA62'))
+        self.assertEqual(b['clutter_check'],'uncertain_motion')
+        self.assertEqual(d['clutter_check'],'limited_support')
+        self.assertIsNone(b['metric'])
+        self.assertNotIn('size_range_m',b)
+        self.assertIsNone(d['visual_model'])
+        self.assertEqual(b['center_px'],[399.8,120.])
+        for i in range(24,32):
+            a = sample(1,200+i,80)
+            gate.step([a,sample(5,300,200)] if i==24 else [a],i/30)
+            self.assertEqual(a['clutter_check'],'overlap' if i<29 else None)
+        a = sample(1,300,80)
+        gate.step([a],2.)
+        self.assertEqual(a['clutter_check'],'limited_support')
+
+    def test_long_history_expires(self):
+        from .shape import OutlineHistory
+        history = OutlineHistory(6.)
+        p = np.array([.1,.9])
+        self.assertEqual(history.accumulate(1,0.,[p])[1],1)
+        self.assertEqual(history.accumulate(1,4.,[p])[1],2)
+        self.assertEqual(history.accumulate(1,6.,[p])[1],2)
+        with self.assertRaises(ValueError):
+            OutlineHistory(13.)
+
     def test_confirmation_and_exposure_accounting(self):
         from .recheck import confirm
         from .replay_delta import transition

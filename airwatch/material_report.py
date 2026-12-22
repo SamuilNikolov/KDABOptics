@@ -132,6 +132,7 @@ def direct(folders):
             raise ValueError('incomplete stepped trial')
         results.append(dict(run=folder.name,history_s=params.get('history',1.2),
                             recheck=params.get('recheck',False),confirmations=params.get('confirmations',0),
+                            clutter_check=params.get('clutter_check',False),
                             worst_clip_p95_ms=max(float(r['ms95']) for r in matched),**totals))
     return results,manifest
 
