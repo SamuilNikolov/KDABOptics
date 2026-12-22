@@ -23,6 +23,7 @@ def config(folder,actor,phase):
     signature.pop('reference_gates',None)
     signature.setdefault('startup_margin',False)
     signature.setdefault('retain',False)
+    signature.setdefault('sustain',False)
     norm = p.get('normalize',False)
     sweep = signature.pop('reference_sweep',False)
     if sweep and (norm or p['sweep']!='rank'):

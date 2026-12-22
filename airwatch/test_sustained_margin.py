@@ -1,8 +1,17 @@
 """Causal low-margin policy diagnostics with synthetic model outputs."""
 from copy import deepcopy
+from pathlib import Path
 import unittest
+from unittest.mock import patch
 
-from .sustained_margin import screen,changes,MODELS
+import numpy as np
+from optics import lens_from_record
+from .infer import Box
+from .recordings import read
+from .recheck import SustainedMargin
+from .run import Analyzer
+
+from .sustained_margin import screen,changes,verify_replay,MODELS
 
 
 def series():
@@ -17,6 +26,56 @@ def series():
 
 
 class SustainedTests(unittest.TestCase):
+    def test_live_eligibility_and_resets(self):
+        gate = SustainedMargin()
+        frames = series()
+        for i,r in enumerate(frames):
+            t = r['t']
+            gate.prune(t)
+            self.assertIsNone(gate.eligible(1,t,True))
+            self.assertEqual(gate.eligible(1,t,False),'DA42' if i>=90 else None)
+            o = r['observations'][0]
+            if i>=90:
+                o.update(visual_model='DA42',sustained=True)
+            _,_,strong = gate.step(o,t,1.)
+            self.assertEqual(strong,min(i+1,5))
+        gate.prune(4.)
+        self.assertFalse(gate.state)
+        with self.assertRaisesRegex(ValueError,'require retention'):
+            Analyzer({},sustain=True)
+
+    def test_analyzer_matches_screen_on_every_frame(self):
+        lens = lens_from_record(read(Path(__file__).with_name('micaplex_8deg.json')),0,True)
+        images = {0:np.zeros((lens.h,lens.w),dtype=np.uint8)}
+        def playback(enable):
+            with patch('airwatch.run.Shape') as constructor:
+                engine = Analyzer({0:lens},history_s=6.,clutter_check=True,startup_margin=True,
+                                  retain=True,sustain=enable)
+                constructor.return_value.outline = True
+            engine.search.planes = None
+            frames = []
+            for i in range(127):
+                center = np.array([420.+i,335.])
+                box = Box(center,center,100.,30.,np.array([0.,1.,0.,0.,0.]),np.zeros(3))
+                engine.search.detect = lambda image,t:[box]
+                top = .94 if i<20 else .56
+                if i==118:
+                    top = .44
+                engine.shape.step.return_value = np.array([0.,top,1-top,0.,0.]),10
+                frames.append(dict(frame=i,t=i/30,observations=engine.step(images,i/30)))
+            return frames
+        old,new = playback(False),playback(True)
+        checked,added = verify_replay(old,new,screen(old,1.))
+        self.assertEqual(checked,125)
+        self.assertGreater(added,10)
+        self.assertIsNotNone(new[110]['observations'][0]['metric'])
+        self.assertTrue(new[110]['observations'][0]['sustained'])
+        self.assertIsNone(new[118]['observations'][0]['visual_model'])
+        self.assertIsNone(new[-1]['observations'][0]['visual_model'])
+        new[110]['observations'][0].pop('sustained')
+        with self.assertRaisesRegex(ValueError,'sustained decision'):
+            verify_replay(old,new,screen(old,1.))
+
     def test_hold_and_count_only_existing_strong_answers(self):
         frames = series()
         original = deepcopy(frames)

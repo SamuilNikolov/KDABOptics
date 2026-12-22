@@ -73,6 +73,42 @@ class Retention:
         return first-second
 
 
+class SustainedMargin:
+    """Evidence for one unchanged visual leader across continuous observations."""
+    def __init__(self):
+        self.state = {}
+
+    def prune(self,t):
+        self.state = {k:v for k,v in self.state.items() if 0<t-v[1]<=.15}
+
+    def eligible(self,key,t,rechecked):
+        prior = self.state.get(key)
+        if not prior or rechecked:
+            return None
+        name,last,start,hits,strong = prior
+        # The current direct detection supplies the twelfth hit. describe()
+        # still checks its candidate, probability, outline, width and margin.
+        if 0<t-last<=.15 and t-start+1e-8>=3. and hits>=11 and strong>=5:
+            return name
+        return None
+
+    def step(self,o,t,scale):
+        key = o['track']
+        name = o['candidate']
+        if not name or o['clutter_check'] or o['width_px']*scale<60:
+            self.state.pop(key,None)
+            return None
+        prev = self.state.get(key)
+        if not prev or prev[0]!=name or not 0<t-prev[1]<=.15:
+            prev = (name,t,t,0,0)
+        _,_,start,hits,strong = prev
+        if not o.get('rechecked'):
+            hits += 1
+            strong += int(bool(o['visual_model']) and not o.get('retained') and not o.get('sustained'))
+        self.state[key] = name,t,start,hits,strong
+        return t-start,hits,strong
+
+
 class StartupMargin:
     def __init__(self):
         self.starts = {}

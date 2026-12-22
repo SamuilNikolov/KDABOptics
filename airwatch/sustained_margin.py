@@ -6,6 +6,7 @@ from math import isfinite
 from .decision_timeline import rows
 from .material_trials import AIRFRAMES,COATS,PASSES,setup,verify
 from .recordings import MODELS,Recording,evaluation_labels,read
+from .recheck import SustainedMargin
 from .score import table
 from .sensor_delta import measure,validate_clock
 from .weather_data import ROOT
@@ -15,14 +16,14 @@ WAITS = (1.5,3.,5.)
 
 def screen(frames,scale):
     """Return opportunities only. Ignore aircraft labels and do not revise published estimates."""
-    state = {}
+    rule = SustainedMargin()
     previous = -float('inf')
     for frame in frames:
         now = frame['t']
         if not isfinite(now) or now<=previous:
             raise ValueError('out-of-order observations')
         previous = now
-        state = {k:v for k,v in state.items() if now-v[1]<=.15}
+        rule.prune(now)
         opportunities = {}
         for o in frame['observations']:
             key = o['track']
@@ -30,26 +31,39 @@ def screen(frames,scale):
                 raise ValueError('duplicate track')
             opportunities[key] = None
             name = o['candidate']
-            if (not name or o['clutter_check'] or o['width_px']*scale<60):
-                state.pop(key,None)
+            evidence = rule.step(o,now,scale)
+            if evidence is None:
                 continue
             scores = o['model_scores']
             if (set(scores)!=set(MODELS) or not all(isfinite(v) for v in scores.values())
                     or scores[name]!=max(scores.values()) or o['visual_model'] not in (None,name)):
                 raise ValueError('inconsistent visual estimate')
             first,second = sorted(scores.values(),reverse=True)[:2]
-            past = state.get(key)
-            if past is None or past[0]!=name:
-                past = (name,now,now,0,0)
-            _,_,start,hits,strong = past
-            if not o.get('rechecked'):
-                hits += 1
-                strong += int(bool(o['visual_model']) and not o.get('retained'))
-            state[key] = name,now,start,hits,strong
+            age,hits,strong = evidence
             if (not o['visual_model'] and not o.get('rechecked') and hits>=12
                     and not o['startup_withheld'] and first>=.39 and .10<=first-second<.18):
-                opportunities[key] = (name,now-start,strong)
+                opportunities[key] = (name,age,strong)
         yield opportunities
+
+
+def verify_replay(source,actual,proposals):
+    """Require the direct replay to reproduce the 3 s, five-strong-call screen on every track."""
+    checked = released = 0
+    for old,new,choices in zip(source,actual,proposals,strict=True):
+        if (old['frame'],old['t'])!=(new['frame'],new['t']):
+            raise ValueError('frame clock changed')
+        for a,b in zip(old['observations'],new['observations'],strict=True):
+            if any(a.get(k)!=b.get(k) for k in ('track','center_px','width_px','ray_enu','model_scores',
+                                               'candidate','clutter_check','startup_withheld','rechecked','retained')):
+                raise ValueError('visual evidence changed')
+            choice = choices[a['track']]
+            add = choice is not None and choice[1]+1e-8>=3. and choice[2]>=5
+            label = choice[0] if add else a['visual_model']
+            if b['visual_model']!=label or bool(b.get('sustained'))!=add:
+                raise ValueError('different sustained decision')
+            checked += 1
+            released += int(add)
+    return checked,released
 
 
 def changes(proposals,associations):
@@ -82,12 +96,15 @@ def result(meta,counts):
             yield dict(meta,seconds=wait,prior=minimum,**{k:counts[wait,minimum,k] for k in fields})
 
 
-def paint(folder):
+def paint(folder,verify_folder=None):
     params = read(folder/'params.json')
-    if (not params['retain'] or not params['stepped'] or not params['save'] or
+    if (not params['retain'] or params.get('sustain') or not params['stepped'] or not params['save'] or
             params['hz']!=30 or params['clock']!='grid' or not params['reference_gates']):
         raise ValueError('expected saved stepped retention run')
     edge = params['edge']
+    if verify_folder:
+        if not read(verify_folder/'params.json').get('sustain'):
+            raise ValueError('expected sustained validation run')
     grouped = defaultdict(list)
     for tick in rows(folder,'ticks.csv'):
         grouped[tick['actor'],tick['phase'],tick['coat']].append(tick)
@@ -99,6 +116,9 @@ def paint(folder):
         key = f'{actor}_{phase}_{coat}'
         frames = read(folder/(key+'.json'))
         choices = list(screen(frames,1280/edge))
+        if verify_folder:
+            actual = read(verify_folder/(key+'.json'))
+            print(key,*verify_replay(frames,actual,choices),flush=True)
         rec = Recording(verify(setup(actor,phase,coat,params['take'],True,edge)))
         validate_clock(rec.scene,rec.serials)
         ids = []
@@ -108,10 +128,10 @@ def paint(folder):
         yield from result(dict(run=folder.name,clip=key),changes(proposals,refs))
 
 
-def weather(folder):
+def weather(folder,verify_folder=None):
     clips = list(rows(folder,'summary.csv'))
     if (not clips or len({r['clip'] for r in clips})!=len(clips)
-            or any(r['retain']!='True' or not r['clip'].startswith(('WX_Heavy_','M4_','M6_'))
+            or any(r['retain']!='True' or r.get('sustain')=='True' or not r['clip'].startswith(('WX_Heavy_','M4_','M6_'))
                    or 'Reserve' in r['clip'] for r in clips)):
         raise ValueError('expected development retention runs')
     refs = defaultdict(dict)
@@ -125,6 +145,9 @@ def weather(folder):
     for row in clips:
         clip = row['clip']
         frames = read(folder/(clip.replace('/','_')+'.json'))
+        if verify_folder:
+            actual = read(verify_folder/(clip.replace('/','_')+'.json'))
+            print(clip,*verify_replay(frames,actual,screen(frames,1.)),flush=True)
         proposals = {}
         for f,choices in zip(frames,screen(frames,1.),strict=True):
             for o in f['observations']:
@@ -141,11 +164,17 @@ def main():
     p.add_argument('name')
     p.add_argument('--paint',nargs='+',required=True)
     p.add_argument('--weather',required=True)
+    p.add_argument('--verify-paint',nargs='+',help='one direct replay per paint input, in order')
+    p.add_argument('--verify-weather',help='direct weather replay')
     a = p.parse_args()
-    if not all(n.isidentifier() for n in [a.name,*a.paint,a.weather]):
+    if a.verify_paint and len(a.verify_paint)!=len(a.paint):
+        p.error('supply one verification folder per paint input')
+    if not all(n.isidentifier() for n in [a.name,*a.paint,a.weather,*(a.verify_paint or []),
+                                         a.verify_weather or a.weather]):
         p.error('use local experiment names')
-    trials = [r for name in a.paint for r in paint(ROOT/name)]
-    trials.extend(weather(ROOT/a.weather))
+    trials = [r for i,name in enumerate(a.paint)
+              for r in paint(ROOT/name,ROOT/a.verify_paint[i] if a.verify_paint else None)]
+    trials.extend(weather(ROOT/a.weather,ROOT/a.verify_weather if a.verify_weather else None))
     folder = ROOT/a.name
     folder.mkdir(exist_ok=False)
     table(folder/'changes.csv',trials)

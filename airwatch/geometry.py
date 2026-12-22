@@ -81,7 +81,7 @@ def accept_outline(result,track_length,width,margin=.18):
 
 
 def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape_result=None,gate_scale=1.,
-             retain=None):
+             retain=None,sustain=None):
     times = np.array([t for t,_ in track.history])
     boxes = [b for _,b in track.history]
     scores = track.distribution() if not shape_only else (
@@ -108,7 +108,9 @@ def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape
         confirmed = accept_outline(shape_result,len(times),decision_width)
         retained = (not confirmed and retain==MODELS[top] and
                     accept_outline(shape_result,len(times),decision_width,.10))
-        confirmed = confirmed or retained
+        sustained = (not confirmed and not retained and sustain==MODELS[top] and
+                     accept_outline(shape_result,len(times),decision_width,.10))
+        confirmed = confirmed or retained or sustained
         shared = mature and top>=3 and scores[3:].sum()>=.75 and scores[:3].max()<.25
     family = ('narrowbody_jet' if top>=3 else 'light_twin' if top else 'light_single')
     shape_model = MODELS[top] if confirmed else None
@@ -137,6 +139,8 @@ def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape
                 status='bearing_only', metric=None, attitude=None)
     if shape_only and retained:
         data['retained'] = True
+    if shape_only and sustained:
+        data['sustained'] = True
     if not confirmed and not shared:
         return data
     # The detail model was trained on narrow near-frontal runway passes. All metric

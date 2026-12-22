@@ -20,7 +20,7 @@ from .recordings import Recording, read
 from .wide import Ring
 from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES
-from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention
+from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin
 
 
 class Analyzer:
@@ -28,7 +28,7 @@ class Analyzer:
     def __init__(self, lenses, net=None, runway=None, method='silhouette',normalize=False,
                  segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
                  recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
-                 startup_margin=False,retain=False,bridge_gaps=False):
+                 startup_margin=False,retain=False,bridge_gaps=False,sustain=False):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
@@ -40,6 +40,9 @@ class Analyzer:
         if retain and (not startup_margin or not clutter_check or history_s<3.5 or confirmations):
             raise ValueError('retention needs startup margin, clutter check, >=3.5 s history and no hit gate')
         self.retention = Retention() if retain else None
+        if sustain and not retain:
+            raise ValueError('sustained margins require retention')
+        self.sustain = SustainedMargin() if sustain else None
         self.recheck = recheck
         if clutter_check and (self.ring or method!='silhouette'):
             raise ValueError('clutter check requires a single silhouette detail lens')
@@ -92,8 +95,12 @@ class Analyzer:
         tracks = self.tracker.step(t,boxes)
         if self.recheck:
             tracks.extend(recover(self.search,self.tracker,boxes,t))
+        if self.sustain:
+            self.sustain.prune(t)
         obs = [describe(tr,self.lens,self.runway,shape_only=self.shape is not None,gate_scale=self.gate_scale,
                         retain=self.retention.eligible(tr.ident,t) if self.retention else None,
+                        sustain=self.sustain.eligible(tr.ident,t,isinstance(tr.history[-1][1],Rechecked))
+                        if self.sustain else None,
                         shape_result=self.shape.step(self.search.planes,t,tr,self.search.scale)
                         if self.shape else None)
                for tr in tracks]
@@ -109,10 +116,13 @@ class Analyzer:
         if self.retention:
             self.retention.prune(tr.ident for tr in self.tracker.tracks)
             for o in results:
-                strong = None if o.get('retained') else o['visual_model']
+                strong = None if o.get('retained') or o.get('sustained') else o['visual_model']
                 self.retention.step(o,t,strong,self.gate_scale)
                 if not o['visual_model']:
                     o.pop('retained',None)
+                    o.pop('sustained',None)
+                if self.sustain:
+                    self.sustain.step(o,t,self.gate_scale)
         if self.confirmations:
             self.hits = {tr.ident:self.hits.get(tr.ident,0) for tr in self.tracker.tracks}
             for o in results:
@@ -278,6 +288,7 @@ def run(args,out):
                                   clutter_check=getattr(args,'clutter_check',False),
                                   startup_margin=getattr(args,'startup_margin',False),
                                   retain=getattr(args,'retain',False),
+                                  sustain=getattr(args,'sustain',False),
                                   reference_gates=getattr(args,'reference_gates',False),
                                   reference_sweep=getattr(args,'reference_sweep',False))
                 compare = Compare(3.,1.6,.45) if engine.ring else Compare()
@@ -334,6 +345,7 @@ def main():
     p.add_argument('--clutter-check',action='store_true',help='require coherent movement and no strong overlap')
     p.add_argument('--startup-margin',action='store_true',help='require more evidence for the first 1.5 seconds')
     p.add_argument('--retain',action='store_true',help='allow weaker current margins for recently confirmed tracks')
+    p.add_argument('--sustain',action='store_true',help='also test sustained margins after three seconds')
     p.add_argument('--reference-gates',action='store_true',help='scale minimum type width and motion to the sensor')
     p.add_argument('--reference-sweep',action='store_true',help='rank peaks at 1280 and classify native crops')
     p.add_argument('--normalize',action='store_true',help='Resample detail sweep to 1280 px width')

@@ -111,6 +111,7 @@ def main():
     p.add_argument('--backend',choices=('cpu','opencv','coreml'),default='cpu')
     p.add_argument('--threads',type=int,choices=(1,2),default=1)
     p.add_argument('--bridge-gaps',action='store_true',help='test constrained camera gap association')
+    p.add_argument('--sustain',action='store_true',help='test sustained margins after three seconds')
     a = p.parse_args()
     if not a.name.isidentifier() or any(len(v)!=len(set(v)) for v in (a.actors,a.phases,a.coats,a.patterns)):
         p.error('use a new local name and unique trial selections')
@@ -137,7 +138,7 @@ def main():
             engine = Analyzer(rec.lenses,net,segment=weights[1],outline=weights[2],sweep='rank',
                               crop_mode='polarity',history_s=6,pair=weights[3:],recheck=True,
                               clutter_check=True,reference_gates=True,startup_margin=True,retain=True,
-                              bridge_gaps=a.bridge_gaps)
+                              bridge_gaps=a.bridge_gaps,sustain=a.sustain)
             video = cv2.VideoCapture(str(path/'Live.mp4'))
             if not video.isOpened():
                 raise IOError('video unavailable')

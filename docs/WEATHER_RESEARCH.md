@@ -505,6 +505,23 @@ With a 1.5 second wait and no prior strong answer required, the screen introduce
 python -m airwatch.sustained_margin Sustain811 --paint RetainHD811 RetainLand811 --weather RetainWeather811
 ```
 
+The experimental `--sustain` option uses the three-second, five-strong-answer rule. It is available for a single detail view in live analysis, file scoring, stepped material trials and paced replay. It requires retention and its existing safeguards. A decision released this way has `sustained=true` and cannot count as another strong answer for either rule. Only a current direct detection can gain a new answer. A change of leading candidate, a clutter veto, an undersized target or a gap over 150 ms clears support. The duration refers to an unchanged leading candidate, which can persist even when its score is low.
+
+Use the same model files and analysis settings in both passes. The following commands assume the baseline runs named above already exist. The verifier compares the camera clock, evidence, output and decision flags for every saved observation including secondary tracks. Its two counts are observations checked and additional labels released.
+
+```powershell
+$r = "Results/Recognition/weather"
+$common = @("--weights","$r/Robust811/detail.onnx","--segment","$r/Edge811/mask.onnx","--outline","$r/TrafficMix811/outline.onnx","--pair","$r/Standard811/mask.onnx","$r/Standard811/outline.onnx","--backend","cpu","--sweep","rank","--crop-mode","polarity","--history","6","--recheck","--clutter-check","--startup-margin","--retain","--sustain","--save")
+python -m airwatch.material_cadence SustainLand811 --stepped --hz 30 --skew-ms 2 --edge 1920 --reference-gates --phases landing @common
+python -m airwatch.material_cadence SustainHD811 --stepped --hz 30 --skew-ms 2 --edge 1920 --reference-gates --phases departure @common
+python -m airwatch.score --name weather/SustainWeather811 --groups WX_Heavy M4 M6 --stride 1 @common
+python -m airwatch.track_audit --name weather/SustainWeather811
+python -m airwatch.sustained_margin SustainVerify811 --paint RetainHD811 RetainLand811 --weather RetainWeather811 --verify-paint SustainHD811 SustainLand811 --verify-weather SustainWeather811
+python -m airwatch.paced_replay PacedSustain811 --sustain --coats blue white stock --patterns steady periodic burst
+python -m airwatch.paced_report PacedSustainDelta811 PacedHD811 PacedSustain811
+python -m airwatch.outage_report OutageSustain811 PacedHD811 PacedSustain811
+```
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.
