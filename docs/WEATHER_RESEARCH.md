@@ -436,6 +436,44 @@ python -m airwatch.paced_report PacedGap811 PacedHD811 PacedBridge811
 
 This opt-in replay setting allows association across a 350–450 ms camera gap only when the track was measured at the previous camera exposure. It requires a stable motion fit, one isolated detection close to the predicted center with similar width and no competing track. It preserves the track's outline history and leaves the stricter 350 ms expiry for relaxed classification margins in place. It emits nothing during the gap. A newly arriving lookalike on the same path could still be misassociated. Check crossings and secondary tracks before using it in other settings.
 
+The [Full HD run](metrics/paced_hd_811.csv) used 12 synthetic heavy rain recordings with both Diamonds, stock, white and blue finishes, and both flight phases. The Windows laptop also had training and evaluation work in progress. Each pattern had 6,480 scheduled observations.
+
+| Pattern | Processed | Correct by deadline | Wrong | Withheld | Missed | Late | Age p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Steady | 6,480 | 5,131 | 0 | 1,230 | 118 | 1 | 22.73 ms |
+| Every fifth frame lost | 5,184 | 4,228 | 0 | 859 | 94 | 4 | 22.52 ms |
+| 400 ms outages | 5,616 | 3,350 | 98 | 1,811 | 357 | 0 | 22.08 ms |
+
+Late counts can overlap the classification outcomes. All drops in this run were injected. Even though the burst test processed more frames than the periodic test, it delivered 878 fewer correct answers on time. At the common delivered exposures the burst test lost 1,453 previously correct answers and gained 376. It also skipped 705 previously correct exposures. Headline latency alone would miss this failure.
+
+The [recovery audit](metrics/outage_hd_811.csv) examines six post-interruption windows per clip and the same time windows in steady playback. Each ends before the next interruption or at clip end. All 72 interrupted windows had a new target track ID. Five consecutive on-time correct labels on one track arrived within the first second of 44 windows, versus 61 in steady playback. Median time from scheduled resumption through processing the fifth answer was 521 ms among the 57 interrupted windows that reached this criterion. The other 15 windows are censored. Two DA62 landing windows account for all 98 wrong calls, including 51 consecutive wrong answers in one window.
+
+```powershell
+python -m airwatch.outage_report OutageHD811 PacedHD811
+python -m airwatch.outage_report OutageCompare811 PacedHD811 Paced720811 PacedCV811 PacedBridge811
+```
+
+### Sensitivity to the training seed
+
+The [summary](metrics/seed_stability_811_813.csv) and [per-seed counts](metrics/seed_counts_811_813.csv) compare six training configurations on the same ten heavy rain development clips. Each configuration has 5,347 visible primary exposures per seed. The evaluator uses the `timed` sweep and 1.2 seconds of history. These trials use different settings from the paired outline model in the paced tests. They measure variation across training runs on fixed recordings. Each of the two Diamond maneuvers has just one clip per aircraft.
+
+| Configuration | Mean correct | Mean wrong | Mean missed | Mean withheld | DA62 landing correct range |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Detect | 75.86% | 3.25% | 5.05% | 15.83% | 70.71–79.48% |
+| Standard | 84.51% | 2.50% | 5.05% | 7.94% | 11.19–64.93% |
+| Balanced | 85.90% | 1.07% | 5.05% | 7.97% | 49.81–69.40% |
+| Twin | 83.44% | 1.32% | 5.05% | 10.20% | 46.83–63.81% |
+| Unpaired | 84.96% | 2.11% | 5.05% | 7.88% | 46.08–60.07% |
+| Wide | 85.92% | 1.51% | 5.05% | 7.52% | 55.41–63.06% |
+
+Balanced and Wide have nearly identical overall coverage of correct labels. Balanced has fewer errors on average, but still answers incorrectly on 9.89% of the DA62 landing exposures. Detect has the most correct DA62 landing labels and the highest overall error rate. Keep both class-specific and overall results when screening future configurations.
+
+```powershell
+python -m airwatch.seed_stability Seed811to813 --seeds 811 812 813
+```
+
+Omitting `--seeds` uses the intersection of completed seeds across the selected families. The tool checks the follower's completion records, model selections, clip identities, visible counts, evaluation settings and reported outcomes before combining results.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

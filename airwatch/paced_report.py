@@ -46,6 +46,7 @@ def exposure(row,i,t,actor,pattern):
     label = item['prediction']
     outcome = 'missed'
     if row.get('track'):
+        item['track'] = int(row['track'])
         item['angle_deg'] = number('angle_deg')
         if item['angle_deg']>180 or (label and label not in MODELS):
             raise ValueError('invalid observation')
