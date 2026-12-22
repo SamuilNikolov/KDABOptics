@@ -1,0 +1,16 @@
+actor,phase,coat,paired,both_correct,gained_correct,lost_correct,both_wrong,new_wrong,removed_wrong,both_withheld
+DA42,landing,stock,532,526,1,0,0,0,0,5
+DA42,landing,white,532,424,63,1,0,0,0,44
+DA42,landing,blue,527,112,16,70,0,0,0,329
+DA42,landing,red,528,390,129,6,0,0,0,3
+DA42,landing,repeat,532,525,1,1,0,0,0,5
+DA62,landing,stock,532,461,66,0,0,0,0,5
+DA62,landing,white,532,352,36,27,0,0,0,117
+DA62,landing,blue,527,440,6,75,0,0,0,6
+DA62,landing,red,530,467,51,1,0,0,0,11
+DA62,landing,repeat,532,495,1,31,0,0,0,5
+DA62,departure,stock,518,387,41,60,0,1,0,29
+DA62,departure,white,526,317,23,0,5,32,0,149
+DA62,departure,blue,522,332,40,7,0,5,0,138
+DA62,departure,red,518,320,35,2,0,0,0,161
+DA62,departure,repeat,519,411,50,0,0,0,0,58

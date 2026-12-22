@@ -93,6 +93,23 @@ The [seed 813 margin repeat](metrics/low_gap_repeat_813.csv) compared the fixed 
 
 Use `python -m airwatch.seed_votes` with the output name and `--seeds` for each row, respectively `SeedStart812`, `SeedStartA813`, `SeedStartB813` and `SeedStartAll813`. Then run `python -m airwatch.replicate_votes VoteRepeat813` and `python -m airwatch.contour_stability PairedSeeds813 --seeds 811 812 813`. For each of Control and Contour, run `python -m airwatch.low_gap GapControl813 --weather Pair813ControlWeather --paint Pair813ControlDeparture Pair813ControlLand` and repeat under a new output name with `--prior-gap 0.30`.
 
+## Calibration sensitivity on the same exposures
+
+`python -m airwatch.lens_sensitivity LensReview811` pairs the native 720p and Full HD images of five finishes for each of three maneuvers. These are DA42 and DA62 landings and the DA62 departure. The matched 720p run uses TrafficStep811 and the Full HD runs use HDLand811 and FullHDStep811. This earlier six-second rank configuration predates the startup and retention policies. It includes all 8,100 time slots, of which 7,907 have a measured target bearing at both resolutions. There were 189 misses at 720p and 133 at Full HD.
+
+The [calibration sweep](metrics/lens_sensitivity_811.csv) reconstructs the saved optical bearings from the measured pixel anchors and checks both the rays and angular residuals before applying one perturbation at a time. Each number below is a pooled 95th-percentile angular error in degrees for those same 7,907 pairs. Each two-value cell lists the negative then positive calibration offset. Pitch lifts the optical axis and roll lowers camera right. Pixel shifts move the principal point in image coordinates. These are errors in the assumed camera parameters with the image and classifications fixed.
+
+| Parameter change | 720p | Full HD |
+|---|---:|---:|
+| Original calibration | 0.02401 | 0.02258 |
+| Principal x ±3 px | 0.04243 / 0.02809 | 0.03028 / 0.02746 |
+| Principal y ±3 px | 0.03807 / 0.02970 | 0.02773 / 0.02697 |
+| Focal length ±1% | 0.03866 / 0.03788 | 0.04047 / 0.03438 |
+| Pitch ±0.05° | 0.06537 / 0.05782 | 0.06118 / 0.05875 |
+| Roll ±1° | 0.05726 / 0.06157 | 0.05749 / 0.06175 |
+
+The [per-clip transitions](metrics/lens_clips_811.csv) count 5,959 correct at both resolutions, 559 gained and 281 lost by Full HD. On the common matches, 720p had 6,240 correct, five wrong and 1,662 withheld. Full HD had 6,518 correct, 43 wrong and 1,346 withheld. All [43 failures](metrics/lens_failures_811.csv) were DA62 departures labeled DA42 within frames 15–51. The white finish accounted for 37, blue for five and stock for one. All five 720p errors persisted. The other 38 Full HD errors came from 720p abstentions. The median or tail bearing error alone cannot identify that tradeoff.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.

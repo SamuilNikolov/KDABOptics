@@ -43,6 +43,10 @@ In the [fixed-view projection study](WEATHER_RESEARCH.md#fixed-micaplex-camera-l
 
 Apple exposes [per-frame intrinsics on supported configurations](https://developer.apple.com/documentation/avfoundation/avcaptureconnection/iscameraintrinsicmatrixdeliverysupported) and a [heading uncertainty](https://developer.apple.com/documentation/corelocation/clheading/headingaccuracy). Android [Camera2 capture metadata](https://developer.android.com/reference/android/hardware/camera2/CaptureResult#SENSOR_TIMESTAMP) describes exposure timing and the clock source. Check what the selected phone and recorder actually preserve. A stock video file alone may be sufficient for visual trials.
 
+### How calibration can hide a resolution benefit
+
+In the [paired synthetic sensitivity study](WEATHER_RESEARCH.md#calibration-sensitivity-on-the-same-exposures), a 0.05° pitch error raised the Full HD 95th-percentile bearing error from 0.0226° to 0.0588–0.0612°. A 1% error in calibrated focal length raised it to 0.0344–0.0405°. The experiment reinterprets measured pixels under alternate calibrations. Actual phone performance still needs measurement. Check landmarks near the center and both edges before and after each recording, especially if the physical lens or video crop changes.
+
 ### Fit the pointing direction and check independent landmarks
 
 The local `airwatch.landmarks` command estimates forward, right and up directions for one stationary rectified camera. Supply a surveyed optical center, calibrated pixel focal length and known stationary landmarks. It uses no aircraft observations or flight reports. The tool assumes a rectified pinhole lens with square pixels, landscape orientation and at most 22° horizontal field. It cannot correct an inaccurate mount survey, optical distortion, changing image crop or a moving camera.
