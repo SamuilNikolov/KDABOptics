@@ -390,6 +390,30 @@ Use `--verify` with a corresponding direct replay name to check the predicted 0.
 python -m airwatch.retention VerifyRetention811 FullHDStep811 TwinHDStep811 --verify RetainHD811
 ```
 
+The [direct landing replay](metrics/retention_landing_811.csv) matched the offline screen on 6,683 observations including secondary tracks. Full HD correct primary classifications rose from 4,571 to 4,696 of 5,400. There were 622 abstentions, 82 misses and zero wrong primary calls. The slowest clip had a compute p95 of 18.67 ms and no frame exceeded 33.33 ms in this run. These timings exclude decode. Across departures and landings, 9,063 of 10,800 target frames were correct. All five finishes were simultaneously correct on only 170 of 540 DA42 landing ticks and 394 DA62 ticks.
+
+The [paint breakdown](metrics/hd_paint_limits_811.csv) shows why a general reduction in the confidence threshold is risky. During the blue DA42 landing the system located the target on 531 frames, with median angular error of 0.010°. It answered correctly on 170 frames, versus 527 in stock paint. Of 361 abstentions, 303 had a correct leading candidate, 57 had a wrong one and one had no candidate. All 57 wrong candidates had margins below 0.10. In the interval from 0.10 up to 0.18, another 224 correct candidates were withheld. This is one synthetic trajectory and finish. We use the candidates to diagnose errors only.
+
+On the [other development recordings](metrics/retention_transfer_811.csv), startup checks plus retention changed heavy rain primary results from 4,934 correct and one wrong to 4,965 correct and zero wrong in 5,347 frames. M4 lost 28 correct labels and M6 gained 36. [Secondary aircraft](metrics/retention_secondary_811.csv) still had four wrong calls in rain. M4 secondary errors fell from three to zero. These tradeoffs remain relevant when choosing a model for a crowded view.
+
+```powershell
+python -m airwatch.retention VerifyLandRetention811 HDLand811 --verify RetainLand811
+python -m airwatch.paint_limits Limits811 RetainHD811 RetainLand811
+python -m airwatch.track_audit --name weather/RetainWeather811
+python -m airwatch.replay_delta RetainWeatherDelta811 TrafficReplayMix811 RetainWeather811 --groups WX_Heavy M4 M6
+python -m airwatch.secondary_delta RetainSecondary811 TrafficReplayMix811 RetainWeather811
+```
+
+### Paced playback
+
+Use the same frozen recognition settings on 30 Hz recordings. The steady run attempts all 540 exposures per clip. The periodic run skips every fifth frame and the burst run skips 12 consecutive frames every three seconds. Each run resets the tracker. The reader still advances through compressed video in order. Once the next exposure is due it skips inference on the stale frame. Injected losses are counted first, separately from stale frames. A delivered answer can still arrive late.
+
+```powershell
+python -m airwatch.paced_replay PacedHD811 --coats blue white stock --patterns steady periodic burst
+```
+
+The output includes one row per scheduled exposure, the model file hashes and a summary by clip and loss pattern. Age runs from the scheduled exposure through local decode and inference. The 33.33 ms deadline includes first-frame processing. It excludes loading the model, opening the file, live rendering, transport, scoring and display. The scorer only receives reference labels after inference on the entire clip. Compare on-time correct answers against all scheduled exposures to include the cost of dropped frames.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.
