@@ -685,6 +685,23 @@ python -m airwatch.contour_stability PairedSeeds813 --seeds 811 812 813
 
 The report verifies the training and model receipts, distinct initialization and minibatch hashes, equal clip sets, settings and loss weights, and consistent outcome totals. It also reconciles each of the 20 material clips with its aggregate. The output `counts.csv` retains seed-level results and `summary.csv` shows mean counts, paired differences and their ranges. Each delta equals contour minus control. A positive delta for wrong answers is a regression. Primary and secondary counts have separate denominators. Repeated training on fixed recordings measures training variation only.
 
+#### Continuous answers across paint changes
+
+```powershell
+python -m airwatch.finish_continuity ContinuityLand811 SustainLand811 Pair811ControlLand Pair811ContourLand MotionLand811
+```
+
+The [landing comparison](metrics/finish_continuity_land_811.csv) matches 540 ticks per run across stock, white, blue, red and repeated stock. Every tick in a successful window must have the correct published type on all five passes. The first time is the end of the earliest such window, measured from the first exposure. Windows overlap. An internal gap is bounded by two all-correct ticks and excludes startup and trailing gaps. A wrong answer takes precedence over a miss when categorizing failures. An abstention-only tick has localization on all five passes and at least one withheld type.
+
+| DA62 landing | All correct ticks | Longest internal gap | Complete 30-frame windows out of 511 |
+|---|---:|---:|---:|
+| Original sustained decision | 420 | 96 frames | 333 |
+| Paired control | 398 | 123 frames | 260 |
+| Paired contour loss | 445 | 70 frames | 299 |
+| Separately scaled motion | 513 | 6 frames | 453 |
+
+Across these four DA62 trials there were no published wrong labels and each had nine ticks with at least one missed detection. Separately scaling motion reduced abstention-only ticks from 111 to 18. The DA42 landing improvement was smaller, from 277 to 288 complete 30-frame windows. The paired control reached 291 and produced its first five-frame run after 4.80 seconds, compared with 7.20 seconds for separately scaled motion. These comparisons cover one simulated landing per type. They do not establish a preferred setting for departures or other conditions.
+
 ### Detector backend comparison
 
 Keep weights and the two silhouette classifiers fixed. Change the detail detector between ONNX Runtime CPU and OpenCV DNN. The paired report counts differences in delivered inputs. After the first such mismatch it excludes the rest of that clip from the comparison of identical delivery histories. A change of answer availability is distinct from switching the predicted type. The angular comparison is the absolute difference between the two errors relative to the reference ray. It does not measure the separation between the estimated rays.

@@ -1,0 +1,9 @@
+run,actor,phase,ticks,controls_correct,all_correct,any_wrong,any_missed_without_wrong,abstention_only,longest_correct,longest_internal_gap,internal_gaps,first_5_ms,complete_5,first_30_ms,complete_30
+SustainLand811,DA42,landing,540,526,316,0,9,215,306,1,1,7566.667,308,8400.0,277
+SustainLand811,DA62,landing,540,527,420,0,9,111,229,96,2,900.0,408,2733.333,333
+Pair811ControlLand,DA42,landing,540,525,390,0,9,141,196,1,5,4800.0,367,5833.333,291
+Pair811ControlLand,DA62,landing,540,501,398,0,9,133,122,123,4,666.667,378,1500.0,260
+Pair811ContourLand,DA42,landing,540,525,399,0,9,132,133,19,5,4066.667,375,5833.333,257
+Pair811ContourLand,DA62,landing,540,512,445,0,9,86,122,70,5,933.333,423,2733.333,299
+MotionLand811,DA42,landing,540,526,327,0,9,204,317,1,1,7200.0,319,8033.333,288
+MotionLand811,DA62,landing,540,526,513,0,9,18,279,6,2,900.0,503,1733.333,453
