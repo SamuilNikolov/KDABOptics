@@ -75,6 +75,16 @@ def motion_rms(d):
     return cv2.norm(d,cv2.NORM_L2)/(d.size**.5)
 
 
+def motion_option(parser):
+    def positive(value):
+        candidate = float(value)
+        if not np.isfinite(candidate) or candidate<=0:
+            raise ValueError('expected positive finite scale')
+        return candidate
+    parser.add_argument('--motion-scale',type=positive,metavar='RATIO',
+                        help='calibrated motion RMS ratio for the primary silhouette network only')
+
+
 def segment_input(g,d,polarity,motion_scale=None):
     hp,contrast = highpass(g,polarity)
     gain = 1/contrast

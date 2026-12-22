@@ -139,6 +139,8 @@ def report(runs):
                             retry_gap=params.get('retry_gap',False),
                             sustain=params.get('sustain',False),
                             pattern=pattern,baseline=base,control=control)
+                if 'motion_scale' in params:
+                    meta['motion_scale'] = params['motion_scale']
                 left,right = [],[]
                 for key in sorted(trials):
                     if key[3]!=pattern:

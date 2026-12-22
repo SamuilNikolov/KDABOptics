@@ -19,7 +19,7 @@ from .geometry import describe
 from .recordings import Recording, read
 from .wide import Ring
 from .refine import Refiner
-from .shape import Shape,PairedShape,CROP_MODES
+from .shape import Shape,PairedShape,CROP_MODES,motion_option
 from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin
 
 
@@ -28,10 +28,13 @@ class Analyzer:
     def __init__(self, lenses, net=None, runway=None, method='silhouette',normalize=False,
                  segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
                  recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
-                 startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False):
+                 startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False,
+                 motion_scale=None):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
+        if motion_scale is not None and (self.ring or method!='silhouette'):
+            raise ValueError('independent motion normalization requires a single silhouette detail camera')
         if (bridge_gaps or retry_gap) and self.ring:
             raise ValueError('gap association requires a single camera')
         if startup_margin and (self.ring or method!='silhouette'):
@@ -74,7 +77,8 @@ class Analyzer:
                 raise ValueError('foreground and outline candidates require silhouette mode')
             base = Path(__file__).parent
             classifier = 'shape.npy' if method=='ridge' else 'outline.onnx'
-            self.shape = (Shape(segment or base/'mask.onnx',outline or base/classifier,crop_mode,history_s)
+            self.shape = (Shape(segment or base/'mask.onnx',outline or base/classifier,crop_mode,history_s,
+                                motion_scale=motion_scale)
                           if method in ('silhouette','ridge') else None)
             if pair:
                 self.shape = PairedShape(self.shape,*pair)
@@ -289,6 +293,7 @@ def run(args,out):
                                   startup_margin=getattr(args,'startup_margin',False),
                                   retain=getattr(args,'retain',False),
                                   sustain=getattr(args,'sustain',False),
+                                  motion_scale=getattr(args,'motion_scale',None),
                                   reference_gates=getattr(args,'reference_gates',False),
                                   reference_sweep=getattr(args,'reference_sweep',False))
                 compare = Compare(3.,1.6,.45) if engine.ring else Compare()
@@ -346,6 +351,7 @@ def main():
     p.add_argument('--startup-margin',action='store_true',help='require more evidence for the first 1.5 seconds')
     p.add_argument('--retain',action='store_true',help='allow weaker current margins for recently confirmed tracks')
     p.add_argument('--sustain',action='store_true',help='also test sustained margins after three seconds')
+    motion_option(p)
     p.add_argument('--reference-gates',action='store_true',help='scale minimum type width and motion to the sensor')
     p.add_argument('--reference-sweep',action='store_true',help='rank peaks at 1280 and classify native crops')
     p.add_argument('--normalize',action='store_true',help='Resample detail sweep to 1280 px width')

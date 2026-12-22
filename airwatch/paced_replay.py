@@ -14,6 +14,7 @@ from .material_trials import AIRFRAMES,PASSES,COATS,setup,verify
 from .recordings import Recording,evaluation_labels
 from .run import Analyzer
 from .score import table
+from .shape import motion_option
 from .sensor_delta import validate_clock
 from .weather_data import ROOT
 
@@ -113,6 +114,7 @@ def main():
     p.add_argument('--bridge-gaps',action='store_true',help='test constrained camera gap association')
     p.add_argument('--retry-gap',action='store_true',help='allow one retry after an empty first exposure')
     p.add_argument('--sustain',action='store_true',help='test sustained margins after three seconds')
+    motion_option(p)
     a = p.parse_args()
     if a.retry_gap and not a.bridge_gaps:
         p.error('--retry-gap requires --bridge-gaps')
@@ -127,6 +129,8 @@ def main():
     settings = dict(vars(a),platform=platform.system(),arch=platform.machine(),providers=net.providers,
                     opencv=cv2.__version__,numpy=np.__version__,
                     hashes={f.relative_to(ROOT).as_posix():sha256(f.read_bytes()).hexdigest() for f in weights})
+    if a.motion_scale is None:
+        settings.pop('motion_scale')
     folder = ROOT/a.name
     folder.mkdir(exist_ok=False)
     (folder/'params.json').write_text(json.dumps(settings,indent=2),encoding='utf8')
@@ -141,7 +145,8 @@ def main():
             engine = Analyzer(rec.lenses,net,segment=weights[1],outline=weights[2],sweep='rank',
                               crop_mode='polarity',history_s=6,pair=weights[3:],recheck=True,
                               clutter_check=True,reference_gates=True,startup_margin=True,retain=True,
-                              bridge_gaps=a.bridge_gaps,sustain=a.sustain,retry_gap=a.retry_gap)
+                              bridge_gaps=a.bridge_gaps,sustain=a.sustain,retry_gap=a.retry_gap,
+                              motion_scale=a.motion_scale)
             video = cv2.VideoCapture(str(path/'Live.mp4'))
             if not video.isOpened():
                 raise IOError('video unavailable')

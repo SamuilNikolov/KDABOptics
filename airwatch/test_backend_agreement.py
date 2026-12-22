@@ -63,7 +63,7 @@ class BackendAgreementTests(unittest.TestCase):
         stats,diff = report((params,left),(other,left))
         self.assertEqual(diff,[])
         self.assertEqual(stats[0]['matched_history'],1)
-        for change in ({'sustain':True},{'edge':1280},{'hashes':{}},{'backend':'cpu'}):
+        for change in ({'sustain':True},{'edge':1280},{'hashes':{}},{'backend':'cpu'},{'motion_scale':.64}):
             with self.assertRaises(ValueError):
                 report((params,left),(dict(other,**change),left))
         for case in (sample(1),sample(0,'injected')):

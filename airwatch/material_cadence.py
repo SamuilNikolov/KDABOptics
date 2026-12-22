@@ -13,7 +13,7 @@ from .material_eval import compare
 from .material_trials import setup,verify,COATS,AIRFRAMES,PASSES
 from .recordings import Recording
 from .score import assess,table
-from .shape import CROP_MODES
+from .shape import CROP_MODES,motion_option
 from .weather_data import ROOT
 
 
@@ -133,7 +133,7 @@ def group(actor,phase,net,opts):
         summary,results = assess(rec.path,net,1,segment=opts.segment,outline=opts.outline,
                                  dump=dump,normalize=opts.normalize,reference_gates=opts.reference_gates,
                                  reference_sweep=opts.reference_sweep,startup_margin=opts.startup_margin,retain=opts.retain,
-                                 sustain=opts.sustain,
+                                 sustain=opts.sustain,motion_scale=opts.motion_scale,
                                  sweep=opts.sweep,crop_mode=opts.crop_mode,exposures=selection,
                                  pair=opts.pair,history_s=opts.history,recheck=opts.recheck,
                                  confirmations=opts.confirmations,clutter_check=opts.clutter_check)
@@ -188,6 +188,7 @@ def main():
     p.add_argument('--startup-margin',action='store_true')
     p.add_argument('--retain',action='store_true')
     p.add_argument('--sustain',action='store_true')
+    motion_option(p)
     p.add_argument('--hz',type=int,default=10)
     p.add_argument('--skew-ms',type=float,default=40.)
     p.add_argument('--sweep',choices=SWEEPS,default='timed')
@@ -214,6 +215,8 @@ def main():
     net = Network(a.weights,backend=a.backend)
     settings = {k:dict(file=v.name,sha256=sha256(v.read_bytes()).hexdigest()) if isinstance(v,Path)
                 else v for k,v in vars(a).items()}
+    if a.motion_scale is None:
+        settings.pop('motion_scale')
     if a.pair:
         settings['pair'] = [dict(file=v.name,sha256=sha256(v.read_bytes()).hexdigest()) for v in a.pair]
     folder.mkdir(parents=True,exist_ok=False)

@@ -568,6 +568,10 @@ The direct replay matched the three-second screen on every saved track. In the [
 
 The [weather replay](metrics/sustain_delta_811.csv) added 15 correct DA62 landing answers in heavy rain, bringing the primary total to 4,980 of 5,347. The remaining 276 abstentions and 91 misses include no incorrect published primary types. The worst per-clip p95 processing time was 17.19 ms on the Windows CPU, excluding decode and capture. M4 and M6 primary counts were unchanged. [Secondary outcomes](metrics/sustain_secondary_811.csv) also stayed unchanged, including four wrong answers among 55 secondary calls in heavy rain. These are development results on repeated simulations.
 
+The [paced Full HD replay](metrics/sustain_paced_811.csv) included 12 blue, white and stock clips at 30 Hz. With uninterrupted input the sustained rule increased timely correct answers from 5,131 to 5,326 of 6,480 slots. Its 5,327 correct answers included one late answer. It also had 1,035 abstentions, 118 misses and no incorrect answers. The p95 replay age including decode was 22.97 ms, versus 22.73 ms for retention alone. The p95 angular error stayed at 0.02422°. These ages exclude camera capture and transport.
+
+Dropping every fifth exposure left 5,184 processed slots and yielded 122 additional correct labels. In the [400 ms outage test](metrics/sustain_outages_811.csv) the sustained rule did not change any decisions. Both versions made 98 wrong calls and recovered five timely correct answers in the first 30 slots of 44 of 72 recovery windows. Outages interrupt the history needed for this rule.
+
 ### Measuring sensitivity to paint
 
 ```powershell
@@ -603,6 +607,24 @@ python -m airwatch.mask_transfer MaskTransfer811 SustainHD811 SustainLand811 Mot
 ```
 
 The transfer diagnostic samples every fifteenth exposure starting at frame 15. It reconstructs the original motion residual from the full intervening frame sequence. Both primary variants and the original secondary network see each stock track window, including other aircraft and clutter. The evaluator then selects the matched stock target. For each stock and finish pair it measures the intersection over union of the centered binary silhouettes and the instantaneous difference between the two Diamond scores. Each row includes the number of usable pairs per branch. The reported medians require nonempty silhouettes from all three branches on both images. A high overlap with stock measures consistency and does not guarantee an accurate outline.
+
+#### Direct replay protocol for the motion experiment
+
+The optional `--motion-scale` value applies only to the primary silhouette network. It works with the single-camera analyzer, offline scores, stepped paint trial and paced replay. Omitting the option reproduces the original preprocessing. Use the `$common` arguments defined in the sustained replay above. These commands describe a follow-up experiment and have no effect on the saved baseline.
+
+```powershell
+$scale = (Get-Content "$r/MotionCal811/motion.json" -Raw | ConvertFrom-Json).motion_scale
+$motion = $common + @("--motion-scale", $scale.ToString("R", [cultureinfo]::InvariantCulture))
+python -m airwatch.material_cadence MotionLand811 --stepped --hz 30 --skew-ms 2 --edge 1920 --reference-gates --phases landing @motion
+python -m airwatch.material_cadence MotionHD811 --stepped --hz 30 --skew-ms 2 --edge 1920 --reference-gates --phases departure @motion
+python -m airwatch.motion_delta MotionDelta811 MotionCal811 --base SustainHD811 SustainLand811 --variant MotionHD811 MotionLand811
+python -m airwatch.score --name weather/MotionWeather811 --groups WX_Heavy M4 M6 --stride 1 @motion
+python -m airwatch.track_audit --name weather/MotionWeather811
+python -m airwatch.replay_delta MotionWeatherDelta811 SustainWeather811 MotionWeather811 --groups WX_Heavy M4 M6
+python -m airwatch.secondary_delta MotionSecondary811 SustainWeather811 MotionWeather811
+```
+
+The material comparison verifies matching settings, recorded times, track IDs, box geometry, anchor rays and recheck flags across the entire scene before comparing published labels. Its all-finish count requires a correct label on every render of a given instant. A change in that metric can differ from the change in total correct answers.
 
 ### Detector backend comparison
 

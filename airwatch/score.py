@@ -10,7 +10,7 @@ import numpy as np
 from .recordings import Recording, evaluation_labels, STORE, WORK
 from .infer import Network
 from .images import SWEEPS
-from .shape import CROP_MODES
+from .shape import CROP_MODES,motion_option
 from .run import Analyzer
 from .geometry import unit, direction
 
@@ -28,7 +28,7 @@ def runway_view(lens):
 def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette',normalize=False,
            segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,exposures=None,pair=None,
            recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
-           startup_margin=False,retain=False,sustain=False):
+           startup_margin=False,retain=False,sustain=False,motion_scale=None):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
@@ -38,7 +38,7 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
     engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s,
                       pair=pair,recheck=recheck,confirmations=confirmations,clutter_check=clutter_check,
                       reference_gates=reference_gates,reference_sweep=reference_sweep,startup_margin=startup_margin,
-                      retain=retain,sustain=sustain)
+                      retain=retain,sustain=sustain,motion_scale=motion_scale)
     times = []
     rows = []
     tracks = set()
@@ -118,6 +118,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
         report['retain'] = True
     if sustain:
         report['sustain'] = True
+    if motion_scale is not None:
+        report['motion_scale'] = motion_scale
     if pair:
         from pathlib import Path
         from hashlib import sha256
@@ -167,6 +169,7 @@ def main():
     parser.add_argument('--startup-margin',action='store_true')
     parser.add_argument('--retain',action='store_true')
     parser.add_argument('--sustain',action='store_true')
+    motion_option(parser)
     parser.add_argument('--normalize',action='store_true')
     parser.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')
     parser.add_argument('--centerline',action='store_true')
@@ -187,7 +190,7 @@ def main():
                                  args.segment,args.outline,args.sweep,args.crop_mode,args.history,
                                  pair=args.pair,recheck=args.recheck,confirmations=args.confirmations,
                                  clutter_check=args.clutter_check,startup_margin=args.startup_margin,
-                                 retain=args.retain,sustain=args.sustain)
+                                 retain=args.retain,sustain=args.sustain,motion_scale=args.motion_scale)
             report['opencv_threads'] = cv2.getNumThreads()
             summaries.append(report)
             allrows.extend(dict(clip=key,**r) for r in rows)

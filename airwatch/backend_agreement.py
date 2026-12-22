@@ -12,7 +12,7 @@ from .weather_data import ROOT
 def compatible(a,b):
     if a['backend']==b['backend']:
         raise ValueError('use distinct detector backends')
-    for k in ('hashes','edge','threads','bridge_gaps','retry_gap','sustain'):
+    for k in ('hashes','edge','threads','bridge_gaps','retry_gap','sustain','motion_scale'):
         if a.get(k,False)!=b.get(k,False):
             raise ValueError('incompatible '+k)
 
