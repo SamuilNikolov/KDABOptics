@@ -1,0 +1,10 @@
+baseline,variant,group,clip,primary,reference,union_localized,both_localized,baseline_localized,variant_localized,new_localized,lost_localized,new_correct,lost_correct,baseline_correct,baseline_wrong,baseline_abstain,variant_correct,variant_wrong,variant_abstain,miss_to_abstain,miss_to_correct,miss_to_wrong,abstain_to_miss,abstain_to_abstain,abstain_to_correct,abstain_to_wrong,correct_to_miss,correct_to_abstain,correct_to_correct,correct_to_wrong,wrong_to_miss,wrong_to_abstain,wrong_to_correct,wrong_to_wrong
+SustainWeather811,MotionWeather811,M4,M4_departure_DA42_rain/00_DA42_departure,DA42,C172P,29,29,29,29,0,0,4,0,2,0,27,6,0,23,0,0,0,0,23,4,0,0,0,2,0,0,0,0,0
+SustainWeather811,MotionWeather811,M4,M4_departure_DA62_overcast/00_DA62_departure,DA62,DA42,133,133,133,133,0,0,0,0,112,0,21,112,0,21,0,0,0,0,21,0,0,0,0,112,0,0,0,0,0
+SustainWeather811,MotionWeather811,M6,M6_roof_C172P/00_C172P_departure,C172P,DA62,360,360,360,360,0,0,5,0,344,0,16,349,0,11,0,0,0,0,11,5,0,0,0,344,0,0,0,0,0
+SustainWeather811,MotionWeather811,M6,M6_roof_DA62/00_DA62_departure,DA62,C172P,189,189,189,189,0,0,0,0,0,0,189,0,0,189,0,0,0,0,189,0,0,0,0,0,0,0,0,0,0
+SustainWeather811,MotionWeather811,M6,M6_roof_DA62/00_DA62_departure,DA62,DA42,15,15,15,15,0,0,0,0,4,0,11,4,0,11,0,0,0,0,11,0,0,0,0,4,0,0,0,0,0
+SustainWeather811,MotionWeather811,WX_Heavy,WX_Heavy_departure/02_DA42_departure,DA42,C172P,26,26,26,26,0,0,0,0,19,0,7,19,0,7,0,0,0,0,7,0,0,0,0,19,0,0,0,0,0
+SustainWeather811,MotionWeather811,WX_Heavy,WX_Heavy_departure/03_C172P_departure,C172P,DA62,372,372,372,372,0,0,0,1,1,0,371,0,0,372,0,0,0,0,371,0,0,0,1,0,0,0,0,0,0
+SustainWeather811,MotionWeather811,WX_Heavy,WX_Heavy_departure/04_DA62_departure,DA62,DA42,51,51,51,51,0,0,0,0,31,0,20,31,0,20,0,0,0,0,20,0,0,0,0,31,0,0,0,0,0
+SustainWeather811,MotionWeather811,WX_Heavy,WX_Heavy_landing/00_B739_landing,B739,A320neo,30,30,30,30,0,0,0,0,0,4,26,0,4,26,0,0,0,0,26,0,0,0,0,0,0,0,0,0,4

@@ -157,10 +157,11 @@ class Analyzer:
         return results
 
 
-def saved(path):
+def saved(path,decoder_threads=None):
     rec = Recording(path)
     last = -np.inf
-    for i,frame in rec.frames():
+    frames = rec.frames() if decoder_threads is None else rec.frames(decoder_threads=decoder_threads)
+    for i,frame in frames:
         if rec.times[i]<=last:
             continue
         last = rec.times[i]
@@ -305,7 +306,7 @@ def emit(data,out,feed,compare,lens):
 def run(args,out):
     cv2.setNumThreads(2)
     if args.recording:
-        frames = saved(args.recording)
+        frames = saved(args.recording,getattr(args,'decoder_threads',None))
     elif args.source is not None:
         if not args.calibration:
             raise ValueError('--source needs --calibration')
@@ -385,6 +386,8 @@ def main():
     src.add_argument('--pid',type=int)
     src.add_argument('--source',help='Camera number or video file matching a single calibrated sensor')
     p.add_argument('--calibration',type=Path)
+    p.add_argument('--decoder-threads',type=int,choices=range(1,5),
+                   help='bound the FFmpeg decoder pool for a saved --recording')
     clock_origin = p.add_mutually_exclusive_group()
     clock_origin.add_argument('--start',type=float,default=0.)
     clock_origin.add_argument('--exposures',type=Path,help='CSV frame,exposure_s in report seconds for --source video')
@@ -426,6 +429,8 @@ def main():
     p.add_argument('--delay',type=float,default=.25,help='Buffer UDP comparison by this many capture seconds')
     p.add_argument('--clock',choices=['scene','capture','poses'],default='scene')
     args = p.parse_args()
+    if args.decoder_threads is not None and not args.recording:
+        p.error('--decoder-threads is only for --recording')
     if (args.anchor_mode or args.outline_sampling) and (args.sweep!='rank' or not args.normalize):
         p.error('anchor and outline sampling need --normalize --sweep rank')
     if args.outline_sampling and not args.pair:

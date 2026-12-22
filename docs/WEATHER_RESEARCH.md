@@ -714,6 +714,10 @@ In the [20-clip comparison](metrics/independent_paint_811.csv), separate motion 
 
 The [individual passes](metrics/independent_clips_811.csv) show how concentrated this gain was. Blue and white DA62 landings contributed 70 and 40 additional correct labels respectively. The DA62 departure gained 24 on the repeated stock render but lost two on the first stock render and three on red. The blue DA42 departure still trailed stock by 170 answers. Treat the recorded timings as load diagnostics because the laptop switched to battery during the replay.
 
+On the [separate weather development clips](metrics/independent_weather_811.csv), the same change reduced heavy rain correct answers from 4,980 to 4,976 of 5,347. Both runs missed 91 and made zero incorrect primary calls. DA42 gained one correct answer and DA62 gained 14 but lost 19. M4 stayed at 2,585 correct. M6 fell from 2,625 to 2,623 and introduced two unexplained calls. The matched audit verified that track coordinates and clocks stayed fixed across 12,892 observations.
+
+The [secondary matches](metrics/independent_secondary_811.csv) in heavy rain went from 51 to 50 correct out of 479 localized observations. All four wrong secondary calls persisted on the [B739 landing clip](metrics/independent_secondary_clips_811.csv). M4 gained four correct secondary labels and M6 gained five. Keep independent motion scaling experimental given these mixed results.
+
 ### Detector backend comparison
 
 Keep weights and the two silhouette classifiers fixed. Change the detail detector between ONNX Runtime CPU and OpenCV DNN. The paired report counts differences in delivered inputs. After the first such mismatch it excludes the rest of that clip from the comparison of identical delivery histories. A change of answer availability is distinct from switching the predicted type. The angular comparison is the absolute difference between the two errors relative to the reference ray. It does not measure the separation between the estimated rays.
@@ -935,6 +939,18 @@ python -m airwatch.run --recording $clip --backend cpu --normalize --sweep rank 
 ```
 
 Set `$clip` to the folder containing the original video and sensor metadata. The ordinary reader has its own decode and threading settings. Use the paired benchmark for timing comparisons. Neither native option is enabled by default.
+
+#### Decoding a saved UHD recording
+
+Run `python -m airwatch.uhd_decode UHDDecode811` with a fresh output name. Before timing, the test checks all 540 native apertures against each other across decoder settings and verifies the normalized one-thread sequence against the earlier pixel study. All native hashes matched. To use the two-thread setting on the replay command above, add `--decoder-threads 2`. Saved recordings accept one through four threads. The default remains automatic.
+
+| FFmpeg threads in test order | Frames/s | Median read ms | p95 read ms | Reads over 33.33 ms |
+|---|---:|---:|---:|---:|
+| 4 | 42.16 | 22.98 | 26.72 | 11 |
+| 2 | 42.49 | 22.82 | 26.24 | 5 |
+| 1 | 24.62 | 39.62 | 45.11 | 538 |
+
+The [raw totals](metrics/uhd_decode_811.csv) include opening and closing the recording. First reads took 133–166 ms. This was one fixed-order trial per setting on Windows during other compute. Two threads look sufficient for file decoding. Rendering, inference, tracking and display were excluded. A serial pipeline would still have to add vision time to each read.
 
 #### Timing without video encoding
 

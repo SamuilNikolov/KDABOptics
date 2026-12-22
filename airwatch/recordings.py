@@ -53,13 +53,17 @@ class Recording:
         self.scene = np.array([float(lookup[s]['scene_s']) for s in self.serials])
         self.fps = film['output_fps']
 
-    def frames(self, step=1, *, single_decoder=False):
+    def frames(self, step=1, *, single_decoder=False, decoder_threads=None):
         if step<1:
             raise ValueError('step must be positive')
+        if decoder_threads is not None and (single_decoder or type(decoder_threads)!=int or
+                                            not 1<=decoder_threads<=4):
+            raise ValueError('request one to four decoder threads or the legacy single decoder')
+        threads = 1 if single_decoder else decoder_threads
         source = str(self.path / 'Live.mp4')
         # Bound the decoded frame pool during large, serial offline comparisons.
-        cap = (cv2.VideoCapture(source,cv2.CAP_FFMPEG,[cv2.CAP_PROP_N_THREADS,1])
-               if single_decoder else cv2.VideoCapture(source))
+        cap = (cv2.VideoCapture(source,cv2.CAP_FFMPEG,[cv2.CAP_PROP_N_THREADS,threads])
+               if threads is not None else cv2.VideoCapture(source))
         if not cap.isOpened():
             raise OSError(self.path)
         try:
