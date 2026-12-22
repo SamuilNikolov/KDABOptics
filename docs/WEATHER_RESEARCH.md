@@ -1169,6 +1169,14 @@ For the blue DA42 landing, 524 of 540 timestamps had scores in all fifteen strea
 
 The [candidate histories](metrics/sweep_signs_leaders_811.csv) cover all exposures. Streaks break on a different track, a changed leader, a miss or an unavailable score. Long history throughout produced an uninterrupted 122-frame wrong leader on the blue DA42 landing and 102 frames on the white DA62 departure. The confidence checks withheld those labels. Resolving every case after 90 consecutive identical candidates would risk publishing 46 wrong labels across those two clips. The long-search and short-silhouette combination had 340 withheld correct candidates at or beyond 90 frames and no such wrong candidates on these clips. That difference makes a fixed time threshold unreliable as the only safeguard.
 
+#### A second silhouette for withheld calls
+
+Run `python -m airwatch.motion_vote MotionInterior811 SlowSearchHD811 SlowHD811`. This offline screen requires identical track geometry and clocks. Each stream independently applies the half-rate startup rule, 50% outline coverage, 10% frame margin and local sea-level bound. If the short silhouette withholds a label, a long silhouette may supply a complete accepted observation only when both candidates agree. The interior variant requires 25% clearance for this extra observation. It leaves the original short calls untouched.
+
+The [screening results](metrics/motion_interior_summary_811.csv) show 9,366 correct primary calls of 10,800, up 176 from filtered short silhouettes. Secondary correct calls rose by four to 2,953 of 8,310. The interior variant withheld 1,250 primary and 330 secondary labels on localized aircraft. It had no wrong assigned, partial-view or unexplained labels. With 10% clearance for both sources, 14 partial-view calls remained. The [clip results](metrics/motion_interior_clips_811.csv) show blue DA42 landing calls rising from 169 to 263, still well below the stock result of 526. The blue departure rose from 289 to 326.
+
+These results combine saved model outputs on development recordings. They do not measure the processing time of two silhouette histories or establish performance on new weather and paint.
+
 #### Comparing sweeps that produce different tracks
 
 Use `airwatch.sweep_delta` to compare the same projected aircraft at the same scene time across two saved analyses. Each tracker assigns its own IDs. Misses by both arms stay in the denominator. Angles are compared only on shared primary matches. Timing columns come from each original inference run and are sensitive to other work on the laptop.
