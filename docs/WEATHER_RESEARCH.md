@@ -53,6 +53,25 @@ Run `python -m airwatch.detail_loss DetailLoss811` to compare the same 20 steppe
 
 The first clip uses a blue DA62 landing. The order rotates after each clip and each treatment starts with an empty tracker. Use `--limit 1` for a smoke test and rerun without the limit to finish. Resume verifies the original recordings, model and source hashes and previous observation records. Check the completed receipt before reporting totals. The summary pairs angular error on the intersection of all four localization sets. Analysis and filter times are recorded separately. Keep the original-input outcomes and all mistakes in the comparison.
 
+### Results across all 80 replays
+
+The [full comparison](metrics/loss_summary_811.csv) uses 10,800 primary exposures per treatment from the same 20 recordings. The paired angular p95 uses 10,514 exposures localized under all four treatments. Secondary correct calls use a separate denominator of 8,310 projected aircraft instances. These labels come from the six-second rank method.
+
+| Treatment | Correct | Wrong | Withheld | Missed | Paired p95 | Secondary correct |
+|---|---:|---:|---:|---:|---:|---:|
+| Original Full HD | 9,258 | 0 | 1,351 | 191 | 0.02321° | 500 |
+| Reduced to 1280 then restored | 8,814 | 102 | 1,642 | 242 | 0.02391° | 82 |
+| Reduced to 960 then restored | 7,845 | 164 | 2,550 | 241 | 0.02473° | 57 |
+| Gaussian blur | 7,433 | 221 | 2,881 | 265 | 0.02587° | 24 |
+
+The [487 primary mistakes](metrics/loss_errors_811.csv) were all DA62 departures labeled DA42. White accounted for 417, red for 70. The three treatments reuse the same frames. These counts represent repeated decisions on two passes. The original had withheld 486 of those decisions and correctly classified one. With Gaussian blur the white departure produced 165 consecutive incorrect labels, lasting about 5.5 seconds. Across treatments 175 errors occurred at a track age of at least three seconds. Simply delaying the first label by three seconds would leave those errors.
+
+The [decision breakdown](metrics/loss_evidence_811.csv) shows 250 ordinary wrong calls, 180 retained and 57 sustained. Retention amplified the failure, but removing it alone cannot resolve the ordinary errors. The 1280 treatment gained 102 net correct DA62 landing calls and introduced 102 wrong DA62 departure calls. Keep the original images for analysis. Report rejection rates and accuracy separately by approach angle and finish.
+
+No secondary assigned label was wrong. The original and 960 treatments each produced one unexplained label. The Gaussian treatment had one duplicate and one unexplained label. The [processing log](metrics/loss_timing_811.csv) includes concurrent laptop activity. Original-image per-clip p95 ranged from 15.84 to 168.76 ms. Timing varied strongly over the experiment. Avoid interpreting differences between treatments as algorithm speedups.
+
+After the replay completes, run `python -m airwatch.detail_diagnosis DetailLoss811 DetailDiagnosis811` followed by `python -m airwatch.detail_verify DetailLoss811 DetailDiagnosis811 DetailVerify811`. The first checks all recording and observation hashes. The second reconciles the primary counts and verifies the stored tracks against the projected aircraft on every clip with incorrect labels.
+
 ### Why the two blue landings respond differently
 
 Run `python -m airwatch.detail_diagnosis DetailLoss811 DetailBlue811 --blue-only` once the four blue clips have all four treatments. This [interim diagnosis](metrics/detail_blue_811.csv) uses only verified blue records. For all finishes, omit the flag and use a fresh destination after completion. The signed gap is the known target score minus the strongest alternative. Only the evaluator uses the target. The median change uses differences on exposures with scores under both treatments.
