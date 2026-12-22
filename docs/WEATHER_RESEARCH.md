@@ -72,6 +72,26 @@ No secondary assigned label was wrong. The original and 960 treatments each prod
 
 After the replay completes, run `python -m airwatch.detail_diagnosis DetailLoss811 DetailDiagnosis811` followed by `python -m airwatch.detail_verify DetailLoss811 DetailDiagnosis811 DetailVerify811`. The first checks all recording and observation hashes. The second reconciles the primary counts and verifies the stored tracks against the projected aircraft on every clip with incorrect labels.
 
+### How much evidence should a track need?
+
+Run `python -m airwatch.confidence_study DetailLoss811 ConfidenceSpread811` for the [label screens](metrics/confidence_spread_811.csv) and [per-clip counts](metrics/confidence_spread_clips_811.csv). These filters may withhold an existing type call. They cannot add a label, alter a pose or affect subsequent tracking. Each uses only past and current optical output. The three filtered versions of each film reuse 10,800 primary exposures, yielding 32,400 opportunities with 748 misses. The original column is separate and had no wrong assigned primary calls under any screen.
+
+| Screen | Original correct | Filtered correct | Filtered wrong | Filtered withheld |
+|---|---:|---:|---:|---:|
+| Unchanged | 9,258 | 24,092 | 487 | 7,073 |
+| Wait three seconds | 8,080 | 21,066 | 175 | 10,411 |
+| Remove retained and sustained calls | 8,850 | 22,973 | 250 | 8,429 |
+| Current score gap ≥0.30 | 6,980 | 18,123 | 98 | 13,431 |
+| Current score gap ≥0.45 | 4,325 | 13,256 | 16 | 18,380 |
+| Five strong calls at 0.30 | 8,288 | 21,030 | 400 | 10,222 |
+| Five strong calls at 0.45 | 5,798 | 15,449 | 304 | 15,899 |
+| Five spaced calls at 0.30 | 5,963 | 13,800 | 0 | 17,852 |
+| Five spaced calls at 0.45 | 3,846 | 9,610 | 0 | 22,042 |
+
+Strong evidence means a direct ordinary call whose leading score exceeds the runner-up by at least the specified gap. Five such calls must occur within six seconds with a stable leader. History resets after a gap longer than 150 ms, a change in leader or a clutter flag. The spaced version accepts at most one supporting observation per half second. This avoids counting five adjacent frames as sustained evidence.
+
+Consecutive strong calls were common during errors. Spacing at 0.30 suppressed all 487 observed mistakes but also cost 10,292 correct answers and every one of the 163 correct secondary calls in the filtered replays. On these data it is too costly for general use. These comparisons followed inspection of the development failures. Keep the existing candidate unchanged. Repeat the same rules on the fixed camera outputs with `python -m airwatch.confidence_study FixedReplay811 FixedConfidence811 --fixed` when those runs finish. Record any remaining errors and lost coverage.
+
 ### Why the two blue landings respond differently
 
 Run `python -m airwatch.detail_diagnosis DetailLoss811 DetailBlue811 --blue-only` once the four blue clips have all four treatments. This [interim diagnosis](metrics/detail_blue_811.csv) uses only verified blue records. For all finishes, omit the flag and use a fresh destination after completion. The signed gap is the known target score minus the strongest alternative. Only the evaluator uses the target. The median change uses differences on exposures with scores under both treatments.
