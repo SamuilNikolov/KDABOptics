@@ -148,6 +148,13 @@ Run `python -m airwatch.native_pair NativePair811` to validate the 40 local step
 
 Track aircraft typing and abstention over all projected exposures. Compare angular precision on exposures localized by all four settings. Measure analysis time separately from rendering and decoding. The older 720p capture transferred an atlas and Full HD transferred one eye, so differences in delivery rate here cannot isolate resolution cost. Both used a 1024-pixel cube source and 2048 moving samples across the detail view.
 
+After all 80 replays finish, run `python -m airwatch.native_pair_audit NativePair811` once. The audit verifies the saved observation checksums before loading the simulated reference fleet. Tables in `Results/Recognition/weather/NativePair811/audit` use the following denominators.
+
+* **coverage** counts every complete projection within each view. Partial edge and unassigned calls are separate in **timing**. A projection can still be occluded.
+* **paired** counts only projections shared by the four settings. Its paired angle columns require localization by all four. Gains and losses are changes in correct typing relative to 720p with the same method.
+* **paint** compares each finish with stock. Type changes include gaining or losing a label. State changes also count switching between a miss and abstention. The kept, wrong, missed and abstained columns cover only ticks where both stock runs returned the correct type. This checks sensitivity to the rendered treatments and repeated captures. It cannot establish independence from every real livery.
+* **confusion** includes assigned type calls. **errors** retains individual wrong and unassigned calls, with the match category, frame and track for review.
+
 ## Full HD on-demand processing across 20 paint clips
 
 The [matched comparison](metrics/demand_hd_summary_811.csv) covers the two Diamonds, two flight phases and five rendered finishes including a stock repeat. The long-history backup ran only on selected observations. On 10,800 primary exposures it returned 9,437 correct, 184 missed, 1,179 withheld and zero wrong calls. Of 8,310 secondary projections it returned 2,944 correct, 5,027 missed, 339 withheld and zero wrong calls. An independent fleet audit counted no unmatched, duplicate or edge type calls.
