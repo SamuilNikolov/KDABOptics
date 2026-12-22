@@ -608,6 +608,8 @@ python -m airwatch.mask_transfer MaskTransfer811 SustainHD811 SustainLand811 Mot
 
 The transfer diagnostic samples every fifteenth exposure starting at frame 15. It reconstructs the original motion residual from the full intervening frame sequence. Both primary variants and the original secondary network see each stock track window, including other aircraft and clutter. The evaluator then selects the matched stock target. For each stock and finish pair it measures the intersection over union of the centered binary silhouettes and the instantaneous difference between the two Diamond scores. Each row includes the number of usable pairs per branch. The reported medians require nonempty silhouettes from all three branches on both images. A high overlap with stock measures consistency and does not guarantee an accurate outline.
 
+The [transferred-window results](metrics/mask_transfer_811.csv) show how much sensitivity survives even with an identical crop. On the blue DA42 landing the median shift in the primary DA42 minus DA62 score was −0.721. Scaling motion independently reduced the shift to −0.536. The DA62 still led on 16 of 35 usable exposures, down from 18. On departure the shift worsened from −0.447 to −0.553 on 32 common exposures. The secondary model had smaller shifts on these blue cases, but still favored the wrong Diamond on 12 of 35 landing and six of 32 departure exposures. These are instantaneous comparisons before the tracker decides whether to answer. Keep the original scaling as the baseline.
+
 #### Direct replay protocol for the motion experiment
 
 The optional `--motion-scale` value applies only to the primary silhouette network. It works with the single-camera analyzer, offline scores, stepped paint trial and paced replay. Omitting the option reproduces the original preprocessing. Use the `$common` arguments defined in the sustained replay above. These commands describe a follow-up experiment and have no effect on the saved baseline.
@@ -736,7 +738,7 @@ Run `python -m airwatch.detail_budget` to reproduce these geometric bounds. The 
 |---:|---:|---:|---:|---|
 | 1280 | 2048 | 1820 | 1774 | Both exceed output |
 | 1920 | 2048 | 1820 | 1774 | Current Full HD output is slightly undersampled |
-| 1920 | 2240 | 1990 | 1941 | Proposed higher-detail control |
+| 1920 | 2240 | 1990 | 1941 | Both exceed output |
 | 3840 | 4096 | 3639 | 3549 | Both undersampled |
 | 3840 | 4480 | 3981 | 3881 | Proposed UHD control |
 
@@ -751,7 +753,13 @@ python -m airwatch.source_delta SourceDelta811 CaptureControl811 CaptureSource81
 
 The second command pairs equal sensor sizes, actors, take numbers and times. It checks model hashes, the video and metadata hashes recorded at scoring, sensor response, camera calibration, recorded sampling width and timing. Each trial has a separate output directory. Only offline scoring reads the reference poses.
 
-#### UHD capture preparation
+#### Does more source detail help?
+
+The [source comparison](metrics/source_delta_paired_811.csv) holds each output format fixed. The 2240-pixel source still delivered 30 fps on this single-camera trial. At Full HD the two DA42 departures lost 42 and 76 correct answers compared with the 2048 source. The DA62 landings lost five and gained eight. No wrong primary answers appeared. [Pose errors](metrics/source_delta_pose_811.csv) use only matched correct estimates.
+
+Within the [2240 block](metrics/source_2240_paired_811.csv), 720p scored 1,382 correct, 122 missed and 656 abstained. Full HD scored 1,476 correct, 79 missed and 605 abstained. The DA42 p95 angular error improved on both takes, while the DA62 error increased on both. The repeated 720p departure alone changed by 161 correct frames, larger than the aggregate gain of 94 frames. More source samples did not reliably improve identification. Keep both original control blocks when testing UHD.
+
+#### UHD capture and throughput
 
 Run `python -m airwatch.uhd_trial --first 2 --repeat` to print the four proposed pairings without starting Unreal. This requires a renderer supporting `-OpticsSingleUHD` for actual capture. The reader accepts a separate `KDABFR02` header only for a single 3840 × 3840 camera-zero buffer. Its centered 16∶9 aperture is 3840 × 2160. The two shared pixel slots together use 112.5 MiB. Existing `KDABFR01` streams keep the six-cell layout, and the reader rejects a UHD six-cell atlas.
 
@@ -765,6 +773,15 @@ python -m airwatch.uhd_trial --first 2 --actor DA42 --score UHDDeparture811
 ```
 
 Scoring reruns the 720p and Full HD controls at the same 1120 cube setting alongside UHD with identical model weights. It saves all three pairwise comparisons, per-exposure decisions, source digests, pose availability and processing times. Keep the same `--cap`, `--actor` and `--repeat` options between capture and scoring. The wall cap is recorded in the UHD recording name. Failed or incomplete takes are preserved and rejected on reuse.
+
+The initial DA42 take requested 30 fps. Unreal rendered 27.68 ticks/s and reported zero GPU skips. The reader delivered 10.32 frames/s. The ten-slot encoding queue filled, the longest enqueue took 824 ms, and the saved video held 342 slots. This recording failed the clock check and is excluded from identification and pose scores. These measurements include concurrent laptop workloads. They do not isolate the GPU's maximum rate.
+
+The same take at `--cap 10` delivered 9.9995 frames/s, 540 distinct exposures and a closing timestamp. The queue peaked at one. The p95 frame age was 119.6 ms and the scene ran at one third real time. Each frame contains a native 3840 × 2160 gate with a credit strip underneath. The recognition reader crops the strip. The following commands use that capture rate and the first take of each maneuver.
+
+```powershell
+python -m airwatch.uhd_trial --first 2 --cap 10 --capture
+python -m airwatch.uhd_trial --first 2 --cap 10 --score UHDMatched811
+```
 
 ### Compatibility
 

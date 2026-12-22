@@ -75,15 +75,19 @@ class FOpticalStream {
 public:
     bool Open(int32 Edge) {
 #if PLATFORM_WINDOWS
-        if(Edge<256||(Edge>1536&&Edge!=1920)) return false;
-        Width=3*Edge; Height=2*Edge; Bytes=Width*Height*4;
         int32 Active=6;
         const TCHAR* Args=FCommandLine::Get();
+        const bool SingleUHD=FParse::Param(Args,TEXT("OpticsSingleUHD"));
+        if(SingleUHD ? Edge!=3840 : (Edge<256 || (Edge>1536 && Edge!=1920))) return false;
         if(FParse::Param(Args,TEXT("OpticsCropTransfer")) && FParse::Param(Args,TEXT("RenderOffscreen")))
             FParse::Value(Args,TEXT("OpticsActive="),Active);
+        if(SingleUHD && Active!=1) return false;
         Active=FMath::Clamp(Active,1,6);
-        // Bound readback to a single compact offscreen view at Full HD.
+        // V1 retains inactive black cells. V2 contains only camera zero.
         if(Edge>1536 && Active!=1) return false;
+        Width=SingleUHD?Edge:3*Edge;
+        Height=SingleUHD?Edge:2*Edge;
+        Bytes=Width*Height*4;
         CopyWidth=Edge*FMath::Min(3,Active);
         CopyHeight=Active<=3?Edge:Height;
         CopyBytes=4*CopyWidth*CopyHeight;
@@ -102,7 +106,7 @@ public:
                 for(uint32 J=0;J<Width*Height;++J) Black[J]=0xff000000u;
             }
         }
-        FMemory::Memcpy(Base,"KDABFR01",8);
+        FMemory::Memcpy(Base,SingleUHD?"KDABFR02":"KDABFR01",8);
         Put(Base+8,Width); Put(Base+12,Height); Put(Base+16,Stride);
         Put(Base+20,Offset); Put(Base+24,Pid); Put(Base+28,1u);
         UE_LOG(LogTemp,Display,TEXT("Optics stream pid=%u width=%u height=%u bytes=%u"),Pid,Width,Height,Total);

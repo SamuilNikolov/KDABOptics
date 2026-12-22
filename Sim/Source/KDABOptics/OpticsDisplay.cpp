@@ -96,7 +96,26 @@ void AOpticsFeed::StartImaging() {
     ShimmerMicroradians=FMath::Clamp(ShimmerMicroradians,0.f,140.f);
     PixelGrid=FMath::Clamp(PixelGrid,1,4);
     FParse::Value(Args,TEXT("OpticsView="),Display);
-    CubeSize=FMath::Clamp(CubeSize,256,2048); Edge=FMath::Clamp(Edge,256,2048);
+    // Validate before creating any resource. A UHD six-cell target would
+    // spend 562.5 MiB on unused pixels, before staging or temporal history.
+    const bool SingleUHD=FParse::Param(Args,TEXT("OpticsSingleUHD"));
+    if(SingleUHD || Edge==3840) {
+        int32 Active=0,Slots=0,Steps=0;
+        FParse::Value(Args,TEXT("OpticsActive="),Active);
+        FParse::Value(Args,TEXT("OpticsPlates="),Slots);
+        FParse::Value(Args,TEXT("OpticsTemporal="),Steps);
+        if(!SingleUHD || Edge!=3840 || CubeSize!=1120 || Active!=1 || Slots!=1 || Steps!=1 ||
+           EvaluationHz!=30 || !MatchNoiseClock || !SampleOnly || QA || StreamTest ||
+           FParse::Param(Args,TEXT("OpticsSequence")) || FParse::Param(Args,TEXT("OpticsControlQA")) ||
+           FParse::Param(Args,TEXT("OpticsHybrid")) || !FParse::Param(Args,TEXT("OpticsCropTransfer")) ||
+           !FParse::Param(Args,TEXT("OpticsLayered")) || !FParse::Param(Args,TEXT("OpticsDetail")) ||
+           !FParse::Param(Args,TEXT("OpticsCacheDetail")) || !FParse::Param(Args,TEXT("OpticsDense")) ||
+           !FParse::Param(Args,TEXT("OpticsFleetAA"))) {
+            UE_LOG(LogTemp,Error,TEXT("Optics UHD requires the single-eye offline stepped capture profile"));
+            return;
+        }
+    } else Edge=FMath::Clamp(Edge,256,2048);
+    CubeSize=FMath::Clamp(CubeSize,256,2048);
     Display=FMath::Clamp(Display,0,6);
     const bool Layered=FParse::Param(Args,TEXT("OpticsLayered"))&&!FParse::Param(Args,TEXT("OpticsSequence"))&&CubeSize<=1536;
     auto* Cube=NewObject<UTextureRenderTargetCube>(this);
@@ -169,7 +188,8 @@ void AOpticsFeed::StartImaging() {
             FParse::Value(Args,TEXT("OpticsPlates="),PlateCount);
             // Dense plates alone prefilter the static layer. For resolving
             // moving edges use a matching high-resolution mobile layer.
-            const int32 PlateScale=FParse::Param(Args,TEXT("OpticsDense")) && CubeSize<=1536 && PlateCount<=2 ? 2:1;
+            const bool Dense=FParse::Param(Args,TEXT("OpticsDense")) && CubeSize<=1536 && PlateCount<=2;
+            const int32 PlateScale=SingleUHD ? 4 : (Dense ? 2 : 1);
             for(int32 I=0;I<FMath::Clamp(PlateCount,1,6);++I) DetailPlates.Add(MakeBuffer(PlateScale));
             DetailSky=NewObject<USceneCaptureComponent2D>(this);
             DetailFleet=NewObject<USceneCaptureComponent2D>(this);
@@ -196,7 +216,7 @@ void AOpticsFeed::StartImaging() {
     }
     Atlas=NewObject<UTextureRenderTarget2D>(this);
     Atlas->bCanCreateUAV=true;
-    Atlas->InitCustomFormat(3*Edge,2*Edge,PF_FloatRGBA,true);
+    Atlas->InitCustomFormat(SingleUHD?Edge:3*Edge,SingleUHD?Edge:2*Edge,PF_FloatRGBA,true);
     Atlas->UpdateResourceImmediate(true);
     if(FParse::Param(Args,TEXT("RenderOffscreen")) && FParse::Param(Args,TEXT("OpticsStream")) && !QA) {
         FParse::Value(Args,TEXT("OpticsActive="),ActiveSensors);
@@ -228,7 +248,8 @@ void AOpticsFeed::StartImaging() {
         PC->ClientSetHUD(AOpticsHUD::StaticClass());
         if(auto* HUD=Cast<AOpticsHUD>(PC->GetHUD())) HUD->Source=this;
     }
-    UE_LOG(LogTemp,Display,TEXT("Optics GPU cube=%d, six %dpx sensors"),CubeSize,Edge);
+    UE_LOG(LogTemp,Display,TEXT("Optics GPU cube=%d, %d active %dpx sensors, atlas=%dx%d"),
+        CubeSize,ActiveSensors,Edge,Atlas->SizeX,Atlas->SizeY);
 }
 
 int32 AOpticsFeed::DetailSlot(int32 I) const {
@@ -669,6 +690,12 @@ void AOpticsHUD::DrawHUD() {
     for(int I=0;I<7;++I) if(PlayerOwner->WasInputKeyJustPressed(Keys[I])) Source->Display=I;
     const int Slot=Source->Display-1;
     const float W=Canvas->SizeX, H=Canvas->SizeY;
+    if(Source->Atlas->SizeX==Source->Atlas->SizeY) {
+        const float Side=FMath::Min(W,H);
+        DrawRect(FLinearColor::Black,0,0,W,H);
+        DrawTexture(Source->Atlas,(W-Side)/2,(H-Side)/2,Side,Side,0,0,1,1,FLinearColor::White,BLEND_Opaque);
+        return;
+    }
     const float S=Slot<0?FMath::Min(W/3,H/2):FMath::Min(W,H);
     const float DX=Slot<0?3*S:S, DY=Slot<0?2*S:S;
     DrawRect(FLinearColor::Black,0,0,W,H);
@@ -682,7 +709,7 @@ bool AOpticsFeed::SaveAtlas(const FString& Name) {
     Flags.SetLinearToGamma(true);
     if(!Atlas->GameThread_GetRenderTargetResource()->ReadPixels(Pixels,Flags)) return false;
     TArray64<uint8> Bytes;
-    FImageUtils::PNGCompressImageArray(Edge*3,Edge*2,Pixels,Bytes);
+    FImageUtils::PNGCompressImageArray(Atlas->SizeX,Atlas->SizeY,Pixels,Bytes);
     FString Dir=FPaths::ProjectSavedDir()/TEXT("Optics");
     IFileManager::Get().MakeDirectory(*Dir,true);
     return FFileHelper::SaveArrayToFile(Bytes,*(Dir/(Name+TEXT(".png"))));

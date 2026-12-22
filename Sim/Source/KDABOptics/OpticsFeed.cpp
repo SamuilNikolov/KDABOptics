@@ -144,6 +144,10 @@ void AOpticsFeed::BeginPlay() {
         DiamondPaint=Finish;
     }
     StartImaging();
+    if(!Atlas && (Edge==3840 || FParse::Param(Command,TEXT("OpticsSingleUHD")))) {
+        if(Standalone) FPlatformMisc::RequestExit(false);
+        return;
+    }
     if(FParse::Param(Command,TEXT("OpticsHybrid")) && (!ScenicActive || !BeginHybrid())) {
         UE_LOG(LogTemp,Error,TEXT("Hybrid scene initialization failed"));
         if(Standalone) FPlatformMisc::RequestExit(false);
@@ -180,7 +184,7 @@ void AOpticsFeed::BeginPlay() {
         StreamTruth=FParse::Param(Command,TEXT("OpticsStreamTruth"));
         if(Atlas) FrameStream=OpenOpticalStream(Edge);
         if(!FrameStream) {
-            UE_LOG(LogTemp,Error,TEXT("Optics stream unavailable. Requires Windows, one mapped producer per process and Edge <= 1536 or Edge 1920 with one compact offscreen view."));
+            UE_LOG(LogTemp,Error,TEXT("Optics stream unavailable. Requires Windows, one producer and Edge <= 1536, compact single-view 1920 or the single-eye UHD profile."));
             if(StreamTest||LabSeconds>0) FPlatformMisc::RequestExit(false);
         }
     }
