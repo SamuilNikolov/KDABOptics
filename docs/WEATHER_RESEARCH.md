@@ -2,6 +2,12 @@
 
 The [optical pipeline](RECOGNITION.md) uses the calibrated KDAB detail lens. Every experimental inference option works on recorded images without an aircraft report. The six fisheye search cameras have a different task. Speed here refers to a single detail aperture.
 
+## Before the sealed comparison
+
+`python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.
+
+After selection, `python -m airwatch.reserve_protocol freeze guarded` creates a single local receipt in `Results/Recognition/WeatherReserve`. Preserve its printed fingerprint with the experiment record. Supply the fingerprint to `python -m airwatch.reserve_run` only when ready for the final evaluation. The runner verifies the receipt, binds the input files by hash and alternates which policy runs first between clips. It records visual observations without calculating scores. A restart with the same fingerprint reuses only complete verified records. Changes to the selected pipeline, runtime, models or recordings stop the comparison. Completed runs cannot be overwritten through this command.
+
 ## What changes
 
 * The default `basic` sweep uses two motion residuals. `persistent` looks for support near the previous exposure. `timed` looks about 100 ms back to reduce frame-rate sensitivity. `sensitive` removes a local noise floor when ranking motion.
