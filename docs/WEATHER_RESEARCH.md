@@ -526,6 +526,17 @@ The DA62 illustrates why switch rates alone are misleading. Wide seed 812 had ze
 python -m airwatch.paint_stability PaintSeeds811to813 --seeds 811 812 813
 ```
 
+#### Fourth training seed
+
+```powershell
+python -m airwatch.seed_stability SeedFour814 --seeds 811 812 813 814
+python -m airwatch.paint_stability PaintFour814 --seeds 811 812 813 814
+```
+
+Across [four seeds on the same ten heavy rain clips](metrics/seed_stability_811_814.csv), Wide now averages 86.43% correct and 1.37% wrong per visible frame. Balanced averages 85.90% correct and 1.26% wrong. Both miss 5.06%. The remaining 7.14% for Wide and 7.78% for Balanced are abstentions. These comparisons vary training randomness on fixed synthetic trajectories.
+
+In the [paired image perturbations](metrics/paint_stability_811_814.csv), Wide changes its answer on 1,561 of 8,688 tail edits, including 17 switches on 5,748 jointly answered exposures. Balanced changes 1,711 answers with 14 switches on 5,691 jointly answered exposures. Body edits cause more switches, 156 of 4,068 joint calls for Wide and 132 of 4,081 for Balanced. A missing answer counts as a change when the other image receives a type. These probes modify image pixels. The separate stepped renders below change body materials in the scene.
+
 ### Persistent low margins
 
 The [offline screen](metrics/sustained_margin_811.csv) asks whether extra answers would be reliable after an uninterrupted run of the same leading candidate. It considers current scores with a margin from 0.10 up to 0.18, at least 12 direct observations, sufficient width and no current motion or overlap veto. A gap exceeding 150 ms resets the run. The prior count excludes answers already released by the lower retention threshold. The table contains additions only.
@@ -583,6 +594,15 @@ The existing segmenter scales both high-pass luminance and motion by the inverse
 2. Compare the original input with `0.55 * motion / max(3, rms(motion) / median)`. Keep the luminance plane, polarity convention, float32 input and clipping fixed. Change only the primary segmenter first. Hold detector, secondary network, outline heads, tracking and decision thresholds fixed.
 3. To isolate segmentation, apply identical stock detection windows to the other renders at the same times. Compare centered mask overlap and individual head score shifts with the stock repeat. Only scoring may select target tracks. These transferred windows are diagnostic and cannot count as live detections.
 4. For any promising change, independently replay each finish with its own detector windows. Compare all-finish coverage, abstentions, wrong types, misses, secondary calls and CPU timing. Include heavy rain and both older development groups. Do not promote a gain from the two blue DA42 passes alone. Keep the reserved weather clips sealed during this comparison.
+
+The [motion calibration](metrics/motion_calibration_811.json) gives 0.6425966959300031 across 4,860 crops from 50 training clips. The report records the raw patch digest for every clip. The dedicated comparison recomputes this value locally and checks the manifest. The default segmenter keeps its original contrast scaling.
+
+```powershell
+python -m airwatch.motion_calibration MotionCal811
+python -m airwatch.mask_transfer MaskTransfer811 SustainHD811 SustainLand811 MotionCal811
+```
+
+The transfer diagnostic samples every fifteenth exposure starting at frame 15. It reconstructs the original motion residual from the full intervening frame sequence. Both primary variants and the original secondary network see each stock track window, including other aircraft and clutter. The evaluator then selects the matched stock target. For each stock and finish pair it measures the intersection over union of the centered binary silhouettes and the instantaneous difference between the two Diamond scores. Each row includes the number of usable pairs per branch. The reported medians require nonempty silhouettes from all three branches on both images. A high overlap with stock measures consistency and does not guarantee an accurate outline.
 
 ### Detector backend comparison
 

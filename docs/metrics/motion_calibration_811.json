@@ -1,0 +1,357 @@
+{
+  "motion_scale": 0.6425966959300031,
+  "nonzero": 4860,
+  "total": 4860,
+  "sources": [
+    {
+      "source": "LocalTrain_departure/00_B739_departure",
+      "sha256": "f7e4202e8119b9ae74f7ca0eb7dde46b70dc614c6c53e25b228919bc8a969de8",
+      "total": 113,
+      "nonzero": 113,
+      "label": 4
+    },
+    {
+      "source": "LocalTrain_departure/01_A320neo_departure",
+      "sha256": "5ec0a2606569b6fa117d564d13fd4596a5313633446512322c8690dfd4e49867",
+      "total": 117,
+      "nonzero": 117,
+      "label": 3
+    },
+    {
+      "source": "LocalTrain_departure/02_DA42_departure",
+      "sha256": "a7694f73c4f6fd1f4d503535c9572f6ae8f3d91a576daa33e7bb55c4021a6891",
+      "total": 93,
+      "nonzero": 93,
+      "label": 1
+    },
+    {
+      "source": "LocalTrain_departure/03_C172P_departure",
+      "sha256": "985f2114c940971c286b5da0896387591e1f784c617be80b7ab95f30b8d027b6",
+      "total": 91,
+      "nonzero": 91,
+      "label": 0
+    },
+    {
+      "source": "LocalTrain_departure/04_DA62_departure",
+      "sha256": "d0f2cd72e5316b1bbef53b8d71b45c7b608da539d9907be08b7c15f56287a4f7",
+      "total": 91,
+      "nonzero": 91,
+      "label": 2
+    },
+    {
+      "source": "LocalTrain_landing/00_B739_landing",
+      "sha256": "9a7fef7c24ded7b11b22785e00814f762c76a1da76a7468042113188672bbdcd",
+      "total": 92,
+      "nonzero": 92,
+      "label": 4
+    },
+    {
+      "source": "LocalTrain_landing/01_A320neo_landing",
+      "sha256": "226b57db3821af29ed9c7828bb8a00dca4f00c60e4bca289ef9c07d221bca298",
+      "total": 93,
+      "nonzero": 93,
+      "label": 3
+    },
+    {
+      "source": "LocalTrain_landing/02_DA42_landing",
+      "sha256": "40f907367ee1820b74d349cf67c22545c96a0bd6c7abb6b4db57e8588c1788e5",
+      "total": 91,
+      "nonzero": 91,
+      "label": 1
+    },
+    {
+      "source": "LocalTrain_landing/03_C172P_landing",
+      "sha256": "e70c305d2d594773a4a108349a3f04d04c7513fe0da547ae148b391af0c07b4d",
+      "total": 90,
+      "nonzero": 90,
+      "label": 0
+    },
+    {
+      "source": "LocalTrain_landing/04_DA62_landing",
+      "sha256": "e6ef92f40dfaa7c2f6ea6a8e97b11e8e904385a46d57f105d64500fd28543080",
+      "total": 90,
+      "nonzero": 90,
+      "label": 2
+    },
+    {
+      "source": "LocalSurface_departure/00_B739_departure",
+      "sha256": "e2d82ecb8460d375208fdded7b4f7caabd74faa5bc21dcf13f920a0c62baf210",
+      "total": 106,
+      "nonzero": 106,
+      "label": 4
+    },
+    {
+      "source": "LocalSurface_departure/01_A320neo_departure",
+      "sha256": "3167473fc7ccc8c046f3339adf00f032a60f13d0d0217a1e676feecea16c92c4",
+      "total": 110,
+      "nonzero": 110,
+      "label": 3
+    },
+    {
+      "source": "LocalSurface_departure/02_DA42_departure",
+      "sha256": "25d886025db23cdd59d3873c92c44a159bc6c8c4ef957f285f240650f384afd1",
+      "total": 111,
+      "nonzero": 111,
+      "label": 1
+    },
+    {
+      "source": "LocalSurface_departure/03_C172P_departure",
+      "sha256": "8be7f72028145ad3e179c023c3a1e330b3f6c5bbc54fe5024370e6e76a637a6e",
+      "total": 111,
+      "nonzero": 111,
+      "label": 0
+    },
+    {
+      "source": "LocalSurface_departure/04_DA62_departure",
+      "sha256": "8cc9b0a340034f659abc1fec0a70a32704654772fba1c3651f667963f0f2402a",
+      "total": 110,
+      "nonzero": 110,
+      "label": 2
+    },
+    {
+      "source": "LocalSurface_landing/00_B739_landing",
+      "sha256": "337b8d6395840248a45476a2a5cab80cb516d885dc64f208af86f56885c6f299",
+      "total": 111,
+      "nonzero": 111,
+      "label": 4
+    },
+    {
+      "source": "LocalSurface_landing/01_A320neo_landing",
+      "sha256": "c2a322eedc8bf0a3dcfbe55165bc44fa6a25ae779ab376cd753cc5cd3ab07b26",
+      "total": 111,
+      "nonzero": 111,
+      "label": 3
+    },
+    {
+      "source": "LocalSurface_landing/02_DA42_landing",
+      "sha256": "8786eeb4aefa4acd146f46a3691c4a6c4a184fa752fde62232581e9c3900f2c3",
+      "total": 124,
+      "nonzero": 124,
+      "label": 1
+    },
+    {
+      "source": "LocalSurface_landing/03_C172P_landing",
+      "sha256": "39b66314fc28854560fcc44496f9449763f820d6c2f9c012a8abb38ad8f3b891",
+      "total": 121,
+      "nonzero": 121,
+      "label": 0
+    },
+    {
+      "source": "LocalSurface_landing/04_DA62_landing",
+      "sha256": "2c2d1406ea88fcb3e07dfa96b20ab4d3a084dc8d4b4ff524062ba345313f9518",
+      "total": 107,
+      "nonzero": 107,
+      "label": 2
+    },
+    {
+      "source": "WX_Dry_departure/00_B739_departure",
+      "sha256": "c0689d6f449bb2477865a7e2d6a795d47f0f26f8dd3cdbd31d4e2db88f656f90",
+      "total": 90,
+      "nonzero": 90,
+      "label": 4
+    },
+    {
+      "source": "WX_Dry_departure/01_A320neo_departure",
+      "sha256": "d2f7f2238624932ffc8c21ac33e04fb7306da53fedffb3bc36a0117ac738350a",
+      "total": 89,
+      "nonzero": 89,
+      "label": 3
+    },
+    {
+      "source": "WX_Dry_departure/02_DA42_departure",
+      "sha256": "2489f6fec2691adc0d86367bac0693ef60d7fcb3a3b23e7594cd5223e792cbfb",
+      "total": 92,
+      "nonzero": 92,
+      "label": 1
+    },
+    {
+      "source": "WX_Dry_departure/03_C172P_departure",
+      "sha256": "646aec4d52777c68229dfb0d67dc24c89385d069ce3b73b8b6f6bba2cfa727c4",
+      "total": 91,
+      "nonzero": 91,
+      "label": 0
+    },
+    {
+      "source": "WX_Dry_departure/04_DA62_departure",
+      "sha256": "829738a0071ed45763631e625a049d506e19ac0f2024a44e0e8daa0aa52293f6",
+      "total": 91,
+      "nonzero": 91,
+      "label": 2
+    },
+    {
+      "source": "WX_Dry_landing/00_B739_landing",
+      "sha256": "2b33f2f110be9ee4c89a24f03a12752be7c2f173ba935d21c73087086d8fb94f",
+      "total": 95,
+      "nonzero": 95,
+      "label": 4
+    },
+    {
+      "source": "WX_Dry_landing/01_A320neo_landing",
+      "sha256": "74498e9b5e1aa405ef07ead9703e12be7ee628f5d5922da71595f85f10530bb8",
+      "total": 94,
+      "nonzero": 94,
+      "label": 3
+    },
+    {
+      "source": "WX_Dry_landing/02_DA42_landing",
+      "sha256": "79342e71b311cf419e78a523f6739bf1559177d4b9a107bf119c199e41ded4e7",
+      "total": 90,
+      "nonzero": 90,
+      "label": 1
+    },
+    {
+      "source": "WX_Dry_landing/03_C172P_landing",
+      "sha256": "db0d74da633a7f025029b57dcb7c8530f9dccd49f2c3da32bb488692e6f55d31",
+      "total": 93,
+      "nonzero": 93,
+      "label": 0
+    },
+    {
+      "source": "WX_Dry_landing/04_DA62_landing",
+      "sha256": "8235c330a01b5f4aa590e29b725cfdfa45cee7446e0684abaacb0222766acb1c",
+      "total": 90,
+      "nonzero": 90,
+      "label": 2
+    },
+    {
+      "source": "WX_Rain_departure/00_B739_departure",
+      "sha256": "08f70ecac38dd0ade6501862c702afa28c64e4ed81aca83d5ee1bd58c3a425ae",
+      "total": 97,
+      "nonzero": 97,
+      "label": 4
+    },
+    {
+      "source": "WX_Rain_departure/01_A320neo_departure",
+      "sha256": "76916ef0f08101d0f3706604ed7b93c56994b6fe3b94b024495e9a5ff392575e",
+      "total": 90,
+      "nonzero": 90,
+      "label": 3
+    },
+    {
+      "source": "WX_Rain_departure/02_DA42_departure",
+      "sha256": "db3b55000751b9c352d0f31f5e262750950d165db9d28f797f214abdf32552ae",
+      "total": 91,
+      "nonzero": 91,
+      "label": 1
+    },
+    {
+      "source": "WX_Rain_departure/03_C172P_departure",
+      "sha256": "9bfcf7493c66f116b9bdf2b399e840648abbe67ec12bce1b362a39e6805cba8d",
+      "total": 94,
+      "nonzero": 94,
+      "label": 0
+    },
+    {
+      "source": "WX_Rain_departure/04_DA62_departure",
+      "sha256": "f55f1e6992999b787fc3d547904b391f3ade126eb76400b4189916b4e6734127",
+      "total": 91,
+      "nonzero": 91,
+      "label": 2
+    },
+    {
+      "source": "WX_Rain_landing/00_B739_landing",
+      "sha256": "f8cf0c7b8e6ec3a0e7fe0c0cdb6e97ac275b75cdae8dd8c7ec410ff12e245836",
+      "total": 91,
+      "nonzero": 91,
+      "label": 4
+    },
+    {
+      "source": "WX_Rain_landing/01_A320neo_landing",
+      "sha256": "f4adaa2e54f7510e37e2c730aa2b2c0ba82b205d44f9db288aea5aaf15530226",
+      "total": 91,
+      "nonzero": 91,
+      "label": 3
+    },
+    {
+      "source": "WX_Rain_landing/02_DA42_landing",
+      "sha256": "0ddc3f6f50419994d2e46410f3b4c32b6e299352e07ce7e11f75ab97e4df8a8d",
+      "total": 95,
+      "nonzero": 95,
+      "label": 1
+    },
+    {
+      "source": "WX_Rain_landing/03_C172P_landing",
+      "sha256": "0783e2c3dd94cfad56cfa55787d7d600b843a1f3c249b0211db0f6bc6eaf1cef",
+      "total": 102,
+      "nonzero": 102,
+      "label": 0
+    },
+    {
+      "source": "WX_Rain_landing/04_DA62_landing",
+      "sha256": "87dd375b5c4d451449c82e5072531b7c7055f796c1222adc388d248439f6bb70",
+      "total": 89,
+      "nonzero": 89,
+      "label": 2
+    },
+    {
+      "source": "WX_Showers_departure/00_B739_departure",
+      "sha256": "688e191cebe078f8acc0af3ef9b292efe35ab48de94ea48a9bf885f12627880b",
+      "total": 94,
+      "nonzero": 94,
+      "label": 4
+    },
+    {
+      "source": "WX_Showers_departure/01_A320neo_departure",
+      "sha256": "1db063bf25249d5a6f4816d08272d0f9ee320d26ede14b3097c05e875e04bce4",
+      "total": 95,
+      "nonzero": 95,
+      "label": 3
+    },
+    {
+      "source": "WX_Showers_departure/02_DA42_departure",
+      "sha256": "ef50cd5275cf8cd735677a28c12988c9e4841c2fc3687eb7a3d58e90cc95883a",
+      "total": 95,
+      "nonzero": 95,
+      "label": 1
+    },
+    {
+      "source": "WX_Showers_departure/03_C172P_departure",
+      "sha256": "88dd7a7b061563a21785c8f8e4b97af8ee96b4c24bc94ecee5ad3f12585cd7f3",
+      "total": 90,
+      "nonzero": 90,
+      "label": 0
+    },
+    {
+      "source": "WX_Showers_departure/04_DA62_departure",
+      "sha256": "d8a1abdc0c700f0019cc57f1e4bcfb410302832b0b9420f321688d27f31e19a9",
+      "total": 90,
+      "nonzero": 90,
+      "label": 2
+    },
+    {
+      "source": "WX_Showers_landing/00_B739_landing",
+      "sha256": "a26fb525aba9a6618018a8dc73d8d7c3b0f81a2620a939ad3f4f41d7099a50fe",
+      "total": 91,
+      "nonzero": 91,
+      "label": 4
+    },
+    {
+      "source": "WX_Showers_landing/01_A320neo_landing",
+      "sha256": "d76c0d632b6e6b0231037db7c994aab7daaff661b9b0a79dd193f7f1f5e29988",
+      "total": 98,
+      "nonzero": 98,
+      "label": 3
+    },
+    {
+      "source": "WX_Showers_landing/02_DA42_landing",
+      "sha256": "132e0e0b3c2e42823c9098c0f463a1ede169483869a86cc75f7ed58408d6e769",
+      "total": 97,
+      "nonzero": 97,
+      "label": 1
+    },
+    {
+      "source": "WX_Showers_landing/03_C172P_landing",
+      "sha256": "62a8c81f6e200f12f5247bbe2c5f23e02540c1ed91ea90cd2a55abc754f9be82",
+      "total": 92,
+      "nonzero": 92,
+      "label": 0
+    },
+    {
+      "source": "WX_Showers_landing/04_DA62_landing",
+      "sha256": "489ae55ab3746fa3caa16a957afd0181b59e6d4b2bca6f2310904ca848d0d153",
+      "total": 89,
+      "nonzero": 89,
+      "label": 2
+    }
+  ]
+}

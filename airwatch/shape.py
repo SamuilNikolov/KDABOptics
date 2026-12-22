@@ -62,13 +62,40 @@ class OutlineHistory:
         return np.mean([r for _,r in q],axis=0),len(q)
 
 
+def highpass(g,polarity):
+    gray = g.astype('f')
+    if polarity:
+        # Opposite contrast signs remain symmetric through the spatial filter.
+        gray -= 127.5
+    hp = gray-cv2.blur(gray,(7,7),borderType=cv2.BORDER_REPLICATE)
+    return hp,max(3.,float(cv2.meanStdDev(hp)[1][0,0]))
+
+
+def motion_rms(d):
+    return cv2.norm(d,cv2.NORM_L2)/(d.size**.5)
+
+
+def segment_input(g,d,polarity,motion_scale=None):
+    hp,contrast = highpass(g,polarity)
+    gain = 1/contrast
+    motion_gain = gain
+    if motion_scale is not None:
+        motion_gain = 1/max(3.,motion_rms(d)/motion_scale)
+    # NumPy 2 can promote high-contrast inputs to float64. OpenCV DNN 4.11
+    # can silently reuse the previous result after an input type change.
+    return np.stack([hp*gain,d.astype('f')*(.55*motion_gain)],dtype=np.float32).clip(-5,5)
+
+
 class Shape(OutlineHistory):
     def __init__(self,segment=BUNDLE/'mask.onnx',classifier=BUNDLE/'outline.onnx',
-                 crop_mode='native',history_s=1.2):
+                 crop_mode='native',history_s=1.2,*,motion_scale=None):
         super().__init__(history_s)
         if crop_mode not in CROP_MODES:
             raise ValueError('invalid outline sampling configuration')
         self.crop_mode = crop_mode
+        if motion_scale is not None and (not np.isfinite(motion_scale) or motion_scale<=0):
+            raise ValueError('expected a positive motion scale')
+        self.motion_scale = motion_scale
         self.net = cv2.dnn.readNetFromONNX(np.fromfile(segment,dtype=np.uint8))
         self.outline = classifier is not None and Path(classifier).suffix=='.onnx'
         if self.outline:
@@ -77,16 +104,7 @@ class Shape(OutlineHistory):
             self.weights = np.load(classifier,allow_pickle=False)
 
     def segment(self,g,d):
-        gray = g.astype('f')
-        if self.crop_mode=='polarity':
-            # For uint8 camera samples, 255 - g then has exactly the opposite
-            # sign after centering, including after the spatial filter.
-            gray -= 127.5
-        hp = gray-cv2.blur(gray,(7,7),borderType=cv2.BORDER_REPLICATE)
-        # NumPy 2 can promote high-contrast inputs to float64. OpenCV DNN 4.11
-        # can silently reuse the previous result after an input type change.
-        gain = 1/max(3.,float(cv2.meanStdDev(hp)[1][0,0]))
-        x = np.stack([hp*gain,d.astype('f')*(.55*gain)],dtype=np.float32).clip(-5,5)
+        x = segment_input(g,d,self.crop_mode=='polarity',self.motion_scale)
         self.net.setInput(x[None])
         logits = self.net.forward()[0,0]
         if self.crop_mode=='polarity':
