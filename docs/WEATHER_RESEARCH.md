@@ -1068,6 +1068,14 @@ Run `python -m airwatch.uhd_pipeline UHDPipeline811` once per fresh destination 
 
 Across equal frame counts, read-ahead increased throughput by 38% but lengthened the time each image spent in the pipeline. The two stages competed for CPU time during concurrent training and evaluation. Even the fastest trial exceeded the 30 Hz interval on 521 of 540 frames. Prefer this option for faster offline review. The measurements include file open, first decision and shutdown in overall throughput, and exclude loading network weights, rendering, writing results, display and scoring. This experiment does not establish live camera performance.
 
+#### Where the UHD analysis time goes
+
+Run `python -m airwatch.uhd_profile UHDProfile811` in a dedicated process. The profiler times nested calls separately and deducts each child's elapsed time from its parent. The [stage breakdown](metrics/uhd_profile_stages_811.csv) covers 540 frames of the same blue DA42 departure. Each stage's average includes zeroes on frames where it did no work. Shares use total analysis time and exclude decoding. Instrumentation adds overhead.
+
+Preparing detector windows took 26.7% of analysis time (8.19 ms per frame), followed by detector inference at 15.3% and segmentation at 15.2%. Motion processing took 10.3% and resizing took 8.6%. The [serial profile](metrics/uhd_profile_summary_811.csv) reached 29.65 ms median and 37.16 ms p95 for analysis, before file reading. All observations hashed identically to the earlier pipeline run. Timings reflect concurrent laptop workloads.
+
+The experiment `python -m airwatch.batch_profile BatchProfile811` applies one channel-independent Gaussian blur to a stack of crops. It alternates which implementation runs first on each batch. Across [2,815 paired batches](metrics/uhd_batch_profile_811.csv) with 18,474 windows, grouping reduced total preparation time by 18.1% and won in both execution orders. This saved about 1.47 ms per frame in the preparation step. Every float32 input and the complete observation digest matched. The benchmark runs both builders, so it cannot measure the change in standalone throughput.
+
 #### Timing without video encoding
 
 Use `python -m airwatch.transport_probe Transport811 --capture` to repeat the DA42 maneuver at all three sizes with a 30 Hz wall cap. Add `--edge 3840` for a single UHD check. This requires the matched Full HD control. These local trials still read and convert every delivered frame. They skip video composition and encoding. Only stills, metadata and timestamps are saved. No recognition runs on this stream.

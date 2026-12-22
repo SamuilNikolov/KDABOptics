@@ -1,0 +1,2 @@
+correct,wrong,missed,abstained,angle_deg50,angle_deg95,frames,seconds,fps,first_ms,interval_over_budget,decode_ms50,decode_ms95,wait_ms50,wait_ms95,compute_ms50,compute_ms95,latency_ms50,latency_ms95,interval_ms50,interval_ms95
+404,0,20,116,0.009003,0.019967,540,31.79958,16.981,161.8258,540,25.4085,30.9678,2.1801,2.4891,29.6531,37.1559,58.1958,66.4131,58.2041,66.4182

@@ -142,3 +142,25 @@ def fill_batch(buf,planes,windows):
     # The clipping boundaries are exactly representable in float32.
     sample = buf[:len(windows)]
     np.clip(sample,-5.,5.,out=sample)
+
+
+def fill_grouped(buf,planes,windows):
+    """Apply one channel-independent Gaussian blur to a batch of intensity crops."""
+    if len(windows)>len(buf):
+        raise ValueError('too many windows for the network batch')
+    if len(windows)<2 or len(windows)>8:
+        return fill_batch(buf,planes,windows)
+    gray,change = planes
+    crops = []
+    for params in windows:
+        matrix = _window(*params,0.)
+        crops.append((_warp(gray,matrix),_warp(change,matrix)))
+    stacked = cv2.merge([g for g,_ in crops])
+    blurred = cv2.split(cv2.GaussianBlur(stacked,(11,11),2.2))
+    for dest,(g,d),low in zip(buf,crops,blurred):
+        hp = cv2.subtract(g,low,dtype=cv2.CV_32F)
+        gain = 1./max(3.,cv2.meanStdDev(hp)[1][0,0])
+        np.multiply(hp,gain,out=dest[0])
+        dest[1] = d.astype('f')*gain*.55
+    sample = buf[:len(windows)]
+    np.clip(sample,-5.,5.,out=sample)
