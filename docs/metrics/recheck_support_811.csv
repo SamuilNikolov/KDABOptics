@@ -1,0 +1,8 @@
+name,group,confirmations,visible,missed,abstained,correct,wrong,secondary_calls,duplicate_calls,edge_calls,unexplained_calls,clips,clips_with_correct,max_extra_wait_ms
+RecoverPair811,WX_Heavy,0,5347,91,272,4921,63,142,0,0,20,10,10,0.0
+RecoverPair811,WX_Heavy,4,5347,91,276,4917,63,137,0,0,18,10,10,150.01
+RecoverPair811,WX_Heavy,6,5347,91,303,4896,57,130,0,0,9,10,10,400.01
+RecoverPair811,WX_Heavy,8,5347,91,325,4876,55,126,0,0,4,10,10,549.99
+RecoverPair811,WX_Heavy,10,5347,91,345,4856,55,114,0,0,1,10,10,700.0
+RecoverPair811,WX_Heavy,12,5347,91,367,4834,55,104,0,0,0,10,10,849.97
+RecoverPair811,WX_Heavy,15,5347,91,400,4801,55,97,0,0,0,10,10,983.31

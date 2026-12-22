@@ -15,6 +15,78 @@ from .weather_trials import plan,arguments
 
 
 class WeatherTests(unittest.TestCase):
+    def test_confirmation_and_exposure_accounting(self):
+        from .recheck import confirm
+        from .replay_delta import transition
+        from .confirmation_sweep import observations
+        counts = {}
+        def observation(i,local):
+            return dict(track=i,rechecked=local,visual_model='DA42',model='DA42',
+                        family='light_twin',metric={'range_m':73},size_range_m=73,attitude={})
+        for local in [False,True,True]:
+            o = observation(1,local)
+            self.assertEqual(confirm(o,counts,2),1)
+            self.assertEqual(o['status'],'bearing_only')
+            self.assertTrue(all(o[k] is None for k in ('metric','attitude','visual_model','model','family')))
+            self.assertNotIn('size_range_m',o)
+        self.assertEqual(confirm(observation(2,True),counts,2),0)
+        o = observation(1,False)
+        self.assertEqual(confirm(o,counts,2),2)
+        self.assertEqual(o['visual_model'],'DA42')
+        a = {1:'miss',2:'wrong',3:'abstain'}
+        b = {1:'right',2:'wrong',3:'right'}
+        c = transition(a,b)
+        self.assertEqual((sum(c.values()),c['miss_to_right'],c['wrong_to_wrong']),(3,1,1))
+        with self.assertRaises(ValueError):
+            transition(a,{4:'right'})
+        with self.assertRaises(ValueError):
+            list(observations([dict(frame=1,t=0.,observations=[o])]))
+
+    def test_recheck_requires_new_pixels_and_independent_history(self):
+        from .infer import Box,Track,Tracker
+        from .recheck import Rechecked,recover
+        from types import SimpleNamespace
+        def make_track(i,x):
+            tr = Track(i)
+            for k in range(4):
+                p = np.array([x,80.])
+                tr.push(k/30,Box(p,p.copy(),90.,20.,np.full(5,.2),np.zeros(3)))
+            return tr
+        class Net:
+            count = 0
+            positive = 0
+            def __call__(self,patches):
+                self.count += 1
+                self.n = len(patches)
+                out = np.zeros((self.n,15),'f')
+                out[:,0] = 20.
+                out[:self.positive,0] = -20.
+                return out
+        a = make_track(1,120.)
+        tracker = Tracker()
+        tracker.tracks = [a]
+        detector = SimpleNamespace(net=Net(),scale=.5,planes=np.zeros((2,100,256),'u1'))
+        self.assertFalse(recover(detector,tracker,[],.1))
+        self.assertEqual(detector.net.count,0)
+        for n in (0,1):
+            detector.net.positive = n
+            self.assertFalse(recover(detector,tracker,[],.14))
+        detector.net.positive = 8
+        self.assertFalse(recover(detector,tracker,[a.history[-1][1]],.14))
+        tracker.tracks.append(make_track(2,122.))
+        self.assertFalse(recover(detector,tracker,[],.14))
+        tracker.tracks = [a,make_track(2,260.),make_track(3,390.)]
+        self.assertEqual(len(recover(detector,tracker,[],.14)),2)
+        self.assertEqual(detector.net.n,8)
+        self.assertIsInstance(a.history[-1][1],Rechecked)
+        np.testing.assert_allclose(a.history[-1][1].center,[120.,80.])
+        tracker.tracks = [a]
+        for t in (.22,.29,.38):
+            self.assertEqual(recover(detector,tracker,[],t),[a])
+        self.assertFalse(recover(detector,tracker,[],.46))
+        self.assertEqual(a.history[-1][0],.38)
+        self.assertEqual(tracker.counter,0)
+
     def test_dashboard_contention(self):
         from unittest.mock import Mock,patch
         from .weather_campaign import publish

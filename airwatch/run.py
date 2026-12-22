@@ -20,15 +20,24 @@ from .recordings import Recording, read
 from .wide import Ring
 from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES
+from .recheck import recover,Rechecked,confirm
 
 
 class Analyzer:
     """One stationary calibration epoch. Only images, camera calibration and time enter."""
     def __init__(self, lenses, net=None, runway=None, method='silhouette',normalize=False,
-                 segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None):
+                 segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
+                 recheck=False,confirmations=0):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
+        self.recheck = recheck
+        if not 0<=confirmations<=60 or (confirmations and (self.ring or method!='silhouette')):
+            raise ValueError('use 0 to 60 confirmations on a single silhouette detail track')
+        self.confirmations = confirmations
+        self.hits = {}
+        if recheck and self.ring:
+            raise ValueError('recheck requires a single detail lens')
         if pair and (self.ring or method!='silhouette' or len(pair)!=2):
             raise ValueError('pair requires a single detail lens and two secondary model files')
         if self.ring:
@@ -62,11 +71,22 @@ class Analyzer:
         if self.ring:
             return self.search.step(images,t)
         boxes = self.search.detect(next(iter(images.values())),t)
+        tracks = self.tracker.step(t,boxes)
+        if self.recheck:
+            tracks.extend(recover(self.search,self.tracker,boxes,t))
         obs = [describe(tr,self.lens,self.runway,shape_only=self.shape is not None,
                         shape_result=self.shape.step(self.search.planes,t,tr,self.search.scale)
                         if self.shape else None)
-               for tr in self.tracker.step(t,boxes)]
+               for tr in tracks]
+        if self.recheck:
+            for tr,o in zip(tracks,obs):
+                if o is not None:
+                    o['rechecked'] = isinstance(tr.history[-1][1],Rechecked)
         results = [o for o in obs if o is not None]
+        if self.confirmations:
+            self.hits = {tr.ident:self.hits.get(tr.ident,0) for tr in self.tracker.tracks}
+            for o in results:
+                confirm(o,self.hits,self.confirmations)
         if self.shape and not self.shape.outline:
             for o in results:
                 o['type_method'] = 'ridge'
@@ -223,7 +243,8 @@ def run(args,out):
                     print('Available session providers',net.providers,file=sys.stderr)
                 engine = Analyzer(lenses,net,args.runway,args.method,args.normalize,
                                   args.segment,args.outline,args.sweep,args.crop_mode,args.history,
-                                  pair=getattr(args,'pair',None))
+                                  pair=getattr(args,'pair',None),recheck=getattr(args,'recheck',False),
+                                  confirmations=getattr(args,'confirmations',0))
                 compare = Compare(3.,1.6,.45) if engine.ring else Compare()
                 if epoch>1 and isinstance(feed,LocalReports):
                     feed.stamps.clear()
@@ -273,6 +294,8 @@ def main():
     p.add_argument('--sweep',choices=SWEEPS,default='basic')
     p.add_argument('--crop-mode',choices=CROP_MODES,default='native')
     p.add_argument('--history',type=float,default=1.2)
+    p.add_argument('--recheck',action='store_true',help='search current pixels near unmatched detail tracks')
+    p.add_argument('--confirmations',type=int,default=0,help='full-frame hits before accepting a silhouette type')
     p.add_argument('--normalize',action='store_true',help='Resample detail sweep to 1280 px width')
     p.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')
     p.add_argument('--backend',choices=['auto','cpu','opencv','coreml','cuda'],default='auto')

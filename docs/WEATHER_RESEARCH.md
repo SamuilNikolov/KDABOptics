@@ -189,6 +189,40 @@ python -m airwatch.material_gaps AllDirect
 python -m airwatch.score @models --groups WX_Heavy --stride 1 --name weather/PairHeavy
 ```
 
+### Rechecking short detection gaps
+
+The optional `--recheck` search runs after ordinary tracking. It places four crop widths near each of at most two unmatched detail tracks, using one extra batch at most. Only current image evidence can supply a measurement. Two agreeing proposals, a confidence gate, a motion gate and a check for competing tracks are required. A local recovery cannot create a new track or extend the 350 ms limit since the last ordinary detection.
+
+`--confirmations 10` withholds accepted type, pose and inferred distance until ten independent full-frame detections have been reported on that track. Local recoveries do not increment the count. Bearing and unconfirmed classifier scores remain available. This parameter counts observations, so its time cost depends on actual camera cadence. Both switches default off.
+
+| Full-rate WX_Heavy, 1.2 s history | Correct | Wrong | Located but undecided | Missed | Calls on unexplained observations | Worst clip p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Equal pair | 4,746 | 63 | 255 | 283 | 12 | 18.43 ms |
+| Add recheck | 4,921 | 63 | 272 | 91 | 20 | 23.18 ms |
+| Also require ten hits | 4,856 | 55 | 345 | 91 | 1 | 18.16 ms |
+
+On the [matched development exposures](metrics/recheck_heavy_811.csv), the ten-hit trial recovered 155 previously missed frames as correct and lost 54 correct decisions to abstention. DA42 had 1,007 correct of 1,067. DA62 had 737 correct of 1,066 and all 55 errors. Track auditing uses the rendered fleet after prediction. An unexplained observation has no projected match and may reflect a localization error, occlusion or clutter. The [confirmation sweep](metrics/recheck_support_811.csv) shows a cost of up to 700 ms to the first correct type at ten hits relative to recheck alone. Live inference matched the saved-observation gate. Timings are separate runs under varying CPU load.
+
+The [stepped paint comparison](metrics/recheck_paint_811.csv) exposes the tradeoff. Recheck reduced stock-to-repaint detection changes from 1,113 to 97 of 6,480 matched pairs. Correct decisions rose from 7,389 to 8,170 across 10,800 exposures, while errors rose from 150 to 209. Combining recheck with a 2.4 s history and ten confirmations gave 7,975 correct and 116 wrong. It still switched labels in 15 of 4,142 paired decisions and changed answer availability 1,715 times. Detection consistency alone does not solve livery dependence.
+
+The [older hybrid recordings](metrics/recheck_hybrid_811.csv) favor keeping recovery optional. With the 1.2 s pair, rechecking and requiring ten hits gained no additional target detections in M4 or M6. It dropped 30 correct decisions on M4 and 25 on M6. M6 unexplained type calls rose from 13 to 24 despite zero target classification mistakes. M4 and M6 have different views and conditions and are reported separately. All trials here use development data.
+
+To reproduce, use the model arguments above, a fresh output name for each trial and `--save` to retain observations for auditing.
+
+```powershell
+python -m airwatch.score @models --groups WX_Heavy --stride 1 --save --name weather/Reference
+python -m airwatch.score @models --groups WX_Heavy --stride 1 --save --name weather/Recover --recheck
+python -m airwatch.score @models --groups WX_Heavy --stride 1 --save --name weather/Confirmed --recheck --confirmations 10
+foreach ($run in 'Reference','Recover','Confirmed') { python -m airwatch.track_audit --name "weather/$run" }
+python -m airwatch.replay_delta PairedResults Reference Recover Confirmed
+python -m airwatch.confirmation_sweep Evidence Recover --verify-ten Confirmed
+python -m airwatch.material_cadence Recovered @models --stepped --hz 30 --skew-ms 2 --recheck
+python -m airwatch.material_cadence Longer @models --stepped --hz 30 --skew-ms 2 --recheck --history 2.4 --confirmations 10
+python -m airwatch.material_report PairedFinishes AllDirect Recovered Longer --direct
+```
+
+For the hybrid comparison, repeat the scoring and track audit with fresh names and `--groups M4 M6`. Compare the reference, a reference with `--history 2.4` and the ten-hit trial via `airwatch.replay_delta` with the same group option.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

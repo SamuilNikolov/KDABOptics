@@ -96,20 +96,62 @@ def collect(folders):
     return rows,manifest
 
 
+def direct(folders):
+    """Compare direct end-to-end trials on identical stepped exposures."""
+    manifest = {}
+    results = []
+    expected = None
+    for folder in folders:
+        params = json.loads((folder/'params.json').read_text(encoding='utf8'))
+        if not (params['stepped'] and params['clock']=='grid' and params['hz']==30 and params['skew_ms']==2):
+            raise ValueError('expected a 30 Hz stepped grid with 2 ms tolerance')
+        manifest[folder.name] = params
+        ticks = read_csv(folder,'ticks')
+        ids = {(r['actor'],r['phase'],r['coat'],r['take'],r['frame'],r['tick'],r['scene_s']) for r in ticks}
+        if expected is None:
+            expected = ids
+        if ids!=expected or len(ids)!=len(ticks):
+            raise ValueError('different or duplicate stepped exposures')
+        conditions = defaultdict(dict)
+        matched = read_csv(folder,'matched')
+        for r in matched:
+            flight = r['actor'],r['phase']
+            if r['coat'] in conditions[flight]:
+                raise ValueError('duplicate finish')
+            conditions[flight][r['coat']] = r
+        flights = {}
+        for r in read_csv(folder,'stability'):
+            flight = r['actor'],r['phase']
+            if flight not in conditions or flight in flights:
+                raise ValueError('missing or repeated pass')
+            d = breakdown(list(conditions[flight].values()))
+            r.update(total=d['exposures'],correct=d['correct'],wrong=d['wrong'])
+            flights[flight] = r,conditions[flight]
+        totals = combine(flights)
+        if len(ticks)!=totals['exposures'] or set(conditions)!=FLIGHTS:
+            raise ValueError('incomplete stepped trial')
+        results.append(dict(run=folder.name,history_s=params.get('history',1.2),
+                            recheck=params.get('recheck',False),confirmations=params.get('confirmations',0),
+                            worst_clip_p95_ms=max(float(r['ms95']) for r in matched),**totals))
+    return results,manifest
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('name')
     p.add_argument('runs',nargs='+')
+    p.add_argument('--direct',action='store_true',help='use uncached material_cadence results')
     a = p.parse_args()
     if not all(k.isidentifier() for k in [a.name,*a.runs]):
         p.error('use local experiment identifiers')
-    rows,manifest = collect([ROOT/k for k in a.runs])
+    rows,manifest = (direct if a.direct else collect)([ROOT/k for k in a.runs])
     folder = ROOT/a.name
     folder.mkdir(exist_ok=False)
     table(folder/'comparison.csv',rows)
     (folder/'screens.json').write_text(json.dumps(manifest,indent=2),encoding='utf8')
     for row in rows:
-        print(row['head'],row['mode'],row['sweep'],row['all_correct'],'of',row['visible'],
+        label = row['run'] if a.direct else ' '.join(row[k] for k in ('head','mode','sweep'))
+        print(label,row['all_correct'],'of',row['visible'],
               'all finishes correct,',row['wrong'],'wrong of',row['exposures'])
 
 

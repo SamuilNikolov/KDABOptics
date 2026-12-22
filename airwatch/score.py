@@ -26,14 +26,16 @@ def runway_view(lens):
 
 
 def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette',normalize=False,
-           segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,exposures=None,pair=None):
+           segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,exposures=None,pair=None,
+           recheck=False,confirmations=0):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
     kind = truth['model']
     # Conditional experiment only. The runway is supplied, never inferred from the report.
     runway = runway_view(lens) if centerline else None
-    engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s,pair=pair)
+    engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s,
+                      pair=pair,recheck=recheck,confirmations=confirmations)
     times = []
     rows = []
     tracks = set()
@@ -69,6 +71,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
         if not found:
             continue
         est = results[int(np.argmin(dist))]
+        if recheck:
+            row['rechecked'] = est['rechecked']
         tracks.add(est['track'])
         gt = truth['state'][i]
         direct = unit(gt[:3]-lens.eye)
@@ -98,6 +102,10 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
                   ms95=round(float(np.percentile(times,95)),2))
     report.update(method=method,sweep=sweep,crop_mode=crop_mode,history_s=history_s,stride=stride,
                   normalized=normalize)
+    if recheck:
+        report.update(recheck=True,rechecked=sum(int(r.get('rechecked',0)) for r in rows))
+    if confirmations:
+        report['confirmations'] = confirmations
     if pair:
         from pathlib import Path
         from hashlib import sha256
@@ -140,6 +148,8 @@ def main():
     parser.add_argument('--sweep',choices=SWEEPS,default='basic')
     parser.add_argument('--crop-mode',choices=CROP_MODES,default='native')
     parser.add_argument('--history',type=float,default=1.2)
+    parser.add_argument('--recheck',action='store_true')
+    parser.add_argument('--confirmations',type=int,default=0)
     parser.add_argument('--normalize',action='store_true')
     parser.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')
     parser.add_argument('--centerline',action='store_true')
@@ -157,7 +167,8 @@ def main():
             key = p.parent.parent.name+'_'+p.parent.name
             report,rows = assess(p.parent,net,args.stride,args.centerline,
                                  folder/(key+'.json') if args.save else None,args.method,args.normalize,
-                                 args.segment,args.outline,args.sweep,args.crop_mode,args.history,pair=args.pair)
+                                 args.segment,args.outline,args.sweep,args.crop_mode,args.history,
+                                 pair=args.pair,recheck=args.recheck,confirmations=args.confirmations)
             summaries.append(report)
             allrows.extend(dict(clip=key,**r) for r in rows)
     if not summaries:

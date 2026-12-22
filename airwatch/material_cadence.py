@@ -131,7 +131,8 @@ def group(actor,phase,net,opts):
         selection = dict(zip(idx.tolist(),clock.tolist()))
         summary,results = assess(rec.path,net,1,segment=opts.segment,outline=opts.outline,
                                  sweep=opts.sweep,crop_mode=opts.crop_mode,exposures=selection,
-                                 pair=opts.pair,history_s=opts.history)
+                                 pair=opts.pair,history_s=opts.history,recheck=opts.recheck,
+                                 confirmations=opts.confirmations)
         summaries.append(summary)
         by_tick.append({r['frame']:r for r in results})
     # Restrict comparisons to common visibility only after scoring every selected frame.
@@ -171,6 +172,8 @@ def main():
     p.add_argument('--outline',type=Path)
     p.add_argument('--pair',nargs=2,type=Path,metavar=('MASK','HEAD'))
     p.add_argument('--history',type=float,default=1.2)
+    p.add_argument('--recheck',action='store_true')
+    p.add_argument('--confirmations',type=int,default=0)
     p.add_argument('--hz',type=int,default=10)
     p.add_argument('--skew-ms',type=float,default=40.)
     p.add_argument('--sweep',choices=SWEEPS,default='timed')
