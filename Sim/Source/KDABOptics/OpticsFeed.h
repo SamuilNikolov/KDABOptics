@@ -200,6 +200,7 @@ private:
     float InsetDetail=0.f;
     bool SolarAirframe=false;
     int32 DarkFanSections=0;
+    FString DiamondPaint;
     bool IntegrateSun=false;
     uint32 ShadowModeFor(int32 Index) const {
         return SolarAirframe ? (IntegrateSun && DirectView(Index) ? 2u : 1u) : 0u;

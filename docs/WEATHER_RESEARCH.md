@@ -74,6 +74,38 @@ The [first paired replay](metrics/weather_diamond_paint.csv) ran six independent
 python -m airwatch.paint_replay --name TimedPaint --groups WX_Heavy --models DA42 DA62 --weights Results/Recognition/weather/FourWeather/detail.onnx --sweep timed --stride 3
 ```
 
+### Where to filter the rain
+
+The training set stores the raw motion residual. The timed sweep attenuates brief changes to suppress streaks. To isolate where filtering helps, `--sweep split` restores the original residual before segmentation. `--sweep rank` uses the filtered residual to locate motion peaks and the original residual in both neural networks. All three modes search exactly the same peaks.
+
+With Robust811, Edge811 and Twin811 on all 5,347 visible WX_Heavy frames, the [residual comparison](metrics/weather_residual_811.csv) found the following visual decisions before any runway constraint.
+
+| Mode | Correct | Wrong | No decision | DA62 correct / visible |
+| --- | ---: | ---: | ---: | ---: |
+| timed | 4,560 | 109 | 678 | 547 / 1,066 |
+| split | 4,571 | 83 | 693 | 558 / 1,066 |
+| rank | 4,547 | 52 | 748 | 555 / 1,066 |
+
+The rank variant cut wrong decisions, at a cost of more abstentions. The split timing overlaps an Unreal build, so retest latency under controlled load. This comparison used one seed and the same synthetic trajectories. It has no bearing on the sealed evaluation.
+
+Run `python -m airwatch.size_audit LiveRateTwin811` after scoring to group Diamond outcomes by projected width. This uses geometry solely in retrospective analysis. In the [first size audit](metrics/weather_sizes_811.csv), all 109 wrong type calls were DA62 mistaken for DA42 at widths of 100–139 pixels. On landing, the model correctly identified all 172 DA62 exposures at 140 pixels or wider. Size changes with aspect, time and background in these clips. Do not use the observed boundary as a type rule.
+
+### Rendered body material test
+
+Rebuild the project before first use. The offscreen-only `-OpticsDiamondPaint` option replaces one textured body material slot on each moving Diamond. Both aircraft receive the same finish. The existing white, blue or red Unreal material changes lighting response as well as color and removes detail in that slot. It leaves the mesh, separate glass and propeller materials, and parked aircraft untouched. The renderer reports the active treatment only after checking both overrides. The capture code verifies the treatment, and the recognition pipeline never receives it.
+
+The following example records five separate local DA62 landings and scores them at full rate. Run from the repository root after defining `$models` above. Stock and repeat are independent captures with the original materials. The additional three captures use the same flight and weather settings. Omit the actor and phase options to render both aircraft in both maneuvers.
+
+```powershell
+python -m airwatch.material_trials --actors DA62 --phases landing --capture
+python -m airwatch.score @models --groups Coat_DA62_landing_ --stride 1 --sweep timed --backend cpu --name weather/Mat811Landing
+python -m airwatch.material_eval Mat811Landing
+```
+
+Compare `materials.csv` against the repeat control. Separate captures can differ in timing, precipitation and sensor noise. The evaluator aligns mutually nearest visible scene timestamps within 16.67 ms and counts each exposure at most once. It reports coverage, correct answers, label switches among paired decisions and changes in detection or acceptance. These are development data. No Coat run enters the training loader.
+
+The [DA62 landing pilot](metrics/material_landing_811.csv) shows why timing controls matter. With the timed filter and Twin811, the white body had 66 correct calls against 103 on stock across 156 matched exposures. The stock repeat changed acceptance in 49 of 223 matched exposures. Capture delivery varied from 19.6 to 40 Hz under load. Treat this as a diagnostic. Match the sampling cadence and repeat trials before attributing the difference to the paint.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

@@ -1,0 +1,15 @@
+run,clip,actor,min_px,max_exclusive_px,visible,found,answered,correct,wrong_twin,wrong_other
+LiveRateTwin811,WX_Heavy_departure/02_DA42_departure,DA42,80,100,237,184,181,181,0,0
+LiveRateTwin811,WX_Heavy_departure/02_DA42_departure,DA42,100,120,176,163,163,163,0,0
+LiveRateTwin811,WX_Heavy_departure/02_DA42_departure,DA42,120,140,119,119,116,116,0,0
+LiveRateTwin811,WX_Heavy_departure/02_DA42_departure,DA42,140,180,8,8,8,8,0,0
+LiveRateTwin811,WX_Heavy_departure/04_DA62_departure,DA62,0,80,3,0,0,0,0,0
+LiveRateTwin811,WX_Heavy_departure/04_DA62_departure,DA62,80,100,286,177,120,120,0,0
+LiveRateTwin811,WX_Heavy_departure/04_DA62_departure,DA62,100,120,146,143,66,66,0,0
+LiveRateTwin811,WX_Heavy_departure/04_DA62_departure,DA62,120,140,95,94,39,19,20,0
+LiveRateTwin811,WX_Heavy_landing/02_DA42_landing,DA42,100,120,197,184,181,181,0,0
+LiveRateTwin811,WX_Heavy_landing/02_DA42_landing,DA42,120,140,171,171,171,171,0,0
+LiveRateTwin811,WX_Heavy_landing/02_DA42_landing,DA42,140,180,159,159,159,159,0,0
+LiveRateTwin811,WX_Heavy_landing/04_DA62_landing,DA62,100,120,194,179,133,65,68,0
+LiveRateTwin811,WX_Heavy_landing/04_DA62_landing,DA62,120,140,170,169,126,105,21,0
+LiveRateTwin811,WX_Heavy_landing/04_DA62_landing,DA62,140,180,172,172,172,172,0,0

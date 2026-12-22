@@ -100,11 +100,13 @@ class DetailDetector:
     def detect(self, image, t):
         if self.scale!=1.:
             image = cv2.resize(image,None,fx=self.scale,fy=self.scale,interpolation=cv2.INTER_LINEAR)
-        planes = self.planes = self.sweep.update(image,t)
-        if planes is None:
+        search = self.sweep.update(image,t)
+        self.planes = self.sweep.raw if self.sweep.raw is not None else search
+        if search is None:
             return []
+        planes = self.planes if self.sweep.mode=='rank' else search
         responsive = self.sweep.mode!='basic'
-        points = self.sweep.peaks(planes[1],limit=5,sensitive=responsive)
+        points = self.sweep.peaks(search[1],limit=5,sensitive=responsive)
         scales = (45,64,96,144,216,324) if responsive else SCALES
         params = [(*p,w) for p in points for w in scales]
         if not params:

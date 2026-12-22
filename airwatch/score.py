@@ -9,6 +9,7 @@ import numpy as np
 
 from .recordings import Recording, evaluation_labels, STORE, WORK
 from .infer import Network
+from .images import SWEEPS
 from .run import Analyzer
 from .geometry import unit, direction
 
@@ -119,7 +120,7 @@ def main():
     parser.add_argument('--weights')
     parser.add_argument('--segment')
     parser.add_argument('--outline')
-    parser.add_argument('--sweep',choices=['basic','persistent','sensitive','timed'],default='basic')
+    parser.add_argument('--sweep',choices=SWEEPS,default='basic')
     parser.add_argument('--crop-mode',choices=['native','cycle','triple'],default='native')
     parser.add_argument('--history',type=float,default=1.2)
     parser.add_argument('--normalize',action='store_true')

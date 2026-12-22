@@ -8,6 +8,8 @@
 #include "Cesium3DTileset.h"
 #include "CesiumCameraManager.h"
 #include "Components/DirectionalLightComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Materials/MaterialInterface.h"
 #include "Components/SkyLightComponent.h"
 #include "Components/ExponentialHeightFogComponent.h"
 #include "Common/UdpSocketBuilder.h"
@@ -18,6 +20,36 @@
 #include "Sockets.h"
 #include "Modules/ModuleManager.h"
 IMPLEMENT_PRIMARY_GAME_MODULE(FDefaultGameModuleImpl,KDABOptics,"KDABOptics");
+
+namespace {
+// Opt-in offscreen control. Replace just the textured body slot on the two
+// moving twins. Keep the original mesh, glass, propellers and parked fleet.
+bool OverrideDiamondPaint(AActor* Actor,const FString& Id,const FString& Finish) {
+    auto* Body=Actor?Cast<UStaticMeshComponent>(Actor->GetRootComponent()):nullptr;
+    if(!Body) return false;
+    const TCHAR* Paint=nullptr;
+    if(Finish==TEXT("white")) Paint=TEXT("/Game/OpticalFinishes/DA42/Paint.Paint");
+    if(Finish==TEXT("blue")) Paint=TEXT("/Game/OpticalFinishes/DA42/Blue.Blue");
+    if(Finish==TEXT("red")) Paint=TEXT("/Game/OpticalFinishes/C172P/Red.Red");
+    if(!Paint) return false;
+    const FString Original=Id==TEXT("DA42")?TEXT("Texture_22a52d1203"):TEXT("M_DiamondBody");
+    int32 Target=INDEX_NONE;
+    for(int32 Slot=0;Slot<Body->GetNumMaterials();++Slot) {
+        const auto* Mat=Body->GetMaterial(Slot);
+        if(Mat && Mat->GetName()==Original) {
+            if(Target!=INDEX_NONE) return false;
+            Target=Slot;
+        }
+    }
+    if(Target==INDEX_NONE) return false;
+    auto* Material=LoadObject<UMaterialInterface>(nullptr,Paint);
+    if(!Material) return false;
+    Body->SetMaterial(Target,Material);
+    if(Body->GetMaterial(Target)!=Material) return false;
+    UE_LOG(LogTemp,Display,TEXT("Optics Diamond paint %s %s slot %d"),*Id,*Finish,Target);
+    return true;
+}
+}
 
 void AOpticsFeed::AdvancePreview(ACesium3DTileset* Site, FVector Eye, bool RegisterViews) {
     if(!Site || GetWorld()->IsGameWorld()) return;
@@ -97,6 +129,19 @@ void AOpticsFeed::BeginPlay() {
         if(T.Relative || Pair.Key==TEXT("rig")) continue;
         if(T.Parts.Num()!=1 || !FitSections(T.Parts[0].Get(),Pair.Key,T))
             UE_LOG(LogTemp,Warning,TEXT("Optics retaining static airframe %s"),*Pair.Key);
+    }
+    FString Finish;
+    if(Standalone && FParse::Value(Command,TEXT("OpticsDiamondPaint="),Finish)) {
+        for(const FString& Id:TArray<FString>{TEXT("DA42"),TEXT("DA62")}) {
+            auto* Track=Tracks.Find(Id);
+            if(!Track || Track->Parts.Num()!=1 || Track->Joints.IsEmpty() ||
+               !OverrideDiamondPaint(Track->Parts[0].Get(),Id,Finish)) {
+                UE_LOG(LogTemp,Error,TEXT("Optics Diamond paint setup failed for %s"),*Id);
+                FPlatformMisc::RequestExit(false);
+                return;
+            }
+        }
+        DiamondPaint=Finish;
     }
     StartImaging();
     if(FParse::Param(Command,TEXT("OpticsHybrid")) && (!ScenicActive || !BeginHybrid())) {

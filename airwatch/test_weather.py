@@ -15,6 +15,47 @@ from .weather_trials import plan,arguments
 
 
 class WeatherTests(unittest.TestCase):
+    def test_material_alignment(self):
+        from .material_eval import align,compare
+        a = np.arange(5)*.04
+        b = np.array([.005,.01,.044,.081,.13,.21])
+        i,j = align(a,b)
+        self.assertEqual(i.tolist(),[0,1,2,3])
+        self.assertEqual(j.tolist(),[0,2,3,4])
+        with self.assertRaises(ValueError):
+            align(a,[.01,.01])
+        stats = compare((a,np.array(['DA42','','DA62','DA42','DA42']),np.ones(5,bool)),
+                        (b,np.array(['DA42','DA42','DA42','DA42','','']),np.ones(6,bool)),'DA42')
+        self.assertEqual((stats['matched'],stats['paired'],stats['switches'],stats['acceptance_changes']),
+                         (4,2,1,2))
+
+    def test_material_controls(self):
+        from .material_trials import setup
+        from overnight import flags,parse_trial
+        a,b = [setup('DA62','landing',k) for k in ('stock','repeat')]
+        self.assertEqual(a[1:],b[1:])
+        for color in ('red','white','blue'):
+            c = setup('DA62','landing',color)
+            self.assertEqual(a[1:],c[1:-2])
+            self.assertIn('-OpticsDiamondPaint='+color,flags(parse_trial(c)))
+            with self.assertRaises(ValueError):
+                parse_trial([x for x in c if x!='--offline'])
+        with self.assertRaises(ValueError):
+            setup('DA42','departure','unrecognized')
+
+    def test_split_preserves_motion(self):
+        rng = np.random.default_rng(62)
+        channels = [Sweep(k) for k in ('basic','timed','rank','split')]
+        for i in range(15):
+            img = rng.integers(0,256,(56,96),'u1')
+            raw,filtered,rank,split = [s.update(img,i/30) for s in channels]
+        self.assertFalse(np.array_equal(raw[1],filtered[1]))
+        for motion,s in zip([rank,split],channels[2:]):
+            np.testing.assert_array_equal(motion[1],filtered[1])
+            np.testing.assert_array_equal(s.raw[1],raw[1])
+            self.assertIsNone(s.update(img,2))
+            self.assertIsNone(s.raw)
+
     def test_follow_dependencies(self):
         from .weather_follow import tasks
         done = {'Edge811_segment','Twin811_outline','Robust812_detector'}

@@ -14,6 +14,7 @@ import numpy as np
 from optics import lens_from_record
 from .compare import Compare, Reports
 from .infer import DetailDetector, Tracker, Network
+from .images import SWEEPS
 from .geometry import describe
 from .recordings import Recording, read
 from .wide import Ring
@@ -262,7 +263,7 @@ def main():
     p.add_argument('--weights',type=Path)
     p.add_argument('--segment',type=Path)
     p.add_argument('--outline',type=Path)
-    p.add_argument('--sweep',choices=['basic','persistent','sensitive','timed'],default='basic')
+    p.add_argument('--sweep',choices=SWEEPS,default='basic')
     p.add_argument('--crop-mode',choices=['native','cycle','triple'],default='native')
     p.add_argument('--history',type=float,default=1.2)
     p.add_argument('--normalize',action='store_true',help='Resample detail sweep to 1280 px width')

@@ -27,7 +27,8 @@ def flags(a):
                   Patina=getattr(a,'patina',False),
                   SteadySite=a.steady_site,Terminal=a.terminal,Solar=getattr(a,'solar',False),
                   IntegratedSun=getattr(a,'integrated_sun',False),FanFinish=getattr(a,'fan_finish',False))
-    return [f'-OpticsActive={a.active}',f'-OpticsPlates={a.plates or a.active}',f'-OpticsLeaf={a.leaf}',
+    paint=getattr(a,'diamond_paint',None)
+    return ([f'-OpticsDiamondPaint={paint}'] if paint else [])+[f'-OpticsActive={a.active}',f'-OpticsPlates={a.plates or a.active}',f'-OpticsLeaf={a.leaf}',
         f'-OpticsWet={a.wet}',f'-OpticsShimmer={a.shimmer}',f'-OpticsRidge={a.ridge}',f'-OpticsDropMS={a.drop_ms}',
         f'-OpticsShutterMs={a.shutter_ms}',f'-OpticsTemporal={a.temporal}',f'-OpticsShoulder={a.shoulder}',
         f'-OpticsSampleSync={a.sample_sync}',f'-OpticsInset={a.inset}',f'-OpticsFleetCube={a.fleet_cube}',
@@ -105,6 +106,8 @@ def measure(a,sub,folder,seconds,writer=None,lead=.45):
         if a.inset and abs(m['inset_detail']-a.inset)>1e-5:raise ValueError('inset material mismatch')
         if getattr(a,'fan_finish',False) and m.get('dark_fan_sections',0)<2:
             raise ValueError('missing rotor material override')
+        if m.get('diamond_paint')!=getattr(a,'diamond_paint',None):
+            raise ValueError('Diamond material override not confirmed')
         if getattr(a,'solar',False) and not m.get('solar_airframe'):raise ValueError('solar mode not confirmed')
         if getattr(a,'integrated_sun',False) and any(m['cameras'][f'cam{i}'].get('solar_mode')!=2 for i in range(a.active)):
             raise ValueError('solar integration not confirmed by all active cameras')
@@ -143,6 +146,7 @@ def measure(a,sub,folder,seconds,writer=None,lead=.45):
         disk_ev=first.meta.get('disk_ev',0.),
         veil=first.meta.get('veil_fraction',0.),
         dark_fan_sections=first.meta.get('dark_fan_sections',0),
+        diamond_paint=first.meta.get('diamond_paint'),
         inset=first.meta.get('inset_detail',0.),sample_sync=first.meta.get('sample_sync',0),
         solar=first.meta.get('solar_airframe',False),
         integrated_sun_requested=getattr(a,'integrated_sun',False),
@@ -230,6 +234,7 @@ def parse_trial(args=None):
     p.add_argument('--terminal',action='store_true')
     p.add_argument('--solar',action='store_true')
     p.add_argument('--fan-finish',action='store_true')
+    p.add_argument('--diamond-paint',choices=('white','blue','red'))
     p.add_argument('--integrated-sun',action='store_true')
     p.add_argument('--fleet-cube',type=int,default=0)
     p.add_argument('--shutter-ms',type=float,default=0.)
@@ -263,6 +268,8 @@ def parse_trial(args=None):
         if a.offline or a.program not in ('latency','rigbench') or not 12<=hz<=60 or not 1<=ms<=180:
             raise ValueError('preview timing requires hybrid latency or rigbench, 12–60 Hz and 1–180 ms')
     arc=a.program in ('departure','landing')
+    if a.diamond_paint and not (a.offline and arc):
+        raise ValueError('Diamond material controls require a local runway capture')
     if arc and (a.duration!=18 or a.active not in (1,2) or not a.detail or a.edge%32):
         raise ValueError('runway passes need 18 seconds and one or two detail views at a multiple of 32 pixels')
     if a.runway_actor and not (arc or a.program=='passage'):raise ValueError('runway actor requires departure, landing or passage')

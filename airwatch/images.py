@@ -6,16 +6,19 @@ import numpy as np
 
 W, H = 96, 56
 SCALES = (64, 96, 144, 216, 324)
+SWEEPS = ('basic','persistent','sensitive','timed','split','rank')
 
 
 class Sweep:
     def __init__(self,mode='basic'):
-        if mode not in ('basic','persistent','sensitive','timed'):
+        if mode not in SWEEPS:
             raise ValueError(mode)
         self.mode = mode
+        self.raw = None
         self.history = deque(maxlen=48)
 
     def update(self, image, t):
+        self.raw = None
         gray = cv2.cvtColor(image,cv2.COLOR_BGR2GRAY) if image.ndim == 3 else image
         q = self.history
         if q and (t-q[-1][0]>.45 or t<=q[-1][0] or gray.shape!=q[-1][1].shape):
@@ -27,11 +30,15 @@ class Sweep:
             q.popleft()
         past = min(q,key=lambda entry:abs(t-entry[0]-.185))[1]
         change = cv2.min(cv2.absdiff(gray,past),cv2.absdiff(gray,q[0][1]))
-        if self.mode in ('persistent','timed') and len(q)>=5:
+        # Both learned stages were trained with the unfiltered residual. Preserve
+        # that signal for outline extraction (split) or both networks (rank).
+        if self.mode in ('split','rank'):
+            self.raw = gray,change
+        if self.mode in ('persistent','timed','split','rank') and len(q)>=5:
             # Rain streaks rarely persist at the same pixel on adjacent frames.
             # Retain attenuated new details when a moving edge crosses between frames.
             support_frame = (min(q,key=lambda entry:abs(t-entry[0]-.1))[1]
-                             if self.mode=='timed' else q[-2][1])
+                             if self.mode!='persistent' else q[-2][1])
             prev = cv2.absdiff(support_frame,q[0][1])
             support = cv2.dilate(prev,np.ones((3,5),'u1'))
             change = cv2.addWeighted(cv2.min(change,support),.78,change,.22,0)

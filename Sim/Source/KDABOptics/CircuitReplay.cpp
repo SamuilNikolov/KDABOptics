@@ -209,6 +209,7 @@ bool AOpticsFeed::DescribeFrame(FString& Text,bool IncludeTruth) const {
     Record->SetNumberField(TEXT("inset_detail"),InsetDetail);
     Record->SetBoolField(TEXT("solar_airframe"),SolarAirframe);
     Record->SetNumberField(TEXT("dark_fan_sections"),DarkFanSections);
+    if(!DiamondPaint.IsEmpty()) Record->SetStringField(TEXT("diamond_paint"),DiamondPaint);
     Record->SetNumberField(TEXT("sample_sync"),SampleSync);
     if(LiveSteps>1) Record->SetStringField(TEXT("shutter_scope"),TEXT("fleet"));
     Record->SetNumberField(TEXT("loaded_percent"),Terrain->GetLoadProgress());
