@@ -321,7 +321,9 @@ The [geometry comparison](metrics/secondary_optics_grid_811.csv) varies the orig
 
 For the next native capture, test a 10% wider horizontal field at Full HD. It adds 307 secondary opportunities under this criterion at a cost of 184 primary opportunities relative to the original Full HD field. At 720p the smaller aircraft images outweigh the improvement in border clearance. These projections do not measure recognition gains, occlusion or runtime. A physical phone mount still needs a fixed field of view and measured calibration.
 
-## Before the sealed comparison
+## Sealed weather comparison
+
+The [frozen protocol](metrics/reserve_protocol_811.json) records the selection at 23:27:01 UTC on 22 December 2026, before the first evaluation file was inventoried. Its SHA-256 identifier is `52a6118ff2925f8ff8451114a7781e1ff507d6f3d5836bb76e2f21178932d484`. It fixes the two inference configurations, their shared network weights, runtime, camera, source dependencies and scoring endpoints. The two weather conditions are held out. The location, aircraft and flight paths remain part of the same simulator. This comparison measures transfer to different weather on familiar passes.
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.
 
@@ -330,6 +332,8 @@ After selection, `python -m airwatch.reserve_protocol freeze guarded` creates a 
 Once `complete.json` exists, run `python -m airwatch.reserve_audit <fingerprint>` with the original fingerprint. The audit checks every observation file against the completion receipt before scoring any clip. It writes a single set of CSVs and their checksums under `Results/Recognition/WeatherReserve/audit/`. Compare the primary and secondary aircraft separately. The paired angular percentiles use only the exposures localized by both policies. The other angular percentiles use all matches for each policy. Check the counts of missed and withheld calls alongside both.
 
 The transition table shows what each policy did on the same exposure. The confusion table includes assigned type calls only. If there are incorrect or unmatched type calls, the error ledger records their clip, frame and track. Timings measure CPU analysis including the camera crop and exclude video decoding and rendering. The archived `SustainWeather811` development run predates the common release filters. The paired comparison reruns rank with those filters enabled.
+
+Run `python -m airwatch.paired_report --token <fingerprint>` after the audit to verify the saved observations and reconcile the tables. The same check on the development rehearsal uses `python -m airwatch.paired_report --development ReleasePair811`. It checks matched projection counts, totals by film and aircraft, type transitions, confusion counts, unmatched calls, error records and timing totals. Gains count exposures with a correct answer from the candidate only. Losses count correct answers from the baseline only.
 
 ## What changes
 
