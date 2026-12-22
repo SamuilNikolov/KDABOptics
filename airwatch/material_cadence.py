@@ -130,7 +130,8 @@ def group(actor,phase,net,opts):
         clock = actual if opts.clock=='measured' else grid
         selection = dict(zip(idx.tolist(),clock.tolist()))
         summary,results = assess(rec.path,net,1,segment=opts.segment,outline=opts.outline,
-                                 sweep=opts.sweep,crop_mode=opts.crop_mode,exposures=selection)
+                                 sweep=opts.sweep,crop_mode=opts.crop_mode,exposures=selection,
+                                 pair=opts.pair,history_s=opts.history)
         summaries.append(summary)
         by_tick.append({r['frame']:r for r in results})
     # Restrict comparisons to common visibility only after scoring every selected frame.
@@ -168,6 +169,8 @@ def main():
     p.add_argument('--weights',type=Path)
     p.add_argument('--segment',type=Path)
     p.add_argument('--outline',type=Path)
+    p.add_argument('--pair',nargs=2,type=Path,metavar=('MASK','HEAD'))
+    p.add_argument('--history',type=float,default=1.2)
     p.add_argument('--hz',type=int,default=10)
     p.add_argument('--skew-ms',type=float,default=40.)
     p.add_argument('--sweep',choices=SWEEPS,default='timed')
@@ -192,6 +195,8 @@ def main():
     net = Network(a.weights,backend=a.backend)
     settings = {k:dict(file=v.name,sha256=sha256(v.read_bytes()).hexdigest()) if isinstance(v,Path)
                 else v for k,v in vars(a).items()}
+    if a.pair:
+        settings['pair'] = [dict(file=v.name,sha256=sha256(v.read_bytes()).hexdigest()) for v in a.pair]
     folder.mkdir(parents=True,exist_ok=False)
     (folder/'params.json').write_text(json.dumps(settings,indent=2),encoding='utf8')
     rows,frames = [],[]

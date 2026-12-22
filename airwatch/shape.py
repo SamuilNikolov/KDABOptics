@@ -41,20 +41,40 @@ def descriptor(mask):
     return a/np.linalg.norm(a)
 
 
-class Shape:
+class OutlineHistory:
+    """One causal window per tracker ID, independent of network weights."""
+    def __init__(self,history_s=1.2):
+        if not .3<=history_s<=3:
+            raise ValueError('invalid outline history')
+        self.history_s = history_s
+        self.tracks = defaultdict(deque)
+
+    def accumulate(self,ident,t,views):
+        if len(self.tracks)>128:
+            self.tracks = defaultdict(deque,{k:q for k,q in self.tracks.items() if q and t-q[-1][0]<.5})
+        q = self.tracks[ident]
+        while q and q[0][0]<=t-self.history_s:
+            q.popleft()
+        if not views:
+            return None
+        result = views[0] if len(views)==1 else np.mean(views,axis=0)
+        q.append((t,result))
+        return np.mean([r for _,r in q],axis=0),len(q)
+
+
+class Shape(OutlineHistory):
     def __init__(self,segment=BUNDLE/'mask.onnx',classifier=BUNDLE/'outline.onnx',
                  crop_mode='native',history_s=1.2):
-        if crop_mode not in CROP_MODES or not .3<=history_s<=3:
+        super().__init__(history_s)
+        if crop_mode not in CROP_MODES:
             raise ValueError('invalid outline sampling configuration')
         self.crop_mode = crop_mode
-        self.history_s = history_s
         self.net = cv2.dnn.readNetFromONNX(np.fromfile(segment,dtype=np.uint8))
         self.outline = classifier is not None and Path(classifier).suffix=='.onnx'
         if self.outline:
             self.head = cv2.dnn.readNetFromONNX(np.fromfile(classifier,dtype=np.uint8))
         elif classifier is not None:
             self.weights = np.load(classifier,allow_pickle=False)
-        self.tracks = defaultdict(deque)
 
     def segment(self,g,d):
         gray = g.astype('f')
@@ -110,20 +130,35 @@ class Shape:
                 views.append(result)
         return self.accumulate(tr.ident,t,views)
 
-    def accumulate(self,ident,t,views):
-        if len(self.tracks)>128:
-            self.tracks = defaultdict(deque,{k:q for k,q in self.tracks.items() if q and t-q[-1][0]<.5})
-        q = self.tracks[ident]
-        while q and q[0][0]<=t-self.history_s:
-            q.popleft()
-        if not views:
-            return None
-        result = views[0] if len(views)==1 else np.mean(views,axis=0)
-        q.append((t,result))
-        return np.mean([r for _,r in q],axis=0),len(q)
-
     def phase(self,t):
         if getattr(self,'last_phase_t',None)!=t:
             self.last_phase_t = t
             self.phase_id = (getattr(self,'phase_id',0)+1)%3
         return self.phase_id
+
+
+def blend(a,b,w):
+    if w==0 or (b is None and w<1):
+        return a
+    if w==1 or a is None:
+        return b
+    return a*(1-w)+b*w
+
+
+class PairedShape(OutlineHistory):
+    """Equal voting from two independently estimated silhouettes on one crop."""
+    outline = True
+
+    def __init__(self,primary,mask,head):
+        super().__init__(primary.history_s)
+        if not primary.outline or primary.crop_mode not in ('native','polarity') or Path(head).suffix!='.onnx':
+            raise ValueError('pair requires native or polarity mode and ONNX outline heads')
+        self.primary = primary
+        self.secondary = Shape(mask,head,'native')
+
+    def step(self,planes,t,tr,scale=1.):
+        box = tr.history[-1][1]
+        center = (box.center+.5)*scale-.5
+        g,d = (patch(p,*center,box.width*scale) for p in planes)
+        p = blend(self.primary.predict(g,d)[1],self.secondary.predict(g,d)[1],.5)
+        return self.accumulate(tr.ident,t,[] if p is None else [p])

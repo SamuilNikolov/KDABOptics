@@ -15,6 +15,22 @@ from .weather_trials import plan,arguments
 
 
 class WeatherTests(unittest.TestCase):
+    def test_dashboard_contention(self):
+        from unittest.mock import Mock,patch
+        from .weather_campaign import publish
+        src = Mock()
+        with patch('airwatch.weather_campaign.time.sleep') as wait:
+            src.replace.side_effect = [PermissionError(),PermissionError(),None]
+            publish(src,'status.json')
+            self.assertEqual(wait.call_count,2)
+            src.replace.side_effect = FileNotFoundError()
+            with self.assertRaises(FileNotFoundError):
+                publish(src,'status.json')
+            src.replace.side_effect = PermissionError()
+            with self.assertRaises(PermissionError):
+                publish(src,'status.json')
+            self.assertEqual(wait.call_count,10)
+
     @unittest.skipUnless(importlib.util.find_spec('torch'),'training dependencies optional')
     def test_grouped_loss_ignores_missing_masks(self):
         import torch
@@ -82,6 +98,87 @@ class WeatherTests(unittest.TestCase):
         mask,found,y = grade(rows,{'a':np.array(['DA62','DA42','DA42'])},truth,np.arange(2))
         self.assertEqual(found.tolist(),[True,False])
         self.assertEqual(y['a'].tolist(),['DA42',''])
+
+    def test_material_screen_accounting(self):
+        from .material_report import combine,FLIGHTS,COATS
+        from .material_matrix import summarize
+        key = 'mask','head','native'
+        flights = {}
+        for actor,phase in FLIGHTS:
+            def example(coat):
+                other = 'DA42' if actor=='DA62' else 'DA62'
+                labels = [actor,actor if coat!='red' else other,'','']
+                return np.ones(4,bool),np.array([True,True,True,False]),{key:np.array(labels)}
+            runs = {c:example(c) for c in COATS}
+            totals,details,_ = summarize(actor,phase,np.arange(4),runs,[key],'rank')
+            flights[actor,phase] = totals[0],{r['coat']:r for r in details}
+        out = combine(flights)
+        self.assertEqual([out[k] for k in ('exposures','missed','abstained','correct','wrong')],
+                         [80,20,20,36,4])
+        self.assertEqual((out['repeat_switches'],out['variants_switches'],out['all_correct']),(0,4,4))
+        one = flights.pop(('DA42','landing'))
+        with self.assertRaises(ValueError):
+            combine(flights)
+        del one[1]['repeat']
+        flights['DA42','landing'] = one
+        with self.assertRaises(ValueError):
+            combine(flights)
+
+    def test_material_pool_votes(self):
+        from .material_pool import blend,replay
+        from .recordings import MODELS
+        from types import SimpleNamespace
+        a,b = np.eye(len(MODELS),dtype='f')[:2]
+        np.testing.assert_allclose(blend(a,b,.25),a*.75+b*.25)
+        self.assertIsNone(blend(None,b,0.))
+        self.assertIsNone(blend(a,None,1.))
+        self.assertIsNone(blend(None,None,.5))
+        self.assertIs(blend(None,b,.25),b)
+        self.assertIs(blend(a,None,.75),a)
+        models = [SimpleNamespace(predict=lambda g,d,p=p:(None,p)) for p in (a,b)]
+        rows = np.array([[i,2,5+i,64.,0.,0.,1] for i in range(6)])
+        rows[4,1] = 3
+        y = replay(rows,[(None,None)]*6,np.arange(6)/30,models)
+        # The fourth tick can be answered. A new track cannot inherit past votes.
+        self.assertEqual(y[.25,1.2,'pool'].tolist(),['','','',MODELS[0],'',MODELS[0]])
+        self.assertEqual(y[.75,1.2,'pool'].tolist(),['','','',MODELS[1],'',MODELS[1]])
+        self.assertFalse(np.any(y[.5,1.2,'pool']!=''))
+
+    def test_bounded_gaps(self):
+        from .material_gaps import gaps
+        y = [False,True]+[False]*9+[True]+[False]*10+[True,False,False]
+        r = gaps(y,np.arange(len(y))/30,30)
+        self.assertEqual((r['startup'],r['end'],r['bounded'],r['within_track']),(1,2,19,9))
+        self.assertEqual(gaps([False]*3,[0,.1,.2],10)['end'],0)
+        with self.assertRaises(ValueError):
+            gaps([True,False,True],[0,.1,.3],10)
+
+    def test_paired_crops_match_live(self):
+        from types import SimpleNamespace
+        from .shape import BUNDLE,PairedShape
+        from .material_pool import replay
+        from .geometry import accept_outline
+        from .recordings import MODELS
+        from .refine import patch
+        pair = PairedShape(Shape(crop_mode='polarity'),BUNDLE/'mask.onnx',BUNDLE/'outline.onnx')
+        with self.assertRaises(ValueError):
+            PairedShape(Shape(crop_mode='cycle'),BUNDLE/'mask.onnx',BUNDLE/'outline.onnx')
+        box = SimpleNamespace(center=np.array([66.5,39.5]),width=70.)
+        times = np.arange(18)/30
+        samples,rows,live = [],[],[]
+        for i,t in enumerate(times):
+            raw = np.zeros((2,80,132),'u1')
+            raw[:,34:46,35:99] = 110+i
+            raw[:,27:34,85:94] = 140
+            tr = SimpleNamespace(ident=2,history=[(t,box)]*(i+3))
+            samples.append([patch(p,*box.center,box.width) for p in raw])
+            rows.append([i,2,i+3,box.width,*box.center,1])
+            r = pair.step(raw,t,tr)
+            live.append(MODELS[np.argmax(r[0])] if accept_outline(r,i+3,box.width) else '')
+        self.assertGreater(len(pair.tracks[2]),3)
+        self.assertLessEqual(len(pair.tracks[2]),len(times))
+        y = replay(rows,samples,times,[Shape(crop_mode='polarity'),Shape()])
+        self.assertEqual(live,y[.5,1.2,'pool'].tolist())
 
     def test_material_stability(self):
         from .material_cadence import stability,audit_ticks,COATS

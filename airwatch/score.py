@@ -26,14 +26,14 @@ def runway_view(lens):
 
 
 def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette',normalize=False,
-           segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,exposures=None):
+           segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,exposures=None,pair=None):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
     kind = truth['model']
     # Conditional experiment only. The runway is supplied, never inferred from the report.
     runway = runway_view(lens) if centerline else None
-    engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s)
+    engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s,pair=pair)
     times = []
     rows = []
     tracks = set()
@@ -98,6 +98,11 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
                   ms95=round(float(np.percentile(times,95)),2))
     report.update(method=method,sweep=sweep,crop_mode=crop_mode,history_s=history_s,stride=stride,
                   normalized=normalize)
+    if pair:
+        from pathlib import Path
+        from hashlib import sha256
+        report.update(pair_mask=sha256(Path(pair[0]).read_bytes()).hexdigest(),
+                      pair_head=sha256(Path(pair[1]).read_bytes()).hexdigest())
     if exposures is not None:
         report['selected_exposures'] = len(exposures)
     for name in ['found','identified','correct','other_tracks','cnn_identified','cnn_correct',
@@ -131,6 +136,7 @@ def main():
     parser.add_argument('--weights')
     parser.add_argument('--segment')
     parser.add_argument('--outline')
+    parser.add_argument('--pair',nargs=2,metavar=('MASK','HEAD'))
     parser.add_argument('--sweep',choices=SWEEPS,default='basic')
     parser.add_argument('--crop-mode',choices=CROP_MODES,default='native')
     parser.add_argument('--history',type=float,default=1.2)
@@ -151,7 +157,7 @@ def main():
             key = p.parent.parent.name+'_'+p.parent.name
             report,rows = assess(p.parent,net,args.stride,args.centerline,
                                  folder/(key+'.json') if args.save else None,args.method,args.normalize,
-                                 args.segment,args.outline,args.sweep,args.crop_mode,args.history)
+                                 args.segment,args.outline,args.sweep,args.crop_mode,args.history,pair=args.pair)
             summaries.append(report)
             allrows.extend(dict(clip=key,**r) for r in rows)
     if not summaries:

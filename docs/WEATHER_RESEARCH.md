@@ -155,6 +155,40 @@ python -m airwatch.material_matrix Hard811Screen --detector Robust811 --heads Ha
 
 In the [first hard-view run](metrics/hard_view_811.csv), native all-finish successes dropped from 249 to 184 of 540 compared with Balanced811 on the timed filter. Polarity pooling narrowed the gap to 262 versus 278, with fewer total answers. This run offers no reason to replace the balanced loss.
 
+### Both Diamonds in heavy rain
+
+All 20 stepped recordings passed the timing check. Four maneuvers × 540 common scene ticks × five finishes produced 10,800 exposures. These are correlated synthetic samples of two meshes. The development experiment can expose paint sensitivity but cannot establish accuracy on real traffic. A second stock pass measures ordinary render variability.
+
+We compared [12 individual configurations](metrics/stepped_rank_811.csv) and [15 combinations of model weights and track memory](metrics/stepped_pool_811.csv). The detector and track crops stay fixed. The two classifiers see independently estimated binary outlines. We average probabilities once per track per frame, using one estimate if only one mask survives. No valid mask means no decision for that exposure. Equal weighting is available in live detail mode via `--pair MASK HEAD`. The second model uses the native crop. The defaults are unchanged.
+
+| Rank detector setup | Correct | Wrong | Located but undecided | Missed | Ticks correct on all five finishes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Balanced811 polarity, 1.2 s | 7,284 | 274 | 1,733 | 1,509 | 644 / 2,160 |
+| Standard811 native, 1.2 s | 7,218 | 282 | 1,791 | 1,509 | 766 / 2,160 |
+| Equal pair, 1.2 s | 7,389 | 150 | 1,752 | 1,509 | 801 / 2,160 |
+| Equal pair, 2.4 s | 7,293 | 91 | 1,907 | 1,509 | 772 / 2,160 |
+
+With the 1.2 s pair, only 2 of 3,706 stock-to-variant comparisons with two accepted labels switched type. Decision availability still changed on 1,987 of 6,480 comparisons, versus 253 of 2,160 for repeat stock. Of the 150 incorrect calls, 149 were on the DA62. On DA42 departure, blue yielded 180 correct decisions versus 479 for stock, partly from lost detections (304 found versus 483). This is substantial residual paint dependence.
+
+The separate five-type WX_Heavy development replay at stride one gave the pair 4,746 correct, 63 incorrect, 255 localized abstentions and 283 misses in 5,347 exposures. Balanced811 polarity alone had 4,718 correct and 42 incorrect. The extra coverage cost errors on this replay. Worst clip p95 for the pair was 18.43 ms on the Windows CPU during training. This times visual processing on a single detail lens, excluding video decode and rendering. Hardware load differed across trials. There is no Apple timing here.
+
+The [uncached 20-clip replay](metrics/stepped_direct_pair_811.csv) agreed with the equal pair on all 10,800 labels or abstentions. The slowest clip p95 was 18.06 ms. The [gap audit](metrics/stepped_gaps_811.csv) found 224 initial misses and 1,285 missed detections between hits. Of those, 1,255 exposures lay within gaps shorter than the tracker expiry of 350 ms. The audit measures possible opportunities to search again using visual track history. It does not establish that a track ID survived or that any of those misses are recoverable. No predictions are interpolated.
+
+Reproduce from the training outputs and stepped renders. Each screen needs a new local output name. The report accepts either a complete screen or separate runs for the four maneuvers with identical weights. The pool checks both individual endpoints against their recorded predictions. Compare cached decisions against uncached inference before using any timing.
+
+```powershell
+python -m airwatch.material_cadence --check --stepped --hz 30 --skew-ms 2
+python -m airwatch.material_matrix AllRank --detector Robust811 --heads Twin811 Balanced811 Standard811 Unpaired811 Wide811 Hard811 --sweep rank
+python -m airwatch.material_report AllSummary AllRank
+python -m airwatch.material_pool AllPool AllRank --first Balanced811 polarity --second Standard811 native
+$b = 'Results/Recognition/weather'
+$models = @('--weights',"$b/Robust811/detail.onnx",'--segment',"$b/Edge811/mask.onnx",'--outline',"$b/Balanced811/outline.onnx",'--pair',"$b/Standard811/mask.onnx","$b/Standard811/outline.onnx",'--crop-mode','polarity','--sweep','rank','--backend','cpu')
+python -m airwatch.material_cadence AllDirect @models --stepped --hz 30 --skew-ms 2
+python -m airwatch.material_parity AllPool AllDirect Balanced811
+python -m airwatch.material_gaps AllDirect
+python -m airwatch.score @models --groups WX_Heavy --stride 1 --name weather/PairHeavy
+```
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

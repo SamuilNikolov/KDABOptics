@@ -10,7 +10,7 @@ import subprocess
 import sys
 import time
 
-from .weather_campaign import ROOT, LOGS, now, lock
+from .weather_campaign import ROOT, LOGS, now, lock, publish
 from .weather_report import summarize
 from .recordings import read, MODELS
 
@@ -63,7 +63,7 @@ def metrics(folder,paint):
 def atomic(dest,message):
     tmp = dest.with_suffix('.pending')
     tmp.write_text(message,encoding='utf8')
-    tmp.replace(dest)
+    publish(tmp,dest)
 
 
 def progress(path):

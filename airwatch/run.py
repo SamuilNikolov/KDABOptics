@@ -19,16 +19,18 @@ from .geometry import describe
 from .recordings import Recording, read
 from .wide import Ring
 from .refine import Refiner
-from .shape import Shape,CROP_MODES
+from .shape import Shape,PairedShape,CROP_MODES
 
 
 class Analyzer:
     """One stationary calibration epoch. Only images, camera calibration and time enter."""
     def __init__(self, lenses, net=None, runway=None, method='silhouette',normalize=False,
-                 segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2):
+                 segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
+        if pair and (self.ring or method!='silhouette' or len(pair)!=2):
+            raise ValueError('pair requires a single detail lens and two secondary model files')
         if self.ring:
             self.search = Ring(lenses)
         else:
@@ -44,6 +46,8 @@ class Analyzer:
             classifier = 'shape.npy' if method=='ridge' else 'outline.onnx'
             self.shape = (Shape(segment or base/'mask.onnx',outline or base/classifier,crop_mode,history_s)
                           if method in ('silhouette','ridge') else None)
+            if pair:
+                self.shape = PairedShape(self.shape,*pair)
             if method not in ('silhouette','ridge','cnn','jet-hog'):
                 raise ValueError('unknown type method')
         self.last = -np.inf
@@ -218,7 +222,8 @@ def run(args,out):
                     net = Network(args.weights,args.backend)
                     print('Available session providers',net.providers,file=sys.stderr)
                 engine = Analyzer(lenses,net,args.runway,args.method,args.normalize,
-                                  args.segment,args.outline,args.sweep,args.crop_mode,args.history)
+                                  args.segment,args.outline,args.sweep,args.crop_mode,args.history,
+                                  pair=getattr(args,'pair',None))
                 compare = Compare(3.,1.6,.45) if engine.ring else Compare()
                 if epoch>1 and isinstance(feed,LocalReports):
                     feed.stamps.clear()
@@ -263,6 +268,8 @@ def main():
     p.add_argument('--weights',type=Path)
     p.add_argument('--segment',type=Path)
     p.add_argument('--outline',type=Path)
+    p.add_argument('--pair',nargs=2,type=Path,metavar=('MASK','HEAD'),
+                   help='average with a second native silhouette model before temporal filtering')
     p.add_argument('--sweep',choices=SWEEPS,default='basic')
     p.add_argument('--crop-mode',choices=CROP_MODES,default='native')
     p.add_argument('--history',type=float,default=1.2)

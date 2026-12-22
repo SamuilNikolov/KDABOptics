@@ -35,6 +35,18 @@ def lock(filename='worker.lock'):
         yield
 
 
+def publish(tmp,dest):
+    # Windows readers (e.g. the live dashboard) can briefly deny rename.
+    # Retry sharing violations only. Preserve any other I/O failure.
+    for delay in (.01,.02,.04,.08,.16,.32,.64,1.28):
+        try:
+            tmp.replace(dest)
+            return
+        except PermissionError:
+            time.sleep(delay)
+    tmp.replace(dest)
+
+
 def event(stage,**info):
     row = dict(t=now().isoformat(),pid=os.getpid(),stage=stage,**info)
     msg = json.dumps(row,allow_nan=False)
@@ -43,7 +55,11 @@ def event(stage,**info):
         print(msg,file=f)
     tmp = LOGS/'status.tmp'
     tmp.write_text(msg,encoding='utf8')
-    tmp.replace(LOGS/'status.json')
+    try:
+        publish(tmp,LOGS/'status.json')
+    except PermissionError as exc:
+        # History is authoritative. A stale dashboard must not lose a job.
+        print(now(),'status unavailable',exc,file=sys.stderr,flush=True)
 
 
 def score(name,detector=None,segment=None,head=None,sweep='persistent',groups=('WX_Heavy',),
@@ -204,7 +220,7 @@ def run_job(job,until):
     result = dict(name=name,args=args,elapsed_s=round(time.monotonic()-start,2),metrics=values)
     tmp = record.with_suffix('.tmp')
     tmp.write_text(json.dumps(result,allow_nan=False),encoding='utf8')
-    tmp.replace(record)
+    publish(tmp,record)
     event('complete',**result)
 
 
