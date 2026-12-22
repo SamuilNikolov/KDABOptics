@@ -110,6 +110,16 @@ The [calibration sweep](metrics/lens_sensitivity_811.csv) reconstructs the saved
 
 The [per-clip transitions](metrics/lens_clips_811.csv) count 5,959 correct at both resolutions, 559 gained and 281 lost by Full HD. On the common matches, 720p had 6,240 correct, five wrong and 1,662 withheld. Full HD had 6,518 correct, 43 wrong and 1,346 withheld. All [43 failures](metrics/lens_failures_811.csv) were DA62 departures labeled DA42 within frames 15–51. The white finish accounted for 37, blue for five and stock for one. All five 720p errors persisted. The other 38 Full HD errors came from 720p abstentions. The median or tail bearing error alone cannot identify that tradeoff.
 
+## A single virtual lens for both Diamonds
+
+The [aperture check](metrics/fixed_aperture_811.csv) compares three 960 × 540 outputs from the same Full HD stepped recordings. The first keeps the original zoom and aim. The second keeps the original aim but fixes the horizontal field at 5°. The third fixes both that field and a single sightline at 234.51° true and −0.70° elevation. The sightline was chosen to fit the overlapping areas of the four existing passes. This is an experiment in removing framing differences. It does not establish the best mounting angle for field use.
+
+The projection maps each output pixel through the calibrated camera axes into the active recorded image. It rejects translated optical centers, extrapolation and any mapping that cannot guarantee at least one source pixel per output pixel in both directions. The minimum scale bound across the tested projections was 1.041. Bilinear interpolation, the original lens and the original rendering process can still affect apparent detail.
+
+Run `python -m airwatch.fixed_views ViewPlan811` to check the source geometry and clocks across all 20 development clips. The stock trajectories give 540 fully projected outlines per original pass. The narrower centered aperture retains 1,568 of 2,160 across four passes. The single fixed aperture retains 1,718. Its DA62 departure contains 382 full outlines, 46 partial and 112 outside. These geometric counts concern the aircraft hull and cannot establish absence of occlusions.
+
+Run `python -m airwatch.fixed_replay FixedReplay811` for the 60 visual replays. The order rotates between clips. Each starts with empty history and uses the six-second rank configuration. The program records independent optical estimates and measures analysis and reprojection separately. A restart checks source, model and observation hashes before reusing a completed record. Compare the common fully projected frames as well as total coverage over the complete recording.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.
