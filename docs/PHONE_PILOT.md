@@ -1,0 +1,80 @@
+# MicaPlex phone pilot · field checklist
+
+Research plan, 22 December 2026. The existing results are synthetic. The first field visit should answer whether the equipment resolves useful outlines, maintains alignment and preserves time. A phone can collect useful images before it qualifies as a calibrated instrument.
+
+## 1 · Test the optics before buying a rig
+
+- [ ] Borrow one phone with a physical telephoto camera. Use a rigid mount at an approved observation point. If available, add a second fixed wide view for context. Keep the original recordings locally.
+- [ ] Confirm the physical lens stays selected for the full recording. Check low light, focus changes, thermal throttling and the saved field of view. Record the actual video mode, stabilization, digital crop, orientation, exposure and focus settings. Try 4K30 and 1080p30 on the same scene.
+- [ ] Use a distant static target of known width and range to estimate image scale near the center. Verify actual resolved detail and contrast on the original frames. A digital crop can enlarge a blur.
+- [ ] Measure the apparent span in pixels at the intended aircraft distances. Select a closer segment or stronger optical magnification if aircraft remain small. Verify the test aircraft types actually use that segment.
+- [ ] Record a continuous 20-minute clip. Count unique exposures, time gaps, blur, camera drift and temperature-related changes. Verify the target stays inside the view long enough to build track history.
+
+### Planning geometry
+
+The [simulation camera](../airwatch/micaplex_8deg.json) is near 29.18364° N, 81.04348° W, approximately 28.38 m MSL including an assumed 6 m mast. Its nominal center looks toward 254.29° true at +0.13° elevation. The [local runway model](../sitegeo.py) places the midpoint of 07L/25R about 1.97 km away at 253.49° true and the midpoint of 07R/25L about 1.07 km away at 233.33°. These are initial aiming estimates. One fixed 8° horizontal view cannot center both. Check actual obstructions and mount coordinates on site.
+
+For a centered, unforeshortened 13.55 m DA42 span on an ideal rectilinear lens, use `pixels = width_px × 13.55 / (2 × range_m × tan(horizontal_FOV / 2))`. Substitute 14.60 m for the simulated DA62. Range is line of sight. At 1080p with the same field, halve the 4K widths. Actual angle, rain, focus and processing change the useful detail.
+
+| Horizontal field | DA42 at 1 km, UHD | DA42 at 2 km, UHD | DA42 at 2 km, 1280-wide search |
+|---|---:|---:|---:|
+| 65° | 41 px | 20 px | 7 px |
+| 20° | 148 px | 74 px | 25 px |
+| 15° | 198 px | 99 px | 33 px |
+| 10° | 297 px | 149 px | 50 px |
+| 8° | 372 px | 186 px | 62 px |
+
+The current detail reader accepts rectilinear views up to 22°. The default type gate requires a detected width of 60 pixels. With `--reference-gates` that threshold is expressed at 1280-wide scale, equivalent to 180 native pixels at 3840. Width alone cannot guarantee identification. Preserve native regions around detections for a separate experiment. Treat the wide view as a search or review aid.
+
+## 2 · Calibrate the installed camera
+
+- [ ] Save original full frames and a camera log. Include phone and physical lens IDs, mode, native dimensions, actual output crop, frame presentation times, exposure times with clock source, exposure duration, focus, gain, zoom, rolling shutter information where available and all changes during the session.
+- [ ] Measure the optical center and its displacement from the surveyed reference, including height datum. Record phone position and uncertainty, gravity and compass as initial estimates. Check true versus magnetic north and phone body versus optical axis.
+- [ ] Calibrate focal lengths, principal point and distortion using target images across the frame in the recording mode. Rectify to a fixed pinhole image with square pixels and known crop before replay. The current pinhole reader uses a single focal length. A phone distortion vector cannot be copied into the simulator's fisheye parameters.
+- [ ] Estimate pointing from known stationary landmarks distributed across the image and in elevation. Reserve other landmarks for independent validation. Save pixel and angular residuals by location at the beginning and end. Repeat after remounting. Invalidate a calibration if the camera moves or changes crop, lens or stabilization.
+- [ ] Estimate clock offset and drift independently at both ends of the session using a timed visual event referenced to a common clock. Account for frame readout and exposure duration. Keep raw timestamps, conversion parameters and uncertainty. Do not fit timing or pointing from the flight reports being evaluated.
+- [ ] Budget the errors per pass. For example, 1 m transverse at 2 km is about 0.029°. At 70 m/s across the view, a 50 ms time error adds about 0.10°. The same speed along the sightline has much less angular effect. Reject comparisons where the estimated errors could explain the discrepancy.
+
+Apple exposes [per-frame intrinsics on supported configurations](https://developer.apple.com/documentation/avfoundation/avcaptureconnection/iscameraintrinsicmatrixdeliverysupported) and a [heading uncertainty](https://developer.apple.com/documentation/corelocation/clheading/headingaccuracy). Android [Camera2 capture metadata](https://developer.android.com/reference/android/hardware/camera2/CaptureResult#SENSOR_TIMESTAMP) describes exposure timing and the clock source. Check what the selected phone and recorder actually preserve. A stock video file alone may be sufficient for visual trials.
+
+## 3 · Replay with the correct timebase
+
+The local reader supports a file with one measured time per decoded frame in display order. A separate capture or conversion tool must supply this CSV. No phone application is included. Use a single clock in seconds for exposures and the later reports. The following times are illustrative.
+
+```csv
+frame,exposure_s
+0,100.010
+1,100.040
+2,100.110
+```
+
+```sh
+python -m airwatch.run --source rectified.mov --calibration field.json --exposures exposures.csv --output optical.jsonl
+```
+
+- [ ] Follow the [calibration convention](RECOGNITION.md#live-inputs). Use the actual field calibration. For a centered active-height crop, store the rectified principal y coordinate plus half the width minus half the height. Use local east, north, up coordinates in metres and orthonormal forward, right, up axes.
+- [ ] Frame indices must start at zero and advance by one. Preserve time gaps for missing exposures. A mismatch in length raises an error at the end of a full replay or at the first missing row. Discard partial output on failure. Run without a frame limit to verify length. A matching count alone cannot prove synchronization.
+- [ ] Keep the independent optical output and configuration before comparing reports. This command uses the packaged baseline. Record explicit model paths, options and versions for experimental candidates. Check a second replay with reports for identical visual estimates.
+- [ ] Inspect false tracks and missed passes manually, including intervals with no aircraft. Verify a sample of individual frames against the measured clock. An arrival timestamp or nominal video rate alone is insufficient for measuring report discrepancies.
+
+## 4 · First data collection and evaluation
+
+- [ ] Start with 10–20 daytime passes for feasibility plus empty intervals, birds, traffic, occlusions and types outside the model set. Seek independently documented DA42 and DA62 passes. Use an unresolved twin label when independent subtype evidence is unavailable. This sample is for diagnosing failures.
+- [ ] Split by day, physical aircraft and flight before any adaptation. Keep the final test group sealed. Sample clear, overcast and wet conditions separately. Annotate rain on the lens separately from rain in the scene. Include changes of paint, distance, view angle and illumination. Treat night as a separate study.
+- [ ] Compare motion detection and tracking, shape-only classification, appearance controls, pretrained transfer and local fine-tuning on identical held-out flights. Compare against a simple geometric baseline. Allow unknown types and abstention. Report misses, wrong subtype, coverage, time to first stable answer, track swaps, false tracks per hour and p50/p95 bearing error. Use flight-level uncertainty.
+- [ ] Test the entire capture, transport, decode, inference and output path on Windows and Apple Silicon. Measure sustained throughput, tail latency, dropped frames, memory and heat. A 30 fps throughput goal and a latency target are separate requirements.
+- [ ] Validate report clocks, altitude references and quality independently. The comparator expects WGS84 ellipsoid height in metres. Keep pressure altitude separate. Confirm clean association before measuring residuals. Record ambiguous and stale data explicitly.
+- [ ] Begin with angular residuals. Test known offsets in saved report copies only. Estimate false alarms on clean flights before interpreting injected differences. A discrepancy may reflect clock, calibration, association or feed errors. It cannot establish intent.
+- [ ] For independent depth, add a second surveyed and synchronized viewpoint with enough parallax, or an independently instrumented cooperative aircraft. Evaluate altitude, range and speed against separate reference measurements. Test a runway constraint only on verified centerline segments and report those results separately.
+
+## Readiness decisions
+
+| Decision | Evidence required |
+|---|---|
+| Record a scouting session | Stable view and original video available |
+| Score real bearing | Held-out landmark checks, measured clock and calibration error budget |
+| Score aircraft type | Independent labels, usable pixel sizes, unknown aircraft and flight-level holdout |
+| Compare live reports | Verified time and height references, measured nominal residuals and association reliability |
+| Claim metric 3D performance | Independent position reference, observable geometry and repeatability across flights |
+
+[Recognition methods](RECOGNITION.md) · [Synthetic development results](WEATHER_RESEARCH.md) · [Camera controls](../HYBRID.md)

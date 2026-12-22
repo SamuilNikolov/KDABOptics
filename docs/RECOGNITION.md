@@ -21,6 +21,8 @@ A recording directory needs Live.mp4, trial.json, film.json and timestamps.csv. 
 
 ### Live inputs
 
+For phone recordings, see the [MicaPlex field checklist](PHONE_PILOT.md). Use `--source rectified.mov --calibration field.json --exposures exposures.csv` to preserve measured per-frame times, including gaps. This option replaces `--start` and nominal frame spacing. A complete replay checks the decoded count against the timeline.
+
 - Windows simulation with an existing stream started with `-OpticsStream` and no truth channel. Use `python -m airwatch.run --pid 1234 --eye 0` for a detail camera, or `--ring` for six overlapping search cameras. The process must already be running. `--clock poses` requires the coherent group timestamp for externally controlled aircraft. The subscriber is read-only.
 - A native camera can be opened with `--source 0 --calibration camera.json`. For a constant-rate file pass its path and `--start` in report seconds. The example [8° lens](../airwatch/micaplex_8deg.json) belongs to one simulated 1280 × 720 aperture. Real hardware needs its own intrinsics, surveyed optical centre, boresight, distortion and synchronized exposure times. A webcam arrival timestamp is only an approximation.
 - Calibration uses the existing project convention. ENU vectors are metres east, north and up relative to [the KDAB origin](../sitegeo.py). Rows forward, right and up form the camera basis. The principal point in pixels refers to the full square sensor before the centered active-height crop. The detail path expects a rectilinear field no greater than 22°. Ring mode uses the delivered lens laws for each eye.

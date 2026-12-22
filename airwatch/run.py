@@ -1,5 +1,6 @@
 """Replay calibrated recordings, read an OpenCV camera or subscribe to Windows Unreal."""
 import argparse
+import csv
 from collections import deque
 from contextlib import nullcontext
 import json
@@ -153,24 +154,53 @@ def saved(path):
         yield (i,rec.scene[i],last,rec.lenses,{j:rec.crop(frame,j) for j in rec.lenses})
 
 
-def external(source,calibration,start):
+def exposure_times(path):
+    """One measured exposure time per decoded frame in presentation order."""
+    stamps = []
+    with path.open(encoding='utf-8-sig',newline='') as f:
+        rows = csv.reader(f,strict=True)
+        if next(rows,None)!=['frame','exposure_s']:
+            raise ValueError('expected frame,exposure_s header')
+        for i,row in enumerate(rows):
+            if len(row)!=2 or row[0]!=str(i):
+                raise ValueError(f'expected exposure for decoded frame {i}')
+            t = float(row[1])
+            if not np.isfinite(t) or (stamps and t<=stamps[-1]):
+                raise ValueError(f'invalid or non-increasing exposure time at frame {i}')
+            stamps.append(t)
+    if not stamps:
+        raise ValueError('empty exposure timeline')
+    return stamps
+
+
+def external(source,calibration,start,timeline=None):
     spec = read(calibration)
     lens = lens_from_record(spec,0,True)
     lenses = {0:lens}
     live = source.isdecimal()
+    if timeline is not None and (live or start!=0):
+        raise ValueError('an exposure timeline requires a video file and replaces --start')
+    stamps = exposure_times(timeline) if timeline is not None else None
     cap = cv2.VideoCapture(int(source) if live else source)
     if not cap.isOpened():
         raise OSError(source)
     try:
         fps = cap.get(cv2.CAP_PROP_FPS)
-        if not live and not fps>0:
+        if stamps is None and not live and not fps>0:
             raise ValueError('video must declare a constant frame rate')
         i = 0
         while True:
             ok,image = cap.read()
             if not ok:
+                if stamps is not None and i!=len(stamps):
+                    raise ValueError(f'decoded {i} frames for {len(stamps)} exposure times')
                 break
-            stamp = time() if live else start+i/fps
+            if stamps is not None:
+                if i>=len(stamps):
+                    raise ValueError(f'missing exposure time for frame {i}')
+                stamp = stamps[i]
+            else:
+                stamp = time() if live else start+i/fps
             yield i,stamp,stamp,lenses,{0:image}
             i+=1
     finally:
@@ -266,7 +296,7 @@ def run(args,out):
     elif args.source is not None:
         if not args.calibration:
             raise ValueError('--source needs --calibration')
-        frames = external(args.source,args.calibration,args.start)
+        frames = external(args.source,args.calibration,args.start,getattr(args,'exposures',None))
     else:
         frames = unreal(args.pid,args.ring,args.eye,args.clock)
     feed = (Reports.load(args.reports,args.max_gap) if args.reports else
@@ -338,9 +368,11 @@ def main():
     src = p.add_mutually_exclusive_group(required=True)
     src.add_argument('--recording',type=Path)
     src.add_argument('--pid',type=int)
-    src.add_argument('--source',help='Camera number or a constant-rate file matching a single calibrated sensor')
+    src.add_argument('--source',help='Camera number or video file matching a single calibrated sensor')
     p.add_argument('--calibration',type=Path)
-    p.add_argument('--start',type=float,default=0.)
+    clock_origin = p.add_mutually_exclusive_group()
+    clock_origin.add_argument('--start',type=float,default=0.)
+    clock_origin.add_argument('--exposures',type=Path,help='CSV frame,exposure_s in report seconds for --source video')
     p.add_argument('--eye',type=int,choices=range(6),default=0)
     p.add_argument('--ring',action='store_true',help='Analyze all six Unreal sensors in search mode')
     p.add_argument('--runway',choices=['07L','07R'],help='Explicit centerline assumption for a narrow lens')
@@ -375,6 +407,8 @@ def main():
     p.add_argument('--delay',type=float,default=.25,help='Buffer UDP comparison by this many capture seconds')
     p.add_argument('--clock',choices=['scene','capture','poses'],default='scene')
     args = p.parse_args()
+    if args.exposures is not None and (args.source is None or args.source.isdecimal()):
+        p.error('--exposures requires --source with a video file')
     if args.clock=='poses' and not args.pid:
         p.error('pose clock requires --pid')
     if args.stride<1 or args.limit<0 or not 0<=args.delay<=5:
