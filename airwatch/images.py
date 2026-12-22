@@ -67,14 +67,26 @@ class Sweep:
         return [(4*x+2,4*y+4) for x,y in points]
 
 
-def _sample(planes,x,y,span,angle):
+def _window(x,y,span,angle):
     scale = span/64.
     a = np.radians(angle)
     c,s = scale*np.cos(a),scale*np.sin(a)
     # Inverse sampling transform. Positive angles rotate the image clockwise.
-    mat = np.array([[c,s,x-(W-1)*c/2-(H-1)*s/2],[-s,c,y+(W-1)*s/2-(H-1)*c/2]],'f')
-    g,d = [cv2.warpAffine(p,mat,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,
-                          borderMode=cv2.BORDER_REPLICATE) for p in planes]
+    return np.array([[c,s,x-(W-1)*c/2-(H-1)*s/2],[-s,c,y+(W-1)*s/2-(H-1)*c/2]],'f')
+
+
+def _warp(p,mat):
+    return cv2.warpAffine(p,mat,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,
+                          borderMode=cv2.BORDER_REPLICATE)
+
+
+def _sample(planes,x,y,span,angle):
+    mat = _window(x,y,span,angle)
+    g,d = [_warp(p,mat) for p in planes]
+    return _contrast(g,d)
+
+
+def _contrast(g,d):
     hp = cv2.subtract(g,cv2.GaussianBlur(g,(11,11),2.2),dtype=cv2.CV_32F)
     # Local contrast normalization, independent of the sensor's exposure settings.
     gain = 1./max(3.,cv2.meanStdDev(hp)[1][0,0])
@@ -83,6 +95,16 @@ def _sample(planes,x,y,span,angle):
 
 def extract(planes,x,y,span,angle=0):
     hp,d,gain = _sample(planes,x,y,span,angle)
+    return np.stack((hp*gain,d.astype('f')*gain*.55)).clip(-5,5)
+
+
+def detail_patch(image,change,scale,x,y,span):
+    """Native intensity and lower-resolution motion at identical sensor coordinates."""
+    g = _warp(image,_window(x,y,span,0))
+    if g.ndim==3:
+        g = cv2.cvtColor(g,cv2.COLOR_BGR2GRAY)
+    d = _warp(change,_window((x+.5)*scale-.5,(y+.5)*scale-.5,span*scale,0))
+    hp,d,gain = _contrast(g,d)
     return np.stack((hp*gain,d.astype('f')*gain*.55)).clip(-5,5)
 
 

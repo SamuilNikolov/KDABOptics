@@ -14,7 +14,7 @@ import numpy as np
 
 from optics import lens_from_record
 from .compare import Compare, Reports
-from .infer import DetailDetector, Tracker, Network
+from .infer import DetailDetector, Tracker, Network, refine_anchors
 from .images import SWEEPS
 from .geometry import describe
 from .recordings import Recording, read
@@ -30,10 +30,15 @@ class Analyzer:
                  segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
                  recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
                  startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False,
-                 motion_scale=None,half_detail=False):
+                 motion_scale=None,half_detail=False,anchor_mode=None):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
+        if anchor_mode is not None and (anchor_mode not in ('control','native') or self.ring or
+                not normalize or sweep!='rank' or next(iter(lenses.values())).w<=1280):
+            raise ValueError('anchor refinement requires normalized rank detection on a larger detail image')
+        self.anchor_mode = anchor_mode
+        self.refined_anchors = 0
         if half_detail and (self.ring or normalize or reference_sweep or
                             next(iter(lenses.values())).w!=3840 or next(iter(lenses.values())).h!=2160):
             raise ValueError('half detail needs one native 3840 x 2160 camera without other resampling')
@@ -104,6 +109,8 @@ class Analyzer:
         tracks = self.tracker.step(t,boxes)
         if self.recheck:
             tracks.extend(recover(self.search,self.tracker,boxes,t))
+        if self.anchor_mode:
+            self.refined_anchors += refine_anchors(self.search,next(iter(images.values())),tracks,self.anchor_mode)
         if self.sustain:
             self.sustain.prune(t)
         obs = [describe(tr,self.lens,self.runway,shape_only=self.shape is not None,gate_scale=self.gate_scale,

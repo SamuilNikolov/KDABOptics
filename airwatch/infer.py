@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
-from .images import Sweep, SCALES, extract, fill_batch
+from .images import Sweep, SCALES, extract, fill_batch, detail_patch
 from .recordings import WORK, MODELS
 
 DEFAULT = Path(__file__).with_name('detail.onnx')
@@ -104,6 +104,35 @@ def fuse(boxes):
     def avg(attr):
         return np.dot(w, [getattr(b,attr) for b in boxes])
     return Box(*map(avg,('center','anchor','width','height','prob','orientation')))
+
+
+def refine_anchors(search,image,tracks,mode):
+    """One extra eight-window batch. Keep centers, widths and type features frozen."""
+    boxes = [tr.history[-1][1] for tr in tracks[:4]]
+    if not boxes:
+        return 0
+    params = [(*b.center,b.width*s) for b in boxes for s in (.90,1.12)]
+    if mode=='control':
+        scale = search.scale
+        params_in = [((x+.5)*scale-.5,(y+.5)*scale-.5,w*scale) for x,y,w in params]
+        patches = [extract(search.planes,*p) for p in params_in]
+    elif mode=='native':
+        patches = [detail_patch(image,search.planes[1],search.scale,*p) for p in params]
+    else:
+        raise ValueError('unknown anchor mode')
+    rows = search.net(patches)
+    changed = 0
+    for i,box in enumerate(boxes):
+        pair = slice(2*i,2*i+2)
+        votes = list(decode(params[pair],rows[pair]))
+        if len(votes)!=2 or not all(b.prob.sum()>.65 and b.distance(box)<.18 and
+                                    np.linalg.norm(b.anchor-box.anchor)<.15*box.width for b in votes):
+            continue
+        if np.linalg.norm(votes[0].anchor-votes[1].anchor)>.08*box.width:
+            continue
+        box.anchor = (votes[0].anchor+votes[1].anchor)*.5
+        changed += 1
+    return changed
 
 
 class DetailDetector:

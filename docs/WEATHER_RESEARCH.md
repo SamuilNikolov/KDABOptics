@@ -816,6 +816,14 @@ The [four searches](metrics/uhd_scales_811.csv) all used the same 540 stored UHD
 
 On this departure, [normalizing the detector input](metrics/uhd_scale_pairs_811.csv) gained 261 correct answers and lost 16 compared with native. Half improved median absolute range error from 4.15% to 2.19% on the [111 common metric estimates](metrics/uhd_scale_pose_811.csv). The one recorded departure cannot establish performance on landings, other colors or other aircraft. All modes used the same 10 fps recording with a 30 Hz scene clock. Even a fast offline replay cannot establish real-time capture.
 
+#### Native crops for bearing estimation
+
+Run `python -m airwatch.uhd_replay UHDAnchor811 UHDScale811 --anchors` after the four-scale replay. The experiment verifies the sensor and model hashes and reproduces the saved normalized decisions and errors. It uses one OpenCV decoder thread and the same CPU detector. It rejects differences in primary localization availability, type selection, confidence or counts of additional tracks across the three arms.
+
+The baseline searches a 1280-wide image. The control makes two additional detector measurements from that same image per active track. The detail arm takes the same two windows from the original UHD pixels, converts the small samples to luminance and reuses the normalized motion residual with pixel-center alignment. No additional history of UHD frames is needed. Each arm processes up to four tracks in one extra detector batch per exposure. Both votes must support the tracked box and agree on its anchor. A rejected update leaves the original anchor in place.
+
+Only the anchor used to calculate a bearing can change. Center, scale, assignment and silhouette evidence stay fixed. This isolates the effect of native sampling from repeating a measurement. The count of accepted refinements includes secondary tracks. Report p95 over all matching localized frames separately from the smaller four-scale intersection. Compute times exclude decode, capture and transport.
+
 #### Timing without video encoding
 
 Use `python -m airwatch.transport_probe Transport811 --capture` to repeat the DA42 maneuver at all three sizes with a 30 Hz wall cap. Add `--edge 3840` for a single UHD check. This requires the matched Full HD control. These local trials still read and convert every delivered frame. They skip video composition and encoding. Only stills, metadata and timestamps are saved. No recognition runs on this stream.

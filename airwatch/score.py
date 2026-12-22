@@ -28,7 +28,8 @@ def runway_view(lens):
 def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette',normalize=False,
            segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,exposures=None,pair=None,
            recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
-           startup_margin=False,retain=False,sustain=False,motion_scale=None,half_detail=False,single_decoder=False):
+           startup_margin=False,retain=False,sustain=False,motion_scale=None,half_detail=False,single_decoder=False,
+           anchor_mode=None):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
@@ -38,7 +39,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
     engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s,
                       pair=pair,recheck=recheck,confirmations=confirmations,clutter_check=clutter_check,
                       reference_gates=reference_gates,reference_sweep=reference_sweep,startup_margin=startup_margin,
-                      retain=retain,sustain=sustain,motion_scale=motion_scale,half_detail=half_detail)
+                      retain=retain,sustain=sustain,motion_scale=motion_scale,half_detail=half_detail,
+                      anchor_mode=anchor_mode)
     times = []
     rows = []
     tracks = set()
@@ -145,6 +147,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
     print(kind,len(rows),report['found'],report['identified'],report['correct'],'other',report['other_tracks'],
           'tracks',len(tracks),'angle',report['angle50'],'range %',report['range_pct50'],
           'alt',report['height50'],'speed',report['speed50'],'ms',report['ms50'],flush=True)
+    if anchor_mode:
+        report['refined_anchors'] = engine.refined_anchors
     return report,rows
 
 
