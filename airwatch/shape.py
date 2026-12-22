@@ -173,6 +173,23 @@ def blend(a,b,w):
     return a*(1-w)+b*w
 
 
+def native_gray(image,center,width,mode):
+    """Sample only the localized sensor window, keeping the same field as patch()."""
+    if mode=='point':
+        roi = patch(image,*center,width)
+    elif mode=='grid':
+        # Four samples within each output pixel, centered on its original coordinate.
+        step = width/128
+        x,y = center
+        matrix = np.array([[step,0,x-95.5*step],[0,step,y-55.5*step]],'f')
+        roi = cv2.warpAffine(image,matrix,(192,112),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,
+                             borderMode=cv2.BORDER_REPLICATE)
+        roi = cv2.resize(roi,(96,56),interpolation=cv2.INTER_AREA)
+    else:
+        raise ValueError('expected point or grid sensor sampling')
+    return cv2.cvtColor(roi,cv2.COLOR_BGR2GRAY) if roi.ndim==3 else roi
+
+
 class PairedShape(OutlineHistory):
     """Equal voting from two independently estimated silhouettes on one crop."""
     outline = True
@@ -184,9 +201,13 @@ class PairedShape(OutlineHistory):
         self.primary = primary
         self.secondary = Shape(mask,head,'native')
 
-    def step(self,planes,t,tr,scale=1.):
+    def step(self,planes,t,tr,scale=1.,*,sensor=None,sampling=None):
         box = tr.history[-1][1]
         center = (box.center+.5)*scale-.5
-        g,d = (patch(p,*center,box.width*scale) for p in planes)
+        if (sensor is None)!=(sampling is None):
+            raise ValueError('sensor image and sampling mode must be supplied together')
+        g = (patch(planes[0],*center,box.width*scale) if sensor is None else
+             native_gray(sensor,box.center,box.width,sampling))
+        d = patch(planes[1],*center,box.width*scale)
         p = blend(self.primary.predict(g,d)[1],self.secondary.predict(g,d)[1],.5)
         return self.accumulate(tr.ident,t,[] if p is None else [p])

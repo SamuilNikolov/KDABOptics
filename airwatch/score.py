@@ -29,7 +29,7 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
            segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,exposures=None,pair=None,
            recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
            startup_margin=False,retain=False,sustain=False,motion_scale=None,half_detail=False,single_decoder=False,
-           anchor_mode=None):
+           anchor_mode=None,outline_sampling=None):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
@@ -40,7 +40,7 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
                       pair=pair,recheck=recheck,confirmations=confirmations,clutter_check=clutter_check,
                       reference_gates=reference_gates,reference_sweep=reference_sweep,startup_margin=startup_margin,
                       retain=retain,sustain=sustain,motion_scale=motion_scale,half_detail=half_detail,
-                      anchor_mode=anchor_mode)
+                      anchor_mode=anchor_mode,outline_sampling=outline_sampling)
     times = []
     rows = []
     tracks = set()

@@ -30,7 +30,7 @@ class Analyzer:
                  segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
                  recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
                  startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False,
-                 motion_scale=None,half_detail=False,anchor_mode=None):
+                 motion_scale=None,half_detail=False,anchor_mode=None,outline_sampling=None):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
@@ -39,6 +39,10 @@ class Analyzer:
             raise ValueError('anchor refinement requires normalized rank detection on a larger detail image')
         self.anchor_mode = anchor_mode
         self.refined_anchors = 0
+        if outline_sampling is not None and (outline_sampling not in ('point','grid') or self.ring or
+                not pair or not normalize or sweep!='rank' or next(iter(lenses.values())).w<=1280):
+            raise ValueError('sensor outline sampling needs a normalized rank search and paired silhouettes')
+        self.outline_sampling = outline_sampling
         if half_detail and (self.ring or normalize or reference_sweep or
                             next(iter(lenses.values())).w!=3840 or next(iter(lenses.values())).h!=2160):
             raise ValueError('half detail needs one native 3840 x 2160 camera without other resampling')
@@ -105,19 +109,21 @@ class Analyzer:
                 raise ValueError('aperture and calibration disagree')
         if self.ring:
             return self.search.step(images,t)
-        boxes = self.search.detect(next(iter(images.values())),t)
+        image = next(iter(images.values()))
+        boxes = self.search.detect(image,t)
         tracks = self.tracker.step(t,boxes)
         if self.recheck:
             tracks.extend(recover(self.search,self.tracker,boxes,t))
         if self.anchor_mode:
-            self.refined_anchors += refine_anchors(self.search,next(iter(images.values())),tracks,self.anchor_mode)
+            self.refined_anchors += refine_anchors(self.search,image,tracks,self.anchor_mode)
         if self.sustain:
             self.sustain.prune(t)
+        sampling = dict(sensor=image,sampling=self.outline_sampling) if self.outline_sampling else {}
         obs = [describe(tr,self.lens,self.runway,shape_only=self.shape is not None,gate_scale=self.gate_scale,
                         retain=self.retention.eligible(tr.ident,t) if self.retention else None,
                         sustain=self.sustain.eligible(tr.ident,t,isinstance(tr.history[-1][1],Rechecked))
                         if self.sustain else None,
-                        shape_result=self.shape.step(self.search.planes,t,tr,self.search.scale)
+                        shape_result=self.shape.step(self.search.planes,t,tr,self.search.scale,**sampling)
                         if self.shape else None)
                for tr in tracks]
         if self.recheck:

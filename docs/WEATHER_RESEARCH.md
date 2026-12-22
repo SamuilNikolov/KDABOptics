@@ -824,6 +824,12 @@ The baseline searches a 1280-wide image. The control makes two additional detect
 
 Only the anchor used to calculate a bearing can change. Center, scale, assignment and silhouette evidence stay fixed. This isolates the effect of native sampling from repeating a measurement. The count of accepted refinements includes secondary tracks. Report p95 over all matching localized frames separately from the smaller four-scale intersection. Compute times exclude decode, capture and transport.
 
+#### Native crops for silhouette classification
+
+Run `python -m airwatch.uhd_replay UHDOutline811 UHDScale811 --outlines` to isolate how the luminance image reaches the two silhouette networks. This is a separate experiment from anchor refinement. The 1280-wide search, temporal residual, bounding boxes and anchor estimates remain fixed. The evaluator checks the baseline against the verified scale replay and rejects any change in detection availability, angular error, anchor error, recovery status or number of extra tracks.
+
+The control uses the 1280-wide luminance image for each 96 × 56 window. The point variant samples that window directly from the UHD color image, then converts it to grayscale. The grid variant averages four evenly spaced samples per output pixel before conversion. All three use the same extent centered on the same aircraft detection. The type heads continue to see binary silhouettes only. Read `normalize_pairs.csv` for gains, losses and type changes at identical frame indices. Counts are correlated within the same simulated pass.
+
 #### Timing without video encoding
 
 Use `python -m airwatch.transport_probe Transport811 --capture` to repeat the DA42 maneuver at all three sizes with a 30 Hz wall cap. Add `--edge 3840` for a single UHD check. This requires the matched Full HD control. These local trials still read and convert every delivered frame. They skip video composition and encoding. Only stills, metadata and timestamps are saved. No recognition runs on this stream.

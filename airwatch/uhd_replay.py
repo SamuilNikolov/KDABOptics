@@ -21,6 +21,9 @@ MODES = {'native':{},'half':{'half_detail':True},'normalize':{'normalize':True},
 ANCHORS = {'normalize':{'normalize':True},
            'control':{'normalize':True,'anchor_mode':'control'},
            'detail':{'normalize':True,'anchor_mode':'native'}}
+OUTLINES = {'normalize':{'normalize':True},
+            'point':{'normalize':True,'outline_sampling':'point'},
+            'grid':{'normalize':True,'outline_sampling':'grid'}}
 
 
 def summarize(series,reports,modes=MODES):
@@ -36,6 +39,10 @@ def summarize(series,reports,modes=MODES):
             if any(a.get(k)!=b.get(k) for a,b in zip(base,group,strict=True) for k in keys):
                 raise ValueError('anchor refinement changed selection or type')
             angles.update(refined_all_tracks=score.get('refined_anchors',0))
+        if modes==OUTLINES:
+            keys = ('found','angle','anchor_px','rechecked','other_tracks')
+            if any(a.get(k)!=b.get(k) for a,b in zip(base,group,strict=True) for k in keys):
+                raise ValueError('outline sampling changed detection or bearing')
         if (score['timed_frames']!=len(group) or angles['found']!=score['found']
                 or counts['other_correct']!=score['visual_correct']):
             raise ValueError('replay summary and frame decisions disagree')
@@ -48,11 +55,13 @@ def summarize(series,reports,modes=MODES):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('name')
-    p.add_argument('source',help='three-size scores, or the verified scale replay for --anchors')
+    p.add_argument('source',help='three-size scores, or a verified scale replay for crop comparisons')
     p.add_argument('--first',type=int,default=2)
     p.add_argument('--cap',type=int,choices=(10,15,30),default=10)
     p.add_argument('--actor',choices=[a for a,_ in CASES],default='DA42')
-    p.add_argument('--anchors',action='store_true',help='compare native anchor crops to a verified scale replay')
+    study = p.add_mutually_exclusive_group()
+    study.add_argument('--anchors',action='store_true',help='compare native anchor crops to a verified scale replay')
+    study.add_argument('--outlines',action='store_true',help='compare native silhouette crops at fixed detections')
     args = p.parse_args()
     if not args.name.isidentifier() or not args.source.isidentifier() or (ROOT/args.name).exists():
         p.error('use local experiment names and a new output directory')
@@ -62,8 +71,8 @@ def main():
     files = input_hashes(rec.path)
     weights = control_weights()
     hashes = {w.relative_to(ROOT).as_posix():sha256(w.read_bytes()).hexdigest() for w in weights}
-    modes = ANCHORS if args.anchors else MODES
-    if args.anchors:
+    modes = ANCHORS if args.anchors else OUTLINES if args.outlines else MODES
+    if modes!=MODES:
         settings = read(source/'settings.json')
         if (settings['modes']!=MODES or settings['inputs']!=files or settings['weights']!=hashes or
                 any(settings[k]!=vars(args)[k] for k in ('first','actor','cap'))):
@@ -96,7 +105,7 @@ def main():
     out = ROOT/args.name
     out.mkdir(exist_ok=False)
     table(out/'summary.csv',summary)
-    table(out/('normalize_pairs.csv' if args.anchors else 'native_pairs.csv'),paired)
+    table(out/('native_pairs.csv' if modes==MODES else 'normalize_pairs.csv'),paired)
     table(out/'pose.csv',poses)
     table(out/'decisions.csv',frames)
     (out/'settings.json').write_text(json.dumps(dict(vars(args),inputs=files,weights=hashes,
