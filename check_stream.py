@@ -4,7 +4,7 @@ import json,struct,time,unittest
 from types import SimpleNamespace
 from unittest.mock import patch
 import numpy as np
-from stream import Frame,Subscriber,MAGIC,HEADER,OFFSET,layout
+from stream import Frame,Subscriber,MAGIC,SINGLE_MAGIC,HEADER,OFFSET,layout
 from live_vision import Vision
 from monitor import Monitor
 from sitegeo import origin
@@ -48,6 +48,31 @@ class LocalReadback(unittest.TestCase):
         self.assertEqual(layout(header(1920),8888)[:2],(5760,3840))
         for e in [1537,1919,1921,3840]:
             with self.assertRaises(ValueError):layout(header(e),8888)
+    def test_single_layout(self):
+        def header(w,h,magic=SINGLE_MAGIC):
+            return struct.pack('<8s6I',magic,w,h,OFFSET+4*w*h,OFFSET,8888,1)
+        self.assertEqual(layout(header(3840,3840),8888),(3840,3840,OFFSET+58982400))
+        for bad in (header(3840,3840,MAGIC),header(1920,1920),header(3840,2160),
+                    header(11520,7680),header(5760,3840),header(0,0)):
+            with self.assertRaises(ValueError):layout(bad,8888)
+    def test_single_eye_reader(self):
+        # Exercise real copying on a small stand-in after testing full-size headers above.
+        self.reader.width=self.reader.height=self.reader.edge=256
+        self.reader.single_eye=True
+        slot=self.put(1)
+        with self.assertRaisesRegex(ValueError,'camera zero'):
+            self.reader.read(0)
+        self.assertEqual(self.reader.last,0)
+        for i in (1,2):
+            slot=self.put(i)
+            meta=test_frame(i).meta
+            meta.update(active_sensors=1,cameras=dict(cam0=meta['cameras']['cam0']))
+            m=json.dumps(meta).encode()
+            struct.pack_into('<I',self.buf,slot+8,len(m))
+            ct.memmove(ct.addressof(self.buf)+slot+64,m,len(m))
+            frame=self.reader.read(0,first_eye_only=i==2)
+            self.assertEqual(frame.bgr.shape,(256,256,3))
+            self.assertTrue(np.all(frame.bgr==i))
     def test_first_eye_copy(self):
         slot=self.put(1)
         data=np.frombuffer(self.buf,np.uint8,count=768*512*4,offset=slot+OFFSET).reshape(512,768,4)

@@ -723,6 +723,12 @@ python -m airwatch.source_delta SourceDelta811 CaptureControl811 CaptureSource81
 
 The second command pairs equal sensor sizes, actors, take numbers and times. It checks model hashes, the video and metadata hashes recorded at scoring, sensor response, camera calibration, recorded sampling width and timing. Each trial has a separate output directory. Only offline scoring reads the reference poses.
 
+#### UHD capture preparation
+
+Run `python -m airwatch.uhd_trial --first 2 --repeat` to print the four proposed pairings without starting Unreal. This requires a renderer supporting `-OpticsSingleUHD` for actual capture. The reader accepts a separate `KDABFR02` header only for a single 3840 × 3840 camera-zero buffer. Its centered 16∶9 aperture is 3840 × 2160. The two shared pixel slots together use 112.5 MiB. Existing `KDABFR01` streams keep the six-cell layout, and the reader rejects a UHD six-cell atlas.
+
+The experiment requires a completed Full HD control with cube width 1120. The expected UHD aircraft source width is 4480. Each trial checks projection, sensor response, matched scene times and the absence of lost exposures. The 30 fps wall cap is the first choice. Separate 15 and 10 fps capture limits are available to study matched imagery if the pipeline cannot hold 30 fps. The simulator still advances by one thirtieth of a second per frame. A slowed capture played back at 30 fps cannot establish real-time performance.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

@@ -28,6 +28,8 @@ def flags(a):
                   SteadySite=a.steady_site,Terminal=a.terminal,Solar=getattr(a,'solar',False),
                   IntegratedSun=getattr(a,'integrated_sun',False),FanFinish=getattr(a,'fan_finish',False))
     paint=getattr(a,'diamond_paint',None)
+    if getattr(a,'edge',None)==3840:
+        switches['SingleUHD']=True
     if getattr(a,'diamond_step',False):
         switches['MatchNoise']=True
         switches['StepHz=30']=True
@@ -284,9 +286,11 @@ def parse_trial(args=None):
         if a.offline or a.program not in ('latency','rigbench') or not 12<=hz<=60 or not 1<=ms<=180:
             raise ValueError('preview timing requires hybrid latency or rigbench, 12–60 Hz and 1–180 ms')
     arc=a.program in ('departure','landing')
+    # UHD may be captured slower than wall time while retaining the same 30 Hz scene clock.
+    caps=(10,15,30) if a.edge==3840 else (30,)
     if a.diamond_step and not (a.offline and arc and a.active==1 and a.runway_actor in ('DA42','DA62')
-                               and a.film_eye==0 and a.ordered and a.cap==30):
-        raise ValueError('stepped capture requires an ordered local single-eye Diamond pass capped at 30 Hz')
+                               and a.film_eye==0 and a.ordered and a.cap in caps):
+        raise ValueError('stepped capture requires an ordered local single-eye Diamond pass with a supported cap')
     if a.diamond_paint and not (a.offline and arc):
         raise ValueError('Diamond material controls require a local runway capture')
     if arc and (a.duration!=18 or a.active not in (1,2) or not a.detail or a.edge%32):
@@ -354,7 +358,11 @@ def parse_trial(args=None):
     if not -2<=a.compensation<=2 or (a.fill is not None and not 0<=a.fill<=3):
         raise ValueError('exposure compensation outside ±2 or sky factor outside 0 to 3')
     if not a.offline and a.city_error<16:raise ValueError('Limit city detail to the verified streaming budget')
-    if not 256<=a.edge<=1536 and not (a.edge==1920 and a.active==1 and a.compact and a.film_eye==0 and a.detail):
+    if a.edge==3840:
+        if not (a.diamond_step and a.compact and a.dense and a.fleet_aa and a.cube==1120
+                and (a.plates or a.active)==1 and a.temporal==1 and a.parallel_film and a.prime):
+            raise ValueError('UHD requires one compact stepped Diamond view, cube 1120, dense fleet AA and primed parallel film')
+    elif not 256<=a.edge<=1536 and not (a.edge==1920 and a.active==1 and a.compact and a.film_eye==0 and a.detail):
         raise ValueError('Full HD requires one compact detail view and film eye 0')
     assert 256<=a.cube<=1536 and 1<=a.grid<=4 and 1<=a.hz<=90 and 1<=a.cap<=120
     return a

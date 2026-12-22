@@ -50,8 +50,9 @@ def conditions(metadata):
 
 def verify_source(info,cube):
     lens = info['lenses']['cam0']
+    multiple = 4 if info.get('edge')==3840 else 2
     if (info['cube']!=cube or info['fleet_cube']!=cube or lens['direct'] is not True
-            or lens['cached_detail'] is not True or lens['moving_samples_across']!=2*cube):
+            or lens['cached_detail'] is not True or lens['moving_samples_across']!=multiple*cube):
         raise ValueError('unexpected detail capture source')
 
 

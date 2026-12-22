@@ -63,7 +63,7 @@ def check_frame(a,f,configs):
     assert f.meta.get('active_sensors',6)==a.active and len(f.meta['cameras'])==a.active
     for i,p in enumerate(configs):
         c=f.meta['cameras'][f'cam{i}']
-        if getattr(a,'fleet_aa',False) and c.get('moving_samples_across')!=a.cube*2:
+        if getattr(a,'fleet_aa',False) and c.get('moving_samples_across')!=a.cube*(4 if a.edge==3840 else 2):
             raise ValueError('high resolution aircraft buffer unavailable')
         verify_lens(c,p,a.edge)
         img=get_eye(f,i)
@@ -73,6 +73,10 @@ def check_frame(a,f,configs):
             cells=[img[y:y+6,x:x+6] for y in [1,len(img)-7] for x in [1,a.edge-7]]
             if min(j.mean() for j in cells)<.2:raise ValueError(('black corner',i))
         elif p['fit']==0:assert img[0,0].max()<=1
+    if a.edge==3840:
+        if a.active!=1 or f.bgr.shape!=(3840,3840,3):
+            raise ValueError('expected one square UHD buffer')
+        return
     for i in range(a.active,6):
         y,x=divmod(i,3);e=a.edge
         assert f.bgr[y*e:(y+1)*e,x*e:(x+1)*e].max()==0

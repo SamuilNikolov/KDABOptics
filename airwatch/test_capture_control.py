@@ -10,10 +10,52 @@ import numpy as np
 
 from .capture_control import schedule,conditions,timing,compare,paired_pose,verify_source,input_hashes,score
 from .source_delta import decision,contrast,load
+from .uhd_trial import plan
 from .detail_budget import budget
 
 
 class CaptureControlTests(unittest.TestCase):
+    def test_bounded_single_uhd_plan(self):
+        from overnight import flags,parse_trial
+        tags = set()
+        for cap in (10,15,30):
+            trials = list(plan(2,cap,True))
+            self.assertEqual(len(trials),4)
+            for actor,phase,take,base,args in trials:
+                ctrl,uhd = parse_trial(base),parse_trial(args)
+                self.assertEqual(uhd.edge,3840)
+                self.assertEqual(uhd.cube,1120)
+                self.assertEqual(uhd.cap,cap)
+                self.assertEqual(uhd.active,1)
+                self.assertEqual(set(flags(uhd))-set(flags(ctrl)),{'-OpticsSingleUHD'})
+                self.assertIn('-OpticsStepHz=30',flags(uhd))
+                tags.add(args[0])
+        self.assertEqual(len(tags),12)
+        self.assertEqual(len(list(plan(2,30))),2)
+        for flag in ('--diamond-step','--compact','--dense','--fleet-aa','--ordered',
+                     '--parallel-film','--prime','--offline','--detail'):
+            with self.assertRaises(ValueError,msg=flag):
+                parse_trial([s for s in args if s!=flag])
+        for flag,val in (('--active','2'),('--cube','1024'),('--cap','25'),('--edge','3839')):
+            bad = args.copy()
+            bad[bad.index(flag)+1] = val
+            with self.assertRaises(ValueError,msg=flag):
+                parse_trial(bad)
+        with self.assertRaises(ValueError):
+            parse_trial(args+['--plates','2'])
+        bad = base.copy()
+        bad[bad.index('--cap')+1] = '10'
+        with self.assertRaises(ValueError):
+            parse_trial(bad)
+
+    def test_uhd_requires_native_source(self):
+        lens = dict(direct=True,cached_detail=True,moving_samples_across=4480)
+        info = dict(edge=3840,cube=1120,fleet_cube=1120,lenses=dict(cam0=lens))
+        verify_source(info,1120)
+        lens['moving_samples_across'] = 2240
+        with self.assertRaises(ValueError):
+            verify_source(info,1120)
+
     def test_control_roundtrip(self):
         def capture(args,edge):
             actor = args[args.index('--runway-actor')+1]

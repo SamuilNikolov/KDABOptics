@@ -13,6 +13,7 @@ import cv2
 HEADER=128
 OFFSET=16384
 MAGIC=b'KDABFR01'
+SINGLE_MAGIC=b'KDABFR02'
 @dataclass
 class Frame:
     serial:int
@@ -25,8 +26,10 @@ class Frame:
 
 def layout(data,pid):
     magic,w,h,stride,offset,owner,live=struct.unpack_from('<8s6I',data)
-    if magic!=MAGIC or owner!=pid or not live:raise ValueError('not an active optics producer')
-    if w%3 or 2*w!=3*h or not (256<=w//3<=1536 or w//3==1920):raise ValueError('invalid image dimensions')
+    if magic not in (MAGIC,SINGLE_MAGIC) or owner!=pid or not live:raise ValueError('not an active optics producer')
+    if magic==SINGLE_MAGIC:
+        if (w,h)!=(3840,3840):raise ValueError('invalid single-eye layout')
+    elif w%3 or 2*w!=3*h or not (256<=w//3<=1536 or w//3==1920):raise ValueError('invalid image dimensions')
     if offset!=OFFSET or stride!=((offset+w*h*4+63)//64)*64:raise ValueError('invalid slot boundaries')
     return w,h,stride
 
@@ -73,6 +76,8 @@ class Subscriber:
         self.mapping=MappedView(pid)
         self.buf=(ct.c_ubyte*self.mapping.size).from_address(self.mapping.ptr)
         self.width,self.height,self.stride=layout(self.buf,pid)
+        self.single_eye=self.width==self.height
+        self.edge=self.width if self.single_eye else self.width//3
         self.latest=latest
         self.last=self.retries=self.skipped=0
         self.previous_clock=-1.
@@ -102,16 +107,17 @@ class Subscriber:
         if m<=0 or m>OFFSET-64:raise ValueError('invalid metadata length')
         data=ct.string_at(self.mapping.ptr+slot+64,m)
         bgra=np.frombuffer(self.buf,np.uint8,count=self.width*self.height*4,offset=slot+OFFSET).reshape(self.height,self.width,4)
-        if first_eye_only:
-            edge=self.width//3
-            bgra=bgra[:edge,:edge]
+        if first_eye_only and not self.single_eye:
+            bgra=bgra[:self.edge,:self.edge]
         bgr=cv2.cvtColor(bgra,cv2.COLOR_BGRA2BGR)
         if struct.unpack_from('<Q',self.buf,slot)[0]!=seq:
             self.retries+=1
             return None
         meta=json.loads(data)
-        if frame!=meta['frame'] or meta['edge']*3!=self.width or frame<=self.previous_frame:
+        if frame!=meta['frame'] or meta['edge']!=self.edge or frame<=self.previous_frame:
             raise ValueError('frame identity mismatch')
+        if self.single_eye and (meta.get('active_sensors')!=1 or set(meta.get('cameras',{}))!={'cam0'}):
+            raise ValueError('single-eye stream requires exactly camera zero')
         now=time.perf_counter()
         if not self.previous_clock<stamp<=pub<=now+.001:raise ValueError('inconsistent producer clock')
         gap=n-self.last-1
@@ -121,7 +127,7 @@ class Subscriber:
         self.previous_frame=frame
         return Frame(n,gap,stamp,pub,now,meta,bgr)
     def read(self,timeout=1.,*,first_eye_only=False):
-        """Copy the full atlas or just its top-left square, retaining the sequence guard."""
+        """Copy the atlas or first eye. A single-eye producer always returns one square."""
         if not 0<=timeout<=120:raise ValueError('timeout must be in [0,120]')
         deadline=time.monotonic()+timeout
         while True:
