@@ -160,7 +160,7 @@ class DetailDetector:
         self.planes = self.sweep.raw if self.sweep.raw is not None else search
         if search is None:
             return []
-        planes = self.planes if self.sweep.mode=='rank' else search
+        planes = self.planes if self.sweep.mode in ('rank','slow') else search
         responsive = self.sweep.mode!='basic'
         scales = (45,64,96,144,216,324) if responsive else SCALES
         if self.reference_sweep and image.shape[1]!=1280:

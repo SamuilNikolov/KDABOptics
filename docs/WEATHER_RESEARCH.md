@@ -972,6 +972,22 @@ The [full counts](metrics/fleet_summary_811.csv) expose a major coverage gap. On
 
 Among 1,346 unexplained observations there was [one accepted label](metrics/fleet_review_811.csv). On frame 304 of the blue DA62 departure the DA62 track center was 0.275 reference widths from the projected center, outside the 0.25 matching threshold. The track had matched on frame 303. The label remains unexplained in this count. The 32 partial-view observations received no labels. Visual and final labels agreed on all 12,716 observations.
 
+#### Slow motion in the background
+
+Visual inspection of the stock clips showed two different failure cases. The DA42 behind the departing DA62 moved behind a building near the end of the shot. Other misses included clearly visible aircraft such as the C172P behind the departing DA42. The secondary targets in these four examples moved roughly 0.26–0.49 pixels per frame at 30 Hz.
+
+Run `python -m airwatch.peak_review PeakReview811` on the four stock Full HD recordings. The [proposal study](metrics/peak_review_811.csv) samples frame 36 and every tenth frame thereafter. It checks for a motion peak within one quarter of an aircraft width and independently checks for a first-pass detector box within that distance with foreground probability above 0.65. All model inputs are computed before projecting references. The probe stops before clustering, subsequent detection, tracking or classification.
+
+| Motion history at 30 Hz | Primary boxes / 204 | Secondary peaks / 128 | Secondary boxes / 128 |
+|---|---:|---:|---:|
+| 6 and 17 frames throughout | 200 | 113 | 26 |
+| 18 and 36 frames for peak selection only | 200 | 114 | 24 |
+| 18 and 36 frames for peaks and detector inputs | 200 | 114 | 69 |
+
+Longer motion history changed the detector response much more than the number of nearby peaks. The secondary C172P behind the departing DA42 accounts for 29 of the 43 additional hits. The secondary DA62 behind the landing DA42 still had only three hits in 23 sampled projections. These are repeated views from a small synthetic development set.
+
+The opt-in `--sweep slow` applies the longer residual to both detector stages and silhouette processing. It starts with ordinary rank sampling, then compares against frames nearest 0.6 and 1.2 seconds in the past when the bounded history spans 1.2 seconds. High input rates that cannot fit that interval in 48 frames retain short sampling. To test the full pipeline, repeat the native sustained-margin paint replay with this sweep, save all 20 clips together as `SlowHD811` and run `python -m airwatch.paint_fleet FleetSlow811 SlowHD811`. A strong first-pass box alone does not establish a correct label.
+
 #### Decoding a saved UHD recording
 
 Run `python -m airwatch.uhd_decode UHDDecode811` with a fresh output name. Before timing, the test checks all 540 native apertures against each other across decoder settings and verifies the normalized one-thread sequence against the earlier pixel study. All native hashes matched. To use the two-thread setting on the replay command above, add `--decoder-threads 2`. Saved recordings accept one through four threads. The default remains automatic.

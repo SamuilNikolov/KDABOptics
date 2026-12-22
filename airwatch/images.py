@@ -6,7 +6,7 @@ import numpy as np
 
 W, H = 96, 56
 SCALES = (64, 96, 144, 216, 324)
-SWEEPS = ('basic','persistent','sensitive','timed','split','rank')
+SWEEPS = ('basic','persistent','sensitive','timed','split','rank','slow')
 
 
 class Sweep:
@@ -26,20 +26,29 @@ class Sweep:
         q.append((t,gray))
         if t-q[0][0] < .18:
             return None
-        while len(q)>3 and t-q[1][0]>.56:
+        horizon = 1.2 if self.mode=='slow' else .56
+        while len(q)>3 and t-q[1][0]>horizon:
             q.popleft()
-        past = min(q,key=lambda entry:abs(t-entry[0]-.185))[1]
-        change = cv2.min(cv2.absdiff(gray,past),cv2.absdiff(gray,q[0][1]))
+        slow = self.mode=='slow' and t-q[0][0]>=1.2-1.e-7
+        near = .6 if slow else .185
+        past = min(q,key=lambda entry:abs(t-entry[0]-near))[1]
+        old = q[0][1]
+        if slow:
+            old = min(q,key=lambda entry:abs(t-entry[0]-1.2))[1]
+        elif self.mode=='slow':
+            # During warmup, reproduce the ordinary short rank sweep.
+            old = next((g for stamp,g in reversed(q) if t-stamp>.56),old)
+        change = cv2.min(cv2.absdiff(gray,past),cv2.absdiff(gray,old))
         # Both learned stages were trained with the unfiltered residual. Preserve
         # that signal for outline extraction (split) or both networks (rank).
-        if self.mode in ('split','rank'):
+        if self.mode in ('split','rank','slow'):
             self.raw = gray,change
-        if self.mode in ('persistent','timed','split','rank') and len(q)>=5:
+        if self.mode in ('persistent','timed','split','rank','slow') and len(q)>=5:
             # Rain streaks rarely persist at the same pixel on adjacent frames.
             # Retain attenuated new details when a moving edge crosses between frames.
             support_frame = (min(q,key=lambda entry:abs(t-entry[0]-.1))[1]
                              if self.mode!='persistent' else q[-2][1])
-            prev = cv2.absdiff(support_frame,q[0][1])
+            prev = cv2.absdiff(support_frame,old)
             support = cv2.dilate(prev,np.ones((3,5),'u1'))
             change = cv2.addWeighted(cv2.min(change,support),.78,change,.22,0)
         return gray,change
