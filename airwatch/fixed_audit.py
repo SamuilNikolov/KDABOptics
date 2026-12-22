@@ -40,13 +40,13 @@ def recordings(folder):
         raise ValueError('inconsistent observation set')
 
 
-def score_clip(key,group):
+def score_clip(key,group,*,modes=MODES):
     actor,phase,coat = key
-    if set(group)!=set(MODES):
+    if not modes or len(set(modes))!=len(modes) or set(group)!=set(modes):
         raise ValueError('missing camera')
     errors,results = [],{}
     clock = None
-    for mode in MODES:
+    for mode in modes:
         (rec,target,gt),frames = group[mode]
         stamps = [(f['frame'],f['t']) for f in frames]
         if target!=actor or (clock is not None and clock!=stamps):
@@ -82,7 +82,8 @@ def absolute(samples):
                 missed=c['miss'],abstained=c['abstain'])
 
 
-def audit(clips):
+def audit(clips,*,modes=MODES):
+    """Use the first mode as the paired comparison baseline."""
     common = defaultdict(lambda:defaultdict(list))
     counts = defaultdict(Counter)
     samples,costs = defaultdict(list),defaultdict(list)
@@ -92,7 +93,7 @@ def audit(clips):
             raise ValueError('duplicate clip')
         seen.add(key)
         actor,phase,coat = key
-        result,bad = score_clip(key,group)
+        result,bad = score_clip(key,group,modes=modes)
         errors.extend(bad)
         scopes = [key,(actor,phase,'all'),('all','all',coat),('all','all','all')]
         for mode,(_,_,stats,ms) in result.items():
@@ -100,8 +101,8 @@ def audit(clips):
                 counts[scope,mode].update(stats)
                 costs[scope,mode].extend(ms)
         for j,role in enumerate(('target','secondary')):
-            selected = sorted(set.intersection(*(set(result[m][j]) for m in MODES)))
-            for mode in MODES:
+            selected = sorted(set.intersection(*(set(result[m][j]) for m in modes)))
+            for mode in modes:
                 entries = result[mode][j]
                 shared = [entries[k] for k in selected]
                 for scope in scopes:
@@ -122,8 +123,8 @@ def audit(clips):
                              **{k:stats[k] for k in EXTRA}))
         processing.append(dict(**label,frames=stats['frames'],**timing(costs[scope,mode])))
     for ((actor,phase,coat),role),values in sorted(common.items()):
-        series = [values[m] for m in MODES]
-        for mode,data in zip(MODES,summary(series),strict=True):
+        series = [values[m] for m in modes]
+        for mode,data in zip(modes,summary(series),strict=True):
             diffs = [(a[0],b[0]) for a,b in zip(series[0],values[mode],strict=True)]
             paired.append(dict(actor=actor,phase=phase,coat=coat,role=role,mode=mode,**data,
                                gained=sum(a!='correct' and b=='correct' for a,b in diffs),
