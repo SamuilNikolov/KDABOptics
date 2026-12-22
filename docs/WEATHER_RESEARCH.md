@@ -84,6 +84,23 @@ The additional repeats changed the DA62 result. Across eight seeds Broad gained 
 
 Across the [32 runs](metrics/width_persistence_818.csv), 276 distinct exposures received at least one wrong call and 297 never received a type. All 32 misidentified the same 22 DA62 landing frames as DA42. In [the five additional repeats](metrics/width_cohorts_818.csv) Standard also made 77 errors in 110 opportunities there and withheld the other 33. These are repeated trainings on one test scene. Changing width alone did not fix the failure. [Per-run CPU timings](metrics/width_timing_818.csv) include large workload-dependent stalls and should not be used to rank model speed.
 
+#### Portable classifier timing
+
+Use `python -m airwatch.outline_bench OutlineCPU818 811 812 813 814 815 816 817 818 --export`. The benchmark interleaves OpenCV DNN and ONNX Runtime with one CPU thread, one outline at a time. Every model receives 24 warmups followed by the same 256 nonempty segmenter outputs sampled from the seed 811 training cache. The order rotates so each of the eight combinations occupies every slot equally often. This measures input scaling, the classifier and the probability calculation. It excludes segmentation, tracking, image decoding and rendering. These training inputs serve only for runtime and numerical checks.
+
+The [Windows measurements](metrics/outline_cpu_818.csv) below are medians of eight per-model 95th percentiles in microseconds. Each pair gives the initial run and a second run from the portable folder.
+
+| Recipe | Model bytes | OpenCV DNN, µs | ONNX Runtime CPU, µs |
+|---|---:|---:|---:|
+| Balanced | 133,308 | 50.55 / 46.88 | 45.91 / 39.65 |
+| Twin | 133,308 | 49.88 / 44.81 | 45.54 / 39.19 |
+| Wide | 303,220 | 82.28 / 78.57 | 51.16 / 45.49 |
+| Broad | 303,220 | 82.56 / 78.69 | 52.29 / 46.79 |
+
+Both engines chose the same leading class for all 8,192 model and input pairs in both runs. The maximum absolute difference in class probabilities was 0.000000835 or less. The speed difference for a single head was under 0.04 ms in these summaries. That small saving alone is not enough to predict an improvement in live camera throughput.
+
+To reproduce on Apple Silicon, copy the generated `portable` folder intact. From its parent directory use `python3 portable/outline_bench.py MacCPU --replay portable` in a native ARM64 environment with NumPy, OpenCV and ONNX Runtime installed. The replay checks the model and input files, compares predictions to the exported Windows OpenCV results and writes `MacCPU/run.json` and `MacCPU/scores.csv`. Check the machine architecture and compare both engines’ reference deltas and leader changes. The Windows runs used Python 3.13.0, NumPy 2.1.3, OpenCV 4.11.0 and ONNX Runtime 1.32.0. Apple hardware and Core ML remain unmeasured here.
+
 ## Fixed MicaPlex camera layouts
 
 The same command projects aircraft hull vertices at the 5,347 original times into proposed cameras. It first checks the original projected widths to 0.001 px. The [geometry table](metrics/fixed_views_817.csv) contains the fleet and Diamond subsets. The local output adds each aircraft separately. It compares three sensor widths, nine horizontal pinhole fields on 16∶9 sensors and a circular 180° equidistant fisheye on square sensors. Each mount is level, then tested independently at ±2° yaw, ±1° pitch and +5° roll. The 07R and 07L headings are 233.33° and 253.49° true. The middle view aims at 243.41°. The pair counts a complete outline once at the larger available image width.
