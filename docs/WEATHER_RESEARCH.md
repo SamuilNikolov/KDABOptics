@@ -2,6 +2,12 @@
 
 The [optical pipeline](RECOGNITION.md) uses the calibrated KDAB detail lens. Every experimental inference option works on recorded images without an aircraft report. The six fisheye search cameras have a different task. Speed here refers to a single detail aperture.
 
+## How much zoom the weather trials use
+
+The [development camera audit](metrics/wx_development_views.csv) covers 40 clips from Dry, Rain, Showers and Heavy. Within each aircraft and maneuver, all four captures had identical recorded camera position, axes, focal length and field of view. Each film contained 541 slots. The table counts distinct scene times separately for each recording. Compare the same timestamps when testing two methods on a film. Frame numbers alone can drift across conditions.
+
+The camera framing varies by pass. The DA42 and DA62 departures use 8° and 9.5° horizontal fields respectively. Their landings use 6° and 6.5°. Across all five aircraft the range is 4.5° to 9.5°. The recorded geometry passes the centered 1280 × 720 pinhole, orthonormal axis and focal length checks. These tests measure classification in preselected views. Differences in framing and apparent size can correlate with the target. Repeat with a fixed physical lens across aircraft to measure transfer to a stationary phone. Evaluate wide-view acquisition separately.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.
