@@ -6,6 +6,12 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 [Download the recordings](https://github.com/SamuilNikolov/KDABOptics/releases/tag/v1.0.0) · [Build and run](docs/SETUP.md) · [Camera controls](HYBRID.md) · [Weather](WEATHER.md) · [Live inputs](docs/RUNTIME.md) · [Benchmarks](docs/BENCHMARKS.md) · [Data sources](docs/SOURCES.md)
 
+## Optical recognition research
+
+[Run the visual tracker](docs/RECOGNITION.md) · [Experiments and limits](docs/AIRWATCH_RESULTS.md) · [Machine-readable scores](docs/metrics/airwatch)
+
+The optional Python tracker uses the calibrated rooftop footage to find motion, classify binary aircraft outlines and compare independently measured bearings with timestamped reports. The included models run locally. The research results cover simulated aircraft only.
+
 ## Watch without installing Unreal
 
 **Short downloads** · [Runway film, 12.7 MB](https://github.com/SamuilNikolov/KDABOptics/releases/download/v1.0.0/Rooftop.mp4) · [Lens grid, 2 MB](https://github.com/SamuilNikolov/KDABOptics/releases/download/v1.0.0/LensGrid.mp4) · [Scene comparison, 27.4 MB](https://github.com/SamuilNikolov/KDABOptics/releases/download/v1.0.0/RoofPair.mp4)

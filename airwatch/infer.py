@@ -1,0 +1,188 @@
+"""Visual-only detail inference. Nothing in this module reads replay or report data."""
+from dataclasses import dataclass
+from importlib.util import find_spec
+from pathlib import Path
+
+import cv2
+import numpy as np
+from scipy.optimize import linear_sum_assignment
+
+from .images import Sweep, SCALES, extract
+from .recordings import WORK, MODELS
+
+DEFAULT = Path(__file__).with_name('detail.onnx')
+
+
+class Network:
+    """Fixed batch, no resizing or conversion of the surrounding scene on the accelerator."""
+    def __init__(self, path=None, backend='auto'):
+        path = Path(path) if path else DEFAULT if DEFAULT.exists() else WORK/'detail.onnx'
+        if backend=='auto':
+            backend = 'cpu' if find_spec('onnxruntime') else 'opencv'
+        self.backend = backend
+        if backend=='opencv':
+            self.net = cv2.dnn.readNetFromONNX(np.fromfile(path,dtype=np.uint8))
+            self.providers = ['OpenCV']
+        else:
+            import onnxruntime as ort
+            if backend not in ['coreml','cpu','cuda']:
+                raise ValueError(backend)
+            options = ort.SessionOptions()
+            options.intra_op_num_threads = 2
+            options.inter_op_num_threads = 1
+            options.add_session_config_entry('session.intra_op.allow_spinning','0')
+            providers = ['CPUExecutionProvider']
+            if backend!='cpu':
+                name = {'coreml':'CoreMLExecutionProvider','cuda':'CUDAExecutionProvider'}[backend]
+                if name not in ort.get_available_providers():
+                    raise RuntimeError(f'{name} unavailable. Choose cpu or opencv.')
+                providers.insert(0, (name,{'ModelFormat':'MLProgram','MLComputeUnits':'ALL',
+                                           'RequireStaticInputShapes':'1'}) if backend=='coreml' else name)
+            self.net = ort.InferenceSession(str(path),options,providers=providers)
+            self.providers = self.net.get_providers()
+            if self.providers[0] != (name if backend!='cpu' else 'CPUExecutionProvider'):
+                raise RuntimeError('requested provider failed to initialize')
+        self.buf = np.zeros((8,2,56,96),'f')
+
+    def __call__(self, patches):
+        results = []
+        for start in range(0,len(patches),len(self.buf)):
+            sample = patches[start:start+len(self.buf)]
+            self.buf[:len(sample)] = sample
+            if self.backend=='opencv':
+                self.net.setInput(self.buf)
+                out = self.net.forward()
+            else:
+                out = self.net.run(None,{'patches':self.buf})[0]
+            results.append(out[:len(sample)].copy())
+        return np.concatenate(results) if results else np.empty((0,15),'f')
+
+
+@dataclass
+class Box:
+    center: np.ndarray
+    anchor: np.ndarray
+    width: float
+    height: float
+    prob: np.ndarray
+    orientation: np.ndarray
+
+    def distance(self, other):
+        return np.linalg.norm((self.center-other.center)*[1,2]) / max(self.width,other.width)
+
+
+def decode(params, rows):
+    scores = np.exp(rows[:,:6]-rows[:,:6].max(axis=1,keepdims=True))
+    scores /= scores.sum(axis=1,keepdims=True)
+    for (x,y,w),row,score in zip(params, rows[:,6:], scores):
+        if not np.isfinite(row).all() or score[0]>.60:
+            continue
+        span = float(np.exp(np.clip(row[4]/4,-.65,.65))*w)
+        yield Box(np.array([x,y])+w*row[:2]/8,np.array([x,y])+w*row[2:4]/6,
+                  span,float(np.exp(np.clip(row[5]/2,-1.,1.))*span/4),
+                  score[1:], row[6:]*[12.,6.,7.]+[0,3,0])
+
+
+def fuse(boxes):
+    w = np.maximum(.02,[b.prob.sum() for b in boxes])**3
+    w /= w.sum()
+    def avg(attr):
+        return np.dot(w, [getattr(b,attr) for b in boxes])
+    return Box(*map(avg,('center','anchor','width','height','prob','orientation')))
+
+
+class DetailDetector:
+    def __init__(self, net, scale=1.):
+        self.net = net
+        self.scale = scale
+        self.sweep = Sweep()
+
+    def detect(self, image, t):
+        if self.scale!=1.:
+            image = cv2.resize(image,None,fx=self.scale,fy=self.scale,interpolation=cv2.INTER_LINEAR)
+        planes = self.planes = self.sweep.update(image,t)
+        if planes is None:
+            return []
+        points = self.sweep.peaks(planes[1],limit=5)
+        params = [(*p,w) for p in points for w in SCALES]
+        if not params:
+            return []
+        rows = self.net([extract(planes,*p) for p in params])
+        found = sorted(decode(params,rows),key=lambda b:-b.prob.sum())
+        clusters = []
+        for box in found:
+            group = next((g for g in clusters if g[0].distance(box)<.32),None)
+            if group is None:
+                clusters.append([box])
+            else:
+                group.append(box)
+        estimates = [fuse(c) for c in clusters if c[0].prob.sum()>.65]
+        if not estimates:
+            return []
+        # Second look around the estimated centre at native sensor detail.
+        redo = [(b.center[0],b.center[1],b.width*s) for b in estimates[:4] for s in (.90,1.12)]
+        for box in decode(redo,self.net([extract(planes,*p) for p in redo])):
+            group = min(clusters,key=lambda c:c[0].distance(box))
+            if group[0].distance(box)<.30:
+                group.extend([box,box])
+        output = [fuse(g) for g in clusters if g[0].prob.sum()>.65 and len(g)>=3]
+        if self.scale!=1.:
+            for b in output:
+                b.center = (b.center+.5)/self.scale-.5
+                b.anchor = (b.anchor+.5)/self.scale-.5
+                b.width /= self.scale
+                b.height /= self.scale
+        return output
+
+
+class Track:
+    def __init__(self, ident):
+        self.ident = ident
+        self.history = []
+
+    def push(self, t, box):
+        self.history.append((t,box))
+        while self.history[0][0]<t-3.:
+            self.history.pop(0)
+
+    def cost(self, t, box):
+        stamp,last = self.history[-1]
+        dt = t-stamp
+        loc = last.center
+        if len(self.history)>2:
+            prev,b = self.history[-min(6,len(self.history))]
+            loc = loc+(last.center-b.center)*min(2.,dt/(stamp-prev))
+        d = np.linalg.norm((loc-box.center)*[1,1.4])/last.width
+        ratio = abs(np.log(box.width/last.width))
+        if d>.28+dt*1.5 or ratio>.65:
+            return 1e4
+        return d+.35*ratio
+
+    def distribution(self):
+        now = self.history[-1][0]
+        scores = np.stack([b.prob for t,b in self.history if t>now-1.2])
+        return scores.mean(axis=0)
+
+
+class Tracker:
+    def __init__(self):
+        self.tracks = []
+        self.counter = 0
+
+    def step(self,t,boxes):
+        self.tracks = [tr for tr in self.tracks if 0<t-tr.history[-1][0]<.35]
+        unmatched = set(range(len(boxes)))
+        if self.tracks and boxes:
+            cost = np.array([[tr.cost(t,b) for b in boxes] for tr in self.tracks])
+            for i,j in zip(*linear_sum_assignment(cost)):
+                if cost[i,j]<1e3:
+                    self.tracks[i].push(t,boxes[j])
+                    unmatched.remove(j)
+        for i in sorted(unmatched):
+            if boxes[i].prob.sum()<.73:
+                continue
+            self.counter += 1
+            tr = Track(self.counter)
+            tr.push(t,boxes[i])
+            self.tracks.append(tr)
+        return [tr for tr in self.tracks if len(tr.history)>=3 and tr.history[-1][0]==t]

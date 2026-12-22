@@ -306,7 +306,8 @@ def run(args,campaign=None):
                 if job.poll() is not None or time.monotonic()>end:raise RuntimeError('See '+str(log))
                 time.sleep(.25)
             with Subscriber(job.pid) as sub:
-                sub.read(55)
+                # Local scene shaders can still be warming after the stream is registered.
+                sub.read(120 if campaign is not None else 55)
                 if campaign is None and args.radius and not args.subject and args.mode not in ('runway','survey'):
                     import fisheye_layout
                     rig=fisheye_layout.read_json('Data/rig.json')

@@ -1,0 +1,5 @@
+# Research workstation, in addition to the repository requirements.txt.
+-r requirements.txt
+torch==2.8.0
+torchvision==0.23.0
+onnx>=1.18,<2

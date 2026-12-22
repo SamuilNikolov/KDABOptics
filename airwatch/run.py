@@ -1,0 +1,279 @@
+"""Replay calibrated recordings, read an OpenCV camera or subscribe to Windows Unreal."""
+import argparse
+from collections import deque
+from contextlib import nullcontext
+import json
+from pathlib import Path
+import socket
+import sys
+from time import perf_counter, time
+
+import cv2
+import numpy as np
+
+from optics import lens_from_record
+from .compare import Compare, Reports
+from .infer import DetailDetector, Tracker, Network
+from .geometry import describe
+from .recordings import Recording, read
+from .wide import Ring
+from .refine import Refiner
+from .shape import Shape
+
+
+class Analyzer:
+    """One stationary calibration epoch. Only images, camera calibration and time enter."""
+    def __init__(self, lenses, net=None, runway=None, method='silhouette',normalize=False):
+        self.lenses = lenses
+        self.runway = runway
+        self.ring = len(lenses)>1
+        if self.ring:
+            self.search = Ring(lenses)
+        else:
+            self.lens = next(iter(lenses.values()))
+            if self.lens.model!=1 or self.lens.spec['fov']>22:
+                raise ValueError('Detail estimates require a rectilinear runway lens of 22 degrees or less')
+            self.search = DetailDetector(net,1280/self.lens.w if normalize else 1.)
+            self.tracker = Tracker()
+            self.refiner = Refiner() if method=='jet-hog' else None
+            self.shape = (Shape() if method=='silhouette' else
+                          Shape(classifier=Path(__file__).with_name('shape.npy')) if method=='ridge' else None)
+            if method not in ('silhouette','ridge','cnn','jet-hog'):
+                raise ValueError('unknown type method')
+        self.last = -np.inf
+
+    def step(self, images, t):
+        if t<=self.last or not np.isfinite(t):
+            raise ValueError('expected increasing time in seconds')
+        self.last = t
+        for i,lens in self.lenses.items():
+            if images[i].shape[:2]!=(lens.h,lens.w):
+                raise ValueError('aperture and calibration disagree')
+        if self.ring:
+            return self.search.step(images,t)
+        boxes = self.search.detect(next(iter(images.values())),t)
+        obs = [describe(tr,self.lens,self.runway,shape_only=self.shape is not None,
+                        shape_result=self.shape.step(self.search.planes,t,tr,self.search.scale)
+                        if self.shape else None)
+               for tr in self.tracker.step(t,boxes)]
+        results = [o for o in obs if o is not None]
+        if self.shape and not self.shape.outline:
+            for o in results:
+                o['type_method'] = 'ridge'
+        if self.refiner:
+            self.refiner.identify(next(iter(images.values())),t,results)
+        return results
+
+
+def saved(path):
+    rec = Recording(path)
+    last = -np.inf
+    for i,frame in rec.frames():
+        if rec.times[i]<=last:
+            continue
+        last = rec.times[i]
+        yield (i,rec.scene[i],last,rec.lenses,{j:rec.crop(frame,j) for j in rec.lenses})
+
+
+def external(source,calibration,start):
+    spec = read(calibration)
+    lens = lens_from_record(spec,0,True)
+    lenses = {0:lens}
+    live = source.isdecimal()
+    cap = cv2.VideoCapture(int(source) if live else source)
+    if not cap.isOpened():
+        raise OSError(source)
+    try:
+        fps = cap.get(cv2.CAP_PROP_FPS)
+        if not live and not fps>0:
+            raise ValueError('video must declare a constant frame rate')
+        i = 0
+        while True:
+            ok,image = cap.read()
+            if not ok:
+                break
+            stamp = time() if live else start+i/fps
+            yield i,stamp,stamp,lenses,{0:image}
+            i+=1
+    finally:
+        cap.release()
+
+
+def calibration_key(m):
+    stable = {i:{k:v for k,v in c.items() if k not in ('noise_key','format_t')}
+              for i,c in m['cameras'].items()}
+    keys = ('edge','seek_stamp','weather','precipitation','grid','cube','shutter_ms','shutter_samples')
+    return json.dumps([stable,*[m.get(k) for k in keys]],sort_keys=True)
+
+
+def unreal(pid,ring,eye,clock='scene'):
+    from stream import Subscriber
+    with Subscriber(pid) as sub:
+        prev,cfg,lenses = None,None,None
+        while True:
+            f = sub.read(30)
+            m = f.meta
+            if any(k in m for k in ('aircraft','poses')):
+                raise ValueError('disable OpticsStreamTruth')
+            if clock=='poses' and 'pose_time_s' not in m:
+                raise ValueError('pose clock requires a coherent full-fleet pose packet')
+            if not m['settled'] or not m.get('hybrid_ready',True):
+                cfg = None
+                continue
+            spec = calibration_key(m)
+            if spec != cfg or prev is not None and f.captured-prev>.45:
+                cfg = spec
+                lenses = {j:lens_from_record(m,j,True) for j in (range(6) if ring else [eye])}
+            prev = f.captured
+            images = {}
+            for j,l in lenses.items():
+                n = m['edge']
+                left = j%3*n
+                top = j//3*n+(n-l.h)//2
+                images[j] = f.bgr[top:top+l.h,left:left+l.w]
+            yield f.serial, m['pose_time_s' if clock=='poses' else 'time_s'], f.captured, lenses, images
+
+
+class LocalReports(Reports):
+    """Bounded, read-only local input. Only bracketed samples are compared."""
+    def __init__(self, port, max_gap):
+        super().__init__(max_gap)
+        self.sock = socket.socket(socket.AF_INET,socket.SOCK_DGRAM)
+        self.sock.bind(('127.0.0.1',port))
+        self.sock.setblocking(False)
+        self.rejected = 0
+
+    def poll(self):
+        for _ in range(128):
+            try:
+                raw = self.sock.recv(4097)
+            except BlockingIOError:
+                break
+            except OSError as err:
+                if getattr(err,'winerror',None)!=10040:
+                    raise
+                self.rejected+=1
+                continue
+            try:
+                if len(raw)>4096:
+                    raise ValueError
+                row = json.loads(raw)
+                key = row['id']
+                if key not in self.stamps and len(self.stamps)>=256:
+                    raise ValueError
+                self.add(row)
+                if len(self.stamps[key])>512:
+                    del self.stamps[key][:-512]
+                    del self.points[key][:-512]
+            except (ValueError,TypeError,KeyError,OverflowError,RecursionError):
+                self.rejected+=1
+
+
+def emit(data,out,feed,compare,lens):
+    if feed is not None:
+        t = data['t']
+        reports = feed.at(t)
+        data['comparison'] = compare.step(t,data['observations'],reports,lens)
+        matched = {r['report_id'] for r in data['comparison']}
+        data['unassociated_reports'] = sorted(set(reports)-matched)
+    print(json.dumps(data,allow_nan=False,separators=(',',':')),file=out,flush=True)
+
+
+def run(args,out):
+    cv2.setNumThreads(2)
+    if args.recording:
+        frames = saved(args.recording)
+    elif args.source is not None:
+        if not args.calibration:
+            raise ValueError('--source needs --calibration')
+        frames = external(args.source,args.calibration,args.start)
+    else:
+        frames = unreal(args.pid,args.ring,args.eye,args.clock)
+    feed = (Reports.load(args.reports,args.max_gap) if args.reports else
+            LocalReports(args.report_port,args.max_gap) if args.report_port else None)
+    current = net = None
+    epoch = 0
+    last = -np.inf
+    pending = deque()
+    delay = args.delay if isinstance(feed,LocalReports) else 0.
+    count = 0
+    try:
+        for n,(serial,scene_t,stamp,lenses,images) in enumerate(frames):
+            if n%args.stride:
+                continue
+            t = stamp if args.clock=='capture' else scene_t
+            if current is not lenses or t<last or t-last>.45:
+                while pending:
+                    emit(pending.popleft(),out,feed,compare,getattr(engine,'lens',None))
+                last = -np.inf
+                epoch += 1
+                current = lenses
+                if len(lenses)==1 and net is None:
+                    net = Network(args.weights,args.backend)
+                    print('Available session providers',net.providers,file=sys.stderr)
+                engine = Analyzer(lenses,net,args.runway,args.method,args.normalize)
+                compare = Compare(3.,1.6,.45) if engine.ring else Compare()
+                if epoch>1 and isinstance(feed,LocalReports):
+                    feed.stamps.clear()
+                    feed.points.clear()
+            if t==last:
+                continue
+            last = t
+            start = perf_counter()
+            obs = engine.step(images,t)
+            elapsed = 1000*(perf_counter()-start)
+            data = dict(serial=int(serial),epoch=epoch,t=float(t),capture_s=float(stamp),
+                        compute_ms=round(elapsed,3),observations=obs)
+            if isinstance(feed,LocalReports):
+                feed.poll()
+                data['rejected_packets'] = feed.rejected
+            # Delay small observation records only. Never retain the video frames for reporting.
+            pending.append(data)
+            while pending and (stamp-pending[0]['capture_s']>=delay or len(pending)>256):
+                emit(pending.popleft(),out,feed,compare,getattr(engine,'lens',None))
+            count += 1
+            if args.limit and count>=args.limit:
+                break
+        while pending:
+            emit(pending.popleft(),out,feed,compare,getattr(engine,'lens',None))
+    finally:
+        frames.close()
+        if isinstance(feed,LocalReports):
+            feed.sock.close()
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    src = p.add_mutually_exclusive_group(required=True)
+    src.add_argument('--recording',type=Path)
+    src.add_argument('--pid',type=int)
+    src.add_argument('--source',help='Camera number or a constant-rate file matching a single calibrated sensor')
+    p.add_argument('--calibration',type=Path)
+    p.add_argument('--start',type=float,default=0.)
+    p.add_argument('--eye',type=int,choices=range(6),default=0)
+    p.add_argument('--ring',action='store_true',help='Analyze all six Unreal sensors in search mode')
+    p.add_argument('--runway',choices=['07L','07R'],help='Explicit centerline assumption for a narrow lens')
+    p.add_argument('--weights',type=Path)
+    p.add_argument('--normalize',action='store_true',help='Resample detail sweep to 1280 px width')
+    p.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')
+    p.add_argument('--backend',choices=['auto','cpu','opencv','coreml','cuda'],default='auto')
+    p.add_argument('--stride',type=int,default=1)
+    p.add_argument('--limit',type=int,default=0)
+    p.add_argument('--output',type=Path)
+    f = p.add_mutually_exclusive_group()
+    f.add_argument('--reports',type=Path,help='Read time-aligned JSONL with id,t,lon,lat,h')
+    f.add_argument('--report-port',type=int,help='Read loopback UDP reports on this port')
+    p.add_argument('--max-gap',type=float,default=.5)
+    p.add_argument('--delay',type=float,default=.25,help='Buffer UDP comparison by this many capture seconds')
+    p.add_argument('--clock',choices=['scene','capture','poses'],default='scene')
+    args = p.parse_args()
+    if args.clock=='poses' and not args.pid:
+        p.error('pose clock requires --pid')
+    if args.stride<1 or args.limit<0 or not 0<=args.delay<=5:
+        p.error('invalid stride, frame limit or UDP buffer delay')
+    with args.output.open('x',encoding='utf8') if args.output else nullcontext(sys.stdout) as out:
+        run(args,out)
+
+
+if __name__=='__main__':
+    main()

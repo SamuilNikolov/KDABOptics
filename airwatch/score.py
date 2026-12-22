@@ -1,0 +1,144 @@
+"""Offline scoring. Only the evaluator has access to the reference poses."""
+import argparse
+import csv
+import json
+from time import perf_counter
+
+import cv2
+import numpy as np
+
+from .recordings import Recording, evaluation_labels, STORE, WORK
+from .infer import Network
+from .run import Analyzer
+from .geometry import unit, direction
+
+
+def runway_view(lens):
+    # Only the published fixed MicaPlex camera presets. Never consult aircraft labels.
+    az = direction(lens.R[0])[0]
+    if 250<=az<=255:
+        return '07L'
+    if 232<=az<=236:
+        return '07R'
+    raise ValueError('no runway assignment for this camera')
+
+
+def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette',normalize=False):
+    rec = Recording(clip)
+    lens = rec.lenses[0]
+    truth = evaluation_labels(rec)
+    kind = truth['model']
+    # Conditional experiment only. The runway is supplied, never inferred from the report.
+    runway = runway_view(lens) if centerline else None
+    engine = Analyzer(rec.lenses,net,runway,method,normalize)
+    times = []
+    rows = []
+    tracks = set()
+    last = -1.
+    predictions = []
+    for i,frame in rec.frames(stride):
+        stamp = rec.scene[i]
+        if stamp<=last:
+            continue
+        last = stamp
+        start = perf_counter()
+        results = engine.step({0:rec.crop(frame)},stamp)
+        times.append((perf_counter()-start)*1e3)
+        if dump:
+            predictions.append(dict(frame=i,t=stamp,observations=results))
+        if not truth['visible'][i]:
+            continue
+        reference = truth['center'][i]
+        size = truth['size'][i,0]
+        # Association for scoring only. An extra track may be another aircraft.
+        dist = [np.linalg.norm(r['center_px']-reference)/size for r in results]
+        found = bool(dist and min(dist)<.25)
+        row = dict(frame=i,found=found,other_tracks=len(dist)-int(found),identified=False,correct=False)
+        rows.append(row)
+        if not found:
+            continue
+        est = results[int(np.argmin(dist))]
+        tracks.add(est['track'])
+        gt = truth['state'][i]
+        direct = unit(gt[:3]-lens.eye)
+        angle = np.degrees(np.arccos(np.clip(direct@est['ray_enu'],-1,1)))
+        original = est.get('cnn_model',est['model']) if method in ('cnn','jet-hog') else None
+        row.update(identified=bool(est['model']),correct=est['model']==kind,
+                   visual_identified=bool(est['visual_model']),visual_correct=est['visual_model']==kind,
+                   cnn_identified=bool(original),cnn_correct=original==kind,
+                   candidate=est['candidate'],prediction=est['model'],score=est['score'],angle=angle,
+                   anchor_px=np.linalg.norm(est['anchor_px']-truth['anchor'][i]))
+        m = est['metric']
+        if not m:
+            continue
+        attitude = est['attitude']
+        row.update(range_pct=abs(m['range_m']/truth['distance'][i]-1)*100,
+            err_m=np.linalg.norm(gt[:3]-m['enu_m']),height=abs(gt[2]-m['enu_m'][2]),
+            heading=abs((attitude['heading_deg']-gt[3]+180)%360-180),
+            pitch=abs(attitude['pitch_deg']-gt[4]),roll=abs(attitude['roll_deg']-gt[5]))
+        if m['ground_speed_mps'] is not None and i>0 and rec.scene[i]>rec.scene[i-1]:
+            v = (gt[:3]-truth['state'][i-1,:3])/(rec.scene[i]-rec.scene[i-1])
+            row.update(speed=abs(m['ground_speed_mps']-np.linalg.norm(v[:2])),
+                       climb=abs(m['vertical_speed_mps']-v[2]))
+    if dump:
+        dump.write_text(json.dumps(predictions,allow_nan=False))
+    report = dict(clip=clip.parent.name+'/'+clip.name,actor=kind,runway=runway,frames=len(rows),
+                  tracks=len(tracks),ms50=round(float(np.median(times)),2),
+                  ms95=round(float(np.percentile(times,95)),2))
+    report['method'] = method
+    for name in ['found','identified','correct','other_tracks','cnn_identified','cnn_correct',
+                 'visual_identified','visual_correct']:
+        if name.startswith('cnn_') and method not in ('cnn','jet-hog'):
+            continue
+        report[name] = sum(int(r.get(name,0)) for r in rows)
+    for name in ['angle','anchor_px','range_pct','err_m','height','heading','pitch','roll','speed','climb']:
+        values = [r[name] for r in rows if name in r]
+        report[name+'_n'] = len(values)
+        for q in [50,95]:
+            report[name+str(q)] = round(float(np.percentile(values,q)),4) if values else None
+    print(kind,len(rows),report['found'],report['identified'],report['correct'],'other',report['other_tracks'],
+          'tracks',len(tracks),'angle',report['angle50'],'range %',report['range_pct50'],
+          'alt',report['height50'],'speed',report['speed50'],'ms',report['ms50'],flush=True)
+    return report,rows
+
+
+def table(path, rows):
+    with path.open('w',newline='',encoding='utf8') as f:
+        out = csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in rows for k in r)))
+        out.writeheader()
+        out.writerows(rows)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--groups',nargs='+',default=['M6','M7'])
+    parser.add_argument('--stride',type=int,default=3)
+    parser.add_argument('--backend',default='auto')
+    parser.add_argument('--weights')
+    parser.add_argument('--normalize',action='store_true')
+    parser.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')
+    parser.add_argument('--centerline',action='store_true')
+    parser.add_argument('--save',action='store_true')
+    parser.add_argument('--name',default='score')
+    args = parser.parse_args()
+    cv2.setNumThreads(2)
+    net = Network(args.weights,backend=args.backend)
+    print(net.providers)
+    folder = WORK/args.name
+    folder.mkdir(exist_ok=True,parents=True)
+    summaries,allrows = [],[]
+    for group in args.groups:
+        for p in sorted(STORE.glob(group+'*/*/Live.mp4')):
+            key = p.parent.parent.name+'_'+p.parent.name
+            report,rows = assess(p.parent,net,args.stride,args.centerline,
+                                 folder/(key+'.json') if args.save else None,args.method,args.normalize)
+            summaries.append(report)
+            allrows.extend(dict(clip=key,**r) for r in rows)
+    if not summaries:
+        raise FileNotFoundError('No recorded passes. Extract KDAB-Review.zip into your repository.')
+    table(folder/'summary.csv',summaries)
+    table(folder/'frames.csv',allrows)
+
+
+if __name__=='__main__':
+    main()

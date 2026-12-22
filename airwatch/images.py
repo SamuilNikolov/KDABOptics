@@ -1,0 +1,58 @@
+"""Cheap stationary-camera sweep. Operates on one aperture at native resolution."""
+from collections import deque
+
+import cv2
+import numpy as np
+
+W, H = 96, 56
+SCALES = (64, 96, 144, 216, 324)
+
+
+class Sweep:
+    def __init__(self):
+        self.history = deque(maxlen=48)
+
+    def update(self, image, t):
+        gray = cv2.cvtColor(image,cv2.COLOR_BGR2GRAY) if image.ndim == 3 else image
+        q = self.history
+        if q and (t-q[-1][0]>.45 or t<=q[-1][0] or gray.shape!=q[-1][1].shape):
+            q.clear()
+        q.append((t,gray))
+        if t-q[0][0] < .18:
+            return None
+        while len(q)>3 and t-q[1][0]>.56:
+            q.popleft()
+        past = min(q,key=lambda entry:abs(t-entry[0]-.185))[1]
+        change = cv2.min(cv2.absdiff(gray,past),cv2.absdiff(gray,q[0][1]))
+        return gray,change
+
+    @staticmethod
+    def peaks(change, limit=6):
+        # Average small blocks first, then retain isolated maxima of local change energy.
+        h,w = change.shape
+        small = cv2.resize(change,(w//4,h//4),interpolation=cv2.INTER_AREA)
+        smooth = cv2.blur(cv2.subtract(small,3), (7,4),anchor=(3,1))
+        peaks = cv2.dilate(smooth,np.ones((9,17),'u1'))
+        ys,xs = np.where((peaks==smooth)&(smooth>=3))
+        points = []
+        for i in np.argsort(-smooth[ys,xs].astype('i'))[:limit*8]:
+            x,y = int(xs[i]),int(ys[i])
+            if all(abs(x-a)>9 or abs(y-b)>5 for a,b in points):
+                points.append((x,y))
+                if len(points)>=limit:
+                    break
+        return [(4*x+2,4*y+4) for x,y in points]
+
+
+def extract(planes,x,y,span,angle=0):
+    scale = span/64.
+    a = np.radians(angle)
+    c,s = scale*np.cos(a),scale*np.sin(a)
+    # Inverse sampling transform. Positive angles rotate the image clockwise.
+    mat = np.array([[c,s,x-(W-1)*c/2-(H-1)*s/2],[-s,c,y+(W-1)*s/2-(H-1)*c/2]],'f')
+    g,d = [cv2.warpAffine(p,mat,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,
+                          borderMode=cv2.BORDER_REPLICATE) for p in planes]
+    hp = cv2.subtract(g,cv2.GaussianBlur(g,(11,11),2.2),dtype=cv2.CV_32F)
+    # Local contrast normalization, independent of the sensor's exposure settings.
+    gain = 1./max(3.,cv2.meanStdDev(hp)[1][0,0])
+    return np.stack((hp*gain,d.astype('f')*gain*.55)).clip(-5,5)
