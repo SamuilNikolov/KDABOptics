@@ -154,6 +154,19 @@ After completion, run `python -m airwatch.mount_audit Mount811` once. The audit 
 
 ## Native resolution and release settings
 
+**Full HD improved primary recognition for both methods in simulated heavy rain.** Guarded gained 712 correct primary labels and lost 119 compared with 720p, a net increase of 593 over 10,800 exposures (+5.49 percentage points). Its 90 wrong primary calls at 720p all came from a single blue DA42 landing labeled DA62. There were no wrong primary calls at Full HD in these development clips. The comparison is separate from the held-out weather trial.
+
+| Native view | Setting | Correct | Wrong | Withheld | Missed | Bearing p95 | CPU p95 | Over 33.33 ms |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| 720p | Rank | 8,813 | 0 | 1,708 | 279 | 0.026975° | 13.57 ms | 0 |
+| Full HD | Rank | 9,258 | 0 | 1,351 | 191 | 0.023197° | 19.48 ms | 2 |
+| 720p | Guarded | 8,844 | 90 | 1,585 | 281 | 0.031412° | 17.16 ms | 2 |
+| Full HD | Guarded | 9,437 | 0 | 1,179 | 184 | 0.030215° | 23.05 ms | 5 |
+
+[Bearing errors](metrics/native_pair_811/paired.csv) use 10,482 primary exposures located by all four settings. [Windows analysis times](metrics/native_pair_811/timing.csv) include concurrent background work. Full HD rank was faster and more precise in bearing. Full HD guarded typed 179 more primary exposures correctly and [2,944 of 8,310 secondary projections](metrics/native_pair_811/coverage.csv) compared with rank's 487. Of the 2,944 correct secondary calls, [2,392 were C172P and just 36 were DA62](metrics/native_pair_811/confusion.csv). Unassigned calls are listed in the [error ledger](metrics/native_pair_811/errors.csv).
+
+**Paint sensitivity remains substantial.** In the [Full HD guarded comparison](metrics/native_pair_811/paint.csv), labels changed on 37 of 2,160 ticks between the two stock renders. Against the first stock render, the blue version changed 530 labels, white 177 and red 59. On the 2,022 ticks where both stock renders were correct, blue retained 1,513 correct labels, withheld 502 and missed seven. More pixels reduced the losses without eliminating the dependence on appearance.
+
 This development comparison crosses two native detail apertures (1280 × 720 and 1920 × 1080) with the rank and guarded release settings. Both process the original grid and scale decision gates to the same reference width. Each DA42 and DA62 landing and departure uses stock, white, blue, red and a second stock capture in simulated heavy rain. The stock repeat measures run variation. These are 20 paired scenes with 540 exposures apiece, including repeated views of the same flight paths.
 
 Run `python -m airwatch.native_pair NativePair811` to validate the 40 local stepped captures, then append `--execute` to record 80 serial CPU replays. Each starts a new tracker. A balanced order places each setting first five times. Resume with the same command after an interruption. The runner checks the original source hashes, software, camera rays, scene times, weights and previous records. Only completed comparisons should be scored. The sealed weather comparison remains separate.
