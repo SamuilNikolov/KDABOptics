@@ -1241,6 +1241,29 @@ The timing commands alternate the full and selective branches on the same decode
 
 Both methods made the same type calls in these two clips. All 94 backup calls on the blue landing survived. The white departure used no backup calls in either run. Both methods were too slow for 30 Hz under the concurrent Windows workload. Across 1,020 timed frames per method, the full method exceeded 33.3 ms on all 1,020 and the selective method on 1,018. Leave this experimental until more independent cases establish the coverage cost.
 
+#### Whole-fleet weather replay
+
+These are development replays of ten 720p heavy rain passes, five 944 × 531 mixed M4 passes and five 720p rooftop M6 passes. All counts are correlated aircraft exposures. The interior fallback combines two recorded histories on identical tracks. It is an offline decision test. Only the individual sweeps have measured timings here.
+
+```powershell
+python -m airwatch.weather_fleet FleetSweep811 SustainWeather811 SearchWeather811 SlowWeather811
+python -m airwatch.motion_vote WeatherVote811 SearchWeather811 SlowWeather811 --weather
+python -m airwatch.coverage_study CombinedWeather811 --combined --weather SearchWeather811 SlowWeather811
+```
+
+| Heavy rain | Correct primary / 5,347 | Primary missed / withheld | Correct secondary / 2,216 | Secondary wrong / missed / withheld |
+|---|---:|---:|---:|---:|
+| Rank baseline | 4,980 | 91 / 276 | 51 | 4 / 1,737 / 424 |
+| Longer search, short silhouette | 4,952 | 86 / 309 | 773 | 0 / 990 / 453 |
+| Longer search, long silhouette | 4,867 | 86 / 394 | 815 | 31 / 990 / 380 |
+| Interior fallback | 4,960 | 86 / 301 | 808 | 0 / 990 / 418 |
+
+No primary label was wrong in these rain passes. [Matched angles](metrics/weather_sweep_group_811.csv) improved from 0.03296° to 0.03065° at p95 across 5,254 common primary detections and from 0.05411° to 0.04016° across 476 common secondary detections. The short silhouette still withheld 239 of 1,066 projected primary DA62 exposures versus 23 of 1,067 DA42 exposures. See the [per-type counts](metrics/weather_sweep_aircraft_811.csv).
+
+The [interior fallback](metrics/weather_vote_summary_811.csv) covered 2,586 M4 primary exposures correctly, recovering 170 versus the short silhouette. It retained 2,625 correct M6 primary calls and removed all edge and unexplained calls across the three groups. Five wrong secondary calls remained in the [M6 DA62 departure](metrics/weather_vote_clips_811.csv). The short silhouette called a DA42 a DA62 on track 6 at frames 247–249, 252 and 256. The [release filters](metrics/weather_release_811.csv) did not resolve these errors. The long silhouette alone also made 122 incorrect M6 primary calls.
+
+[Windows timings](metrics/weather_sweep_timing_811.csv) show 0, 2,437 and 4,638 of 5,347 rain frames over 33.33 ms for rank, short and long respectively. Runs occurred under different concurrent workloads. Rendering and delivery are excluded. The accuracy gain for secondary tracks still needs a faster implementation and a paced comparison.
+
 #### Comparing sweeps that produce different tracks
 
 Use `airwatch.sweep_delta` to compare the same projected aircraft at the same scene time across two saved analyses. Each tracker assigns its own IDs. Misses by both arms stay in the denominator. Angles are compared only on shared primary matches. Timing columns come from each original inference run and are sensitive to other work on the laptop.
