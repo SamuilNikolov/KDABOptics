@@ -1,0 +1,5 @@
+actor,phase,baseline_correct,baseline_wrong,baseline_all_correct,baseline_controls_correct,baseline_paint_wrong_with_controls,baseline_paint_missing_with_controls,baseline_repeat_changes,baseline_paint_changes,variant_correct,variant_wrong,variant_all_correct,variant_controls_correct,variant_paint_wrong_with_controls,variant_paint_missing_with_controls,variant_repeat_changes,variant_paint_changes
+DA62,landing,2450,0,394,527,0,133,0,185,2499,0,420,527,0,107,0,136
+DA62,departure,1953,0,310,432,0,122,32,245,1953,0,310,432,0,122,32,245
+DA42,landing,2246,0,170,526,0,356,1,388,2392,0,316,526,0,210,1,242
+DA42,departure,2414,0,326,523,0,197,4,220,2414,0,326,523,0,197,4,220

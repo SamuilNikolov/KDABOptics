@@ -116,10 +116,10 @@ def width_counts(actor,projected,links):
                    correct=c['correct'],wrong=c['wrong'])
 
 
-def report(folders):
+def trials(folders):
+    """Yield one verified clip at a time, including all geometric reference associations."""
     expected = set(product(AIRFRAMES,PASSES,COATS))
     signature = None
-    clips,details,errors,widths = [],[],[],[]
     seen = set()
     for folder in folders:
         ticks = defaultdict(list)
@@ -139,22 +139,32 @@ def report(folders):
             signature = settings
             path = verify(setup(a,p,c,params['take'],True,1920))
             frames = read(folder/('_'.join(key)+'.json'))
-            verify_ticks(Recording(path),frames,ticks[key],params['take'])
+            rec = Recording(path)
+            verify_ticks(rec,frames,ticks[key],params['take'])
             projected = {}
             recorded,links = audit(path,frames,projected=projected)
             counts,by_model = tally(a,projected,links)
             if counts['target_projected']!=540 or any(counts[k]!=recorded[k] for k in
                     ('target','secondary','observations',*OTHER)):
                 raise ValueError('inconsistent fleet counts')
-            meta = dict(run=folder.name,actor=a,phase=p,coat=c)
-            clips.append(dict(**meta,identity_changes=recorded['identity_changes'],**counts))
-            details.extend(dict(**meta,**r) for r in by_model)
-            widths.extend(dict(**meta,**r) for r in width_counts(a,projected,links))
-            for r in links:
-                if any(r[k] and r[k]!=r['reference'] for k in OUTPUTS):
-                    errors.append(dict(**meta,**r))
+            yield dict(folder=folder,key=key,settings=settings,rec=rec,ticks=ticks[key],
+                       frames=frames,projected=projected,links=links,counts=counts,by_model=by_model,
+                       identity_changes=recorded['identity_changes'])
     if seen!=expected:
         raise ValueError('expected all twenty Full HD paint trials')
+
+
+def report(folders):
+    clips,details,errors,widths = [],[],[],[]
+    for trial in trials(folders):
+        a,p,c = trial['key']
+        meta = dict(run=trial['folder'].name,actor=a,phase=p,coat=c)
+        clips.append(dict(**meta,identity_changes=trial['identity_changes'],**trial['counts']))
+        details.extend(dict(**meta,**r) for r in trial['by_model'])
+        widths.extend(dict(**meta,**r) for r in width_counts(a,trial['projected'],trial['links']))
+        for r in trial['links']:
+            if any(r[k] and r[k]!=r['reference'] for k in OUTPUTS):
+                errors.append(dict(**meta,**r))
     total = {k:sum(row[k] for row in clips) for k in clips[0] if k not in ('run','actor','phase','coat')}
     return total,clips,details,errors,widths
 

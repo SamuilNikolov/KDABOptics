@@ -988,6 +988,19 @@ Longer motion history changed the detector response much more than the number of
 
 The opt-in `--sweep slow` applies the longer residual to both detector stages and silhouette processing. It starts with ordinary rank sampling, then compares against frames nearest 0.6 and 1.2 seconds in the past when the bounded history spans 1.2 seconds. High input rates that cannot fit that interval in 48 frames retain short sampling. To test the full pipeline, repeat the native sustained-margin paint replay with this sweep, save all 20 clips together as `SlowHD811` and run `python -m airwatch.paint_fleet FleetSlow811 SlowHD811`. A strong first-pass box alone does not establish a correct label.
 
+#### Comparing sweeps that produce different tracks
+
+Use `airwatch.sweep_delta` to compare the same projected aircraft at the same scene time across two saved analyses. Each tracker assigns its own IDs. Misses by both arms stay in the denominator. Angles are compared only on shared primary matches. Timing columns come from each original inference run and are sensitive to other work on the laptop.
+
+```powershell
+python -m airwatch.sweep_delta FleetSustainDelta811 --change sustain --base RetainHD811 RetainLand811 --variant SustainHD811 SustainLand811
+python -m airwatch.sweep_delta SlowDelta811 --base SustainHD811 SustainLand811 --variant SlowHD811
+```
+
+The first command checks the evaluator on an earlier change to the acceptance policy. The [paired counts](metrics/fleet_sustain_summary_811.csv) recover all 195 additional correct answers from previously withheld labels. None of the 9,063 previously correct primary answers were lost. The primary angular error p95 was 0.023192° in both arms across 10,609 common matches. The 500 correct secondary decisions and the [one unexplained label](metrics/fleet_sustain_unmatched_811.csv) were unchanged.
+
+The [per-clip timelines](metrics/fleet_sustain_clips_811.csv) show that all gains came from two landings. The white DA62 gained 49 labels and its longest unanswered stretch shortened from 94 to 41 frames. The blue DA42 gained 146 labels, yet its longest unanswered stretch still lasted 223 frames, about 7.4 seconds. Across all four maneuvers, [simultaneous success under all finishes](metrics/fleet_sustain_paint_811.csv) rose from 1,200 to 1,372 of 2,160 scene ticks. Neither departure improved.
+
 #### Decoding a saved UHD recording
 
 Run `python -m airwatch.uhd_decode UHDDecode811` with a fresh output name. Before timing, the test checks all 540 native apertures against each other across decoder settings and verifies the normalized one-thread sequence against the earlier pixel study. All native hashes matched. To use the two-thread setting on the replay command above, add `--decoder-threads 2`. Saved recordings accept one through four threads. The default remains automatic.
