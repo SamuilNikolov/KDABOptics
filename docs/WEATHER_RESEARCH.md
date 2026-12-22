@@ -265,6 +265,14 @@ Bearing comparisons use 5,254 matched primary and 476 matched secondary detectio
 
 The [landing window](metrics/landing_window_814.csv) exposes a tradeoff. For all four seeds each of Balanced, Broad, Twin and Wide called DA42 on all 22 DA62 frames. Rank returned 13 correct labels and withheld nine. Guarded localized all 22 but withheld every label, including all 44 adjacent observations. Avoiding the misidentification still left a gap in type coverage. The secondary gains and overall primary results support taking the guarded configuration into the sealed comparison alongside rank.
 
+### Time without an aircraft type
+
+Run `python -m airwatch.release_continuity ReleasePair811 ReleaseGaps811`. Each [episode](metrics/release_episodes_811.csv) follows one aircraft while its outline stays fully inside the image. A projection loss or a clock gap over 100 ms starts a new episode. Timing uses scene timestamps after removing held exposures. A sustained answer is the fifth consecutive correct type. Recovery measures elapsed time between two correct answers separated by at least one missing, withheld or wrong answer. Leading and trailing losses are reported separately.
+
+* Both methods reached a sustained correct type on [all ten primary passes](metrics/release_summary_811.csv). The median was 617 ms from first full projection. For the DA62 departure, guarded reached it at 1.85 s and rank at 2.85 s.
+* The [longest interruption](metrics/release_gaps_811.csv) occurred during the DA62 landing. With guarded, 4.20 s elapsed between correct labels. All 125 intervening observations were detections on one track. The type was withheld throughout. DA62 led the scores 111 times and DA42 led 14 times. Rank took 3.67 s to recover, with DA62 leading all 109 intervening observations. Publishing the leading score unconditionally would introduce wrong labels in the guarded replay.
+* Five of eight secondary episodes received no correct type from either setting. The guarded setting reached five consecutive correct answers in three episodes, compared with two for rank. The increase in secondary frame counts mainly reflects longer coverage of a few aircraft. Full geometric projection alone does not establish that the aircraft was unobstructed.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.
