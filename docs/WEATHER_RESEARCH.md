@@ -626,6 +626,18 @@ python -m airwatch.secondary_delta MotionSecondary811 SustainWeather811 MotionWe
 
 The material comparison verifies matching settings, recorded times, track IDs, box geometry, anchor rays and recheck flags across the entire scene before comparing published labels. Its all-finish count requires a correct label on every render of a given instant. A change in that metric can differ from the change in total correct answers.
 
+#### Paired foreground training
+
+```powershell
+python -m airwatch.paired_masks Pair811 --seed 811 --epochs 9 --consistency 1
+```
+
+This experiment trains two segmenters with the same initialization, tensors, minibatch order and optimizer schedule. Both see 16 original and 16 repainted views per full batch, with the same geometry, blur, noise and contrast polarity within each pair. Nine epochs at two views per example give the same number of input images per model as 18 single-view epochs. The last partial batch affects the number of optimizer updates.
+
+Both models learn from Dice and boundary-weighted binary cross entropy. The contour model adds the mean squared disagreement of the two foreground probabilities within a three-pixel morphological boundary band, normalized separately for each pair. The control uses zero weight on that term. Only the five training groups may be used. The run records hashes of the initial parameters, training batches and final ONNX model plus training losses in each arm's `segment.json`. Each export is compared with PyTorch on a fixed input using OpenCV DNN.
+
+Feathered luminance replacement and scaled motion approximate a repaint. The projected mask can still supply boundary cues. Compare the two arms with the same frozen detector, outline classifier, secondary pair and policy on physical material renders and heavy rain. A comparison against Edge811 alone would confound the new training loss with the different augmentation.
+
 ### Detector backend comparison
 
 Keep weights and the two silhouette classifiers fixed. Change the detail detector between ONNX Runtime CPU and OpenCV DNN. The paired report counts differences in delivered inputs. After the first such mismatch it excludes the rest of that clip from the comparison of identical delivery histories. A change of answer availability is distinct from switching the predicted type. The angular comparison is the absolute difference between the two errors relative to the reference ray. It does not measure the separation between the estimated rays.
@@ -666,6 +678,14 @@ python -m airwatch.paced_replay PacedRetry811 --bridge-gaps --retry-gap --coats 
 python -m airwatch.paced_report RetryDelta811 PacedBridge811 PacedRetry811
 python -m airwatch.outage_report RetryOutage811 PacedHD811 PacedBridge811 PacedRetry811
 ```
+
+#### All-track identity check
+
+```powershell
+python -m airwatch.outage_audit AuditGaps811 PacedBridge811 PacedRetry811
+```
+
+This offline pass reproduces each burst schedule and requires the primary track IDs, labels and ray errors to match the paced replay exactly. After inference it assigns tracks to all visible aircraft using one-to-one projected center matching. Each surviving track with two measurements at least 350 ms apart contributes one crossing. Labels can change while object identity stays the same. A crossing is unresolved if either endpoint has no unambiguous assignment. Counts of switches across the gap and identity changes anywhere in the clip are separate. The per-clip counts also include secondary, edge, duplicate and unexplained observations. No recovery times are measured during this audit.
 
 ### Controlled rendering comparison
 
