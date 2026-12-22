@@ -140,6 +140,14 @@ The same command projects aircraft hull vertices at the 5,347 original times int
 
 At 10° the pair had median projected widths of 87, 130 and 261 px at 720p, Full HD and UHD. The centered 3840-wide 65° camera had a median width of 37 px. The square 3840-wide fisheye had 15 px. These estimates assume complete optical sampling without terrain occlusion, blur or weather. The 180 px count is a planning reference. Only the original recordings have measured recognition outcomes. All denominators are limited to the preselected portions of these flights.
 
+## Native resolution and release settings
+
+This development comparison crosses two native detail apertures (1280 × 720 and 1920 × 1080) with the rank and guarded release settings. Both process the original grid and scale decision gates to the same reference width. Each DA42 and DA62 landing and departure uses stock, white, blue, red and a second stock capture in simulated heavy rain. The stock repeat measures run variation. These are 20 paired scenes with 540 exposures apiece, including repeated views of the same flight paths.
+
+Run `python -m airwatch.native_pair NativePair811` to validate the 40 local stepped captures, then append `--execute` to record 80 serial CPU replays. Each starts a new tracker. A balanced order places each setting first five times. Resume with the same command after an interruption. The runner checks the original source hashes, software, camera rays, scene times, weights and previous records. Only completed comparisons should be scored. The sealed weather comparison remains separate.
+
+Track aircraft typing and abstention over all projected exposures. Compare angular precision on exposures localized by all four settings. Measure analysis time separately from rendering and decoding. The older 720p capture transferred an atlas and Full HD transferred one eye, so differences in delivery rate here cannot isolate resolution cost. Both used a 1024-pixel cube source and 2048 moving samples across the detail view.
+
 ## Full HD on-demand processing across 20 paint clips
 
 The [matched comparison](metrics/demand_hd_summary_811.csv) covers the two Diamonds, two flight phases and five rendered finishes including a stock repeat. The long-history backup ran only on selected observations. On 10,800 primary exposures it returned 9,437 correct, 184 missed, 1,179 withheld and zero wrong calls. Of 8,310 secondary projections it returned 2,944 correct, 5,027 missed, 339 withheld and zero wrong calls. An independent fleet audit counted no unmatched, duplicate or edge type calls.
