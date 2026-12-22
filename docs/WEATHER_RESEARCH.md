@@ -246,6 +246,25 @@ The fixed pair had 8,318 matches with the same assigned reference, 28 without a 
 
 Two runs reproduced the counts and angles. [Matching cost](metrics/view_support_timing_811.csv) stayed below 0.02 ms at the 95th percentile. Adding both saved analysis and reprojection times to that cost put over 4,300 frames per pair beyond 33.33 ms under concurrent workloads. This estimates serial cost. Live dual-camera timing and independent physical sensors remain untested. Keep this experiment separate from the selected single-view pipeline.
 
+### Rehearsing the two release settings on development films
+
+Use `python -m airwatch.development_pair ReleasePair811` to inspect the plan and `--execute` to run it. The input list comes exclusively from the ten WX_Heavy films. The command checks source and input fingerprints on restart, alternates the order of the two methods between films and starts each replay with an empty tracker. It uses the same model files and inference settings proposed for the sealed comparison. The development results stay under `Results/Recognition/weather/ReleasePair811`. The fleet audit requires all twenty completed estimates.
+
+Run `python -m airwatch.landing_window ReleasePair811 LandingWindow814 811 812 813 814` to compare frames 188–209 of the DA62 landing with equally long windows immediately before and after it. For consistency with the original short-history runs, the window diagnostic scores the nearest detection strictly within a quarter of the projected target width. The full fleet audit separately enforces one-to-one associations. All labels are scored after inference. The diagnostic interval was selected from development errors, so success on it cannot establish generalization.
+
+The [paired heavy-rain audit](metrics/release_pair_group_811.csv) found no wrong assigned labels, duplicate calls, edge calls or unexplained calls in either replay. Both used six seconds of history. The baseline uses the rank search. The candidate searches for slower motion and conditionally checks a second outline with a publication guard.
+
+| Role | Setting | Projected | Correct | Withheld | Missed | Matched bearing p95 |
+|---|---|---:|---:|---:|---:|---:|
+| Primary | Rank | 5,347 | 4,980 | 276 | 91 | 0.032958° |
+| Primary | Guarded | 5,347 | 5,027 | 234 | 86 | 0.030653° |
+| Secondary | Rank | 2,216 | 41 | 438 | 1,737 | 0.054113° |
+| Secondary | Guarded | 2,216 | 813 | 413 | 990 | 0.040163° |
+
+Bearing comparisons use 5,254 matched primary and 476 matched secondary detections. The [transition counts](metrics/release_pair_transitions_811.csv) show 90 primary answers gained and 43 lost. Across both maneuvers the [DA62 primary count](metrics/release_pair_confusion_811.csv) rose from 832 to 872. On Windows the [analysis p95](metrics/release_pair_timing_811.csv) rose from 15.58 to 18.73 ms. Two guarded frames exceeded 33.33 ms. This excludes acquisition, decoding and rendering, with training in progress.
+
+The [landing window](metrics/landing_window_814.csv) exposes a tradeoff. For all four seeds each of Balanced, Broad, Twin and Wide called DA42 on all 22 DA62 frames. Rank returned 13 correct labels and withheld nine. Guarded localized all 22 but withheld every label, including all 44 adjacent observations. Avoiding the misidentification still left a gap in type coverage. The secondary gains and overall primary results support taking the guarded configuration into the sealed comparison alongside rank.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.

@@ -1,0 +1,16 @@
+group,role,baseline,analyzer,count
+WX_Heavy,secondary,abstain,abstain,215
+WX_Heavy,secondary,abstain,correct,220
+WX_Heavy,secondary,abstain,miss,3
+WX_Heavy,secondary,correct,correct,41
+WX_Heavy,secondary,miss,abstain,198
+WX_Heavy,secondary,miss,correct,552
+WX_Heavy,secondary,miss,miss,987
+WX_Heavy,target,abstain,abstain,192
+WX_Heavy,target,abstain,correct,84
+WX_Heavy,target,correct,abstain,41
+WX_Heavy,target,correct,correct,4937
+WX_Heavy,target,correct,miss,2
+WX_Heavy,target,miss,abstain,1
+WX_Heavy,target,miss,correct,6
+WX_Heavy,target,miss,miss,84

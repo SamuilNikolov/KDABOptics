@@ -1,0 +1,17 @@
+group,arm,role,reference,predicted,count
+WX_Heavy,analyzer,secondary,C172P,C172P,467
+WX_Heavy,analyzer,secondary,DA42,DA42,130
+WX_Heavy,analyzer,secondary,DA62,DA62,216
+WX_Heavy,analyzer,target,A320neo,A320neo,1038
+WX_Heavy,analyzer,target,B739,B739,1039
+WX_Heavy,analyzer,target,C172P,C172P,1053
+WX_Heavy,analyzer,target,DA42,DA42,1025
+WX_Heavy,analyzer,target,DA62,DA62,872
+WX_Heavy,baseline,secondary,C172P,C172P,19
+WX_Heavy,baseline,secondary,DA42,DA42,21
+WX_Heavy,baseline,secondary,DA62,DA62,1
+WX_Heavy,baseline,target,A320neo,A320neo,1039
+WX_Heavy,baseline,target,B739,B739,1036
+WX_Heavy,baseline,target,C172P,C172P,1053
+WX_Heavy,baseline,target,DA42,DA42,1020
+WX_Heavy,baseline,target,DA62,DA62,832

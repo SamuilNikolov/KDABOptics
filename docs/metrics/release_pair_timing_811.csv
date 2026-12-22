@@ -1,0 +1,3 @@
+group,scope,arm,frames,over_budget,ms50,ms95,edge_calls,duplicate_calls,unexplained_calls,identity_changes
+WX_Heavy,all,analyzer,5347,2,13.0004,18.7331,0,0,0,0
+WX_Heavy,all,baseline,5347,0,11.5092,15.5838,0,0,0,0
