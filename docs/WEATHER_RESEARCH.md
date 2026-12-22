@@ -1418,6 +1418,29 @@ These [heavy rain results](metrics/seed_stability_811_815.csv) use the single fo
 
 The Wide model has a slightly higher overall correct rate across all five aircraft types. Balanced has fewer wrong DA62 answers and fewer DA62 type switches under body edits. Report both Diamonds separately when evaluating the paired contour experiment. Variations in seed and paint reuse the same flight paths.
 
+### Do different outline classifiers agree on the same mistake?
+
+```powershell
+python -m airwatch.family_vote FamilyRisk817 --seeds 811 812 813 814 815 816 817
+python -m airwatch.paint_stability PaintSeven817 --seeds 811 812 813 814 815 816 817
+```
+
+The ten heavy rain passes are reused across seven training seeds. This diagnostic compares the single-mask full-rate baselines with a 1.2 s history. Within a seed, every row must have the same clip, frame, detection status, number of other tracks, angular error and anchor error across classifiers. The scoring files contain only the primary association. The vote uses published types and provisional labels. It has no aircraft report, target type or position input. These results cannot measure secondary errors, reconstruct full track identity or establish the runtime cost of a deployed ensemble.
+
+Balanced, Wide and Twin share the Edge mask. The mixed group replaces Twin with Standard, trained with a different mask. Majority requires two published votes out of three. Unanimity requires all three. The [seven-seed totals](metrics/family_risk_811_817.csv) cover 7,462 DA62 exposures, including 936 common misses in every row.
+
+| DA62 policy | Correct | Wrong | Withheld | Longest consecutive wrong run in frames |
+|---|---:|---:|---:|---:|
+| Balanced | 3,975 | 422 | 2,129 | 64 |
+| Wide | 4,047 | 509 | 1,970 | 64 |
+| Shared majority | 3,804 | 464 | 2,258 | 64 |
+| Mixed majority | 3,960 | 442 | 2,124 | 64 |
+| Mixed unanimous | 2,407 | 297 | 3,822 | 64 |
+
+Mixed majority gained 341 correct calls and removed a net 36 wrong calls versus Balanced across the full fleet. On the DA62 it lost a net 15 correct calls and added a net 20 errors. Every one of the 297 unanimous DA62 errors labeled the aircraft DA42. Of those, 265 occurred on the landing. The [per-pass records](metrics/family_risk_clips_811_817.csv) locate the longest run at frames 146–209 of seed 811. At landing frame 198 the aircraft is fully inside the frame, nearly head-on and low contrast. All three heads called it DA42 under six seeds. Under seed 814 Standard withheld and both other heads called it DA42. A majority vote alone leaves the central Diamond failure unresolved.
+
+The [image edit probes](metrics/paint_stability_811_817.csv) are separate, every-third-frame comparisons of individual models. Balanced switched on 244 of 2,859 jointly answered DA62 body edits and 47 of 3,565 tail edits. Including gains and losses of a published answer, 1,889 of 5,068 body comparisons and 2,348 of 7,602 tail comparisons changed. Corresponding DA42 type switches were 53 of 4,202 and one of 6,078. No combined vote was run on the edited pixels. The stepped material comparisons remain the stronger test of rendered finishes.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.
