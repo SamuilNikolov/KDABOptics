@@ -675,6 +675,16 @@ The second analysis uses ticks with a signed score for both Diamonds across all 
 
 On 485 direct blue DA42 landing ticks all stock margins were positive. Reversals fell from 50 for Edge811 to 5 for control and zero for contour. Median margin shifts were still −0.466, −0.360 and −0.403 respectively. The median absolute difference between the two stock renders was 0.020, 0.005 and 0.012. Blue DA62 departures showed the opposite concern. Reversals rose from 8 of 357 positive stock pairs to 12 of 360 and 13 of 361. The evidence still depends on livery.
 
+#### Repeating the contour comparison
+
+Repeat both paired training and controlled replay with matching identifiers and seed numbers, such as `Pair812` with `--seed 812` and `Pair813` with `--seed 813`. Keep the earlier detector, two downstream type heads and secondary segmentation network frozen. Use the following command once all three comparison manifests exist.
+
+```powershell
+python -m airwatch.contour_stability PairedSeeds813 --seeds 811 812 813
+```
+
+The report verifies the training and model receipts, distinct initialization and minibatch hashes, equal clip sets, settings and loss weights, and consistent outcome totals. It also reconciles each of the 20 material clips with its aggregate. The output `counts.csv` retains seed-level results and `summary.csv` shows mean counts, paired differences and their ranges. Each delta equals contour minus control. A positive delta for wrong answers is a regression. Primary and secondary counts have separate denominators. Repeated training on fixed recordings measures training variation only.
+
 ### Detector backend comparison
 
 Keep weights and the two silhouette classifiers fixed. Change the detail detector between ONNX Runtime CPU and OpenCV DNN. The paired report counts differences in delivered inputs. After the first such mismatch it excludes the rest of that clip from the comparison of identical delivery histories. A change of answer availability is distinct from switching the predicted type. The angular comparison is the absolute difference between the two errors relative to the reference ray. It does not measure the separation between the estimated rays.
@@ -873,6 +883,8 @@ This is a promising result on one blue DA42 departure. No arm had an incorrect l
 The normalized 3840 × 2160 detector path can take the central pixel of each 3 × 3 cell directly. With the existing resize convention the source coordinate of output pixel `x` is `(x + 0.5) × 3 − 0.5 = 3x + 1`. The exact nearest-neighbor kernel samples the same location as bilinear interpolation for this integer ratio. The half-size and Full HD paths keep linear interpolation. This shortcut preserves the original aliasing behavior.
 
 Use `python -m airwatch.uhd_decimation UHDDecimate811 UHDScale811` for an isolated CPU comparison. Both resize kernels run on each decoded BGR aperture in alternating order on one OpenCV thread. After four warmups, every output must match pixel for pixel. The test records elapsed and calling-thread CPU durations separately. Decode, equality checks and hashing are outside the timed sections. The resulting hash covers all normalized images in frame order.
+
+The [paired Windows test](metrics/uhd_decimation_811.csv) confirmed pixel equality on all 540 frames. Direct sampling finished sooner on 521 frames. Median elapsed resize time fell from 14.98 to 6.52 ms, with a median paired saving of 7.94 ms. The median saving was 8.15 ms with linear first and 7.76 ms in the reverse order. The thread clock had many zero or 15.625 ms readings, making individual thread-time percentiles unreliable. The laptop was on battery with concurrent jobs. This comparison covers the resize operation alone. The camera still renders and transfers its full aperture.
 
 #### Timing without video encoding
 
