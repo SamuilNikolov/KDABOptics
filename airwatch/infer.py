@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
-from .images import Sweep, SCALES, extract
+from .images import Sweep, SCALES, extract, fill_batch
 from .recordings import WORK, MODELS
 
 DEFAULT = Path(__file__).with_name('detail.onnx')
@@ -45,17 +45,32 @@ class Network:
         self.buf = np.zeros((8,2,56,96),'f')
 
     def __call__(self, patches):
+        return self._batches(patches,None)
+
+    def _batches(self, patches, planes):
         results = []
         for start in range(0,len(patches),len(self.buf)):
             sample = patches[start:start+len(self.buf)]
-            self.buf[:len(sample)] = sample
+            if planes is None:
+                self.buf[:len(sample)] = sample
+            else:
+                fill_batch(self.buf,planes,sample)
             if self.backend=='opencv':
                 self.net.setInput(self.buf)
                 out = self.net.forward()
             else:
                 out = self.net.run(None,{'patches':self.buf})[0]
             results.append(out[:len(sample)].copy())
+        if len(results)==1:
+            return results[0]
         return np.concatenate(results) if results else np.empty((0,15),'f')
+
+
+def classify_windows(net,planes,params):
+    if type(net) is Network:
+        return net._batches(params,planes)
+    # Keep support for alternate backends implementing only the callable interface.
+    return net([extract(planes,*p) for p in params])
 
 
 @dataclass
@@ -111,7 +126,7 @@ class DetailDetector:
         params = [(*p,w) for p in points for w in scales]
         if not params:
             return []
-        rows = self.net([extract(planes,*p) for p in params])
+        rows = classify_windows(self.net,planes,params)
         found = sorted(decode(params,rows),key=lambda b:-b.prob.sum())
         clusters = []
         for box in found:
@@ -125,7 +140,7 @@ class DetailDetector:
             return []
         # Second look around the estimated centre at native sensor detail.
         redo = [(b.center[0],b.center[1],b.width*s) for b in estimates[:4] for s in (.90,1.12)]
-        for box in decode(redo,self.net([extract(planes,*p) for p in redo])):
+        for box in decode(redo,classify_windows(self.net,planes,redo)):
             group = min(clusters,key=lambda c:c[0].distance(box))
             if group[0].distance(box)<.30:
                 group.extend([box,box])

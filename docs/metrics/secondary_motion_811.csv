@@ -1,0 +1,4 @@
+baseline,variant,group,union_localized,both_localized,baseline_localized,variant_localized,new_localized,lost_localized,new_correct,lost_correct,baseline_correct,baseline_wrong,baseline_abstain,variant_correct,variant_wrong,variant_abstain,miss_to_abstain,miss_to_correct,miss_to_wrong,abstain_to_miss,abstain_to_abstain,abstain_to_correct,abstain_to_wrong,correct_to_miss,correct_to_abstain,correct_to_correct,correct_to_wrong,wrong_to_miss,wrong_to_abstain,wrong_to_correct,wrong_to_wrong
+Six811,MovingSix811,WX_Heavy,479,479,479,479,0,0,0,21,71,57,351,50,56,373,0,0,0,0,351,0,0,0,21,50,0,0,1,0,56
+Six811,MovingSix811,M4,162,162,162,162,0,0,0,19,131,7,24,112,5,45,0,0,0,0,24,0,0,0,19,112,0,0,2,0,5
+Six811,MovingSix811,M6,564,564,564,564,0,0,0,15,302,0,262,287,0,277,0,0,0,0,262,0,0,0,15,287,0,0,0,0,0

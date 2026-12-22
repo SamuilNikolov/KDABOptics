@@ -266,6 +266,10 @@ python -m airwatch.traffic_campaign Mix811 --seed 811 --fraction .25 --until $de
 
 Inspect `Results/Recognition/weather/TrafficMix811/traffic.json` for every replacement, `TrafficReplayMix811/tracks.csv` for the multi-aircraft audit, and `TrafficDeltaMix811/delta.csv` for paired errors and abstentions. Use a new tag for different settings. Completed crop files are checked against their source recordings and projection metadata on resume. Geometry-based selection cannot exclude building occlusions.
 
+The first training manifest records 723 unique secondary exposures replacing the same number of primary exposures out of 4,860. The replacements include 244 C172P, 245 DA42 and 234 DA62 exposures. All five training groups are represented.
+
+To isolate secondary traffic, run `python -m airwatch.secondary_delta SecondaryMix811 MovingSix811 TrafficReplayMix811` after both track audits finish. Each row compares the same clip, exposure and projected secondary aircraft, even when track IDs differ. The output includes a file by group and another by clip and secondary type. Its denominator is the union of secondary aircraft observations localized in at least one replay. It cannot estimate the number missed by both. As a cross-check, the [motion filter comparison](metrics/secondary_motion_811.csv) preserves the same 479 secondary localizations in heavy rain while withholding 21 previously correct and one previously incorrect call.
+
 The [timing repeat](metrics/motion_retime_811.csv) reproduced all 12,892 observations, but the slowest M6 clip still reached 47.78 ms p95. New replay summaries report `timed_frames`, `over_30hz_budget`, p99 and OpenCV thread count. Use the timed frame count as the latency denominator. Accuracy uses only frames with a visible reference target. `airwatch.score --opencv-threads 1` enables a single-thread OpenCV comparison with ONNX Runtime settings unchanged.
 
 ### Matched OpenCV timing
@@ -279,6 +283,12 @@ python -m airwatch.paired_timing @models --groups WX_Heavy --name TimingSmoke --
 The [Windows smoke test](metrics/thread_smoke_811.csv) compared 90 frames of the first B739 departure clip, with 82 observations and no mismatches. Of the 60 timed frames, five exceeded 33.33 ms with one thread and none with two. Training was active during this short check. For a full comparison, omit the clip and frame limits, use a new output name and repeat under a recorded load. The mismatch count appears on both rows of each clip. Count it once.
 
 The monocular estimate now reuses the robust range fit and skips projecting historical rays unless a runway constraint needs them. Runway-conditioned speed still uses the ray history. These changes preserve the original decision and range formulas.
+
+### Detector input preparation
+
+Search, refinement and recovery now fill the same eight-window detector buffer. Training and callable detector adapters keep the original extraction interface. Verification compared 570 synthetic windows against the previous implementation. A separate check against saved outputs from the rain DA62 departure, rain DA42 landing and M6 DA62 departure matched all fields on the first 48 frames of each clip. Together they contained 206 observations, including 38 recovered observations.
+
+Run `python -m airwatch.benchmark --patches --iterations 40` for the [synthetic input timing comparison](metrics/patches_811.csv). It alternates implementations on the same input, checks every float32 batch and excludes network inference. For 30 windows the median dropped from 4.61 to 3.36 ms on this Windows run. The four-window p95 rose from 0.56 to 0.69 ms. Whole-pipeline timing still needs measurement under comparable load.
 
 ### Compatibility
 

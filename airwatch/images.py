@@ -67,7 +67,7 @@ class Sweep:
         return [(4*x+2,4*y+4) for x,y in points]
 
 
-def extract(planes,x,y,span,angle=0):
+def _sample(planes,x,y,span,angle):
     scale = span/64.
     a = np.radians(angle)
     c,s = scale*np.cos(a),scale*np.sin(a)
@@ -78,4 +78,22 @@ def extract(planes,x,y,span,angle=0):
     hp = cv2.subtract(g,cv2.GaussianBlur(g,(11,11),2.2),dtype=cv2.CV_32F)
     # Local contrast normalization, independent of the sensor's exposure settings.
     gain = 1./max(3.,cv2.meanStdDev(hp)[1][0,0])
+    return hp,d,gain
+
+
+def extract(planes,x,y,span,angle=0):
+    hp,d,gain = _sample(planes,x,y,span,angle)
     return np.stack((hp*gain,d.astype('f')*gain*.55)).clip(-5,5)
+
+
+def fill_batch(buf,planes,windows):
+    """Write detector inputs in place. Preserve gain precision through the final multiply."""
+    if len(windows)>len(buf):
+        raise ValueError('too many windows for the network batch')
+    for dest,params in zip(buf,windows):
+        hp,d,gain = _sample(planes,*params,0.)
+        np.multiply(hp,gain,out=dest[0])
+        dest[1] = d.astype('f')*gain*.55
+    # The clipping boundaries are exactly representable in float32.
+    sample = buf[:len(windows)]
+    np.clip(sample,-5.,5.,out=sample)

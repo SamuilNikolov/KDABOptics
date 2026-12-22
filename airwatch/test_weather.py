@@ -15,6 +15,38 @@ from .weather_trials import plan,arguments
 
 
 class WeatherTests(unittest.TestCase):
+    def test_detector_input_parity(self):
+        from .images import extract,fill_batch
+        rng = np.random.default_rng(771)
+        buf = np.full((8,2,56,96),9.,'f')
+        params = [(0,0,64),(159,93,324),(63.33,18.51,87.45),(79,52,45),
+                  (-4,71,96),(99,66,156),(78,19,221)]
+        for upper in (1,4,10,11,16,32,256):
+            planes = rng.integers(0,upper,(2,94,160),dtype='u1')
+            planes[1,20:50,32:44] = 255
+            expected = np.asarray([extract(planes,*p) for p in params],dtype='f')
+            fill_batch(buf,planes,params)
+            np.testing.assert_array_equal(buf[:7],expected)
+            self.assertTrue(np.all(buf[7]==9))
+        with self.assertRaises(ValueError):
+            fill_batch(buf,planes,params*2)
+
+    def test_detector_chunking_and_fallback(self):
+        from .images import extract
+        from .infer import classify_windows
+        rng = np.random.default_rng(417)
+        planes = rng.integers(0,256,(2,100,176),dtype='u1')
+        net = Network(backend='opencv')
+        params = [(4+8*i,50,55.75+i) for i in range(19)]
+        for n in (0,1,4,8,9,19):
+            xs = params[:n]
+            patches = [extract(planes,*p) for p in xs]
+            expected = net(patches)
+            actual = classify_windows(net,planes,xs)
+            self.assertEqual(actual.shape,(n,15))
+            np.testing.assert_array_equal(expected,actual)
+            np.testing.assert_array_equal(classify_windows(lambda x:x,planes,xs),patches)
+
     def test_auxiliary_coverage_excludes_reserve_and_overlap(self):
         from .traffic_views import eligible,isolated
         for group in (*VALIDATION,*TEST):

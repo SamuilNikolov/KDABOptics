@@ -1,0 +1,7 @@
+platform,arch,opencv,numpy,windows,mode,iterations,ms50,ms95
+Windows,AMD64,4.11.0,2.1.3,4,list,40,0.4482,0.5556
+Windows,AMD64,4.11.0,2.1.3,4,buffer,40,0.4194,0.6938
+Windows,AMD64,4.11.0,2.1.3,8,list,40,0.9327,1.7496
+Windows,AMD64,4.11.0,2.1.3,8,buffer,40,0.8406,1.343
+Windows,AMD64,4.11.0,2.1.3,30,list,40,4.6105,5.5034
+Windows,AMD64,4.11.0,2.1.3,30,buffer,40,3.3638,5.0903

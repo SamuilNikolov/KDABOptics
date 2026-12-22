@@ -3,8 +3,7 @@ from dataclasses import dataclass
 from collections import deque
 import numpy as np
 
-from .images import extract
-from .infer import Box,decode,fuse
+from .infer import Box,decode,fuse,classify_windows
 
 
 @dataclass
@@ -129,8 +128,8 @@ def recover(detector,tracker,boxes,t):
             break
     if not candidates:
         return []
-    batch = [extract(detector.planes,*v) for _,params in candidates for v in params]
-    outputs = detector.net(batch)
+    windows_to_try = [v for _,params in candidates for v in params]
+    outputs = classify_windows(detector.net,detector.planes,windows_to_try)
     recovered = []
     for i,(track,params) in enumerate(candidates):
         votes = [b for b in decode(params,outputs[i*4:i*4+4]) if b.prob.sum()>=.65]
