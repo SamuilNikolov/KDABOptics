@@ -290,6 +290,24 @@ Search, refinement and recovery now fill the same eight-window detector buffer. 
 
 Run `python -m airwatch.benchmark --patches --iterations 40` for the [synthetic input timing comparison](metrics/patches_811.csv). It alternates implementations on the same input, checks every float32 batch and excludes network inference. For 30 windows the median dropped from 4.61 to 3.36 ms on this Windows run. The four-window p95 rose from 0.56 to 0.69 ms. Whole-pipeline timing still needs measurement under comparable load.
 
+### Secondary traffic and paint sensitivity
+
+The [secondary comparisons](metrics/secondary_mix_811.csv) match detections by clip, frame and reference aircraft. Replacing 723 training examples with other aircraft of the same type in the scene reduced wrong secondary calls in heavy rain from 56 to 4. All 52 changes were abstentions. Correct calls rose from 50 to 52 among 479 localized secondary exposures. Primary correct counts changed from 4897 to 4934 in heavy rain, 2616 to 2613 in M4 and 2632 to 2589 in M6. Under concurrent Windows load, 953 of 5347 heavy-rain frames exceeded 33.33 ms for visual processing. M4 and M6 had 436 of 2683 and 986 of 2705 over budget respectively. These figures exclude decoding and rendering.
+
+In the [stepped comparison](metrics/paint_mix_811.csv), wrong calls fell from 50 to 5 in 10,800 exposures. Correct calls also fell by 48. Consistently correct decisions across all five finishes fell from 1002 to 934 of 2160 aligned ticks. Blue DA42 departure regressed from 148 to 129 correct out of 540. White DA62 departure improved from 230 to 317 correct, with 42 and 5 wrong calls respectively. These are correlated exposures from synthetic development flights. The same-paint repeat also varies.
+
+The [decision timeline](metrics/paint_onset_811.csv) measures scene time from first shared visibility to the fifth consecutive correct call. A gap longer than 100 ms or an omitted exposure breaks the streak. A blank means the criterion was never met. This diagnostic includes waiting for the track to confirm. It does not measure inference latency.
+
+```powershell
+python -m airwatch.secondary_delta SecondaryMix811 MovingSix811 TrafficReplayMix811
+python -m airwatch.decision_timeline OnsetCoats811 MovingSixStep811 TrafficStep811 --stepped
+python -m airwatch.weather_review KDABCompare811
+```
+
+Use fresh output names. The ten-second review shows baseline visual decisions in the first six seconds. The final four compare the baseline and TrafficStep811 on matched DA62 recordings. Titles identify the simulated aircraft. The fixed 4× crops are for inspection only. The evaluation reads the native sensor. Add `--save` to material_cadence to archive all per-frame tracks.
+
+For an offline sensor comparison, use `python -m airwatch.material_trials --stepped --edge 1536 --actors DA62 --phases departure` to preview the run names. Add `--capture` to render. Pass the same edge, actors and phases to material_cadence with `--hz 30 --skew-ms 2 --stepped --check`. Compare native processing with a separate `--normalize` replay. The new recordings use separate names. Keep the same 1024 cube and field of view. At 1536×864 fixed pixel blur has a smaller angular footprint than at 1280×720.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

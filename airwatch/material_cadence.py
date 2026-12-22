@@ -59,8 +59,8 @@ def common_grid(series,hz=10,skew=.04):
     return np.array(ticks),np.array(indices).T,np.array(observed).T,len(grid)
 
 
-def prepare(actor,phase,take,hz,skew,stepped=False):
-    recs = [Recording(verify(setup(actor,phase,c,take,stepped))) for c in COATS]
+def prepare(actor,phase,take,hz,skew,stepped=False,edge=1280):
+    recs = [Recording(verify(setup(actor,phase,c,take,stepped,edge))) for c in COATS]
     lens = recs[0].lenses[0]
     for rec in recs[1:]:
         other = rec.lenses[0]
@@ -120,7 +120,7 @@ def audit_ticks(frames):
 
 
 def group(actor,phase,net,opts):
-    recs,grid,indices,observed,n = prepare(actor,phase,opts.take,opts.hz,opts.skew_ms/1000,opts.stepped)
+    recs,grid,indices,observed,n = prepare(actor,phase,opts.take,opts.hz,opts.skew_ms/1000,opts.stepped,opts.edge)
     if not quality(grid,n,opts.hz):
         raise ValueError(f'{actor} {phase} failed the shared timing check. Inspect --check before scoring.')
     summaries = []
@@ -129,7 +129,9 @@ def group(actor,phase,net,opts):
     for coat,rec,idx,actual in zip(COATS,recs,indices,observed):
         clock = actual if opts.clock=='measured' else grid
         selection = dict(zip(idx.tolist(),clock.tolist()))
+        dump = ROOT/opts.name/f'{actor}_{phase}_{coat}.json' if opts.save else None
         summary,results = assess(rec.path,net,1,segment=opts.segment,outline=opts.outline,
+                                 dump=dump,normalize=opts.normalize,
                                  sweep=opts.sweep,crop_mode=opts.crop_mode,exposures=selection,
                                  pair=opts.pair,history_s=opts.history,recheck=opts.recheck,
                                  confirmations=opts.confirmations,clutter_check=opts.clutter_check)
@@ -165,6 +167,9 @@ def main():
     p.add_argument('name',nargs='?')
     p.add_argument('--take',type=int,default=1)
     p.add_argument('--stepped',action='store_true')
+    p.add_argument('--edge',type=int,choices=(1280,1536),default=1280)
+    p.add_argument('--normalize',action='store_true',help='score using the 1280-wide recognition path')
+    p.add_argument('--save',action='store_true',help='save every visual track for offline video review')
     p.add_argument('--check',action='store_true',help='audit shared frame times without loading models')
     p.add_argument('--actors',choices=AIRFRAMES,nargs='+',default=AIRFRAMES)
     p.add_argument('--phases',choices=PASSES,nargs='+',default=PASSES)
@@ -188,7 +193,7 @@ def main():
     if a.check:
         for actor in a.actors:
             for phase in a.phases:
-                _,g,_,observed,n = prepare(actor,phase,a.take,a.hz,a.skew_ms/1000,a.stepped)
+                _,g,_,observed,n = prepare(actor,phase,a.take,a.hz,a.skew_ms/1000,a.stepped,a.edge)
                 print(actor,phase,'pass' if quality(g,n,a.hz) else 'reject',
                       len(g),'of',n,'max gap',round(float(np.diff(g).max(initial=0)),3),
                       'spread ms',round(float(np.ptp(observed,axis=0).max())*1000,3))

@@ -10,14 +10,19 @@ AIRFRAMES = ('DA62','DA42')
 PASSES = ('landing','departure')
 
 
-def setup(actor,phase,coat,take=1,stepped=False):
+def setup(actor,phase,coat,take=1,stepped=False,edge=1280):
     if actor not in AIRFRAMES or phase not in PASSES or coat not in COATS:
         raise ValueError('invalid Diamond trial')
     if type(take)!=int or not 1<=take<=99:
         raise ValueError('invalid recording number')
     prefix = ('CoatStep' if stepped else 'Coat')+('' if take==1 else str(take))
+    if edge not in (1280,1536) or (edge==1536 and not stepped):
+        raise ValueError('1536 px requires stepped recording')
+    if edge!=1280:
+        prefix += f'E{edge}'
     tag = f'{prefix}_{actor}_{phase}_{coat}'
     args = arguments('Heavy',phase,tag)+['--runway-actor',actor]
+    args[args.index('--edge')+1] = str(edge)
     if stepped:
         args[args.index('--cap')+1] = '30'
         args.append('--diamond-step')
@@ -37,7 +42,8 @@ def verify(args):
     path = videos[0].parent
     info = read(path/'trial.json')
     expected = args[args.index('--diamond-paint')+1] if '--diamond-paint' in args else None
-    if (info['actor']!=args[args.index('--runway-actor')+1] or info['progress'] is not None
+    if (info['edge']!=int(args[args.index('--edge')+1])
+            or info['actor']!=args[args.index('--runway-actor')+1] or info['progress'] is not None
             or info.get('step_hz')!=(30 if '--diamond-step' in args else None)
             or info.get('diamond_paint')!=expected):
         raise ValueError('unexpected material, actor or streaming data '+folder.name)
@@ -52,12 +58,13 @@ def main():
     p.add_argument('--coats',nargs='+',choices=COATS,default=COATS)
     p.add_argument('--capture',action='store_true')
     p.add_argument('--stepped',action='store_true')
+    p.add_argument('--edge',type=int,choices=(1280,1536),default=1280)
     p.add_argument('--take',type=int,default=1,help='independent recording number, starts at one')
     a = p.parse_args()
     for actor in a.actors:
         for phase in a.phases:
             for coat in a.coats:
-                args = setup(actor,phase,coat,a.take,a.stepped)
+                args = setup(actor,phase,coat,a.take,a.stepped,a.edge)
                 parse_trial(args)
                 print(args[0],flush=True)
                 if not a.capture:

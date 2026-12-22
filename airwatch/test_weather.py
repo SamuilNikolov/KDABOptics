@@ -15,6 +15,39 @@ from .weather_trials import plan,arguments
 
 
 class WeatherTests(unittest.TestCase):
+    def test_sustained_answer(self):
+        from .decision_timeline import timeline
+        labels = ['', 'DA42', 'DA42', 'DA62', 'DA62', 'DA62', 'DA62', 'DA62']
+        samples = [(i,i/30,l) for i,l in enumerate(labels)]
+        row = timeline(samples,'DA62')
+        self.assertEqual(row['first_answer_ms'],33.333)
+        self.assertEqual(row['first_correct_ms'],100)
+        self.assertEqual(row['first_sustained_ms'],233.333)
+        self.assertEqual(row['switches'],1)
+        self.assertEqual(row['longest_wrong_frames'],2)
+        self.assertEqual(row['unanswered'],1)
+        for idx,t in [(8,.25),(7,.5)]:
+            changed = samples[:-1]+[(idx,t,'DA62')]
+            self.assertIsNone(timeline(changed,'DA62')['first_sustained_ms'])
+        for bad in [(7,.25,'DA62'),(8,.2,'DA62'),(8,float('nan'),'DA62'),(8,.3,'other')]:
+            with self.assertRaises(ValueError):
+                timeline(samples+[bad],'DA62')
+
+    def test_detail_step_tag(self):
+        from .material_trials import setup
+        args = ('DA62','departure','white')
+        lo = setup(*args,stepped=True)
+        hi = setup(*args,stepped=True,edge=1536)
+        self.assertEqual(hi[0],'CoatStepE1536_DA62_departure_white')
+        self.assertNotEqual(hi[0],lo[0])
+        self.assertEqual(hi[hi.index('--edge')+1],'1536')
+        hi[hi.index('--edge')+1] = '1280'
+        self.assertEqual(lo[1:],hi[1:])
+        with self.assertRaises(ValueError):
+            setup(*args,stepped=True,edge=1920)
+        with self.assertRaises(ValueError):
+            setup(*args,edge=1536)
+
     def test_detector_input_parity(self):
         from .images import extract,fill_batch
         rng = np.random.default_rng(771)
