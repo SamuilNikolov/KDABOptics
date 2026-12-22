@@ -1259,6 +1259,22 @@ These [paired Windows timings](metrics/demand_timing_811.csv) alternate which ar
 
 The on-demand arm lost one correct DA42 label. Both arms retained 169 correct secondary labels on the white departure and issued no wrong or unmatched labels on these two passes. Under concurrent load 1,008 of 1,020 timed on-demand frames exceeded the 30 Hz budget before rendering or delivery. The speed gain is insufficient for live Full HD at that rate.
 
+#### Checking the same fallback across all finishes
+
+Use the same publication policy in `material_cadence`, `score` and `run`. The timing preflight confirmed 540 simultaneous exposures at each of the four aircraft and flight phase combinations, with zero measured spread across five finishes. The preflight reads clocks only. Remove `--check` and supply a fresh run name for inference.
+
+```powershell
+$r = 'Results/Recognition/weather'
+python -m airwatch.material_cadence DemandHD811 --check --stepped --save --edge 1920 --reference-gates --hz 30 --skew-ms 2 --backend cpu --weights "$r/Robust811/detail.onnx" --segment "$r/Edge811/mask.onnx" --outline "$r/TrafficMix811/outline.onnx" --pair "$r/Standard811/mask.onnx" "$r/Standard811/outline.onnx" --history 6 --recheck --clutter-check --startup-margin --retain --sustain --crop-mode polarity --sweep slow_search --release-policy half_rate --outline-coverage 0.5 --motion-support 0.5 --min-msl-m 0 --frame-margin 0.1 --demand-fallback
+python -m airwatch.demand_delta DemandPaintDelta811 SlowSearchHD811 SlowHD811 DemandHD811
+python -m airwatch.paint_fleet DemandPaintFleet811 DemandHD811
+python -m airwatch.demand_delta DemandWeatherDelta811 SearchWeather811 SlowWeather811 DemandWeather811 --weather
+```
+
+The two delta commands require completed replays. The weather command also requires their tracking audits. The comparison checks all exposure times, IDs, image geometry, rays and recheck flags before measuring type changes. The paint path checks model hashes. Older weather summaries record only the second model pair's hashes, so retain the commands specifying the primary models.
+
+The summary compares short, full and on-demand decisions under 50% motion support. Gains and losses use the full second silhouette as the reference policy. Misses count aircraft absent from the tracks, including misses in all arms. Withheld labels count localized aircraft without a published type. The changes file, when present, also records differences in metric availability. Timings come from the on-demand replay alone. Use the alternating timing tool for relative speed claims.
+
 #### Whole-fleet weather replay
 
 These are development replays of ten 720p heavy rain passes, five 944 × 531 mixed M4 passes and five 720p rooftop M6 passes. All counts are correlated aircraft exposures. The interior fallback combines two recorded histories on identical tracks. It is an offline decision test. Only the individual sweeps have measured timings here.

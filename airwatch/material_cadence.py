@@ -12,9 +12,34 @@ from .infer import Network
 from .material_eval import compare
 from .material_trials import setup,verify,COATS,AIRFRAMES,PASSES
 from .recordings import Recording
+from .release import publication_options
 from .score import assess,table
 from .shape import CROP_MODES,motion_option
 from .weather_data import ROOT
+
+
+FALLBACKS = ('residual_fallback','selective_fallback','demand_fallback')
+RELEASE_SETTINGS = ('release_policy','frame_margin','min_msl_m','outline_coverage','motion_support',*FALLBACKS)
+
+
+def release_settings(opts):
+    """Preserve earlier signatures when no release filter was requested, including explicit zero bounds."""
+    return {k:v for k in RELEASE_SETTINGS if (v:=getattr(opts,k,None)) is not None and v is not False}
+
+
+def validate_release(opts):
+    if any(getattr(opts,k) for k in FALLBACKS) and (not opts.pair or opts.sweep!='slow_search'):
+        raise ValueError('motion fallback needs paired slow_search outlines')
+    if opts.motion_support is not None and (not opts.clutter_check or not 0<opts.motion_support<=1):
+        raise ValueError('motion support needs clutter checking and a fraction in (0, 1]')
+    if opts.outline_coverage is not None and not 0<opts.outline_coverage<=1:
+        raise ValueError('expected outline coverage in (0, 1]')
+    if opts.frame_margin is not None and not 0<=opts.frame_margin<=.5:
+        raise ValueError('expected frame margin in [0, 0.5]')
+    if opts.min_msl_m is not None and not np.isfinite(opts.min_msl_m):
+        raise ValueError('expected a finite site floor')
+    if opts.release_policy and (not opts.startup_margin or not opts.pair or not opts.history>=3.5):
+        raise ValueError('release policies need paired outlines with startup margin and >=3.5 s history')
 
 
 def common_grid(series,hz=10,skew=.04):
@@ -137,7 +162,8 @@ def group(actor,phase,net,opts):
                                  anchor_mode=opts.anchor_mode,outline_sampling=opts.outline_sampling,
                                  sweep=opts.sweep,crop_mode=opts.crop_mode,exposures=selection,
                                  pair=opts.pair,history_s=opts.history,recheck=opts.recheck,
-                                 confirmations=opts.confirmations,clutter_check=opts.clutter_check)
+                                 confirmations=opts.confirmations,clutter_check=opts.clutter_check,
+                                 **release_settings(opts))
         summaries.append(summary)
         by_tick.append({r['frame']:r for r in results})
     # Restrict comparisons to common visibility only after scoring every selected frame.
@@ -162,6 +188,8 @@ def group(actor,phase,net,opts):
                          kept=len(grid),max_gap_s=round(float(np.diff(grid).max()),3),
                          ms95=summary['ms95'],ms99=summary['ms99'],timed_frames=summary['timed_frames'],
                          over_30hz_budget=summary['over_30hz_budget'],opencv_threads=cv2.getNumThreads(),**stats))
+        if 'backup_samples' in summary:
+            rows[-1].update(backup_samples=summary['backup_samples'],ms50=summary['ms50'])
     return rows,decisions
 
 
@@ -192,6 +220,7 @@ def main():
     p.add_argument('--retain',action='store_true')
     p.add_argument('--sustain',action='store_true')
     motion_option(p)
+    publication_options(p)
     p.add_argument('--hz',type=int,default=10)
     p.add_argument('--skew-ms',type=float,default=40.)
     p.add_argument('--sweep',choices=SWEEPS,default='timed')
@@ -199,6 +228,10 @@ def main():
     p.add_argument('--crop-mode',choices=CROP_MODES,default='native')
     p.add_argument('--backend',choices=['cpu','opencv','coreml'],default='cpu')
     a = p.parse_args()
+    try:
+        validate_release(a)
+    except ValueError as error:
+        p.error(str(error))
     if (a.anchor_mode or a.outline_sampling) and (a.edge<=1280 or not a.normalize or a.sweep!='rank'):
         p.error('native sensor crops require a larger sensor and --normalize --sweep rank')
     if a.outline_sampling and not a.pair:
@@ -221,7 +254,8 @@ def main():
     cv2.setNumThreads(1)
     net = Network(a.weights,backend=a.backend)
     settings = {k:dict(file=v.name,sha256=sha256(v.read_bytes()).hexdigest()) if isinstance(v,Path)
-                else v for k,v in vars(a).items()}
+                else v for k,v in vars(a).items() if k not in RELEASE_SETTINGS}
+    settings.update(release_settings(a))
     for key in ('motion_scale','anchor_mode','outline_sampling'):
         if settings[key] is None:
             settings.pop(key)
