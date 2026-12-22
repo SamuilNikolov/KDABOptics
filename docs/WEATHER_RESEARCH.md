@@ -1014,6 +1014,10 @@ Longer motion history changed the detector response much more than the number of
 
 The opt-in `--sweep slow` applies the longer residual to both detector stages and silhouette processing. It starts with ordinary rank sampling, then compares against frames nearest 0.6 and 1.2 seconds in the past when the bounded history spans 1.2 seconds. High input rates that cannot fit that interval in 48 frames retain short sampling. To test the full pipeline, repeat the native sustained-margin paint replay with this sweep, save all 20 clips together as `SlowHD811` and run `python -m airwatch.paint_fleet FleetSlow811 SlowHD811`. A strong first-pass box alone does not establish a correct label.
 
+The [full long-history replay](metrics/fleet_slow_summary_811.csv) localized 3,283 of 8,310 secondary projections, up from 729 with ordinary rank sampling. It produced 2,950 correct secondary labels, up from 500. Primary correct calls fell by 417 to 8,841 of 10,800. The system missed 184 primary projections and withheld 1,775 labels. No assigned primary or secondary label was wrong. However, 740 additional calls were associated with partial views and 17 calls were unexplained. These do not count as correct identifications.
+
+The [per-aircraft data](metrics/fleet_slow_models_811.csv) show that 2,409 of those secondary correct calls were C172P, 526 were DA42 and just 15 were DA62. The [width breakdown](metrics/fleet_slow_widths_811.csv) uses the same geometric denominator as the earlier test. Keep long history experimental while investigating the primary losses and partial views.
+
 #### Separating motion detection from silhouette classification
 
 The `--sweep slow_search` experiment uses the same long motion history as `slow` for detection and track recovery, then supplies the original short motion signal to the silhouette models. This isolates whether longer history helps to locate slow aircraft while changing the mask used to distinguish the two Diamonds. The two stages share the grayscale frame history. The second motion image is calculated once per frame with active detections.
