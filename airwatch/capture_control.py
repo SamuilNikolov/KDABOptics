@@ -161,6 +161,40 @@ def compare(left,right):
                 changes=sum(label(x)!=label(y) for x,y in zip(left,right)))
 
 
+def common_errors(series):
+    """Every column for a measure uses exactly the same frame indices at every resolution."""
+    if set(series)!={1280,1920,3840}:
+        raise ValueError('expected three sensor widths')
+    for group in series.values():
+        validate_pair(series[1280],group)
+    for key,unit in [('angle','angle_deg'),('range_pct','range_pct'),('height','height_m'),('err_m','position_m')]:
+        def usable(row):
+            if key not in row:
+                return False
+            if not np.isfinite(row[key]) or row[key]<0:
+                raise ValueError('invalid error')
+            if key=='angle':
+                return row['found']
+            return row.get('visual_correct') and row.get('correct')
+        indices = [i for i in range(len(series[1280])) if all(usable(g[i]) for g in series.values())]
+        for edge,group in sorted(series.items()):
+            values = [group[i][key] for i in indices]
+            yield dict(edge=edge,measure=unit,frames=len(group),common=len(indices),
+                       median=round(float(np.median(values)),6) if values else None,
+                       p95=round(float(np.percentile(values,95)),6) if values else None)
+
+
+def control_weights():
+    return [ROOT/model/file for model,file in [('Robust811','detail.onnx'),('Edge811','mask.onnx'),
+            ('TrafficMix811','outline.onnx'),('Standard811','mask.onnx'),('Standard811','outline.onnx')]]
+
+
+def replay(rec,net,weights,**options):
+    return assess(rec.path,net,1,segment=weights[1],outline=weights[2],sweep='rank',
+                  crop_mode='polarity',history_s=6,pair=weights[3:],recheck=True,
+                  clutter_check=True,reference_gates=True,startup_margin=True,retain=True,**options)
+
+
 def score(name,first,cube=1024,*,uhd_trials=None):
     runs = list(schedule(first,cube))
     sizes = SIZES
@@ -175,8 +209,7 @@ def score(name,first,cube=1024,*,uhd_trials=None):
             raise ValueError('duplicate or unmatched UHD capture')
         runs.extend((*key,3840,args) for key,args in selected.items())
         sizes = (*SIZES,3840)
-    weights = [ROOT/model/file for model,file in [('Robust811','detail.onnx'),('Edge811','mask.onnx'),
-               ('TrafficMix811','outline.onnx'),('Standard811','mask.onnx'),('Standard811','outline.onnx')]]
+    weights = control_weights()
     cv2.setNumThreads(1)
     net = Network(weights[0],backend='cpu')
     captures,comparisons,poses,frames = [],[],[],[]
@@ -190,9 +223,7 @@ def score(name,first,cube=1024,*,uhd_trials=None):
     for order,(actor,phase,take,edge,args) in enumerate(runs,1):
         rec,meta,stats = check(args,edge)
         inputs[args[0]] = input_hashes(rec.path)
-        summary,decisions = assess(rec.path,net,1,segment=weights[1],outline=weights[2],sweep='rank',
-                                   crop_mode='polarity',history_s=6,pair=weights[3:],recheck=True,
-                                   clutter_check=True,reference_gates=True,startup_margin=True,retain=True)
+        summary,decisions = replay(rec,net,weights)
         truth = evaluation_labels(rec)
         other,settings,state = reference.setdefault(actor,(rec,meta,truth['state']))
         if (truth['model']!=actor or not truth['visible'].all() or len(decisions)!=540
@@ -207,9 +238,13 @@ def score(name,first,cube=1024,*,uhd_trials=None):
                              moving_samples=(4 if edge==3840 else 2)*cube,**stats,
                              compute95_ms=summary['ms95'],over_budget=summary['over_30hz_budget']))
         print(args[0],stats['delivery_fps'],summary['ms95'],flush=True)
+    common = []
     for actor,phase in CASES:
         takes = sorted({t for t,e in trials[actor]})
         for take in takes:
+            if 3840 in sizes:
+                common.extend(dict(actor=actor,phase=phase,take=take,**r)
+                              for r in common_errors({e:trials[actor][take,e] for e in sizes}))
             for lo,hi in combinations(sizes,2):
                 label = f'{lo*9//16}p_to_{hi*9//16}p'
                 compare_trials(actor,phase,label,take,trials[actor][take,lo],trials[actor][take,hi])
@@ -226,6 +261,8 @@ def score(name,first,cube=1024,*,uhd_trials=None):
     table(folder/'paired.csv',comparisons)
     table(folder/'pose.csv',poses)
     table(folder/'decisions.csv',frames)
+    if common:
+        table(folder/'common.csv',common)
 
 
 def main():

@@ -12,10 +12,58 @@ from .capture_control import schedule,conditions,timing,compare,paired_pose,veri
 from .source_delta import decision,contrast,load,rows
 from .uhd_trial import plan
 from .detail_budget import budget
+from .capture_control import common_errors
 from .transport_probe import runs,summarize
+from .uhd_replay import MODES,summarize as replay_summary
+from .run import Analyzer
 
 
 class CaptureControlTests(unittest.TestCase):
+    def test_same_three_sensor_subset(self):
+        def item(i):
+            return dict(frame=i,found=True,angle=.001*i,visual_correct=True,correct=True,range_pct=i)
+        clips = {w:[item(i) for i in range(4)] for w in (1280,1920,3840)}
+        clips[1280][0] = dict(frame=0,found=False)
+        clips[1920][1]['visual_correct'] = False
+        clips[3840][2]['correct'] = False
+        rows = list(common_errors(clips))
+        self.assertEqual(len(rows),12)
+        for row in rows:
+            expected = {'angle_deg':(3,.002),'range_pct':(1,3)}.get(row['measure'],(0,None))
+            self.assertEqual((row['common'],row['median']),expected)
+        clips[1920][0]['frame'] = 1
+        with self.assertRaises(ValueError):
+            list(common_errors(clips))
+
+    def test_half_detail_keeps_native_lens(self):
+        lens = SimpleNamespace(w=3840,h=2160,model=1,spec={'fov':8})
+        engine = Analyzer({0:lens},method='cnn',sweep='rank',half_detail=True,reference_gates=True)
+        self.assertEqual(engine.search.scale,.5)
+        self.assertEqual(engine.gate_scale,1/3)
+        self.assertIs(engine.lens,lens)
+        for opts in [dict(normalize=True),dict(reference_sweep=True)]:
+            with self.assertRaises(ValueError):
+                Analyzer({0:lens},method='cnn',half_detail=True,**opts)
+        with self.assertRaises(ValueError):
+            Analyzer({0:lens,1:lens},half_detail=True)
+        lens.w = 1920
+        with self.assertRaises(ValueError):
+            Analyzer({0:lens},half_detail=True)
+
+    def test_four_way_angle_support(self):
+        series,reports = {},{}
+        for j,mode in enumerate(MODES):
+            series[mode] = [dict(frame=i,found=True,angle=i*.01) if i!=j
+                            else dict(frame=i,found=False) for i in range(5)]
+            reports[mode] = dict(timed_frames=5,found=4,visual_correct=0,ms50=10,ms95=12,over_30hz_budget=0)
+        scores = list(replay_summary(series,reports))
+        self.assertEqual(len(scores),4)
+        for s in scores:
+            self.assertEqual((s['paired'],s['paired_deg95'],s['missed'],s['abstained']),(1,.04,1,4))
+        reports['native']['found'] = 5
+        with self.assertRaises(ValueError):
+            list(replay_summary(series,reports))
+
     def test_no_encoder_probe(self):
         from overnight import parse_trial
         items = list(runs(2,'DA42'))

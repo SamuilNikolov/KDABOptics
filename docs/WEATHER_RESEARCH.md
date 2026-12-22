@@ -704,6 +704,8 @@ python -m airwatch.outage_audit AuditGaps811 PacedBridge811 PacedRetry811
 
 This offline pass reproduces each burst schedule and requires the primary track IDs, labels and ray errors to match the paced replay exactly. After inference it assigns tracks to all visible aircraft using one-to-one projected center matching. Each surviving track with two measurements at least 350 ms apart contributes one crossing. Labels can change while object identity stays the same. A crossing is unresolved if either endpoint has no unambiguous assignment. Counts of switches across the gap and identity changes anywhere in the clip are separate. The per-clip counts also include secondary, edge, duplicate and unexplained observations. No recovery times are measured during this audit.
 
+All [56 observed crossings](metrics/gap_audit_links_811.csv) under retry linked the same primary aircraft before and after the gap. No secondary aircraft crossed a gap with a persistent track, so the test gives no evidence about secondary continuity. The [audit totals](metrics/gap_audit_summary_811.csv) show 172 correct secondary calls out of 315 secondary observations for each policy. Both had one unexplained visual call among 643 unmatched observations. This occurred in the [blue DA62 departure](metrics/gap_audit_clips_811.csv) at frame 304, when the box width rose from 161 to 295 pixels in one frame. Its type was DA62, but the projected center failed the association test. Investigate width and center stability on other clips before changing the tracker.
+
 ### Controlled rendering comparison
 
 Use two take numbers on the same single-eye transfer path. The blue DA42 departure runs 720p, Full HD, Full HD, 720p. The blue DA62 landing reverses that order. The two cases were chosen because earlier results showed gains on one and losses on the other. The control checks the weather settings, lens, scene times, reference poses and delivery sequence. It records GPU readback and reader timing separately. It compares each pair of resolutions and also measures variation between repeated captures at the same resolution.
@@ -784,6 +786,20 @@ The first DA62 landing at the same cap delivered 3.59 frames/s under load. It mi
 python -m airwatch.uhd_trial --first 2 --cap 10 --actor DA42 --capture
 python -m airwatch.uhd_trial --first 2 --cap 10 --actor DA42 --score UHDDeparture811
 ```
+
+#### Native resolution on one blue DA42 departure
+
+The [three-size comparison](metrics/uhd_departure_paired_811.csv) uses 540 exposures from one heavy-rain maneuver. All three views share scene times and calibration. [Reader and replay timings](metrics/uhd_departure_capture_811.csv) came from separate passes. The replay ran under heavy contention and excludes video decoding. The same 720p and Full HD recordings previously scored in 12.78 and 16.95 ms p95, with identical decisions. There is no low-load UHD timing yet.
+
+| Sensor | Correct | Wrong | Missed | Abstained | p95 compute under load | p95 ray error on 261 common frames |
+|---|---:|---:|---:|---:|---:|---:|
+| 720p | 95 | 0 | 74 | 371 | 38.97 ms | 0.03737° |
+| Full HD | 205 | 0 | 39 | 296 | 52.49 ms | 0.02921° |
+| UHD | 123 | 0 | 252 | 165 | 98.92 ms | 0.02229° |
+
+UHD improved angular precision where all three found the aircraft, but missed 252 frames. Full HD yielded the most correct answers. On the [77 common correct metric estimates](metrics/uhd_departure_common_811.csv) median absolute range error was 7.94%, 1.27% and 4.89% respectively. The [pairwise pose comparisons](metrics/uhd_departure_pose_811.csv) have different denominators. One aircraft in a single maneuver cannot establish a preferred resolution for other types or weather.
+
+Run `python -m airwatch.uhd_replay UHDScale811 UHDDeparture811` to compare four search modes on that saved UHD recording. Native uses a full-size motion history. Half uses 1920 × 1080 for detection and outlines. Normalize uses 1280 × 720. Reference ranks a reduced residual and samples the networks at native resolution. All report points in the original camera coordinates. The comparison fixes the model and recording hashes, limits decoding to one FFmpeg thread and requires that native decisions match the original replay. The live `--half-detail` option accepts one UHD aperture only.
 
 #### Timing without video encoding
 

@@ -1,0 +1,7 @@
+run,actor,clips,n,observations,crossings,same,switch,unresolved,identity_changes,target,target_calls,target_correct,secondary,secondary_calls,secondary_correct,duplicate,duplicate_calls,edge,edge_calls,unexplained,unexplained_calls,target_wrong,target_abstained,secondary_wrong,secondary_abstained
+PacedBridge811,all,12,5616,6237,0,0,0,0,0,5259,3448,3350,315,172,172,0,0,20,0,643,1,98,1811,0,143
+PacedBridge811,DA42,6,2808,3053,0,0,0,0,0,2618,1752,1752,142,70,70,0,0,20,0,273,0,0,866,0,72
+PacedBridge811,DA62,6,2808,3184,0,0,0,0,0,2641,1696,1598,173,102,102,0,0,0,0,370,1,98,945,0,71
+PacedRetry811,all,12,5616,6352,56,56,0,0,0,5374,3560,3560,315,172,172,0,0,20,0,643,1,0,1814,0,143
+PacedRetry811,DA42,6,2808,3113,29,29,0,0,0,2678,1847,1847,142,70,70,0,0,20,0,273,0,0,831,0,72
+PacedRetry811,DA62,6,2808,3239,27,27,0,0,0,2696,1713,1713,173,102,102,0,0,0,0,370,1,0,983,0,71

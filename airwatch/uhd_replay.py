@@ -1,0 +1,89 @@
+"""Compare search scales on the same native UHD sensor exposures, one CPU replay at a time."""
+import argparse
+from hashlib import sha256
+import json
+
+import cv2
+import numpy as np
+
+from .capture_control import CASES,control_weights,replay,input_hashes,compare,paired_pose
+from .infer import Network
+from .recordings import read
+from .score import table
+from .sensor_delta import angle_stats
+from .source_delta import decision,rows
+from .uhd_trial import matched,plan
+from .weather_data import ROOT
+
+
+MODES = {'native':{},'half':{'half_detail':True},'normalize':{'normalize':True},
+         'reference':{'reference_sweep':True}}
+
+
+def summarize(series,reports):
+    if list(series)!=list(MODES) or set(reports)!=set(series):
+        raise ValueError('incomplete search scale comparison')
+    errors = [[r.get('angle',np.nan) for r in group] for group in series.values()]
+    for (name,group),angles in zip(series.items(),angle_stats(errors),strict=True):
+        score = reports[name]
+        counts = compare(series['native'],group)
+        if (score['timed_frames']!=len(group) or angles['found']!=score['found']
+                or counts['other_correct']!=score['visual_correct']):
+            raise ValueError('replay summary and frame decisions disagree')
+        yield dict(mode=name,correct=counts['other_correct'],wrong=counts['other_wrong'],
+                   missed=counts['other_missed'],abstained=counts['other_abstained'],
+                   gains=counts['gains'],losses=counts['losses'],**angles,
+                   ms50=score['ms50'],ms95=score['ms95'],over_budget=score['over_30hz_budget'])
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('name')
+    p.add_argument('source',help='verified three-size score directory')
+    p.add_argument('--first',type=int,default=2)
+    p.add_argument('--cap',type=int,choices=(10,15,30),default=10)
+    p.add_argument('--actor',choices=[a for a,_ in CASES],default='DA42')
+    args = p.parse_args()
+    if not args.name.isidentifier() or not args.source.isidentifier() or (ROOT/args.name).exists():
+        p.error('use local experiment names and a new output directory')
+    source = ROOT/args.source
+    actor,phase,take,control,uhd = next(r for r in plan(args.first,args.cap) if r[0]==args.actor)
+    rec,_ = matched(control,uhd)
+    files = input_hashes(rec.path)
+    weights = control_weights()
+    hashes = {w.relative_to(ROOT).as_posix():sha256(w.read_bytes()).hexdigest() for w in weights}
+    if (files!=read(source/'inputs.json').get(uhd[0]) or hashes!=read(source/'weights.json')):
+        raise ValueError('changed recording or weights')
+    original = [decision(r) for r in rows(source,'decisions.csv')
+                if (r['actor'],r['phase'],r['take'],r['edge'])==(actor,phase,str(take),'3840')]
+    if len(original)!=540:
+        raise ValueError('expected one saved native decision per frame')
+    cv2.setNumThreads(1)
+    net = Network(weights[0],backend='cpu')
+    series,reports = {},{}
+    paired,poses,frames = [],[],[]
+    for name,options in MODES.items():
+        print(name,flush=True)
+        report,group = replay(rec,net,weights,single_decoder=True,**options)
+        if name=='native':
+            # Verify exposure identity and decisions before using a smaller decoder pool.
+            if any(decision({k:str(v) for k,v in row.items() if v is not None})!=saved
+                   for row,saved in zip(group,original,strict=True)):
+                raise ValueError('native replay changed')
+        series[name],reports[name] = group,report
+        paired.append(dict(mode=name,**compare(original,group)))
+        poses.extend(dict(mode=name,**v) for v in paired_pose(original,group))
+        frames.extend(dict(mode=name,**r) for r in group)
+    summary = list(summarize(series,reports))
+    out = ROOT/args.name
+    out.mkdir(exist_ok=False)
+    table(out/'summary.csv',summary)
+    table(out/'native_pairs.csv',paired)
+    table(out/'pose.csv',poses)
+    table(out/'decisions.csv',frames)
+    (out/'settings.json').write_text(json.dumps(dict(vars(args),inputs=files,weights=hashes,
+        modes=MODES,single_decoder=True,backend='cpu',opencv=cv2.__version__),indent=2),encoding='utf8')
+
+
+if __name__=='__main__':
+    main()

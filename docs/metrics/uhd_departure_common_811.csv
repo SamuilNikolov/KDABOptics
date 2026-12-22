@@ -1,0 +1,13 @@
+actor,phase,take,edge,measure,frames,common,median,p95
+DA42,departure,2,1280,angle_deg,540,261,0.020539,0.037366
+DA42,departure,2,1920,angle_deg,540,261,0.012952,0.02921
+DA42,departure,2,3840,angle_deg,540,261,0.010321,0.02229
+DA42,departure,2,1280,range_pct,540,77,7.940868,8.669211
+DA42,departure,2,1920,range_pct,540,77,1.270041,3.116877
+DA42,departure,2,3840,range_pct,540,77,4.89095,7.377783
+DA42,departure,2,1280,height_m,540,77,0.801304,1.194182
+DA42,departure,2,1920,height_m,540,77,0.152787,0.386942
+DA42,departure,2,3840,height_m,540,77,0.357189,1.33305
+DA42,departure,2,1280,position_m,540,77,76.178152,84.686707
+DA42,departure,2,1920,position_m,540,77,12.2838,27.494761
+DA42,departure,2,3840,position_m,540,77,43.748832,72.724401

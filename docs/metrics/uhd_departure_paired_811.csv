@@ -1,0 +1,4 @@
+actor,phase,comparison,take,base_correct,base_wrong,base_missed,base_abstained,other_correct,other_wrong,other_missed,other_abstained,common,base_angle95,other_angle95,gains,losses,changes
+DA42,departure,720p_to_1080p,2,95,0,74,371,205,0,39,296,451,0.034596,0.025459,128,18,146
+DA42,departure,720p_to_2160p,2,95,0,74,371,123,0,252,165,265,0.037299,0.022214,34,6,40
+DA42,departure,1080p_to_2160p,2,205,0,39,296,123,0,252,165,283,0.028441,0.022161,12,94,106

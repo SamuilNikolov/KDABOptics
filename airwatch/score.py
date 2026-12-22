@@ -28,7 +28,7 @@ def runway_view(lens):
 def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette',normalize=False,
            segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,exposures=None,pair=None,
            recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
-           startup_margin=False,retain=False,sustain=False,motion_scale=None):
+           startup_margin=False,retain=False,sustain=False,motion_scale=None,half_detail=False,single_decoder=False):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
@@ -38,7 +38,7 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
     engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s,
                       pair=pair,recheck=recheck,confirmations=confirmations,clutter_check=clutter_check,
                       reference_gates=reference_gates,reference_sweep=reference_sweep,startup_margin=startup_margin,
-                      retain=retain,sustain=sustain,motion_scale=motion_scale)
+                      retain=retain,sustain=sustain,motion_scale=motion_scale,half_detail=half_detail)
     times = []
     rows = []
     tracks = set()
@@ -50,7 +50,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
         stamps = [exposures[i] for i in sorted(exposures)]
         if not np.isfinite(stamps).all() or np.any(np.diff(stamps)<=0):
             raise ValueError('expected increasing selected timestamps')
-    for i,frame in rec.frames(stride):
+    frames = rec.frames(stride,single_decoder=True) if single_decoder else rec.frames(stride)
+    for i,frame in frames:
         if exposures is not None and i not in exposures:
             continue
         stamp = rec.scene[i] if exposures is None else exposures[i]
@@ -118,6 +119,10 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
         report['retain'] = True
     if sustain:
         report['sustain'] = True
+    if half_detail:
+        report['half_detail'] = True
+    if single_decoder:
+        report['single_decoder'] = True
     if motion_scale is not None:
         report['motion_scale'] = motion_scale
     if pair:

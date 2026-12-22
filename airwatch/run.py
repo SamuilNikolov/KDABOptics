@@ -29,10 +29,13 @@ class Analyzer:
                  segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
                  recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
                  startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False,
-                 motion_scale=None):
+                 motion_scale=None,half_detail=False):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
+        if half_detail and (self.ring or normalize or reference_sweep or
+                            next(iter(lenses.values())).w!=3840 or next(iter(lenses.values())).h!=2160):
+            raise ValueError('half detail needs one native 3840 x 2160 camera without other resampling')
         if motion_scale is not None and (self.ring or method!='silhouette'):
             raise ValueError('independent motion normalization requires a single silhouette detail camera')
         if (bridge_gaps or retry_gap) and self.ring:
@@ -69,7 +72,8 @@ class Analyzer:
             self.lens = next(iter(lenses.values()))
             if self.lens.model!=1 or self.lens.spec['fov']>22:
                 raise ValueError('Detail estimates require a rectilinear runway lens of 22 degrees or less')
-            self.search = DetailDetector(net,1280/self.lens.w if normalize else 1.,sweep,
+            scale = .5 if half_detail else (1280/self.lens.w if normalize else 1.)
+            self.search = DetailDetector(net,scale,sweep,
                                          reference_sweep=reference_sweep)
             self.tracker = Tracker(bridge_gaps=bridge_gaps,retry_gap=retry_gap)
             self.refiner = Refiner() if method=='jet-hog' else None
@@ -294,6 +298,7 @@ def run(args,out):
                                   retain=getattr(args,'retain',False),
                                   sustain=getattr(args,'sustain',False),
                                   motion_scale=getattr(args,'motion_scale',None),
+                                  half_detail=getattr(args,'half_detail',False),
                                   reference_gates=getattr(args,'reference_gates',False),
                                   reference_sweep=getattr(args,'reference_sweep',False))
                 compare = Compare(3.,1.6,.45) if engine.ring else Compare()
@@ -355,6 +360,7 @@ def main():
     p.add_argument('--reference-gates',action='store_true',help='scale minimum type width and motion to the sensor')
     p.add_argument('--reference-sweep',action='store_true',help='rank peaks at 1280 and classify native crops')
     p.add_argument('--normalize',action='store_true',help='Resample detail sweep to 1280 px width')
+    p.add_argument('--half-detail',action='store_true',help='Process one UHD aperture at 1920 x 1080 with native coordinate output')
     p.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')
     p.add_argument('--backend',choices=['auto','cpu','opencv','coreml','cuda'],default='auto')
     p.add_argument('--stride',type=int,default=1)
