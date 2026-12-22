@@ -679,6 +679,10 @@ python -m airwatch.paced_report RetryDelta811 PacedBridge811 PacedRetry811
 python -m airwatch.outage_report RetryOutage811 PacedHD811 PacedBridge811 PacedRetry811
 ```
 
+In the [paced retry comparison](metrics/retry_paced_811.csv), the extra attempt recovered 517 correct primary answers and lost 307 that the first-attempt policy had answered correctly. The net gain was 210. Across the 5,616 delivered exposures with burst loss, the retry produced 3,560 correct, zero wrong, 1,814 abstained and 242 missed. Another 864 slots were intentionally skipped. The two windows that previously contained 98 incorrect DA62 landing labels had no errors in this replay. Correct coverage still fell by 50 on the blue DA62 landing and by 34 on the white DA62 landing. Steady and periodic playback yielded identical labels with and without retry.
+
+The [post-outage audit](metrics/retry_outages_811.csv) found the same primary track ID at 56 of 72 returns. Median time to the first localization fell from 119 to 53 ms. Five timely correct decisions occurred in the first second on 45 returns, up from 44. Median time to five such answers increased from 522 to 553 ms among recoveries. The sets of recovered windows differ. Faster location recovery alone does not establish faster classification or exclude associations with the wrong aircraft.
+
 #### All-track identity check
 
 ```powershell
