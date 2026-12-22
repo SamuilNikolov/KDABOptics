@@ -915,6 +915,27 @@ Use `python -m airwatch.uhd_decimation UHDDecimate811 UHDScale811` for an isolat
 
 The [paired Windows test](metrics/uhd_decimation_811.csv) confirmed pixel equality on all 540 frames. Direct sampling finished sooner on 521 frames. Median elapsed resize time fell from 14.98 to 6.52 ms, with a median paired saving of 7.94 ms. The median saving was 8.15 ms with linear first and 7.76 ms in the reverse order. The thread clock had many zero or 15.625 ms readings, making individual thread-time percentiles unreliable. The laptop was on battery with concurrent jobs. This comparison covers the resize operation alone. The camera still renders and transfers its full aperture.
 
+#### Joint UHD replay
+
+After the isolated anchor and outline comparisons, run `python -m airwatch.uhd_joint UHDJoint811`. Each frame is decoded once. Two analyzers keep independent tracking histories and take turns running first. The baseline uses normalized detection and outlines. The joint arm also measures native anchors and uses four-sample grid crops for luminance in the outline stage. The script verifies the recording and weight hashes. It checks each matched bearing against the anchor-only experiment, and each published primary type against the outline-only experiment. Reference poses enter after inference.
+
+| Blue DA42 departure | Correct | Wrong | Missed | Withheld | p95 angular error | Compute p50 / p95 | Above 33.33 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Normalized | 368 | 0 | 20 | 152 | 0.02812° | 28.13 / 37.10 ms | 113 / 540 |
+| Joint | 404 | 0 | 20 | 116 | 0.01997° | 30.50 / 40.04 ms | 174 / 540 |
+
+The [matched joint results](metrics/uhd_joint_811.csv) preserve the 36 additional correct answers and reduce angular p95 by about 29% over the normalized baseline. The [order breakdown](metrics/uhd_joint_timing_811.csv) shows that the joint arm costs more at the median in either processing order. These are Windows CPU measurements under concurrent load. The single-thread decoder alone exceeded 33.33 ms on 538 frames. Adding each arm's processing time to that frame's shared decode time exceeded the budget on all frames in both arms. Neither calculation includes Unreal rendering, camera transfer, display or waiting for reports. This is one recorded pass at a 10 fps wall cap with 30 Hz scene ticks.
+
+To reproduce the joint visual path on the original UHD recording with local experimental weights, use the following PowerShell command from the project root. Keep the full capture folder and calibration intact.
+
+```powershell
+$r = 'Results/Recognition/weather'
+$clip = 'Results/Overnight/CoatStep2E3840_DA42_departure_blue_C1120_Cap10/00_DA42_departure'
+python -m airwatch.run --recording $clip --backend cpu --normalize --sweep rank --reference-gates --weights "$r/Robust811/detail.onnx" --segment "$r/Edge811/mask.onnx" --outline "$r/TrafficMix811/outline.onnx" --pair "$r/Standard811/mask.onnx" "$r/Standard811/outline.onnx" --crop-mode polarity --history 6 --recheck --clutter-check --startup-margin --retain --anchor-mode native --outline-sampling grid --output joint.jsonl
+```
+
+Set `$clip` to the folder containing the original video and sensor metadata. The ordinary reader has its own decode and threading settings. Use the paired benchmark for timing comparisons. Neither native option is enabled by default.
+
 #### Timing without video encoding
 
 Use `python -m airwatch.transport_probe Transport811 --capture` to repeat the DA42 maneuver at all three sizes with a 30 Hz wall cap. Add `--edge 3840` for a single UHD check. This requires the matched Full HD control. These local trials still read and convert every delivered frame. They skip video composition and encoding. Only stills, metadata and timestamps are saved. No recognition runs on this stream.

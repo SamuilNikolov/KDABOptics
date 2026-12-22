@@ -343,6 +343,8 @@ def run(args,out):
                                   retain=getattr(args,'retain',False),
                                   sustain=getattr(args,'sustain',False),
                                   motion_scale=getattr(args,'motion_scale',None),
+                                    anchor_mode=getattr(args,'anchor_mode',None),
+                                    outline_sampling=getattr(args,'outline_sampling',None),
                                   half_detail=getattr(args,'half_detail',False),
                                   reference_gates=getattr(args,'reference_gates',False),
                                   reference_sweep=getattr(args,'reference_sweep',False))
@@ -407,6 +409,10 @@ def main():
     p.add_argument('--reference-gates',action='store_true',help='scale minimum type width and motion to the sensor')
     p.add_argument('--reference-sweep',action='store_true',help='rank peaks at 1280 and classify native crops')
     p.add_argument('--normalize',action='store_true',help='Resample detail sweep to 1280 px width')
+    p.add_argument('--anchor-mode',choices=('control','native'),
+                   help='refine bearings with an extra batch after normalized rank detection')
+    p.add_argument('--outline-sampling',choices=('point','grid'),
+                   help='take paired silhouette crops from the original image after normalized rank detection')
     p.add_argument('--half-detail',action='store_true',help='Process one UHD aperture at 1920 x 1080 with native coordinate output')
     p.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')
     p.add_argument('--backend',choices=['auto','cpu','opencv','coreml','cuda'],default='auto')
@@ -420,6 +426,10 @@ def main():
     p.add_argument('--delay',type=float,default=.25,help='Buffer UDP comparison by this many capture seconds')
     p.add_argument('--clock',choices=['scene','capture','poses'],default='scene')
     args = p.parse_args()
+    if (args.anchor_mode or args.outline_sampling) and (args.sweep!='rank' or not args.normalize):
+        p.error('anchor and outline sampling need --normalize --sweep rank')
+    if args.outline_sampling and not args.pair:
+        p.error('native outline sampling requires --pair MASK HEAD')
     if args.exposures is not None and (args.source is None or args.source.isdecimal()):
         p.error('--exposures requires --source with a video file')
     if args.clock=='poses' and not args.pid:
