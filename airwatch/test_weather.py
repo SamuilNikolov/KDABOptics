@@ -15,6 +15,74 @@ from .weather_trials import plan,arguments
 
 
 class WeatherTests(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec('torch'),'training dependencies optional')
+    def test_grouped_loss_ignores_missing_masks(self):
+        import torch
+        from .shape_train import hardest_views
+        # A full repaint group, a single valid silhouette, then a lost group.
+        x = torch.arange(24,dtype=torch.float32,requires_grad=True)
+        keep = torch.arange(24)<9
+        loss = hardest_views(x,keep)
+        self.assertAlmostEqual(float(loss.detach()),((7+6)/2+8)/2)
+        loss.backward()
+        expected = torch.zeros_like(x)
+        expected[6:9] = torch.tensor([.25,.25,.5])
+        torch.testing.assert_close(x.grad,expected)
+        self.assertEqual(float(hardest_views(x.detach(),~torch.ones_like(keep))),0.)
+
+    def test_matrix_parity_keys(self):
+        from .material_parity import unique
+        self.assertEqual(unique([(10,''),(11,'DA42')]),{10:'',11:'DA42'})
+        with self.assertRaises(ValueError):
+            unique([(1,''),(1,'DA62')])
+        with self.assertRaises(ValueError):
+            unique([])
+
+    def test_stepped_grid_retains_serialized_boundary(self):
+        from .material_cadence import common_grid
+        times = np.round(470.367292666+np.arange(540)/30,8)
+        stamps = times-times[0]
+        g,idx,observed,n = common_grid([stamps]*5,30,.002)
+        self.assertEqual((n,len(g)),(540,540))
+        self.assertEqual(idx.shape,(5,540))
+        self.assertAlmostEqual(np.ptp(observed,axis=0).max(),0.)
+
+    def test_matrix_classifier_matches_live(self):
+        from types import SimpleNamespace
+        from .material_matrix import predict
+        from .geometry import accept_outline
+        from .recordings import MODELS
+        grid = np.arange(10)/30
+        rng = np.random.default_rng(613)
+        raw = rng.integers(100,110,(10,2,56,96),dtype='u1')
+        raw[:,1] -= 100
+        raw[:,0,20:34,16:80] = 180
+        raw[:,1,20:34,16:80] = 85
+        rows = np.array([[i,2,i+3,64.,47.5,27.5,1] for i in range(10)])
+        for mode in ('native','polarity'):
+            single = Shape(crop_mode=mode)
+            other = Shape(crop_mode=mode)
+            expected = []
+            box = SimpleNamespace(center=np.array([47.5,27.5]),width=64.)
+            for i,t in enumerate(grid):
+                track = SimpleNamespace(ident=2,history=[(t,box)]*(i+3))
+                r = single.step(raw[i],t,track)
+                expected.append(MODELS[int(np.argmax(r[0]))] if accept_outline(r,i+3,64) else '')
+            key = 'segment','head',mode
+            for _ in range(2):
+                result = predict(rows,raw,grid,{key:other})[key]
+                self.assertEqual(result.tolist(),expected)
+            self.assertFalse(accept_outline((np.array([.8,.2]),3),5,64))
+            self.assertTrue(accept_outline((np.array([.8,.2]),4),5,64))
+
+    def test_matrix_association_excludes_clutter(self):
+        from .material_matrix import grade
+        rows = np.array([[0,2,5,64,100,130,1],[0,3,5,64,100,101,1],[1,2,5,64,100,100,0]])
+        truth = dict(center=np.full((2,2),100.),size=np.full((2,2),100.),visible=np.ones(2,bool))
+        mask,found,y = grade(rows,{'a':np.array(['DA62','DA42','DA42'])},truth,np.arange(2))
+        self.assertEqual(found.tolist(),[True,False])
+        self.assertEqual(y['a'].tolist(),['DA42',''])
+
     def test_material_stability(self):
         from .material_cadence import stability,audit_ticks,COATS
         ok,bad = 'DA62','DA42'

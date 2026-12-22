@@ -30,7 +30,9 @@ def common_grid(series,hz=10,skew=.04):
         if t.ndim!=1 or not len(t) or not np.isfinite(t).all() or np.any(np.diff(t)<0):
             raise ValueError('invalid scene clock')
     begin = int(np.ceil(max(t[0] for t in times)*hz))
-    end = int(np.floor(min(t[-1] for t in times)*hz))
+    # Timestamps in the CSV have eight fractional digits. Account for rounding
+    # at the last period boundary when subtracting two serialized times.
+    end = int(np.floor((min(t[-1] for t in times)+1.1e-8)*hz))
     grid = np.arange(begin,end+1)/hz
     selected = []
     # Minimize spread jointly. Independently snapping to the nearest frame can

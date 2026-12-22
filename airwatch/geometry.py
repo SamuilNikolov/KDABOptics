@@ -72,6 +72,14 @@ def fit(times, series):
     return np.linalg.lstsq(A*w,series*w,rcond=None)[0]
 
 
+def accept_outline(result,track_length,width):
+    if result is None or result[1]<4 or track_length<5 or width<60:
+        return False
+    scores = result[0]
+    best = float(scores.max())
+    return bool(best>=.39 and best-np.partition(scores,-2)[-2]>=.18)
+
+
 def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape_result=None):
     times = np.array([t for t,_ in track.history])
     boxes = [b for _,b in track.history]
@@ -95,7 +103,7 @@ def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape
     if shape_only:
         # No appearance-based fallback when the silhouette is weak.
         mature = mature and shape_result is not None and shape_result[1]>=4
-        confirmed = mature and best>=.39 and best-np.partition(scores,-2)[-2]>=.18
+        confirmed = accept_outline(shape_result,len(times),last.width)
         shared = mature and top>=3 and scores[3:].sum()>=.75 and scores[:3].max()<.25
     family = ('narrowbody_jet' if top>=3 else 'light_twin' if top else 'light_single')
     rays = lens.rays(anchors)[0]

@@ -11,8 +11,19 @@ from torch.nn import functional as F
 from .recordings import WORK
 
 
+def hardest_views(losses,valid):
+    """Mean of the two largest valid losses per exposure, averaged across exposures."""
+    x = losses.reshape(-1,8)
+    keep = valid.reshape_as(x)
+    count = keep.sum(1).clamp_max(2)
+    top = x.masked_fill(~keep,0).topk(2,dim=1).values
+    return (top.sum(1)/count.clamp_min(1)).sum()/(count>0).sum().clamp_min(1)
+
+
 def train(production,epochs,*,inputs_path=None,output_path=None,seed=1785,consistency=1.5,
-          twin_weight=1.,width=1):
+          twin_weight=1.,width=1,hard_fraction=0.):
+    if not 0<=hard_fraction<=1 or (hard_fraction and twin_weight!=1.):
+        raise ValueError('use uniform class weighting for hard-view comparisons')
     torch.manual_seed(seed)
     torch.set_num_threads(2)
     source = inputs_path or WORK/('shape_train.npz' if production else 'shape_fold.npz')
@@ -51,6 +62,9 @@ def train(production,epochs,*,inputs_path=None,output_path=None,seed=1785,consis
                 continue
             weights = torch.tensor([1.,twin_weight,twin_weight,1.,1.])
             loss = F.cross_entropy(out[valid],labels[valid],label_smoothing=.03,weight=weights)
+            if hard_fraction:
+                losses = F.cross_entropy(out,labels,label_smoothing=.03,reduction='none')
+                loss = (1-hard_fraction)*loss+hard_fraction*hardest_views(losses,valid)
             if inputs_path:
                 keep = valid.view(-1,8,1)
                 avg = (prob*keep).sum(1,keepdim=True)/keep.sum(1,keepdim=True).clamp_min(1)

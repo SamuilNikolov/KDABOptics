@@ -119,6 +119,42 @@ For a controlled recapture use `python -m airwatch.material_trials --stepped --a
 
 The [DA62 departure pilot](metrics/diamond_departure_grid.csv) retained 157 of 179 ticks at 10 Hz. The timed baseline identified the DA62 correctly on both stock controls at 31 ticks and on **all five** captures at only two. The polarity option pools foreground predictions from opposite contrast signs with the same motion image. It achieved 45 and 19 respectively. This reduces sensitivity to reversing contrast on a fixed crop. It cannot guarantee paint independence through detection and tracking. All five captures must be correct at the same tick for the strict score. Misses and abstentions count against it. Flight-level counts repeat on each material row. The first landing set lost 2.3 seconds between shared observations and failed the timing screen.
 
+### Screening more than one classifier
+
+Use the stepped recordings to evaluate several type networks on the same tracks. The first pass caches every candidate crop, including clutter. Subsequent passes reuse the same detector outputs. The cache key includes file hashes, the selected frame indices and times, detector weights, sweep mode and relevant source versions. Stored track crops are local evaluation data. Never train on them.
+
+```powershell
+python -m airwatch.material_matrix Stage811Timed --detector Robust811 --heads Twin811 Balanced811 Standard811 Unpaired811 --actors DA62 --phases landing
+python -m airwatch.material_cadence Direct811Timed @models --stepped --actors DA62 --phases landing --hz 30 --skew-ms 2
+python -m airwatch.material_parity Stage811Timed Direct811Timed Twin811
+```
+
+Each network sees the same image patches and maintains independent track history. Only the evaluator uses simulated poses to match predictions. `conditions.csv` separates visibility, acquisition, answers and paint switches. `ticks.csv` contains every visual decision, with an empty cell for a miss or abstention. `stability.csv` counts ticks where all finishes were answered, all were correct, all agreed on the same wrong type, or accepted labels differed. Two additional columns separate wrong variant calls from missing answers when both stock controls were correct. Compare cached results to a direct replay before using them. Always time the uncached pipeline.
+
+The first stepped DA62 landing produced exactly 540 frames per finish with zero measured time skew. Delivery ran at 16.1–20.2 fps on this workstation under load. All 2,700 decisions, including abstentions, agreed between the cached and direct Twin811 timed runs. The direct replay's slowest clip p95 was 27.2 ms of recognition compute. A single trajectory provides a controlled comparison and cannot establish performance on new aircraft.
+
+The [24 candidate comparisons](metrics/stepped_landing_811.csv) use the same five renderings and detector. Repeat the matrix command with `--sweep split` and `--sweep rank` under new output names to reproduce the other sweeps. Among these configurations the highest total correct count came from Balanced811 with rank filtering and polarity pooling. Standard811 led on the stricter simultaneous score but made more wrong calls overall. In particular, it agreed on the wrong label for 21 ticks across *every* finish. Agreement alone is insufficient.
+
+| Classifier and settings | Correct / 2,700 | Wrong | Missed or abstained | All finishes correct / 540 |
+| --- | ---: | ---: | ---: | ---: |
+| Twin811 timed, native | 1,575 | 288 | 837 | 215 |
+| Balanced811 split, polarity | 2,082 | 74 | 544 | 295 |
+| Balanced811 rank, polarity | 2,128 | 87 | 485 | 305 |
+| Standard811 rank, polarity | 2,096 | 237 | 367 | 342 |
+
+For Balanced811 with rank and polarity the white body still had just 333 correct decisions, compared with 456 on stock and 468 on the stock repeat. This gap warrants investigation on the other three passes. All rows describe one DA62 landing. DA42 and other aircraft remain essential before selecting an operating point.
+
+### Training on the hardest views
+
+The optional hard-view loss retains the same input, architecture and inference cost. For each exposure, it averages the two largest valid per-view classification losses, or the only valid one if just one mask survived. An exposure with no masks contributes nothing. `--hard-fraction .5` mixes this term equally with the original classification objective. The consistency term stays unchanged. Compare against Balanced811 using the same training crops and seed.
+
+```powershell
+python -m airwatch.weather_head Hard811 Edge811 --seed 811 --twin-weight 1 --consistency 1.5 --hard-fraction .5
+python -m airwatch.material_matrix Hard811Screen --detector Robust811 --heads Hard811 --actors DA62 --phases landing
+```
+
+In the [first hard-view run](metrics/hard_view_811.csv), native all-finish successes dropped from 249 to 184 of 540 compared with Balanced811 on the timed filter. Polarity pooling narrowed the gap to 262 versus 278, with fewer total answers. This run offers no reason to replace the balanced loss.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

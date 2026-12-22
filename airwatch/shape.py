@@ -81,18 +81,19 @@ class Shape:
     def predict(self,g,d):
         binary = self.segment(g,d)
         vec = descriptor(binary)
+        return binary,self.classify(vec)
+
+    def classify(self,vec):
         if vec is None:
-            return binary,None
+            return None
         if self.outline:
             self.head.setInput((vec*10).reshape(1,1,28,48))
             logits = self.head.forward()[0]
             q = np.exp(logits-logits.max())
-            return binary,q/q.sum()
-        return binary,vec@self.weights
+            return q/q.sum()
+        return vec@self.weights
 
     def step(self,planes,t,tr,scale=1.):
-        if len(self.tracks)>128:
-            self.tracks = defaultdict(deque,{k:q for k,q in self.tracks.items() if q and t-q[-1][0]<.5})
         last = tr.history[-1][1]
         center = (last.center+.5)*scale-.5
         # Distribute three field widths over successive measurements to average
@@ -107,7 +108,12 @@ class Shape:
             _,result = self.predict(*(patch(plane,*center,last.width*scale*width) for plane in planes))
             if result is not None:
                 views.append(result)
-        q = self.tracks[tr.ident]
+        return self.accumulate(tr.ident,t,views)
+
+    def accumulate(self,ident,t,views):
+        if len(self.tracks)>128:
+            self.tracks = defaultdict(deque,{k:q for k,q in self.tracks.items() if q and t-q[-1][0]<.5})
+        q = self.tracks[ident]
         while q and q[0][0]<=t-self.history_s:
             q.popleft()
         if not views:
