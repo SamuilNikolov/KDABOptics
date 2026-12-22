@@ -474,6 +474,37 @@ python -m airwatch.seed_stability Seed811to813 --seeds 811 812 813
 
 Omitting `--seeds` uses the intersection of completed seeds across the selected families. The tool checks the follower's completion records, model selections, clip identities, visible counts, evaluation settings and reported outcomes before combining results.
 
+### Paint changes across seeds
+
+The [paired summary](metrics/paint_stability_811_813.csv) and [individual probes](metrics/paint_probes_811_813.csv) use the same three seeds, both Diamond aircraft and both maneuvers in heavy rain. The paint experiment processes every third exposure. Red, blue and white change approximate tail luminance. Neutral and striped variants affect the body. These image edits test sensitivity to contrast. The rendered material tests above address the physical scene separately.
+
+Each changed output is either a newly answered exposure, a lost answer, or a different accepted label. The switch rate counts only exposures answered on both versions. Each family has 6,516 tail and 4,344 body comparisons, reusing the same original clips. Rain columns in the CSV refer to the separate full-rate evaluation. In its overall row, that evaluation covers all five aircraft.
+
+| Configuration | Tail output changed | Tail label switched when both answered | Body output changed |
+| --- | ---: | ---: | ---: |
+| Detect | 34.38% | 12.46% | 33.38% |
+| Standard | 26.23% | 1.13% | 30.73% |
+| Balanced | 19.55% | 0.31% | 24.17% |
+| Twin | 20.75% | 0.17% | 26.84% |
+| Unpaired | 24.85% | 3.40% | 27.37% |
+| Wide | 18.22% | 0.40% | 25.41% |
+
+The DA62 illustrates why switch rates alone are misleading. Wide seed 812 had zero type switches on the white tail landing, yet it gained 80 calls and lost 11 of the original calls in 181 exposures. The number of correct labels rose from 59 to 138. Even a gain this large indicates sensitivity to paint.
+
+```powershell
+python -m airwatch.paint_stability PaintSeeds811to813 --seeds 811 812 813
+```
+
+### Persistent low margins
+
+The [offline screen](metrics/sustained_margin_811.csv) asks whether extra answers would be reliable after an uninterrupted run of the same leading candidate. It considers current scores with a margin from 0.10 up to 0.18, at least 12 direct observations, sufficient width and no current motion or overlap veto. A gap exceeding 150 ms resets the run. The prior count excludes answers already released by the lower retention threshold. The table contains additions only.
+
+With a 1.5 second wait and no prior strong answer required, the screen introduced 20 wrong answers on the white DA62 departure and 14 on secondary aircraft during a heavy rain departure. With a three-second wait and at least five strong answers, it proposed 146 additional correct labels on the blue DA42 landing, 49 on the white DA62 landing and 15 on the heavy rain DA62 landing. It proposed no extra wrong answers in these development clips. These are correlated observations used to explore thresholds. Direct replay, time-to-answer and interrupted-camera checks are still needed before adopting this policy.
+
+```powershell
+python -m airwatch.sustained_margin Sustain811 --paint RetainHD811 RetainLand811 --weather RetainWeather811
+```
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.
