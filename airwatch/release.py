@@ -16,6 +16,7 @@ def publication_options(p):
     p.add_argument('--frame-margin',type=float,help='withhold type and pose near an edge, in box widths and heights')
     p.add_argument('--min-msl-m',type=float,help='withhold type and pose if the conditional altitude falls below this local MSL bound in metres')
     p.add_argument('--outline-coverage',type=float,help='minimum usable outline fraction in the preceding second, including this observation')
+    p.add_argument('--motion-support',type=float,help='minimum fraction of recent assessed detections with resolved motion')
 
 
 def request_backup(o,lens):
@@ -53,6 +54,41 @@ def interior(short,long,lens):
     extra = dict(long)
     check_frame(extra,lens.w,lens.h,.25)
     return select(short,extra)
+
+
+class MotionSupport:
+    """Require sustained motion before trusting a type after clutter rejections."""
+    def __init__(self,minimum):
+        if not 0<minimum<=1:
+            raise ValueError('motion support must be in (0, 1]')
+        self.minimum = minimum
+        self.samples = {}
+        self.last = float('-inf')
+
+    def step(self,observations,t):
+        if not isfinite(t) or t<=self.last:
+            raise ValueError('expected increasing exposure times')
+        self.last = t
+        self.samples = {k:v for k,v in self.samples.items() if t-v[0]<=.45}
+        for o in observations:
+            key = o['track']
+            reason = o['clutter_check']
+            last,q = self.samples.get(key,(None,deque()))
+            if key is None or last==t or reason not in (None,'limited_support','overlap','uncertain_motion'):
+                raise ValueError('expected unique tracks with a clutter check')
+            while q and q[0][0]<=t-1.:
+                q.popleft()
+            # Initial unassessed detections and local rechecks neither help nor hurt.
+            if reason!='limited_support' and not o.get('rechecked'):
+                q.append((t,reason is None))
+            self.samples[key] = t,q
+            fraction = sum(ok for _,ok in q)/len(q) if q else 0.
+            o['motion_support'] = fraction
+            if fraction<self.minimum:
+                o['motion_limited'] = True
+                withhold(o)
+                for flag in ('retained','sustained','residual_fallback'):
+                    o.pop(flag,None)
 
 
 class OutlineCoverage:

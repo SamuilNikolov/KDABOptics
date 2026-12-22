@@ -1264,6 +1264,33 @@ The [interior fallback](metrics/weather_vote_summary_811.csv) covered 2,586 M4 p
 
 [Windows timings](metrics/weather_sweep_timing_811.csv) show 0, 2,437 and 4,638 of 5,347 rain frames over 33.33 ms for rank, short and long respectively. Runs occurred under different concurrent workloads. Rendering and delivery are excluded. The accuracy gain for secondary tracks still needs a faster implementation and a paced comparison.
 
+#### Withholding labels after uncertain motion
+
+Visual inspection of frame 247 in the M6 DA62 departure shows a building obscuring part of the right side of the secondary DA42 in the image. Its estimated width was 184 px against a projected full span of 121 px. The track accumulated 17 uncertain motion checks before the first wrong label. A useful silhouette score alone did not establish visibility.
+
+`--motion-support 0.5` requires `--clutter-check`. After the final silhouette choice it measures the fraction of direct, assessed detections with resolved motion over the preceding second. Initial checks with insufficient history and local rechecks carry no vote. A gap over 450 ms resets the window. Low support keeps the bearing and drops the type and dependent estimates. This rule uses no building mask, camera position, aircraft label or external feed.
+
+```powershell
+python -m airwatch.motion_vote SupportWeather811 SearchWeather811 SlowWeather811 --weather --support
+python -m airwatch.motion_vote SupportPaint811 SlowSearchHD811 SlowHD811 --support
+```
+
+| Interior fallback with 50% support | Primary correct / projected | Secondary correct / projected | Secondary missed / withheld | Correct secondary labels lost |
+|---|---:|---:|---:|---:|
+| Heavy rain | 4,960 / 5,347 | 804 / 2,216 | 990 / 422 | 4 |
+| M4 | 2,586 / 2,683 | 604 / 1,327 | 650 / 73 | 15 |
+| M6 | 2,625 / 2,705 | 622 / 1,544 | 639 / 283 | 3 |
+| Full HD paint | 9,366 / 10,800 | 2,948 / 8,310 | 5,027 / 335 | 5 |
+
+Across these development clips the filter removed the five wrong calls at a cost of 27 correct secondary calls. All primary counts stayed unchanged. Neither role had an assigned type error at 50%. The 25% threshold left one wrong secondary call and 75% suppressed more correct calls. See the [weather sweep](metrics/support_weather_811.csv), [paint sweep](metrics/support_paint_811.csv), [weather clips](metrics/support_weather_clips_811.csv) and [paint clips](metrics/support_paint_clips_811.csv). The filter was selected after examining these failures. It cannot establish that an aircraft is unoccluded.
+
+The CPU replay below reproduced all 1,396 track decisions and metric availability at identical times. On the five wrong exposures support ranged from 5.6% to 30% and all five became bearing only. With concurrent training, median analysis took 38.77 ms and p95 took 87.83 ms. Of 541 frames, 432 exceeded 33.33 ms before decoding, rendering or delivery costs. These times cover the full analysis pipeline, including both silhouettes.
+
+```powershell
+$r = 'Results/Recognition/weather'
+python -m airwatch.run --recording Results/Overnight/M6_roof_DA62/00_DA62_departure --backend cpu --sweep slow_search --weights "$r/Robust811/detail.onnx" --segment "$r/Edge811/mask.onnx" --outline "$r/TrafficMix811/outline.onnx" --pair "$r/Standard811/mask.onnx" "$r/Standard811/outline.onnx" --crop-mode polarity --history 6 --recheck --clutter-check --startup-margin --retain --sustain --decoder-threads 1 --output "$r/SupportWeather811/runtime.jsonl" --limit 541 --motion-support 0.5 --residual-fallback --outline-coverage 0.5 --release-policy half_rate --min-msl-m 0 --frame-margin 0.1
+```
+
 #### Comparing sweeps that produce different tracks
 
 Use `airwatch.sweep_delta` to compare the same projected aircraft at the same scene time across two saved analyses. Each tracker assigns its own IDs. Misses by both arms stay in the denominator. Angles are compared only on shared primary matches. Timing columns come from each original inference run and are sensitive to other work on the laptop.

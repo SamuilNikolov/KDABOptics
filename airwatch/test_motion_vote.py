@@ -11,7 +11,7 @@ from .motion_vote import select,screen,interior,weather_study,check_weather
 from .fallback_timing import check,summarize,replay
 from .run import Analyzer
 from .shape import PairedShape
-from .release import request_backup
+from .release import MotionSupport,request_backup
 from .selective_timing import evaluate
 
 
@@ -24,6 +24,76 @@ def obs(candidate='DA42',confirmed=True):
 
 
 class VoteTests(unittest.TestCase):
+    def test_motion_support_only_counts_direct_assessments(self):
+        gate = MotionSupport(.5)
+        def sample(t,reason=None,checked=False):
+            a = dict(obs(),clutter_check=reason,rechecked=checked,sustained=True,residual_fallback=True)
+            b = dict(obs(),track=3,clutter_check=None)
+            gate.step([a,b],t)
+            self.assertEqual(b['motion_support'],1.)
+            return a
+        sample(0.,'limited_support')
+        sample(.1,'uncertain_motion')
+        sample(.2,'overlap')
+        sample(.3,checked=True)
+        a = sample(.4)
+        self.assertAlmostEqual(a['motion_support'],1/3)
+        self.assertTrue(a['motion_limited'])
+        self.assertEqual(a['candidate'],'DA42')
+        self.assertEqual(a['ray_enu'],[1.,0.,0.])
+        for key in ('model','visual_model','family','attitude','metric'):
+            self.assertIsNone(a[key])
+        for key in ('residual_fallback','sustained'):
+            self.assertNotIn(key,a)
+        self.assertEqual(sample(.5)['visual_model'],'DA42')
+        sample(.8,checked=True)
+        self.assertAlmostEqual(sample(1.1)['motion_support'],.75)
+        self.assertEqual(sample(1.6)['motion_support'],1.)
+
+    def test_motion_support_validation(self):
+        for v in (float('nan'),0.,1.1):
+            with self.assertRaises(ValueError):
+                MotionSupport(v)
+        with self.assertRaises(ValueError):
+            Analyzer({0:object()},motion_support=.5)
+        a = dict(obs(),clutter_check=None)
+        for records in ([a,a],[dict(a,clutter_check='unknown')],[dict(a,track=None)]):
+            with self.assertRaises(ValueError):
+                MotionSupport(.5).step(records,.1)
+        gate = MotionSupport(.5)
+        gate.step([],.1)
+        with self.assertRaises(ValueError):
+            gate.step([],.1)
+
+    def test_motion_support_follows_final_selection(self):
+        lens = SimpleNamespace(model=1,spec={'fov':8},w=120,h=100)
+        data = [dict(t=i*.1,frame=i,observations=[
+                dict(obs(confirmed=False),clutter_check='uncertain_motion' if i<2 else None)])
+                for i in range(4)]
+        other = deepcopy(data)
+        for i in (2,3):
+            other[i]['observations'] = [dict(obs(),clutter_check=None)]
+        result = screen(data,other,lens,support=True)
+        self.assertEqual(result[2,2]['interior'],('DA42',True))
+        self.assertEqual(result[2,2]['interior_50'],(None,False))
+        self.assertEqual(result[3,2]['interior_50'],('DA42',True))
+        self.assertEqual(result[3,2]['short_50'],(None,False))
+        self.assertEqual(other[2]['observations'][0]['model'],'DA42')
+        with patch('airwatch.run.Shape') as shape,patch('airwatch.shape.Shape'):
+            shape.return_value.crop_mode = 'native'
+            shape.return_value.history_s = 6.
+            engine = Analyzer({0:lens},sweep='slow_search',pair=('x','y.onnx'),residual_fallback=True,
+                              motion_support=.5,clutter_check=True)
+        engine.search.planes = object()
+        with patch.object(engine.search,'detect',return_value=[]), \
+             patch.object(engine.tracker,'step',return_value=[SimpleNamespace(ident=2)]), \
+             patch.object(engine.search.sweep,'short_planes'), \
+             patch.object(engine,'_classify',side_effect=[x['observations'] for pair in zip(data,other)
+                                                          for x in pair]):
+            for f in data:
+                r, = engine.step({0:np.zeros((100,120),'u1')},f['t'])
+                self.assertEqual((r['visual_model'],r['metric'] is not None),result[f['frame'],2]['interior_50'])
+
     def test_weather_sweep_comparison(self):
         short = dict(sweep='slow_search',method='silhouette',crop_mode='polarity',history_s='6.0',
                      pair_mask='a',pair_head='b',opencv_threads='2',recheck='True',retain='True',

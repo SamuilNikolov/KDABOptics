@@ -22,7 +22,7 @@ from .wide import Ring
 from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES,motion_option
 from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin,check_frame,check_floor
-from .release import publication_options,ReleaseGuard,OutlineCoverage,interior,request_backup
+from .release import publication_options,ReleaseGuard,OutlineCoverage,MotionSupport,interior,request_backup
 
 
 class _Evidence:
@@ -46,10 +46,13 @@ class Analyzer:
                  startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False,
                  motion_scale=None,half_detail=False,anchor_mode=None,outline_sampling=None,release_policy=None,
                  frame_margin=None,min_msl_m=None,outline_coverage=None,residual_fallback=False,
-                 selective_fallback=False):
+                 selective_fallback=False,motion_support=None):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
+        if motion_support is not None and (self.ring or not clutter_check):
+            raise ValueError('motion support requires a single detail camera with clutter checking')
+        self.support = MotionSupport(motion_support) if motion_support is not None else None
         if frame_margin is not None and (self.ring or not 0<=frame_margin<=.5):
             raise ValueError('frame margin requires one detail aperture and a value in [0, 0.5]')
         self.frame_margin = frame_margin
@@ -151,12 +154,14 @@ class Analyzer:
             self.refined_anchors += refine_anchors(self.search,image,tracks,self.anchor_mode)
         planes = self.search.sweep.short_planes() if self.short_outline and tracks else self.search.planes
         result = self._classify(self.primary,image,planes,tracks,t)
-        if self.backup is None:
-            return result
-        selected = {o['track'] for o in result if request_backup(o,self.lens)} if self.selective else None
-        self.backup_samples += len(tracks) if selected is None else len(selected)
-        other = self._classify(self.backup,image,self.search.planes,tracks,t,selected)
-        return [interior(a,b,self.lens) for a,b in zip(result,other,strict=True)]
+        if self.backup is not None:
+            selected = {o['track'] for o in result if request_backup(o,self.lens)} if self.selective else None
+            self.backup_samples += len(tracks) if selected is None else len(selected)
+            other = self._classify(self.backup,image,self.search.planes,tracks,t,selected)
+            result = [interior(a,b,self.lens) for a,b in zip(result,other,strict=True)]
+        if self.support:
+            self.support.step(result,t)
+        return result
 
     def _classify(self,path,image,planes,tracks,t,selected=None):
         if path.sustain:
@@ -404,6 +409,7 @@ def run(args,out):
                                   frame_margin=getattr(args,'frame_margin',None),
                                   min_msl_m=getattr(args,'min_msl_m',None),
                                   outline_coverage=getattr(args,'outline_coverage',None),
+                                  motion_support=getattr(args,'motion_support',None),
                                   residual_fallback=getattr(args,'residual_fallback',False),
                                   selective_fallback=getattr(args,'selective_fallback',False),
                                   motion_scale=getattr(args,'motion_scale',None),
@@ -503,6 +509,8 @@ def main():
         p.error('--min-msl-m needs one detail camera and a finite elevation')
     if args.outline_coverage is not None and (args.ring or args.method!='silhouette' or not 0<args.outline_coverage<=1):
         p.error('--outline-coverage requires one silhouette camera and a fraction in (0, 1]')
+    if args.motion_support is not None and (args.ring or not args.clutter_check or not 0<args.motion_support<=1):
+        p.error('--motion-support requires one detail camera, --clutter-check and a fraction in (0, 1]')
     if (args.decoder_threads is not None or args.prefetch) and not args.recording:
         p.error('--decoder-threads and --prefetch are only for --recording')
     if (args.anchor_mode or args.outline_sampling) and (args.sweep!='rank' or not args.normalize):
