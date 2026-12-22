@@ -140,6 +140,16 @@ The same command projects aircraft hull vertices at the 5,347 original times int
 
 At 10° the pair had median projected widths of 87, 130 and 261 px at 720p, Full HD and UHD. The centered 3840-wide 65° camera had a median width of 37 px. The square 3840-wide fisheye had 15 px. These estimates assume complete optical sampling without terrain occlusion, blur or weather. The 180 px count is a planning reference. Only the original recordings have measured recognition outcomes. All denominators are limited to the preselected portions of these flights.
 
+## Camera vibration and stabilization
+
+Run `python -m airwatch.mount_replay Mount811` to validate the 20 Full HD heavy-rain Diamond captures. Append `--execute` for the 80 serial CPU replays. The guarded pipeline uses the same 1280 × 720 nominal calibration for all four treatments within each shot.
+
+* The steady control samples an inset detail view at 75% of the source focal length in pixels.
+* The moving control adds synthetic camera-local yaw (0.032° at 1.7 Hz plus 0.013° at 4.1 Hz) and pitch (0.022° at 2.3 Hz plus 0.008° at 5.3 Hz). Each sine starts at zero.
+* Phase correlation and sparse Lucas–Kanade optical flow each estimate a translation from the moving image to the first exposure. Both work on half-resolution grayscale pixels. Rejected estimates leave the nominal crop in place.
+
+The source ray map checks the full 1312 × 752 image before each exposure. A 16-pixel margin on every side lets the crop move without introducing artificial borders. The tracker sees only the final crop and the scene clock. Registration and recognition have separate timers. Synthetic sensor generation is measured separately. The motion waveform is a controlled stress test. It omits shutter blur, rolling readout and translation of the optical center. Real phone calibration and mount measurements are still needed.
+
 ## Native resolution and release settings
 
 This development comparison crosses two native detail apertures (1280 × 720 and 1920 × 1080) with the rank and guarded release settings. Both process the original grid and scale decision gates to the same reference width. Each DA42 and DA62 landing and departure uses stock, white, blue, red and a second stock capture in simulated heavy rain. The stock repeat measures run variation. These are 20 paired scenes with 540 exposures apiece, including repeated views of the same flight paths.
