@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 
-from .images import Sweep, SCALES, extract, fill_batch, detail_patch
+from .images import Sweep, SCALES, extract, fill_batch, fill_grouped, detail_patch
 from .recordings import WORK, MODELS
 
 DEFAULT = Path(__file__).with_name('detail.onnx')
@@ -15,7 +15,8 @@ DEFAULT = Path(__file__).with_name('detail.onnx')
 
 class Network:
     """Fixed batch, no resizing or conversion of the surrounding scene on the accelerator."""
-    def __init__(self, path=None, backend='auto'):
+    def __init__(self, path=None, backend='auto', *, grouped=False):
+        self.grouped = grouped
         path = Path(path) if path else DEFAULT if DEFAULT.exists() else WORK/'detail.onnx'
         if backend=='auto':
             backend = 'cpu' if find_spec('onnxruntime') else 'opencv'
@@ -54,7 +55,8 @@ class Network:
             if planes is None:
                 self.buf[:len(sample)] = sample
             else:
-                fill_batch(self.buf,planes,sample)
+                prepare = fill_grouped if self.grouped else fill_batch
+                prepare(self.buf,planes,sample)
             if self.backend=='opencv':
                 self.net.setInput(self.buf)
                 out = self.net.forward()

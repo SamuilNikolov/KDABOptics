@@ -4,13 +4,58 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
+import numpy as np
+
 from .recordings import prefetch_one
 from .material_cadence import main as cadence
 from .run import main
-from .uhd_pipeline import replay,summarize
+from .uhd_pipeline import replay,summarize,schedule,reference_digest
+from .infer import Network,classify_windows
+from .grouped_timing import summarize as paired_summary
 
 
 class PipelineTests(unittest.TestCase):
+    def test_alternating_single_variable(self):
+        self.assertEqual(list(schedule(False)),[(False,False),(True,False),(True,False),(False,False)])
+        self.assertEqual(list(schedule(True)),[(True,False),(True,True),(True,True),(True,False)])
+        source = dict(inputs={'clip':'a'},weights={'net':'b'})
+        ref = dict(**source,decoder_threads=2,opencv_threads=1,backend=['CPUExecutionProvider'],
+                   observations_sha256='d')
+        self.assertEqual(reference_digest(ref,source),'d')
+        for changed in (dict(inputs={}),dict(weights={}),dict(decoder_threads=1),dict(backend=['OpenCV'])):
+            with self.assertRaises(ValueError):
+                reference_digest(dict(ref,**changed),source)
+
+    def test_grouped_cli(self):
+        args = ['airwatch.run','--pid','1','--grouped']
+        with patch('sys.argv',args),patch('airwatch.run.run') as run:
+            main()
+            self.assertTrue(run.call_args.args[0].grouped)
+        with patch('sys.argv',args+['--ring']),patch('sys.stderr'),self.assertRaises(SystemExit):
+            main()
+
+    def test_paired_frame_accounting(self):
+        trials = [dict(frame=0,first='baseline',baseline_ms=40.,joint_ms=32.),
+                  dict(frame=1,first='joint',baseline_ms=20.,joint_ms=22.)]
+        total,a,b = list(paired_summary(trials))
+        self.assertEqual((a['first'],b['first']),('single','grouped'))
+        self.assertEqual((total['saved_pct'],total['grouped_faster'],total['median_difference_ms']),(10.,1,3.))
+        self.assertEqual((total['single_over_budget'],total['grouped_over_budget']),(1,0))
+        for bad in (trials[:1],trials[::-1],[trials[0],dict(trials[1],joint_ms=np.nan)]):
+            with self.assertRaises(ValueError):
+                list(paired_summary(bad))
+
+    def test_grouped_backend_including_partial_batch(self):
+        net = Network(backend='opencv')
+        grouped = Network(backend='opencv',grouped=True)
+        self.assertFalse(net.grouped)
+        planes = np.random.default_rng(811).integers(0,256,(2,100,178),'u1')
+        params = [(3.8+9*i,25.,72.45+4*i) for i in range(19)]
+        for n in (1,6,8,9,19):
+            before = classify_windows(net,planes,params[:n])
+            after = classify_windows(grouped,planes,params[:n])
+            np.testing.assert_array_equal(before,after)
+
     def test_overlap_bound_and_early_close(self):
         read,closed = Event(),Event()
         seen = []

@@ -344,8 +344,10 @@ def run(args,out):
                 last = -np.inf
                 epoch += 1
                 current = lenses
+                if len(lenses)!=1 and getattr(args,'grouped',False):
+                    raise ValueError('--grouped requires a single detail camera')
                 if len(lenses)==1 and net is None:
-                    net = Network(args.weights,args.backend)
+                    net = Network(args.weights,args.backend,grouped=getattr(args,'grouped',False))
                     print('Available session providers',net.providers,file=sys.stderr)
                 engine = Analyzer(lenses,net,args.runway,args.method,args.normalize,
                                   args.segment,args.outline,args.sweep,args.crop_mode,args.history,
@@ -409,6 +411,7 @@ def main():
     p.add_argument('--ring',action='store_true',help='Analyze all six Unreal sensors in search mode')
     p.add_argument('--runway',choices=['07L','07R'],help='Explicit centerline assumption for a narrow lens')
     p.add_argument('--weights',type=Path)
+    p.add_argument('--grouped',action='store_true',help='blur detector windows as independent channels in a batch')
     p.add_argument('--segment',type=Path)
     p.add_argument('--outline',type=Path)
     p.add_argument('--pair',nargs=2,type=Path,metavar=('MASK','HEAD'),
@@ -444,6 +447,8 @@ def main():
     p.add_argument('--delay',type=float,default=.25,help='Buffer UDP comparison by this many capture seconds')
     p.add_argument('--clock',choices=['scene','capture','poses'],default='scene')
     args = p.parse_args()
+    if args.grouped and args.ring:
+        p.error('--grouped requires single-camera detail analysis')
     if (args.decoder_threads is not None or args.prefetch) and not args.recording:
         p.error('--decoder-threads and --prefetch are only for --recording')
     if (args.anchor_mode or args.outline_sampling) and (args.sweep!='rank' or not args.normalize):

@@ -1,0 +1,4 @@
+first,frames,grouped_faster,saved_pct,median_difference_ms,single_ms50,single_ms95,single_over_budget,grouped_ms50,grouped_ms95,grouped_over_budget
+all,540,454,4.258,1.4077,29.1157,36.7371,155,27.7945,35.0935,87
+single,270,236,4.424,1.5638,29.0513,36.933,75,27.5907,34.8679,41
+grouped,270,218,4.093,1.3203,29.2681,36.6185,80,28.1447,35.3681,46

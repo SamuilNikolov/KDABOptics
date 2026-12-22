@@ -1076,6 +1076,17 @@ Preparing detector windows took 26.7% of analysis time (8.19 ms per frame), foll
 
 The experiment `python -m airwatch.batch_profile BatchProfile811` applies one channel-independent Gaussian blur to a stack of crops. It alternates which implementation runs first on each batch. Across [2,815 paired batches](metrics/uhd_batch_profile_811.csv) with 18,474 windows, grouping reduced total preparation time by 18.1% and won in both execution orders. This saved about 1.47 ms per frame in the preparation step. Every float32 input and the complete observation digest matched. The benchmark runs both builders, so it cannot measure the change in standalone throughput.
 
+On a single detail camera, add `--grouped` to the `airwatch.run` command to try this input builder. It remains opt-in. Both of the following tests checked the complete output hashes against the earlier joint UHD replay.
+
+```powershell
+python -m airwatch.grouped_timing GroupedTiming811
+python -m airwatch.uhd_pipeline UHDGrouped811 --grouped-vs UHDPipeline811
+```
+
+The [paired analysis test](metrics/grouped_timing_811.csv) decoded each frame once and alternated which analyzer saw it first. Grouping saved 4.26% of total analysis time and was faster on 454 of 540 exposures. Analysis p95 dropped from 36.74 to 35.09 ms, with 87 frames over 33.33 ms compared to 155 previously. Both execution orders showed a saving. This excludes video decoding and rendering.
+
+In the [separate file replays](metrics/uhd_grouped_811.csv), both methods used one-frame read-ahead and two decoder threads. The ordinary builder averaged 25.38 fps across the first and last trials. Grouping averaged 24.31 fps across the two middle trials. Decoder and analysis times varied under concurrent training. The paired compute advantage did not translate into a sustained throughput improvement in this run. Neither configuration maintained 30 fps.
+
 #### Timing without video encoding
 
 Use `python -m airwatch.transport_probe Transport811 --capture` to repeat the DA42 maneuver at all three sizes with a 30 Hz wall cap. Add `--edge 3840` for a single UHD check. This requires the matched Full HD control. These local trials still read and convert every delivered frame. They skip video composition and encoding. Only stills, metadata and timestamps are saved. No recognition runs on this stream.

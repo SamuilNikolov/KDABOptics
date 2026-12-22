@@ -11,7 +11,7 @@ import numpy as np
 
 from .capture_control import input_hashes
 from .infer import Network
-from .recordings import evaluation_labels,prefetch_one
+from .recordings import evaluation_labels,prefetch_one,read
 from .score import table
 from .source_delta import rows
 from .uhd_joint import analyzer,arm_scores,validated_inputs
@@ -69,22 +69,38 @@ def summarize(times,seconds):
     return stats
 
 
+def schedule(grouped_study):
+    """Vary just one switch, with the faster decode path fixed for batch comparisons."""
+    for flag in (False,True,True,False):
+        yield (True,flag) if grouped_study else (flag,False)
+
+
+def reference_digest(prior,source):
+    if (any(prior[k]!=source[k] for k in ('inputs','weights')) or prior['decoder_threads']!=2
+            or prior['opencv_threads']!=1 or prior['backend']!=['CPUExecutionProvider']):
+        raise ValueError('incompatible pipeline reference')
+    return prior['observations_sha256']
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('name')
     p.add_argument('--anchors',default='UHDAnchor811')
     p.add_argument('--outlines',default='UHDOutline811')
+    p.add_argument('--grouped-vs',help='compare grouped preparation against this verified pipeline run')
     args = p.parse_args()
     out = ROOT/args.name
-    if not all(v.isidentifier() for v in vars(args).values()) or out.exists():
+    if not all(v.isidentifier() for v in vars(args).values() if v is not None) or out.exists():
         p.error('use local experiment names and a new destination')
     anchor,outline = ROOT/args.anchors,ROOT/args.outlines
     rec,source,weights = validated_inputs(anchor,outline)
     cv2.setNumThreads(1)
     runs,frames = [],[]
     digest = None
-    for order,overlap in enumerate((False,True,True,False),1):
-        net = Network(weights[0],backend='cpu')
+    if args.grouped_vs:
+        digest = reference_digest(read(ROOT/args.grouped_vs/'settings.json'),source)
+    for order,(overlap,grouped) in enumerate(schedule(args.grouped_vs is not None),1):
+        net = Network(weights[0],backend='cpu',grouped=grouped)
         engine = analyzer(rec,net,weights,'joint')
         results,times,seconds = replay(rec,engine,overlap)
         # Keep all labels, hashes and per-frame output outside both timed stages.
@@ -95,7 +111,7 @@ def main():
         types = [r for r in rows(outline,'decisions.csv') if r['mode']=='grid']
         rays = [r for r in rows(anchor,'decisions.csv') if r['mode']=='detail']
         stats = arm_scores(rec,evaluation_labels(rec),results,types,rays)
-        run = dict(order=order,prefetch=overlap)
+        run = dict(order=order,prefetch=overlap,grouped=grouped)
         frames.extend(dict(**run,**r) for r in times)
         runs.append(dict(**run,**summarize(times,seconds),**stats))
         print(runs[-1],flush=True)
