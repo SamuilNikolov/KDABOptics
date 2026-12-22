@@ -120,6 +120,14 @@ Run `python -m airwatch.fixed_views ViewPlan811` to check the source geometry an
 
 Run `python -m airwatch.fixed_replay FixedReplay811` for the 60 visual replays. The order rotates between clips. Each starts with empty history and uses the six-second rank configuration. The program records independent optical estimates and measures analysis and reprojection separately. A restart checks source, model and observation hashes before reusing a completed record. Compare the common fully projected frames as well as total coverage over the complete recording.
 
+After all 60 records are complete, run `python -m airwatch.fixed_audit FixedReplay811 FixedAudit811`. The auditor checks the run receipt, hashes and time sequence and projects the reference fleet independently into each calibrated view. It writes separate tables under `Results/Recognition/weather/FixedAudit811`.
+
+* Use `coverage.csv` for the complete 540-frame pass. Each target instance is fully projected, partially projected or outside the aperture. Only full projections enter the missed, withheld, correct and wrong counts. For whole-pass coverage, divide correct by frames. Secondary counts use their own projection denominator.
+* Use `paired.csv` for the same aircraft at the same instant, fully projected in all three views. The angular comparison uses the smaller intersection of successfully localized observations. Gains and losses use the resized original framing as the reference. Field-of-view losses are excluded from this table.
+* Inspect `errors.csv` when generated for incorrect assigned labels and calls without a complete association. The separate `timing.csv` pools per-frame costs before taking percentiles. Its processing budget excludes the camera transformation and decoding.
+
+The tracker sees each continuous film, including the time before the target fits. This preserves acquisition delays. Framing changes what the tracker previously saw, even in a later comparison restricted to common frames.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.
