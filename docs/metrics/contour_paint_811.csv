@@ -1,0 +1,9 @@
+actor,phase,rule,ticks,exposures,missed,base_correct,base_wrong,base_all_correct,base_controls_correct,base_paint_wrong_with_controls,base_paint_missing_with_controls,base_repeat_changes,base_paint_changes,base_abstained,variant_correct,variant_wrong,variant_all_correct,variant_controls_correct,variant_paint_wrong_with_controls,variant_paint_missing_with_controls,variant_repeat_changes,variant_paint_changes,variant_abstained,gained,lost,new_errors,removed_errors,arm,observations
+DA42,departure,published,540,2700,58,2414,0,326,523,0,197,4,220,228,2496,0,421,521,0,100,6,139,146,99,17,0,0,Control,3022
+DA42,landing,published,540,2700,41,2392,0,316,526,0,210,1,242,267,2466,0,390,525,0,135,2,170,193,94,20,0,0,Control,3202
+DA62,departure,published,540,2700,51,1953,0,310,432,0,122,32,245,696,2080,0,323,449,0,126,44,219,569,138,11,0,0,Control,3011
+DA62,landing,published,540,2700,41,2499,0,420,527,0,107,0,136,160,2394,0,398,501,0,103,26,214,265,15,120,0,0,Control,3481
+DA42,departure,published,540,2700,58,2414,0,326,523,0,197,4,220,228,2376,0,297,522,0,225,5,257,266,20,58,0,0,Contour,3022
+DA42,landing,published,540,2700,41,2392,0,316,526,0,210,1,242,267,2481,0,399,525,0,126,2,155,178,110,21,0,0,Contour,3202
+DA62,departure,published,540,2700,51,1953,0,310,432,0,122,32,245,696,2019,0,283,438,0,155,54,250,630,95,29,0,0,Contour,3011
+DA62,landing,published,540,2700,41,2499,0,420,527,0,107,0,136,160,2532,0,445,512,0,67,10,86,127,81,48,0,0,Contour,3481

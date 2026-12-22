@@ -1,0 +1,7 @@
+baseline,variant,group,union_localized,both_localized,baseline_localized,variant_localized,new_localized,lost_localized,new_correct,lost_correct,baseline_correct,baseline_wrong,baseline_abstain,variant_correct,variant_wrong,variant_abstain,miss_to_abstain,miss_to_correct,miss_to_wrong,abstain_to_miss,abstain_to_abstain,abstain_to_correct,abstain_to_wrong,correct_to_miss,correct_to_abstain,correct_to_correct,correct_to_wrong,wrong_to_miss,wrong_to_abstain,wrong_to_correct,wrong_to_wrong,arm
+SustainWeather811,Pair811ControlWeather,WX_Heavy,479,479,479,479,0,0,186,0,51,4,424,237,2,240,0,0,0,0,238,186,0,0,0,51,0,0,2,0,2,Control
+SustainWeather811,Pair811ControlWeather,M4,162,162,162,162,0,0,0,2,114,0,48,112,0,50,0,0,0,0,48,0,0,0,2,112,0,0,0,0,0,Control
+SustainWeather811,Pair811ControlWeather,M6,564,564,564,564,0,0,5,0,348,0,216,353,0,211,0,0,0,0,211,5,0,0,0,348,0,0,0,0,0,Control
+SustainWeather811,Pair811ContourWeather,WX_Heavy,479,479,479,479,0,0,189,0,51,4,424,240,3,236,0,0,0,0,235,189,0,0,0,51,0,0,1,0,3,Contour
+SustainWeather811,Pair811ContourWeather,M4,162,162,162,162,0,0,0,9,114,0,48,105,0,57,0,0,0,0,48,0,0,0,9,105,0,0,0,0,0,Contour
+SustainWeather811,Pair811ContourWeather,M6,564,564,564,564,0,0,5,4,348,0,216,349,0,215,0,0,0,0,211,5,0,0,4,344,0,0,0,0,0,Contour

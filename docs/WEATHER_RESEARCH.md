@@ -653,6 +653,28 @@ The local `Pair811Comparison` directory stores the training and model manifest, 
 
 Run `python -m airwatch.contour_baseline Pair811` after the head-to-head replay to compare each arm separately against the earlier Edge811 segmenter. The script checks the training receipt, fixed model hashes in the material runs, identical primary and secondary tracking geometry and the saved weather settings. The original weather summary records the secondary weights but lacks full primary weight provenance. Its two OpenCV threads also differ from the newer single-thread replay. Treat weather comparisons against that older run as descriptive. Use the two matched, freshly trained models to assess the contour loss itself.
 
+#### Results for paired training
+
+The [Full HD paint replays](metrics/contour_paint_811.csv) contain 10,800 exposures. Each model missed 191 and published zero wrong primary types. The all-correct column counts the 2,160 scene times when each of the five renders could be checked together. They comprise stock, white, blue, red and a second stock render. [Heavy rain](metrics/contour_weather_811.csv) contains 5,347 primary exposures with 91 misses and zero wrong primary labels per model. The Diamond subset includes 1,066 DA62 exposures.
+
+| Foreground model | Paint correct | Paint abstentions | All five correct | Rain correct | Rain abstentions | Rain DA62 correct |
+|---|---:|---:|---:|---:|---:|---:|
+| Edge811 | 9,258 | 1,351 | 1,372 | 4,980 | 276 | 832 |
+| Paired control | 9,436 | 1,173 | 1,532 | 4,908 | 348 | 760 |
+| Paired contour loss | 9,408 | 1,201 | 1,424 | 4,928 | 328 | 801 |
+
+The [matched training comparison](metrics/contour_paired_811.csv) shows a tradeoff. Adding contour consistency improved all-five DA62 landing coverage from 398 to 445 ticks but reduced DA42 departure coverage from 421 to 297. The [per-clip breakdown](metrics/contour_clips_811.csv) includes both phases. Keep Edge811 as the heavy-rain reference while testing the paired control on further seeds.
+
+Among [479 localized secondary aircraft exposures in heavy rain](metrics/contour_secondary_811.csv), correct and wrong counts were 51 and 4 for Edge811, 237 and 2 for the control, and 240 and 3 for contour. The [secondary records](metrics/contour_secondary_clips_811.csv) attribute the entire net increase in correct calls to a single DA62 in the background of a C172P departure. Both new models still misidentified a background A320neo in a B739 landing. The control also published one unexplained M6 call. Counts across frames on one trajectory offer little evidence of generalization.
+
+#### Paint effects on matched evidence
+
+Run `python -m airwatch.contour_sensitivity Pair811` to produce the [matched Diamond comparison](metrics/contour_sensitivity_811.csv). The first analysis uses the same 5,901 repainted exposures for every model. Both stock renders must receive the correct type from all three models. Edge811 classified 5,118 correctly, the control 5,290 and contour 5,225. Each missed 13 with zero wrong calls. The selection favors easier stock views, so use the full counts above to assess coverage.
+
+The second analysis uses ticks with a signed score for both Diamonds across all 15 combinations of model and render. Each margin is the true type score minus the other twin's score. Subtract the midpoint of the two stock margins to measure paint shift. The direct subset excludes any tick with a localized recovery in any render. A reversal means both stock margins favor the correct twin and the paint margin favors the other twin. Withholding a weak answer can keep these reversals out of published classifications.
+
+On 485 direct blue DA42 landing ticks all stock margins were positive. Reversals fell from 50 for Edge811 to 5 for control and zero for contour. Median margin shifts were still −0.466, −0.360 and −0.403 respectively. The median absolute difference between the two stock renders was 0.020, 0.005 and 0.012. Blue DA62 departures showed the opposite concern. Reversals rose from 8 of 357 positive stock pairs to 12 of 360 and 13 of 361. The evidence still depends on livery.
+
 ### Detector backend comparison
 
 Keep weights and the two silhouette classifiers fixed. Change the detail detector between ONNX Runtime CPU and OpenCV DNN. The paired report counts differences in delivered inputs. After the first such mismatch it excludes the rest of that clip from the comparison of identical delivery histories. A change of answer availability is distinct from switching the predicted type. The angular comparison is the absolute difference between the two errors relative to the reference ray. It does not measure the separation between the estimated rays.
