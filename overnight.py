@@ -28,6 +28,9 @@ def flags(a):
                   SteadySite=a.steady_site,Terminal=a.terminal,Solar=getattr(a,'solar',False),
                   IntegratedSun=getattr(a,'integrated_sun',False),FanFinish=getattr(a,'fan_finish',False))
     paint=getattr(a,'diamond_paint',None)
+    if getattr(a,'diamond_step',False):
+        switches['MatchNoise']=True
+        switches['StepHz=30']=True
     return ([f'-OpticsDiamondPaint={paint}'] if paint else [])+[f'-OpticsActive={a.active}',f'-OpticsPlates={a.plates or a.active}',f'-OpticsLeaf={a.leaf}',
         f'-OpticsWet={a.wet}',f'-OpticsShimmer={a.shimmer}',f'-OpticsRidge={a.ridge}',f'-OpticsDropMS={a.drop_ms}',
         f'-OpticsShutterMs={a.shutter_ms}',f'-OpticsTemporal={a.temporal}',f'-OpticsShoulder={a.shoulder}',
@@ -86,6 +89,7 @@ def measure(a,sub,folder,seconds,writer=None,lead=.45):
     folder.mkdir(parents=True,exist_ok=True)
     pre=sub.stats();data=[];mode=[];offsets=[]
     warm=None;last=None;first=None
+    stepped=getattr(a,'diamond_step',False)
     while monotonic()<a.end:
         f=sub.read(20);m=f.meta
         if m['rejected']:raise ValueError('rejected command')
@@ -93,8 +97,14 @@ def measure(a,sub,folder,seconds,writer=None,lead=.45):
         if a.temporal>1 and (m.get('shutter_scope')!='fleet' or m['shutter_samples']!=a.temporal or abs(m['shutter_ms']-a.shutter_ms)>1e-5):
             raise ValueError('unexpected live exposure')
         if a.hybrid and not m.get('hybrid_ready'):raise ValueError('city changed during live test')
-        if warm is None:warm=f.captured
-        if f.captured-warm<lead:continue
+        if stepped:
+            if m.get('step_hz')!=30:raise ValueError('expected stepped optical replay')
+            if m['time_s']<a.step_origin-1e-5:continue
+            if not data and m['time_s']-a.step_origin>.11:raise ValueError('missed start of stepped replay')
+            if data and m['time_s']<=data[-1][3]:raise ValueError('non-increasing replay time')
+        else:
+            if warm is None:warm=f.captured
+            if f.captured-warm<lead:continue
         if first is None:first=f
         data.append([f.captured,f.published,f.received,m['time_s'],f.serial,m['frame']])
         if a.parallax:mode.append(int(m['fleet_reprojected']))
@@ -122,9 +132,10 @@ def measure(a,sub,folder,seconds,writer=None,lead=.45):
         if a.drop_ms and abs(m['weather']['particle_exposure_ms']-a.drop_ms)>1.e-5:raise ValueError('particle exposure mismatch')
         if writer:writer(f)
         last=f
-        if f.captured-data[0][0]>=seconds:break
+        elapsed=m['time_s']-data[0][3] if stepped else f.captured-data[0][0]
+        if elapsed>=seconds-(1e-6 if stepped else 0.):break
     post=sub.stats()
-    if len(data)<3 or data[-1][0]-data[0][0]<seconds*.95:raise TimeoutError('trial incomplete')
+    if len(data)<3 or elapsed<seconds*.95:raise TimeoutError('trial incomplete')
     stats=metric(data,pre,post)
     if offsets:
         np.savetxt(folder/'cloud_shift.csv',np.column_stack((np.asarray(data)[:,0],offsets)),fmt='%.9f',delimiter=',',header='capture,east,north',comments='')
@@ -147,6 +158,7 @@ def measure(a,sub,folder,seconds,writer=None,lead=.45):
         veil=first.meta.get('veil_fraction',0.),
         dark_fan_sections=first.meta.get('dark_fan_sections',0),
         diamond_paint=first.meta.get('diamond_paint'),
+        step_hz=first.meta.get('step_hz'),
         inset=first.meta.get('inset_detail',0.),sample_sync=first.meta.get('sample_sync',0),
         solar=first.meta.get('solar_airframe',False),
         integrated_sun_requested=getattr(a,'integrated_sun',False),
@@ -235,6 +247,7 @@ def parse_trial(args=None):
     p.add_argument('--solar',action='store_true')
     p.add_argument('--fan-finish',action='store_true')
     p.add_argument('--diamond-paint',choices=('white','blue','red'))
+    p.add_argument('--diamond-step',action='store_true')
     p.add_argument('--integrated-sun',action='store_true')
     p.add_argument('--fleet-cube',type=int,default=0)
     p.add_argument('--shutter-ms',type=float,default=0.)
@@ -268,6 +281,9 @@ def parse_trial(args=None):
         if a.offline or a.program not in ('latency','rigbench') or not 12<=hz<=60 or not 1<=ms<=180:
             raise ValueError('preview timing requires hybrid latency or rigbench, 12–60 Hz and 1–180 ms')
     arc=a.program in ('departure','landing')
+    if a.diamond_step and not (a.offline and arc and a.active==1 and a.runway_actor in ('DA42','DA62')
+                               and a.film_eye==0 and a.ordered and a.cap==30):
+        raise ValueError('stepped capture requires an ordered local single-eye Diamond pass capped at 30 Hz')
     if a.diamond_paint and not (a.offline and arc):
         raise ValueError('Diamond material controls require a local runway capture')
     if arc and (a.duration!=18 or a.active not in (1,2) or not a.detail or a.edge%32):

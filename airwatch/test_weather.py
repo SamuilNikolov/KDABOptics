@@ -15,6 +15,67 @@ from .weather_trials import plan,arguments
 
 
 class WeatherTests(unittest.TestCase):
+    def test_material_stability(self):
+        from .material_cadence import stability,audit_ticks,COATS
+        ok,bad = 'DA62','DA42'
+        y = {k:[ok,ok,ok,bad,''] for k in COATS}
+        y['red'][1] = ''
+        y['blue'][2] = bad
+        m = stability(ok,'landing',y)
+        self.assertEqual((m['visible'],m['all_answered'],m['all_correct'],m['mixed_labels'],
+                          m['stable_wrong'],m['both_controls_correct']),(5,3,1,1,1,3))
+        self.assertEqual(m['variant_error_after_controls'],1)
+        self.assertEqual(m['variant_missing_only_after_controls'],1)
+        rows = [dict(actor=ok,phase='landing',coat=k,tick=i,prediction=v)
+                for k,preds in y.items() for i,v in enumerate(preds)]
+        self.assertEqual(audit_ticks(reversed(rows)),[m])
+        for invalid in (rows[:-1],rows+rows[:1]):
+            with self.assertRaises(ValueError):
+                audit_ticks(invalid)
+
+    def test_polarity_ensemble(self):
+        model = Shape(crop_mode='polarity')
+        rng = np.random.default_rng(118)
+        for amplitude in (3,21,116):
+            g = rng.integers(127-amplitude,127+amplitude,(56,96),dtype='u1')
+            d = rng.integers(0,7,(56,96),dtype='u1')
+            d[19:36,20:77] += 67
+            a = model.segment(g,d)
+            b = model.segment(255-g,d)
+            np.testing.assert_array_equal(a,b)
+            self.assertTrue(a.any())
+
+    def test_common_time_quality(self):
+        from .material_cadence import quality
+        from .material_trials import setup
+        x = np.arange(180)/10
+        self.assertTrue(quality(x,180,10))
+        self.assertFalse(quality(np.delete(x,[54,55,56]),180,10))
+        self.assertFalse(quality(x[:90],90,10))
+        self.assertFalse(quality(x[::2],180,10))
+        a,b = [setup('DA62','landing','stock',n) for n in (1,2)]
+        self.assertNotEqual(a[0],b[0])
+        self.assertEqual(a[1:],b[1:])
+        with self.assertRaises(ValueError):
+            setup('DA62','landing','stock',0)
+
+    def test_common_time_grid(self):
+        from .material_cadence import common_grid
+        # Opposite nearest samples straddle 0.1s. A later pair is much closer.
+        left = np.array([0,.079,.133,.133,.2,.3,.4])
+        right = np.array([0,.125,.210,.4])
+        ticks,idx,t,n = common_grid([left,right])
+        self.assertEqual(n,5)
+        np.testing.assert_allclose(ticks,[0,.1,.2,.4])
+        self.assertEqual(idx[0].tolist(),[0,2,4,6])
+        self.assertTrue((np.diff(t,axis=1)>0).all())
+        self.assertLessEqual(float(np.max(np.ptp(t,axis=0))),.04)
+        for a,b in [([0,.2],[1,2]),([.1,0],[0,.1]),([np.nan],[0])]:
+            with self.assertRaises(ValueError):
+                common_grid([a,b])
+        with self.assertRaises(ValueError):
+            common_grid([left,right],hz=20,skew=.027)
+
     def test_material_alignment(self):
         from .material_eval import align,compare
         a = np.arange(5)*.04
@@ -34,6 +95,12 @@ class WeatherTests(unittest.TestCase):
         from overnight import flags,parse_trial
         a,b = [setup('DA62','landing',k) for k in ('stock','repeat')]
         self.assertEqual(a[1:],b[1:])
+        stepped = setup('DA62','landing','stock',stepped=True)
+        self.assertNotEqual(stepped[0],a[0])
+        controls = flags(parse_trial(stepped))
+        self.assertIn('-OpticsStepHz=30',controls)
+        self.assertIn('-OpticsMatchNoise',controls)
+        self.assertNotIn('-OpticsStepHz=30',flags(parse_trial(a)))
         for color in ('red','white','blue'):
             c = setup('DA62','landing',color)
             self.assertEqual(a[1:],c[1:-2])

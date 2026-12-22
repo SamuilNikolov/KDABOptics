@@ -106,6 +106,19 @@ Compare `materials.csv` against the repeat control. Separate captures can differ
 
 The [DA62 landing pilot](metrics/material_landing_811.csv) shows why timing controls matter. With the timed filter and Twin811, the white body had 66 correct calls against 103 on stock across 156 matched exposures. The stock repeat changed acceptance in 49 of 223 matched exposures. Capture delivery varied from 19.6 to 40 Hz under load. Treat this as a diagnostic. Match the sampling cadence and repeat trials before attributing the difference to the paint.
 
+### Matched camera timing
+
+`material_cadence` chooses a shared sequence of exposures before running the detector. For each grid tick it picks the narrowest time span containing a real frame from every finish, within the skew bound. It never interpolates or reuses a frame. The default clock uses nominal ticks, while `--clock measured` keeps each selected exposure's timestamp. Both score the original aircraft pose at actual exposure time. Timing checks reject less than 16 seconds of overlap, less than 80% tick coverage or gaps of 350 ms or more, which would retire live tracks.
+
+```powershell
+python -m airwatch.material_cadence --check
+python -m airwatch.material_cadence GridTest @models --actors DA62 --phases departure --crop-mode polarity
+```
+
+For a controlled recapture use `python -m airwatch.material_trials --stepped --actors DA62 --phases landing --capture`. This advances the simulator by 1/30 s per rendered sample, seeds sensor noise from simulation time and encodes against that clock. Check it with `python -m airwatch.material_cadence --check --stepped --actors DA62 --phases landing --hz 30 --skew-ms 2`. Repeat these flags in the scoring command. Use `--take 2` to preserve an earlier attempt. Keep separate records of wall-clock rendering speed and replay inference latency. Stepping is for timing controls only.
+
+The [DA62 departure pilot](metrics/diamond_departure_grid.csv) retained 157 of 179 ticks at 10 Hz. The timed baseline identified the DA62 correctly on both stock controls at 31 ticks and on **all five** captures at only two. The polarity option pools foreground predictions from opposite contrast signs with the same motion image. It achieved 45 and 19 respectively. This reduces sensitivity to reversing contrast on a fixed crop. It cannot guarantee paint independence through detection and tracking. All five captures must be correct at the same tick for the strict score. Misses and abstentions count against it. Flight-level counts repeat on each material row. The first landing set lost 2.3 seconds between shared observations and failed the timing screen.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

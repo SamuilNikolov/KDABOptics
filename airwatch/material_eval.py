@@ -40,7 +40,7 @@ def compare(base,trial,actor):
                 matched_stock_correct=int((a==actor).sum()),matched_correct=int((b==actor).sum()))
 
 
-def evaluate(directory):
+def evaluate(directory,take=1):
     with (directory/'frames.csv').open(encoding='utf8') as f:
         frames = {}
         for r in csv.DictReader(f):
@@ -52,10 +52,11 @@ def evaluate(directory):
     rows = []
     for actor in AIRFRAMES:
         for phase in PASSES:
-            if not any(r['clip'].startswith(f'Coat_{actor}_{phase}_') for r in runs):
+            prefix = setup(actor,phase,'stock',take)[0].rsplit('_',1)[0]+'_'
+            if not any(r['clip'].startswith(prefix) for r in runs):
                 continue
             for coat in COATS:
-                path = verify(setup(actor,phase,coat))
+                path = verify(setup(actor,phase,coat,take))
                 key = path.parent.name+'_'+path.name
                 data = frames[key]
                 rec = Recording(path)
@@ -64,7 +65,7 @@ def evaluate(directory):
                           np.array([r['found']=='True' for r in data]))
                 if coat=='stock':
                     base = series
-                rows.append(dict(actor=actor,phase=phase,coat=coat,**compare(base,series,actor)))
+                rows.append(dict(actor=actor,phase=phase,coat=coat,take=take,**compare(base,series,actor)))
     if len(rows)!=len(runs) or not rows:
         raise ValueError('expected complete matching sets')
     table(directory/'materials.csv',rows)
@@ -74,8 +75,9 @@ def evaluate(directory):
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('name')
+    p.add_argument('--take',type=int,default=1)
     a = p.parse_args()
     if not a.name.isidentifier():
         p.error('use the experiment identifier under Results/Recognition/weather')
-    for row in evaluate(ROOT/a.name):
+    for row in evaluate(ROOT/a.name,a.take):
         print(row)

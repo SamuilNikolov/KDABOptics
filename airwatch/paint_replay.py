@@ -6,6 +6,7 @@ import numpy as np
 
 from .infer import Network
 from .images import SWEEPS
+from .shape import CROP_MODES
 from .masks import masks
 from .recordings import STORE, Recording, evaluation_labels, read
 from .run import Analyzer
@@ -92,7 +93,7 @@ def main():
     p.add_argument('--segment')
     p.add_argument('--outline')
     p.add_argument('--sweep',default='persistent',choices=SWEEPS)
-    p.add_argument('--crop-mode',default='native',choices=('native','cycle','triple'))
+    p.add_argument('--crop-mode',default='native',choices=CROP_MODES)
     p.add_argument('--history',type=float,default=1.2)
     p.add_argument('--stride',type=int,default=3)
     args = p.parse_args()

@@ -10,11 +10,17 @@ AIRFRAMES = ('DA62','DA42')
 PASSES = ('landing','departure')
 
 
-def setup(actor,phase,coat):
+def setup(actor,phase,coat,take=1,stepped=False):
     if actor not in AIRFRAMES or phase not in PASSES or coat not in COATS:
         raise ValueError('invalid Diamond trial')
-    tag = f'Coat_{actor}_{phase}_{coat}'
+    if type(take)!=int or not 1<=take<=99:
+        raise ValueError('invalid recording number')
+    prefix = ('CoatStep' if stepped else 'Coat')+('' if take==1 else str(take))
+    tag = f'{prefix}_{actor}_{phase}_{coat}'
     args = arguments('Heavy',phase,tag)+['--runway-actor',actor]
+    if stepped:
+        args[args.index('--cap')+1] = '30'
+        args.append('--diamond-step')
     if coat not in ('stock','repeat'):
         args += ['--diamond-paint',coat]
     return args
@@ -32,6 +38,7 @@ def verify(args):
     info = read(path/'trial.json')
     expected = args[args.index('--diamond-paint')+1] if '--diamond-paint' in args else None
     if (info['actor']!=args[args.index('--runway-actor')+1] or info['progress'] is not None
+            or info.get('step_hz')!=(30 if '--diamond-step' in args else None)
             or info.get('diamond_paint')!=expected):
         raise ValueError('unexpected material, actor or streaming data '+folder.name)
     return path
@@ -44,11 +51,13 @@ def main():
     p.add_argument('--phases',nargs='+',choices=PASSES,default=PASSES)
     p.add_argument('--coats',nargs='+',choices=COATS,default=COATS)
     p.add_argument('--capture',action='store_true')
+    p.add_argument('--stepped',action='store_true')
+    p.add_argument('--take',type=int,default=1,help='independent recording number, starts at one')
     a = p.parse_args()
     for actor in a.actors:
         for phase in a.phases:
             for coat in a.coats:
-                args = setup(actor,phase,coat)
+                args = setup(actor,phase,coat,a.take,a.stepped)
                 parse_trial(args)
                 print(args[0],flush=True)
                 if not a.capture:

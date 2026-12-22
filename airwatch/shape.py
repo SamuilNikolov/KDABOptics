@@ -8,6 +8,7 @@ import numpy as np
 from .refine import patch
 
 BUNDLE = Path(__file__).parent
+CROP_MODES = ('native','cycle','triple','polarity')
 
 
 def silhouette(mask):
@@ -43,7 +44,7 @@ def descriptor(mask):
 class Shape:
     def __init__(self,segment=BUNDLE/'mask.onnx',classifier=BUNDLE/'outline.onnx',
                  crop_mode='native',history_s=1.2):
-        if crop_mode not in ('native','cycle','triple') or not .3<=history_s<=3:
+        if crop_mode not in CROP_MODES or not .3<=history_s<=3:
             raise ValueError('invalid outline sampling configuration')
         self.crop_mode = crop_mode
         self.history_s = history_s
@@ -57,13 +58,25 @@ class Shape:
 
     def segment(self,g,d):
         gray = g.astype('f')
+        if self.crop_mode=='polarity':
+            # For uint8 camera samples, 255 - g then has exactly the opposite
+            # sign after centering, including after the spatial filter.
+            gray -= 127.5
         hp = gray-cv2.blur(gray,(7,7),borderType=cv2.BORDER_REPLICATE)
         # NumPy 2 can promote high-contrast inputs to float64. OpenCV DNN 4.11
         # can silently reuse the previous result after an input type change.
         gain = 1/max(3.,float(cv2.meanStdDev(hp)[1][0,0]))
         x = np.stack([hp*gain,d.astype('f')*(.55*gain)],dtype=np.float32).clip(-5,5)
         self.net.setInput(x[None])
-        return self.net.forward()[0,0]>0
+        logits = self.net.forward()[0,0]
+        if self.crop_mode=='polarity':
+            # The segmenter saw both contrast signs during training. Pool the
+            # two sets of logits before thresholding. Motion has no sign.
+            first = logits.copy()
+            x[0] *= -1
+            self.net.setInput(x[None])
+            logits = first+self.net.forward()[0,0]
+        return logits>0
 
     def predict(self,g,d):
         binary = self.segment(g,d)
@@ -87,7 +100,7 @@ class Shape:
         widths = (.90,1.,1.10)
         if self.crop_mode=='cycle':
             widths = (widths[self.phase(t)],)
-        elif self.crop_mode=='native':
+        elif self.crop_mode in ('native','polarity'):
             widths = (1.,)
         views = []
         for width in widths:

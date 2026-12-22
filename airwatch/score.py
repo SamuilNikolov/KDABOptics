@@ -10,6 +10,7 @@ import numpy as np
 from .recordings import Recording, evaluation_labels, STORE, WORK
 from .infer import Network
 from .images import SWEEPS
+from .shape import CROP_MODES
 from .run import Analyzer
 from .geometry import unit, direction
 
@@ -25,7 +26,7 @@ def runway_view(lens):
 
 
 def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette',normalize=False,
-           segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2):
+           segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,exposures=None):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
@@ -38,8 +39,16 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
     tracks = set()
     last = -1.
     predictions = []
+    if exposures is not None:
+        if stride!=1 or not exposures or not set(exposures)<=set(range(len(rec.scene))):
+            raise ValueError('explicit frame selection requires a nonempty subset at stride one')
+        stamps = [exposures[i] for i in sorted(exposures)]
+        if not np.isfinite(stamps).all() or np.any(np.diff(stamps)<=0):
+            raise ValueError('expected increasing selected timestamps')
     for i,frame in rec.frames(stride):
-        stamp = rec.scene[i]
+        if exposures is not None and i not in exposures:
+            continue
+        stamp = rec.scene[i] if exposures is None else exposures[i]
         if stamp<=last:
             continue
         last = stamp
@@ -89,6 +98,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
                   ms95=round(float(np.percentile(times,95)),2))
     report.update(method=method,sweep=sweep,crop_mode=crop_mode,history_s=history_s,stride=stride,
                   normalized=normalize)
+    if exposures is not None:
+        report['selected_exposures'] = len(exposures)
     for name in ['found','identified','correct','other_tracks','cnn_identified','cnn_correct',
                  'visual_identified','visual_correct']:
         if name.startswith('cnn_') and method not in ('cnn','jet-hog'):
@@ -121,7 +132,7 @@ def main():
     parser.add_argument('--segment')
     parser.add_argument('--outline')
     parser.add_argument('--sweep',choices=SWEEPS,default='basic')
-    parser.add_argument('--crop-mode',choices=['native','cycle','triple'],default='native')
+    parser.add_argument('--crop-mode',choices=CROP_MODES,default='native')
     parser.add_argument('--history',type=float,default=1.2)
     parser.add_argument('--normalize',action='store_true')
     parser.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')

@@ -19,7 +19,7 @@ from .geometry import describe
 from .recordings import Recording, read
 from .wide import Ring
 from .refine import Refiner
-from .shape import Shape
+from .shape import Shape,CROP_MODES
 
 
 class Analyzer:
@@ -264,7 +264,7 @@ def main():
     p.add_argument('--segment',type=Path)
     p.add_argument('--outline',type=Path)
     p.add_argument('--sweep',choices=SWEEPS,default='basic')
-    p.add_argument('--crop-mode',choices=['native','cycle','triple'],default='native')
+    p.add_argument('--crop-mode',choices=CROP_MODES,default='native')
     p.add_argument('--history',type=float,default=1.2)
     p.add_argument('--normalize',action='store_true',help='Resample detail sweep to 1280 px width')
     p.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')

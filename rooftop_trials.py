@@ -181,7 +181,8 @@ class Film:
             # stream.Subscriber has already copied pixels out of the shared slot
             # into a new ndarray. Retain those views until the worker consumes them.
             return img if self.parallel else img.copy()
-        packet=(f.captured,f.serial,[sample(i) for i in self.i])
+        stamp=f.meta['time_s'] if getattr(self.a,'diamond_step',False) else f.captured
+        packet=(stamp,f.serial,[sample(i) for i in self.i])
         entered=time.perf_counter()
         self.frames.put(packet,timeout=10)
         self.put_ms.append((time.perf_counter()-entered)*1000)
@@ -210,6 +211,9 @@ class Film:
                 if packet is None:break
                 t,serial,images=packet
                 if self.origin is None:self.origin=t
+                # A simulated clock increment can differ from one video period
+                # by a rounding error. Avoid assigning one frame to two slots.
+                if getattr(self.a,'diamond_step',False):t-=1e-6
                 # At high capture rates some inputs fall between two video slots.
                 # Resolve the last eligible input only, with the same timestamps.
                 if self.parallel and self.last and self.origin+self.n/self.fps<t:
@@ -373,7 +377,9 @@ def run(sub,a):
             film=Film(a,target,f,indices,key)
         else:film=None
         status(a,'recording',case=case,loaded=f.meta.get('google_progress'))
-        replay(t-a.duration*(.57 if name=='paired' else .5)-.45,1)
+        origin=t-a.duration*(.57 if name=='paired' else .5)
+        if getattr(a,'diamond_step',False):a.step_origin=origin
+        replay(origin-.45,1)
         try:summary[case]=measure(a,sub,target,a.duration,film)
         finally:
             if film:film.close()

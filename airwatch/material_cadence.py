@@ -1,0 +1,208 @@
+"""Run all body finishes on one time grid selected before any visual inference."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+from .images import SWEEPS
+from .infer import Network
+from .material_eval import compare
+from .material_trials import setup,verify,COATS,AIRFRAMES,PASSES
+from .recordings import Recording
+from .score import assess,table
+from .shape import CROP_MODES
+from .weather_data import ROOT
+
+
+def common_grid(series,hz=10,skew=.04):
+    """Keep a tick only when every camera run has a nearby real exposure.
+
+    Bound total spread between runs as well as distance from the grid. Never
+    repeat a video frame, interpolate an image or select on detection success.
+    """
+    if not series or not 0<hz<=60 or not 0<skew<.5/hz:
+        raise ValueError('tolerance must be below half a grid interval')
+    times = [np.asarray(t,float) for t in series]
+    for t in times:
+        if t.ndim!=1 or not len(t) or not np.isfinite(t).all() or np.any(np.diff(t)<0):
+            raise ValueError('invalid scene clock')
+    begin = int(np.ceil(max(t[0] for t in times)*hz))
+    end = int(np.floor(min(t[-1] for t in times)*hz))
+    grid = np.arange(begin,end+1)/hz
+    selected = []
+    # Minimize spread jointly. Independently snapping to the nearest frame can
+    # choose opposite sides of a tick even when well-aligned frames exist.
+    for tick in grid:
+        best = None
+        for lower in sorted({s for t in times for s in
+                             t[t.searchsorted(tick-skew):t.searchsorted(tick+skew,'right')]}):
+            ids = [t.searchsorted(lower) for t in times]
+            if any(i==len(t) for i,t in zip(ids,times)):
+                continue
+            stamps = np.array([t[i] for t,i in zip(times,ids)])
+            if stamps.max()>tick+skew or np.ptp(stamps)>skew:
+                continue
+            # First prefer close agreement, then proximity to the nominal time.
+            cost = (round(float(np.ptp(stamps)),4),float(np.mean(abs(stamps-tick))))
+            if best is None or cost<best[0]:
+                best = cost,ids,stamps
+        if best is not None:
+            selected.append((tick,best[1],best[2]))
+    if not selected:
+        raise ValueError('no simultaneous exposures')
+    ticks,indices,observed = zip(*selected)
+    return np.array(ticks),np.array(indices).T,np.array(observed).T,len(grid)
+
+
+def prepare(actor,phase,take,hz,skew,stepped=False):
+    recs = [Recording(verify(setup(actor,phase,c,take,stepped))) for c in COATS]
+    lens = recs[0].lenses[0]
+    for rec in recs[1:]:
+        other = rec.lenses[0]
+        if (other.spec!=lens.spec or not np.allclose(other.eye,lens.eye,atol=1e-5,rtol=0)
+                or not np.allclose(other.R,lens.R,atol=1e-5,rtol=0)):
+            raise ValueError('camera changed between passes')
+    origin = max(r.scene[0] for r in recs) if stepped else 0.
+    grid,indices,observed,n = common_grid([r.scene-origin for r in recs],hz,skew)
+    return recs,grid+origin,indices,observed+origin,n
+
+
+def quality(grid,n,hz):
+    # Detect sparse or truncated trials independently of the classifier. A
+    # 350 ms hole retires live tracks, even with nominal timestamps.
+    return (n>=16*hz and len(grid)>=.80*n and len(grid)>1 and
+            float(np.diff(grid).max())<.35)
+
+
+def stability(actor,phase,labels):
+    """Require correct calls under every finish at the very same scene time."""
+    if set(labels)!=set(COATS):
+        raise ValueError('expected stock, repeat and three material variants')
+    y = np.stack([labels[k] for k in COATS])
+    if y.ndim!=2 or not y.shape[1]:
+        raise ValueError('expected at least one tick')
+    all_called = np.all(y!='',axis=0)
+    stable = np.all(y==y[0],axis=0)
+    controls = (y[0]==actor)&(y[-1]==actor)
+    paint_wrong = np.any((y[1:-1]!='')&(y[1:-1]!=actor),axis=0)
+    all_correct = np.all(y==actor,axis=0)
+    return dict(actor=actor,phase=phase,visible=y.shape[1],
+                all_answered=int(all_called.sum()),
+                all_correct=int(all_correct.sum()),
+                stable_wrong=int((all_called&stable&~all_correct).sum()),
+                mixed_labels=int((all_called&~stable).sum()),
+                both_controls_correct=int(controls.sum()),
+                variant_error_after_controls=int((controls&paint_wrong).sum()),
+                variant_missing_only_after_controls=int((controls&~paint_wrong&~all_correct).sum()))
+
+
+def audit_ticks(frames):
+    groups = {}
+    for row in frames:
+        key = row['actor'],row['phase']
+        ticks = groups.setdefault(key,{}).setdefault(row['coat'],{})
+        tick = float(row['tick'])
+        if tick in ticks:
+            raise ValueError('duplicate tick')
+        ticks[tick] = row['prediction']
+    out = []
+    for (actor,phase),coats in groups.items():
+        grid = sorted(coats['stock'])
+        if any(sorted(ticks)!=grid for ticks in coats.values()):
+            raise ValueError('time grid differs')
+        out.append(stability(actor,phase,{k:[ticks[t] for t in grid] for k,ticks in coats.items()}))
+    return out
+
+
+def group(actor,phase,net,opts):
+    recs,grid,indices,observed,n = prepare(actor,phase,opts.take,opts.hz,opts.skew_ms/1000,opts.stepped)
+    if not quality(grid,n,opts.hz):
+        raise ValueError(f'{actor} {phase} failed the shared timing check. Inspect --check before scoring.')
+    summaries = []
+    decisions = []
+    by_tick = []
+    for coat,rec,idx,actual in zip(COATS,recs,indices,observed):
+        clock = actual if opts.clock=='measured' else grid
+        selection = dict(zip(idx.tolist(),clock.tolist()))
+        summary,results = assess(rec.path,net,1,segment=opts.segment,outline=opts.outline,
+                                 sweep=opts.sweep,crop_mode=opts.crop_mode,exposures=selection)
+        summaries.append(summary)
+        by_tick.append({r['frame']:r for r in results})
+    # Restrict comparisons to common visibility only after scoring every selected frame.
+    mask = np.array([all(idx[k] in rows for rows,idx in zip(by_tick,indices)) for k in range(len(grid))])
+    if not mask.any():
+        raise ValueError('no shared visibility')
+    outcomes = []
+    for coat,rows,idx,actual in zip(COATS,by_tick,indices,observed):
+        selected = [rows[i] for i in idx[mask]]
+        labels = np.array([r['candidate'] if r.get('visual_identified') else '' for r in selected])
+        found = np.array([r['found'] for r in selected])
+        outcomes.append((grid[mask],labels,found))
+        for i,t,stamp,seen,label in zip(idx[mask],grid[mask],actual[mask],found,labels):
+            decisions.append(dict(actor=actor,phase=phase,coat=coat,take=opts.take,frame=i,tick=t,scene_s=stamp,
+                                  found=seen,prediction=label))
+    rows = []
+    for coat,series,actual,summary in zip(COATS,outcomes,observed,summaries):
+        stats = compare(outcomes[0],series,actor)
+        # compare() aligns the shared tick labels. Record the actual frame offset here.
+        stats['max_offset_ms'] = round(float(abs(actual[mask]-observed[0,mask]).max())*1000,3)
+        rows.append(dict(actor=actor,phase=phase,coat=coat,take=opts.take,clock=opts.clock,hz=opts.hz,grid=n,
+                         kept=len(grid),max_gap_s=round(float(np.diff(grid).max()),3),
+                         ms95=summary['ms95'],**stats))
+    return rows,decisions
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('name',nargs='?')
+    p.add_argument('--take',type=int,default=1)
+    p.add_argument('--stepped',action='store_true')
+    p.add_argument('--check',action='store_true',help='audit shared frame times without loading models')
+    p.add_argument('--actors',choices=AIRFRAMES,nargs='+',default=AIRFRAMES)
+    p.add_argument('--phases',choices=PASSES,nargs='+',default=PASSES)
+    p.add_argument('--weights',type=Path)
+    p.add_argument('--segment',type=Path)
+    p.add_argument('--outline',type=Path)
+    p.add_argument('--hz',type=int,default=10)
+    p.add_argument('--skew-ms',type=float,default=40.)
+    p.add_argument('--sweep',choices=SWEEPS,default='timed')
+    p.add_argument('--clock',choices=['grid','measured'],default='grid')
+    p.add_argument('--crop-mode',choices=CROP_MODES,default='native')
+    p.add_argument('--backend',choices=['cpu','opencv','coreml'],default='cpu')
+    a = p.parse_args()
+    if not 1<=a.hz<=60 or not 0<a.skew_ms<500/a.hz:
+        p.error('invalid identifier or grid settings')
+    if a.check:
+        for actor in a.actors:
+            for phase in a.phases:
+                _,g,_,observed,n = prepare(actor,phase,a.take,a.hz,a.skew_ms/1000,a.stepped)
+                print(actor,phase,'pass' if quality(g,n,a.hz) else 'reject',
+                      len(g),'of',n,'max gap',round(float(np.diff(g).max(initial=0)),3),
+                      'spread ms',round(float(np.ptp(observed,axis=0).max())*1000,3))
+        return
+    if not a.name or not a.name.isidentifier() or not all((a.weights,a.segment,a.outline)):
+        p.error('scoring requires a name, detector, segmenter and outline model')
+    folder = ROOT/a.name
+    cv2.setNumThreads(1)
+    net = Network(a.weights,backend=a.backend)
+    settings = {k:dict(file=v.name,sha256=sha256(v.read_bytes()).hexdigest()) if isinstance(v,Path)
+                else v for k,v in vars(a).items()}
+    folder.mkdir(parents=True,exist_ok=False)
+    (folder/'params.json').write_text(json.dumps(settings,indent=2),encoding='utf8')
+    rows,frames = [],[]
+    for actor in dict.fromkeys(a.actors):
+        for phase in dict.fromkeys(a.phases):
+            new,samples = group(actor,phase,net,a)
+            rows.extend(new)
+            frames.extend(samples)
+            print(actor,phase,[(r['coat'],r['correct'],r['visible'],r['switches']) for r in new],flush=True)
+    table(folder/'ticks.csv',frames)
+    table(folder/'stability.csv',audit_ticks(frames))
+    table(folder/'matched.csv',rows)
+
+
+if __name__=='__main__':
+    main()
