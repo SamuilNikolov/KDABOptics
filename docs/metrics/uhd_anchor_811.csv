@@ -1,0 +1,4 @@
+mode,correct,wrong,missed,abstained,gains,losses,found,found_deg50,found_deg95,paired,paired_deg50,paired_deg95,refined_all_tracks,ms50,ms95,over_budget
+normalize,368,0,20,152,0,0,520,0.011002,0.028115,520,0.011002,0.028115,0,76.0,376.38,532
+control,368,0,20,152,0,0,520,0.009359,0.020497,520,0.009359,0.020497,527,62.19,121.69,537
+detail,368,0,20,152,0,0,520,0.009003,0.019967,520,0.009003,0.019967,526,62.84,310.61,529

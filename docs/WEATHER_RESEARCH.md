@@ -824,6 +824,18 @@ The baseline searches a 1280-wide image. The control makes two additional detect
 
 Only the anchor used to calculate a bearing can change. Center, scale, assignment and silhouette evidence stay fixed. This isolates the effect of native sampling from repeating a measurement. The count of accepted refinements includes secondary tracks. Report p95 over all matching localized frames separately from the smaller four-scale intersection. Compute times exclude decode, capture and transport.
 
+On the [blue DA42 departure](metrics/uhd_anchor_811.csv), each arm found the same 520 of 540 primary exposures. Each gave 368 correct classifications, zero incorrect and 152 abstentions. Angular error fell on 402 of 520 exposures for native sampling compared to the baseline, and on 319 compared to the control.
+
+| Anchor measurement | Median angular error | p95 angular error | Processing p95 | Frames over 33.33 ms |
+|---|---:|---:|---:|---:|
+| Normalized baseline | 0.01100° | 0.02812° | 376.38 ms | 532 / 540 |
+| Extra normalized crops | 0.00936° | 0.02050° | 121.69 ms | 537 / 540 |
+| Extra native crops | 0.00900° | 0.01997° | 310.61 ms | 529 / 540 |
+
+The extra normalized measurements accounted for most of the p95 improvement. Native sampling reduced p95 by a further 0.00053°. [Median height error](metrics/uhd_anchor_pose_811.csv) increased from 0.776 m to 0.835 m among 368 conditional estimates. Median range error remained 4.65%. This single departure does not establish a general improvement in 3D accuracy.
+
+These serial runs had below-normal Windows process priority and overlapped training and other evaluations. Even the unchanged baseline took 76.0 ms at the median, compared to 21.76 ms in the earlier scale test. No speed ranking or real-time claim follows from these timings. Repeat under controlled load before selecting a deployment mode.
+
 #### Native crops for silhouette classification
 
 Run `python -m airwatch.uhd_replay UHDOutline811 UHDScale811 --outlines` to isolate how the luminance image reaches the two silhouette networks. This is a separate experiment from anchor refinement. The 1280-wide search, temporal residual, bounding boxes and anchor estimates remain fixed. The evaluator checks the baseline against the verified scale replay and rejects any change in detection availability, angular error, anchor error, recovery status or number of extra tracks.
