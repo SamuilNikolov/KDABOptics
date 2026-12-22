@@ -4,10 +4,46 @@ import unittest
 
 import numpy as np
 
-from .capture_control import schedule,conditions,timing,compare
+from .capture_control import schedule,conditions,timing,compare,paired_pose
+from .detail_budget import budget
 
 
 class CaptureControlTests(unittest.TestCase):
+    def test_guard_band_and_readback_budget(self):
+        a = budget(1920,6.5,2048)
+        b = budget(3840,6.5,4096)
+        self.assertEqual(a['source_per_pixel'],b['source_per_pixel'])
+        self.assertLess(b['source_per_pixel'],1.)
+        self.assertEqual(b['atlas_mib'],675.)
+        self.assertEqual(b['one_eye_mib'],112.5)
+        self.assertEqual(b['copy_mib_s_30'],1687.5)
+        for fov in (6.5,8.):
+            minimum = budget(3840,fov,4096)['min_plate_64']
+            self.assertGreaterEqual(budget(3840,fov,minimum)['source_per_pixel'],1.)
+            self.assertLess(budget(3840,fov,minimum-64)['source_per_pixel'],1.)
+        for args in [(0,6.5,2048),(1920,0,2048),(1280,8,0)]:
+            with self.assertRaises(ValueError):
+                budget(*args)
+
+    def test_conditional_pose_common_exposures(self):
+        def good(i,v):
+            return dict(frame=i,visual_correct=True,correct=True,range_pct=v,err_m=v*10,height=v*2,
+                        heading=v*3,pitch=v*4,roll=v*5)
+        left = [good(0,50),good(1,2),good(2,4),good(3,20),dict(frame=4,visual_correct=True,correct=True)]
+        right = [dict(good(0,100),visual_correct=False),good(1,1),good(2,3),
+                 dict(good(3,10),correct=False),good(4,70)]
+        result = {r['measure']:r for r in paired_pose(left,right)}
+        self.assertEqual(len(result),6)
+        self.assertEqual(result['position_m'],dict(measure='position_m',frames=5,base_available=4,
+                         other_available=3,paired=2,base_50=30,base_95=39,other_50=20,other_95=29))
+        self.assertEqual(result['roll_deg']['other_50'],10)
+        self.assertTrue(all(r['base_95'] is None for r in paired_pose(left,[{'frame':i} for i in range(5)])))
+        with self.assertRaises(ValueError):
+            list(paired_pose(left,right[::-1]))
+        for bad in [dict(good(0,2),heading=np.nan),dict(good(0,1),roll=-1)]:
+            with self.assertRaises(ValueError):
+                list(paired_pose([bad],[good(0,2)]))
+
     def test_counterbalanced_single_eye(self):
         plan = list(schedule(2))
         self.assertEqual([e for a,p,n,e,args in plan],

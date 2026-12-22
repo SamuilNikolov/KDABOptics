@@ -595,6 +595,22 @@ python -m airwatch.capture_control --capture --first 2 --score CaptureControl811
 
 The first command prints the schedule. The second uses the offline Unreal command-line renderer with one active detail camera and a 30 Hz cap. A matching completed capture is reused after validation. Choose new take numbers for a fresh comparison. Rendering and recognition are measured in separate passes. A capped result near 30 fps does not indicate maximum throughput.
 
+The local `decisions.csv` retains the frame-level scores. The `pose.csv` comparison measures absolute range, position, height and attitude errors on the same exposures where both runs correctly identify the target and return a metric estimate. Each row reports the number available on each side and their intersection. Always read these alongside the missed, abstained and wrong counts in `paired.csv`. These estimates assume a near-frontal view and known wingspan for the predicted class. The control does not assume a runway centerline or infer speed.
+
+### Sampling limits of the detail camera
+
+Run `python -m airwatch.detail_budget` to reproduce these geometric bounds. The measured cameras use centered 16∶9 rectilinear gates. Unreal adds one degree of horizontal field of view to each square source texture for interpolation. The horizontal sample count inside the gate is the texture width multiplied by `tan(FOV/2) / tan((FOV + 1°)/2)`. This is an upper bound on source detail before filtering, rain, optical blur and video encoding.
+
+| Sensor width | Source width | 8° departure samples | 6.5° landing samples | Coverage |
+|---:|---:|---:|---:|---|
+| 1280 | 2048 | 1820 | 1774 | Both exceed output |
+| 1920 | 2048 | 1820 | 1774 | Current Full HD output is slightly undersampled |
+| 1920 | 2240 | 1990 | 1941 | Proposed higher-detail control |
+| 3840 | 4096 | 3639 | 3549 | Both undersampled |
+| 3840 | 4480 | 3981 | 3881 | Proposed UHD control |
+
+The UHD rows are projections. The current stream rejects 3840. At 4480 the two color and depth textures alone require 612.5 MiB. At 3840 a six-view half-float atlas requires 675 MiB, even with five idle cameras. A single square view requires 112.5 MiB in the same format. Transferring one square BGRA8 view at 30 Hz would copy 1687.5 MiB/s before conversion or encoding. These calculations exclude auxiliary targets, staging buffers and shared memory. They cannot predict frame rate. Benchmark a single eye first and keep the six-camera path separate.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

@@ -74,10 +74,42 @@ def check(args,edge):
     return rec,conditions(info),stats
 
 
-def compare(left,right):
+def validate_pair(left,right):
     if (len(left)!=len(right) or not left or
             any(a['frame']!=i or b['frame']!=i for i,(a,b) in enumerate(zip(left,right)))):
         raise ValueError('mismatched exposures')
+
+
+def paired_pose(left,right):
+    """Conditional frontal-span accuracy, with availability separate from error."""
+    validate_pair(left,right)
+    fields = {'range_pct':'range_pct','err_m':'position_m','height':'height_m',
+              'heading':'heading_deg','pitch':'pitch_deg','roll':'roll_deg'}
+    def samples(group):
+        selected = {}
+        for r in group:
+            if not r.get('visual_correct') or not r.get('correct'):
+                continue
+            if not any(k in r for k in fields):
+                continue
+            if not all(k in r and np.isfinite(r[k]) and r[k]>=0 for k in fields):
+                raise ValueError('incomplete or invalid pose error')
+            selected[r['frame']] = r
+        return selected
+    a,b = samples(left),samples(right)
+    common = sorted(a.keys() & b.keys())
+    for key,unit in fields.items():
+        row = dict(measure=unit,frames=len(left),base_available=len(a),other_available=len(b),
+                   paired=len(common))
+        for side,values in [('base',a),('other',b)]:
+            data = [values[i][key] for i in common]
+            for q in (50,95):
+                row[f'{side}_{q}'] = round(float(np.percentile(data,q)),6) if data else None
+        yield row
+
+
+def compare(left,right):
+    validate_pair(left,right)
     result = {}
     for side,group in [('base',left),('other',right)]:
         n = len(group)
@@ -100,7 +132,11 @@ def score(name,first):
                ('TrafficMix811','outline.onnx'),('Standard811','mask.onnx'),('Standard811','outline.onnx')]]
     cv2.setNumThreads(1)
     net = Network(weights[0],backend='cpu')
-    captures,comparisons = [],[]
+    captures,comparisons,poses,frames = [],[],[],[]
+    def compare_trials(actor,phase,comparison,take,a,b):
+        key = dict(actor=actor,phase=phase,comparison=comparison,take=take)
+        comparisons.append({**key,**compare(a,b)})
+        poses.extend({**key,**row} for row in paired_pose(a,b))
     reference = {}
     trials = defaultdict(dict)
     for order,(actor,phase,take,edge,args) in enumerate(schedule(first),1):
@@ -116,24 +152,26 @@ def score(name,first):
                 or not np.allclose(camera(rec),camera(other),atol=1e-6,rtol=0)):
             raise ValueError('unmatched aircraft, conditions, camera or scene time')
         trials[actor][take,edge] = decisions
+        frames.extend(dict(order=order,actor=actor,phase=phase,take=take,edge=edge,**row)
+                      for row in decisions)
         captures.append(dict(order=order,actor=actor,phase=phase,take=take,edge=edge,**stats,
                              compute95_ms=summary['ms95'],over_budget=summary['over_30hz_budget']))
         print(args[0],stats['delivery_fps'],summary['ms95'],flush=True)
     for actor,phase in CASES:
         for take in (first,first+1):
             a,b = [trials[actor][take,e] for e in SIZES]
-            comparisons.append(dict(actor=actor,phase=phase,comparison='720p_to_1080p',take=take,
-                                    **compare(a,b)))
+            compare_trials(actor,phase,'720p_to_1080p',take,a,b)
         for edge in SIZES:
             a,b = [trials[actor][t,edge] for t in (first,first+1)]
-            comparisons.append(dict(actor=actor,phase=phase,comparison='repeat_'+str(edge),take=first,
-                                    **compare(a,b)))
+            compare_trials(actor,phase,'repeat_'+str(edge),first,a,b)
     folder = ROOT/name
     folder.mkdir(exist_ok=False)
     hashes = {w.relative_to(ROOT).as_posix():sha256(w.read_bytes()).hexdigest() for w in weights}
     (folder/'weights.json').write_text(json.dumps(hashes,indent=2),encoding='utf8')
     table(folder/'capture.csv',captures)
     table(folder/'paired.csv',comparisons)
+    table(folder/'pose.csv',poses)
+    table(folder/'decisions.csv',frames)
 
 
 def main():
