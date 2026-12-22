@@ -66,13 +66,17 @@ def verified(path,identity):
     return data['frames'],value['sha256']
 
 
+def schedule(index):
+    return [(clip,arm) for i,clip in enumerate(sorted(index['clips']))
+            for arm in (('baseline','analyzer') if i%2==0 else ('analyzer','baseline'))]
+
+
 def sequence(plan,index,run_one,root):
     if identifier(plan)!=index['protocol']:
         raise ValueError('unexpected protocol')
     dest = root/'observations'
     dest.mkdir(exist_ok=True)
-    keys = [(clip,arm) for i,clip in enumerate(sorted(index['clips']))
-            for arm in (('baseline','analyzer') if i%2==0 else ('analyzer','baseline'))]
+    keys = schedule(index)
     if not keys or (root/'complete.json').exists():
         raise ValueError('empty or completed trial')
     fingerprint = identifier(index)

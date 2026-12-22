@@ -8,6 +8,10 @@ The [optical pipeline](RECOGNITION.md) uses the calibrated KDAB detail lens. Eve
 
 After selection, `python -m airwatch.reserve_protocol freeze guarded` creates a single local receipt in `Results/Recognition/WeatherReserve`. Preserve its printed fingerprint with the experiment record. Supply the fingerprint to `python -m airwatch.reserve_run` only when ready for the final evaluation. The runner verifies the receipt, binds the input files by hash and alternates which policy runs first between clips. It records visual observations without calculating scores. A restart with the same fingerprint reuses only complete verified records. Changes to the selected pipeline, runtime, models or recordings stop the comparison. Completed runs cannot be overwritten through this command.
 
+Once `complete.json` exists, run `python -m airwatch.reserve_audit <fingerprint>` with the original fingerprint. The audit checks every observation file against the completion receipt before scoring any clip. It writes a single set of CSVs and their checksums under `Results/Recognition/WeatherReserve/audit/`. Compare the primary and secondary aircraft separately. The paired angular percentiles use only the exposures localized by both policies. The other angular percentiles use all matches for each policy. Check the counts of missed and withheld calls alongside both.
+
+The transition table shows what each policy did on the same exposure. The confusion table includes assigned type calls only. If there are incorrect or unmatched type calls, the error ledger records their clip, frame and track. Timings measure CPU analysis including the camera crop and exclude video decoding and rendering. The archived `SustainWeather811` development run predates the common release filters. The paired comparison reruns rank with those filters enabled.
+
 ## What changes
 
 * The default `basic` sweep uses two motion residuals. `persistent` looks for support near the previous exposure. `timed` looks about 100 ms back to reduce frame-rate sensitivity. `sensitive` removes a local noise floor when ranking motion.

@@ -47,7 +47,7 @@ def files():
               'mesh_audit','contact']
     package = ['run','infer','geometry','recheck','release','recordings','refine','shape','images',
                'track_audit','weather_fleet','weather_trials','weather_data','score','sensor_delta',
-               'sweep_delta','reserve_protocol','reserve_run']
+               'sweep_delta','reserve_protocol','reserve_run','reserve_audit']
     for name in source:
         yield PROJECT/(name+'.py')
     for name in package:

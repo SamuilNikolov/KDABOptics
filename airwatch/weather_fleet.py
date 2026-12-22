@@ -29,11 +29,13 @@ def verify_clock(scene,frames):
         raise ValueError('frame or time mismatch')
 
 
-def measure(scene,frames):
+def measure(scene,frames,*,links_out=None):
     rec,target,gt = scene
     verify_clock(rec.scene,frames)
     projected = {}
     audit,links = associate(rec,target,gt,frames,projected=projected)
+    if links_out is not None:
+        links_out.extend(links)
     states = outcomes(projected,links)
     rays = {}
     for f in frames:
