@@ -12,6 +12,7 @@ from itertools import product
 import numpy as np
 
 from .decision_timeline import rows
+from .capture_control import conditions, verify_source
 from .material_trials import AIRFRAMES, COATS, PASSES, setup, verify
 from .recordings import MODELS, Recording, evaluation_labels, read
 from .score import table
@@ -72,6 +73,10 @@ def exposures(rec, frames, ticks, truth, actor, confirmations):
         if o['type_method'] != 'silhouette' or (label and label != o['candidate']):
             raise ValueError('expected consistent silhouette decisions')
         gap = margin(o)
+        twin_gap = None
+        if gap is not None:
+            other, = [name for name in AIRFRAMES if name != actor]
+            twin_gap = o['model_scores'][actor] - o['model_scores'][other]
         width = o['width_px']
         center = np.linalg.norm(o['center_px'] - truth['center'][i])
         anchor = np.linalg.norm(o['anchor_px'] - truth['anchor'][i])
@@ -79,7 +84,7 @@ def exposures(rec, frames, ticks, truth, actor, confirmations):
             raise ValueError('invalid matched location')
         yield dict(**row, outcome='correct' if label == actor else 'wrong' if label else 'abstained',
                    reason='' if label else abstention(o, confirmations),
-                   candidate=o['candidate'], margin=gap,
+                   candidate=o['candidate'], margin=gap, twin_gap=twin_gap,
                    margin_band='no_candidate' if gap is None else band(gap, MARGINS),
                    width_px=width, width_band=band(width, WIDTHS),
                    center_px=center, center_fraction=center / projected, anchor_px=anchor,
@@ -138,15 +143,21 @@ def study(folder):
         reference = None
         for coat in COATS:
             key = actor, phase, coat
-            rec = Recording(verify(setup(actor, phase, coat, params['take'], True, edge)))
+            args = setup(actor, phase, coat, params['take'], True, edge)
+            rec = Recording(verify(args))
+            info = read(rec.path/'trial.json')
+            verify_source(info,int(args[args.index('--cube')+1]))
+            settings = conditions(info)
+            settings.pop('diamond_paint',None)
             validate_clock(rec.scene, rec.serials)
             if rec.fps != 30 or (rec.lenses[0].w, rec.lenses[0].h) != (1920, 1080):
                 raise ValueError('expected 1920 x 1080 at 30 Hz')
             if reference is None:
                 reference = rec
-            if (not np.array_equal(reference.scene, rec.scene)
+                reference_settings = settings
+            if (settings != reference_settings or not np.array_equal(reference.scene, rec.scene)
                     or not np.allclose(camera(reference), camera(rec), atol=1.e-6, rtol=0)):
-                raise ValueError('paint passes differ in timing or calibration')
+                raise ValueError('paint passes differ in settings, timing or calibration')
             frames = read(folder / f'{actor}_{phase}_{coat}.json')
             data = list(exposures(rec, frames, grouped['ticks.csv'][key], evaluation_labels(rec),
                                   actor, params.get('confirmations', 0)))

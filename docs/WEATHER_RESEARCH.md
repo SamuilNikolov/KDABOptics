@@ -553,6 +553,37 @@ python -m airwatch.paced_report PacedSustainDelta811 PacedHD811 PacedSustain811
 python -m airwatch.outage_report OutageSustain811 PacedHD811 PacedSustain811
 ```
 
+The direct replay matched the three-second screen on every saved track. In the [Full HD paint trials](metrics/sustain_limits_811.csv) it added 146 correct answers for the blue DA42 landing and 49 for the white DA62 landing. Across 10,800 visible target exposures there were 9,258 correct answers, zero wrong answers, 191 misses and 1,351 abstentions. Of those abstentions, 324 had a wrong leading candidate and 20 had none. Lowering the acceptance threshold indiscriminately would expose these errors.
+
+The [weather replay](metrics/sustain_delta_811.csv) added 15 correct DA62 landing answers in heavy rain, bringing the primary total to 4,980 of 5,347. The remaining 276 abstentions and 91 misses include no incorrect published primary types. The worst per-clip p95 processing time was 17.19 ms on the Windows CPU, excluding decode and capture. M4 and M6 primary counts were unchanged. [Secondary outcomes](metrics/sustain_secondary_811.csv) also stayed unchanged, including four wrong answers among 55 secondary calls in heavy rain. These are development results on repeated simulations.
+
+### Measuring sensitivity to paint
+
+```powershell
+python -m airwatch.replay_delta SustainDelta811 RetainWeather811 SustainWeather811 --groups WX_Heavy M4 M6
+python -m airwatch.secondary_delta SustainSecondary811 RetainWeather811 SustainWeather811
+python -m airwatch.paint_limits SustainLimits811 SustainHD811 SustainLand811
+python -m airwatch.paint_response PaintResponse811 SustainHD811 SustainLand811
+```
+
+The [paint comparison](metrics/paint_response_811.csv) measures the score for the reference Diamond minus the score for the other Diamond. Only the evaluator knows which model is correct. A negative difference means the other twin leads. For each finish, subtract the original stock difference at the same instant, then take the median. The common subset requires a candidate for every finish. The direct subset additionally excludes any instant when a finish used a recovered box. These subsets include withheld answers. The published scores still reflect earlier track history.
+
+| DA42 maneuver | Common instants | Blue median shift | Second stock median shift | Direct instants | Blue direct shift |
+|---|---:|---:|---:|---:|---:|
+| Departure | 509 | −0.451 | +0.017 | 240 | −0.444 |
+| Landing | 528 | −0.453 | +0.010 | 487 | −0.452 |
+
+On landing, both stock renders correctly identified the DA42 at 526 instants. Blue answered 316 of those correctly and abstained on 210, with no misses in that subset. The other twin led on 57 of the 528 common instants for blue. The large shift persists when all five current boxes are direct detections. This leaves open effects from previous tracking, crop placement, silhouette extraction and classification. The repeat control measures variability for one stock rerender. These clips cannot establish livery independence.
+
+#### Next development comparison
+
+The existing segmenter scales both high-pass luminance and motion by the inverse of high-pass contrast. Changing paint can therefore rescale motion even when the measured motion image stays fixed. The following plan fixes the comparison before inspecting the altered segmenter. Its development targets were selected using the results above.
+
+1. Take one global median of `rms(motion) / max(3, std(highpass))` on unaugmented central 96 × 56 training crops with nonzero motion. Use only LocalTrain, LocalSurface, WX_Dry, WX_Rain and WX_Showers. Keep the existing 7 × 7 replicated-border filter. Preserve a zero channel when motion is absent.
+2. Compare the original input with `0.55 * motion / max(3, rms(motion) / median)`. Keep the luminance plane, polarity convention, float32 input and clipping fixed. Change only the primary segmenter first. Hold detector, secondary network, outline heads, tracking and decision thresholds fixed.
+3. To isolate segmentation, apply identical stock detection windows to the other renders at the same times. Compare centered mask overlap and individual head score shifts with the stock repeat. Only scoring may select target tracks. These transferred windows are diagnostic and cannot count as live detections.
+4. For any promising change, independently replay each finish with its own detector windows. Compare all-finish coverage, abstentions, wrong types, misses, secondary calls and CPU timing. Include heavy rain and both older development groups. Do not promote a gain from the two blue DA42 passes alone. Keep the reserved weather clips sealed during this comparison.
+
 ### Detector backend comparison
 
 Keep weights and the two silhouette classifiers fixed. Change the detail detector between ONNX Runtime CPU and OpenCV DNN. The paired report counts differences in delivered inputs. After the first such mismatch it excludes the rest of that clip from the comparison of identical delivery histories. A change of answer availability is distinct from switching the predicted type. The angular comparison is the absolute difference between the two errors relative to the reference ray. It does not measure the separation between the estimated rays.

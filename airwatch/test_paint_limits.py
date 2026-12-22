@@ -8,6 +8,8 @@ import numpy as np
 from .paint_limits import (MARGINS, WIDTHS, abstention, band, exposures, margin,
                            summarize, validate_counts)
 from .recordings import MODELS
+from .paint_response import contrast
+from .material_trials import COATS
 
 
 def observation(track, x, label='DA42'):
@@ -42,6 +44,8 @@ class PaintLimits(unittest.TestCase):
         rows = list(self.sample())
         self.assertEqual(self.frames, original)
         self.assertEqual(rows[0]['track'], 3)
+        self.assertEqual(rows[0]['twin_gap'], -.25)
+        self.assertIsNone(rows[2]['twin_gap'])
         self.assertEqual(rows[0]['outcome'], 'wrong')
         self.assertEqual(rows[0]['center_fraction'], .02)
         self.assertEqual(rows[0]['anchor_px'], 5.)
@@ -93,3 +97,38 @@ class PaintLimits(unittest.TestCase):
         o['model_scores']['DA62'] = np.nan
         with self.assertRaises(ValueError):
             margin(o)
+
+
+class PaintResponse(unittest.TestCase):
+    def setUp(self):
+        self.data = {coat:[dict(frame=i,tick=i/30,projected_px=150.,width_px=165.,
+                                twin_gap=.6,outcome='correct',rechecked=False)
+                           for i in range(4)] for coat in COATS}
+
+    def test_shared_frames_and_conditional_counts(self):
+        self.data['repeat'][3].update(outcome='abstained')
+        self.data['red'][2].update(outcome='missed',twin_gap=None)
+        self.data['white'][1]['rechecked'] = True
+        self.data['blue'][0].update(twin_gap=-.2,outcome='abstained',width_px=180.)
+        rows = {r['coat']:r for r in contrast(self.data)}
+        blue = rows['blue']
+        self.assertEqual(blue['both_controls_correct'],3)
+        self.assertEqual(blue['conditional_abstained'],1)
+        self.assertEqual(rows['red']['conditional_missed'],1)
+        self.assertEqual(blue['common_n'],3)
+        self.assertEqual(blue['common_other_leads'],1)
+        self.assertEqual(blue['common_shift50'],0.)
+        self.assertEqual(blue['direct_n'],2)
+        self.assertEqual(blue['direct_shift50'],-.4)
+        self.assertEqual(blue['direct_width_shift_pct50'],5.)
+
+    def test_empty_intersection_and_mismatched_controls(self):
+        for row in self.data['stock']:
+            row.update(outcome='missed',twin_gap=None)
+        self.assertIsNone(next(contrast(self.data))['common_gap50'])
+        self.data['repeat'][0]['tick'] += .01
+        with self.assertRaises(ValueError):
+            list(contrast(self.data))
+        del self.data['repeat']
+        with self.assertRaises(ValueError):
+            list(contrast(self.data))

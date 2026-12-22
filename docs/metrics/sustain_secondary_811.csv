@@ -1,0 +1,4 @@
+baseline,variant,group,union_localized,both_localized,baseline_localized,variant_localized,new_localized,lost_localized,new_correct,lost_correct,baseline_correct,baseline_wrong,baseline_abstain,variant_correct,variant_wrong,variant_abstain,miss_to_abstain,miss_to_correct,miss_to_wrong,abstain_to_miss,abstain_to_abstain,abstain_to_correct,abstain_to_wrong,correct_to_miss,correct_to_abstain,correct_to_correct,correct_to_wrong,wrong_to_miss,wrong_to_abstain,wrong_to_correct,wrong_to_wrong
+RetainWeather811,SustainWeather811,WX_Heavy,479,479,479,479,0,0,0,0,51,4,424,51,4,424,0,0,0,0,424,0,0,0,0,51,0,0,0,0,4
+RetainWeather811,SustainWeather811,M4,162,162,162,162,0,0,0,0,114,0,48,114,0,48,0,0,0,0,48,0,0,0,0,114,0,0,0,0,0
+RetainWeather811,SustainWeather811,M6,564,564,564,564,0,0,0,0,348,0,216,348,0,216,0,0,0,0,216,0,0,0,0,348,0,0,0,0,0
