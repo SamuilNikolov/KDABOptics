@@ -54,6 +54,14 @@ The first Windows replay is archived in [scores](metrics/weather_initial.csv), [
 4. Use stride 3 for screening only. Validate at stride 1 on identical inputs, record p50 and p95, and aim for p95 below 33.3 ms at 30 Hz. The timer covers the visual pipeline and excludes video decoding, rendering, networking and scoring. Confirm separately with the live stream. Load from parallel jobs affects these numbers. Apple Silicon needs its own test.
 5. Aggregate per flight and seed. Frame counts describe repeated exposures of the same aircraft. Resampling whole clips gives a descriptive spread on this synthetic design. It cannot supply independent real-world uncertainty.
 
+### Full-pipeline paint control
+
+The [first paired replay](metrics/weather_diamond_paint.csv) ran six independent tracking histories per flight. Across 724 sampled heavy rain exposures of the two Diamonds, the unmodified run identified 474 correctly. A bright tail reduced that count to 353. Of the 422 cases where both gave a type, 75 switched labels. In 203 other cases only one gave a type. No inference input includes the mask used to edit sensor luminance. This is an image perturbation test at stride 3. Repeat at full rate for model selection.
+
+```sh
+python -m airwatch.paint_replay --name TimedPaint --groups WX_Heavy --models DA42 DA62 --weights Results/Recognition/weather/FourWeather/detail.onnx --sweep timed --stride 3
+```
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.
