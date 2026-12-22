@@ -425,6 +425,19 @@ python -m airwatch.paced_report PacedBackend811 PacedHD811 PacedCV811
 
 The report checks the stored counts, event timing, camera alignment, scene times, trial sets and weight hashes. Read the baseline and control columns together. Each run is compared to its own steady playback. Later runs are also compared to the first run with the same loss pattern. Times are pooled across processed exposures. The paired angle percentiles use only targets found in both runs. Gained and lost correct counts use exposures processed in both runs, while dropped correct counts describe baseline successes skipped in the comparison. Label changes include transitions to or from an unanswered frame.
 
+### Matched resolution and deadlines
+
+The [paired benchmark](metrics/paced_resolution_811.csv) covers 12 clips per sensor with matching calibration, model weights, scene times and loss schedules. With steady input, Full HD delivered 251 more correct labels by the deadline per 6,480 scheduled frames. The 95th percentile of bearing error fell by 10.2% on the 6,312 exposures localized at both resolutions. Processing one recorded camera at Full HD added 8.01 ms to p95 age under concurrent load.
+
+| Native sensor | Correct on time | Wrong | Withheld | Missed | Paired angle p95 | Compute p95 | Replay age p95 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1280 × 720 | 4,880 | 0 | 1,439 | 161 | 0.02699° | 12.47 ms | 14.72 ms |
+| 1920 × 1080 | 5,131 | 0 | 1,230 | 118 | 0.02422° | 18.23 ms | 22.73 ms |
+
+One additional correct Full HD answer arrived late. The [per-clip comparisons](metrics/paced_pairs_811.csv) show 495 gains and 243 losses before applying deadlines. The blue DA42 departure accounted for 235 gains alone. All three DA62 landing clips had worse paired bearing error at Full HD. With 400 ms interruptions wrong labels fell from 138 to 98, leaving a serious tracking issue.
+
+The [original render logs](metrics/paced_capture_811.csv) record Full HD delivery at 29.99–30.00 fps with only the first eye enabled. Its clip-level p95 frame age was 40.97–42.35 ms before recognition. The older 720p captures delivered 16.07–30.00 fps with a different camera configuration and concurrent workload. These recordings support matched scene-time recognition comparisons. Isolating the rendering cost of resolution requires a new controlled capture with the same eyes and load. Neither these timings nor the single-camera replay establish six-feed real-time performance.
+
 ### Short camera interruptions
 
 The default tracker expires after 350 ms. Skipping 12 consecutive exposures at 30 Hz leaves 433 ms between measurements. In the Full HD burst trial the stock and white DA62 each acquired a new track that briefly accepted DA42 during landing. This motivates a separate experiment.

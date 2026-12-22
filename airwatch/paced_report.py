@@ -58,7 +58,7 @@ def exposure(row,i,t,actor,pattern):
     return item
 
 
-def load_run(folder,reference):
+def load_run(folder,reference,capture_rows=None):
     params = read(folder/'params.json')
     keys = list(product(*(params[k] for k in ('actors','phases','coats','patterns'))))
     if not keys or len(set(keys))!=len(keys) or 'steady' not in params['patterns']:
@@ -80,6 +80,13 @@ def load_run(folder,reference):
                     or not np.allclose(camera(rec),camera(base),atol=1e-6,rtol=0)):
                 raise ValueError('different lens, clock or film format')
             captures[clip] = rec
+            if capture_rows is not None:
+                stats = read(rec.path/'trial.json')['stats']
+                capture_rows.append(dict(run=folder.name,actor=actor,phase=phase,coat=coat,
+                                         edge=params['edge'],first_eye_only=stats.get('first_eye_only',False),
+                                         delivery_fps=stats['delivery_fps'],age_p95_ms=stats['p95_age_ms'],
+                                         readback_p50_ms=stats['p50_readback_ms'],skipped=stats['skipped'],
+                                         gpu_skips=stats['gpu_skips']))
         scene = captures[clip].scene
         raw = list(rows(folder,'_'.join(key)+'.csv'))
         if len(raw)!=len(scene):
@@ -151,11 +158,13 @@ def main():
     if not all(n.isidentifier() for n in [a.name,*a.runs]) or len(set(a.runs))!=len(a.runs):
         p.error('use unique local run names')
     reference = {}
-    pooled,clips = report({n:load_run(ROOT/n,reference) for n in a.runs})
+    capture_rows = []
+    pooled,clips = report({n:load_run(ROOT/n,reference,capture_rows) for n in a.runs})
     folder = ROOT/a.name
     folder.mkdir(exist_ok=False)
     table(folder/'summary.csv',pooled)
     table(folder/'clips.csv',clips)
+    table(folder/'capture.csv',capture_rows)
     for r in pooled:
         print(r['run'],r['pattern'],'vs',r['baseline'],r['control'],r['on_time_correct'],
               'of',r['slots'],'age p95',r['age_ms95'],'wrong',r['wrong'])
