@@ -41,7 +41,12 @@ def descriptor(mask):
 
 
 class Shape:
-    def __init__(self,segment=BUNDLE/'mask.onnx',classifier=BUNDLE/'outline.onnx'):
+    def __init__(self,segment=BUNDLE/'mask.onnx',classifier=BUNDLE/'outline.onnx',
+                 crop_mode='native',history_s=1.2):
+        if crop_mode not in ('native','cycle','triple') or not .3<=history_s<=3:
+            raise ValueError('invalid outline sampling configuration')
+        self.crop_mode = crop_mode
+        self.history_s = history_s
         self.net = cv2.dnn.readNetFromONNX(np.fromfile(segment,dtype=np.uint8))
         self.outline = classifier is not None and Path(classifier).suffix=='.onnx'
         if self.outline:
@@ -53,8 +58,10 @@ class Shape:
     def segment(self,g,d):
         gray = g.astype('f')
         hp = gray-cv2.blur(gray,(7,7),borderType=cv2.BORDER_REPLICATE)
-        gain = 1/max(3.,cv2.meanStdDev(hp)[1][0,0])
-        x = np.stack([hp*gain,d.astype('f')*(.55*gain)]).clip(-5,5)
+        # NumPy 2 can promote high-contrast inputs to float64. OpenCV DNN 4.11
+        # can silently reuse the previous result after an input type change.
+        gain = 1/max(3.,float(cv2.meanStdDev(hp)[1][0,0]))
+        x = np.stack([hp*gain,d.astype('f')*(.55*gain)],dtype=np.float32).clip(-5,5)
         self.net.setInput(x[None])
         return self.net.forward()[0,0]>0
 
@@ -75,11 +82,29 @@ class Shape:
             self.tracks = defaultdict(deque,{k:q for k,q in self.tracks.items() if q and t-q[-1][0]<.5})
         last = tr.history[-1][1]
         center = (last.center+.5)*scale-.5
-        _,result = self.predict(*(patch(plane,*center,last.width*scale) for plane in planes))
+        # Distribute three field widths over successive measurements to average
+        # sampling and small scale errors without tripling compute per track.
+        widths = (.90,1.,1.10)
+        if self.crop_mode=='cycle':
+            widths = (widths[self.phase(t)],)
+        elif self.crop_mode=='native':
+            widths = (1.,)
+        views = []
+        for width in widths:
+            _,result = self.predict(*(patch(plane,*center,last.width*scale*width) for plane in planes))
+            if result is not None:
+                views.append(result)
         q = self.tracks[tr.ident]
-        while q and q[0][0]<=t-1.2:
+        while q and q[0][0]<=t-self.history_s:
             q.popleft()
-        if result is None:
+        if not views:
             return None
+        result = views[0] if len(views)==1 else np.mean(views,axis=0)
         q.append((t,result))
         return np.mean([r for _,r in q],axis=0),len(q)
+
+    def phase(self,t):
+        if getattr(self,'last_phase_t',None)!=t:
+            self.last_phase_t = t
+            self.phase_id = (getattr(self,'phase_id',0)+1)%3
+        return self.phase_id

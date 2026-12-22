@@ -92,10 +92,10 @@ def fuse(boxes):
 
 
 class DetailDetector:
-    def __init__(self, net, scale=1.):
+    def __init__(self, net, scale=1., mode='basic'):
         self.net = net
         self.scale = scale
-        self.sweep = Sweep()
+        self.sweep = Sweep(mode)
 
     def detect(self, image, t):
         if self.scale!=1.:
@@ -103,8 +103,10 @@ class DetailDetector:
         planes = self.planes = self.sweep.update(image,t)
         if planes is None:
             return []
-        points = self.sweep.peaks(planes[1],limit=5)
-        params = [(*p,w) for p in points for w in SCALES]
+        responsive = self.sweep.mode!='basic'
+        points = self.sweep.peaks(planes[1],limit=5,sensitive=responsive)
+        scales = (45,64,96,144,216,324) if responsive else SCALES
+        params = [(*p,w) for p in points for w in scales]
         if not params:
             return []
         rows = self.net([extract(planes,*p) for p in params])

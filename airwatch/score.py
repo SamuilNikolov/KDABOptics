@@ -23,14 +23,15 @@ def runway_view(lens):
     raise ValueError('no runway assignment for this camera')
 
 
-def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette',normalize=False):
+def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette',normalize=False,
+           segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
     kind = truth['model']
     # Conditional experiment only. The runway is supplied, never inferred from the report.
     runway = runway_view(lens) if centerline else None
-    engine = Analyzer(rec.lenses,net,runway,method,normalize)
+    engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s)
     times = []
     rows = []
     tracks = set()
@@ -85,7 +86,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
     report = dict(clip=clip.parent.name+'/'+clip.name,actor=kind,runway=runway,frames=len(rows),
                   tracks=len(tracks),ms50=round(float(np.median(times)),2),
                   ms95=round(float(np.percentile(times,95)),2))
-    report['method'] = method
+    report.update(method=method,sweep=sweep,crop_mode=crop_mode,history_s=history_s,stride=stride,
+                  normalized=normalize)
     for name in ['found','identified','correct','other_tracks','cnn_identified','cnn_correct',
                  'visual_identified','visual_correct']:
         if name.startswith('cnn_') and method not in ('cnn','jet-hog'):
@@ -115,6 +117,11 @@ def main():
     parser.add_argument('--stride',type=int,default=3)
     parser.add_argument('--backend',default='auto')
     parser.add_argument('--weights')
+    parser.add_argument('--segment')
+    parser.add_argument('--outline')
+    parser.add_argument('--sweep',choices=['basic','persistent','sensitive','timed'],default='basic')
+    parser.add_argument('--crop-mode',choices=['native','cycle','triple'],default='native')
+    parser.add_argument('--history',type=float,default=1.2)
     parser.add_argument('--normalize',action='store_true')
     parser.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')
     parser.add_argument('--centerline',action='store_true')
@@ -131,7 +138,8 @@ def main():
         for p in sorted(STORE.glob(group+'*/*/Live.mp4')):
             key = p.parent.parent.name+'_'+p.parent.name
             report,rows = assess(p.parent,net,args.stride,args.centerline,
-                                 folder/(key+'.json') if args.save else None,args.method,args.normalize)
+                                 folder/(key+'.json') if args.save else None,args.method,args.normalize,
+                                 args.segment,args.outline,args.sweep,args.crop_mode,args.history)
             summaries.append(report)
             allrows.extend(dict(clip=key,**r) for r in rows)
     if not summaries:

@@ -9,7 +9,10 @@ SCALES = (64, 96, 144, 216, 324)
 
 
 class Sweep:
-    def __init__(self):
+    def __init__(self,mode='basic'):
+        if mode not in ('basic','persistent','sensitive','timed'):
+            raise ValueError(mode)
+        self.mode = mode
         self.history = deque(maxlen=48)
 
     def update(self, image, t):
@@ -24,16 +27,29 @@ class Sweep:
             q.popleft()
         past = min(q,key=lambda entry:abs(t-entry[0]-.185))[1]
         change = cv2.min(cv2.absdiff(gray,past),cv2.absdiff(gray,q[0][1]))
+        if self.mode in ('persistent','timed') and len(q)>=5:
+            # Rain streaks rarely persist at the same pixel on adjacent frames.
+            # Retain attenuated new details when a moving edge crosses between frames.
+            support_frame = (min(q,key=lambda entry:abs(t-entry[0]-.1))[1]
+                             if self.mode=='timed' else q[-2][1])
+            prev = cv2.absdiff(support_frame,q[0][1])
+            support = cv2.dilate(prev,np.ones((3,5),'u1'))
+            change = cv2.addWeighted(cv2.min(change,support),.78,change,.22,0)
         return gray,change
 
     @staticmethod
-    def peaks(change, limit=6):
+    def peaks(change, limit=6, sensitive=False):
         # Average small blocks first, then retain isolated maxima of local change energy.
         h,w = change.shape
         small = cv2.resize(change,(w//4,h//4),interpolation=cv2.INTER_AREA)
-        smooth = cv2.blur(cv2.subtract(small,3), (7,4),anchor=(3,1))
+        if sensitive:
+            # Extra precision in low-contrast rain. Remove local noise before ranking.
+            energy = cv2.subtract(small,cv2.blur(small,(31,23)))
+            smooth = cv2.blur(cv2.multiply(energy,4), (6,4),anchor=(3,1))
+        else:
+            smooth = cv2.blur(cv2.subtract(small,3), (7,4),anchor=(3,1))
         peaks = cv2.dilate(smooth,np.ones((9,17),'u1'))
-        ys,xs = np.where((peaks==smooth)&(smooth>=3))
+        ys,xs = np.where((peaks==smooth)&(smooth>=(6 if sensitive else 3)))
         points = []
         for i in np.argsort(-smooth[ys,xs].astype('i'))[:limit*8]:
             x,y = int(xs[i]),int(ys[i])

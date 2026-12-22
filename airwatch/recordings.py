@@ -79,18 +79,19 @@ class Recording:
         return frame[y:y+h,x:x+w]
 
 
-def evaluation_labels(rec, eye=0):
+def evaluation_labels(rec, eye=0, *, actor=None, fleet=None, hull=None):
     """Never called in recognition. Project each underlying exposure, including held frames."""
     from flight import Fleet
     from passage_fit import envelope
     from optics import axes
-    name = read(rec.path/'trial.json')['actor']
-    state = Fleet().at(rec.scene)[name]
+    name = actor if actor is not None else read(rec.path/'trial.json')['actor']
+    state = (Fleet().at(rec.scene) if fleet is None else fleet)[name]
     lens = rec.lenses[eye]
     pos = state[:,:3]
     delta = pos-lens.eye
     rot = np.stack([axes(*a) for a in state[:,3:]])
-    hull = envelope(name)
+    if hull is None:
+        hull = envelope(name)
     verts = hull @ rot + pos[:,None,:]
     px, good = lens.project(verts)
     anchor, _ = lens.project(pos)
@@ -98,5 +99,6 @@ def evaluation_labels(rec, eye=0):
     distance = np.linalg.norm(delta,axis=1)
     bearing = np.degrees(np.arctan2(delta[:,0],delta[:,1]))
     return dict(model=name, state=state, center=(low+high)/2, size=high-low, anchor=anchor,
-                distance=distance, visible=good.all(1), aspect=(state[:,3]-bearing)%360-180,
+                distance=distance, visible=good.all(1), partial=good.any(1),
+                aspect=(state[:,3]-bearing)%360-180,
                 scale=SPAN[MODELS.index(name)]*lens.f/distance)

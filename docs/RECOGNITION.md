@@ -1,5 +1,7 @@
 # Airwatch · KDAB visual research
 
+See [rain and aircraft shape experiments](WEATHER_RESEARCH.md) for candidate models, paint controls and full-rate evaluation. Recheck earlier type metrics with the float32 input fix described there.
+
 This branch adds a small research instrument for the simulated MicaPlex rooftop. It separates the optical estimate from the position report being checked. A reported location never chooses where to search, which aircraft to name or how far away it is.
 
 **Scope.** Daytime, fixed calibration and moving traffic. The detail model covers the five simulated exterior meshes C172P, DA42, DA62, A320neo and B739. DA62 is the project's DA52 proxy. There is one mesh per label. A closed-set guess cannot establish a registration, a real-world aircraft variant or whether a discrepancy is malicious. Do not use this experiment for navigation, separation or safety decisions.

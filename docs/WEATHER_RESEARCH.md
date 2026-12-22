@@ -1,0 +1,59 @@
+# Rain and aircraft shape experiments
+
+The [optical pipeline](RECOGNITION.md) uses the calibrated KDAB detail lens. Every experimental inference option works on recorded images without an aircraft report. The six fisheye search cameras have a different task. Speed here refers to a single detail aperture.
+
+## What changes
+
+* The default `basic` sweep uses two motion residuals. `persistent` looks for support near the previous exposure. `timed` looks about 100 ms back to reduce frame-rate sensitivity. `sensitive` removes a local noise floor when ranking motion.
+* The candidate detector predicts foreground, center, size and pose. All foreground type logits are identical by design. Use it with `--method silhouette`. A separate foreground network estimates a mask. Only filled binary outlines, centered and reduced to 48 by 28, enter the type network. The decision may still depend indirectly on paint through missed detections, crop alignment and segmentation.
+* `--crop-mode cycle` rotates through 90%, 100% and 110% crop widths across exposures. `triple` averages all three on each exposure. The default is `native`. `--history` sets the causal score history in seconds.
+* In the training experiment, masked tail brightness, body paint, stripes, sensor blur and contrast vary independently of the label. The outline loss can penalize disagreement across transformed views of a single exposure and upweight the DA42 and DA62. Baselines vary augmentation, consistency, class weights and network width. Some comparisons change several factors together. Check the job arguments before attributing an improvement to one factor.
+
+## Splits and controls
+
+Each condition contains one departure and one landing for each of the same five simulated meshes. All WX captures use local scenery and identical camera settings. `WX_Dry` and `WX_Rain` share storm lighting and wet pavement. Only the rain control changes. Other conditions also change fog, wind or daylight. Each flight is 18 seconds. See [capture settings](../airwatch/weather_trials.py).
+
+| Role | Runs | Use |
+| --- | --- | --- |
+| Training | LocalTrain, LocalSurface, WX_Dry, WX_Rain, WX_Showers | Train models, build foreground patches |
+| Development | WX_Heavy | Compare methods and tune operating point |
+| Transfer check | M4, M6 | Inspect performance on existing hybrid captures |
+| Sealed evaluation | WX_ReserveLight, WX_ReserveSquall | Score the frozen choice and baseline once after selection |
+
+The reserve evaluates weather transfer on known geometry. It cannot establish generalization to other airports, meshes, viewpoints or real aircraft. Training patches and synthetic paint masks use projected geometry offline. Runtime input is image, calibration and time. An optional runway constraint can veto a type decision based on estimated dimensions. Report the visual decision separately. Never use the aircraft report to select a type.
+
+## Reproduce locally
+
+Run from the repository root using the [recognition environment](RECOGNITION.md) with training dependencies. New captures require the configured Windows render workstation and existing local assets. Omit `--capture` to list trials. The worker accepts a timezone-aware deadline up to 24 hours ahead, finishes its active step and resumes completed jobs by name and arguments. Use a fresh results directory for changes to code or training data. Keep at least 12 GiB free before capture.
+
+```powershell
+python -m unittest airwatch.test_airwatch airwatch.test_weather check_stream
+python -m airwatch.weather_trials --capture
+$until = (Get-Date).ToUniversalTime().AddHours(12).ToString('yyyy-MM-ddTHH:mm:ss+00:00')
+python -m airwatch.weather_campaign --until $until --seeds 811 812 813
+python -m airwatch.weather_report
+```
+
+Outputs are local under `Results/Recognition/weather`. Inspect `jobs/status.json`, the named job log, `REPORT.md`, `per_run.csv` and `paint_summary.csv`. Job completion records include the arguments for reproducing each score. The worker never replaces bundled models. Here is a full-rate candidate replay after seed 811 has produced the required files.
+
+```powershell
+$root = 'Results/Recognition/weather'
+$models = @('--weights', "$root/Robust811/detail.onnx", '--segment', "$root/Edge811/mask.onnx", '--outline', "$root/Twin811/outline.onnx")
+python -m airwatch.score @models --groups WX_Heavy --stride 1 --centerline --sweep timed --name weather/Timed811 --save
+python -m airwatch.track_audit --name weather/Timed811
+python -m airwatch.paint_replay @models --groups WX_Heavy --sweep timed --stride 1 --name Repaint811
+```
+
+## Read the results
+
+The first Windows replay is archived in [scores](metrics/weather_initial.csv), [frame outcomes by flight](metrics/weather_initial_confusion.csv) and [paint tests](metrics/weather_initial_paint.csv). BasicFull used the bundled networks and the basic sweep. TimedCorrected paired FourWeather (seed 809 trained on the first four training sets) with the timed sweep and bundled outline networks. Both processed every frame of WX_Heavy on CPU with other jobs running. Across visible frames the correct type rate went from 31.1% to 74.7% and the wrong type rate from 1.7% to 3.8%. The detector and motion filter changed together. These are development results before the runway veto.
+
+1. Count correct decisions, incorrect decisions and abstentions against **all visible exposures**. Report DA42 and DA62 separately, for both maneuvers. Inspect the confusion counts in `stress.csv` in order of abstention, C172P, DA42, DA62, A320neo, B739. A low switch count alone can hide a constant prediction or mass abstention.
+2. Fixed-crop stress isolates segmentation and classification. Full replay changes the sensor image before motion detection and regenerates the history for each treatment. Both approximate paint at the image level. Neither fully renders a different material. Track changes in acquisition, accepted decisions, and label switches among paired decisions. Compare with true material swaps when available.
+3. The association audit projects every simulated aircraft and uses one-to-one matching. Secondary traffic can explain extra tracks. Occlusion and incomplete projections limit the interpretation of unmatched tracks. The motion gate is a diagnostic because slow taxi traffic can resemble stationary clutter.
+4. Use stride 3 for screening only. Validate at stride 1 on identical inputs, record p50 and p95, and aim for p95 below 33.3 ms at 30 Hz. The timer covers the visual pipeline and excludes video decoding, rendering, networking and scoring. Confirm separately with the live stream. Load from parallel jobs affects these numbers. Apple Silicon needs its own test.
+5. Aggregate per flight and seed. Frame counts describe repeated exposures of the same aircraft. Resampling whole clips gives a descriptive spread on this synthetic design. It cannot supply independent real-world uncertainty.
+
+### Compatibility
+
+Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

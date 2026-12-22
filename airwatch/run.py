@@ -23,7 +23,8 @@ from .shape import Shape
 
 class Analyzer:
     """One stationary calibration epoch. Only images, camera calibration and time enter."""
-    def __init__(self, lenses, net=None, runway=None, method='silhouette',normalize=False):
+    def __init__(self, lenses, net=None, runway=None, method='silhouette',normalize=False,
+                 segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
@@ -33,11 +34,15 @@ class Analyzer:
             self.lens = next(iter(lenses.values()))
             if self.lens.model!=1 or self.lens.spec['fov']>22:
                 raise ValueError('Detail estimates require a rectilinear runway lens of 22 degrees or less')
-            self.search = DetailDetector(net,1280/self.lens.w if normalize else 1.)
+            self.search = DetailDetector(net,1280/self.lens.w if normalize else 1.,sweep)
             self.tracker = Tracker()
             self.refiner = Refiner() if method=='jet-hog' else None
-            self.shape = (Shape() if method=='silhouette' else
-                          Shape(classifier=Path(__file__).with_name('shape.npy')) if method=='ridge' else None)
+            if (segment or outline) and method!='silhouette':
+                raise ValueError('foreground and outline candidates require silhouette mode')
+            base = Path(__file__).parent
+            classifier = 'shape.npy' if method=='ridge' else 'outline.onnx'
+            self.shape = (Shape(segment or base/'mask.onnx',outline or base/classifier,crop_mode,history_s)
+                          if method in ('silhouette','ridge') else None)
             if method not in ('silhouette','ridge','cnn','jet-hog'):
                 raise ValueError('unknown type method')
         self.last = -np.inf
@@ -211,7 +216,8 @@ def run(args,out):
                 if len(lenses)==1 and net is None:
                     net = Network(args.weights,args.backend)
                     print('Available session providers',net.providers,file=sys.stderr)
-                engine = Analyzer(lenses,net,args.runway,args.method,args.normalize)
+                engine = Analyzer(lenses,net,args.runway,args.method,args.normalize,
+                                  args.segment,args.outline,args.sweep,args.crop_mode,args.history)
                 compare = Compare(3.,1.6,.45) if engine.ring else Compare()
                 if epoch>1 and isinstance(feed,LocalReports):
                     feed.stamps.clear()
@@ -254,6 +260,11 @@ def main():
     p.add_argument('--ring',action='store_true',help='Analyze all six Unreal sensors in search mode')
     p.add_argument('--runway',choices=['07L','07R'],help='Explicit centerline assumption for a narrow lens')
     p.add_argument('--weights',type=Path)
+    p.add_argument('--segment',type=Path)
+    p.add_argument('--outline',type=Path)
+    p.add_argument('--sweep',choices=['basic','persistent','sensitive','timed'],default='basic')
+    p.add_argument('--crop-mode',choices=['native','cycle','triple'],default='native')
+    p.add_argument('--history',type=float,default=1.2)
     p.add_argument('--normalize',action='store_true',help='Resample detail sweep to 1280 px width')
     p.add_argument('--method',choices=['silhouette','ridge','cnn','jet-hog'],default='silhouette')
     p.add_argument('--backend',choices=['auto','cpu','opencv','coreml','cuda'],default='auto')

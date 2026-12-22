@@ -11,18 +11,20 @@ from torch.nn import functional as F
 from .recordings import WORK
 
 
-def train(production,epochs):
-    torch.manual_seed(1785)
+def train(production,epochs,*,inputs_path=None,output_path=None,seed=1785,consistency=1.5,
+          twin_weight=1.,width=1):
+    torch.manual_seed(seed)
     torch.set_num_threads(2)
-    with np.load(WORK/('shape_train.npz' if production else 'shape_fold.npz'),allow_pickle=False) as d:
+    source = inputs_path or WORK/('shape_train.npz' if production else 'shape_fold.npz')
+    with np.load(source,allow_pickle=False) as d:
         x = torch.from_numpy(d['x']).reshape(-1,8,1,28,48)*10
         y = torch.from_numpy(d['y']).long()
     layers = []
     cin = 1
-    for c in (10,16,24):
+    for c in (10*width,16*width,24*width):
         layers += [nn.Conv2d(cin,c,3,2,1,bias=False),nn.BatchNorm2d(c),nn.ReLU()]
         cin = c
-    net = nn.Sequential(*layers,nn.Flatten(),nn.Linear(24*4*6,48),nn.ReLU(),
+    net = nn.Sequential(*layers,nn.Flatten(),nn.Linear(cin*4*6,48),nn.ReLU(),
                         nn.Dropout(.15),nn.Linear(48,5)).to(memory_format=torch.channels_last)
     opt = torch.optim.AdamW(net.parameters(),lr=.003)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt,epochs,eta_min=.00018)
@@ -45,15 +47,23 @@ def train(production,epochs):
             labels = y[ids].repeat_interleave(8)
             valid = batch.sum((1,2,3))>0
             prob = out.softmax(1).reshape(-1,8,5)
-            loss = F.cross_entropy(out[valid],labels[valid],label_smoothing=.03)
-            loss += 1.5*((prob-prob.mean(1,keepdim=True))**2).sum(2).mean()
+            if not valid.any():
+                continue
+            weights = torch.tensor([1.,twin_weight,twin_weight,1.,1.])
+            loss = F.cross_entropy(out[valid],labels[valid],label_smoothing=.03,weight=weights)
+            if inputs_path:
+                keep = valid.view(-1,8,1)
+                avg = (prob*keep).sum(1,keepdim=True)/keep.sum(1,keepdim=True).clamp_min(1)
+                loss += consistency*((prob-avg).square()*keep).sum()/valid.sum()
+            else:
+                loss += consistency*((prob-prob.mean(1,keepdim=True))**2).sum(2).mean()
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
             acc.append(float((out.detach().argmax(1)==labels).float().mean()))
         sched.step()
         print(epoch+1,round(float(np.mean(acc)),3),round(perf_counter()-start,2),flush=True)
-    path = WORK/('outline.onnx' if production else 'outline_fold.onnx')
+    path = output_path or WORK/('outline.onnx' if production else 'outline_fold.onnx')
     net.eval()
     sample = inputs[:1].contiguous()
     torch.onnx.export(net,sample,str(path),input_names=['outline'],output_names=['scores'],
