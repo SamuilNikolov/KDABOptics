@@ -12,9 +12,45 @@ from .capture_control import schedule,conditions,timing,compare,paired_pose,veri
 from .source_delta import decision,contrast,load,rows
 from .uhd_trial import plan
 from .detail_budget import budget
+from .transport_probe import runs,summarize
 
 
 class CaptureControlTests(unittest.TestCase):
+    def test_no_encoder_probe(self):
+        from overnight import parse_trial
+        items = list(runs(2,'DA42'))
+        self.assertEqual([e for e,_ in items],[1280,1920,3840])
+        for edge,args in items:
+            parsed = parse_trial(args)
+            self.assertTrue(parsed.transport_only)
+            self.assertTrue(parsed.offline)
+            self.assertEqual(parsed.cap,30)
+            self.assertEqual(parsed.edge,edge)
+            self.assertTrue(args[0].endswith('_Transport'))
+        with self.assertRaises(ValueError):
+            parse_trial([v for v in items[0][1] if v!='--diamond-step'])
+
+    def test_transport_loss(self):
+        ids = np.arange(541)
+        t = ids/30
+        ticks = np.stack([t,t+.03,t+.041,t+100,ids,ids+200],axis=1)
+        stats = dict(n=541,first_eye_only=True,p95_age_ms=41,skipped=0,gpu_skips=0,
+                     wall_speed=1.,delivery_fps=30.,render_ticks_hz=30.)
+        ref = t[:-1]+100
+        self.assertTrue(summarize(dict(stats=stats),ticks,ref)['continuous'])
+        subset = np.delete(ticks,100,axis=0)
+        info = dict(stats=dict(stats,n=540,skipped=1,delivery_fps=539/18))
+        row = summarize(info,subset,ref)
+        self.assertFalse(row['continuous'])
+        self.assertEqual(row['missing'],1)
+        for column in (0,2,3,4,5):
+            bad = subset.copy()
+            bad[100,column] += .0001
+            if column in (0,2):
+                bad[100,column] += .1
+            with self.assertRaises(ValueError):
+                summarize(info,bad,ref)
+
     def test_bounded_single_uhd_plan(self):
         from overnight import flags,parse_trial
         tags = set()

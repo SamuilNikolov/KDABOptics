@@ -374,7 +374,7 @@ def run(sub,a):
                 check_frame(a,f,cfg)
         for j in range(a.active):snap(target/f'Camera{j}.png',credited(get_eye(f,j),f.meta))
         snap(target/'Array.png',credited(f.bgr,f.meta))
-        if a.program not in ('latency','rigbench'):
+        if a.program not in ('latency','rigbench') and not getattr(a,'transport_only',False):
             indices=list(range(min(2,a.active))) if name=='paired' else list(range(a.active))
             if getattr(a,'film_eye',None) is not None:indices=[a.film_eye]
             if len(indices) not in (1,2,6):raise ValueError('record one, two or six sensors')

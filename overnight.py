@@ -212,6 +212,7 @@ def parse_trial(args=None):
     p.add_argument('--copse',action='store_true')
     p.add_argument('--compact',action='store_true')
     p.add_argument('--ordered',action='store_true')
+    p.add_argument('--transport-only',action='store_true',help='time stepped readback without encoding video')
     p.add_argument('--fill',type=float)
     p.add_argument('--compensation',type=float,default=0.,help='Positive stops increase exposure')
     p.add_argument('--meadow',action='store_true')
@@ -291,6 +292,8 @@ def parse_trial(args=None):
     if a.diamond_step and not (a.offline and arc and a.active==1 and a.runway_actor in ('DA42','DA62')
                                and a.film_eye==0 and a.ordered and a.cap in caps):
         raise ValueError('stepped capture requires an ordered local single-eye Diamond pass with a supported cap')
+    if a.transport_only and (not a.diamond_step or not a.compact or a.rgb_copy):
+        raise ValueError('transport measurement requires a compact stepped capture without extra video')
     if a.diamond_paint and not (a.offline and arc):
         raise ValueError('Diamond material controls require a local runway capture')
     if arc and (a.duration!=18 or a.active not in (1,2) or not a.detail or a.edge%32):

@@ -776,12 +776,20 @@ Scoring reruns the 720p and Full HD controls at the same 1120 cube setting along
 
 The initial DA42 take requested 30 fps. Unreal rendered 27.68 ticks/s and reported zero GPU skips. The reader delivered 10.32 frames/s. The ten-slot encoding queue filled, the longest enqueue took 824 ms, and the saved video held 342 slots. This recording failed the clock check and is excluded from identification and pose scores. These measurements include concurrent laptop workloads. They do not isolate the GPU's maximum rate.
 
-The same take at `--cap 10` delivered 9.9995 frames/s, 540 distinct exposures and a closing timestamp. The queue peaked at one. The p95 frame age was 119.6 ms and the scene ran at one third real time. Each frame contains a native 3840 × 2160 gate with a credit strip underneath. The recognition reader crops the strip. The following commands use that capture rate and the first take of each maneuver.
+The same DA42 take at `--cap 10` delivered 9.9995 frames/s, 540 distinct exposures and a closing timestamp. The queue peaked at one. The p95 frame age was 119.6 ms and the scene ran at one third real time. Each frame contains a native 3840 × 2160 gate with a credit strip underneath. The recognition reader crops the strip.
+
+The first DA62 landing at the same cap delivered 3.59 frames/s under load. It missed 330 of 540 intended exposures and timed out during shutdown. The renderer subsequently exited. Exclude it from scoring. The two 10 fps attempts demonstrate why the cap alone is insufficient. Use only the successful departure for the initial comparison.
 
 ```powershell
-python -m airwatch.uhd_trial --first 2 --cap 10 --capture
-python -m airwatch.uhd_trial --first 2 --cap 10 --score UHDMatched811
+python -m airwatch.uhd_trial --first 2 --cap 10 --actor DA42 --capture
+python -m airwatch.uhd_trial --first 2 --cap 10 --actor DA42 --score UHDDeparture811
 ```
+
+#### Timing without video encoding
+
+Use `python -m airwatch.transport_probe Transport811 --capture` to repeat the DA42 maneuver at all three sizes with a 30 Hz wall cap. Add `--edge 3840` for a single UHD check. This requires the matched Full HD control. These local trials still read and convert every delivered frame. They skip video composition and encoding. Only stills, metadata and timestamps are saved. No recognition runs on this stream.
+
+The report separates renderer ticks, reader throughput, frame age and lost exposures. The `missing` count covers only the 540 planned scene slots. The `skipped` count covers lost serial numbers between the first and last received frames, including any overrun beyond the intended end time. A continuous result requires the complete 30 Hz scene grid with one closing timestamp, independent of wall speed. A capped readback benchmark cannot establish simultaneous recording and recognition performance.
 
 ### Compatibility
 
