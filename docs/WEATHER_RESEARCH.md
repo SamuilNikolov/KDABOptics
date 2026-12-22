@@ -1122,6 +1122,12 @@ python -m airwatch.sweep_delta OutlineDelta811 --change outline --base SlowHD811
 
 The outline comparison requires an identical digest of all saved frame numbers, times, track IDs, centers, anchors, box sizes, bearing rays and recovery flags. It includes tracks without a fleet association. Classification scores and accepted labels can change.
 
+All twenty clips passed the geometry digest check. Compared with long history throughout, [restoring the short residual for silhouettes](metrics/outline_delta_summary_811.csv) gained 528 correct primary calls and lost 179. The [fleet replay](metrics/fleet_search_summary_811.csv) had 9,190 correct, 184 missed and 1,426 withheld primary calls. Of 8,310 projected secondary exposures, 2,949 were correct, three were wrong, 331 were withheld and 5,027 were missed. See the [model counts](metrics/fleet_search_models_811.csv) and [projected widths](metrics/fleet_search_widths_811.csv).
+
+Compared with [ordinary sustained tracking](metrics/search_delta_summary_811.csv) this cost 68 correct primary calls. Primary angular p95 worsened from 0.023192° to 0.030204° on 10,609 shared detections. The [paint results](metrics/search_delta_paint_811.csv) show 1,190 timestamps correct across all five captures, down from 1,372. The blue DA42 landing contributed only 169 correct primary calls while the stock and repeat versions each had 526. See [clip transitions](metrics/search_delta_clips_811.csv) and [unassigned calls](metrics/search_delta_unmatched_811.csv).
+
+The three secondary errors occurred on track 13 behind the repeated DA62 departure. The system called a DA42 a DA62 on frames 261, 263 and 276. All three were direct detections. With the longer silhouette residual the same track favored DA62 but withheld the label on these frames. Run `python -m airwatch.release_study ReleaseSearch811 SlowSearchHD811` to repeat the [startup policy comparison](metrics/release_search_summary_811.csv). The two-second ramp withheld all three errors at a cost of 23 correct primary and 25 correct secondary calls, with up to 400 ms additional delay. This result comes from one encounter and the sweep remains experimental.
+
 #### Comparing sweeps that produce different tracks
 
 Use `airwatch.sweep_delta` to compare the same projected aircraft at the same scene time across two saved analyses. Each tracker assigns its own IDs. Misses by both arms stay in the denominator. Angles are compared only on shared primary matches. Timing columns come from each original inference run and are sensitive to other work on the laptop.

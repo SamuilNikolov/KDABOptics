@@ -1,0 +1,6 @@
+runs,policy,visible,correct,wrong,missed,abstained,lost_correct,removed_wrong,secondary_correct,secondary_wrong,unmatched_calls,clips,sustained,delayed,max_delay_ms,all_correct
+SlowSearchHD811,baseline,10800,9190,0,184,1426,0,0,2949,3,253,20,20,0,0.0,1190
+SlowSearchHD811,ramp2,10800,9167,0,184,1449,23,0,2924,0,243,20,20,5,400.0,1180
+SlowSearchHD811,ramp2_5,10800,9125,0,184,1491,65,0,2913,0,233,20,20,7,900.0,1151
+SlowSearchHD811,ramp3,10800,9078,0,184,1538,112,0,2905,0,215,20,20,7,1400.0,1128
+SlowSearchHD811,recent,10800,9173,0,184,1443,17,0,2916,2,248,20,20,2,300.0,1176
