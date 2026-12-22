@@ -1,0 +1,53 @@
+{
+  "changes": [
+    {
+      "gained": 561,
+      "group": "WX_ReserveLight",
+      "lost": 2,
+      "net": 559,
+      "role": "secondary"
+    },
+    {
+      "gained": 13,
+      "group": "WX_ReserveLight",
+      "lost": 1,
+      "net": 12,
+      "role": "target"
+    },
+    {
+      "gained": 575,
+      "group": "WX_ReserveSquall",
+      "lost": 4,
+      "net": 571,
+      "role": "secondary"
+    },
+    {
+      "gained": 57,
+      "group": "WX_ReserveSquall",
+      "lost": 12,
+      "net": 45,
+      "role": "target"
+    }
+  ],
+  "completion": "37265c253cf9bc2a99789b9ef6328dd3187a6903250c6bb1cc7ea41c0498e80b",
+  "frozen": "52a6118ff2925f8ff8451114a7781e1ff507d6f3d5836bb76e2f21178932d484",
+  "input_hash": "a2c7803af2f76d0de39d7d620c698c5491ac4d97d86f56a0c844729e43c2fe31",
+  "lf_tables": {
+    "aircraft.csv": "25f9f4a59f06e3fc160fce32de59e9091a2d2be0698fdbf42b913d7a947228e2",
+    "clip.csv": "4c656cf1ebf1d329ee38b522c24a8d22cca284083e50144a774b88d6447d48b9",
+    "confusion.csv": "8bea0a9de036fb80d3fdc734fd02b414c45f3a62069f4d932ab5c3ef94431aa3",
+    "errors.csv": "2cc264d9b5b2484e619fc3359f0439f644b5d3108f26097d02175bced545c656",
+    "group.csv": "aebdc80d6a70cd69183398bd9e16cb8be01cdde786a53faf87fb9a3e9e185455",
+    "timing.csv": "9a3923d2f66c7529a5113439e5f891871a1c3fb8296a7cd97d65b4bbd62ef71c",
+    "transitions.csv": "c1cd018b37d2ad9c45ff29c5c86330b1baf97e2367362dd37708e9f774144960"
+  },
+  "original_tables": {
+    "aircraft.csv": "70e727989f426ef5dcf2da1d68bc30cad7fd7ce5257318676d42cf38782c4a8f",
+    "clip.csv": "db37d06b2bdcd3011a0693e3b1dba7be5c967ce62ec0279378ff561ec946b3e5",
+    "confusion.csv": "407c372c70e382a4e18cbaddbf84e4fa40243db106dd039b61c64ea83a214460",
+    "errors.csv": "62f2c8ba9a561a7e42b64e0ab24663764977686925c3e0af072ce79ef357d5f8",
+    "group.csv": "0ee6a3aa7fd1c24f9f3af6e2d507464738fea66a67eab4f42ed68680c3a278ac",
+    "timing.csv": "321eccb802af5ec8153e935e81c1284c06cab80071d21260125e5719721d6aef",
+    "transitions.csv": "550d620ff1215bad6238f6e4e10c7430aa2221d6f6e2fea9f5437248c2d977aa"
+  }
+}

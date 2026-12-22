@@ -2,6 +2,31 @@
 
 The [optical pipeline](RECOGNITION.md) uses the calibrated KDAB detail lens. Every experimental inference option works on recorded images without an aircraft report. The six fisheye search cameras have a different task. Speed here refers to a single detail aperture.
 
+## Held-out results
+
+**The guarded pipeline recovered more aircraft types but had higher bearing errors and a persistent secondary-aircraft failure.** The [frozen comparison](#sealed-weather-comparison) ran both settings on 20 previously reserved synthetic weather clips. These are mostly repeated views of familiar flight paths. Frame counts measure coverage over time and do not represent independent flights.
+
+The [matched results](metrics/reserve_811/group.csv) count only fully projected outlines. Primary means the aircraft used to frame the shot. Secondary means other aircraft in that same view. Missed means no assigned detection. Withheld means a detection without a type. The last column uses only observations located by **both** settings.
+
+| Condition and role | Setting | Projected | Correct | Wrong | Withheld | Missed | Matched bearing p95 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Light, primary | Rank | 5,383 | 5,201 | 0 | 105 | 77 | 0.025114° |
+| Light, primary | Guarded | 5,383 | 5,213 | 0 | 93 | 77 | 0.032226° |
+| Squall, primary | Rank | 5,298 | 4,908 | 81 | 227 | 82 | 0.026832° |
+| Squall, primary | Guarded | 5,298 | 4,953 | 73 | 192 | 80 | 0.034270° |
+| Light, secondary | Rank | 2,240 | 19 | 79 | 423 | 1,719 | 0.030977° |
+| Light, secondary | Guarded | 2,240 | 578 | 197 | 589 | 876 | 0.032487° |
+| Squall, secondary | Rank | 2,201 | 4 | 60 | 362 | 1,775 | 0.034553° |
+| Squall, secondary | Guarded | 2,201 | 575 | 196 | 462 | 968 | 0.036581° |
+
+* **Primary aircraft.** Guarded returned 10,166 correct types out of 10,681 opportunities (95.18%). Rank returned 10,109 (94.64%). The [exposure transitions](metrics/reserve_811/transitions.csv) show 70 newly correct answers and 13 lost. All 73 guarded errors came from calling the B739 an A320neo during the squall landing. The matched primary bearing samples numbered 5,305 in light weather and 5,215 in the squall. Rank had lower angular error at the 95th percentile in both.
+* **Secondary aircraft.** Guarded returned 1,153 correct types out of 4,441 opportunities (25.96%). Of the 1,546 calls it made, 393 were wrong. Every one of those [errors](metrics/reserve_811/confusion.csv) labeled a DA62 as DA42 during a C172P departure. Neither method returned a single correct secondary DA62 label. Guarded’s longest [continuous error](metrics/reserve_811/episodes.csv) lasted 6.55 seconds across 197 consecutive observations. The matched secondary angle samples numbered only 494 and 426.
+* **Runtime.** On this Windows laptop, guarded [analysis p95](metrics/reserve_811/timing.csv) was 15.93 ms in light weather and 15.91 ms in the squall. One analysis exceeded 33.33 ms. Rank took 14.11 ms and 13.76 ms at p95, with no overrun. Rendering, decoding and delivery are excluded. Guarded made one additional call at a frame edge. Rank made eight at edges and three with no assignment. Neither made duplicate calls.
+
+Use these results to plan a supervised field pilot. They do not validate automatic aircraft identification, spoofing alerts or real-world localization. Retain the primary and secondary breakdowns in any publication. The same clips cannot serve as a fresh test after further changes.
+
+The [audit manifest](metrics/reserve_811/manifest.json) includes the original and repository-normalized CSV hashes. See [per-clip counts](metrics/reserve_811/clip.csv), [per-aircraft counts](metrics/reserve_811/aircraft.csv) and [all exceptional calls](metrics/reserve_811/errors.csv). The separate descriptive episode table groups consecutive wrong assignments by clip, method, reference type and predicted type. It splits across gaps longer than 100 ms and measures time from the first to last wrong exposure. Generate it after the audit with `python -m airwatch.error_episodes <fingerprint> SealedErrors811`.
+
 ## How much zoom the weather trials use
 
 The [development camera audit](metrics/wx_development_views.csv) covers 40 clips from Dry, Rain, Showers and Heavy. Within each aircraft and maneuver, all four captures had identical recorded camera position, axes, focal length and field of view. Each film contained 541 slots. The table counts distinct scene times separately for each recording. Compare the same timestamps when testing two methods on a film. Frame numbers alone can drift across conditions.

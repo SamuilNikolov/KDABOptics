@@ -1,0 +1,9 @@
+group,scope,role,arm,projected,missed,abstained,correct,wrong,found,found_deg50,found_deg95,paired,paired_deg50,paired_deg95
+WX_ReserveLight,all,secondary,baseline,2240,1719,423,19,79,521,0.012683,0.029629,494,0.012725,0.030977
+WX_ReserveLight,all,secondary,analyzer,2240,876,589,578,197,1364,0.013782,0.030858,494,0.012643,0.032487
+WX_ReserveLight,all,target,baseline,5383,77,105,5201,0,5306,0.008278,0.025112,5305,0.008281,0.025114
+WX_ReserveLight,all,target,analyzer,5383,77,93,5213,0,5306,0.012329,0.032272,5305,0.012328,0.032226
+WX_ReserveSquall,all,secondary,baseline,2201,1775,362,4,60,426,0.014911,0.034553,426,0.014911,0.034553
+WX_ReserveSquall,all,secondary,analyzer,2201,968,462,575,196,1233,0.01513,0.032614,426,0.015088,0.036581
+WX_ReserveSquall,all,target,baseline,5298,82,227,4908,81,5216,0.00789,0.026828,5215,0.00789,0.026832
+WX_ReserveSquall,all,target,analyzer,5298,80,192,4953,73,5218,0.012134,0.034344,5215,0.012133,0.03427
