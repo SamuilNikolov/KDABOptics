@@ -5,13 +5,15 @@ from collections import Counter
 from .frame_study import counts
 from .motion_delta import check_tracks
 from .paint_fleet import trials
-from .recordings import read
+from .recordings import read,STORE
 from .recheck import check_floor,check_frame
 from .release import ReleaseGuard,OutlineCoverage,select,interior
 from .score import table
 from .sensor_delta import config
 from .sweep_delta import validate
 from .weather_data import ROOT
+from .track_audit import reference_scene,associate
+from .weather_fleet import manifest,verify_clock
 
 POLICIES = (None,'short','long','fallback','consensus','interior')
 
@@ -59,21 +61,64 @@ def study(short,long):
     return [dict(policy=k,**v) for k,v in totals.items()],clips
 
 
+def check_weather(short,long):
+    common = ('method','crop_mode','history_s','pair_mask','pair_head','opencv_threads')
+    if (short.get('sweep')!='slow_search' or long.get('sweep')!='slow' or
+            any(not short.get(k) or short[k]!=long.get(k) for k in common) or
+            any(row.get(k)!='True' for k in ('recheck','startup_margin','retain','sustain','clutter_check')
+                for row in (short,long)) or
+            any(row.get(k) for row in (short,long) for k in ('frame_margin','min_msl_m',
+                'outline_coverage','release_policy','selective_fallback','residual_fallback'))):
+        raise ValueError('expected matching unfiltered long-search weather runs')
+
+
+def weather_study(short,long):
+    clips,first,_ = manifest(short)
+    other,second,_ = manifest(long)
+    if clips!=other:
+        raise ValueError('inconsistent weather recording sets')
+    details = []
+    totals = {}
+    for clip,(group,actor,n) in sorted(clips.items()):
+        check_weather(first[clip],second[clip])
+        scene = reference_scene(STORE/clip)
+        if actor!=scene[1]:
+            raise ValueError('different target in saved replay')
+        left,right = [read(d/(clip.replace('/','_')+'.json')) for d in (short,long)]
+        verify_clock(scene[0].scene,left)
+        if len(left)!=n:
+            raise ValueError('incorrect frame count')
+        cases = screen(left,right,scene[0].lenses[0])
+        projected = {}
+        _,links = associate(*scene,left,projected=projected)
+        target = sum(ref==actor for i,ref in projected)
+        for row in counts(cases,links,policies=POLICIES):
+            policy = row.pop('margin')
+            for role,total in [('target',target),('secondary',len(projected)-target)]:
+                row[role+'_projected'] = total
+                row[role+'_missed'] = total-row[role+'_observations']
+                row[role+'_abstained'] = row[role+'_observations']-row[role+'_calls']
+            totals.setdefault((group,policy),Counter()).update(row)
+            details.append(dict(group=group,clip=clip,policy=policy,**row))
+    return [dict(group=g,policy=k,**v) for (g,k),v in totals.items()],details
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('name')
     p.add_argument('short')
     p.add_argument('long')
+    p.add_argument('--weather',action='store_true',help='compare audited development weather runs')
     a = p.parse_args()
     dest = ROOT/a.name
-    if dest.exists() or not all(k.isidentifier() for k in vars(a).values()):
+    if dest.exists() or not all(k.isidentifier() for k in (a.name,a.short,a.long)):
         p.error('expected a new local output and two saved replays')
-    totals,clips = study(ROOT/a.short,ROOT/a.long)
+    totals,clips = (weather_study if a.weather else study)(ROOT/a.short,ROOT/a.long)
     dest.mkdir(exist_ok=False)
     table(dest/'summary.csv',totals)
     table(dest/'clips.csv',clips)
     for r in totals:
-        print(*(r[k] for k in ('policy','target_correct','target_wrong','secondary_correct',
+        print(r.get('group','paint'),*(r[k] for k in ('policy','target_correct','target_wrong','secondary_correct',
                                 'secondary_wrong','edge_calls','unexplained_calls')))
 
 

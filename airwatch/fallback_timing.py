@@ -17,7 +17,9 @@ from .sweep_delta import validate
 from .weather_data import ROOT
 
 
-def make(lenses,params):
+def make(lenses,params,policies=('short','interior')):
+    if any(k not in ('short','interior','selective') for k in policies):
+        raise ValueError('unknown fallback policy')
     paths = [ROOT/k for k in ('Robust811/detail.onnx','Edge811/mask.onnx','TrafficMix811/outline.onnx',
                               'Standard811/mask.onnx','Standard811/outline.onnx')]
     for path,spec in zip(paths,[params['weights'],params['segment'],params['outline'],*params['pair']],strict=True):
@@ -28,7 +30,8 @@ def make(lenses,params):
                      sweep='slow_search',crop_mode='polarity',reference_gates=True,recheck=True,
                      clutter_check=True,startup_margin=True,retain=True,sustain=True,
                      release_policy='half_rate',outline_coverage=.5,min_msl_m=0.,frame_margin=.1,
-                     residual_fallback=flag) for flag in (False,True)]
+                     residual_fallback=policy=='interior',selective_fallback=policy=='selective')
+            for policy in policies]
 
 
 def replay(rec,engines,clock):
@@ -65,10 +68,10 @@ def check(outputs,cases):
             raise ValueError('runtime and saved decisions differ for '+policy)
 
 
-def summarize(timings,outputs,warmup=30):
+def summarize(timings,outputs,warmup=30,policies=('short','interior')):
     if len(timings)<=warmup or not all(len(o)==len(timings) for o in outputs):
         raise ValueError('inconsistent replay or warmup')
-    for j,policy in enumerate(('short','interior')):
+    for j,policy in enumerate(policies):
         x = np.array([r['ms'+str(j)] for r in timings[warmup:]])
         all_obs = [o for obs in outputs[j] for o in obs]
         yield dict(policy=policy,frames=len(timings),warmup=warmup,timed=len(x),

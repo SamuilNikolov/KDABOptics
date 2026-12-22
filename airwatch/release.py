@@ -2,18 +2,30 @@
 from collections import deque
 from math import isfinite
 
-from .recheck import early_margin,withhold,check_frame
+from .recheck import early_margin,withhold,check_frame,frame_clearance
 
 
 POLICIES = {'ramp2':2.,'ramp2_5':2.5,'ramp3':3.,'recent':3.,'observed':1.5,'half_rate':1.5}
 
 
 def publication_options(p):
-    p.add_argument('--residual-fallback',action='store_true',help='also test the long motion silhouette on shared slow_search tracks')
+    fallback = p.add_mutually_exclusive_group()
+    fallback.add_argument('--residual-fallback',action='store_true',help='also test the long motion silhouette on shared slow_search tracks')
+    fallback.add_argument('--selective-fallback',action='store_true',help='skip backup silhouettes near the frame boundary or after a confident call')
     p.add_argument('--release-policy',choices=tuple(POLICIES),help='filter weak early labels after tracking')
     p.add_argument('--frame-margin',type=float,help='withhold type and pose near an edge, in box widths and heights')
     p.add_argument('--min-msl-m',type=float,help='withhold type and pose if the conditional altitude falls below this local MSL bound in metres')
     p.add_argument('--outline-coverage',type=float,help='minimum usable outline fraction in the preceding second, including this observation')
+
+
+def request_backup(o,lens):
+    """Keep a warm second history on uncertain tracks, with room around the crop."""
+    if o['candidate'] is None or frame_clearance(o,lens.w,lens.h)<.25:
+        return False
+    if o['visual_model'] is None:
+        return True
+    first,second = sorted(o['model_scores'].values(),reverse=True)[:2]
+    return first-second<.3
 
 
 def select(short,long,consensus=False):

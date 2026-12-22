@@ -1199,6 +1199,25 @@ The native Full HD CLI replay matched all 863 archived decisions and metric avai
 
 This recovered 94 correct calls on one difficult paint pass at a 28% increase in total analysis time. Neither path sustained 30 Hz under this load. Independent real footage, other aircraft and different hardware still need validation.
 
+#### Selective second silhouettes
+
+Use `--selective-fallback` in place of `--residual-fallback` to evaluate a cheaper experimental policy. The second network pass runs when the short branch has a candidate with sufficient room around the box and either withholds the label or accepts it with a top-two score gap below 0.30. The same 25% clearance rule applies. Skipped observations still participate in the geometric clutter checks and count as missing silhouettes for backup coverage. They can affect future decisions, so the benchmark checks the entire label sequence.
+
+```powershell
+python -m airwatch.selective_timing Selective811
+python -m airwatch.selective_timing SelectiveWhite811 --actor DA62 --phase departure --coat white
+python -m airwatch.motion_vote WeatherVote811 SearchWeather811 SlowWeather811 --weather
+```
+
+The timing commands alternate the full and selective branches on the same decoded development frames. Each run checks the full branch against archived model decisions and verifies both sets of track geometry. The weather command instead compares the two complete histories offline and requires matching unfiltered development replays. It cannot reconstruct skipped network evaluations.
+
+| Clip | Backup evaluations, full → selective | Inference p95, full → selective | Total time saved | Primary correct | Secondary correct |
+|---|---:|---:|---:|---:|---:|
+| [DA42 blue landing](metrics/selective_blue_811.csv) | 863 → 599 | 68.83 → 62.03 ms | 5.2% | 263 | 0 |
+| [DA62 white departure](metrics/selective_white_811.csv) | 812 → 641 | 70.16 → 67.70 ms | 3.4% | 342 | 169 |
+
+Both methods made the same type calls in these two clips. All 94 backup calls on the blue landing survived. The white departure used no backup calls in either run. Both methods were too slow for 30 Hz under the concurrent Windows workload. Across 1,020 timed frames per method, the full method exceeded 33.3 ms on all 1,020 and the selective method on 1,018. Leave this experimental until more independent cases establish the coverage cost.
+
 #### Comparing sweeps that produce different tracks
 
 Use `airwatch.sweep_delta` to compare the same projected aircraft at the same scene time across two saved analyses. Each tracker assigns its own IDs. Misses by both arms stay in the denominator. Angles are compared only on shared primary matches. Timing columns come from each original inference run and are sensitive to other work on the laptop.

@@ -22,7 +22,7 @@ from .wide import Ring
 from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES,motion_option
 from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin,check_frame,check_floor
-from .release import publication_options,ReleaseGuard,OutlineCoverage,interior
+from .release import publication_options,ReleaseGuard,OutlineCoverage,interior,request_backup
 
 
 class _Evidence:
@@ -45,7 +45,8 @@ class Analyzer:
                  recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
                  startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False,
                  motion_scale=None,half_detail=False,anchor_mode=None,outline_sampling=None,release_policy=None,
-                 frame_margin=None,min_msl_m=None,outline_coverage=None,residual_fallback=False):
+                 frame_margin=None,min_msl_m=None,outline_coverage=None,residual_fallback=False,
+                 selective_fallback=False):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
@@ -60,7 +61,11 @@ class Analyzer:
         if sweep=='slow_search' and (self.ring or method!='silhouette'):
             raise ValueError('slow_search needs a single silhouette detail camera')
         self.short_outline = sweep=='slow_search'
-        if residual_fallback and (not self.short_outline or not pair):
+        if selective_fallback and residual_fallback:
+            raise ValueError('choose one motion fallback policy')
+        self.selective = selective_fallback
+        self.backup_samples = 0
+        if (residual_fallback or selective_fallback) and (not self.short_outline or not pair):
             raise ValueError('residual fallback requires paired slow_search silhouettes')
         if anchor_mode is not None and (anchor_mode not in ('control','native') or self.ring or
                 not normalize or sweep!='rank' or next(iter(lenses.values())).w<=1280):
@@ -125,7 +130,7 @@ class Analyzer:
                 raise ValueError('unknown type method')
             gates = (self.gate_scale,startup_margin,retain,sustain,clutter_check,release_policy,outline_coverage)
             self.primary = _Evidence(self.shape,*gates)
-            self.backup = _Evidence(self.shape.fork(),*gates) if residual_fallback else None
+            self.backup = _Evidence(self.shape.fork(),*gates) if residual_fallback or selective_fallback else None
         self.last = -np.inf
 
     def step(self, images, t):
@@ -148,10 +153,12 @@ class Analyzer:
         result = self._classify(self.primary,image,planes,tracks,t)
         if self.backup is None:
             return result
-        other = self._classify(self.backup,image,self.search.planes,tracks,t)
+        selected = {o['track'] for o in result if request_backup(o,self.lens)} if self.selective else None
+        self.backup_samples += len(tracks) if selected is None else len(selected)
+        other = self._classify(self.backup,image,self.search.planes,tracks,t,selected)
         return [interior(a,b,self.lens) for a,b in zip(result,other,strict=True)]
 
-    def _classify(self,path,image,planes,tracks,t):
+    def _classify(self,path,image,planes,tracks,t,selected=None):
         if path.sustain:
             path.sustain.prune(t)
         sampling = dict(sensor=image,sampling=self.outline_sampling) if self.outline_sampling else {}
@@ -160,7 +167,7 @@ class Analyzer:
                         sustain=path.sustain.eligible(tr.ident,t,isinstance(tr.history[-1][1],Rechecked))
                         if path.sustain else None,
                         shape_result=path.shape.step(planes,t,tr,self.search.scale,**sampling)
-                        if path.shape else None)
+                        if path.shape and (selected is None or tr.ident in selected) else None)
                for tr in tracks]
         if self.recheck:
             for tr,o in zip(tracks,obs):
@@ -398,6 +405,7 @@ def run(args,out):
                                   min_msl_m=getattr(args,'min_msl_m',None),
                                   outline_coverage=getattr(args,'outline_coverage',None),
                                   residual_fallback=getattr(args,'residual_fallback',False),
+                                  selective_fallback=getattr(args,'selective_fallback',False),
                                   motion_scale=getattr(args,'motion_scale',None),
                                     anchor_mode=getattr(args,'anchor_mode',None),
                                     outline_sampling=getattr(args,'outline_sampling',None),

@@ -1,15 +1,18 @@
 """Independent final selection cannot mix aircraft labels, poses or clocks."""
 from copy import deepcopy
+from pathlib import Path
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
 import numpy as np
 
-from .motion_vote import select,screen,interior
+from .motion_vote import select,screen,interior,weather_study,check_weather
 from .fallback_timing import check,summarize,replay
 from .run import Analyzer
 from .shape import PairedShape
+from .release import request_backup
+from .selective_timing import evaluate
 
 
 def obs(candidate='DA42',confirmed=True):
@@ -21,6 +24,75 @@ def obs(candidate='DA42',confirmed=True):
 
 
 class VoteTests(unittest.TestCase):
+    def test_weather_sweep_comparison(self):
+        short = dict(sweep='slow_search',method='silhouette',crop_mode='polarity',history_s='6.0',
+                     pair_mask='a',pair_head='b',opencv_threads='2',recheck='True',retain='True',
+                     sustain='True',clutter_check='True',startup_margin='True')
+        long = dict(short,sweep='slow')
+        for r in (dict(long,sweep='rank'),dict(long,pair_head='c'),dict(long,min_msl_m='0')):
+            with self.assertRaises(ValueError):
+                check_weather(short,r)
+        clips = {'clip':('WX_Heavy','DA42',1)}
+        scene = SimpleNamespace(scene=[0.],lenses={0:SimpleNamespace(w=120,h=100)})
+        a = [dict(frame=0,t=0.,observations=[obs(confirmed=False)])]
+        b = [dict(frame=0,t=0.,observations=[obs()])]
+        def assign(*args,projected):
+            projected.update({(0,'DA42'):48.,(0,'DA62'):85.})
+            return {},[dict(frame=0,track=2,match='target',reference='DA42',visual=None)]
+        prefix = 'airwatch.motion_vote.'
+        with patch(prefix+'manifest',side_effect=[(clips,{'clip':r},{}) for r in (short,long)]), \
+             patch(prefix+'reference_scene',return_value=(scene,'DA42',{})), \
+             patch(prefix+'read',side_effect=[a,b]),patch(prefix+'associate',side_effect=assign):
+            totals,_ = weather_study(Path('short'),Path('long'))
+        results = {row['policy']:row for row in totals}
+        self.assertEqual(results['short']['target_abstained'],1)
+        self.assertEqual(results['interior']['target_correct'],1)
+        self.assertEqual(results['interior']['secondary_missed'],1)
+
+    def test_selective_eligibility(self):
+        lens = SimpleNamespace(w=120,h=100)
+        self.assertFalse(request_backup(obs(),lens))
+        self.assertTrue(request_backup(obs(confirmed=False),lens))
+        self.assertTrue(request_backup(dict(obs(),model_scores={'DA42':.56,'DA62':.44}),lens))
+        self.assertFalse(request_backup(dict(obs(confirmed=False),candidate=None),lens))
+        self.assertFalse(request_backup(dict(obs(confirmed=False),center_px=[27.,50.]),lens))
+        with self.assertRaises(ValueError):
+            Analyzer({0:lens},selective_fallback=True,residual_fallback=True)
+
+    def test_selective_runtime(self):
+        lens = SimpleNamespace(model=1,spec={'fov':8},w=120,h=100)
+        with patch('airwatch.run.Shape') as shape,patch('airwatch.shape.Shape'):
+            shape.return_value.crop_mode = 'native'
+            shape.return_value.history_s = 6.
+            engine = Analyzer({0:lens},sweep='slow_search',pair=('a','b.onnx'),selective_fallback=True)
+        tracks = [SimpleNamespace(ident=2),SimpleNamespace(ident=3)]
+        left = [obs(),dict(obs(confirmed=False),track=3)]
+        right = [obs(confirmed=False),dict(obs(),track=3)]
+        engine.search.planes = object()
+        with patch.object(engine.search,'detect',return_value=[]), \
+             patch.object(engine.tracker,'step',return_value=tracks), \
+             patch.object(engine.search.sweep,'short_planes'), \
+             patch.object(engine,'_classify',side_effect=[left,right]) as classify:
+            result = engine.step({0:np.zeros((100,120),'u1')},.1)
+            self.assertEqual(classify.call_args_list[1].args[-1],{3})
+            self.assertEqual(engine.backup_samples,1)
+            self.assertFalse(result[0].get('residual_fallback'))
+            self.assertTrue(result[1]['residual_fallback'])
+
+    def test_selective_audit_rejects_changed_geometry(self):
+        a = [dict(frame=0,t=0.,observations=[obs(confirmed=False)])]
+        b = [dict(frame=0,t=0.,observations=[obs()])]
+        outputs = [[[obs()]],[[obs(confirmed=False)]]]
+        rec = SimpleNamespace(path=None,lenses={0:SimpleNamespace(w=120,h=100)})
+        links = [dict(track=2,frame=0,match='target',reference='DA42')]
+        with patch('airwatch.selective_timing.audit',return_value=({},links)):
+            result = evaluate(outputs,a,b,rec)
+            self.assertEqual(result['interior']['target_correct'],1)
+            self.assertEqual(result['selective']['lost'],1)
+            outputs[1][0][0]['width_px'] += 1
+            with self.assertRaises(ValueError):
+                evaluate(outputs,a,b,rec)
+
     def test_runtime_shares_detection_only(self):
         lens = SimpleNamespace(model=1,spec={'fov':8},w=120,h=100)
         with patch('airwatch.run.Shape') as shape,patch('airwatch.shape.Shape'):
