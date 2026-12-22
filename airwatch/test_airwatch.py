@@ -121,6 +121,23 @@ class OpticsTest(unittest.TestCase):
         self.assertEqual(o['metric']['span_m'],35.8)
         self.assertIsNone(o['metric']['ground_speed_mps'])
 
+    def test_reference_width_and_motion(self):
+        from .recheck import moving
+        tr = Track(4)
+        scores = np.array([0.,.96,.04,0.,0.])
+        for i in range(6):
+            tr.push(i*.1,Box(self.lens.center,self.lens.center,68,14,scores,np.zeros(3)))
+        for flags in ({},dict(shape_only=True,shape_result=(scores,6))):
+            a = describe(tr,self.lens,**flags)
+            b = describe(tr,self.lens,gate_scale=1280/1536,**flags)
+            self.assertEqual(a['visual_model'],'DA42')
+            self.assertIsNone(b['visual_model'])
+            self.assertEqual(a['ray_enu'],b['ray_enu'])
+            self.assertEqual(b['width_px'],68)
+        samples = [(i/30,.44*i,0.,68.) for i in range(6)]
+        self.assertTrue(moving(samples))
+        self.assertFalse(moving(samples,1280/1536))
+
     def test_span_fit_and_projection_reuse(self):
         from . import geometry
         from unittest.mock import Mock

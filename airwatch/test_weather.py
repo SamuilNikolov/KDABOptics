@@ -15,6 +15,20 @@ from .weather_trials import plan,arguments
 
 
 class WeatherTests(unittest.TestCase):
+    def test_sensor_pairing(self):
+        from .sensor_delta import angle_stats,validate_clock
+        a,b = angle_stats([[1.,2.,np.nan,4.],[np.nan,5.,6.,7.]])
+        self.assertEqual((a['found'],a['paired'],b['paired']),(3,2,2))
+        self.assertEqual((a['paired_deg50'],b['paired_deg50']),(3.,6.))
+        self.assertIsNone(next(angle_stats([[np.nan],[1.]]))['paired_deg95'])
+        ticks = np.arange(540)/30+100.
+        validate_clock(ticks,range(540))
+        with self.assertRaises(ValueError):
+            validate_clock(ticks,[0]*540)
+        ticks[20] += .001
+        with self.assertRaises(ValueError):
+            validate_clock(ticks,range(540))
+
     def test_sustained_answer(self):
         from .decision_timeline import timeline
         labels = ['', 'DA42', 'DA42', 'DA62', 'DA62', 'DA62', 'DA62', 'DA62']
@@ -43,8 +57,14 @@ class WeatherTests(unittest.TestCase):
         self.assertEqual(hi[hi.index('--edge')+1],'1536')
         hi[hi.index('--edge')+1] = '1280'
         self.assertEqual(lo[1:],hi[1:])
+        from overnight import parse_trial
+        fhd = setup(*args,stepped=True,edge=1920)
+        self.assertEqual(fhd[0],'CoatStepE1920_DA62_departure_white')
+        self.assertEqual(parse_trial(fhd).edge,1920)
         with self.assertRaises(ValueError):
-            setup(*args,stepped=True,edge=1920)
+            parse_trial([s for s in fhd if s!='--compact'])
+        with self.assertRaises(ValueError):
+            setup(*args,stepped=True,edge=3840)
         with self.assertRaises(ValueError):
             setup(*args,edge=1536)
 

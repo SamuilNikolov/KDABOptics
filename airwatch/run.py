@@ -27,14 +27,17 @@ class Analyzer:
     """One stationary calibration epoch. Only images, camera calibration and time enter."""
     def __init__(self, lenses, net=None, runway=None, method='silhouette',normalize=False,
                  segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
-                 recheck=False,confirmations=0,clutter_check=False):
+                 recheck=False,confirmations=0,clutter_check=False,reference_gates=False):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
         self.recheck = recheck
         if clutter_check and (self.ring or method!='silhouette'):
             raise ValueError('clutter check requires a single silhouette detail lens')
-        self.clutter = ClutterCheck() if clutter_check else None
+        if reference_gates and self.ring:
+            raise ValueError('reference gates require one detail camera')
+        self.gate_scale = 1280/next(iter(lenses.values())).w if reference_gates else 1.
+        self.clutter = ClutterCheck(self.gate_scale) if clutter_check else None
         if not 0<=confirmations<=60 or (confirmations and (self.ring or method!='silhouette')):
             raise ValueError('use 0 to 60 confirmations on a single silhouette detail track')
         self.confirmations = confirmations
@@ -77,7 +80,7 @@ class Analyzer:
         tracks = self.tracker.step(t,boxes)
         if self.recheck:
             tracks.extend(recover(self.search,self.tracker,boxes,t))
-        obs = [describe(tr,self.lens,self.runway,shape_only=self.shape is not None,
+        obs = [describe(tr,self.lens,self.runway,shape_only=self.shape is not None,gate_scale=self.gate_scale,
                         shape_result=self.shape.step(self.search.planes,t,tr,self.search.scale)
                         if self.shape else None)
                for tr in tracks]

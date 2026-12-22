@@ -16,8 +16,8 @@ def setup(actor,phase,coat,take=1,stepped=False,edge=1280):
     if type(take)!=int or not 1<=take<=99:
         raise ValueError('invalid recording number')
     prefix = ('CoatStep' if stepped else 'Coat')+('' if take==1 else str(take))
-    if edge not in (1280,1536) or (edge==1536 and not stepped):
-        raise ValueError('1536 px requires stepped recording')
+    if edge not in (1280,1536,1920) or (edge!=1280 and not stepped):
+        raise ValueError('high resolution requires a supported stepped recording')
     if edge!=1280:
         prefix += f'E{edge}'
     tag = f'{prefix}_{actor}_{phase}_{coat}'
@@ -58,7 +58,7 @@ def main():
     p.add_argument('--coats',nargs='+',choices=COATS,default=COATS)
     p.add_argument('--capture',action='store_true')
     p.add_argument('--stepped',action='store_true')
-    p.add_argument('--edge',type=int,choices=(1280,1536),default=1280)
+    p.add_argument('--edge',type=int,choices=(1280,1536,1920),default=1280)
     p.add_argument('--take',type=int,default=1,help='independent recording number, starts at one')
     a = p.parse_args()
     for actor in a.actors:

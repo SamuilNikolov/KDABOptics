@@ -42,6 +42,22 @@ class LocalReadback(unittest.TestCase):
             vals=self.header.copy()
             vals[i]=bad
             with self.assertRaises(ValueError):layout(struct.pack('<8s6I',*vals),8888)
+    def test_fhd_layout(self):
+        def header(e):
+            return struct.pack('<8s6I',MAGIC,e*3,e*2,OFFSET+24*e*e,OFFSET,8888,1)
+        self.assertEqual(layout(header(1920),8888)[:2],(5760,3840))
+        for e in [1537,1919,1921,3840]:
+            with self.assertRaises(ValueError):layout(header(e),8888)
+    def test_first_eye_copy(self):
+        slot=self.put(1)
+        data=np.frombuffer(self.buf,np.uint8,count=768*512*4,offset=slot+OFFSET).reshape(512,768,4)
+        data[:256,:256,:3]=[7,3,8]
+        f=self.reader.read(0,first_eye_only=True)
+        data[:]=0
+        self.assertEqual(f.bgr.shape,(256,256,3))
+        self.assertTrue(np.all(f.bgr==[7,3,8]))
+        self.put(2)
+        self.assertEqual(self.reader.read(0).bgr.shape,(512,768,3))
     def test_backpressure_and_ownership(self):
         self.put(1)
         frame=self.reader.read(0)

@@ -180,7 +180,7 @@ void AOpticsFeed::BeginPlay() {
         StreamTruth=FParse::Param(Command,TEXT("OpticsStreamTruth"));
         if(Atlas) FrameStream=OpenOpticalStream(Edge);
         if(!FrameStream) {
-            UE_LOG(LogTemp,Error,TEXT("Optics stream unavailable. Requires Windows, one mapped producer per process and Edge <= 1536."));
+            UE_LOG(LogTemp,Error,TEXT("Optics stream unavailable. Requires Windows, one mapped producer per process and Edge <= 1536 or Edge 1920 with one compact offscreen view."));
             if(StreamTest||LabSeconds>0) FPlatformMisc::RequestExit(false);
         }
     }

@@ -308,6 +308,16 @@ Use fresh output names. The ten-second review shows baseline visual decisions in
 
 For an offline sensor comparison, use `python -m airwatch.material_trials --stepped --edge 1536 --actors DA62 --phases departure` to preview the run names. Add `--capture` to render. Pass the same edge, actors and phases to material_cadence with `--hz 30 --skew-ms 2 --stepped --check`. Compare native processing with a separate `--normalize` replay. The new recordings use separate names. Keep the same 1024 cube and field of view. At 1536×864 fixed pixel blur has a smaller angular footprint than at 1280×720.
 
+### Native detail sensor tests
+
+The Windows stream supports a single compact offscreen 1920×1080 detail view after rebuilding the Unreal modules. The six-eye limit remains 1536 pixels per cell. The native Full HD film uses the rectangular region of a 1920-square cell. The producer still allocates two 3×2 BGRA arrays, about 169 MiB total at that width. During single-eye stepped recording the reader only converts and queues the active square. It verifies the sequence number after conversion. Setup and array checks still read the complete frame.
+
+Compare sensor modes using the same weights, poses, field of view and full set of paint finishes. Use `--save --stepped --hz 30 --skew-ms 2 --reference-gates` with material_cadence. The last option keeps the minimum motion and classification width thresholds at their original angular sizes for the same lens. Saved coordinates and inferred rays remain in the native calibration. With `--normalize`, detection and outline classification use resampled 1280-wide images. Native processing retains the original detector window sizes in pixels, which changes their angular coverage.
+
+Run `python -m airwatch.sensor_delta DetailNative811 TrafficStep811 DetailStep811` for the [first DA62 departure comparison](metrics/detail_native_811.csv). The first run must use the 1280 baseline. Subsequent runs may include normalized and native processing. Each comparison verifies that all 540 ticks per finish are distinct, fully visible and aligned to the same times. Saved visual decisions must reproduce the scored labels before measuring errors. Paired angle percentiles include only exposures localized in every compared run, including abstentions. Recompute that intersection when adding a run.
+
+At 1536, the median paired angular error fell on all five finishes. Correct calls rose from 1840 to 2064 of 2700, while wrong calls rose from 5 to 75. The white finish alone had 53 wrong calls at 1536. Model selection remains open. Both captures used the same 2048-wide source plates. Separate capture and inference timings reflect different concurrent workloads on the laptop. Use a matched load for throughput comparisons.
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.

@@ -80,7 +80,7 @@ def accept_outline(result,track_length,width):
     return bool(best>=.39 and best-np.partition(scores,-2)[-2]>=.18)
 
 
-def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape_result=None):
+def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape_result=None,gate_scale=1.):
     times = np.array([t for t,_ in track.history])
     boxes = [b for _,b in track.history]
     scores = track.distribution() if not shape_only else (
@@ -95,7 +95,8 @@ def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape
     if not ok or np.any(pixels<0) or np.any(pixels>=[lens.w,lens.h]):
         return None
     az,el = direction(ray)
-    mature = len(times)>=5 and last.width>=60
+    decision_width = last.width*gate_scale
+    mature = len(times)>=5 and decision_width>=60
     confirmed = best>=threshold and mature
     # The two jet meshes share the same nominal span. Their individual identities
     # can be uncertain while a shared-scale estimate is still available.
@@ -103,7 +104,7 @@ def describe(track, lens, runway=None, threshold=.68, *, shape_only=False, shape
     if shape_only:
         # No appearance-based fallback when the silhouette is weak.
         mature = mature and shape_result is not None and shape_result[1]>=4
-        confirmed = accept_outline(shape_result,len(times),last.width)
+        confirmed = accept_outline(shape_result,len(times),decision_width)
         shared = mature and top>=3 and scores[3:].sum()>=.75 and scores[:3].max()<.25
     family = ('narrowbody_jet' if top>=3 else 'light_twin' if top else 'light_single')
     shape_model = MODELS[top] if confirmed else None

@@ -75,13 +75,15 @@ class FOpticalStream {
 public:
     bool Open(int32 Edge) {
 #if PLATFORM_WINDOWS
-        if(Edge<256||Edge>1536) return false;
+        if(Edge<256||(Edge>1536&&Edge!=1920)) return false;
         Width=3*Edge; Height=2*Edge; Bytes=Width*Height*4;
         int32 Active=6;
         const TCHAR* Args=FCommandLine::Get();
         if(FParse::Param(Args,TEXT("OpticsCropTransfer")) && FParse::Param(Args,TEXT("RenderOffscreen")))
             FParse::Value(Args,TEXT("OpticsActive="),Active);
         Active=FMath::Clamp(Active,1,6);
+        // Bound readback to a single compact offscreen view at Full HD.
+        if(Edge>1536 && Active!=1) return false;
         CopyWidth=Edge*FMath::Min(3,Active);
         CopyHeight=Active<=3?Edge:Height;
         CopyBytes=4*CopyWidth*CopyHeight;

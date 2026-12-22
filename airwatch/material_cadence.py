@@ -131,7 +131,7 @@ def group(actor,phase,net,opts):
         selection = dict(zip(idx.tolist(),clock.tolist()))
         dump = ROOT/opts.name/f'{actor}_{phase}_{coat}.json' if opts.save else None
         summary,results = assess(rec.path,net,1,segment=opts.segment,outline=opts.outline,
-                                 dump=dump,normalize=opts.normalize,
+                                 dump=dump,normalize=opts.normalize,reference_gates=opts.reference_gates,
                                  sweep=opts.sweep,crop_mode=opts.crop_mode,exposures=selection,
                                  pair=opts.pair,history_s=opts.history,recheck=opts.recheck,
                                  confirmations=opts.confirmations,clutter_check=opts.clutter_check)
@@ -167,8 +167,9 @@ def main():
     p.add_argument('name',nargs='?')
     p.add_argument('--take',type=int,default=1)
     p.add_argument('--stepped',action='store_true')
-    p.add_argument('--edge',type=int,choices=(1280,1536),default=1280)
+    p.add_argument('--edge',type=int,choices=(1280,1536,1920),default=1280)
     p.add_argument('--normalize',action='store_true',help='score using the 1280-wide recognition path')
+    p.add_argument('--reference-gates',action='store_true',help='measure minimum type width and motion in 1280-wide pixels')
     p.add_argument('--save',action='store_true',help='save every visual track for offline video review')
     p.add_argument('--check',action='store_true',help='audit shared frame times without loading models')
     p.add_argument('--actors',choices=AIRFRAMES,nargs='+',default=AIRFRAMES)

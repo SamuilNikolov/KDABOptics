@@ -42,7 +42,7 @@ def nested(o,others):
     return False
 
 
-def moving(samples):
+def moving(samples,gate_scale=1.):
     """Translation or expansion over the recent window, compared to regression jitter."""
     if len(samples)<6:
         return False
@@ -59,13 +59,14 @@ def moving(samples):
     residual = values-avg-relative[:,None]*delta
     jitter = np.sqrt(np.mean(residual**2,axis=0))
     # The absolute screen position and predicted aircraft type play no role.
-    return (np.hypot(*delta[:2])>=max(2.,.015*width,1.5*np.hypot(*jitter[:2])) or
+    return (np.hypot(*delta[:2])>=max(2./gate_scale,.015*width,1.5*np.hypot(*jitter[:2])) or
             abs(delta[2])>=max(.10*width,4.*jitter[2]))
 
 
 class ClutterCheck:
     """Withhold labels on unresolved scene motion without altering the detector."""
-    def __init__(self):
+    def __init__(self,gate_scale=1.):
+        self.gate_scale = gate_scale
         self.traces = {}
         self.overlap_until = {}
         self.last = None
@@ -88,7 +89,7 @@ class ClutterCheck:
                 self.overlap_until[o['track']] = t+.15
             reason = ('overlap' if o['track'] in self.overlap_until else
                       'limited_support' if len(trace)<6 else
-                      None if moving(trace) else 'uncertain_motion')
+                      None if moving(trace,self.gate_scale) else 'uncertain_motion')
             o['clutter_check'] = reason
             if reason:
                 withhold(o)

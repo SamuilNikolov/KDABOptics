@@ -26,7 +26,7 @@ class Frame:
 def layout(data,pid):
     magic,w,h,stride,offset,owner,live=struct.unpack_from('<8s6I',data)
     if magic!=MAGIC or owner!=pid or not live:raise ValueError('not an active optics producer')
-    if w%3 or 2*w!=3*h or not 256<=w//3<=1536:raise ValueError('invalid image dimensions')
+    if w%3 or 2*w!=3*h or not (256<=w//3<=1536 or w//3==1920):raise ValueError('invalid image dimensions')
     if offset!=OFFSET or stride!=((offset+w*h*4+63)//64)*64:raise ValueError('invalid slot boundaries')
     return w,h,stride
 
@@ -87,7 +87,7 @@ class Subscriber:
         live,sent,lost,asked=struct.unpack_from('<IQQQ',self.buf,28)
         return dict(active=bool(live),published=sent,gpu_skips=lost,requested=asked,
                     reader_skips=self.skipped,retries=self.retries)
-    def _sample(self):
+    def _sample(self,first_eye_only=False):
         if self.buf is None:raise ValueError('reader closed')
         live,newest=struct.unpack_from('<IQ',self.buf,28)
         if newest<=self.last:
@@ -102,6 +102,9 @@ class Subscriber:
         if m<=0 or m>OFFSET-64:raise ValueError('invalid metadata length')
         data=ct.string_at(self.mapping.ptr+slot+64,m)
         bgra=np.frombuffer(self.buf,np.uint8,count=self.width*self.height*4,offset=slot+OFFSET).reshape(self.height,self.width,4)
+        if first_eye_only:
+            edge=self.width//3
+            bgra=bgra[:edge,:edge]
         bgr=cv2.cvtColor(bgra,cv2.COLOR_BGRA2BGR)
         if struct.unpack_from('<Q',self.buf,slot)[0]!=seq:
             self.retries+=1
@@ -117,11 +120,12 @@ class Subscriber:
         self.previous_clock=stamp
         self.previous_frame=frame
         return Frame(n,gap,stamp,pub,now,meta,bgr)
-    def read(self,timeout=1.):
+    def read(self,timeout=1.,*,first_eye_only=False):
+        """Copy the full atlas or just its top-left square, retaining the sequence guard."""
         if not 0<=timeout<=120:raise ValueError('timeout must be in [0,120]')
         deadline=time.monotonic()+timeout
         while True:
-            f=self._sample()
+            f=self._sample(first_eye_only)
             if f is not None:return f
             if time.monotonic()>=deadline:raise TimeoutError('no new frame')
             time.sleep(.001)

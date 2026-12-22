@@ -90,8 +90,10 @@ def measure(a,sub,folder,seconds,writer=None,lead=.45):
     pre=sub.stats();data=[];mode=[];offsets=[]
     warm=None;last=None;first=None
     stepped=getattr(a,'diamond_step',False)
+    single_eye=stepped and a.active==1 and a.film_eye==0 and a.compact
     while monotonic()<a.end:
-        f=sub.read(20);m=f.meta
+        f=sub.read(20,first_eye_only=True) if single_eye else sub.read(20)
+        m=f.meta
         if m['rejected']:raise ValueError('rejected command')
         if m['rate']!=1 or not m['settled']:continue
         if a.temporal>1 and (m.get('shutter_scope')!='fleet' or m['shutter_samples']!=a.temporal or abs(m['shutter_ms']-a.shutter_ms)>1e-5):
@@ -137,6 +139,7 @@ def measure(a,sub,folder,seconds,writer=None,lead=.45):
     post=sub.stats()
     if len(data)<3 or elapsed<seconds*.95:raise TimeoutError('trial incomplete')
     stats=metric(data,pre,post)
+    if single_eye:stats['first_eye_only']=True
     if offsets:
         np.savetxt(folder/'cloud_shift.csv',np.column_stack((np.asarray(data)[:,0],offsets)),fmt='%.9f',delimiter=',',header='capture,east,north',comments='')
         if np.linalg.norm(np.subtract(offsets[-1],offsets[0]))<.003:raise ValueError('no sustained cloud motion')
@@ -351,7 +354,9 @@ def parse_trial(args=None):
     if not -2<=a.compensation<=2 or (a.fill is not None and not 0<=a.fill<=3):
         raise ValueError('exposure compensation outside ±2 or sky factor outside 0 to 3')
     if not a.offline and a.city_error<16:raise ValueError('Limit city detail to the verified streaming budget')
-    assert 256<=a.edge<=1536 and 256<=a.cube<=1536 and 1<=a.grid<=4 and 1<=a.hz<=90 and 1<=a.cap<=120
+    if not 256<=a.edge<=1536 and not (a.edge==1920 and a.active==1 and a.compact and a.film_eye==0 and a.detail):
+        raise ValueError('Full HD requires one compact detail view and film eye 0')
+    assert 256<=a.cube<=1536 and 1<=a.grid<=4 and 1<=a.hz<=90 and 1<=a.cap<=120
     return a
 def run_trial(arguments, *, scheduled=True):
     a=parse_trial(arguments)
