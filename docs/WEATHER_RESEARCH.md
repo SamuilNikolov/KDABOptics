@@ -44,6 +44,12 @@ Twin increases both Diamond weighting and consistency strength from Balanced. It
 
 Changes in availability remain important. Balanced switched type on 54 jointly answered tail edits, yet 3,531 of 17,376 comparisons changed once new and missing answers were included. For body edits the corresponding count was 2,811 of 11,584. The delta table divides every metric by all opportunities in its matching subset, including switches, to keep denominators constant across methods. Neither these repeated trainings nor the edited images provide independent field validation.
 
+### Separating outline width from the Diamond training weights
+
+Run `python -m airwatch.broad_trial 811` to check the existing training inputs and preview the commands. Add `--execute` to run the three stages in sequence. Keep the four original training folders, Edge mask, Robust detector and cached outline groups for this seed. Rerunning verifies saved results. After inspecting an interruption, add `--resume` to retry a stage without its final receipt. Changed receipts fail validation.
+
+Broad doubles Balanced’s hidden width while keeping the same seed, training groups, 20 epochs, consistency penalty of 1.5 and Diamond weight of 1.0. Twin and Wide provide the corresponding width comparison with a penalty of 3 and weight of 1.8. Compare each pair on identical heavy-rain clips at every frame and on Diamond repaint probes every third frame. Count missing detections, withheld calls and wrong types separately. A paint switch requires a type decision on both views. The same flights appear in every comparison. Concurrent training can affect processor timings. This study stays separate from the reserved flights.
+
 ## Fixed MicaPlex camera layouts
 
 The same command projects aircraft hull vertices at the 5,347 original times into proposed cameras. It first checks the original projected widths to 0.001 px. The [geometry table](metrics/fixed_views_817.csv) contains the fleet and Diamond subsets. The local output adds each aircraft separately. It compares three sensor widths, nine horizontal pinhole fields on 16∶9 sensors and a circular 180° equidistant fisheye on square sensors. Each mount is level, then tested independently at ±2° yaw, ±1° pitch and +5° roll. The 07R and 07L headings are 233.33° and 253.49° true. The middle view aims at 243.41°. The pair counts a complete outline once at the larger available image width.
