@@ -1,0 +1,75 @@
+"""The publication filter cannot relabel, change a bearing, or reuse future evidence."""
+import unittest
+from copy import deepcopy
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from .release import ReleaseGuard
+from .release_study import screen,score
+from .run import Analyzer,main
+
+
+def observation(gap=.22,ident=2):
+    return dict(track=ident,candidate='DA62',visual_model='DA62',model='DA62',
+                model_scores={'DA62':.5+gap/2,'DA42':.5-gap/2},metric={'range_m':90.},
+                size_range_m=95.,attitude={'pitch_deg':2.},retained=True,ray_enu=[0.,1.,0.])
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_drop_type_and_range_only(self):
+        o = observation()
+        ReleaseGuard('ramp2').step([o],3.)
+        self.assertTrue(o['release_withheld'])
+        self.assertEqual(o['ray_enu'],[0.,1.,0.])
+        for k in ('model','visual_model','attitude','metric','family'):
+            self.assertIsNone(o[k])
+        self.assertNotIn('size_range_m',o)
+        self.assertNotIn('retained',o)
+        self.assertEqual(o['candidate'],'DA62')
+
+    def test_only_recent_support_can_bypass_ramp(self):
+        gate = ReleaseGuard('recent')
+        ramp = ReleaseGuard('ramp3')
+        for i in range(7):
+            pair = [observation(.12+.02*i),observation(.54-.05*i,3)]
+            control = deepcopy(pair)
+            gate.step(pair,i/10)
+            ramp.step(control,i/10)
+        self.assertEqual([o['visual_model'] for o in pair],['DA62',None])
+        self.assertEqual([o['visual_model'] for o in control],[None,None])
+        after = observation()
+        gate.step([after],2.)
+        self.assertIsNone(after['visual_model'])
+
+    def test_no_upgrade_and_no_mutation(self):
+        frames = [dict(t=i/10,observations=[observation()]) for i in range(33)]
+        frames[4]['observations'][0].update(visual_model=None,model=None)
+        original = deepcopy(frames)
+        results = list(screen(frames))
+        self.assertEqual(results[:10],list(screen(frames[:10])))
+        self.assertEqual(frames,original)
+        self.assertTrue(all(not outcome[2] for outcome in results[4].values()))
+        self.assertTrue(all(outcome[2]=='DA62' for outcome in results[-1].values()))
+        with self.assertRaises(ValueError):
+            list(screen(frames[::-1]))
+        with self.assertRaises(ValueError):
+            ReleaseGuard('recent').step([observation(),observation()],0.)
+
+    def test_matched_track_and_secondary(self):
+        trial = dict(key=('DA42','departure','blue'),settings=({'startup_margin':True,'pair':[1,2],'history':6},),
+                     folder=SimpleNamespace(name='trial'),ticks=[dict(found='True',prediction='DA62')],
+                     frames=[dict(t=1.,observations=[observation(.8,7),observation()])],
+                     links=[dict(frame=0,track=2,match='target',reference='DA42'),
+                            dict(frame=0,track=7,match='secondary',reference='DA62')])
+        rows = [row for row,_ in score(trial)]
+        self.assertEqual(rows[0]['wrong'],1)
+        self.assertTrue(all(r['secondary_correct']==1 for r in rows))
+        self.assertTrue(all(r['abstained']==1 and not r['wrong'] for r in rows[1:]))
+
+    def test_runtime_flags(self):
+        with self.assertRaises(ValueError):
+            Analyzer({0:None},release_policy='recent')
+        with patch('sys.argv',['airwatch.run','--source','0','--release-policy','ramp3','--startup-margin',
+                               '--history','6','--pair','a','b']),patch('airwatch.run.run') as run:
+            main()
+            self.assertEqual(run.call_args.args[0].release_policy,'ramp3')

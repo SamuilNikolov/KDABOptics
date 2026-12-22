@@ -958,6 +958,32 @@ python -m airwatch.sensor_transfer TransferAudit811 TransferNormalize811 Transfe
 
 The audit checks calibration, clocks, timing counts, saved decisions, model settings and every track box. Both arms must locate the same primary tracks. Their anchor points and accepted labels may differ. Read `summary.csv` for pooled errors and decisions, `groups.csv` for simultaneous agreement across all five finishes and `clips.csv` for individual failures. The two stock renders provide a repeatability check. Other tracks are counted separately. Their labels are not scored against fleet truth by this audit.
 
+Across [10,548 shared primary matches](metrics/transfer_summary_811.csv), joint native crops reduced bearing error p95 from 0.025774° to 0.016803°. The change improved 7,188 measurements and worsened 3,360. All [four maneuvers](metrics/transfer_groups_811.csv) improved at p95. On 10,800 primary exposures the joint method gained 155 correct decisions and lost 49, reaching 8,944 correct, 60 wrong, 252 missed and 1,544 withheld. Simultaneous successes on all five finishes rose from 1,036 to 1,127 of 2,160 ticks. All [primary errors](metrics/transfer_clips_811.csv) occurred on the white DA62 departure, which went from 54 to 60 incorrect DA42 labels. Both replays ran during training, so timing differences cannot be attributed to the crop settings.
+
+Both [normalized](metrics/transfer_fleet_normalize_811.csv) and [joint](metrics/transfer_fleet_joint_811.csv) runs localized only 350 of 8,310 geometrically projected secondary aircraft. Correct secondary decisions fell from 191 to 189, with no wrong secondary labels. Both runs also produced two labels without an association.
+
+#### When to release a type estimate
+
+An optional final filter can withhold an early type and the pose derived from it while keeping the track and bearing. In `airwatch.run`, add `--release-policy recent` to a single-camera silhouette replay using `--startup-margin --pair MASK HEAD --history 6`. Tracker and retention state are unchanged. The default remains off.
+
+The three ramps start with a required 0.50 gap between the leading two class probabilities. The gap decreases linearly toward 0.18 for 2, 2.5 or 3 seconds, then the filter stops intervening. The recent policy uses the three-second ramp but permits an already accepted label when new evidence still supports it. It estimates the last 0.4–0.55 seconds of votes by subtracting earlier cumulative scores, requiring at least four new observations and a recent lead of 0.18. This estimate assumes one vote per reported candidate during warmup. A gap longer than 0.45 seconds resets the filter for that ID.
+
+```powershell
+python -m airwatch.release_study ReleaseNormalize811 TransferNormalize811
+python -m airwatch.release_study ReleaseJoint811 TransferJoint811
+python -m airwatch.release_study ReleaseNative811 SustainHD811 SustainLand811
+```
+
+| Full HD configuration | Primary correct, baseline → recent | Wrong, baseline → recent | Recent withheld | Missed | Longest added wait for five consecutive correct calls |
+|---|---:|---:|---:|---:|---:|
+| [Normalized](metrics/release_normalize_summary_811.csv) | 8,838 → 8,798 | 54 → 6 | 1,744 | 252 | 167 ms |
+| [Normalized with native crops](metrics/release_joint_summary_811.csv) | 8,944 → 8,905 | 60 → 10 | 1,633 | 252 | 133 ms |
+| [Native with sustained margins](metrics/release_native_summary_811.csv) | 9,258 → 9,252 | 0 → 0 | 1,357 | 191 | 33 ms |
+
+Each row reuses the same 20 development recordings. Compare policies within a row. The native row also uses sustained margins. The strict three-second ramp removed all primary mistakes in both normalized runs but withheld 124 and 119 previously correct decisions respectively. Neither filter improves the native result. The candidate policies were informed by these recordings and still need independent validation.
+
+The first 140 frames of the white DA62 departure also ran through the normal CLI with the recent filter. Its 205 observations matched the offline visual decisions, including 49 withheld outputs with type-dependent position and attitude cleared. See the per-clip timing and paint comparisons for [normalized timing](metrics/release_normalize_clips_811.csv), [normalized paint](metrics/release_normalize_paint_811.csv), [joint timing](metrics/release_joint_clips_811.csv), [joint paint](metrics/release_joint_paint_811.csv), [native timing](metrics/release_native_clips_811.csv) and [native paint](metrics/release_native_paint_811.csv).
+
 #### Background traffic in the Full HD rain trials
 
 Run `python -m airwatch.paint_fleet FleetWidths811 SustainHD811 SustainLand811` for a downstream fleet audit of the native Full HD sustained-margin runs. The same command accepts a single combined 20-clip recording analysis. It assigns each observation to at most one fully projected aircraft within one quarter of its reference width, then separates duplicate tracks, partial views and unexplained observations. Each frame and aircraft can contribute one hit. These geometric projections do not measure occlusion, contrast or the number of usable images.

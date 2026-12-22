@@ -1,0 +1,59 @@
+"""Optional publication filter. Tracker state, training and comparison remain independent."""
+from collections import deque
+from math import isfinite
+
+from .recheck import early_margin,withhold
+
+
+POLICIES = {'ramp2':2.,'ramp2_5':2.5,'ramp3':3.,'recent':3.}
+
+
+class ReleaseGuard:
+    """Suppress uncertain early labels without feeding the decision back to the tracker."""
+    def __init__(self,policy):
+        if policy not in POLICIES:
+            raise ValueError('unknown release policy')
+        self.policy = policy
+        self.history = {}
+        self.last = float('-inf')
+
+    def step(self,observations,t):
+        if not isfinite(t) or t<=self.last:
+            raise ValueError('expected increasing exposure times')
+        self.last = t
+        self.history = {k:entry for k,entry in self.history.items() if t-entry[1]<=.45}
+        seen = set()
+        for o in observations:
+            key = o['track']
+            if key is None or key in seen:
+                raise ValueError('missing or repeated track')
+            seen.add(key)
+            start,_,n,q = self.history.get(key,(t,t,0,deque()))
+            age = t-start
+            scores = o['model_scores']
+            if o['candidate'] is not None:
+                n += 1
+                if self.policy=='recent' and age<3.:
+                    q.append((t,n,scores.copy()))
+            while q and t-q[0][0]>.55:
+                q.popleft()
+            self.history[key] = (start,t,n,q)
+            label = o['visual_model']
+            if label is None:
+                continue
+            if label!=o['candidate'] or label not in scores or len(scores)<2 or not all(map(isfinite,scores.values())):
+                raise ValueError('invalid visual scores')
+            if early_margin(scores,age,POLICIES[self.policy]):
+                continue
+            if self.policy=='recent' and q:
+                # Estimate the contribution of new votes from the cumulative means.
+                # The paired silhouette history must cover the entire warmup period.
+                before,m,old = q[0]
+                if t-before>=.4 and n-m>=4:
+                    recent = {k:(n*v-m*old[k])/(n-m) for k,v in scores.items()}
+                    if recent[label]-max(v for k,v in recent.items() if k!=label)>=.18:
+                        continue
+            withhold(o)
+            o['release_withheld'] = True
+            o.pop('retained',None)
+            o.pop('sustained',None)

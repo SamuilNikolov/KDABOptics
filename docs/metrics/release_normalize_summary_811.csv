@@ -1,0 +1,6 @@
+runs,policy,visible,correct,wrong,missed,abstained,lost_correct,removed_wrong,secondary_correct,secondary_wrong,unmatched_calls,clips,sustained,delayed,max_delay_ms,all_correct
+TransferNormalize811,baseline,10800,8838,54,252,1656,0,0,191,0,2,20,20,0,0.0,1036
+TransferNormalize811,ramp2,10800,8808,24,252,1716,30,30,183,0,2,20,20,6,600.0,1017
+TransferNormalize811,ramp2_5,10800,8769,9,252,1770,69,45,176,0,2,20,20,7,1133.333,989
+TransferNormalize811,ramp3,10800,8714,0,252,1834,124,54,171,0,2,20,20,11,1633.333,968
+TransferNormalize811,recent,10800,8798,6,252,1744,40,48,190,0,2,20,20,4,166.667,1003

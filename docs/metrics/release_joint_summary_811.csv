@@ -1,0 +1,6 @@
+runs,policy,visible,correct,wrong,missed,abstained,lost_correct,removed_wrong,secondary_correct,secondary_wrong,unmatched_calls,clips,sustained,delayed,max_delay_ms,all_correct
+TransferJoint811,baseline,10800,8944,60,252,1544,0,0,189,0,2,20,20,0,0.0,1127
+TransferJoint811,ramp2,10800,8911,28,252,1609,33,32,184,0,2,20,20,5,566.667,1106
+TransferJoint811,ramp2_5,10800,8876,12,252,1660,68,48,176,0,2,20,20,6,1100.0,1083
+TransferJoint811,ramp3,10800,8825,0,252,1723,119,60,168,0,2,20,20,9,1600.0,1058
+TransferJoint811,recent,10800,8905,10,252,1633,39,50,185,0,2,20,20,2,133.333,1095

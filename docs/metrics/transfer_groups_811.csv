@@ -1,0 +1,5 @@
+actor,phase,rule,ticks,exposures,missed,base_correct,base_wrong,base_all_correct,base_controls_correct,base_paint_wrong_with_controls,base_paint_missing_with_controls,base_repeat_changes,base_paint_changes,base_abstained,variant_correct,variant_wrong,variant_all_correct,variant_controls_correct,variant_paint_wrong_with_controls,variant_paint_missing_with_controls,variant_repeat_changes,variant_paint_changes,variant_abstained,gained,lost,new_errors,removed_errors,localized,base_deg50,variant_deg50,base_deg95,variant_deg95,improved,worsened
+DA42,departure,published,540,2700,110,2218,0,164,492,0,328,31,391,372,2228,0,170,491,0,321,33,381,362,12,2,0,0,2590,0.010232,0.007999,0.029885,0.019259,1885,705
+DA42,landing,published,540,2700,42,2128,0,113,526,0,413,1,506,530,2166,0,165,526,0,361,1,468,492,55,17,0,0,2658,0.00901,0.006577,0.017558,0.014397,2135,523
+DA62,departure,published,540,2700,57,1970,54,292,419,3,124,34,374,619,1982,60,314,439,1,124,17,316,601,38,26,6,0,2643,0.008357,0.006487,0.031719,0.019518,1684,959
+DA62,landing,published,540,2700,43,2522,0,467,524,0,57,3,101,135,2568,0,478,525,0,47,1,61,89,50,4,0,0,2657,0.006206,0.005624,0.015618,0.011981,1484,1173

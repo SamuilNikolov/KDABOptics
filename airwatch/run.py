@@ -22,6 +22,7 @@ from .wide import Ring
 from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES,motion_option
 from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin
+from .release import POLICIES,ReleaseGuard
 
 
 class Analyzer:
@@ -30,7 +31,7 @@ class Analyzer:
                  segment=None,outline=None,sweep='basic',crop_mode='native',history_s=1.2,*,pair=None,
                  recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
                  startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False,
-                 motion_scale=None,half_detail=False,anchor_mode=None,outline_sampling=None):
+                 motion_scale=None,half_detail=False,anchor_mode=None,outline_sampling=None,release_policy=None):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
@@ -53,6 +54,9 @@ class Analyzer:
         if startup_margin and (self.ring or method!='silhouette'):
             raise ValueError('startup margin requires a single silhouette detail camera')
         self.startup = StartupMargin() if startup_margin else None
+        if release_policy and (not startup_margin or not pair or history_s<3.5):
+            raise ValueError('release policies require startup margin and paired silhouettes with >=3.5 s history')
+        self.release = ReleaseGuard(release_policy) if release_policy else None
         if retain and (not startup_margin or not clutter_check or history_s<3.5 or confirmations):
             raise ValueError('retention needs startup margin, clutter check, >=3.5 s history and no hit gate')
         self.retention = Retention() if retain else None
@@ -154,6 +158,8 @@ class Analyzer:
                 o['type_method'] = 'ridge'
         if self.refiner:
             self.refiner.identify(next(iter(images.values())),t,results)
+        if self.release:
+            self.release.step(results,t)
         return results
 
 
@@ -345,6 +351,7 @@ def run(args,out):
                                   startup_margin=getattr(args,'startup_margin',False),
                                   retain=getattr(args,'retain',False),
                                   sustain=getattr(args,'sustain',False),
+                                  release_policy=getattr(args,'release_policy',None),
                                   motion_scale=getattr(args,'motion_scale',None),
                                     anchor_mode=getattr(args,'anchor_mode',None),
                                     outline_sampling=getattr(args,'outline_sampling',None),
@@ -409,6 +416,7 @@ def main():
     p.add_argument('--confirmations',type=int,default=0,help='full-frame hits before accepting a silhouette type')
     p.add_argument('--clutter-check',action='store_true',help='require coherent movement and no strong overlap')
     p.add_argument('--startup-margin',action='store_true',help='require more evidence for the first 1.5 seconds')
+    p.add_argument('--release-policy',choices=tuple(POLICIES),help='filter weak early labels after tracking')
     p.add_argument('--retain',action='store_true',help='allow weaker current margins for recently confirmed tracks')
     p.add_argument('--sustain',action='store_true',help='also test sustained margins after three seconds')
     motion_option(p)
