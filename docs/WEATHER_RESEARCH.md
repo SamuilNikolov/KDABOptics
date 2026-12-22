@@ -1441,6 +1441,28 @@ Mixed majority gained 341 correct calls and removed a net 36 wrong calls versus 
 
 The [image edit probes](metrics/paint_stability_811_817.csv) are separate, every-third-frame comparisons of individual models. Balanced switched on 244 of 2,859 jointly answered DA62 body edits and 47 of 3,565 tail edits. Including gains and losses of a published answer, 1,889 of 5,068 body comparisons and 2,348 of 7,602 tail comparisons changed. Corresponding DA42 type switches were 53 of 4,202 and one of 6,078. No combined vote was run on the edited pixels. The stepped material comparisons remain the stronger test of rendered finishes.
 
+### What restored the DA62 landing label?
+
+On [frames 146–209](metrics/low_gap_landing_812.csv) the six-second rank replay localized all 64 exposures. It made 23 ordinary correct calls, retained the correct label on 32 and withheld nine. The mark at frame 198 came from retention. The classifier still favored DA62 by 0.116, below the ordinary 0.18 requirement. On frames 210–299, the same replay withheld all 90 labels. The short silhouette with longer search withheld 46 of the first 64 and also withheld all 90 of the next interval. Zero errors here can conceal long interruptions. The contour model covered all 64 in seed 811 and only 34 in seed 812.
+
+The [offline sensitivity screen](metrics/low_gap_summary_812.csv) keeps the existing three-second support requirement, five prior strong observations, twelve direct detections, width and motion checks. It considers reducing the final score gap for fresh direct views only. The proposed calls never feed subsequent decisions. The unfiltered inputs precede release and motion support filters. This is a label study with no recomputed pose or runtime estimate.
+
+| Replay | Correct at 0.10 | Correct at 0.05 | Wrong at 0.10 → 0.05 |
+|---|---:|---:|---:|
+| Rain, rank, primary | 4,980 | 5,032 | 0 → 0 |
+| Rain, longer search and short silhouette, primary | 4,952 | 4,984 | 0 → 0 |
+| Full HD finishes, longer search and short silhouette, primary | 9,190 | 9,282 | 0 → 0 |
+| Full HD finishes, seed 812 control, primary | 8,797 | 9,067 | 90 → 90 |
+| Full HD finishes, seed 812 contour, primary | 8,615 | 8,854 | 61 → 61 |
+
+The [per-clip checks](metrics/low_gap_clips_812.csv) show why the default stays at 0.10. On the M6 B739 departure, the long silhouette already published 122 wrong types. A 0.075 floor would raise this to 127 and 0.05 to 134. A 0.025 floor would also add two wrong calls to the white DA62 departure in the seed 812 control. Lowering the margin globally would amplify some persistent mistakes. For seed 813 repeat the 0.05 comparison against 0.10 without adjusting either floor.
+
+```powershell
+python -m airwatch.low_gap GapRain812 --weather SustainWeather811 SearchWeather811 SlowWeather811 Pair811ControlWeather Pair811ContourWeather Pair812ControlWeather Pair812ContourWeather --paint SlowSearchHD811
+python -m airwatch.low_gap GapControl812 --paint Pair812ControlDeparture Pair812ControlLand
+python -m airwatch.low_gap GapContour812 --paint Pair812ContourDeparture Pair812ContourLand
+```
+
 ### Compatibility
 
 Keep the mask network input in float32. With NumPy 2 and OpenCV DNN 4.11, changing input precision when local contrast crossed the gain floor caused a previous mask to recur on different images. Rerun older benchmarks on the current code before using them for model selection.
