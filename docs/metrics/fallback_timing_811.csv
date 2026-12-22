@@ -1,0 +1,3 @@
+actor,phase,coat,policy,frames,warmup,timed,ms50,ms95,total_ms,over_budget,observations,calls,fallback
+DA42,landing,blue,short,540,30,510,39.897,57.248,21083.185,427,863,169,0
+DA42,landing,blue,interior,540,30,510,51.564,75.361,26977.336,510,863,263,94

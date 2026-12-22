@@ -1177,6 +1177,28 @@ The [screening results](metrics/motion_interior_summary_811.csv) show 9,366 corr
 
 These results combine saved model outputs on development recordings. They do not measure the processing time of two silhouette histories or establish performance on new weather and paint.
 
+#### Running and timing both silhouette histories
+
+The opt-in `--residual-fallback` flag in `airwatch.run` and `airwatch.score` requires `--sweep slow_search` and a paired silhouette model. One detector and tracker feed both classifiers. They reuse the neural networks serially and keep independent votes, startup times, clutter checks and retention histories. Both classifiers process every observation so that the long branch already has evidence when the short one abstains. An output selected from the long branch carries `residual_fallback: true`. The ordinary single-history path remains the default.
+
+```powershell
+$r = "Results/Recognition/weather"
+$clip = "Results/Overnight/CoatStepE1920_DA42_landing_blue/00_DA42_landing"
+$models = @("--weights","$r/Robust811/detail.onnx","--segment","$r/Edge811/mask.onnx","--outline","$r/TrafficMix811/outline.onnx","--pair","$r/Standard811/mask.onnx","$r/Standard811/outline.onnx")
+$settings = @("--backend","cpu","--sweep","slow_search","--reference-gates","--crop-mode","polarity","--history","6","--recheck","--clutter-check","--startup-margin","--retain","--sustain")
+python -m airwatch.run --recording $clip @models @settings --outline-coverage 0.5 --release-policy half_rate --min-msl-m 0 --frame-margin 0.1 --residual-fallback --decoder-threads 1 --output "$r/dual_example.jsonl"
+python -m airwatch.fallback_timing FallbackTiming811
+```
+
+The native Full HD CLI replay matched all 863 archived decisions and metric availability flags over 540 frames of the blue DA42 landing. The [paired CPU benchmark](metrics/fallback_timing_811.csv) decoded each frame once, alternated which engine ran first, checked both engines against the offline screen and excluded the first 30 frames from timing. It measured only analysis, with two OpenCV threads and concurrent laptop training and replays.
+
+| History | Calls over 540 frames | Median | p95 | Over 33.3 ms / 510 |
+|---|---:|---:|---:|---:|
+| Short | 169 | 39.90 ms | 57.25 ms | 427 |
+| Short plus long | 263 | 51.56 ms | 75.36 ms | 510 |
+
+This recovered 94 correct calls on one difficult paint pass at a 28% increase in total analysis time. Neither path sustained 30 Hz under this load. Independent real footage, other aircraft and different hardware still need validation.
+
 #### Comparing sweeps that produce different tracks
 
 Use `airwatch.sweep_delta` to compare the same projected aircraft at the same scene time across two saved analyses. Each tracker assigns its own IDs. Misses by both arms stay in the denominator. Angles are compared only on shared primary matches. Timing columns come from each original inference run and are sensitive to other work on the laptop.

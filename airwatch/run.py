@@ -22,7 +22,20 @@ from .wide import Ring
 from .refine import Refiner
 from .shape import Shape,PairedShape,CROP_MODES,motion_option
 from .recheck import recover,Rechecked,confirm,ClutterCheck,StartupMargin,Retention,SustainedMargin,check_frame,check_floor
-from .release import publication_options,ReleaseGuard,OutlineCoverage
+from .release import publication_options,ReleaseGuard,OutlineCoverage,interior
+
+
+class _Evidence:
+    """Per-branch causal state. Neither path can warm the other path's history."""
+    def __init__(self,shape,scale,startup,retain,sustain,clutter,release,coverage):
+        self.shape = shape
+        self.startup = StartupMargin() if startup else None
+        self.retention = Retention() if retain else None
+        self.sustain = SustainedMargin() if sustain else None
+        self.clutter = ClutterCheck(scale) if clutter else None
+        self.release = ReleaseGuard(release) if release else None
+        self.coverage = OutlineCoverage(coverage) if coverage is not None else None
+        self.hits = {}
 
 
 class Analyzer:
@@ -32,7 +45,7 @@ class Analyzer:
                  recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
                  startup_margin=False,retain=False,bridge_gaps=False,sustain=False,retry_gap=False,
                  motion_scale=None,half_detail=False,anchor_mode=None,outline_sampling=None,release_policy=None,
-                 frame_margin=None,min_msl_m=None,outline_coverage=None):
+                 frame_margin=None,min_msl_m=None,outline_coverage=None,residual_fallback=False):
         self.lenses = lenses
         self.runway = runway
         self.ring = len(lenses)>1
@@ -44,10 +57,11 @@ class Analyzer:
         self.min_msl_m = min_msl_m
         if outline_coverage is not None and (self.ring or method!='silhouette'):
             raise ValueError('outline coverage requires a single silhouette camera')
-        self.coverage = OutlineCoverage(outline_coverage) if outline_coverage is not None else None
         if sweep=='slow_search' and (self.ring or method!='silhouette'):
             raise ValueError('slow_search needs a single silhouette detail camera')
         self.short_outline = sweep=='slow_search'
+        if residual_fallback and (not self.short_outline or not pair):
+            raise ValueError('residual fallback requires paired slow_search silhouettes')
         if anchor_mode is not None and (anchor_mode not in ('control','native') or self.ring or
                 not normalize or sweep!='rank' or next(iter(lenses.values())).w<=1280):
             raise ValueError('anchor refinement requires normalized rank detection on a larger detail image')
@@ -66,16 +80,12 @@ class Analyzer:
             raise ValueError('gap association requires a single camera')
         if startup_margin and (self.ring or method!='silhouette'):
             raise ValueError('startup margin requires a single silhouette detail camera')
-        self.startup = StartupMargin() if startup_margin else None
         if release_policy and (not startup_margin or not pair or history_s<3.5):
             raise ValueError('release policies require startup margin and paired silhouettes with >=3.5 s history')
-        self.release = ReleaseGuard(release_policy) if release_policy else None
         if retain and (not startup_margin or not clutter_check or history_s<3.5 or confirmations):
             raise ValueError('retention needs startup margin, clutter check, >=3.5 s history and no hit gate')
-        self.retention = Retention() if retain else None
         if sustain and not retain:
             raise ValueError('sustained margins require retention')
-        self.sustain = SustainedMargin() if sustain else None
         self.recheck = recheck
         if clutter_check and (self.ring or method!='silhouette'):
             raise ValueError('clutter check requires a single silhouette detail lens')
@@ -84,11 +94,9 @@ class Analyzer:
         if reference_sweep and normalize:
             raise ValueError('reference sweep requires native images')
         self.gate_scale = 1280/next(iter(lenses.values())).w if reference_gates else 1.
-        self.clutter = ClutterCheck(self.gate_scale) if clutter_check else None
         if not 0<=confirmations<=60 or (confirmations and (self.ring or method!='silhouette')):
             raise ValueError('use 0 to 60 confirmations on a single silhouette detail track')
         self.confirmations = confirmations
-        self.hits = {}
         if recheck and self.ring:
             raise ValueError('recheck requires a single detail lens')
         if pair and (self.ring or method!='silhouette' or len(pair)!=2):
@@ -115,6 +123,9 @@ class Analyzer:
                 self.shape = PairedShape(self.shape,*pair)
             if method not in ('silhouette','ridge','cnn','jet-hog'):
                 raise ValueError('unknown type method')
+            gates = (self.gate_scale,startup_margin,retain,sustain,clutter_check,release_policy,outline_coverage)
+            self.primary = _Evidence(self.shape,*gates)
+            self.backup = _Evidence(self.shape.fork(),*gates) if residual_fallback else None
         self.last = -np.inf
 
     def step(self, images, t):
@@ -133,49 +144,56 @@ class Analyzer:
             tracks.extend(recover(self.search,self.tracker,boxes,t))
         if self.anchor_mode:
             self.refined_anchors += refine_anchors(self.search,image,tracks,self.anchor_mode)
-        if self.sustain:
-            self.sustain.prune(t)
-        sampling = dict(sensor=image,sampling=self.outline_sampling) if self.outline_sampling else {}
         planes = self.search.sweep.short_planes() if self.short_outline and tracks else self.search.planes
-        obs = [describe(tr,self.lens,self.runway,shape_only=self.shape is not None,gate_scale=self.gate_scale,
-                        retain=self.retention.eligible(tr.ident,t) if self.retention else None,
-                        sustain=self.sustain.eligible(tr.ident,t,isinstance(tr.history[-1][1],Rechecked))
-                        if self.sustain else None,
-                        shape_result=self.shape.step(planes,t,tr,self.search.scale,**sampling)
-                        if self.shape else None)
+        result = self._classify(self.primary,image,planes,tracks,t)
+        if self.backup is None:
+            return result
+        other = self._classify(self.backup,image,self.search.planes,tracks,t)
+        return [interior(a,b,self.lens) for a,b in zip(result,other,strict=True)]
+
+    def _classify(self,path,image,planes,tracks,t):
+        if path.sustain:
+            path.sustain.prune(t)
+        sampling = dict(sensor=image,sampling=self.outline_sampling) if self.outline_sampling else {}
+        obs = [describe(tr,self.lens,self.runway,shape_only=path.shape is not None,gate_scale=self.gate_scale,
+                        retain=path.retention.eligible(tr.ident,t) if path.retention else None,
+                        sustain=path.sustain.eligible(tr.ident,t,isinstance(tr.history[-1][1],Rechecked))
+                        if path.sustain else None,
+                        shape_result=path.shape.step(planes,t,tr,self.search.scale,**sampling)
+                        if path.shape else None)
                for tr in tracks]
         if self.recheck:
             for tr,o in zip(tracks,obs):
                 if o is not None:
                     o['rechecked'] = isinstance(tr.history[-1][1],Rechecked)
         results = [o for o in obs if o is not None]
-        if self.clutter:
-            self.clutter.step(results,t)
-        if self.startup:
-            self.startup.step(results,t,(tr.ident for tr in self.tracker.tracks))
-        if self.retention:
-            self.retention.prune(tr.ident for tr in self.tracker.tracks)
+        if path.clutter:
+            path.clutter.step(results,t)
+        if path.startup:
+            path.startup.step(results,t,(tr.ident for tr in self.tracker.tracks))
+        if path.retention:
+            path.retention.prune(tr.ident for tr in self.tracker.tracks)
             for o in results:
                 strong = None if o.get('retained') or o.get('sustained') else o['visual_model']
-                self.retention.step(o,t,strong,self.gate_scale)
+                path.retention.step(o,t,strong,self.gate_scale)
                 if not o['visual_model']:
                     o.pop('retained',None)
                     o.pop('sustained',None)
-                if self.sustain:
-                    self.sustain.step(o,t,self.gate_scale)
+                if path.sustain:
+                    path.sustain.step(o,t,self.gate_scale)
         if self.confirmations:
-            self.hits = {tr.ident:self.hits.get(tr.ident,0) for tr in self.tracker.tracks}
+            path.hits = {tr.ident:path.hits.get(tr.ident,0) for tr in self.tracker.tracks}
             for o in results:
-                confirm(o,self.hits,self.confirmations)
-        if self.shape and not self.shape.outline:
+                confirm(o,path.hits,self.confirmations)
+        if path.shape and not path.shape.outline:
             for o in results:
                 o['type_method'] = 'ridge'
         if self.refiner:
-            self.refiner.identify(next(iter(images.values())),t,results)
-        if self.release:
-            self.release.step(results,t)
-        if self.coverage:
-            self.coverage.step(results,t)
+            self.refiner.identify(image,t,results)
+        if path.release:
+            path.release.step(results,t)
+        if path.coverage:
+            path.coverage.step(results,t)
         if self.min_msl_m is not None:
             for o in results:
                 check_floor(o,self.min_msl_m)
@@ -379,6 +397,7 @@ def run(args,out):
                                   frame_margin=getattr(args,'frame_margin',None),
                                   min_msl_m=getattr(args,'min_msl_m',None),
                                   outline_coverage=getattr(args,'outline_coverage',None),
+                                  residual_fallback=getattr(args,'residual_fallback',False),
                                   motion_scale=getattr(args,'motion_scale',None),
                                     anchor_mode=getattr(args,'anchor_mode',None),
                                     outline_sampling=getattr(args,'outline_sampling',None),

@@ -31,7 +31,7 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
            recheck=False,confirmations=0,clutter_check=False,reference_gates=False,reference_sweep=False,
            startup_margin=False,retain=False,sustain=False,motion_scale=None,half_detail=False,single_decoder=False,
            anchor_mode=None,outline_sampling=None,release_policy=None,outline_coverage=None,
-           frame_margin=None,min_msl_m=None):
+           frame_margin=None,min_msl_m=None,residual_fallback=False):
     rec = Recording(clip)
     lens = rec.lenses[0]
     truth = evaluation_labels(rec)
@@ -41,6 +41,8 @@ def assess(clip, net, stride=3, centerline=False, dump=None, method='silhouette'
     publication = {k:v for k,v in dict(release_policy=release_policy,frame_margin=frame_margin,
                                        min_msl_m=min_msl_m,outline_coverage=outline_coverage).items()
                    if v is not None}
+    if residual_fallback:
+        publication['residual_fallback'] = True
     engine = Analyzer(rec.lenses,net,runway,method,normalize,segment,outline,sweep,crop_mode,history_s,
                       pair=pair,recheck=recheck,confirmations=confirmations,clutter_check=clutter_check,
                       reference_gates=reference_gates,reference_sweep=reference_sweep,startup_margin=startup_margin,
@@ -208,7 +210,8 @@ def main():
                                  clutter_check=args.clutter_check,startup_margin=args.startup_margin,
                                  retain=args.retain,sustain=args.sustain,motion_scale=args.motion_scale,
                                  release_policy=args.release_policy,outline_coverage=args.outline_coverage,
-                                 frame_margin=args.frame_margin,min_msl_m=args.min_msl_m)
+                                 frame_margin=args.frame_margin,min_msl_m=args.min_msl_m,
+                                 residual_fallback=args.residual_fallback)
             report['opencv_threads'] = cv2.getNumThreads()
             summaries.append(report)
             allrows.extend(dict(clip=key,**r) for r in rows)

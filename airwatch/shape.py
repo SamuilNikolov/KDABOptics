@@ -201,6 +201,13 @@ class PairedShape(OutlineHistory):
         self.primary = primary
         self.secondary = Shape(mask,head,'native')
 
+    def fork(self):
+        """Share the two serial predictors but keep separate per-track votes."""
+        from copy import copy
+        branch = copy(self)
+        branch.tracks = defaultdict(deque)
+        return branch
+
     def step(self,planes,t,tr,scale=1.,*,sensor=None,sampling=None):
         box = tr.history[-1][1]
         center = (box.center+.5)*scale-.5

@@ -6,34 +6,14 @@ from .frame_study import counts
 from .motion_delta import check_tracks
 from .paint_fleet import trials
 from .recordings import read
-from .recheck import check_floor,check_frame,withhold
-from .release import ReleaseGuard,OutlineCoverage
+from .recheck import check_floor,check_frame
+from .release import ReleaseGuard,OutlineCoverage,select,interior
 from .score import table
 from .sensor_delta import config
 from .sweep_delta import validate
 from .weather_data import ROOT
 
 POLICIES = (None,'short','long','fallback','consensus','interior')
-
-
-def select(short,long,consensus=False):
-    """Keep a complete accepted observation or withhold. Never combine pose and class sources."""
-    if short['track']!=long['track']:
-        raise ValueError('track mismatch')
-    if short['candidate']!=long['candidate']:
-        if not consensus:
-            return short
-        result = dict(short)
-        withhold(result)
-        result.pop('retained',None)
-        result.pop('sustained',None)
-        result['residual_conflict'] = True
-        return result
-    if short['visual_model'] or not long['visual_model']:
-        return short
-    if long['visual_model']!=short['candidate']:
-        raise ValueError('inconsistent confirmation')
-    return dict(long,residual_fallback=True)
 
 
 def filtered(frames,lens):
@@ -48,13 +28,6 @@ def filtered(frames,lens):
             check_floor(o,0.)
             check_frame(o,lens.w,lens.h,.1)
         yield obs
-
-
-def interior(short,long,lens):
-    """Reserve the fallback for observations with room around the predicted box."""
-    extra = dict(long)
-    check_frame(extra,lens.w,lens.h,.25)
-    return select(short,extra)
 
 
 def screen(short,long,lens):

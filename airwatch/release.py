@@ -2,17 +2,45 @@
 from collections import deque
 from math import isfinite
 
-from .recheck import early_margin,withhold
+from .recheck import early_margin,withhold,check_frame
 
 
 POLICIES = {'ramp2':2.,'ramp2_5':2.5,'ramp3':3.,'recent':3.,'observed':1.5,'half_rate':1.5}
 
 
 def publication_options(p):
+    p.add_argument('--residual-fallback',action='store_true',help='also test the long motion silhouette on shared slow_search tracks')
     p.add_argument('--release-policy',choices=tuple(POLICIES),help='filter weak early labels after tracking')
     p.add_argument('--frame-margin',type=float,help='withhold type and pose near an edge, in box widths and heights')
     p.add_argument('--min-msl-m',type=float,help='withhold type and pose if the conditional altitude falls below this local MSL bound in metres')
     p.add_argument('--outline-coverage',type=float,help='minimum usable outline fraction in the preceding second, including this observation')
+
+
+def select(short,long,consensus=False):
+    """Keep a complete accepted observation or withhold. Never combine pose and class sources."""
+    if short['track']!=long['track']:
+        raise ValueError('track mismatch')
+    if short['candidate']!=long['candidate']:
+        if not consensus:
+            return short
+        result = dict(short)
+        withhold(result)
+        result.pop('retained',None)
+        result.pop('sustained',None)
+        result['residual_conflict'] = True
+        return result
+    if short['visual_model'] or not long['visual_model']:
+        return short
+    if long['visual_model']!=short['candidate']:
+        raise ValueError('inconsistent confirmation')
+    return dict(long,residual_fallback=True)
+
+
+def interior(short,long,lens):
+    """Reserve the fallback for observations with room around the predicted box."""
+    extra = dict(long)
+    check_frame(extra,lens.w,lens.h,.25)
+    return select(short,extra)
 
 
 class OutlineCoverage:
