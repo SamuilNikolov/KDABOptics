@@ -1,0 +1,17 @@
+clip,actor,role,episode,arm,fov_deg,visible,correct,wrong,withheld,missed,median_width_px,median_height_px,median_range_m,median_drift_px_s,geometric_margin10,geometric_margin25,detected_margin10,detected_margin25,median_width_ratio,median_center_offset_widths,frame_limited,motion_limited,outline_limited,demand_withheld,startup_withheld
+WX_Heavy_departure/02_DA42_departure,C172P,secondary,0,baseline,8,540,19,0,7,514,122.71,28.91,813.94,8.91,540,540,26,26,0.9754,0.0261,0,7,0,0,0
+WX_Heavy_departure/02_DA42_departure,DA62,secondary,0,baseline,8,56,0,0,0,56,18.41,11.06,4653.09,92.24,44,27,0,0,,,0,0,0,0,0
+WX_Heavy_departure/02_DA42_departure,C172P,secondary,0,analyzer,8,540,467,0,8,65,122.71,28.91,813.94,8.91,540,540,475,475,1.011,0.0327,0,5,0,0,0
+WX_Heavy_departure/02_DA42_departure,DA62,secondary,0,analyzer,8,56,0,0,0,56,18.41,11.06,4653.09,92.24,44,27,0,0,,,0,0,0,0,0
+WX_Heavy_departure/03_C172P_departure,DA62,secondary,0,baseline,5,536,1,0,371,164,257.73,48.24,815.84,14.01,536,536,372,372,0.9321,0.0301,0,80,0,0,1
+WX_Heavy_departure/03_C172P_departure,DA62,secondary,0,analyzer,5,536,216,0,287,33,257.73,48.24,815.84,14.01,536,536,503,503,0.9331,0.0319,0,11,0,5,2
+WX_Heavy_departure/04_DA62_departure,C172P,secondary,0,baseline,9.5,189,0,0,0,189,16.13,8.29,3901.99,74.39,188,188,0,0,,,0,0,0,0,0
+WX_Heavy_departure/04_DA62_departure,DA42,secondary,0,baseline,9.5,530,21,0,30,479,120.53,21.82,859.26,6.48,530,530,51,51,0.9025,0.021,0,30,1,0,0
+WX_Heavy_departure/04_DA62_departure,C172P,secondary,0,analyzer,9.5,189,0,0,0,189,16.13,8.29,3901.99,74.39,188,188,0,0,,,0,0,0,0,0
+WX_Heavy_departure/04_DA62_departure,DA42,secondary,0,analyzer,9.5,530,130,0,30,370,120.53,21.82,859.26,6.48,530,530,160,160,0.8993,0.0186,0,27,0,0,1
+WX_Heavy_landing/00_B739_landing,A320neo,secondary,0,baseline,4.5,45,0,0,30,15,186.52,63.94,3106.04,5.16,0,0,30,30,0.5948,0.1073,0,0,30,0,0
+WX_Heavy_landing/00_B739_landing,A320neo,secondary,0,analyzer,4.5,45,0,0,44,1,186.52,63.94,3106.04,5.16,0,0,44,40,0.6764,0.0862,0,0,44,0,0
+WX_Heavy_landing/02_DA42_landing,DA62,secondary,0,baseline,6,257,0,0,0,257,158.07,30.09,1119.34,6.23,180,58,0,0,,,0,0,0,0,0
+WX_Heavy_landing/02_DA42_landing,DA62,secondary,0,analyzer,6,257,0,0,44,213,158.07,30.09,1119.34,6.23,180,58,44,7,0.8445,0.0307,0,13,0,0,14
+WX_Heavy_landing/04_DA62_landing,C172P,secondary,0,baseline,6.5,63,0,0,0,63,107.4,24.92,1152.73,5.46,5,0,0,0,,,0,0,0,0,0
+WX_Heavy_landing/04_DA62_landing,C172P,secondary,0,analyzer,6.5,63,0,0,0,63,107.4,24.92,1152.73,5.46,5,0,0,0,,,0,0,0,0,0

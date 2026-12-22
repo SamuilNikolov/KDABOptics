@@ -273,6 +273,20 @@ Run `python -m airwatch.release_continuity ReleasePair811 ReleaseGaps811`. Each 
 * The [longest interruption](metrics/release_gaps_811.csv) occurred during the DA62 landing. With guarded, 4.20 s elapsed between correct labels. All 125 intervening observations were detections on one track. The type was withheld throughout. DA62 led the scores 111 times and DA42 led 14 times. Rank took 3.67 s to recover, with DA62 leading all 109 intervening observations. Publishing the leading score unconditionally would introduce wrong labels in the guarded replay.
 * Five of eight secondary episodes received no correct type from either setting. The guarded setting reached five consecutive correct answers in three episodes, compared with two for rank. The increase in secondary frame counts mainly reflects longer coverage of a few aircraft. Full geometric projection alone does not establish that the aircraft was unobstructed.
 
+### Why secondary traffic went unidentified
+
+Run `python -m airwatch.secondary_optics ReleasePair811 SecondaryMargin811`. The [eight secondary episodes](metrics/secondary_optics_episodes_811.csv) show two distinct limitations. During departure passes the distant DA62 and C172P had median projected widths of 18.4 and 16.1 pixels at ranges of 4.65 and 3.90 km. Guarded missed all 245 exposures. The three unanswered landing episodes were much larger but near the image boundary. In the A320neo episode the reference outline never had a tenth of a box width or height to spare on every side. All 44 associated detections appeared to pass that margin test. Their estimated widths were only 68% of the reference width at the median, and all 44 detections carried the limited-outline flag.
+
+The [geometry comparison](metrics/secondary_optics_grid_811.csv) varies the original horizontal angle for each pass while keeping aim, position and aspect ratio fixed. Counts below require at least 120 projected pixels of width plus a quarter of the box width or height to spare on each side. This width is a diagnostic reference. Only the 5,347 primary and 2,216 secondary exposures already fully in view are included.
+
+| Output size | Original angle, primary | Original angle, secondary | 10% wider, primary | 10% wider, secondary |
+|---|---:|---:|---:|---:|
+| 1280 × 720 | 3,797 | 1,293 | 3,055 | 838 |
+| 1920 × 1080 | 5,344 | 1,664 | 5,160 | 1,971 |
+| 3840 × 2160 | 5,347 | 1,664 | 5,347 | 1,971 |
+
+For the next native capture, test a 10% wider horizontal field at Full HD. It adds 307 secondary opportunities under this criterion at a cost of 184 primary opportunities relative to the original Full HD field. At 720p the smaller aircraft images outweigh the improvement in border clearance. These projections do not measure recognition gains, occlusion or runtime. A physical phone mount still needs a fixed field of view and measured calibration.
+
 ## Before the sealed comparison
 
 `python -m airwatch.reserve_protocol preview guarded` checks the detector, masks, outline heads, runtime versions, inference code and reference geometry without listing or opening reserve recordings. A preview is not a selection. The proposed comparison pairs the guarded on-demand candidate with a rank baseline using the same weights, release filters, camera and scene clock. Both reset the tracker for every clip. Neither receives aircraft reports or an assumed runway.
