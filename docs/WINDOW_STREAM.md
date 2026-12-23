@@ -21,3 +21,14 @@ Omit `--events` to read standard input. Use [the same arrival events](REPLAY_CHE
 ## Two examples
 
 Both shipped [synthetic inputs](examples/synthetic_tracks) released 80 reports. In each, 78 received evaluations, one had no direction and one reached end of input before the window closed. With 18 m, all four comparisons stayed silent in both examples. With 12 m, Nearest gave 38 positive **decision packets** in the squall and Trim two gave two. Nearest first responded at 4.96 s of receiver time, about 0.96 s after the simulated 25 m north, 10 m up step. Its lower bound then was 5.32 m. Single and Trim five stayed silent. All four stayed silent on the DA42 radial displacement. The smaller allowance is illustrative. These two clips cannot justify selecting it or establish that the positions met the allowance.
+
+## Timing check
+
+Run `python -m airwatch.check_window_stream` to verify response counts and release times, including the first lower bound on each positive series. The timing loop uses one warm-up and ten checked repeats on parsed events in memory. With numerical libraries limited to one thread, this Windows laptop measured the following at the 18 m setting while a separate local study was running.
+
+| Synthetic clip | Median CPU replay wall time for 16 s | Longest of ten | Median decision lag | 95th percentile lag |
+|---|---:|---:|---:|---:|
+| Squall | 47.50 ms | 50.19 ms | 510 ms | 540 ms |
+| Heavy rain | 58.06 ms | 59.62 ms | 516 ms | 536 ms |
+
+The first two times cover all four comparisons, ordering and position conversion. They exclude capture, rendering, image inference, parsing and output. Lag uses the receiver timeline and excludes simulated flushes. The largest delay here comes from waiting for the later exposure and buffering arrivals. Neither measurement establishes end-to-end camera throughput.
