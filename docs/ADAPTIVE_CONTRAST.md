@@ -58,3 +58,25 @@ python -m airwatch.adaptive_report controls "$r/Adaptive892" --publish "$r/Adapt
 python -m airwatch.adaptive_report shifts "$r/Adaptive893" --publish "$r/Adaptive893Tables"
 python -m airwatch.check_adaptive
 ```
+
+## Combined control results
+
+[Adaptive892](metrics/adaptive_892/summary.csv) contains 8,370,000 scheduled reports across 15 settings. Each setting covers 31 analytical hours. These counts are **episode starts**, including the Angle60 baseline. A fresh start requires an inactive previous sample. This table shows particularly informative conditions.
+
+| Policy | Larger 6 m | 6 m, ρ = 0.65 | 6 m, ρ = 0.8 | Sudden switch | 30 s scale switch |
+|---|---:|---:|---:|---:|---:|
+| Angle60 | 0 | 0 | 0 | 0 | 18 |
+| Robust 4.5 | 0 | 11 | 9 | 3 | 18 |
+| Robust 5 | 0 | 1 | 3 | 0 | 18 |
+| Best14 | 126 | 199 | 1,733 | 100 | 73 |
+| Plausible14 | 9 | 51 | 415 | 24 | 27 |
+| Cautious14 | 0 | 11 | 13 | 3 | 19 |
+| Plausible30 | 4 | 13 | 332 | 67 | 28 |
+| Dual30 | 1 | 12 | 83 | 6 | 20 |
+| Strict30 | 0 | 11 | 10 | 3 | 19 |
+| Dual5 | 1 | 5 | 79 | 4 | 20 |
+| Strict5 | 0 | 1 | 4 | 0 | 19 |
+
+**No combined policy met 0.5 starts per hour in every setting.** All variants were quiet in the nominal, fast 3 m, persistent optical and delay-only settings. Best14 severely underestimated a 6 m process with correlation between grid entries. It reached 55.90 starts per hour and 0.311% active, also exceeding the active fraction goal. Strict5 had at most four starts outside the scale-switch setting. Its maximum active fraction was 0.0142%.
+
+Replaying each affected Angle60 scale-switch circuit identified all 18 baseline starts as jump responses. In 17 the fitted split was the first noisier sample, and one was approximately 0.4 s later. Fitted report jumps were approximately 9.4 to 16.5 m. The sustained level radius exceeded the actual residual throughout these starts. A sudden doubling of the same underlying colored measurement error can mimic a genuine displacement. Improving a separate block rule alone cannot remove these events. Evaluate constraints on the short jump branch and quantify the loss of small real changes before selecting a policy for validation.
