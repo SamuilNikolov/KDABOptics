@@ -31,3 +31,22 @@ This splits the vector error at the measured range times the true bearing. The f
 ## First replay
 
 The CLI matched all 80 in-memory outputs on the synthetic A320neo squall example, with 39 ready estimates. Ten overlapping windows were fully within a +25 m north, +10 m up report shift. Their apparent-span height estimates ranged from +9.41 to +9.52 m. At a 5% span allowance **none** resolved the height sign. The first window's modeled noise, clock and angular plus exposure contributions were 5.93, 1.50 and 2.00 m before any distance allowance. The example contains no added report noise, but the estimator kept its assumed 3 m noise. Treat the point estimate and the support for its direction separately.
+
+## Matched recording protocol
+
+Components863 uses 24 earlier 720p image tracks and the twelve simulated report draws per clip from Elevation857. Nine shared interventions must exactly reproduce the earlier six-second bearing-height outputs. Components864 replays the four native Diamond trajectories at two resolutions, with five appearance treatments and two image analyzers. Those 80 optical inputs share the Pose843 report draws across treatments. Repetitions, coatings and analyzers of one pass provide paired comparisons, not additional flights.
+
+The endpoint is report index 73 at 5 Hz, measured near 14.64 s in a 16 s recording. Each 6 s history must start after the intervention at 7 s. Both sets use the same eleven settings. They include unchanged reports, delay, signed height at 10 and 25 m, horizontal depth at 150 and 500 m, and combined errors. All spatial signs reverse on alternate draws. A depth intervention follows the true horizontal viewing direction. The estimate uses the measured azimuth, so any angular mismatch also enters the nominal dose error.
+
+A paired hit requires a correct signed measurement and a verified quiet result with the other component held constant. The delay-only condition is a nuisance control. All opportunities remain in the denominator, including missing links and unknown references. Span verification covers the bearing history and the extra preceding 2.5 s of observations that may influence the width fit. Reference trajectories never enter the measurement. They assess errors only after the result is fixed.
+
+The audit checks every retained bearing and distance against known simulator geometry. A window passes the two optical assumptions only if its worst angular error is at most 0.05° and its worst distance error relative to the measured distance is within the stated fraction. The audit does not test noise, speed or clock assumptions. The measurements remain in the table whether or not the assumptions hold.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m airwatch.span_component_campaign cadence "$r" "$r/Components863" --until $until
+python -m airwatch.span_component_report cadence "$r" "$r/Components863" --publish "$r/Components863Tables"
+python -m airwatch.span_component_campaign native "$r" "$r/Components864" --until $until
+python -m airwatch.span_component_report native "$r" "$r/Components864" --publish "$r/Components864Tables"
+```
