@@ -24,3 +24,22 @@ python -m airwatch.check_historical
 The raw decision is common to all three variants. The initial estimate requires a unique anchor in the current segment. The Linked row requires that anchor and the optical refit. Recent also requires three anchors, including one at most two seconds old. A refit is never substituted on a later packet. `competed` counts first responses with any competing report association in their current comparison segment. `competing` counts the subset with competition on that packet. `restored` counts checked correspondences where the earlier response had unknown attribution. It is evaluated with hidden synthetic labels. It cannot be used as an identity flag on incoming data.
 
 Compare `gained` and `lost` against the original Block891 estimate. The second pair of columns uses the Linked replacement on the ordinary association in Refit896. Counts for the same clips remain paired, including cases in which the provisional comparison became earlier but less accurate.
+
+## Results
+
+[Historical900](metrics/historical_900/summary.csv) reconciled 28,512 first-response comparisons. There were 24 reused synthetic clips and 12 report draws per clip in each cell. The two middle methods use the same Linked refit but differ in how they handle a competing optical match. Counts require the correct synthetic correspondence, a quiet matched control, agreement in direction and at most 5 m vector error within 2 s. Each row has 288 opportunities.
+
+| Measurement errors | Side step | Ordinary Linked | Historical Linked | Recent anchors | Historical median error among signed responses |
+|---|---:|---:|---:|---:|---:|
+| Nominal | 25 m | 182 | 286 | 281 | 1.85 m |
+| Fast | 25 m | 107 | 173 | 173 | 2.55 m |
+| Doubling | 25 m | 115 | 171 | 168 | 4.31 m |
+| Nominal | 50 m | 188 | 287 | 284 | 1.86 m |
+| Fast | 50 m | 167 | 258 | 258 | 2.81 m |
+| Doubling | 50 m | 102 | 155 | 154 | 4.76 m |
+
+For the 25 m lateral intervention, all 226 additional successful measurements had competition somewhere in their comparison segment. The heavy-rain subset increased from 57 to 114 of 144. For the 50 m fast case all 288 had a raw response under either association policy. The historical calculation recovered 90 previously unverified correspondences in the offline audit. The median time since a unique anchor was 0.80 s for its signed responses. This is an improvement in preserving usable evidence during an association conflict. It does not resolve a live identity conflict.
+
+Across eight non-control spatial conditions and three measurement profiles the historical Linked approach gained 937 and lost zero against ordinary Linked, increasing from 1,861 to 2,798 successful measurements in 6,912 opportunities. Of these, 2,763 were provisional, including 938 with competition. The recent-anchor requirement gained 896 and lost 56, for 2,701 successes. We observed no retained wrong track in these runs. These single-report simulations do not exercise a coordinated swap of two genuine tracks.
+
+The added sensitivity has a cost. During error doubling the unchanged, delayed and radial-only controls went from 2, 1 and 6 raw indications to **3, 3 and 10** out of 288 respectively. All three stayed quiet under nominal and fast conditions. The 25 m fast case still missed the accuracy target in 115 of 288 opportunities. Keep the historical comparison separate from any operational alert or identity decision. This is a development result on repeated synthetic tracks.
