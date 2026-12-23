@@ -34,3 +34,13 @@ python -m airwatch.memory_report direction "$r" "$r/Memory871" --publish "$r/Mem
 python -m airwatch.check_memory controls
 python -m airwatch.check_memory direction
 ```
+
+## Local packet comparison
+
+```powershell
+python -m airwatch.memory_stream --events "$r/AxisExample852/events.jsonl" --id S04 --hold-ms 250
+```
+
+The CLI accepts the same local mixed arrival stream as [track replay](TRACK_STREAM.md). Every released report shows the original trajectory diagnostics, eight region policies and the elapsed time since the most recent unique association on that continuous history. A missing age means no retained unique association. A unique match is relative to the available tracks and reports. It cannot confirm identity. The separate support counts cover the current optical mean and, once ready, the 60 earlier packets used for the roughness comparison. Never use the history-only count as independent evidence of identity.
+
+On the 16-second A320neo development pass the CLI reproduced all 80 in-memory reports and matched every nominal, Fast and Peak region in the original combined replay. Of 71 measured reports, 40 were active under Fast and 36 under Peak. None of the five changes altered the active count. The maximum age of the last unique association was 7.95 seconds. The first eligible calibration history contained 20 unique and 40 historical links. With no added report noise the first ratio was 11.53, far above the table. This is one example of maneuver and step effects on the ratio. Seven in-memory passes after image inference took a median 87 ms per clip on this Windows CPU.
