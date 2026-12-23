@@ -34,3 +34,16 @@ python -m airwatch.motion_clock_campaign "$r" "$r/MotionClock867" --until $until
 python -m airwatch.motion_clock_report "$r" "$r/MotionClock867" --publish "$r/MotionClock867Tables"
 python -m unittest airwatch.test_clock_motion
 ```
+
+## Local rolling comparison
+
+```powershell
+$r = "Results/Recognition/weather"
+python -m airwatch.motion_clock_stream --events "$r/AxisExample852/events.jsonl" --id S04 --duration 6
+```
+
+This adapter uses the [fixed-lag arrival queue](CLOCK_AMBIGUITY.md) at nominal 5 Hz. Set a duration of 6 to 90 seconds (default 30). A missing packet beyond the 300 ms limit, failed fit, new target track, epoch change or shifted eye resets support. Each row has the packet time and the later decision time. Ignore simulated flushes in live comparisons. Only estimated envelopes have a sign. Zero means unresolved and an absent sign means no estimate. Adjacent decisions overlap.
+
+For the synthetic A320neo squall replay, all 80 CLI rows matched the in-memory comparator. At 6 seconds there were 39 complete windows. All ten accepted constant-model intervals matched the original solver. Admitting additional motion models yielded 18 accepted envelopes, all spanning the entire ±250 ms domain, and 21 rejected fits. This short pass contains abrupt spatial changes and provides no justified timing sign. At 30 seconds none of the 16 seconds of input could fill a window.
+
+On this Windows CPU, seven in-memory 6-second-window replays took a median 96 ms **per 16-second clip** after image inference. Fifty repeated solves of one analytical turning track per duration took 1.05, 4.43, 8.87 and 12.66 ms at the 95th percentile for 6, 30, 60 and 90 seconds. These are solver-only times with single-threaded numerical libraries. Frame acquisition, waiting for future optical support and recognition are separate costs.
