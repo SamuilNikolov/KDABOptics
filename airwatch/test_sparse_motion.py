@@ -3,7 +3,7 @@ from itertools import product
 import unittest
 
 from .freshness import Fix, Stream
-from .sparse_motion import reader, along, difference, SparseMotion
+from .sparse_motion import reader, along, difference, ReferenceClock
 from .test_freshness import stream,report
 
 
@@ -84,3 +84,40 @@ class SparseTests(unittest.TestCase):
         self.assertTrue(r['motion']['flag'])
         self.assertFalse(r['alert'])
         self.assertEqual(r['status'],'no_coverage')
+
+    def test_references_do_not_leak_or_vote_for_target(self):
+        with self.assertRaises(ValueError):
+            ReferenceClock('A',['A','B','C'])
+        with self.assertRaises(ValueError):
+            ReferenceClock('A',['B','C','C'])
+        clock = ReferenceClock('A',['B','C','D'])
+        reports = fixes(age=.5,speed=50.)
+        for k in 'BCD':
+            for f in reports:
+                clock.add(k,f)
+        self.assertIsNone(clock.correct(reports,along(reports),6.1))
+        self.assertFalse(clock.correct(reports,along(reports),6.3)['flag'])
+        clock.add('B',replace(reports[-1],point=(1.,2.,3.)))
+        self.assertIsNone(clock.correct(reports,along(reports),6.3))
+
+    def test_shared_cache_is_conditional(self):
+        def simulate(age,shift,reference_age):
+            events = []
+            for k in 'ABCD':
+                for f in fixes(shift if k=='A' else 0.,age if k=='A' else reference_age,speed=50.):
+                    e = report(f.t,f.point[0],velocity_enu_mps=list(f.speed))
+                    e['data']['id'] = k
+                    events.append(e)
+            events.sort(key=lambda x:x['arrival_s'])
+            events.append(dict(kind='tick',arrival_s=7.))
+            return list(reader('A',reference_ids=list('BCD')).run(events))[-1]
+        clean = simulate(.5,0.,.5)
+        shifted = simulate(.5,25.,.5)
+        private = simulate(.5,0.,0.)
+        self.assertFalse(clean['shared_cache_hypothesis']['flag'])
+        self.assertTrue(shifted['shared_cache_hypothesis']['flag'])
+        self.assertAlmostEqual(shifted['shared_cache_hypothesis']['estimate_m'],25.,places=4)
+        self.assertTrue(private['shared_cache_hypothesis']['flag'])
+        for r in (clean,shifted,private):
+            self.assertFalse(r['motion']['flag'])
+            self.assertFalse(r['alert'])
