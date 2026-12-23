@@ -1,0 +1,65 @@
+{
+  "comparisons": 12000,
+  "formatter": "081bd5b6c3cc162afdf4fa5d771951015c469da96e1bfbcab311d73c8fbda0b5",
+  "lf_tables": {
+    "circuits.csv": "336d19de4f0158b8fbd732055e4c1d2f6005ce10749e3a8d2b88a531000119d0",
+    "summary.csv": "b325a53a36c81f706944d94b037465dfc783708bb7255f7d7ac27330aee16be0"
+  },
+  "plan": {
+    "channels": {
+      "change4": [
+        4.0,
+        3.0,
+        null
+      ],
+      "change5": [
+        5.0,
+        4.0,
+        null
+      ],
+      "joint3": [
+        3.0,
+        3.0,
+        "peak"
+      ],
+      "joint4": [
+        4.0,
+        3.0,
+        "nominal"
+      ],
+      "joint5": [
+        5.0,
+        4.0,
+        "nominal"
+      ],
+      "joint_soft": [
+        4.0,
+        3.0,
+        "soft"
+      ]
+    },
+    "code": {
+      "dose_grid": "08e2d3466492c052caad707afcad0871503bce5214906a6d90497d755834c43c",
+      "joint_change": "bfcf2711ac10b8ec7c90747deea22b6ad4c41e068123f66f2d91060b5581c9bc",
+      "joint_controls": "6922292dfbc575526ea3f8ad18daa8610a102be1cb4695e6e470abf3ad5aa9b0",
+      "joint_observer": "304b47b99d552dad0359682a262a45006201ef0bec7e164177a3421e6a2ea926",
+      "local_replay": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "startup_controls": "73bd7a99ab68752cb29933401c338706701a7e9965ae734ab6457979a05e5e58",
+      "step_evidence": "541ea47b4799c7a22dd3e4bbd33d1112806ac4c492754d4c424b40bc36d7c939",
+      "stress_noise": "49888522318375ff9fd0a9aa64130863fcd3882c98842f5fe7f2061fe0c94c5a"
+    },
+    "experiment": "joint875",
+    "floor": [
+      6.0,
+      0.975,
+      4.75
+    ],
+    "keep": 8,
+    "prior": "ebc7ca5dadf5d9a6c10347b620f85d23127b43a891c568bd3471f180cd111ba7",
+    "references": "053959c1ab7364dae857cea83f359329a12de5759ee159b447496021095c58cf",
+    "split": "development",
+    "tasks": "f1be83eed03f4954c7c43007e6535fe86b3106ec2ca49875f2b213643bacfc29"
+  },
+  "report": "036438f9dd1ca5accf726673adec9434ec85e2b1b0c8b6dbec3f84ffdbcb1ad0",
+  "results": "24494eaa020a88ec3b61bfb67414ad2c166823cdd04e3087ed4b03fe3d41c0be"
+}

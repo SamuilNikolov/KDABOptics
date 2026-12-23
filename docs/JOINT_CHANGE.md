@@ -85,3 +85,21 @@ python -m airwatch.change_recorded_campaign "$r" "$r/Recorded877" --until $until
 python -m airwatch.change_recorded_report "$r" "$r/Recorded877" --publish "$r/Recorded877Tables"
 python -m airwatch.check_change_recorded
 ```
+
+## Joint875 full-circuit results
+
+All 12,000 comparisons passed the receipt and pairing checks. The dominant development failure was Long6, with slowly varying 6 m errors. **Peak produced 2,586 false episodes and Joint5 produced one** on the same 100 circuits. Active samples fell from 35,537 to two among 371,500 eligible observations. Floor alone also had one episode. Its conservative radius accounts for the suppression in this condition. The separate question is how much sensitivity the jump evidence restores.
+
+| Control | Peak | Floor | Change5 | Change4 | Joint5 | Joint4 | Joint soft | Joint3 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Matched | 2 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
+| Long3 | 41 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Long6 | 2,586 | 1 | 1 | 7 | 1 | 1 | 1 | 12 |
+| Quick6 | 0 | 0 | 5 | 270 | 0 | 0 | 5 | 0 |
+| Timed quick6 | 0 | 0 | 17 | 296 | 0 | 0 | 5 | 0 |
+| Switching noise | 7 | 0 | 27 | 151 | 7 | 25 | 69 | 1 |
+| Combined | 5 | 0 | 12 | 62 | 6 | 14 | 33 | 0 |
+
+Each row covers 20.67 hours of synthetic exposure. The values are episode counts. Requiring additional level evidence reduced the 17 isolated Change5 responses under Timed quick6 to zero for Joint5. In the switching condition Joint5 retained seven episodes, each on a different circuit, and increased active samples from Peak's 20 to 31. The six combined episodes under Joint5 exceeded Peak's five. The worst Joint5 rate was 0.339 starts per simulated hour. These development runs reuse trajectories and noise draws. They do not establish false-alarm rates from real camera observations.
+
+[Comparison by condition](metrics/joint_875/summary.csv) · [Per-circuit results](metrics/joint_875/circuits.csv) · [Checksums](metrics/joint_875/manifest.json)
