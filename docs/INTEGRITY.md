@@ -17,6 +17,31 @@ Use one JSON object per line or loopback datagram. Feed a normalized receiver ex
 
 Times increase per ID in the same seconds as optical exposures. Height is WGS84 ellipsoid metres. Do not pass pressure altitude as geometric height. Optional ground speed and climb are in m/s. Optional `model`, `heading_deg`, `pitch_deg`, and `roll_deg` require separate trusted metadata or simulator truth. Leave unavailable fields out. Ground track is different from aircraft heading. The [FAA ADS-B FAQ](https://www.faa.gov/air_traffic/technology/equipadsb/resources/faq) explains the altitude and velocity fields.
 
+### Delayed and out-of-order measurements
+
+Use `python -m airwatch.arrival --hold-ms 250 --report-hz 5` for a mixed JSONL stream on standard input. This is a separate adapter. The existing direct UDP reader still expects increasing timestamps per ID. Each line in the mixed stream contains a receiver time and either a complete normalized report, an optical frame or a timer tick. Here a report arrives after an optical frame with a later measurement time.
+
+```json
+{"kind":"frame","arrival_s":455.64,"data":{"t":455.62,"observations":[]}}
+{"kind":"report","arrival_s":455.78,"data":{"id":"sim01","t":455.6,"lon":-81.06,"lat":29.18,"h":-17.2}}
+{"kind":"tick","arrival_s":455.87}
+```
+
+- Use one synchronized clock for both timestamps. Keep `arrival_s` in nondecreasing order. The frame and report fields `data.t` may arrive out of order. A tick closes deadlines up to and including its timestamp. Deliver measurements at that instant before the tick. In a live application send regular ticks even during silence.
+- The adapter releases measurements in time order, placing reports ahead of frames at the same timestamp. A measurement must arrive by its own timestamp plus the configured hold. This wait does not enlarge the 65 ms exposure matching tolerance. The ordinary candidate, gap, trust and displacement checks operate on original measurement times. Do not replace the measurement timestamp with the arrival timestamp.
+- Inspect `delivery.decision_s` for the input clock time at release. This includes the wait for a tick or the next input but excludes downstream CPU and display latency. `delivery.simulated_flush` marks time advanced at replay EOF. Live producers must maintain ticks to measure actual waiting time. Each frame includes cumulative counts, with the final totals on standard error.
+- Future and late measurements are excluded. Exact duplicates do not vote again. Conflicting reports for one ID and time produce a position-unavailable record. Conflicting frames are withheld. The queue defaults to 4,096 pending records and 256 distinct report IDs. Overflow is counted. Invalid JSON or malformed input stops the adapter. Restart the process on a clock reset.
+
+Reproduce a local transport experiment from an existing [single-aircraft example](DISPLACEMENT.md). Write to a new file. The report and frame hashes in the example receipt are checked before adding synthetic arrival times.
+
+```powershell
+$example = "Results/Recognition/weather/SingleOffset835"
+python -m airwatch.delivery_replay $example --profile bursty --seed 0 --output example-arrivals.jsonl
+python -m airwatch.arrival --events example-arrivals.jsonl --hold-ms 250 --report-hz 5
+```
+
+The `prompt` profile assumes median report delay of 25 ms. The `bursty` and `slow` profiles assume 115 and 360 ms respectively with occasional additional 250 ms delays. Frame delays have median 18 ms before spikes. These are illustrative scenarios, with no measured network or hardware latency. In one 16 s squall replay of the A320neo, the prompt 250 ms run matched all 474 original frame decisions with the same trusted start interval. With bursty delivery, holding for 65 ms accepted only 9 of 80 reports and yielded no discrepancy alert. Holding for 250 ms accepted 71 reports and produced the first alert 1.26 s after the injected shift. Holding for 500 ms accepted 79 but the first alert arrived after 1.50 s. A longer wait trades responsiveness for coverage. Choose the setting from actual arrival logs and an explicit latency budget.
+
 ### Report frequency
 
 The [paired trajectory and optical experiment](REPORT_STEPS.md) tests abrupt position changes, packet loss and timing ambiguity separately at each rate.
