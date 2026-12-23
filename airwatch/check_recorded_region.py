@@ -14,11 +14,11 @@ WINDOWS = ('windows','clips','eligible','complete','available_covered','fully_co
 LATE = ('late_truth_m','late_lower_m','late_upper_m','late_error_m','late_inflation')
 
 
-def reconcile(data,clips,repeats):
+def reconcile(data,clips,repeats,methods=METHODS):
     parts = partitions(clips)
     sizes = {k:n for part in parts for k,n in part.items()}
     sizes['all'] = len(clips)
-    expected = set(product(sizes,CASES,METHODS))
+    expected = set(product(sizes,CASES,methods))
     index = {}
     for r in data:
         key = scope,c,m = (r['scope'],r['case'],r['method'])

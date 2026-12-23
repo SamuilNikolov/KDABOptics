@@ -5,9 +5,10 @@ the simulation condition, an intervention boundary or a reference trajectory.
 """
 import math
 
+from .displacement import project as plane
 from .prior_scatter import PriorScatter
 from .residual_scale import ResidualScale
-from .transverse_region import Envelope,distance
+from .transverse_region import Envelope,distance,region
 
 POLICIES = ('nominal','roughness','minimum','immediate','staged','guarded','cautious')
 
@@ -58,7 +59,32 @@ class Startup:
             outcomes[key] = dict(inflation=x,measured=x is not None,active=streak>=2,
                                  onset=streak==2,margin_m=None if x is None else
                                  required-self.multiplier*x*observation['scale_m'])
-        return dict(first_s=observation['first_s'],last_s=observation['last_s'],
+        return dict(nominal=observation,first_s=observation['first_s'],last_s=observation['last_s'],
                     samples=observation['samples'],decision_s=observation['decision_s'],
                     stage='ready' if adjusted['minimum'] is not None else
                           'roughness' if a is not None else 'cold',outcomes=outcomes)
+
+
+def project(packet,row,policy):
+    """Expose one decision and interval in the original recorded-region format."""
+    if policy not in POLICIES:
+        raise ValueError('unknown startup policy')
+    if row is None:
+        if packet.point is None:
+            return dict(status='invalid_position')
+        if packet.observation is None:
+            return dict(status='no_bearing')
+        status = 'warming_up' if plane(packet.observation,packet.point) is not None else 'outside_geometry'
+        return dict(status=status)
+    result = row['outcomes'][policy]
+    if not result['measured']:
+        return dict(status='calibrating')
+    obs = row['nominal']
+    scale = result['inflation']
+    adjusted = region(obs['center_m'],obs['velocity_mps'],obs['bound_s'],obs['scale_m']*scale,
+                      obs['radius_m']/obs['scale_m'])
+    return dict(adjusted,status='measured',persistent=result['active'],method=policy,
+                track=packet.observation['track'],epoch=packet.epoch,inflation=scale,
+                multiplier=obs['radius_m']/obs['scale_m'],samples=row['samples'],
+                first_s=row['first_s'],last_s=row['last_s'],exposure_s=row['decision_s'],
+                stage=row['stage'])
