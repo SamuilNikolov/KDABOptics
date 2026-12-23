@@ -56,15 +56,15 @@ def experiment(fleet,key,phase,seed):
                         samples.append((arrival[i],sample))
                 for horizon in (12,24,48):
                     data = [x for a,x in samples if a<=start+horizon]
-                    result = profile(data)
+                    result = profile(data,drift=seed>=64)
                     yield dict(seed=seed,aircraft=key,phase=phase,eye=eye_name,condition=condition,
                                shift=shift,duration=horizon,lag_s=float(lag),result=result)
 
 
-def run(dest):
+def run(dest,drift=False):
     fleet = Fleet()
     with gzip.open(dest,'xt',encoding='utf8',newline='\n') as stream:
-        for seed in range(64):
+        for seed in range(64,128) if drift else range(64):
             for key in sorted(fleet.info):
                 for phase in ('roll','brake') if key!='A320neo' else ('roll','brake','level'):
                     for item in experiment(fleet,key,phase,seed):
@@ -76,4 +76,6 @@ def run(dest):
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('dest',type=Path)
-    run(p.parse_args().dest)
+    p.add_argument('--drift',action='store_true')
+    args = p.parse_args()
+    run(args.dest,args.drift)

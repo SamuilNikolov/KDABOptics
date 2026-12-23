@@ -45,7 +45,7 @@ class Segment:
                 self.samples.clear()
         self.last,self.key = (fix,exposure),key
         self.samples.append(sample)
-        result = profile(self.samples,self.budget)
+        result = profile(self.samples,self.budget,drift=True)
         status = 'collecting' if result is None else 'evaluated'
         return dict(row,status=status,profile=result)
 
