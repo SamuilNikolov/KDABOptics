@@ -1,0 +1,37 @@
+{
+  "lf_tables": {
+    "summary.csv": "b235ac9212e6fe3f2c1d50b5f9022259b730a7efcab905d3251882078c9c09bf"
+  },
+  "plan": {
+    "cases": [
+      "noisy",
+      "delay",
+      "side5",
+      "side10",
+      "side25",
+      "up10",
+      "north25",
+      "east25",
+      "radial150",
+      "drift2"
+    ],
+    "code": {
+      "residual_scale": "54496a7f251aef2789710194df349a60b03fd0003855807bb12556d1da9532d9",
+      "scale_campaign": "3bf02b79e5ef0145165e4908100c8bcf71d792f34d997ff81a3f5d7783fd4228",
+      "scale_trial": "ba26ca598ab1fed3753679422e1bd6aaf7145fc579a75ee9499c33f1516ae2a3"
+    },
+    "experiment": "scale844",
+    "methods": [
+      "nominal",
+      "roughness",
+      "residual",
+      "minimum"
+    ],
+    "references": "70894d8934cc379c77480dd437f90abe7d3830a08b0e8736dc0da7af2ad03797",
+    "source": "e0be6561694ff51bedd6033286f7d628d4024ef57be42a5320edc25e4e9d8b00",
+    "split": "development"
+  },
+  "report": "71781973572a279c1479664778502a07014906bbb611358bb9d3b1935ffc4ac5",
+  "rows": "adf1f5fe54ef936c97a9b855c702885fdd13469acfe61a635211e44523748753",
+  "windows": 128000
+}

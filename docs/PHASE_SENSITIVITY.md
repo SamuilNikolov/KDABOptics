@@ -71,6 +71,27 @@ The original support rule credited 198/3,200 radial changes with transverse agre
 
 The screen withheld all 198 misleading radial confirmations on this grid, at a cost of 11 lateral and 240 eastward confirmations for 25 m changes. Small projected components are deliberately hard to confirm. Even retained support confirms only consistency in the image plane. It cannot verify range, guarantee a 5 m error bound or identify a cause. A fresh evaluation is needed before selecting this rule for new data.
 
+## Calibrating the optical threshold
+
+[Scale844](metrics/scale_844/summary.csv) replayed all 3,200 development blocks for 128,000 comparisons across four threshold settings. All original nominal and roughness decisions reproduced. The residual method estimates scatter between two adjacent averages of report-to-camera residuals, on the time scale of the detector. It uses only data preceding the active window. The minimum method takes the smaller of this estimate and packet roughness. Both have a floor of one, a ceiling of four and a nominal fallback while warming up.
+
+Each 5 Hz cell below covers the same 160 analytical stations. Quiet means no control response before or after onset. Paired counts require that method's own quiet control. Shared counts restrict the lateral comparison to controls quiet under all four methods.
+
+| Noise | Method | Quiet controls | New control responses after onset | Paired 25 m lateral | Shared lateral | Paired 10 m up |
+|---|---|---:|---:|---:|---:|---:|
+| Matched | Nominal | 160 | 0 | 146 | 146 | 116 |
+| Matched | Minimum | 160 | 0 | 145 | 145 | 114 |
+| Double position noise | Nominal | 90 | 44 | 83 | 83 | 75 |
+| Double position noise | Roughness | 159 | 1 | 118 | 56 | 14 |
+| Double position noise | Residual | 143 | 2 | 97 | 54 | 19 |
+| Double position noise | Minimum | 142 | 3 | 110 | 61 | 25 |
+| Short memory | Roughness | 160 | 0 | 15 | 15 | 0 |
+| Short memory | Minimum | 160 | 0 | 144 | 144 | 109 |
+| Timestamp jitter | Roughness | 160 | 0 | 128 | 128 | 33 |
+| Timestamp jitter | Minimum | 160 | 0 | 138 | 138 | 92 |
+
+The minimum method recovers lateral sensitivity when packet errors decorrelate quickly. Under doubled noise it still loses 22 lateral detections relative to nominal on the same 90 quiet controls. Counting only new control responses after onset also hides early alarms. In that condition 18 minimum-method controls responded at some point. Longer uninterrupted controls and changing noise levels are needed before recommending a default.
+
 ## A worked example
 
 The DA42 crosswind replay below is 1,030 m from the camera, banked 23° and viewed from close to the tail. The aircraft travels almost due east. A 25 m northward change produced a persistent optical response in 1.47 s. A 25 m eastward change produced none. Both displaced the reported trajectory by the same amount, and both produced a guarded trajectory peak after 0.67 s. The 150 m radial change also yielded a trajectory peak without a persistent optical response. A 5 m lateral change triggered neither indicator. This one station illustrates why the direction of displacement matters when quoting thresholds.
@@ -88,6 +109,9 @@ python -m airwatch.phase_report "$r/Phase840"
 python -m airwatch.support_report "$r/Phase840"
 python -m airwatch.check_phase
 python -m airwatch.check_support
+python -m airwatch.scale_campaign "$r/Phase840" "$r/Scale844" --until $until
+python -m airwatch.scale_report "$r/Phase840" "$r/Scale844"
+python -m airwatch.check_scale
 ```
 
 Add `--publish <new-directory>` to each report after the 3,200 blocks finish. The checkers verify the committed tables. Preserve a separate prospective split with fresh station and noise draws for decisions frozen after development.
