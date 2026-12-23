@@ -55,3 +55,18 @@ python -m airwatch.joint_sensitivity "$r" "$r/Joint876" --until $until
 python -m airwatch.joint_sensitivity_report "$r" "$r/Joint876" --publish "$r/Joint876Tables"
 python -m airwatch.check_joint_sensitivity
 ```
+
+## Streaming the decisions
+
+```powershell
+python -m airwatch.change_stream --events "$r/AxisExample852/events.jsonl" --id S04 --hold-ms 250
+```
+
+This is a local [arrival-event consumer](DELIVERY.md). Omit `--events` to read standard input. Use a calibrated optical stream and decoded 5 Hz reports. Each released frame carries the receiver decision time. An exposure timestamp, a fitted jump onset and a decision timestamp serve different purposes.
+
+* `peak` contains the mean signed report-minus-camera discrepancy, timing envelope, support interval and original two-vote decision. `slow_radius_m` is the larger absolute error allowance. `active` and `started` compare the eight policies. A second episode can start if a change vote expires before the absolute level becomes strong enough.
+* `changes` contains only the fits actually supporting the current votes, grouped by fitted onset. Read the named methods on each fit. The three-component estimate is a change in **reported** ENU position. The optical estimate is signed right and up in the local tangent plane. It measures the change across the ray. Neither estimate resolves absolute range.
+* `since_unique_s` tracks the last uncontested in-gate observation on the link. `since_continuous_s` also requires uninterrupted measurement support. Null means no qualifying history. The mean and change counts identify how many contributors rely on a retained association.
+* A new episode schedules one follow-up at the first packet at least 2.2 s later, even if the episode clears. `active_now` only describes that packet. Lost support, new camera epochs and end of input explicitly abandon outstanding measurements. Look for `followups` at report level and `unfinished` at frame level.
+
+On the [illustrative S04 replay](EVIDENCE_PASS.md), the command released 474 exposures and 80 packets. All 71 available Peak intervals and their support agreed exactly with the combined stream. Five grouped follow-ups completed. The first change fit used six current matches and three historical associations. Its reported jump was approximately (0.00, 25.00, 10.00) m ENU and its optical jump was (25.46, 10.64) m right and up. The axes differ. This is one synthetic shift without added position noise. A three-run median of 171 ms per 16 seconds of precomputed events on the Windows CPU excludes rendering, recognition, parsing, output and transport delay.
