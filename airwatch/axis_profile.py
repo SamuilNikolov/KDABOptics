@@ -35,7 +35,7 @@ def edges(intercept,slope,sd,low,high,best,gradient,information,budget):
     return -upper(-1.),upper(1.)
 
 
-def intervals(design,motion,y,*,bound=.25,multiplier=3.):
+def intervals(design,motion,y,*,bound=.25,multiplier=3.,nuisance=None):
     """Solve a whitened translation and time model, profiling all other coordinates.
 
     The support of an individual component can remain bounded even when the
@@ -47,8 +47,20 @@ def intervals(design,motion,y,*,bound=.25,multiplier=3.):
             or not all(np.isfinite(x).all() for x in (a,m,z))
             or not 0<=bound<=1 or not 0<multiplier<math.inf):
         raise ValueError('invalid axis fit')
+    removed = 0
+    ref = 0.
+    if nuisance is not None:
+        x = np.asarray(nuisance,float)
+        if (x.ndim!=2 or x.shape[0]!=len(z) or not 1<=x.shape[1]<len(z)-4
+                or not np.isfinite(x).all()):
+            raise ValueError('invalid nuisance design')
+        q,d,_ = np.linalg.svd(x,full_matrices=False)
+        removed = int(np.sum(d>d[0]*1.e-8))
+        q = q[:,:removed]
+        ref = float(np.linalg.norm(a,ord=2))
+        a,m,z = [v-q@(q.T@v) for v in (a,m,z)]
     u,s,vt = np.linalg.svd(a,full_matrices=False)
-    rank = int(np.sum(s>s[0]*1.e-8))
+    rank = int(np.sum(s>max(ref,s[0])*1.e-8))
     q = u[:,:rank]
     mapping = (vt[:rank].T/s[:rank])@q.T
     null = np.linalg.norm(vt[rank:],axis=0)
@@ -59,8 +71,8 @@ def intervals(design,motion,y,*,bound=.25,multiplier=3.):
     best = float(np.clip(cross/info,-bound,bound)) if info>1.e-12 else 0.
     error = residual-remaining*best
     cost = float(error@error)
-    scale = max(1.,cost/(len(z)-rank-1))
-    result = dict(rank=rank,scatter=scale,best_s=best,loss=cost,axes={})
+    scale = max(1.,cost/(len(z)-removed-rank-1))
+    result = dict(rank=rank,nuisance_rank=removed,scatter=scale,best_s=best,loss=cost,axes={})
     if scale>4.:
         return dict(result,status='inconsistent')
     budget = multiplier**2*scale
@@ -90,13 +102,18 @@ def intervals(design,motion,y,*,bound=.25,multiplier=3.):
     return result
 
 
-def profile(times,rays,rates,points,*,sigma=3.,rho=.9,random_deg=.02,fixed_deg=.015,
-            bound=.25,multiplier=3.):
+MODELS = ('constant','horizontal','linear','lateral')
+
+
+def compare(times,rays,rates,points,*,sigma=3.,rho=.9,random_deg=.02,fixed_deg=.015,
+            bound=.25,multiplier=3.,models=MODELS):
     """Build the same observation model as Clock845 without its full-vector gate.
 
     Coordinate intervals are model sensitivity diagnostics. They are not
     independent or simultaneously calibrated, even with matching covariance.
     """
+    if not models or len(set(models))!=len(models) or set(models)-set(MODELS):
+        raise ValueError('invalid displacement models')
     t,r,v,p = (np.asarray(x,float) for x in (times,rays,rates,points))
     if (t.ndim!=1 or any(x.shape!=(len(t),3) for x in (r,v,p))
             or not all(np.isfinite(x).all() for x in (t,r,v,p))
@@ -107,12 +124,12 @@ def profile(times,rays,rates,points,*,sigma=3.,rho=.9,random_deg=.02,fixed_deg=.
             or not 0<=bound<=1 or not 0<multiplier<math.inf):
         raise ValueError('invalid axis model')
     if len(t)<12 or t[-1]-t[0]<3.:
-        return dict(status='warmup',axes={})
+        return {k:dict(status='warmup',axes={}) for k in models}
     right = np.cross(r,[0.,0.,1.])
     norm = np.linalg.norm(right,axis=1)
     depth = np.sum(r*p,axis=1)
     if np.any(norm<1.e-6) or np.any(depth<=0):
-        return dict(status='outside_geometry',axes={})
+        return {k:dict(status='outside_geometry',axes={}) for k in models}
     right /= norm[:,None]
     basis = np.stack((right,np.cross(right,r)),axis=1)
     a = basis.reshape(-1,3)
@@ -126,5 +143,16 @@ def profile(times,rays,rates,points,*,sigma=3.,rho=.9,random_deg=.02,fixed_deg=.
     covariance[::2,::2] += bias
     covariance[1::2,1::2] += bias
     covariance.flat[::len(a)+1] += np.repeat((depth*math.radians(random_deg))**2,2)
-    system = np.linalg.solve(np.linalg.cholesky(covariance),np.column_stack((a,motion,y)))
-    return intervals(system[:,:3],system[:,3],system[:,4],bound=bound,multiplier=multiplier)
+    # Estimate translation at the temporal midpoint. Profile out a possible
+    # drift in EN, ENU, or across the changing azimuth of the visual track.
+    relative = repeated-(t[0]+t[-1])/2
+    lateral = np.where(np.arange(len(a))%2==0,relative,0.)
+    system = np.linalg.solve(np.linalg.cholesky(covariance),
+                             np.column_stack((a,motion,y,a*relative[:,None],lateral)))
+    extra = dict(constant=None,horizontal=system[:,5:7],linear=system[:,5:8],lateral=system[:,8:])
+    return {k:intervals(system[:,:3],system[:,3],system[:,4],bound=bound,
+                        multiplier=multiplier,nuisance=extra[k]) for k in models}
+
+
+def profile(times,rays,rates,points,**kwargs):
+    return compare(times,rays,rates,points,models=('constant',),**kwargs)['constant']

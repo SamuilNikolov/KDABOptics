@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from .axis_profile import edges,intervals,profile
+from .axis_profile import compare,edges,intervals,profile
 from .clock_profile import profile as baseline
 
 
@@ -64,3 +64,23 @@ class AxisProfileTests(unittest.TestCase):
         self.assertEqual(r['axes']['up']['sign'],1)
         z[0] += 100.
         self.assertEqual(intervals(a,np.zeros(len(z)),z)['status'],'inconsistent')
+
+    def test_profiled_drift_and_null_design(self):
+        t = np.arange(151)/5.-15.
+        base = np.column_stack([50.*t,2000.+.3*t*t,200.+t])
+        rays = base/np.linalg.norm(base,axis=1)[:,None]
+        rates = np.gradient(rays,t,axis=0)
+        points = base+[0.,0.,10.]+t[:,None]*[2.,-.9,0.]
+        models = compare(t,rays,rates,points,sigma=1.,bound=0.)
+        for name in ('horizontal','linear'):
+            x = models[name]
+            self.assertAlmostEqual(x['axes']['up']['estimate_m'],10.)
+            self.assertAlmostEqual(x['loss'],0.)
+            self.assertLess(x['loss'],models['constant']['loss'])
+        a = np.tile(np.eye(3),(10,1))
+        r = intervals(a,np.zeros(len(a)),a[:,0],nuisance=a)
+        self.assertEqual(r['rank'],0)
+        self.assertEqual(r['nuisance_rank'],3)
+        self.assertTrue(all(v['status']=='unbounded' for v in r['axes'].values()))
+        with self.assertRaises(ValueError):
+            compare(t,rays,rates,points,models=['unknown'])
