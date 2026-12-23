@@ -1,0 +1,24 @@
+{
+  "code": {
+    "close_pairs": "fb993d717ed0eaa04a450731550f6ce724839c8d86e370525171daddaca120ee",
+    "evidence": "5a0ceac376d14fef47dd9677f0069a387771097bd8c751f4d2ab08057b876d28",
+    "integrity": "42cbc5b124f075879da68de59e0fd6c9d86f5fd0b84e33f49fdc75ccdee05b01"
+  },
+  "lf_tables": {
+    "pairs.csv": "5df4825cd346a9bdcfc6805b7c6e255cdccf14c8d5684c5e08d6147304fd1d19"
+  },
+  "seeds": [
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111
+  ]
+}

@@ -257,16 +257,21 @@ class Integrity:
         return checks,scene
 
 
-def stream(frames,feed):
+def stream(frames,feed,cohort=None):
     """One independent comparison per camera epoch."""
+    from .evidence import Cohort
     for _,group in groupby(frames,key=lambda f:f.get('epoch')):
         history = Integrity()
+        evidence = Cohort(cohort) if cohort else None
         for frame,enriched in motion(group):
             t = frame['t']
             reports = feed.snapshot(t)
             checks,scene = history.frame(t,enriched,reports)
             matched = {r['report_id'] for r in checks}
-            yield dict(frame,integrity=checks,scene_check=scene,unmatched=sorted(set(reports)-matched))
+            result = dict(frame,integrity=checks,scene_check=scene,unmatched=sorted(set(reports)-matched))
+            if evidence:
+                result['cohort_check'] = evidence.step(t,enriched,reports,checks)
+            yield result
 
 
 def listen(source,feed,port):
@@ -298,6 +303,7 @@ def listen(source,feed,port):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--frames',type=Path,help='JSONL from airwatch.run, default stdin')
+    parser.add_argument('--cohort',nargs='+',help='fixed complete list of synchronized report IDs')
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--reports',type=Path)
     source.add_argument('--report-port',type=int)
@@ -314,7 +320,7 @@ def main():
         frames = (json.loads(line) for line in f if line.strip())
         if args.report_port:
             frames = listen(frames,feed,args.report_port)
-        for row in stream(frames,feed):
+        for row in stream(frames,feed,args.cohort):
             print(json.dumps(row,allow_nan=False,separators=(',',':')),flush=True)
 
 
