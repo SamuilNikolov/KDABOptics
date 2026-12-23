@@ -46,3 +46,36 @@ python -m airwatch.clock_campaign "$r/Clock845" --repeats 8 --until $until
 python -m airwatch.clock_report "$r/Clock845"
 python -m airwatch.clock_report "$r/Clock845" --publish "$r/Clock845Tables"
 ```
+
+## Using the timing check with local events
+
+The [arrival queue](DELIVERY.md) accepts normalized reports, optical frames and ticks in arrival order. The following example uses the [16-second A320neo squall recording](DISPLACEMENT.md), with a 25 m north and 10 m up change in the simulated report from 4 to 12 s. Keep the same local research environment and use a new events filename.
+
+```powershell
+python -m airwatch.delivery_replay "$r/SingleOffset835" --profile prompt --seed 0 --output "$r/prompt-clock.jsonl"
+python -m airwatch.clock_stream --events "$r/prompt-clock.jsonl" --id S04 --report-hz 5 --hold-ms 250 --duration 6 --sigma 3 --bound 0.25
+```
+
+Omit `--events` to read JSONL on standard input. The command writes one result per released target packet to standard output and arrival counts to standard error. A late packet dropped by the queue never enters the estimator. `--hold-ms` controls the wait for a late measurement, while `--bound` is the possible mismatch between the report and exposure **timestamps** in seconds. Increasing the wait cannot repair a wrong timestamp.
+
+A newly locked target needs consecutive successful two-second camera fits, one per packet. An invalid position, an interrupted link, a moving camera origin, an epoch or track change, or more than 1.5 nominal packet periods between reports restarts accumulation. The sample span must match the requested duration within half a packet period and include at least 12 reports spanning three seconds. Each output includes the report time and decision time. At EOF pending incomplete windows never gain new optical measurements. Check `simulated_flush` for results released by simulated clock advancement.
+
+* `partial` allows a position test and timing interval. A `conditional` result additionally supplies an estimated constant ENU vector and two uncertainty diagnostics.
+* `inconsistent` means that a single translation and clock shift fit poorly. It does not imply agreement. Other non-measurement states, including warmup, are also abstentions.
+* `position_response` is the spatial comparison after allowing for timing. `excludes_zero` tests time after allowing for position. Neither field attributes a failure to a particular device or proves interference.
+
+On the local prompt replay, the CLI reproduced the in-memory results for all 80 target packets. Ten windows responded to the spatial discrepancy. Their first result was available at 11.30 s, **7.30 s after onset**, and its timing interval spanned the entire ±250 ms domain. No full vector was released. Another 29 windows had excessive scatter, including windows across transitions. The remainder lacked a complete fit. With the bursty delivery scenario, 250 ms holdback gave no decisions and 800 ms restored the ten responses. The slow scenario still gave none at 800 ms. These figures describe one demonstration with exact baseline reports. Use the [shorter step check](REPORT_STEPS.md) for abrupt onset. The longer fit examines whether a sustained difference can be explained by clock misalignment.
+
+## Fixed endpoint on recorded imagery
+
+The recorded development study uses the same 24 frozen synthetic optical tracks and 12 correlated 3 m report noise draws as the 5 Hz cadence benchmark. Report changes begin at 7 s. Cases include an unchanged control, a 200 ms delay, 25 m east, 25 m north, 10 m up, 200 ms delay plus 25 m north, 10 and 25 m lateral changes, 150 m radial and 2 m/s lateral drift. Signs of spatial changes alternate across draws. The report is always behind the exposure in the two delayed cases. Correspondence can be lost after a change.
+
+The fixed evaluation packet is zero-based index 73, about 14.64 s into the recording. This leaves time for one second of additional optical support. Compare four- and six-second windows with timing fixed and with ±250 ms allowed. This experiment uses exposure time without additional transport delay. The decision timestamp is relative to clip start. The scorer never replaces the chosen packet with a later success. It checks the reference identity of every optical observation in every contributing fit after inference.
+
+The resulting 11,520 comparisons are grouped by aircraft, phase and simulated weather. `unavailable` includes warmup and contested links. `wrong` and `unknown` count failed attribution. `rejected` covers verified windows without an acceptable fit. These categories and `valid` partition all opportunities. `raw` includes unsupported responses, `confirmed` requires verified support, and `paired` also requires an available, verified and quiet control. Vector error compares against the constant spatial component only, excluding elapsed motion in a delayed report. No constant vector accuracy is reported for lateral, radial or ramp cases that follow the changing sightline.
+
+```powershell
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m airwatch.recorded_clock_campaign "$r/Cadence836" "$r/RecordedClock846" --repeats 12 --until $until
+python -m airwatch.recorded_clock_report "$r/Cadence836" "$r/RecordedClock846" --publish "$r/RecordedClock846Tables"
+```
