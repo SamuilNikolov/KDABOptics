@@ -53,3 +53,29 @@ python -m unittest airwatch.test_paired_bearings airwatch.test_paired_stream
 ```
 
 The program accepts `--events path.jsonl` as an alternative to stdin. It does not perform identity association, estimate clock alignment or choose its assumptions from the reported position. The spatial estimates are independent of the optional report. The reported coordinates enter only at the final subtraction.
+
+## Layout experiments
+
+Parallax881 uses the 320 existing analytical development locations, with a single known target, one simulated bearing at each end and unobstructed simultaneous visibility. Parallax882 is a **mixed simulation**. Camera A uses saved synthetic optical tracks at frames 150, 300 and 420 of the 24 development clips. The only signal from B is an analytical direction toward the target. Its visibility and identity are assumed. Twelve measurement draws at each of the 72 exposures vary secondary pointing, survey and report noise and the sign of the shift. No real second-camera performance is measured.
+
+Each hypothetical baseline is 0.5, 10, 25, 50, 100 or 200 m, horizontal and parallel or perpendicular to the modeled 07L centerline. Each camera has an independent 0.1 m survey error in a random direction. Each analytical bearing has 0.012° pointing error in a random tangent direction. The mixed A observation retains its actual measured error. The same noise is shared across layouts and profiles at a station. Simulate 3 m per-axis Gaussian report noise with a 9 m comparison allowance. Some draws exceed that radius.
+
+| Profile | Angular allowance per camera | Change |
+|---|---:|---|
+| Tight, standard, wide | 0.02°, 0.05°, 0.10° | Synchronized |
+| Reference2 | 0.05° | Allow an extra 2 m per camera for differences in the tracked point |
+| Guard20, Ignore20 | 0.05° | B observes 20 ms later. Allow 2 m of movement or ignore it |
+| Yaw shared, yaw split | 0.05° | Unmodeled ±0.10° lateral pointing shift at both stations in the same or opposite directions |
+| Pitch bias | 0.05° | Unmodeled ±0.10° vertical shift at both stations |
+
+The optical rule accepts exactly one A candidate with nonempty bounds against B. Ambiguous pairs abstain. A comparator chooses the widest A observation before testing consistency. In the analytical study these have identical support. Neither rule uses a report. The mixed study matters because a preliminary inspection found 27 of the 72 A exposures had multiple candidates. A large silhouette alone can belong to a neighboring track. The reference identity enters the audit after pairing and report comparison.
+
+For each unchanged report add separate ±25, 50 and 150 m changes along the **true** A sightline, ±10 or 25 m vertical changes, ±25 m north and ±25 m east. Test only the relevant component of each change. Forward differences are projected onto A's measured sightline. The sign alternates by seed. All comparisons reuse the same camera evidence, even on the largest shift. This design isolates spatial sensitivity at a single exposure. It does not measure continuous tracking or time to alert.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m airwatch.parallax_campaign analytical "$r/Cadence836" "$r/Parallax881" --until $until
+python -m airwatch.parallax_campaign mixed "$r/Cadence836" "$r/Parallax882" --until $until
+python -m unittest airwatch.test_parallax_trial
+```
