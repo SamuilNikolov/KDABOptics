@@ -1,0 +1,554 @@
+{
+  "code": "58a67e7c057ac33658abc8899091324dad38500dd87efebd60b824bfe41370a0",
+  "plan": "4a3b1c24a2cfa6480a0861a80b231328da0d8b1b207ee9f87aeef7779b46c407",
+  "portable": "23cfa0a104b6c5b16e784c719164ebe45a47bba5cfa5162c763de415423328c0",
+  "records": {
+    "A1080": "4a78b8dea19abd9a5a21d0744a81556a5af82ae79edfdf182ee5207aec850c09",
+    "A720": "a9712bd29c4d809f48736cf90a9ba61c6c53a64a76707d22d5d9410eb9a1083e",
+    "B1080": "eeca3fa94b405b4c637c40c216320603153f7e39f639f41fa2ec8b72718b234e",
+    "B720": "a3534477311671a684267f0577f3e4eefed7d21d3967d0b882fec2f81208f126"
+  },
+  "results": {
+    "A1080": {
+      "case": "DA42_departure_blue_1920",
+      "changes": [
+        {
+          "cpu": "correct",
+          "frame": 49,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 50,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 51,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 166,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 170,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 171,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 172,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 173,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 176,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 177,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 178,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 179,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 180,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "abstain",
+          "frame": 194,
+          "opencv": "correct",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "abstain",
+          "frame": 196,
+          "opencv": "correct",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 204,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 206,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 210,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 211,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 212,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 213,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 214,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 215,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 216,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 405,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 410,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 411,
+          "opencv": "abstain",
+          "reference": "DA42",
+          "role": "target"
+        }
+      ],
+      "delta": {
+        "changed_frames": 27,
+        "extra_ids": 0,
+        "label_swaps": 0,
+        "max_ray_delta_deg": 0.002029303414950732,
+        "missing_ids": 0,
+        "new_abstentions": 25,
+        "new_labels": 2,
+        "shared_ids": 1024
+      },
+      "groups": {
+        "secondary": {
+          "cpu": {
+            "abstained": 11,
+            "correct": 476,
+            "found": 487,
+            "found_deg50": 0.014393,
+            "found_deg95": 0.023134,
+            "missed": 108,
+            "paired": 487,
+            "paired_deg50": 0.014393,
+            "paired_deg95": 0.023134,
+            "projected": 595,
+            "wrong": 0
+          },
+          "opencv": {
+            "abstained": 11,
+            "correct": 476,
+            "found": 487,
+            "found_deg50": 0.014401,
+            "found_deg95": 0.023134,
+            "missed": 108,
+            "paired": 487,
+            "paired_deg50": 0.014401,
+            "paired_deg95": 0.023134,
+            "projected": 595,
+            "wrong": 0
+          }
+        },
+        "target": {
+          "cpu": {
+            "abstained": 231,
+            "correct": 289,
+            "found": 520,
+            "found_deg50": 0.014733,
+            "found_deg95": 0.031523,
+            "missed": 20,
+            "paired": 520,
+            "paired_deg50": 0.014733,
+            "paired_deg95": 0.031523,
+            "projected": 540,
+            "wrong": 0
+          },
+          "opencv": {
+            "abstained": 254,
+            "correct": 266,
+            "found": 520,
+            "found_deg50": 0.014711,
+            "found_deg95": 0.031523,
+            "missed": 20,
+            "paired": 520,
+            "paired_deg50": 0.014711,
+            "paired_deg95": 0.031523,
+            "projected": 540,
+            "wrong": 0
+          }
+        }
+      },
+      "other_calls": {
+        "cpu": {
+          "duplicate_calls": 0,
+          "edge_calls": 0,
+          "unexplained_calls": 0
+        },
+        "opencv": {
+          "duplicate_calls": 0,
+          "edge_calls": 0,
+          "unexplained_calls": 0
+        }
+      }
+    },
+    "A720": {
+      "case": "DA42_departure_blue_1280",
+      "changes": [],
+      "delta": {
+        "changed_frames": 0,
+        "extra_ids": 0,
+        "label_swaps": 0,
+        "max_ray_delta_deg": 0.0011232013117270375,
+        "missing_ids": 0,
+        "new_abstentions": 0,
+        "new_labels": 0,
+        "shared_ids": 981
+      },
+      "groups": {
+        "secondary": {
+          "cpu": {
+            "abstained": 7,
+            "correct": 463,
+            "found": 470,
+            "found_deg50": 0.011697,
+            "found_deg95": 0.021614,
+            "missed": 125,
+            "paired": 470,
+            "paired_deg50": 0.011697,
+            "paired_deg95": 0.021614,
+            "projected": 595,
+            "wrong": 0
+          },
+          "opencv": {
+            "abstained": 7,
+            "correct": 463,
+            "found": 470,
+            "found_deg50": 0.011697,
+            "found_deg95": 0.021614,
+            "missed": 125,
+            "paired": 470,
+            "paired_deg50": 0.011697,
+            "paired_deg95": 0.021614,
+            "projected": 595,
+            "wrong": 0
+          }
+        },
+        "target": {
+          "cpu": {
+            "abstained": 430,
+            "correct": 79,
+            "found": 509,
+            "found_deg50": 0.016629,
+            "found_deg95": 0.034589,
+            "missed": 31,
+            "paired": 509,
+            "paired_deg50": 0.016629,
+            "paired_deg95": 0.034589,
+            "projected": 540,
+            "wrong": 0
+          },
+          "opencv": {
+            "abstained": 430,
+            "correct": 79,
+            "found": 509,
+            "found_deg50": 0.016673,
+            "found_deg95": 0.034589,
+            "missed": 31,
+            "paired": 509,
+            "paired_deg50": 0.016673,
+            "paired_deg95": 0.034589,
+            "projected": 540,
+            "wrong": 0
+          }
+        }
+      },
+      "other_calls": {
+        "cpu": {
+          "duplicate_calls": 0,
+          "edge_calls": 0,
+          "unexplained_calls": 0
+        },
+        "opencv": {
+          "duplicate_calls": 0,
+          "edge_calls": 0,
+          "unexplained_calls": 0
+        }
+      }
+    },
+    "B1080": {
+      "case": "DA62_landing_stock_1920",
+      "changes": [],
+      "delta": {
+        "changed_frames": 0,
+        "extra_ids": 0,
+        "label_swaps": 0,
+        "max_ray_delta_deg": 0.00019619582380578395,
+        "missing_ids": 0,
+        "new_abstentions": 0,
+        "new_labels": 0,
+        "shared_ids": 590
+      },
+      "groups": {
+        "secondary": {
+          "cpu": {
+            "abstained": 3,
+            "correct": 0,
+            "found": 3,
+            "found_deg50": 0.019804,
+            "found_deg95": 0.025653,
+            "missed": 63,
+            "paired": 3,
+            "paired_deg50": 0.019804,
+            "paired_deg95": 0.025653,
+            "projected": 66,
+            "wrong": 0
+          },
+          "opencv": {
+            "abstained": 3,
+            "correct": 0,
+            "found": 3,
+            "found_deg50": 0.019804,
+            "found_deg95": 0.025652,
+            "missed": 63,
+            "paired": 3,
+            "paired_deg50": 0.019804,
+            "paired_deg95": 0.025652,
+            "projected": 66,
+            "wrong": 0
+          }
+        },
+        "target": {
+          "cpu": {
+            "abstained": 5,
+            "correct": 527,
+            "found": 532,
+            "found_deg50": 0.012014,
+            "found_deg95": 0.029671,
+            "missed": 8,
+            "paired": 532,
+            "paired_deg50": 0.012014,
+            "paired_deg95": 0.029671,
+            "projected": 540,
+            "wrong": 0
+          },
+          "opencv": {
+            "abstained": 5,
+            "correct": 527,
+            "found": 532,
+            "found_deg50": 0.012015,
+            "found_deg95": 0.029666,
+            "missed": 8,
+            "paired": 532,
+            "paired_deg50": 0.012015,
+            "paired_deg95": 0.029666,
+            "projected": 540,
+            "wrong": 0
+          }
+        }
+      },
+      "other_calls": {
+        "cpu": {
+          "duplicate_calls": 0,
+          "edge_calls": 0,
+          "unexplained_calls": 0
+        },
+        "opencv": {
+          "duplicate_calls": 0,
+          "edge_calls": 0,
+          "unexplained_calls": 0
+        }
+      }
+    },
+    "B720": {
+      "case": "DA62_landing_stock_1280",
+      "changes": [
+        {
+          "cpu": "correct",
+          "frame": 183,
+          "opencv": "abstain",
+          "reference": "DA62",
+          "role": "target"
+        },
+        {
+          "cpu": "correct",
+          "frame": 187,
+          "opencv": "abstain",
+          "reference": "DA62",
+          "role": "target"
+        }
+      ],
+      "delta": {
+        "changed_frames": 2,
+        "extra_ids": 0,
+        "label_swaps": 0,
+        "max_ray_delta_deg": 5.397675228228713e-05,
+        "missing_ids": 0,
+        "new_abstentions": 2,
+        "new_labels": 0,
+        "shared_ids": 539
+      },
+      "groups": {
+        "secondary": {
+          "cpu": {
+            "abstained": 0,
+            "correct": 0,
+            "found": 0,
+            "found_deg50": null,
+            "found_deg95": null,
+            "missed": 66,
+            "paired": 0,
+            "paired_deg50": null,
+            "paired_deg95": null,
+            "projected": 66,
+            "wrong": 0
+          },
+          "opencv": {
+            "abstained": 0,
+            "correct": 0,
+            "found": 0,
+            "found_deg50": null,
+            "found_deg95": null,
+            "missed": 66,
+            "paired": 0,
+            "paired_deg50": null,
+            "paired_deg95": null,
+            "projected": 66,
+            "wrong": 0
+          }
+        },
+        "target": {
+          "cpu": {
+            "abstained": 26,
+            "correct": 506,
+            "found": 532,
+            "found_deg50": 0.010168,
+            "found_deg95": 0.019625,
+            "missed": 8,
+            "paired": 532,
+            "paired_deg50": 0.010168,
+            "paired_deg95": 0.019625,
+            "projected": 540,
+            "wrong": 0
+          },
+          "opencv": {
+            "abstained": 28,
+            "correct": 504,
+            "found": 532,
+            "found_deg50": 0.010168,
+            "found_deg95": 0.019628,
+            "missed": 8,
+            "paired": 532,
+            "paired_deg50": 0.010168,
+            "paired_deg95": 0.019628,
+            "projected": 540,
+            "wrong": 0
+          }
+        }
+      },
+      "other_calls": {
+        "cpu": {
+          "duplicate_calls": 0,
+          "edge_calls": 0,
+          "unexplained_calls": 0
+        },
+        "opencv": {
+          "duplicate_calls": 0,
+          "edge_calls": 0,
+          "unexplained_calls": 0
+        }
+      }
+    }
+  }
+}
