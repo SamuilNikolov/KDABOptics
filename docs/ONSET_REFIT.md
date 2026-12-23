@@ -87,3 +87,18 @@ Each count uses 340 scheduled opportunities. A missed alert cannot be rescued by
 **Altitude and timing.** With a 25 m vertical change and simultaneous 200 ms delay, Linked recovered the signed optical up component within 5 m by two seconds in 320/340 trials but the full transverse vector in only 177. The separate ENU discontinuity recovered the reported vertical step in 331/340 but all three components in just 33. An error in the sample time can dominate the horizontal difference during rapid motion. No result here provides absolute altitude from one camera.
 
 **The pooled allowance fails under a noise transition.** The scale multiplier learned on 40,628 calibration responses was 3.1515 for Linked. Its timing segment plus radius covered 38,338/40,040 measured transfer targets (95.75%). By profile that ranged from 4,537/5,642 (80.41%) when the error doubled at the change to 4,017/4,024 (99.83%) under fast 3 m noise. This large conditional failure rules out treating the pooled radius as a general 95% region. For the 25 m lateral switch arm without added delay, even the report-only fit incorrectly excluded zero vertical change in 15/257 measured trials. Investigate heteroscedastic bounds before attaching confidence labels.
+
+## Synthetic image results
+
+[Refit896](metrics/refit_896/summary.csv) has 57,600 comparisons including the limited-support drift arm. On the seven abrupt interventions, 10,080 clip and noise pairs per method gave 4,276 raw responses. Of 3,622 checked first responses, 3,520 had the required uninterrupted history for a refit. The remainder count against the replacement estimate. Original prompt accuracy was 2,521/10,080. Linked improved that to 2,853 with 537 gains and 205 losses, Optical to 2,855 and Means fell to 2,315.
+
+| Case | Alerts | Verified refits | Original accurate | Linked accurate | Linked median error |
+|---|---:|---:|---:|---:|---:|
+| Nominal 25 m lateral | 200 | 185 | 181 | 182 | 1.89 m |
+| Fast 3 m noise, 25 m lateral | 114 | 112 | 76 | 107 | 2.65 m |
+| Fast 3 m noise, 50 m lateral | 288 | 186 | 99 | 167 | 2.81 m |
+| Fast 3 m noise, 25 m north and 200 ms delay | 73 | 72 | 39 | 65 | 2.94 m |
+
+Each row has 288 scheduled opportunities. The 50 m result illustrates the difference between conditional precision (167/186) and end-to-end performance (167/288). Ninety alerts lacked verified attribution, and 12 more lacked uninterrupted history. The fit changes no alert times or identities. Under fast noise, the 10 m vertical arm still had no alert. For the 25 m lateral switch, Linked recovered 115 accurate results compared with 91 originally. Even when point estimates improved, the pooled scale transferred poorly. See the [conditional coverage analysis](CONDITIONAL_COVERAGE.md).
+
+For the B739 feed A in the [paired film](BLOCK_CONTRAST.md), the original first-response error was 1.82 m, which Linked reduced to 0.61 m at the same exposure. Feed B still missed. The movie retains its original measured values.
