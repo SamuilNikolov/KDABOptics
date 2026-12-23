@@ -42,3 +42,14 @@ python -m airwatch.radial_film "$r" "$r/NewRadialFilm"
 ```
 
 The encoder checks the displayed track against simulator identity after association, matches each exposure to the cached optical timeline and decodes all 480 output frames. It requires the local original NativePair811 and Cadence836 files and FFmpeg.
+
+## 26-second update with the prospective comparison
+
+The short film combines 8 seconds of each example at its original speed and 10 seconds of [analytical results](PASS_RESULTS.md). The two excerpts show the Fast position rule. The final chart compares Peak and Joint5 on separate simulated bearings with uninterrupted association. Its results include misses and use exposure time. Keep the video receiver clocks distinct from that time base.
+
+```powershell
+$r = "Results/Recognition/weather"
+python -m airwatch.pass_film "$r" "$r/NewUpdate"
+```
+
+The builder verifies the two local movies against their receipts and audits Pass878 before reading the measurement counts. It checks all 780 output frames and saves a review sheet, chart and input and output digests next to the MP4.
