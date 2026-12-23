@@ -2,6 +2,8 @@
 
 **A change across the camera view is measurable. A large error along the viewing direction can remain invisible.** These experiments use synthetic observations with deliberately altered reports. There are no real aircraft measurements in the results.
 
+For the rooftop baseline, start with the [1 Hz comparison and freshness benchmark](FRESHNESS_RESULTS.md). It separates time in transit from uncertainty in the original position time and measures the cost of each.
+
 ## Reproduce two comparisons
 
 Use the [Airwatch environment](RECOGNITION.md) from the repository root. These examples contain optical observations and decoded reports. They need no renderer, live feed, model weights or private recordings.
