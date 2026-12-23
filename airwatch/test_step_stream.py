@@ -37,6 +37,7 @@ class StepStreamTests(unittest.TestCase):
             out,peaks = replay(frames,feed)
             (f,e), = peaks
             self.assertTrue(e['guarded'] and e['adjusted'] and e['transverse_support'])
+            self.assertTrue(e['screened_transverse']['supported'])
             self.assertAlmostEqual(e['first_after_s'],match['onset_s'])
             self.assertAlmostEqual(e['last_before_s'],match['last_before_s'])
             self.assertAlmostEqual(e['raw_score'],match['score'],places=6)
@@ -49,6 +50,7 @@ class StepStreamTests(unittest.TestCase):
         (_,e), = peaks
         self.assertTrue(e['guarded'])
         self.assertFalse(e['transverse_support'])
+        self.assertFalse(e['screened_transverse']['supported'])
         self.assertAlmostEqual(e['optical']['report_along_ray_m'],150.,places=5)
         self.assertFalse(any(r['bearing']['time_guarded'] for f in out for r in f['reports'] if 'bearing' in r))
 

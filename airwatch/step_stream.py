@@ -10,6 +10,7 @@ from .displacement import Offset
 from .gap_evidence import Packet,GapScan,limits
 from .integrity import Feed,Integrity
 from .prior_scatter import PriorScatter,adjusted
+from .transverse_guard import screen
 
 
 class TargetFeed(Feed):
@@ -60,7 +61,8 @@ class StepObserver:
                               raw_score=event['score'],guarded_score=event['time_score'],
                               guarded=event['time_guarded'],prior_scale=prior,adjusted_score=score,
                               adjusted=score>=5.,optical=event['visual'],
-                              transverse_support=event['transverse_supported'])
+                              transverse_support=event['transverse_supported'],
+                              screened_transverse=screen(event,prior))
         return result
 
     def frame(self,frame,feed,i):
