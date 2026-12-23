@@ -99,3 +99,10 @@ python -m airwatch.block_camera "$r/Cadence836" "$r/Block891" --until $until
 **Averaging helped with fast errors but still left most 25 m shifts unresolved at the required accuracy.** For fast 3 m error, the Robust 4.5 addition gained 47 and 18 accurate lateral responses without losing any, with median vector errors of 3.82 and 4.85 m among signed indications. A 25 m vertical change gained 69 and 74 prompt accurate responses. Neither family achieved a prompt accurate 15 m lateral response under those fast errors. The nominal totals conceal two gains and two losses on circuits and one of each on maneuvers. Simultaneous timing errors remain difficult.
 
 The more sensitive Plain comparison reached 236 and 309 accurate lateral estimates at 25 m with fast errors. Its 5,045 indications in the 31-hour intermediate-correlation control disqualify it as a general rule. Even Robust 4 exceeded the control goal. Of the three additions surviving that screen, Robust 4.5 gained 1,442 prompt accurate responses and lost 889 across all non-control, non-radial arms. Robust 5 gained 544 and lost 558. Robust 5.5 gained 249 and lost 317. These are repeated development comparisons, with no independent confirmation. The losses motivate testing how to use measured local error without assuming that every trial has worst-case covariance.
+
+The image summary separates `ready` (at least one post-onset position window) from `eligible` (at least one confirmed block comparison). A quiet paired control needs a post-onset position window with no early or post-onset indication. The first indication on changed input must have verified attribution and a quiet control to count as checked. Only then can it earn signed and prompt accurate credit. `block` counts first responses from the separate contrast. `exact` counts signed block decisions with the first changed packet at the selected split, excluding gradual drift. All time and error quantiles use signed cases only.
+
+```powershell
+python -m airwatch.block_camera_report "$r/Cadence836" "$r/Block891" --publish "$r/Block891Tables"
+python -m airwatch.check_block_camera
+```
