@@ -23,3 +23,14 @@ For a covariance C, use coefficients w = C⁻¹s / (sᵀ C⁻¹s) and calculate 
 Revisit the Gate902 station draws as development data only. Require exact reproduction of the earlier first-response outcomes before comparing estimates. Use 25 m lateral and vertical changes and 50 m lateral and vertical changes, with zero and 200 ms additional delay and all nine noise settings. The studies retain identical alert and control eligibility. Require an unambiguous direction, measured by a positive dot product, at most 5 m vector error and a response by two seconds. Report gains and losses on the same stations, together with error quantiles for the same released steps even when the direction is wrong. Do not select an estimator separately for individual examples.
 
 A better estimator can reduce errors on existing releases only. It cannot improve the number of available optical tracks or detect previously missed changes. No new model replaces the frozen confirmation policy.
+
+## Reproduce
+
+```powershell
+$r = "Results/Recognition/weather"
+python -m unittest airwatch.test_precision_report airwatch.test_step_precision
+python -m airwatch.precision_report --source "$r/Gate902" --publish "$r/Precision914Tables"
+python -m airwatch.precision_report
+```
+
+Match each stored step release to the exposure clock, regenerate its preceding 18 packets and reproduce the original Linked error within 0.000001 m. The summary checks original detection counts against Gate902 and retains its seven-decimal error precision for paired decisions. Conditional errors exclude releases whose prehistory or noise-only control already fired. Level releases do not receive new vectors. The CLI checks the baseline archive, the new summary totals, all support counts and the table checksum.
