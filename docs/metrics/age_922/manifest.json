@@ -1,0 +1,17 @@
+{
+  "code": "23f3b81db778ff5163760a11b1a1ef8de98be5ad64727be560f29bc3d877db25",
+  "experiment": "age922",
+  "lf_tables": {
+    "patterns.csv": "e540512f1bec3cf869812d6f11e80f0df8b0f2e9e88d0d955e0b1bbfce349bf7",
+    "summary.csv": "1ad9a311f235569ee6540b696b9a8d8da6b1b36537b7bb21f18ee48d1241668c"
+  },
+  "radii_ms": [
+    25,
+    50,
+    100
+  ],
+  "source": {
+    "summary.csv": "9f312175559a4ef0a2ffdd4736e835d000cac4619bca108c53e8fef9929b8288"
+  },
+  "split": "development"
+}

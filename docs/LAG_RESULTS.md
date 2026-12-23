@@ -23,6 +23,8 @@ Success requires a clean matched control and prehistory, first response within t
 
 ## Consequences for a camera test
 
+The [paired interval analysis](AGE_BUDGET.md) checks whether the **same** estimate would pass at every correction within ±25 ms. The single-offset comparisons below understate how many individual estimates can fail somewhere in that interval.
+
 For this particular simulation, being off by 25 ms cost at most 0.8 percentage points in the pooled comparisons. At 100 ms the loss was roughly ten points. This makes **25 ms a useful experimental target** for checking relative clock changes. It is not a validated field tolerance. Record camera exposure times, report state times, clock adjustments and packet receipt times separately. A fixed display or buffering delay does not imply a shift in the underlying measurement timestamps.
 
 Under nominal errors, giving the correct timing change yielded 2,530 of 2,720 timely accurate estimates in the delayed condition. Under an independent replacement of the 6 m noise process it yielded only 615 of 2,720. Timing information cannot recover a replaced noise history or displacement directly along the line of sight. No simulator clock label is available to a live receiver. Do not pick the correction that makes the residual look smallest.
