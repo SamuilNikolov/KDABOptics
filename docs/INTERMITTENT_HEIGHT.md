@@ -23,3 +23,16 @@ Same arrivals and target IDs as the [track benchmark](TRACK_STREAM.md). Zero-gap
 | Slow | 800 | 74 | 0 | 31 | 33 |
 
 These are overlapping estimates, not independent trials. The table measures availability only. A larger buffer trades latency for coverage. The gap rule alone could not fix a 250 ms budget on the slow profile.
+
+## Fixed-endpoint experiment
+
+Intermittent862 uses the same 24 synthetic recordings, 12 report draws, measurement index 73 and six-second model as Elevation857. It adds four transport settings from the two examples above, and compares zero, one and two missing slots on exactly the same delivered events. Eight report cases cover four matched pairs. They test ±10 m of height alone, with 2 m/s lateral drift, with 200 ms delay, and opposing a 150 m horizontal shift along the viewing azimuth. All cases include correlated report noise. The 50 m and 200 m horizontal allowances deliberately bracket the larger shift.
+
+The decision at packet 73 is never replaced if missing or unsupported. Attribution requires correct reference correspondence for every camera observation supporting every retained fit. The reference labels remain outside estimation. Only correct signs with verified support and a verified quiet counterpart count as paired. A decision after the 16 s clip boundary remains visible under paired but cannot count under timely_paired. Each report draw reuses the optical recording, so measurements within a clip are correlated.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m airwatch.intermittent_campaign "$r" "$r/Intermittent862" --until $until
+python -m airwatch.intermittent_report "$r" "$r/Intermittent862" --publish "$r/Intermittent862Tables"
+```
