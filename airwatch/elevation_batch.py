@@ -10,10 +10,10 @@ from . import direction_campaign, elevation_campaign, recorded_startup_campaign,
 from .weather_campaign import lock, now
 
 
-def ready(root):
-    out, err = (root/('startup853.'+suffix) for suffix in ('out','err'))
+def ready(root, name='startup853'):
+    out, err = (root/(name+'.'+suffix) for suffix in ('out','err'))
     if err.stat().st_size:
-        raise RuntimeError('inspect startup853.err')
+        raise RuntimeError('inspect '+err.name)
     with out.open('rb') as f:
         f.seek(max(0, out.stat().st_size-512))
         recent = f.read().splitlines()
@@ -57,16 +57,27 @@ def sequential(root, until, tasks):
     return True
 
 
-def batch(root, until):
+def batch(root, until, after_elevation=False):
     if until.tzinfo is None or until <= now():
         raise ValueError('provide a future deadline with timezone')
     with lock('elevation-batch.lock'):
+        prior = 'elevation857' if after_elevation else 'startup853'
         limit = min(until, now()+timedelta(minutes=15))
-        print(now().isoformat(), 'waiting for control receipts', flush=True)
-        while not ready(root):
+        print(now().isoformat(), 'waiting for',prior,'receipts', flush=True)
+        while not ready(root,prior):
             if now() >= limit:
                 return False
             time.sleep(4.)
+        if after_elevation:
+            from . import elevation_report, rapid_campaign
+            if len(elevation_report.collect('recorded',root,root/'Elevation857'))!=288:
+                raise ValueError('incomplete elevation replay')
+            return sequential(root,until,[
+                ('Direction855B',288,direction_campaign.run,
+                 (root/'Cadence836',root/'Rates842',root/'Joint849')),
+                ('Rapid858',900,rapid_campaign.run,('controls',root)),
+                ('Rapid859',288,rapid_campaign.run,('recorded',root)),
+            ])
         if sum(1 for _ in startup_report.collect(root/'Startup853')) != 6300:
             raise ValueError('expected all 900 control jobs and seven policies')
         return sequential(root, until, studies(root))
@@ -75,6 +86,7 @@ def batch(root, until):
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('root',type=Path)
+    p.add_argument('--after-elevation',action='store_true')
     p.add_argument('--until',type=datetime.fromisoformat,required=True)
     a = p.parse_args()
-    print('Complete' if batch(a.root,a.until) else 'Checkpoint',now().isoformat(),flush=True)
+    print('Complete' if batch(a.root,a.until,a.after_elevation) else 'Checkpoint',now().isoformat(),flush=True)
