@@ -10,6 +10,7 @@ from .first_bounds import First
 from .gate_stream import CHOICES,Stream
 from .gap_evidence import Packet
 from .integrity import MAX_AGE
+from .motion_stream import POLICY,Readout
 from .occluded_change import AFTER,BEFORE,Occlusion
 from .rate_stream import velocity
 from .refit_stream import History
@@ -35,11 +36,14 @@ class Packets(Updates):
 
 class Session(Unified):
     """Attach an optional diagnostic without modifying the continuous-track policies."""
-    def __init__(self,target,epoch,contrast=False,refit=False,bounds=False,gate=None,envelope=None):
+    def __init__(self,target,epoch,contrast=False,refit=False,bounds=False,gate=None,envelope=None,motion_fit=False):
         super().__init__(target,epoch)
+        if motion_fit and gate!=POLICY:
+            raise ValueError('motion fit requires '+POLICY)
         self.gaps = Occlusion()
         self.companion = Companion() if contrast or refit or bounds or gate else None
         self.gate = Stream(gate) if gate is not None else None
+        self.motion = Readout() if motion_fit else None
         self.envelope = Monitor(envelope) if envelope is not None else None
         self.refit = History() if refit or bounds else None
         self.bounds = First() if bounds else None
@@ -56,6 +60,10 @@ class Session(Unified):
                                                    row['regions']['peak'],row['changes'])
             if self.gate is not None:
                 row['gate'] = self.gate.push(measurement,row['regions']['peak'],row['contrast'])
+                if self.motion is not None:
+                    estimate = self.motion.push(measurement,self.gate,row['gate'])
+                    if estimate is not None:
+                        row['motion_fit'] = estimate
             if self.refit is not None:
                 active = 'robust45' in row['contrast'].get('methods',{})
                 fit = self.refit.push(measurement,active)
@@ -80,8 +88,13 @@ class Session(Unified):
 
 class Receiver(Watch):
     """Bound each camera session separately. Do not carry optical links over a timeout."""
-    def __init__(self,target,hold_s=.25,*,contrast=False,refit=False,bounds=False,gate=None,envelope=None):
+    def __init__(self,target,hold_s=.25,*,contrast=False,refit=False,bounds=False,gate=None,envelope=None,motion_fit=False):
         super().__init__(target,hold_s)
+        self.motion_fit = motion_fit
+        if motion_fit:
+            if gate is not None and gate!=POLICY:
+                raise ValueError('motion fit requires '+POLICY)
+            gate = POLICY
         if gate is not None and gate not in CHOICES:
             raise ValueError('invalid release gate')
         self.gate = gate
@@ -127,7 +140,7 @@ class Receiver(Watch):
             yield from self.remove_unmatched(frame['t'])
             self.session += 1
             self.tracker = Session(self.feed.target,frame.get('epoch'),self.contrast,self.refit,
-                                   self.bounds,self.gate,self.envelope)
+                                   self.bounds,self.gate,self.envelope,self.motion_fit)
         self.previous_frame = frame['t']
         row = dict(record(self.feed.target,frame),kind='exposure',session=self.session,unfinished=[])
         self.tracker.frame(frame,self.feed,self.index,row)
@@ -165,10 +178,11 @@ if __name__=='__main__':
     p.add_argument('--refit',action='store_true',help='include contrast and experimental step estimates at Robust 4.5 indications')
     p.add_argument('--bounds',action='store_true',help='include refits and development ranges at the first indication per segment')
     p.add_argument('--gate',choices=CHOICES,metavar='POLICY',help='add one experimental release policy from RELEASE_GATE.md')
+    p.add_argument('--motion-fit',action='store_true',help='include the '+POLICY+' gate and experimental step vector')
     p.add_argument('--envelope',choices=tuple(RULES),help='conditional comparison with all current camera bearings')
     a = p.parse_args()
     receiver = Receiver(a.id,a.hold_ms/1000.,contrast=a.contrast,refit=a.refit,
-                        bounds=a.bounds,gate=a.gate,envelope=a.envelope)
+                        bounds=a.bounds,gate=a.gate,envelope=a.envelope,motion_fit=a.motion_fit)
     with a.events.open(encoding='utf-8-sig') if a.events else sys.stdin as f:
         for row in receiver.run(lines(f)):
             print(json.dumps(row,allow_nan=False,separators=(',',':')),flush=True)
