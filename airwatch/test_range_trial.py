@@ -3,6 +3,7 @@ import unittest
 import numpy as np
 
 from .range_campaign import validate
+from .range_report import paired,aggregate
 from .range_trial import CASES,HZ,Monitor,intervention,score
 from .test_range_monitor import packets
 from collections import defaultdict
@@ -41,6 +42,12 @@ class RangeTrialTests(unittest.TestCase):
             for r in replay(expected):
                 rows.append(dict(r,case=case,expected_m=expected))
         validate(dict(seed=1),rows)
+        arm = dict(actor='A',phase='landing',coat='blue',width=1920,method='guarded')
+        panel = list(paired(dict(seed=1,clip='sample'),arm,rows))
+        result = aggregate([r for r in panel if r['case']=='radial100' and r['rule']=='joint'])
+        self.assertEqual(result['correct_sign'],9)
+        self.assertEqual(result['within_quarter'],9)
+        self.assertEqual(result['peak_error_m_n'],9)
         with self.assertRaises(ValueError):
             validate(dict(seed=0),rows)
         rows[-1]['early'] = True
