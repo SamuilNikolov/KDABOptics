@@ -36,3 +36,18 @@ $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
 python -m airwatch.intermittent_campaign "$r" "$r/Intermittent862" --until $until
 python -m airwatch.intermittent_report "$r" "$r/Intermittent862" --publish "$r/Intermittent862Tables"
 ```
+
+## Results
+
+[Verified tables](metrics/intermittent_862/summary.csv) cover 27,648 windows. Each row below has the same 288 opportunities for a signed 10 m shift with a 50 m horizontal allowance. Missed endpoints stay in the denominator. The three middle columns count paired signs under increasing gap budgets. The last two columns use the two-gap rule.
+
+| Transport | Endpoint absent | Strict | One gap | Two gaps | Paired within 2 m | Paired by 16 s |
+|---|---:|---:|---:|---:|---:|---:|
+| Prompt, 250 ms | 0 | 195 | 195 | 195 | 145 | 195 |
+| Bursty, 250 ms | 43 | 5 | 92 | 135 | 100 | 135 |
+| Slow, 250 ms | 236 | 0 | 0 | 0 | 0 | 0 |
+| Slow, 800 ms | 23 | 25 | 148 | 165 | 122 | 0 |
+
+With bursty arrivals the two-gap rule produced 145 verified estimates, with 1.31 m median absolute error. Adding lateral drift reduced the paired count from 135 to 128. The slow 800 ms buffer yielded a median decision at 16.46 s, too late for the chosen deadline. A longer hold can improve retrospective recovery while failing every deadline.
+
+With two gaps there were zero verified height signs on unchanged, delay-only and drift-only reports across all profiles. Pure 150 m ground error violated the 50 m assumption and produced 3/215 false signs on prompt arrivals, 2/145 on bursty and 2/181 on slow 800 ms. The gap budget improves availability but cannot validate the horizontal limit. Recheck with `python -m airwatch.check_intermittent`.

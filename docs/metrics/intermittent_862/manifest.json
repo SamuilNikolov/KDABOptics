@@ -1,0 +1,70 @@
+{
+  "lf_tables": {
+    "summary.csv": "0dc7ce11a08e8354b2d9fa32d69784d4eb83e523418eed73f888bb3fede5285c"
+  },
+  "plan": {
+    "cases": [
+      "noisy",
+      "up10",
+      "drift2",
+      "up_drift",
+      "delay",
+      "up_delay",
+      "ground150",
+      "up_reverse150"
+    ],
+    "clips": {
+      "WX_Heavy_departure_DA42": "23ff09a866226ae0f56c495f89e38a640aa0cf391cef77f3aa37eaf29ddf58cb",
+      "WX_Heavy_departure_DA62": "7e6006759cdd25d4f2040208bd2a1d33b74a04782b521a4101af6893682a1b54",
+      "WX_Heavy_landing_DA42": "d983bc6319e2226349a16fdf953eed7a9f7931f00597fc374cf98afc6005368b",
+      "WX_Heavy_landing_DA62": "1dd1582a0c2dbf2885a3de62603e9f1430c1ff1a856217994c4c8bb8f612dd99",
+      "WX_ReserveLight_departure_A320neo": "b5a5c198b4163756f4170957fa6c06aa1a7e9511d7acb40efe82b338489fc5d1",
+      "WX_ReserveLight_departure_B739": "50a899cd6dbbd86f340449c28d1398b1d5a76fe16cf23292b97ea13872c30573",
+      "WX_ReserveLight_departure_C172P": "6002adebe51bf839ad1a675a15e8b55f2f7ca3720b5bc24adb61dc6c36614edf",
+      "WX_ReserveLight_departure_DA42": "09783f3da6a89510c672e11fe0f4270916a956a7eada9782724a9eddc88726ab",
+      "WX_ReserveLight_departure_DA62": "6c541bc44624caed5797d9e5ad9436437c77298019429487abe18b021f0952c6",
+      "WX_ReserveLight_landing_A320neo": "51669d3a1547b0c44c8a458260cf21bdcc671850d88f42622fb1614b6a1032b6",
+      "WX_ReserveLight_landing_B739": "0fc9d4fd5b4052834643274e17f9f07136cce77c750fd1806ad1c5ca7ea92f9f",
+      "WX_ReserveLight_landing_C172P": "dcfde2e0c3b805389665ca79ae948c3549973795d259235767f49b95c3d0d1ef",
+      "WX_ReserveLight_landing_DA42": "087634f8868d87aa0db6c807bbb4c2deb80ec476136650c133942d63400103ec",
+      "WX_ReserveLight_landing_DA62": "182991b187992c330c4c9b0548df553f77820680cdcd0acaf649cd8b7abf1533",
+      "WX_ReserveSquall_departure_A320neo": "2d97347b2ee3f0bde9b882cb62efbab19013a3f2dd2a33184569f1e0a8b958cd",
+      "WX_ReserveSquall_departure_B739": "0078e19ddad7a38e63dd07acdbd51c83cb0b1328fdc557084d9265cf317e729a",
+      "WX_ReserveSquall_departure_C172P": "8b3df597d917e0f259721bdbbae05c7c28e173380d132796c43936fbcb455aa3",
+      "WX_ReserveSquall_departure_DA42": "9cc80988e7d7754f25ace062efd5f4610f795949509081a695c3b85d3226d06c",
+      "WX_ReserveSquall_departure_DA62": "74490789cbecc737a8003f1be55415efdaa550ebf0f3d7b3068b53564f468e34",
+      "WX_ReserveSquall_landing_A320neo": "ab324bc2be5637fe9ed1b41a3cccd6eb1545a8395c12d121c98950b8ad5ba466",
+      "WX_ReserveSquall_landing_B739": "2ce03b5f34161fd86bc4975e42a92a6cfdddc4808569c09a1255dedab96f8dd4",
+      "WX_ReserveSquall_landing_C172P": "bfa3b7be48239e2f85989a648c301bc400769336aff29b2622f7fb2047a7da11",
+      "WX_ReserveSquall_landing_DA42": "df960bdc39fc434995855425ed1891e15d94d748e4fc71ca1c02129f8c142852",
+      "WX_ReserveSquall_landing_DA62": "1e0ff38c0455e4dc1aa2603bcc2ddbe368efac46bbe40dbf8b146735f1f79864"
+    },
+    "code": {
+      "bearing_rate": "fac8dbb2388b01e52818a01c0792dead879ceeb20d84b3b0fe9be273be35daac",
+      "clock_recorded": "7a57d3ac66835bf21994f3407943b4df70690dd1b8b33e4008a8c62cdbe72da0",
+      "clock_stream": "a2247a1cebcf6c2991401c53b4b6b83d68d6eecde638196907dd8bef0108bd88",
+      "elevation": "4b90cc8d53365e7f98b3ce729a5d66eb3bffb58705e8c608ad67fb3e99bfc1c9",
+      "elevation_stream": "e3a22bbfd51daace5848f4c0196d64747de47dce0ba7603738bfcc68d90cbe39",
+      "elevation_trial": "e251b06dd9d14c76c1ba1997ccea23346bd2565017b8726ea73f1dfd7c72d331",
+      "height_recorded": "a0fcf99ade3dcde66f0a4ecd214cace5c27f66f2ed1b5f48b1944c10746950d2",
+      "intermittent_campaign": "11678ef771cc8944b934c5c47dee659d6933184d85a02f949d74e7491a99d3bf",
+      "intermittent_height": "9ed71aac8a717c4dba3036876077882a4911b581e30fb2f317e5e2089d79ba43",
+      "intermittent_trial": "b1252ade8c6c0adcfe653bc6fbc19f083557471f76b9044f5cb2074225a946b6",
+      "rate_capture": "4df7649faeb159761467b04aa5aee26c2a7ceffe6ae4076a99a6be9e28eb3193",
+      "step_stream": "88779fbb9a773ad3c3bc913b62d6e47a0cd641e29dbd76c6f36a1fff1dd1038a"
+    },
+    "endpoint": 73,
+    "experiment": "intermittent862",
+    "gaps": [
+      0,
+      1,
+      2
+    ],
+    "prior": "f17b187502873f16d58d2a588341be42476b8d659ffd5fdfd77e35d19988bb74",
+    "split": "development",
+    "tasks": "c78ea131f00227a86a317a9ca0825607afcbdbd86fbf455f933705f964994eee"
+  },
+  "report": "e5a026dcd92ea8e068202b5360d2ba67aeb03d3db1ee9df50edce1b64c59484a",
+  "rows": "0e291a04f055d1643594de298b7fd6da6cbf044a049a7a75ee97bf43b2fbd34e",
+  "windows": 27648
+}
