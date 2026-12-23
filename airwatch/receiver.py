@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 
 from .arrival import lines
+from .first_bounds import First
 from .gap_evidence import Packet
 from .integrity import MAX_AGE
 from .occluded_change import AFTER,BEFORE,Occlusion
@@ -32,11 +33,12 @@ class Packets(Updates):
 
 class Session(Unified):
     """Attach an optional diagnostic without modifying the continuous-track policies."""
-    def __init__(self,target,epoch,contrast=False,refit=False):
+    def __init__(self,target,epoch,contrast=False,refit=False,bounds=False):
         super().__init__(target,epoch)
         self.gaps = Occlusion()
-        self.companion = Companion() if contrast or refit else None
-        self.refit = History() if refit else None
+        self.companion = Companion() if contrast or refit or bounds else None
+        self.refit = History() if refit or bounds else None
+        self.bounds = First() if bounds else None
 
     def position(self,packet,association,frame,index):
         row = super().position(packet,association,frame,index)
@@ -51,6 +53,10 @@ class Session(Unified):
                 fit = self.refit.push(measurement,active)
                 if fit is not None:
                     row['refit'] = fit
+                if self.bounds is not None:
+                    limits = self.bounds.push(self.refit,fit)
+                    if limits is not None:
+                        row['first_bounds'] = limits
         if frame['t']-stamp>MAX_AGE or row['support']=='competing':
             self.gaps = Occlusion()
             return row
@@ -66,10 +72,11 @@ class Session(Unified):
 
 class Receiver(Watch):
     """Bound each camera session separately. Do not carry optical links over a timeout."""
-    def __init__(self,target,hold_s=.25,*,contrast=False,refit=False):
+    def __init__(self,target,hold_s=.25,*,contrast=False,refit=False,bounds=False):
         super().__init__(target,hold_s)
         self.contrast = contrast
         self.refit = refit
+        self.bounds = bounds
         self.feed = Packets(target)
         self.index = self.session = 0
         self.tracker = self.previous_frame = None
@@ -105,7 +112,7 @@ class Receiver(Watch):
         if self.tracker is None:
             yield from self.remove_unmatched(frame['t'])
             self.session += 1
-            self.tracker = Session(self.feed.target,frame.get('epoch'),self.contrast,self.refit)
+            self.tracker = Session(self.feed.target,frame.get('epoch'),self.contrast,self.refit,self.bounds)
         self.previous_frame = frame['t']
         row = dict(record(self.feed.target,frame),kind='exposure',session=self.session,unfinished=[])
         self.tracker.frame(frame,self.feed,self.index,row)
@@ -141,8 +148,9 @@ if __name__=='__main__':
     p.add_argument('--hold-ms',type=int,default=250)
     p.add_argument('--contrast',action='store_true',help='include development angle and block comparisons')
     p.add_argument('--refit',action='store_true',help='include contrast and experimental step estimates at Robust 4.5 indications')
+    p.add_argument('--bounds',action='store_true',help='include refits and development ranges at the first indication per segment')
     a = p.parse_args()
-    receiver = Receiver(a.id,a.hold_ms/1000.,contrast=a.contrast,refit=a.refit)
+    receiver = Receiver(a.id,a.hold_ms/1000.,contrast=a.contrast,refit=a.refit,bounds=a.bounds)
     with a.events.open(encoding='utf-8-sig') if a.events else sys.stdin as f:
         for row in receiver.run(lines(f)):
             print(json.dumps(row,allow_nan=False,separators=(',',':')),flush=True)

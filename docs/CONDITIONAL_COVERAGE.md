@@ -44,3 +44,17 @@ python -m airwatch.check_allowance
 ```
 
 The checker reconstructs the conditional denominators from both earlier archives, verifies the calibration counts and reconciles the weather breakdown. Missing subgroups with zero measured examples are omitted. The 252,564 checked values count repeated fits, including calibration. The camera observations are shared across report draws and the number of distinct recordings is 24.
+
+## Receiver ranges
+
+```sh
+python -m airwatch.receiver --bounds --id S04 --events docs/examples/synthetic_tracks/squall.jsonl
+```
+
+This adds the refit and contrast fields and emits `reports[].first_bounds` only on the first Robust 4.5 indication of a continuous segment. A missing fit remains unavailable for that segment. It cannot be replaced by a later overlapping decision. A gap or changed link starts a new segment. The calculation uses the frozen floor and worst-profile parameters with the ordinary refit history. It has no access to the true profile, onset or aircraft position. The label `worst` refers to the largest profile multiplier on calibration, not the larger of the two resulting intervals on each example.
+
+* `optical_disagreement` contains the right and up projections of the Linked transverse estimate.
+* `reported_step` contains the ENU trajectory discontinuity. Its vertical component is not an independent optical altitude measurement.
+* `magnitude_m` gives the minimum and maximum over the timing segment after expanding by the empirical radius. Component extrema need not occur at the same delay. All fields describe conditional sensitivity to this measurement model and an assumed ±250 ms change in timing.
+
+The portable squall's first optical floor range is 16.54 to 37.41 m, with +1.26 to +19.48 m on its optical up axis. The heavy-rain radial replay emits no such result because the detector remains silent. Both CLI replays retained every pre-existing output after removing the optional diagnostic fields. No online bounds are used to alter attribution or detection.
