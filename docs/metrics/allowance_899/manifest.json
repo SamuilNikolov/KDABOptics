@@ -1,0 +1,130 @@
+{
+  "code": {
+    "allowance_report": "aa93ff339dc9443c8a05d3b928690a543327733f0f9cc276faaec58ddd4846fe",
+    "conditional_allowance": "1edea7e125935b02b3a2131f16d29e1c5dbdbf092331fd3c787be881fbb1b5b4",
+    "refit_report": "07e8d329b7beea82ec4ddb65977e3e3586b81a4bb077cb8c6e5e478debada552",
+    "refit_stats": "ac953d32b8cf649fcc191d4321b0976a01916a68914a8f75c25a77281c834354"
+  },
+  "experiment": "allowance899",
+  "lf_tables": {
+    "summary.csv": "3e22c794f4dac60268d6ba93201f905612fe14530f06202cfa37f51f05ca271d"
+  },
+  "params": {
+    "enu": {
+      "constant": {
+        "b": 13.4476217,
+        "count": 40628,
+        "covered": 40210,
+        "k": 0.0,
+        "mean_radius": 13.447621709999996
+      },
+      "floor": {
+        "b": 10.0,
+        "count": 40628,
+        "covered": 39920,
+        "k": 2.5712625113278302,
+        "mean_radius": 10.390612368049245
+      },
+      "pooled": {
+        "b": 0.0,
+        "count": 40628,
+        "covered": 38599,
+        "k": 3.451351901678294,
+        "mean_radius": 7.905723080680529
+      },
+      "quadrature": {
+        "b": 9.0,
+        "count": 40628,
+        "covered": 39955,
+        "k": 1.9901525557282223,
+        "mean_radius": 10.299585722236623
+      },
+      "worst": {
+        "b": 0.0,
+        "count": 40628,
+        "covered": 40129,
+        "k": 5.1399944925617165,
+        "mean_radius": 11.773755396478036
+      }
+    },
+    "linked": {
+      "constant": {
+        "b": 9.6248577,
+        "count": 40628,
+        "covered": 40020,
+        "k": 0.0,
+        "mean_radius": 9.62485771
+      },
+      "floor": {
+        "b": 9.0,
+        "count": 40628,
+        "covered": 40006,
+        "k": 2.09222962299363,
+        "mean_radius": 9.162038689191222
+      },
+      "pooled": {
+        "b": 0.0,
+        "count": 40628,
+        "covered": 38597,
+        "k": 3.1514729108630712,
+        "mean_radius": 7.345433524580688
+      },
+      "quadrature": {
+        "b": 9.0,
+        "count": 40628,
+        "covered": 39987,
+        "k": 0.7864314728759647,
+        "mean_radius": 9.22869285919146
+      },
+      "worst": {
+        "b": 0.0,
+        "count": 40628,
+        "covered": 40214,
+        "k": 5.375700582472599,
+        "mean_radius": 12.52964958646778
+      }
+    },
+    "optical": {
+      "constant": {
+        "b": 9.6223683,
+        "count": 40628,
+        "covered": 40029,
+        "k": 0.0,
+        "mean_radius": 9.622368310000002
+      },
+      "floor": {
+        "b": 9.0,
+        "count": 40628,
+        "covered": 40013,
+        "k": 2.0919191115207676,
+        "mean_radius": 9.16131467807309
+      },
+      "pooled": {
+        "b": 0.0,
+        "count": 40628,
+        "covered": 38597,
+        "k": 3.149341383383146,
+        "mean_radius": 7.337127807083522
+      },
+      "quadrature": {
+        "b": 9.0,
+        "count": 40628,
+        "covered": 39994,
+        "k": 0.7841160403311813,
+        "mean_radius": 9.227155294257615
+      },
+      "worst": {
+        "b": 0.0,
+        "count": 40628,
+        "covered": 40218,
+        "k": 5.375700582472599,
+        "mean_radius": 12.52395259912434
+      }
+    }
+  },
+  "sources": {
+    "refit_895": "6224c29d8efa5a1d86759ad4a0e5ba83613581eb5e34a49849de3884bc14dd7d",
+    "refit_896": "5fa68d64b20446816cd031499aab9c64c69620eb9635870a60d7625956143ead"
+  },
+  "split": "development"
+}
