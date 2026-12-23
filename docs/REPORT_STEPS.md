@@ -4,6 +4,34 @@ The camera sees an angle. A sequence of position reports supplies a trajectory. 
 
 **Keep the estimates separate.** A 150 m jump along the line of sight can put the report far from its earlier trajectory while leaving the bearing unchanged. A well timed trajectory estimate can quantify that jump if physical motion was smooth. It cannot establish a 150 m optical range error. A constant displacement already present at the start, gradual drift, a clock step, a change of receiver or a genuine maneuver all deserve separate checks. Neither method establishes the cause of a discrepancy.
 
+## Streaming a signed jump estimate
+
+The [local step adapter](../airwatch/step_stream.py) reads the [mixed arrival protocol](INTEGRITY.md) from a file or standard input. It accepts a target ID, the nominal report rate and a gap budget in nominal report intervals. It uses the quadratic motion fit. Reproduce the following example with the [single-aircraft example folder](DISPLACEMENT.md), using a new events filename.
+
+```powershell
+python -m airwatch.delivery_replay $example --profile prompt --seed 0 --output step-events.jsonl
+python -m airwatch.step_stream --events step-events.jsonl --id S04 --hold-ms 250 --report-hz 5 --gap-budget 2.25
+```
+
+Use the actual report ID from your example if different. The adapter emits one JSON object per released exposure and lists the packets first considered at that exposure under `reports`. Inspect `health`, `link`, packet `eligibility` and standard error counters before interpreting silence. A final `no_exposure` row accounts for packets without a later frame. An epoch change clears the trajectory and camera histories. Unavailable fixes reset the scan. A competing or lost link can prevent optical support while a trajectory check remains possible.
+
+- **When**. `decision_s` is the consumer time including the reorder delay. For each detected local maximum, the estimated change lies in `(peak.last_before_s, peak.first_after_s]`. This is a fitted bracket, with no guarantee that it covers the actual change. A simulated flush at end of input is tagged.
+- **How much**. `peak.east_m`, `north_m` and `up_m` describe the fitted change in the reported trajectory relative to local smooth motion. A reversal can produce another peak of opposite sign. These quantities are local ENU meters, including a local vertical component. A jump along the ray is not independent camera depth evidence.
+- **Strength**. A raw peak can be explained by timing. Check `guarded` and `adjusted` separately. The latter adds the earlier scatter estimate where available. A null `prior_scale` means it used the original score. Scores are diagnostics, not calibrated probabilities.
+- **Independent image evidence**. `peak.optical` contains the fitted change in rightward and upward residuals if available. `transverse_support` checks the optical change against the projected report jump. Separately, `bearing.time_guarded` checks sustained optical discrepancy. The camera bearing is independently derived but both tests use the same reports, so do not multiply their probabilities.
+
+In one 16 s **synthetic A320neo squall departure** the reports shifted +25 m north and +10 m up at about 4 s, returning at 12 s. With prompt delivery the adapter found the onset and return at consumer times 4.86 s and 12.86 s. The first fitted report change was (0.00, +25.00, +10.00) m rounded to centimeters. Optical residuals changed by +25.46 m right and +10.64 m up. The first persistent optical response arrived at 5.26 s. This example changes smooth simulated position reports with no added position noise. The 3 m noise setting is a detector assumption. Use the repeated noisy studies below for accuracy.
+
+| Simulated delivery | Reorder wait | Released reports out of 80 | Supported adjusted peaks | First persistent response after onset |
+|---|---:|---:|---:|---:|
+| Prompt | 250 ms | 80 | 2 | 1.26 s |
+| Bursty | 250 ms | 71 | 2 | 1.26 s |
+| Bursty | 500 ms | 79 | 2 | 1.50 s |
+| Slow | 250 ms | 17 | 0 | None |
+| Slow | 500 ms | 55 | 0 | 1.90 s |
+
+These rows reuse one clip with seed zero. In the last row a persistent discrepancy survived even though neither transition produced a usable report jump. Keep both channels and allow the system to withhold an estimate.
+
 ## Recorded synthetic results by position report rate
 
 The [rate comparison](metrics/cadence_836/summary.csv) uses **24 previously recorded synthetic camera tracks**, each replayed with 12 report noise realizations per rate. The image-only observations are fixed. The injected change lasts nine seconds. Counts include windows with no usable comparison. Delays describe only windows that alerted. All results in the table use the timing guard and the matching nominal rate.
