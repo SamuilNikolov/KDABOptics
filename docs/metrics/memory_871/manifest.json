@@ -1,0 +1,78 @@
+{
+  "comparisons": 3136000,
+  "formatter": "19c0c42dd149c82a9e33713b3aa610671377b2fca7da79f03901ce12bc91540a",
+  "lf_tables": {
+    "levels.csv": "637984a5ff1f51e2ea229a168ba6fa898f71066f5b3e239578360b4930387e88",
+    "summary.csv": "40385a792ec163877800ad809b38433375a7073353c746e149ec4a6b8236c7b6"
+  },
+  "plan": {
+    "code": {
+      "dose_grid": "08e2d3466492c052caad707afcad0871503bce5214906a6d90497d755834c43c",
+      "dose_trial": "edbb7b30a7e247e6e8f264809babfbdcc5296fa83cb7e7bf26d10829686e0bdc",
+      "local_replay": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "memory_scale": "52c711113b15e40ee55d1b0eb854c9670efaaca93216ef60eabda4130c201b77",
+      "memory_trial": "068939d224a9b1c7a3880a40e9d4baa89b9419435345e42bf61aaac26fb1ee8c",
+      "phase_inputs": "d15c354c39dbcc3f17371deabdbc3c62003648197291a1705a453d5b8f0fe0e9"
+    },
+    "delay": 10,
+    "directions": [
+      "az0",
+      "az15",
+      "az-15",
+      "az30",
+      "az-30",
+      "az45",
+      "az-45",
+      "az60",
+      "az-60",
+      "az75",
+      "az-75",
+      "az90",
+      "up",
+      "lateral",
+      "radial"
+    ],
+    "experiment": "memory871",
+    "gates": {
+      "screened": 2.25,
+      "strict": 2.5
+    },
+    "history": 50,
+    "lag": 5,
+    "margins": {
+      "cautious": 0.2,
+      "direct": 0.0,
+      "moderate": 0.1
+    },
+    "methods": [
+      "nominal",
+      "fast",
+      "peak",
+      "direct",
+      "moderate",
+      "cautious",
+      "screened",
+      "strict"
+    ],
+    "metres": [
+      3,
+      5,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      35,
+      50,
+      75,
+      100,
+      150
+    ],
+    "prior": "37c5ed18cefe90eeddb9c0eac3bd30fbf46e4ee10de4dd4c3f4f934f14b8c81b",
+    "split": "development",
+    "tasks": "d1b81687c13e25d9dd536f173b5e058ee767748ad64b813e57995ab970b70b74"
+  },
+  "report": "c0b0ab8a4cc7c3ae54956951a1e41767b0d7e2e28c87b3022b12950001ff3962",
+  "results": "037d5d57d1c54543e8b1e6742c097f195b9eb6a816e62ccefca571138345df7f"
+}

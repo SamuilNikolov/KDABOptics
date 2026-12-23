@@ -59,3 +59,21 @@ On the 16-second A320neo development pass the CLI reproduced all 80 in-memory re
 | Combined | 5 | 23 | 396 | 180 | 75 | 18 | 11 |
 
 Even Strict introduced six more combined episodes than Peak. With 6 m noise it reduced the threshold on just 247 of 371,500 measurements but added seven active packets. With short memory it reduced the threshold on 201,289 measurements with zero observed false responses. A blanket relaxation would be poorly supported. These results motivate a separate sustained-direction test that keeps the original interval intact.
+
+## Memory871 sensitivity results
+
+[3,136,000 additional analytical comparisons](metrics/memory_871/summary.csv) reproduced every original station result for three reference rules. [Dose levels](metrics/memory_871/levels.csv) retain the same sustained 90% definition as Dose866. The table gives paired correct signs by nine seconds, each out of 320 opportunities with no additional sampling delay. The last column is median first response time among paired detections of a 25 m lateral shift under short-memory errors.
+
+| Policy | 25 m lateral, matched | 25 m lateral, 6 m noise | 25 m lateral, short memory | 15 m up, short memory | Short-memory lateral delay |
+|---|---:|---:|---:|---:|---:|
+| Fast | 287 | 221 | 17 | 0 | 3.27 s |
+| Peak | 286 | 204 | 7 | 0 | 4.63 s |
+| Direct | 287 | 209 | 289 | 313 | 1.27 s |
+| Moderate | 287 | 210 | 283 | 303 | 1.43 s |
+| Cautious | 286 | 208 | 250 | 249 | 1.67 s |
+| Screened | 286 | 205 | 256 | 241 | 1.87 s |
+| Strict | 286 | 204 | 239 | 199 | 2.27 s |
+
+Strict gained 232 short-memory lateral detections over Peak with none lost. At 6 m noise it matched Peak on this dose, but introduced three more false episodes in the full circuits above. Direct's apparent gain at 6 m noise conceals 33 paired gains and 28 losses. Only 279 controls stayed quiet, compared with 319 for Peak. In contrast, the nominal threshold alone detected 290 short-memory lateral changes, yet kept only 142 controls quiet under 6 m noise.
+
+The two-lag comparison recovered much of the sensitivity when position noise averaged out rapidly. It could not safely identify every such condition. Retain the original measurement and interval for auditing. [Persistent direction](PERSISTENT_DIRECTION.md) tests the alternative of waiting for more consistent evidence.
