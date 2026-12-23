@@ -67,3 +67,23 @@ The image report loads the archived analytical factors. Both reports check the o
 * `covered` counts targets inside the enlarged segment. `positive` counts bounds that exclude zero. Their intersection is `positive_covered`. A coverage failure and a bound that includes zero answer different questions.
 * `up_positive` counts up-component intervals that exclude zero in either direction. `up_correct` requires a matching sign. Use these fields on vertical or sloped changes. Tiny up projections of horizontal displacements carry little practical information about altitude. `planar_error` is absolute right-axis error for optical fits and horizontal EN error norm for ENU.
 * The image case name includes its nominal shift, so `size` is left at zero for this family. `mixed` includes 200 ms extra delay and 25 m north. The known delay is excluded from the spatial scoring target. `exact` counts selection of the first changed packet, independent of the final vector accuracy.
+
+## Analytical re-estimation results
+
+[Refit895 measurements](metrics/refit_895/summary.csv) · [Calibration factors and study inputs](metrics/refit_895/manifest.json)
+
+The archive has 816,000 comparisons on 680 development stations. The transfer half has 340 stations. Pooling the 12 abrupt non-radial shifts, both delays and eight profiles gives 65,280 **repeated** trials per method. The unchanged first alert provided 40,040 measured pairs. Of the scheduled trials, 22,439 met the prompt accuracy endpoint originally. The correlated optical fit using the report split (Linked) raised this to 26,023, with 5,549 gains and 1,965 losses. The optical split gave 26,025. Ordinary means gave 22,183.
+
+| Change on transfer stations | Measured | Original | Means | Linked | Optical split |
+|---|---:|---:|---:|---:|---:|
+| Nominal 25 m lateral | 263 | 237 | 230 | 256 | 256 |
+| Fast 3 m noise, 25 m lateral | 113 | 63 | 106 | 98 | 98 |
+| Fast 3 m noise, 50 m lateral | 337 | 170 | 316 | 287 | 287 |
+| Fast 3 m noise, 25 m vertical | 220 | 133 | 207 | 193 | 193 |
+| Nominal 25 m vertical plus 200 ms delay | 332 | 158 | 160 | 177 | 177 |
+
+Each count uses 340 scheduled opportunities. A missed alert cannot be rescued by a better fit. Means did particularly well with fast 3 m noise. It lost ground under combined noise, where the nominal-clock 25 m lateral result was 127 versus 197 originally and 194 for Linked. The correlation and variance of the report errors were unknown to the fits.
+
+**Altitude and timing.** With a 25 m vertical change and simultaneous 200 ms delay, Linked recovered the signed optical up component within 5 m by two seconds in 320/340 trials but the full transverse vector in only 177. The separate ENU discontinuity recovered the reported vertical step in 331/340 but all three components in just 33. An error in the sample time can dominate the horizontal difference during rapid motion. No result here provides absolute altitude from one camera.
+
+**The pooled allowance fails under a noise transition.** The scale multiplier learned on 40,628 calibration responses was 3.1515 for Linked. Its timing segment plus radius covered 38,338/40,040 measured transfer targets (95.75%). By profile that ranged from 4,537/5,642 (80.41%) when the error doubled at the change to 4,017/4,024 (99.83%) under fast 3 m noise. This large conditional failure rules out treating the pooled radius as a general 95% region. For the 25 m lateral switch arm without added delay, even the report-only fit incorrectly excluded zero vertical change in 15/257 measured trials. Investigate heteroscedastic bounds before attaching confidence labels.
