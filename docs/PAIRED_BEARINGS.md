@@ -93,3 +93,26 @@ python -m airwatch.parallax_report analytical "$r/Cadence836" "$r/Parallax881" -
 python -m airwatch.parallax_report mixed "$r/Cadence836" "$r/Parallax882" --publish "$r/Parallax882Tables"
 python -m unittest airwatch.test_parallax_report
 ```
+
+## Layout findings
+
+[Parallax881 analytical results](metrics/parallax_881/summary.csv) and [Parallax882 mixed results](metrics/parallax_882/summary.csv) contain 483,840 and 1,306,368 comparisons respectively. They share many inputs. The denominators below are 320 analytical locations and 864 mixed draws at 72 synthetic exposures. Each entry requires a verified optical pair, a quiet control and correct sign on a 150 m shift along A's sightline using the standard allowance. The mixed results assume perfect availability of a simulated second bearing.
+
+| Baseline | Analytical across | Analytical along | Mixed across | Mixed across, interval ≤50 m wide |
+|---|---:|---:|---:|---:|
+| 0.5 m | 0 | 0 | 0 | 0 |
+| 10 m | 32 | 20 | 5 | 0 |
+| 25 m | 98 | 37 | 440 | 0 |
+| 50 m | 156 | 63 | 590 | 0 |
+| 100 m | 200 | 98 | 721 | 0 |
+| 200 m | 250 | 141 | 755 | 311 |
+
+**Separation matters more than the number of lenses at one location.** At 100 m across, the analytical 150 m shift was resolved at 52/52 near, 142/146 middle and only 6/122 far locations. Median finite interval widths were 40, 104 and 690 m respectively. Only 35 of 320 cases combined a signed response with a width of 50 m or less. On the mixed set the median width was 84 m. Its much higher signed count does not imply tight depth estimates or better calibration. The sets cover different geometry.
+
+At that layout, 25 and 50 m forward changes were resolved in 37 and 112 analytical cases, versus 28 and 495 mixed cases. Vertical shifts of 10 and 25 m were resolved in 70 and 262 analytical cases, versus 284 and 755 mixed cases. These are geometric vertical changes with a common reference, not barometric altitude comparisons.
+
+**Pairing and calibration can dominate the result.** For the 150 m mixed test, requiring a unique compatible pair withheld 108 ambiguous cases and produced no raw indications on unverified or wrong pairs. Selecting the widest candidate instead yielded 36 such indications and 610 signed responses. The standard unique rule had one unchanged report excluding zero on any axis. Narrowing the angular allowance to 0.02° increased signed responses to 785 and unchanged exclusions to eight. With opposed 0.10° yaw errors and the standard allowance, 747 unchanged reports excluded zero, leaving just nine signed responses. With a guarded 20 ms offset the signed count was 638. Allowing an additional 2 m per camera for different tracked reference points reduced it to 542.
+
+For a field pilot, compare physically separated placements with common visibility and independently measured survey, angular and clock errors. A single rooftop rig can still offer coverage. These results give no basis for claiming that adjacent lenses can reliably measure depth at runway distances. The simulated 100 and 200 m cross-runway orientations are design cases, with no actual camera sites surveyed.
+
+Run `python -m airwatch.check_parallax` to check both archives.
