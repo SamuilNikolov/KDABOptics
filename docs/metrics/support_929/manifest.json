@@ -1,0 +1,13 @@
+{
+  "hashes": {
+    "observations": "bd493bce276aee349cef24bd06c384bd14eb1c974e4e6ad75dea90aeb00bb139",
+    "summary": "cf5e1271452ba2f2a3bb5e9dc6e2a87389f17940618d5fdcf1457b1a5f9c877a"
+  },
+  "sources": {
+    "airwatch/sparse_motion.py": "7cb15b0b3b8fa0f8eef1301afc131dbf727660e89fdd24c275ff1a1d9082e329",
+    "airwatch/sparse_support.py": "c9f81ac29ca9a8ff400effa0c94fd018d7f4159d0467325439df0e018fae673d",
+    "airwatch/sparse_trials.py": "d282ad084f9c20c4eb498ccc9f417be1565db189c84cd8a2f6326e0da922986a",
+    "airwatch/support_trials.py": "db863bb7db5fe735acdcb791673f3fd4f00624ab38431f68320dc062f644c4f4",
+    "docs/SUPPORT_PLAN.md": "b04a03fee8f9d4280d9652d901b2427589a0bbb4ef492a04a5079f373fa81a9a"
+  }
+}
