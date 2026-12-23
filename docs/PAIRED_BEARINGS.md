@@ -79,3 +79,17 @@ python -m airwatch.parallax_campaign analytical "$r/Cadence836" "$r/Parallax881"
 python -m airwatch.parallax_campaign mixed "$r/Cadence836" "$r/Parallax882" --until $until
 python -m unittest airwatch.test_parallax_trial
 ```
+
+### How to read the layout results
+
+Each row retains all stations, even when no compatible optical pair is available. `raw` counts nonzero signs, including `wrong_raw` on incorrect **or unverified** links. The other sign and interval measures require verified links. `false_any` counts unchanged reports where **any** of the four tested projections excludes zero. `false_component` restricts this to the tested axis. A matched control needs zero included on all four axes. `signed` requires a matched control and the correct direction of the discrepancy. `reverse` includes any reversed signs on verified links even if the control already failed.
+
+For each reported component, measure open-ended intervals separately from finite widths. Midpoint errors are conditional on finite limits. Since the report shift translates both endpoints by the same amount, that error equals the absolute midpoint of the corresponding unchanged interval. Count signed detections with width at most 50 m and with midpoint errors at most 25 and 5 m respectively. A finite interval can still be too broad to be useful. A small midpoint error in a broad interval can be accidental.
+
+Standard-profile unique results also split by aircraft, phase and, for analytical data, range and aspect. Range boundaries are 1 and 2.5 km. Horizontal aspect boundaries are 45° and 135° from head-on. Mixed results split by recorded weather and frame. The simulation does not model line of sight around buildings or the availability of a camera site.
+
+```powershell
+python -m airwatch.parallax_report analytical "$r/Cadence836" "$r/Parallax881" --publish "$r/Parallax881Tables"
+python -m airwatch.parallax_report mixed "$r/Cadence836" "$r/Parallax882" --publish "$r/Parallax882Tables"
+python -m unittest airwatch.test_parallax_report
+```
