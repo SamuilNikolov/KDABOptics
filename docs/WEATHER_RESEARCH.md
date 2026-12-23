@@ -109,6 +109,12 @@ The additional repeats changed the DA62 result. Across eight seeds Broad gained 
 
 Across the [32 runs](metrics/width_persistence_818.csv), 276 distinct exposures received at least one wrong call and 297 never received a type. All 32 misidentified the same 22 DA62 landing frames as DA42. In [the five additional repeats](metrics/width_cohorts_818.csv) Standard also made 77 errors in 110 opportunities there and withheld the other 33. These are repeated trainings on one test scene. Changing width alone did not fix the failure. [Per-run CPU timings](metrics/width_timing_818.csv) include large workload-dependent stalls and should not be used to rank model speed.
 
+#### Comparing the seven training recipes
+
+Run `python -m airwatch.training_matrix TrainingCheck818 811 812 813 814 815 816 817 818` after the matching development jobs finish. This combines the recipe and width studies, checks their three shared families for identical counts on every seed, aircraft, phase and treatment, and keeps paint changes separate from the original rain replay. A run that includes later seeds reports the first eight and the additional repeats separately.
+
+The totals table distinguishes coverage, errors per opportunity and errors among published calls. In each paired comparison a recipe wins a seed if it produces at least as many correct calls and no more wrong calls, with at least one strict improvement. A tradeoff means that it changed both counts in the same direction. A tie means that both counts matched. The undominated count shows how often no other recipe won against that recipe on that seed. These comparisons give equal weight to the same simulated exposures within each repeat. The repeated trainings measure sensitivity to initialization and training randomness on familiar scenes.
+
 #### Portable classifier timing
 
 Use `python -m airwatch.outline_bench OutlineCPU818 811 812 813 814 815 816 817 818 --export`. The benchmark interleaves OpenCV DNN and ONNX Runtime with one CPU thread, one outline at a time. Every model receives 24 warmups followed by the same 256 nonempty segmenter outputs sampled from the seed 811 training cache. The order rotates so each of the eight combinations occupies every slot equally often. This measures input scaling, the classifier and the probability calculation. It excludes segmentation, tracking, image decoding and rendering. These training inputs serve only for runtime and numerical checks.
