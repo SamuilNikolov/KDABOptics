@@ -67,6 +67,14 @@ Height is sensitive to the chosen threshold. Lowering the level threshold from 1
 
 In the [paired resolution table](metrics/pose_843/paired.csv), the guarded level comparison of a 100 m radial change gave six correctly signed paired responses at both resolutions, another 102 at Full HD alone and none at 720p alone. Across 228 common range estimates, the median difference in absolute error favored Full HD by 36.77 m. For the 10 m height change the median improvement was 0.20 m. For 5° roll it was a 0.06° increase in error, with 13 successes only at 720p and nine only at Full HD. Higher resolution helped some measurements more than others on these four simulated passes.
 
+## Abrupt changes in slant range
+
+Range850 reuses the same four passes, paint treatments, report draws and optical inputs. The aim is to reduce errors from persistent optical size bias. This requires a stable track on both sides of a change. It cannot establish that an offset already present at acquisition is wrong.
+
+At 5 Hz, compare reported distance minus apparent-span distance before and after every candidate packet. Use three, five or eight reports on each side. Compare separate medians, a shared linear slope with two intercepts, and a median within-side slope with median intercepts. Missing span, changed visual type, a broken link or a large gap prevents a measurement. The size rule requires at least 25 m of change and at least three robust scatter scales. A second rule also requires a timing-guarded trajectory peak at this packet. The projected peak must reach 25 m, have the same sign and agree to within the larger of 15 m or 35% of the projected peak. Both measures use the same reported positions. Agreement cannot establish independent optical depth.
+
+Evaluate unchanged, delayed by 200 ms, shifted laterally by 25 m and shifted radially by 25, 50, 100 or 150 m. All shifts begin at 7 s. Keep the first response after onset, including a response pointing at the wrong boundary. Credit a paired hit only when that response identifies the first changed packet, all its span observations belong to the target, and the matched unchanged control is quiet and has a verified estimate at the same boundary. The detector receives neither the change time nor reference IDs. The separate known-boundary error uses reference timing and includes available estimates below threshold. It measures estimation quality under ideal localization.
+
 ## Local replay
 
 Use the original verified NativePair811 material and a fresh cache path. Both cached inputs and per-block outputs stay local.
@@ -80,3 +88,10 @@ python -m airwatch.pose_report "$r/NativeInputs843" "$r/Pose843"
 ```
 
 The report prints completed repeats. Add `--publish <new-directory>` after all blocks finish to export both tables and the experiment manifest.
+
+Run the radial comparison separately with the same cache.
+
+```powershell
+python -m airwatch.range_campaign "$r/NativeInputs843" "$r/Range850" --until $until --repeats 12
+python -m airwatch.range_report "$r/NativeInputs843" "$r/Range850" --publish "$r/Range850Tables"
+```
