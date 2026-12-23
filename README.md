@@ -10,9 +10,21 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 [Run the visual tracker](docs/RECOGNITION.md) · [Experiments and limits](docs/AIRWATCH_RESULTS.md) · [Machine-readable scores](docs/metrics/airwatch)
 
-[Held-out weather results](docs/WEATHER_RESEARCH.md#held-out-results) · [Portable CPU benchmark](docs/WEATHER_RESEARCH.md#portable-classifier-timing). The guarded system classified 95.18% of primary exposures correctly in two unseen simulated weather conditions. Secondary identification remains unreliable, including a sustained DA62 to DA42 error.
+The Python tracker uses calibrated rooftop images to find motion and classify aircraft outlines. It compares visual bearings with timestamped reports only after inference. The models run locally. All recognition results here use simulated imagery.
 
-The optional Python tracker uses the calibrated rooftop footage to find motion, classify binary aircraft outlines and compare independently measured bearings with timestamped reports. The included models run locally. The research results cover simulated aircraft only.
+**The next field milestone is a supervised camera pilot.** In two [held-out weather conditions](docs/WEATHER_RESEARCH.md#held-out-results), the guarded system correctly typed 95.18% of exposures of the aircraft the camera framed and 25.96% of other fully projected aircraft. The longest continuous DA62-to-DA42 error lasted 6.55 seconds. The results do not establish reliable aircraft identification or spoofing alerts.
+
+| Research question | Where to start |
+|---|---|
+| What should we capture on a phone? | Use the [field checklist](docs/PHONE_PILOT.md) and [fixed-view comparison](docs/WEATHER_RESEARCH.md#fixed-micaplex-camera-layouts). Check the actual optical field of view, readout time and clock before relying on pose estimates. |
+| What does more resolution buy? | See the [matched 720p and Full HD trials](docs/WEATHER_RESEARCH.md#native-resolution-and-release-settings), [frame sampling](docs/WEATHER_RESEARCH.md#sampling-a-30-hz-camera-under-a-fixed-compute-budget) and [4K delivery limits](docs/WEATHER_RESEARCH.md#compact-uhd-transfer). |
+| How stable are aircraft types? | Compare [seven recipes across twelve seeds](docs/WEATHER_RESEARCH.md#final-comparison-across-twelve-training-seeds), [six finishes](docs/WEATHER_RESEARCH.md#agreement-under-paint-changes) and [errors by view angle](docs/WEATHER_RESEARCH.md#model-errors-by-aircraft-angle-and-size). |
+| What did stabilization change? | Recreate the [15-second camera demonstration](docs/WEATHER_RESEARCH.md#camera-vibration-and-stabilization) and inspect the [rolling readout results](docs/WEATHER_RESEARCH.md#correcting-row-dependent-motion). |
+| Can I replay recognition without Unreal? | The [portable replay](docs/WEATHER_RESEARCH.md#portable-guarded-replay-from-video) packages four local development clips and five models. Windows is measured. Apple Silicon still needs a hardware run. |
+
+The current research artifacts are local to the experiment workspace. The earlier gallery release below contains the simulation recordings. Preserve the [source notices](docs/SOURCES.md) and keep provider credits visible.
+
+To check the archived research results from the repository root, run `python -m airwatch.check_archive` with Python 3.11 or later. It checks 76 table hashes across 17 studies, reconciles the held-out error episodes and checks reused controls. This takes no model downloads, GPU or simulator. Replaying the original experiments requires the local inputs described in the [research log](docs/WEATHER_RESEARCH.md).
 
 ## Watch without installing Unreal
 

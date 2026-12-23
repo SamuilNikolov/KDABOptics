@@ -240,6 +240,21 @@ Build a local kit from the completed development study with `python -m airwatch.
 
 On Apple Silicon, extract the same archive and follow its README in a native ARM64 environment. Run `python -m airwatch.portable_replay cpu.json` before testing `python -m airwatch.portable_replay coreml.json --backend coreml`. Confirm matching manifest hashes and decoded sensor pixel hashes before attributing differences to inference. The comparison matches tracks by ID within each frame. It measures reproducibility, and it cannot establish which labels are correct. Apple hardware remains untested and registering Core ML does not prove full accelerator execution.
 
+#### Windows timing after training finished
+
+Four more runs used the same extracted replay on AC power after the training, paint and rolling-readout workloads finished. Each started a fresh process. The order was ONNX Runtime CPU, OpenCV, OpenCV, ONNX Runtime CPU. The [16 clip measurements](metrics/portable_series_811/repeats.csv) reproduced the decoded pixel hashes and all reported comparison metrics for each backend. Median system CPU use ranged from 14.2% to 15.1% across runs, sampled once per second.
+
+| Clip | ONNX Runtime CPU p95 with decode, ms | OpenCV p95 with decode, ms |
+|---|---:|---:|
+| Blue DA42 departure, 720p | 19.46 / 20.01 | 21.44 / 21.40 |
+| Blue DA42 departure, 1080p | 31.70 / 28.22 | 30.84 / 29.97 |
+| Stock DA62 landing, 1080p | 26.47 / 25.17 | 26.82 / 27.63 |
+| Stock DA62 landing, 720p | 16.22 / 16.57 | 17.92 / 17.78 |
+
+Neither backend exceeded 33.33 ms on a 720p frame in these repeats. At 1080p the combined decoding and inference time exceeded that budget on 21 of 2,160 frames for ONNX Runtime CPU and 11 of 2,160 for OpenCV. Deadline counts differed across repeats. The clip set is too small to rank backends across workloads. These measurements exclude image generation, transport, display, model initialization and the integrity checks between frames. They do not demonstrate a sustained 30 Hz camera stream.
+
+To check this series against the archived Windows run, use `python -m airwatch.portable_series Results/Recognition/weather/GuardedCPU811/Serial docs/metrics/guarded_portable_811.json new_series`. The source folder contains replay outputs `1.json` through `4.json` and matching `1_cpu.json` through `4_cpu.json` logs with start, end and one-second CPU samples. The verifier checks the run order, lack of overlap, environment, decoded inputs and output comparisons before exporting timings.
+
 ## Fixed MicaPlex camera layouts
 
 The same command projects aircraft hull vertices at the 5,347 original times into proposed cameras. It first checks the original projected widths to 0.001 px. The [geometry table](metrics/fixed_views_817.csv) contains the fleet and Diamond subsets. The local output adds each aircraft separately. It compares three sensor widths, nine horizontal pinhole fields on 16∶9 sensors and a circular 180° equidistant fisheye on square sensors. Each mount is level, then tested independently at ±2° yaw, ±1° pitch and +5° roll. The 07R and 07L headings are 233.33° and 253.49° true. The middle view aims at 243.41°. The pair counts a complete outline once at the larger available image width.

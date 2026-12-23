@@ -1,0 +1,23 @@
+{
+  "inputs": {
+    "1.json": "9b031a475c21e69b4c51150bfebc8d40c70b1089ce3a534c79e495966d6ca9c0",
+    "1_cpu.json": "50492e14ea26dae119a022b1aad8e08885bac7ecfcba73af3d9f37a324af86ce",
+    "2.json": "9acbaf4ab809a1aabbe269726fbaeaeb01092843e32f6ea425c5bccb0591c29a",
+    "2_cpu.json": "4d647833c4d9a29e696ec5b4e65183d75087c0f4179a341f07a88f6048116d4b",
+    "3.json": "d6546a8506435e511500bf2140909b17c390ec10fe1f1ed7eea141b11a3cef09",
+    "3_cpu.json": "9d1292c17b26b8dbfc49325212c60aca8c425f42fef28d83c49a6a5a1bf850ba",
+    "4.json": "c8438f5f0262822c172f77d42c27a715e7ec46d695f55b1d287a84fda4ea938a",
+    "4_cpu.json": "1f12ab78489e5c226c5dda534cf3ceb0de493ba63bcd5f0465249eea0e9d3e48"
+  },
+  "reference": "f314277fb4670d41cca156e33cdf44f29c5ec1546855bb4c16bc88df7acb5086",
+  "order": [
+    "cpu",
+    "opencv",
+    "opencv",
+    "cpu"
+  ],
+  "code": "d4408bdb01d4bd83c4904762d83be4c442c6bca2b7f85c3cec1c8fbaadbda0d0",
+  "lf_tables": {
+    "repeats.csv": "ca2376c34d5382f8ac33042fe98707028a439d858c29dd464be9fa302373214c"
+  }
+}
