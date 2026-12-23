@@ -80,3 +80,21 @@ python -m airwatch.check_adaptive
 **No combined policy met 0.5 starts per hour in every setting.** All variants were quiet in the nominal, fast 3 m, persistent optical and delay-only settings. Best14 severely underestimated a 6 m process with correlation between grid entries. It reached 55.90 starts per hour and 0.311% active, also exceeding the active fraction goal. Strict5 had at most four starts outside the scale-switch setting. Its maximum active fraction was 0.0142%.
 
 Replaying each affected Angle60 scale-switch circuit identified all 18 baseline starts as jump responses. In 17 the fitted split was the first noisier sample, and one was approximately 0.4 s later. Fitted report jumps were approximately 9.4 to 16.5 m. The sustained level radius exceeded the actual residual throughout these starts. A sudden doubling of the same underlying colored measurement error can mimic a genuine displacement. Improving a separate block rule alone cannot remove these events. Evaluate constraints on the short jump branch and quantify the loss of small real changes before selecting a policy for validation.
+
+## Station results
+
+The [verified station archive](metrics/adaptive_893/summary.csv) contains 7,360,320 analytical method comparisons. The underlying sample remains [680 stations](metrics/adaptive_893/stations.csv). Counts below require a prompt, correctly directed estimate within 5 m on the 25 m lateral arm with a quiet paired control and no extra delay. Each entry gives circuit hits out of 320 followed by maneuver hits out of 360.
+
+| Setting | Angle60 | Robust 4.5 | Cautious14 | Strict5 | Plausible30 |
+|---|---:|---:|---:|---:|---:|
+| Nominal | 236 / 250 | 236 / 248 | 239 / 255 | 240 / 254 | 239 / 252 |
+| Fast 3 m | 42 / 35 | 85 / 55 | 96 / 63 | 55 / 44 | 196 / 199 |
+| Combined | 200 / 200 | 198 / 195 | 200 / 198 | 197 / 198 | 213 / 213 |
+| Intermediate 6 m | 0 / 0 | 26 / 17 | 26 / 17 | 8 / 5 | 27 / 17 |
+| Sudden switch | 16 / 20 | 42 / 33 | 43 / 34 | 29 / 25 | 91 / 89 |
+
+Plausible30 recovered many fast-error shifts but gave 332 starts in the 31-hour off-grid 0.8-correlation control. Cautious14 and Strict5 offer smaller gains with better controls. Across non-radial signal arms including both timing settings, Cautious14 gained 6,449 prompt accurate responses and lost 2,858 relative to Angle60. Strict5 gained 3,708 and lost 2,121. Repeated station comparisons are paired. These are not counts of independent flights. No method met every control goal.
+
+**Timing remains a major source of ambiguity.** For fast 3 m errors, Cautious14 dropped from 63 to 43 prompt accurate maneuver estimates when 200 ms additional lag coincided with the 25 m displacement. Of 58 signed first responses from the added block, 19 were prompt and accurate, and 38 more were compatible with some timing correction within ±250 ms. The median range of possible magnitudes spanned 9.51 m versus 3.75 m without extra delay. Those 38 cannot be counted as correct without independently establishing the lag. Even the Angle60 reference responded to 20/360 radial-only maneuver shifts with simultaneous delay and a noise scale change. Such responses cannot establish depth.
+
+Next compare [scale-aware jump rules](SCALE_CHANGES.md) and [first-alert refits](ONSET_REFIT.md) on development measurements before making a new prospective selection.
