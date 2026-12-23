@@ -10,6 +10,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 [Measure a simulated ADS-B discrepancy](docs/DISPLACEMENT.md) · [Connect normalized position reports](docs/INTEGRITY.md) · [View results](docs/metrics/displacement_835/summary.csv)
 
+[Bound displacement across the sightline](docs/TRANSVERSE_UNCERTAINTY.md) · [Estimate height when depth is uncertain](docs/HEIGHT_PROFILE.md)
+
 [Compare report rates and packet loss](docs/REPORT_STEPS.md) · [Download the rate study table](docs/metrics/cadence_836/summary.csv)
 
 [Check reported velocity against camera motion](docs/TRANSVERSE_VELOCITY.md)
