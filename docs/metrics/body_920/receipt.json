@@ -1,0 +1,29 @@
+{
+  "angles": [
+    10.0,
+    6.0,
+    5.0
+  ],
+  "capture": "16914dd5775d69c2d8c9e610969561a6c0c93762e34c762130f3fe0672086b70",
+  "clip": "WX_ReserveLight_landing_B739",
+  "code": {
+    "body_film.py": "47d0a0f574cb4ef7604423fc07cbc0c315cfca73bab3fd042e20a6b204714b28",
+    "body_pass.py": "c630b7d69cb54e5af3eae31cc6a739ffd77debbbfa85dae02826045d145c3d9e",
+    "motion_stream.py": "38ad46d65e22ca89f6da6f5dd83b4ad51df33850dab13fcc34d3655a1ee64572",
+    "pose_stream.py": "e75fa9ffddc4ea4483b00443951342ac9a806f8bfdea011de28d9d12cbdebc51",
+    "receiver.py": "3d11aff55bda06d5a1550e1b58c246c73f68f37875c4631a385b74cede32a0ca"
+  },
+  "files": {
+    "KDAB_Aircraft_Comparison.mp4": "b09468efb44ea211e66f7d72d149a22ba90ba597f3869f8781fc48b0cec1f00c",
+    "review.jpg": "de569c94520ec771334f62242ac615c7d3f38614efe0c34320d7675365c2ef85",
+    "timeline.json": "94e50a1122e1f038c7544d02a801c64106bdfe379f15edaa8c98273db03dfa4a"
+  },
+  "fps": 30,
+  "frames": 480,
+  "hold_ms": 250,
+  "input": "52650239fd92a7ec28e7490fe6755bd13ffb1efda9e87b1dc2cf7b4513b0501b",
+  "optical": "498fe17c3b54652be97df23ecec95c7a687143176a9d4372b4cadc6468d3c985",
+  "output": "e6ae4492aa6f678aa9175f1f69d15523bc6bf6f79c0c7e5e78a2c66908a0828a",
+  "seed": 920,
+  "side_m": 25
+}
