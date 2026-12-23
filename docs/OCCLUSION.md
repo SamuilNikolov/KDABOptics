@@ -30,3 +30,14 @@ python -m unittest airwatch.test_occluded_change
 python -m airwatch.occlusion_controls "$r/Occlusion884" --until $until
 python -m airwatch.occlusion_recorded "$r/Cadence836" "$r/Occlusion885" --until $until
 ```
+
+### Audit
+
+The control table counts gaps at each scheduled boundary once in the `lost=0` total and again in the corresponding one- or two-bearing subgroup. Compare responses per scheduled interruption or per usable interruption. These counts are not estimates of real hourly false alarm rates.
+
+For each image arm, `eligible` requires a gap fit after onset and `verified` requires at least one fully attributed fit. `quiet` requires a verified opportunity in the matching unchanged stream with no pre- or post-onset indication. The first post-onset indication must have verified optical support and a quiet control to count as `checked`. A signed response further requires the first altered packet inside the optical bracket and the correct transverse half-plane. The unchanged, delay-only, pure radial and gradual drift arms receive no abrupt transverse change credit. Keep their raw indications as diagnostics. The `prompt5` condition requires both an error at most 5 m and a decision by one second. This is a study of the gap comparison itself. It does not add these response counts to earlier Joint5 counts.
+
+```powershell
+python -m airwatch.occlusion_report controls "$r/Cadence836" "$r/Occlusion884" --publish "$r/Occlusion884Tables"
+python -m airwatch.occlusion_report recorded "$r/Cadence836" "$r/Occlusion885" --publish "$r/Occlusion885Tables"
+```
