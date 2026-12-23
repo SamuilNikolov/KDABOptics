@@ -4,14 +4,14 @@ from tempfile import TemporaryDirectory
 from unittest.mock import patch
 import unittest
 
-from . import occlusion_batch as batch,occlusion_controls,occlusion_recorded
+from . import occlusion_batch as batch,occlusion_controls,occlusion_recorded,weather_campaign
 from .occluded_change import POLICIES
 
 
 class CampaignTests(unittest.TestCase):
     def test_worker_ignores_incomplete_receipts(self):
         with TemporaryDirectory() as temp,patch.object(batch,'ready',return_value=True), \
-             patch.object(batch,'sequential') as run:
+             patch.object(batch,'sequential') as run,patch.object(weather_campaign,'LOGS',Path(temp)/'locks'):
             root = Path(temp)
             with self.assertRaises(ValueError):
                 batch.batch(root,batch.now()+timedelta(minutes=1))
