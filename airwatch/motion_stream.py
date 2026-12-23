@@ -3,6 +3,7 @@ from collections import deque
 
 import numpy as np
 
+from .age_sensitivity import sensitivity
 from .motion_noise import LENGTH,estimate
 
 POLICY = 'cautious14_raw18'
@@ -36,6 +37,7 @@ class Readout:
             return dict(status='unsupported_exposure')
         try:
             fits,split,ratio = estimate(t,u,x,exposure)
+            age = sensitivity(t,u,x,split[0],fits['persistent'][0])
         except (ValueError,np.linalg.LinAlgError,FloatingPointError):
             return dict(status='invalid_geometry')
         if (float(split[0])!=release['split_s']
@@ -43,4 +45,5 @@ class Readout:
             return dict(status='different_history')
         return dict(status='estimated',method='persistent',samples=LENGTH,
                     first_s=float(t[0,0]),last_s=p.stamp,split_s=release['split_s'],
-                    right_up_m=fits['persistent'][0].tolist(),jitter_weight=float(ratio[0]))
+                    right_up_m=fits['persistent'][0].tolist(),jitter_weight=float(ratio[0]),
+                    age_sensitivity=age)
