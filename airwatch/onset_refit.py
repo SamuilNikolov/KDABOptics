@@ -15,7 +15,7 @@ def validate(stamps,rays,points):
     if (t.ndim!=2 or not 1<=len(t)<=256 or t.shape[1]!=LENGTH
             or p.shape!=u.shape or p.shape!=(*t.shape,3)
             or not all(np.isfinite(v).all() for v in (t,u,p))
-            or np.any(np.abs(np.diff(t,axis=1)-.2)>.04)
+            or np.any(np.abs(np.diff(t,axis=1)-.2)>.1000001)
             or np.any(abs(norm(u)-1.)>1.e-6) or np.any(np.sum(p*u,axis=2)<=0.)
             or np.any(norm(u[:,:,:2])<1.e-5)):
         raise ValueError('expected contiguous 5 Hz linked windows with well-defined azimuth')

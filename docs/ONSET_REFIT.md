@@ -22,3 +22,19 @@ The report nuisance model is a quadratic per local coordinate. The optical nuisa
 Scale each fitted change using its design weight norm in the assumed covariance, multiplied by the larger of 1 m and pooled fit scatter. These are **uncalibrated scales**. The search over splits and conditioning on a first alert make nominal Gaussian confidence statements unreliable. Retain the standardized error to support later calibration. Measure coverage under distinct development and evaluation draws. Report missed, late and opposite estimates with explicit denominators.
 
 A zero-delay replay and a simultaneous 200 ms change will share the same position and optical noise. Keep intervention time, sign, magnitude, aircraft type, camera truth and flight model out of all fits. Never replace an early estimate with a better later one based on ground truth.
+
+## Trials and receiver
+
+Refit895 reuses 680 development stations from Adaptive893, comparing the original Angle60 plus Robust 4.5 first estimate with the three optical alternatives and the separate report fit. The comparison is conditional on this detection policy and does not select it for deployment. Use all 320 circuit and 360 maneuver stations at 15 interventions, 8 error profiles and 2 delays. This is a paired re-analysis, with no new independent validation claim. Count the first indication over the entire station. An early indication masks the station for that profile. Keep missing responses, wrong directions and responses later than two seconds in the denominator. Verify unchanged baseline first responses against the earlier trials.
+
+The 18-report receiver window accepts 100 to 300 ms spacing, matching the online comparison. Changing the camera center, track or association, a missing value or an excessive interval clears the history. Only the optional `--refit` switch enables this supplement. It implies `--contrast`, adding `reports[].refit` only when Robust 4.5 or its baseline indicates a discrepancy. Multiple overlapping measurements are diagnostics on one pass. Retain the earliest for scoring. Times refer to packet stamps. Read `decision_s` on the enclosing exposure for availability.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m unittest airwatch.test_onset_refit airwatch.test_refit_trials
+python -m airwatch.refit_trials "$r/Refit895" --until $until
+python -m airwatch.receiver --refit --events docs/examples/synthetic_tracks/squall.jsonl --id S04
+```
+
+On the portable squall example, the first linked fit estimated +24.89 m right and +10.37 m optical up. Separately the ENU report discontinuity was approximately 0.00 m east, +25.00 m north and +10.01 m vertical. This example has no added report noise. Its almost exact reported trajectory step is not evidence for centimeter-level optical localization. The heavy-rain radial example produced no Robust 4.5 indication, hence no refit. Both retained the full ordinary 80-packet output when the optional fields were removed.
