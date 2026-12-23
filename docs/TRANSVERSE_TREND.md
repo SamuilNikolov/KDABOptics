@@ -26,6 +26,8 @@ A finite difference of measured rays gives a local direction derivative. Multipl
 
 For the last two models the program checks 32 projection axes. The largest residual beyond those supports and the noise radius is a conservative lower bound in the linearized model. A zero bound is inconclusive. The fields in `intervals` are single-window diagnostics, without persistence or an operational alert threshold.
 
+The [long drift protocol](DRIFT.md) compares this signal with a rolling position test, including error at first alert and the extra time needed to measure small changes.
+
 ## Reproduction checks
 
 On the A320neo example, all 80 CLI records matched the in-memory implementation. There were 39 six-second estimates. The common, step and variable timing models excluded zero in 21, 18 and 18 overlapping windows respectively. At 10.4 seconds the fitted slope was approximately (+0.01, −0.03) m/s although the large position discrepancy was still present. This illustrates why a rate check alone cannot replace an offset monitor.
