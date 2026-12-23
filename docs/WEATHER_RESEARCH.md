@@ -212,6 +212,18 @@ Run `python -m airwatch.rate_replay NativePair811 Rate811` to check the native r
 
 After completion, run `python -m airwatch.rate_audit NativePair811 Rate811`. The coverage table counts skipped exposures separately from misses and abstentions. The effects table compares each schedule with the control on shared ticks only. It also compares the two 15 Hz schedules directly. Bearing statistics require a matched detection in both replays. Timing reports analysis milliseconds per scene second and counts frames that exceeded either the full-rate budget or the interval to the next selected exposure. The final interval ends at the clip boundary. Decoding and display are excluded. The longest gap without a correct primary decision counts skipped exposures and resets at every cut.
 
+**Regular spacing matters at 15 Hz.** Both schedules used about 286 ms of analysis per second of video. At the 2,700 shared primary exposures, the bursty schedule lost 216 correct decisions and gained 29 compared with evenly spaced updates. Its paired bearing error at p95 rose from 0.03207° to 0.03332°. The [matched comparisons](metrics/rate_811/effects.csv) also show that 24 Hz preserved most of the full-rate result at the ticks it processed. It gained 107 correct calls and lost 103 there, with p95 bearing error increasing from 0.03021° to 0.03075°.
+
+| Full HD schedule | Analyzed of 10,800 | Primary correct | Wrong | Missed | Withheld | Secondary correct / processed projections | Analysis ms per second |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 30 Hz | 10,800 | 9,437 | 0 | 184 | 1,179 | 2,944 / 8,310 | 571 |
+| Periodic 24 Hz | 8,640 | 7,545 | 0 | 182 | 913 | 2,333 / 6,655 | 463 |
+| Regular 15 Hz | 5,400 | 4,679 | 0 | 168 | 553 | 1,445 / 4,160 | 286 |
+| Bursty 15 Hz | 5,400 | 4,277 | 1 | 249 | 873 | 1,432 / 4,180 | 285 |
+| Regular 10 Hz | 3,600 | 3,004 | 0 | 178 | 418 | 925 / 2,770 | 187 |
+
+The [coverage counts](metrics/rate_811/coverage.csv) give no credit for skipped ticks. The bursty run labeled a white departing DA62 as DA42 once. It also produced seven calls near partial aircraft at the edge and one unexplained call. The 24 Hz schedule had two edge calls. These [exceptions](metrics/rate_811/errors.csv) are separate from fully projected secondary labels. At 15 Hz, regularly spaced updates finished before the next scheduled tick on every analyzed frame. At 24 Hz, seven updates ran over their interval. Use 30 Hz where delivery allows it and evaluate regular 15 Hz when compute is limited. The [timings](metrics/rate_811/timing.csv) cover serial offline recognition on this Windows laptop under variable load. Live camera queues need a separate measurement.
+
 ## Color conversion and local contrast
 
 **Keep the original grayscale conversion as the development default.** Removing the channel weights slightly improved matched bearing precision, but fewer exposures were correctly typed across all five finishes. Adding local contrast produced new errors in both directions between the Diamonds. The [control replay](metrics/contrast_811/control.csv) reproduced all 10,800 native guarded observation records exactly, excluding timing.

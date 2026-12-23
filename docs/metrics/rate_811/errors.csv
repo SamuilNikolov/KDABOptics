@@ -1,0 +1,12 @@
+actor,phase,coat,mode,frame,track,role,reference,predicted
+DA42,landing,blue,periodic24,387,16,edge,,DA62
+DA42,landing,red,periodic24,507,30,edge,,DA62
+DA42,landing,white,burst15,264,9,edge,,DA62
+DA42,landing,white,burst15,265,9,edge,,DA62
+DA42,landing,white,burst15,266,9,edge,,DA62
+DA42,landing,white,burst15,276,9,edge,,DA62
+DA42,landing,white,burst15,279,9,edge,,DA62
+DA42,landing,white,burst15,280,9,edge,,DA62
+DA42,landing,white,burst15,281,9,edge,,DA62
+DA62,departure,blue,burst15,304,2,unexplained,,DA62
+DA62,departure,white,burst15,61,1,target,DA62,DA42

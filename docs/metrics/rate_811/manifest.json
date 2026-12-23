@@ -1,0 +1,50 @@
+{
+  "environment": {
+    "machine": "AMD64",
+    "numpy": "2.1.3",
+    "onnxruntime": "1.32.0",
+    "opencv": "4.11.0",
+    "pyproj": "3.8.0",
+    "python": "3.13.0",
+    "scipy": "1.15.1",
+    "system": "Windows"
+  },
+  "lf_tables": {
+    "coverage.csv": "e4caceecb24bb18b4b4e3aa27daaaef30dc580178906d952cf89d43aeb372c1a",
+    "effects.csv": "13f58d3ab4ce6d94f9532ea9da965dffb3e3f270394e4e85cc809fa0ee0da989",
+    "errors.csv": "2ba7a95f36001f3de738ec53818a4560ad3840540cb46710438538106ed97bc0",
+    "timing.csv": "e9c4167e56fe6a0c1d885fe5e9c0985ad42eac6d77d4fdb125f5c0d7633e0821"
+  },
+  "models": {
+    "Edge811/mask.onnx": "8953aa41d93dd3b8c0e756dc4f6a572c0890741b3d936003d80e43b495b8b505",
+    "Robust811/detail.onnx": "23520b763e70992708476e7d1279445d4e718c8dc87867f0ee27a504af5231f7",
+    "Standard811/mask.onnx": "cda4df7f0370f641eb3af78b443e2b5a8327b3d0ac2786e21a38414ac740331f",
+    "Standard811/outline.onnx": "381657d77eb1fe2334ba79760facc87af54e4714e0ef3e90897a3029a43b9472",
+    "TrafficMix811/outline.onnx": "9ba820ca063fb3dc4bb10696ece70986063bd0c1c8fb5eb61b40058fdacf526f"
+  },
+  "original_receipt": {
+    "code": "68be222e95a92f7e4da3d3d56acaf512b12559a5737f5e6f7d15eb73c465f01f",
+    "control": {
+      "plan": "4a3b1c24a2cfa6480a0861a80b231328da0d8b1b207ee9f87aeef7779b46c407",
+      "source": "8b4b430360a9486db78402ab92435f808784c009cd2f0c5eee64e01604bf33fd"
+    },
+    "plan": "296d97f27775b22002cd10f0d8381cff0c4c8f125c1a88ecb417f2f5b536ff29",
+    "source": "e7ce57984d75c5f2871a683dcc3cd1fcc6d89c9a89dac28bdeb1a992c3ed3045",
+    "tables": {
+      "coverage.csv": "a9ff348b31bcd77564f3fc919e38a91a44003cc96498b2b596c4b42c219e2e8d",
+      "effects.csv": "63e08997e9fcedac84c2ad5f1cddefdd8505ec84670966b032e3264ff4e7feaa",
+      "errors.csv": "c7550214313f82a76544b11017c3a6a47a222543f243902047fa3885368846ac",
+      "timing.csv": "5363d2524ccc7882846bf8090ef8d72b8bded724fb33399ce71ed8b11d83dca7"
+    }
+  },
+  "protocol": "296d97f27775b22002cd10f0d8381cff0c4c8f125c1a88ecb417f2f5b536ff29",
+  "runtime": {
+    "backend": "cpu",
+    "clock": "strictly increasing scene time",
+    "decoder_threads": 1,
+    "opencv_threads": 2,
+    "reports": false,
+    "reset_each_clip": true,
+    "runway": null
+  }
+}
