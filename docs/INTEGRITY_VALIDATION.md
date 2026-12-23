@@ -30,3 +30,30 @@ Archive the configurations, full denominators, direction-dependent sensitivity, 
 `airwatch.analytic_pass.Pass` evaluates a path relative to the optical center without calling the airport flight simulator. At time zero, the defined horizontal speed, bearing, course and height are exact. In a fixed basis pointing forward and right at zero, acceleration has a constant longitudinal component and a sinusoidal lateral component. Vertical acceleration is constant. The closed-form position, velocity and acceleration are computed at the requested times, including distinct report and exposure times. Course does not establish body yaw, pitch or bank.
 
 The path's clearance test lower-bounds **horizontal distance to the camera and height above the eye**, without examining any sensor samples. It makes no claim about obstacles, terrain or visibility. Hand-constructed fixtures check derivatives, signs and clearance over the valid interval from −17 to +10 seconds. No random validation draws were needed to implement these checks. The eventual sampling protocol must specify prior distributions, exclusions, a bounded redraw procedure and the number of geometric redraws reported.
+
+## Measurement design before sampling
+
+The generator in `airwatch.pass_measurements` has separate inputs for drawing geometry and sensor innovations. Only hand-built fixtures were used to check these calculations. No prospective data has been generated as part of these checks.
+
+| Stratification at zero | Ranges |
+|---|---|
+| Ground distance | 900–1,400 m, 1,800–2,700 m, 3,200–5,200 m |
+| Course aspect, zero approaching the eye | 0–35°, 60–120°, 145–180° |
+| Horizontal speed | 26–43 m/s, 60–82 m/s |
+
+Within a stratum use uniform draws, either side of the line of sight with equal probability and uniform compass bearing. Height at zero is 80–480 m above the eye. The initial climb rate ranges from −4 to +4 m/s. Longitudinal and vertical acceleration range between ±0.45 and ±0.12 m/s², respectively. Lateral acceleration has amplitude 1–4 m/s² with period 16–32 seconds and uniform phase. Before any measurements, reject a path with a clearance bound under 300 m horizontally or 30 m vertically at any time on the interval. Retain each rejection count. Terminate with a recorded failure if all 128 draws fail. These draws are a controlled test of geometry. They do not estimate actual KDAB traffic frequencies.
+
+Simulate 80 prior and 45 subsequent reports with intervals near 200 ms and select the following nominal 30 Hz camera exposure. A station shares fixed underlying standard-normal draws across all of its measurement variants. Every correlation below refers to 200 ms and scales with the actual interval. Start both correlated processes at stationary variance. The independent camera input contains direction only. No weather name is assigned to an assumed angular error.
+
+| Profile | Position σ / correlation | Optical σ / correlation | Alignment σ | Sampling jitter σ |
+|---|---|---|---|---|
+| Nominal | 3 m / 0.9 | 0.02° / 0 | 0.015° | 0 |
+| Larger | 6 m / 0.9 | 0.02° / 0 | 0.015° | 0 |
+| Quick | 3 m / 0.4 | 0.02° / 0 | 0.015° | 0 |
+| Slow | 6 m / 0.975 | 0.02° / 0 | 0.015° | 0 |
+| Optics | 3 m / 0.9 | 0.06° / 0 | 0.015° | 0 |
+| Persistent optics | 3 m / 0.9 | 0.06° / 0.95 | 0.015° | 0 |
+| Jitter | 3 m / 0.9 | 0.02° / 0 | 0.015° | 40 ms |
+| Combined | 6 m / 0.975 | 0.06° / 0.95 | 0.03° | 40 ms |
+
+Position standard deviations apply to each ENU coordinate and angular standard deviations to both tangent axes. Clip jitter at ±120 ms. When a report has both a fixed delay and sampling jitter, evaluate its position once at the jointly shifted time. A camera calibration error stays fixed for the station. Scoring must retain both apparent disagreements in the absence of any spatial intervention and undetected shifts, including when matched baseline errors already triggered an indication.
