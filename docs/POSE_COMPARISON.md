@@ -47,6 +47,26 @@ The separate `error` and `signed_estimate` columns assess estimation independent
 
 In paired comparisons, A and B follow the order in the comparison name. For positive trials a success means a correctly signed paired detection. For controls it means an early or later alert, an undesirable outcome. The four counts partition the pairs into A only, B only, both and neither. The shared subset requires quiet controls and usable registered comparisons on both sides. This subset is informative for positive trials only. `error_b_minus_a` uses pairs with an available estimate on both sides. Negative values favor B for this metric.
 
+## Measured development results
+
+The [summary](metrics/pose_843/summary.csv) includes 76,800 comparisons. This selection uses the guarded analyzer, 1920×1080 output, the five-packet level rule and the higher of each field's two thresholds. Counts are out of 240 replays per row. The controls have no injected change. The final column measures error over complete verified post-change windows regardless of alerting. First-response accuracy is a separate question.
+
+| Change | Threshold | Controls responding after onset | Paired, correct direction | First estimate within 25% | Median error |
+|---|---:|---:|---:|---:|---:|
+| Heading 10° | 10° | 0 | 235 | 234 | 0.59° |
+| Pitch 6° | 5° | 0 | 240 | 234 | 1.13° |
+| Roll 5° | 5° | 0 | 200 | 196 | 0.41° |
+| Height 10 m | 10 m | 0 | 214 | 172 | 1.94 m |
+| Range 100 m | 100 m | 99 | 108 | 64 | 45.84 m |
+
+**Range remains unreliable.** At 100 m the level rule also triggered on 35 controls before onset. The change rule reduced the post-onset control count from 99 to 18 and produced 103 correctly signed paired responses. Its 27.02 m median error used 185 known-boundary estimates, while the level rule had 240 estimates. An online system does not know that boundary. Neither rule establishes independent ground truth for a radial discrepancy.
+
+Height is sensitive to the chosen threshold. Lowering the level threshold from 10 m to 5 m produced 136 post-onset control responses. With the 10 m threshold, a 25 m height change yielded 240 correctly signed paired responses and 235 first estimates within 25%. At 5 m of injected change, 80 paired responses crossed that same threshold, with **none** within 25%. Crossing a threshold can select the largest noise excursions when the actual change is small.
+
+### Effect of resolution
+
+In the [paired resolution table](metrics/pose_843/paired.csv), the guarded level comparison of a 100 m radial change gave six correctly signed paired responses at both resolutions, another 102 at Full HD alone and none at 720p alone. Across 228 common range estimates, the median difference in absolute error favored Full HD by 36.77 m. For the 10 m height change the median improvement was 0.20 m. For 5° roll it was a 0.06° increase in error, with 13 successes only at 720p and nine only at Full HD. Higher resolution helped some measurements more than others on these four simulated passes.
+
 ## Local replay
 
 Use the original verified NativePair811 material and a fresh cache path. Both cached inputs and per-block outputs stay local.
