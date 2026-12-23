@@ -14,7 +14,9 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 [Height sensitivity to horizontal error](docs/ELEVATION.md) · [Growing discrepancies and timing changes](docs/TRANSVERSE_TREND.md) · [Changing noise levels](docs/RAPID_SCALE.md)
 
-[Replay all single-camera comparisons in one stream](docs/TRACK_STREAM.md)
+[Replay all single-camera comparisons in one stream](docs/TRACK_STREAM.md) · [Inspect the 16-second A320neo comparison](docs/EVIDENCE_PASS.md)
+
+[Test height under report loss](docs/INTERMITTENT_HEIGHT.md) · [Cross-check height and depth from apparent wingspan](docs/SPAN_COMPONENTS.md)
 
 [Compare report rates and packet loss](docs/REPORT_STEPS.md) · [Download the rate study table](docs/metrics/cadence_836/summary.csv)
 

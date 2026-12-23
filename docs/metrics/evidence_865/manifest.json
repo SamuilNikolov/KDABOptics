@@ -1,0 +1,43 @@
+{
+  "code": "f51e3c54014cd930a00b2e03032803cb88d5d6aeecfff161e013e3dd2f63ab69",
+  "comparison": "89d49a6330e9fbe47d347416546799d06e6d34033c58688841061cd6ba2ae72b",
+  "files": {
+    "KDAB_Optical_Check.mp4": "33e8e19b38ae9e37423a83357a33524198c994c36e8a55a80667eb60d5d0c044",
+    "timeline.json": "941dafe80c6303b8c51fc8cb809cbc15d96f3615f08dced585c6049bce66f970"
+  },
+  "fps": 30,
+  "frames": 480,
+  "hold_ms": 250,
+  "inputs": {
+    "capture": "4f7fadbbdb3202f3f0ca6d4eb3b1a4d88dcb8cae795bc18f780e6a175dd5c836",
+    "events": "371a394b5e554279f3ee301e7387b1d4343f7055d020d41619f0ff83e7501148",
+    "scale": "78d01e0c2e6b13bacf1ddf806871705f9fd71d8199af690912149c3b139142e9",
+    "track": "428ffb36b30a53939bee37631feded32b7cf70b687a80cbd33b9e1589b84f7b0",
+    "truth": "0d1f59ab78e0ecb84c2a72e82934160ee5ed8c8b463fedeec3b8249a03f43642"
+  },
+  "kind": "synthetic",
+  "lf_tables": {
+    "height.csv": "c9eb97c8c5bd65ee68106d6ddd62ee81c127e5f36c236abadc73e060831c19c1",
+    "position.csv": "44aa92c0088955c3e2e3f85684c3b5ef0d7511cf881d860167016ec7753902a3"
+  },
+  "profile": "prompt",
+  "split": "development",
+  "summary": {
+    "alert_s": 5.259999999995216,
+    "all_packets": 80,
+    "cleared_s": 13.25999999998794,
+    "expected_m": 25.82401422126975,
+    "height_m": 9.876606078080794,
+    "history_only": 10,
+    "lag_s": 1.259937299995272,
+    "mean_fit_windows": 10,
+    "median_abs_error_m": 0.2696329181907515,
+    "positive_50": 10,
+    "positive_500": 0,
+    "span_m": 9.490176890013029,
+    "start_s": 4.000062699999944,
+    "steady_packets": 30,
+    "stop_s": 12.000066400000037,
+    "transverse_m": 26.09082255724838
+  }
+}
