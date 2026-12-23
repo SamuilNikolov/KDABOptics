@@ -68,3 +68,16 @@ $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
 python -m airwatch.region_campaign "$r/Region847" --until $until
 python -m airwatch.region_report "$r/Region847" --publish "$r/Region847Tables"
 ```
+
+## Recorded optical replay
+
+The companion study uses the 24 stored camera tracks and 12 report draws from the 5 Hz cadence test. It evaluates the same ten report cases as the [recorded clock comparison](CLOCK_AMBIGUITY.md#fixed-endpoint-on-recorded-imagery), including 200 ms delay plus northward translation. It holds the radius multiplier at four and the clock allowance at ±250 ms, with no extra transport delay. The four scaling methods operate continuously from the beginning of each 16-second clip. No reference labels are provided to the optical association or uncertainty estimator.
+
+After inference, the scorer examines every packet-bearing observation in the current rolling average. An unknown reference or a different aircraft withholds measurement credit. Crediting a persistent alert also requires correct attribution for the preceding vote. The first unsupported response cannot be replaced by a later one. Evaluate missed measurements separately from regions that were measured and failed containment. A replay with no eligible samples supplies no evidence for coverage.
+
+The post-change denominator is 45 packets per method and case, including late and unavailable packets. The last four seconds contain 20 nominal opportunities for the settled statistics. Their medians use only available, verified measurements. The comparator receives seven seconds of pre-change history, which can be shorter than the calibration period. Compare the counts of eligible samples before comparing median width or detection sensitivity.
+
+```powershell
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m airwatch.recorded_region_campaign "$r/Cadence836" "$r/RecordedRegion848" --repeats 12 --until $until
+```
