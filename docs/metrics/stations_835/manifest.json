@@ -1,0 +1,12 @@
+{
+  "code": {
+    "displacement_study": "6021d0f1eab9e5d18374c6ac52f4bf67d40a06e371c634156f0d786e8b85d5e8",
+    "geometry": "bfd4af817aafd28d12be0da1968fb9f2bbae42243a0c0bec9b4060108c0948a8",
+    "integrity_study": "ec67b11ac2b9758a88389c228039000fb30fc67d810db2a50dce5f7116f21fca",
+    "station_study": "184c05ef60b7ecb741abdf7222425c0952badd0dab19adc7c9f99ffd5a8f5e46"
+  },
+  "inputs": "dacc315a7c0fa1c72954725957d64048c1e9a99d7c45484b7374ff8df139e0e6",
+  "lf_tables": {
+    "stations.csv": "2551a22dc39f048fb8f4e74276bcd1fea3aa10bbeda50c4d668fcdd52c316b5e"
+  }
+}

@@ -1,5 +1,7 @@
 # Airwatch · KDAB visual research
 
+For the latest integrity work, start with [quantifying a position discrepancy](DISPLACEMENT.md) and [the downstream report checker](INTEGRITY.md). The original angular gate below is preserved as a baseline.
+
 See [rain and aircraft shape experiments](WEATHER_RESEARCH.md) for candidate models, paint controls and full-rate evaluation. Recheck earlier type metrics with the float32 input fix described there.
 
 This branch adds a small research instrument for the simulated MicaPlex rooftop. It separates the optical estimate from the position report being checked. A reported location never chooses where to search, which aircraft to name or how far away it is.
