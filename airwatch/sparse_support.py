@@ -48,7 +48,7 @@ class DirectionCheck(SparseMotion):
     def push(self,fix,camera,now):
         row = super().push(fix,camera,now)
         row['direction_checks'] = []
-        if 'track' not in row:
+        if self.key is None or 'track' not in row:
             self.evidence.clear()
             return row
         key = self.key,self.start
