@@ -48,3 +48,13 @@ When the added contrast wins, retain the actual point error and the distance of 
 python -m unittest airwatch.test_adaptive_trials
 python -m airwatch.adaptive_trials "$r/Adaptive893" --until $until
 ```
+
+### Audit
+
+Both tables retain matched denominators. For controls, `paired` counts position windows available after warm-up, `eligible` counts opportunities to evaluate a block peak and `only` counts block indications when Angle60 was quiet. The active fraction uses paired windows. `extra` counts episodes that start on a block-only sample. For shifts, `block` counts first indications attributable to a block. `timing_possible` counts prompt signed block estimates with at most 5 m error for at least one allowed timing change. `timing_only` is the subset where the observed estimate exceeded 5 m. Neither earns credit for an accurate measurement unless the original estimate met the endpoint. Conditional width and timing quantiles use signed block responses only.
+
+```powershell
+python -m airwatch.adaptive_report controls "$r/Adaptive892" --publish "$r/Adaptive892Tables"
+python -m airwatch.adaptive_report shifts "$r/Adaptive893" --publish "$r/Adaptive893Tables"
+python -m airwatch.check_adaptive
+```
