@@ -89,3 +89,34 @@ A correct direction requires at least 0.1 m of transverse signal and a positive 
 For a later estimate, select the first report at least 2.2 s after the initial indication whether or not the alert remains active. For an unselected accuracy check use the first report at or after five seconds on **every** station, even if no alert occurred. Both use the rolling mean and the contemporaneous projected target. Latencies in this study refer to the next 30 Hz exposure, excluding processing and transport.
 
 Unit tests exercised hand-defined inputs, plus a separate code check over 40 earlier development stations with no reserved draws.
+
+## Fixed analysis plan for the first paired station study
+
+This plan fixes the allocation and endpoints before selection of the candidate on development data. A separate code and protocol freeze is required before sampling.
+
+| Family | Geometry | Allocated stations |
+|---|---|---:|
+| Circuit | Five original trajectories × eight phases × eight new stations | 320 |
+| Maneuver | Three ground distances × three course aspects × two speeds × twenty paths | 360 |
+
+Alternate displacement sign by replicate, starting positive. For precision calculations, stratify by the geometry cell and assigned sign. Each station supplies the same measurement innovations to both methods, all eight profiles and both delay settings. With 41 cases per setting, two methods give 892,160 comparisons from 680 stations. New circuit timings share their five underlying trajectories. The maneuver family tests a different path model. Interpret the families separately.
+
+The reference is Peak. Use four primary endpoints for each family, all without added clock delay.
+
+1. Fraction of stations with a correctly directed 25 m lateral discrepancy measured within 5 m by 2 s under nominal noise.
+2. The same fraction under slow 6 m noise.
+3. Fraction with any active indication in the nine-second zero-shift period under slow 6 m noise.
+4. The same false-response fraction under the combined persistent optical, report and timing stress.
+
+For each endpoint, estimate both proportions and the candidate-minus-Peak difference. For the 24 intervals total across both families use α = 0.05/24. This is a Bonferroni allocation independent of correlation between endpoints. Endpoint-only unseen-outcome bounds are supplementary. Higher is better for the first two endpoints and lower for the final two. Report an unresolved comparison when the adjusted difference interval includes zero. The simulation makes no operational reliability claim.
+
+The main table keeps raw indications, direction, promptness, displacement accuracy, fixed-time errors and matched follow-ups for every arm. For the prompt accuracy outcome assign exactly one category to every non-control station, in this order.
+
+1. Already contaminated by an early indication or its corresponding control.
+2. No post-change indication.
+3. Insufficient transverse signal or incorrect first direction.
+4. Correct direction after two seconds.
+5. Timely direction but error above 5 m.
+6. Timely, correctly directed and accurate within 5 m.
+
+Subgroups by initial slant range, aspect and horizontal speed are descriptive. They cover selected nominal and combined cases without added delay. A stratum with no sampled members contributes no row. Radial and zero-shift controls have no direction success outcome. Count all their raw indications including those already active on entry.
