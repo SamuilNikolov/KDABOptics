@@ -1,0 +1,101 @@
+{
+  "comparisons": 12000,
+  "formatter": "081bd5b6c3cc162afdf4fa5d771951015c469da96e1bfbcab311d73c8fbda0b5",
+  "lf_tables": {
+    "circuits.csv": "8da332eadeb7d3a7e59609db69616650794ee337e93633226a9e8f325b1710da",
+    "summary.csv": "f1cd3a3e94edd61d078083d808d8117a7dff0c01db7a7af742babb536f8140f8"
+  },
+  "plan": {
+    "code": {
+      "local_replay": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "memory_scale": "52c711113b15e40ee55d1b0eb854c9670efaaca93216ef60eabda4130c201b77",
+      "persistent_campaign": "30a613e9a771d64023db7bd1ac070140b05f9bff44ee29c6753168d21a170649",
+      "persistent_support": "f85245a7c763c8a9295029ee93c0dcc11e3366486362b3a6cbd959d9d2748c8a",
+      "rapid_scale": "e60a384d0d874a08148e75b293b06f58c318d3d488f036166f035bd3237a15ff",
+      "startup_controls": "73bd7a99ab68752cb29933401c338706701a7e9965ae734ab6457979a05e5e58",
+      "stress_noise": "49888522318375ff9fd0a9aa64130863fcd3882c98842f5fe7f2061fe0c94c5a",
+      "transverse_region": "f1dc56f84892bae598edc97ec637c9b7ced48a3d634337c76e6810589d670d15"
+    },
+    "experiment": "persistent873",
+    "policies": {
+      "fast": [
+        "fast",
+        2,
+        2
+      ],
+      "moderate11": [
+        "moderate",
+        11,
+        7
+      ],
+      "moderate21": [
+        "moderate",
+        21,
+        12
+      ],
+      "nominal11": [
+        "nominal",
+        11,
+        11
+      ],
+      "nominal21": [
+        "nominal",
+        21,
+        21
+      ],
+      "peak": [
+        "peak",
+        2,
+        2
+      ],
+      "screened11": [
+        "screened",
+        11,
+        5
+      ],
+      "strict11": [
+        "strict",
+        11,
+        5
+      ]
+    },
+    "prior": "4a04bca4909b5a86c0d7400702f357b42ea8a530172864803e9e84861229eecb",
+    "references": "e204c3991732e18bbd56272bb483a546d451b81660e1888c4c77d88090f1228b",
+    "split": "development",
+    "stress": {
+      "long3": [
+        3.0,
+        0.975,
+        0.0
+      ],
+      "long6": [
+        6.0,
+        0.975,
+        0.0
+      ],
+      "middle6": [
+        6.0,
+        0.65,
+        0.0
+      ],
+      "quick6": [
+        6.0,
+        0.4,
+        0.0
+      ],
+      "timed6": [
+        6.0,
+        0.9,
+        0.04
+      ],
+      "timed_quick6": [
+        6.0,
+        0.4,
+        0.04
+      ]
+    },
+    "tasks": "f1be83eed03f4954c7c43007e6535fe86b3106ec2ca49875f2b213643bacfc29"
+  },
+  "report": "7c48a88cb43d35556a2712ffaaf202bc87890a3a57883454c3f9367496642ce6",
+  "results": "5702a58535357a67d8315651d55087eb6c36e0d5e1fd84d13411565e53aaea02"
+}

@@ -71,3 +71,23 @@ The `secondary` count identifies paired signed first responses with no simultane
 python -m airwatch.sustained_report "$r" "$r/Sustained874" --publish "$r/Sustained874Tables"
 python -m airwatch.check_sustained
 ```
+
+## Persistent873 results
+
+The largest failure occurred when report errors were slow. Peak indicated a false mismatch on **all 100 Long6 circuits**, for 35,537 of 371,500 eligible packets (9.57%). There were 2,586 separate episodes and 1,608 clusters at a ten-second separation between episode starts. With the same 6 m standard deviation but 0.9 correlation, Peak had five episodes. At 0.975 correlation even 3 m errors caused 41 episodes across 26 circuits. A fast estimate of local roughness cannot identify the size of a slowly varying bias from consecutive increments alone.
+
+| Control | Fast | Peak | Nominal11 | Nominal21 | Moderate21 | Strict11 |
+|---|---:|---:|---:|---:|---:|---:|
+| Matched | 2 | 2 | 3 | 2 | 2 | 2 |
+| Larger noise | 10 | 5 | 1,168 | 200 | 13 | 5 |
+| Interrupted noisy | 31 | 2 | 1,009 | 148 | 3 | 2 |
+| Combined | 23 | 5 | 473 | 60 | 13 | 5 |
+| Timed6 | 6 | 4 | 1,166 | 197 | 21 | 11 |
+| Long3 | 42 | 41 | 41 | 41 | 41 | 41 |
+| Long6 | 2,787 | 2,586 | 2,514 | 2,559 | 2,654 | 2,694 |
+
+Counts are false episodes per 20.67 hours of analytical simulation **for each row**. The 12,000 comparisons share five trajectories with 20 coupled repeats. The optical measurements are generated bearings. Exposure includes unobserved periods during interruptions. Neither the conditions nor the methods provide independent hours.
+
+Longer nominal voting can join distinct episodes. For Long6, Nominal11 had fewer starts than Peak but increased active packets from 35,537 to 41,376. Comparing episode totals alone would reward this increase in false evidence. Strict11 preserved Peak's packet totals in several settings and more than doubled them under Timed6. No additional rule can remove existing Peak responses by design. The [joint change experiment](JOINT_CHANGE.md) tests a separate absolute error allowance and a distinct transient criterion.
+
+[All conditions and rates](metrics/persistent_873/summary.csv) · [Per-circuit counts](metrics/persistent_873/circuits.csv) · [Checksums](metrics/persistent_873/manifest.json)
