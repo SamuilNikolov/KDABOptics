@@ -36,7 +36,7 @@ def packets(frames,feed,hz):
             yield i,t,stamp,point,candidate
 
 
-def events(frames,feed,hz,orders=(1,2)):
+def events(frames,feed,hz,orders=(1,2),opportunities=None):
     """Publish a local score peak only after receiving the following packet."""
     detectors = {m:StepHistory(hz,order=m) for m in orders}
     records = {m:deque(maxlen=3) for m in orders}
@@ -55,52 +55,72 @@ def events(frames,feed,hz,orders=(1,2)):
             mid = detector.history[detector.before]
             if mid.observation is not None:
                 current['track'] = mid.observation['track']
-                current['frame'] = frame_ids[mid.t]
+                current['frames'] = [frame_ids[s.t] for s in detector.history]
             batch.append(current)
             if len(batch)==3:
                 a,b,c = batch
+                if opportunities is not None:
+                    opportunities.setdefault(m,set()).add(b['onset_s'])
                 if b['report_jump'] and b['score']>a['score'] and b['score']>=c['score']:
                     output[m].append(dict(b,decision_s=t))
     return output,windows
 
 
-def score(clip,state,delta,hz,case,seed,order,found,windows):
+def score(clip,state,delta,hz,case,seed,order,found,windows,opportunities):
     """Compare the first post-change peak to the first transformed packet, never the best one."""
     onset = clip['optical'][0]['t']+ONSET
-    j = int(np.searchsorted(state[1],onset))
+    delivered = (state[1]>=onset)&(state[1]<=clip['optical'][-1]['t'])
     if case=='loss_side25':
-        kept = np.flatnonzero(~state[-1][j:])
-        if len(kept):
-            j += int(kept[0])
-        else:
-            if found:
-                raise ValueError('no displaced packet delivered for scoring')
-    step_time = float(state[1][j])
+        delivered &= ~state[-1]
+    j = int(np.argmax(delivered)) if delivered.any() else None
+    step_time = float(state[1][j]) if j is not None else None
     flags = [e for e in found if e['decision_s']>=onset]
+    guarded = next((e for e in flags if e['time_guarded']),None)
     row = dict(weather=clip['weather'],actor=clip['actor'],phase=clip['phase'],seed=seed,hz=hz,
                case=case,order=order,windows=windows,pre=len(found)-len(flags),peaks=len(flags),
                peak_delay_s=None,onset_error_s=None,vector_error_m=None,peak_score=None,
                opt_status='no_peak',support=False,correct_link=False,span_error_m=None,
-               event_aligned=False,expected_m=float(np.linalg.norm(delta[j])),
+               eligible=step_time in opportunities,delivered=j is not None,
+               event_aligned=False,expected_m=float(np.linalg.norm(delta[j])) if j is not None else None,
+               horizontal_error_m=None,vertical_error_m=None,right_error_m=None,plane_error_m=None,
+               expected_enu_m=delta[j].tolist() if j is not None else None,
+               effective_scale_m=None,scaled_error=None,visual_right_m=None,visual_up_m=None,
+               visual_along_m=None,report_along_m=None,visual_score=None,
+               guarded_delay_s=guarded['decision_s']-onset if guarded else None,
+               guarded_aligned=bool(guarded and guarded['onset_s']==step_time),
                east_m=None,north_m=None,up_m=None,estimated_m=None,
                time_guarded=False,min_step_m=None,implied_time_s=None)
     if not flags:
         return row
     e = flags[0]
     visual = e['visual']
-    row.update(peak_delay_s=e['decision_s']-onset,onset_error_s=e['onset_s']-step_time,
-               vector_error_m=float(np.linalg.norm(e['enu_m']-delta[j])),
+    row.update(peak_delay_s=e['decision_s']-onset,
                peak_score=e['score'],opt_status=visual['status'],support=e['transverse_supported'],
-               event_aligned=bool(abs(e['onset_s']-step_time)<1.e-6),
+               effective_scale_m=e['noise_m']*max(1.,e['scatter']),
+               event_aligned=e['onset_s']==step_time,
                east_m=e['enu_m'][0],north_m=e['enu_m'][1],up_m=e['enu_m'][2],estimated_m=e['magnitude_m'],
                time_guarded=e['time_guarded'],min_step_m=e['min_step_m'],implied_time_s=e['implied_time_s'])
+    if j is not None:
+        diff = e['enu_m']-delta[j]
+        row.update(onset_error_s=e['onset_s']-step_time,vector_error_m=float(np.linalg.norm(diff)),
+                   horizontal_error_m=float(np.linalg.norm(diff[:2])),vertical_error_m=abs(float(diff[2])))
+        row['scaled_error'] = row['vector_error_m']/row['effective_scale_m']
     if visual['status']=='available':
-        frame = e['frame']
-        linked = {o['track']:ref for o,ref in zip(clip['optical'][frame]['observations'],
-                                                  clip['targets'][frame],strict=True)}
-        row['correct_link'] = linked[e['track']]==clip['actor']
-        if 'span_change_m' in visual:
-            row['span_error_m'] = abs(visual['span_change_m']-float(delta[j]@state[4][j]))
+        def correct(frame):
+            linked = {o['track']:ref for o,ref in zip(clip['optical'][frame]['observations'],
+                                                      clip['targets'][frame],strict=True)}
+            return linked[e['track']]==clip['actor']
+        row['correct_link'] = all(correct(f) for f in e['frames'])
+        row.update(visual_right_m=visual['right_m'],visual_up_m=visual['up_m'],
+                   report_along_m=visual['report_along_ray_m'],visual_along_m=visual.get('span_change_m'),
+                   visual_score=visual['score'])
+        if j is not None:
+            ray,right = state[4][j],state[5][j]
+            projected = np.array([right,np.cross(right,ray)])@delta[j]
+            residual = [visual['right_m'],visual['up_m']]-projected
+            row.update(right_error_m=abs(float(residual[0])),plane_error_m=float(np.linalg.norm(residual)))
+            if 'span_change_m' in visual:
+                row['span_error_m'] = abs(visual['span_change_m']-float(delta[j]@ray))
     return row
 
 
@@ -109,9 +129,11 @@ def block(clip,fleet,name,hz,seed,cases):
     state = signals(fleet,clip,hz,rng)
     for case in cases:
         feed,delta = make_feed(state,case,(-1)**seed)
-        found,windows = events(clip['optical'],feed,hz)
+        opportunities = {}
+        found,windows = events(clip['optical'],feed,hz,opportunities=opportunities)
         for order in found:
-            yield score(clip,state,delta,hz,case,seed,order,found[order],windows[order])
+            yield score(clip,state,delta,hz,case,seed,order,found[order],windows[order],
+                        opportunities.get(order,set()))
 
 
 def verified_clip(folder,name):
