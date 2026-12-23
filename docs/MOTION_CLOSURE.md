@@ -19,3 +19,16 @@ Reuse Chord880's 24 clips, 12 draws per clip, packet at index 73, ± sign and ma
 Add integrated motion arms for the 5 m/s side and climb changes and the 10 m/s along-travel and radial changes. After the first packet at or beyond seven seconds, accumulate the extra velocity using the same trapezoids and add that displacement to the reported position. Retain the ordinary position noise. Also change both fields according to a 200 ms delay and according to a 150 m radial shift along the changing bearing with its derivative. The radial step precedes both measured intervals. These artificial coherent histories deliberately test an ambiguity. They do not establish how an operational receiver computes velocity.
 
 Measure the expected report-only vector by applying each contrast to the injected fields without noise. Report the actual observed vector and error including any simulator integration mismatch. Score the separate optical vector against the projected velocity perturbation as in Chord880. Use the same 2 m/s optical threshold and correct-track audit. On the shared support, count optical indications alone, report-only indications alone, both and neither. Retain the counts without confirmed optical support. Also pair against an unchanged report and the same position with unchanged velocity where available. None of these contrasts estimate operational false-alarm rates or the probability of deliberate interference.
+
+## Reproduction
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddMinutes(30).ToString("o")
+python -m unittest airwatch.test_kinematic_closure airwatch.test_closure_trial
+python -m airwatch.closure_campaign "$r" --until $until --out "$r/Closure909"
+python -m airwatch.closure_report "$r" --publish "$r/Closure909Tables"
+python -m airwatch.check_closure
+```
+
+The campaign requires the corresponding Cadence836 observations. Publishing verifies the Chord880 receipts before creating any summary. The final check uses the archived summaries. All four integrated trajectories also have a same-position, unchanged-velocity partner, for 58 paired arms per clip and noise draw. Camera measurements always span the last 20 packet intervals. The report-only measurements cover either the last 20 or the last 35.
