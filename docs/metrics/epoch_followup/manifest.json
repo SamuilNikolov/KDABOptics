@@ -1,0 +1,23 @@
+{
+  "data": {
+    "bias": "33650ca31236326c7a2d4dedb2d6211df9249f9f292ca3b202b4c5665dbf4176",
+    "drift": "c4c561233dcf81cbf188d1a26da78a0e79204763b7e7eb0c430968f98150b871",
+    "speed": "1ee7f818a538e044f503b8aa0ee0e00174fc1253a5e36215174cbc702827c7a4"
+  },
+  "sources": {
+    "airwatch/bias_trials.py": "572647c26f05350cc78d350b4fd64f53839cab6abb120de2d5710c61a84c70ed",
+    "airwatch/epoch_bias.py": "c880d550496016d1a5a40995d5d41152029721c946303dc6d8f8d8acabe4282a",
+    "airwatch/speed_profile.py": "84bed03c4eb356dc7ca06b2dd4bc8e16e29a4e631d3aeda2b54afbc5f4786130",
+    "airwatch/speed_stream.py": "b233c91349de8e716525cb4f38cf20e23dac1df65bbcdee142e13179880c7b4f",
+    "airwatch/speed_trials.py": "0776546619166baf9e56e2f5311e09090be4d665eea64f123e047514436c469d",
+    "docs/AFFINE_PLAN.md": "8bc51da4d87b3ac7da07452f88c9dd5b2b739293f869cd953366309d09be3856",
+    "docs/BIAS_PLAN.md": "732e2731960585c6a2604f06a9c9f602f8b63411d5ac3c208cae47f2477a877b",
+    "docs/SPEED_PLAN.md": "6d294c37b6ec6f63daa34b951af48b75cb3d86a6e115b640246b80c4d21d7875"
+  },
+  "tables": {
+    "drift": "41b7d7455a9d586985fb9988d7d95d7f52cf712ef29648e14d9ad9ba60711fa2",
+    "long": "eb5984940b8245623c2ef554e77daa1b40c16a671f3b1d7cdc41b1081f2474be",
+    "short": "4656ebb7877c6b231767232d0690336faab36bdd7ce68bd12aecbc1cf7d44efb",
+    "speed": "ce994428a03684d5b21a6a70c0292e372756832229162c132083851d1c080ff5"
+  }
+}
