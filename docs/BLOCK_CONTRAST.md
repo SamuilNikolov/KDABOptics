@@ -84,3 +84,18 @@ Each of the 11 interventions is processed with the Angle60 reference and the thr
 ```powershell
 python -m airwatch.block_camera "$r/Cadence836" "$r/Block891" --until $until
 ```
+
+## Analytical shift results
+
+[Block890](metrics/block_890/summary.csv) has 3,122,560 comparisons across [680 stations](metrics/block_890/stations.csv). Every row includes failed and missing responses. The `accurate` endpoint requires the correct direction, at most 5 m error and release within two seconds, with a quiet matched control and prehistory.
+
+| 25 m lateral change | Angle60 circuit | With Robust 4.5 | Angle60 maneuver | With Robust 4.5 |
+|---|---:|---:|---:|---:|
+| Fast 3 m | 43/320 | 90/320 | 38/360 | 56/360 |
+| Nominal | 233/320 | 233/320 | 246/360 | 246/360 |
+| Nominal with 200 ms sampling delay | 180/320 | 181/320 | 141/360 | 138/360 |
+| Combined | 204/320 | 204/320 | 194/360 | 187/360 |
+
+**Averaging helped with fast errors but still left most 25 m shifts unresolved at the required accuracy.** For fast 3 m error, the Robust 4.5 addition gained 47 and 18 accurate lateral responses without losing any, with median vector errors of 3.82 and 4.85 m among signed indications. A 25 m vertical change gained 69 and 74 prompt accurate responses. Neither family achieved a prompt accurate 15 m lateral response under those fast errors. The nominal totals conceal two gains and two losses on circuits and one of each on maneuvers. Simultaneous timing errors remain difficult.
+
+The more sensitive Plain comparison reached 236 and 309 accurate lateral estimates at 25 m with fast errors. Its 5,045 indications in the 31-hour intermediate-correlation control disqualify it as a general rule. Even Robust 4 exceeded the control goal. Of the three additions surviving that screen, Robust 4.5 gained 1,442 prompt accurate responses and lost 889 across all non-control, non-radial arms. Robust 5 gained 544 and lost 558. Robust 5.5 gained 249 and lost 317. These are repeated development comparisons, with no independent confirmation. The losses motivate testing how to use measured local error without assuming that every trial has worst-case covariance.
