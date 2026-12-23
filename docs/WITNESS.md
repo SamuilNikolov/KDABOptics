@@ -27,6 +27,27 @@ The [simulation](../airwatch/latency_witness.py) uses the omitted-age condition 
 
 Each block of 120 batches pairs all eight conditions with 15 histories per clip, balancing five pairs of absolute shift sizes (10/65, 15/35, 20/40, 30/60 and 25/50 m) and three onsets (2 s before, simultaneous and 2 s after the cache change). Each history replays the 24 fixed synthetic camera clips. Each clip has a clean control and four displacements, one in each direction for each size. Displacements follow the noisy reported velocity direction. All clock policies and conditions see the same target reports. Count the repeated controls once per policy and condition. The main image rule requires a bias-checked change and a linked median optical component above 2 m in that direction. Success requires the correct first sign, a retrospectively verified identity, no early alert and a silent paired control. All opportunities count in the denominator, including missing links and timing matches.
 
+### First balanced block
+
+[Counts for all rules](metrics/latency936/witness120.csv) · [Matched differences by direction, size and onset](metrics/latency936/paired120.csv)
+
+With a separate time source and 20 ms additional noise, smoothing brought the share of camera-backed estimates within 5 m from 10.2% to 33.8% across all shifted opportunities. The largest practical improvement was when both changes happened together, from 11/480 to 179/480. The 25 m subset alone improved from 12/144 to 55/144. None of these measurements establishes field accuracy. At 1 Hz most shifts still lacked a camera-backed estimate within 5 m.
+
+| Camera-backed rule | False / 360 | Correct sign / 1,440 | Within 5 m / 1,440 |
+|---|---:|---:|---:|
+| Original timing | 82 | 433 | 147 |
+| Precise, matched reports only | 0 | 569 | 440 |
+| Precise, carry recent correction | 0 | 648 | 486 |
+| Precise, smooth small changes | 0 | 647 | 487 |
+| Moderate noise, smooth | 0 | 626 | 451 |
+| High noise, smooth | 3 | 497 | 323 |
+| Sparse matches, smooth | 1 | 331 | 229 |
+| Shared cache, smooth | 79 | 406 | 128 |
+| Three-second loss, matched only | 0 | 0 | 0 |
+| Three-second loss, smooth | 0 | 420 | 236 |
+
+The reference must supply new information. A second field derived from the compromised cache left 79 false controls and reduced distance accuracy. Requiring explicit image support also costs coverage. With precise smoothed timing, motion alone got 702/1,440 within 5 m and 1/360 false, compared with 487/1,440 and 0/360 with the camera. Zero observed false alerts in one block does not establish a reliable false alarm rate. These are paired observations on the same 24 recordings. Different timestamp policies are exploratory comparisons on one block.
+
 ### Reproduce with the local Cadence836 cache
 
 Choose a new output directory and an explicit UTC deadline. The worker also checks a local STOP file, a 3 GiB free space reserve and a 40,000 batch ceiling. Each completed batch stores per-clip paired outcome flags with a digest. The report checks the study design and every selected digest.
