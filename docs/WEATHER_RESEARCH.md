@@ -148,6 +148,10 @@ The first factor is the monochrome image passed to motion detection and recognit
 
 The output records filtering time separately because the initial grayscale conversion moved outside the analyzer. Compare the **sum** of filtering and inference for each exposure with the 30 Hz budget. Repeating the original conversion also provides a check that the new timing boundary preserves the control's visual observations.
 
+After both runs complete, execute `python -m airwatch.contrast_audit Contrast811 --control NativePair811`. The control table counts changes to canonical observations and changes to ordered track and label pairs separately. The effects table changes one factor at a time while holding the other fixed. Gains and losses refer to correct typing on the same exposures. New and removed errors count transitions into and out of wrong labels, including changes to abstention.
+
+The stability table counts ticks correctly typed in **all five** recordings of each maneuver. Its common controls are the ticks where both stock renders were correct under all four treatments. The three color outcomes together cover three times that number. The paint table also gives the individual treatment's own stock controls. The narrower common set avoids crediting a treatment for dropping difficult examples from its controls.
+
 ## Camera vibration and stabilization
 
 Run `python -m airwatch.mount_replay Mount811` to validate the 20 Full HD heavy-rain Diamond captures. Append `--execute` for the 80 serial CPU replays. The guarded pipeline uses the same 1280 × 720 nominal calibration for all four treatments within each shot.
