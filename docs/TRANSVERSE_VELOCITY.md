@@ -39,6 +39,29 @@ Track course and body heading may differ. The course intervention says nothing a
 - `paired` counts confirmed windows with an unchanged control free of early and post-change alerts. `quiet_usable` excludes controls with no verified all-post vote. Compare paired responses both to all windows and to quiet usable controls. Response times are measured at availability and only for paired responses.
 - Error is the Euclidean distance from the injected velocity **projected onto the true tangent plane**, using verified individual comparisons regardless of alerts. Form the median and p95 within each window. Across windows report quantiles of these statistics separately. `signed_mps` aligns the measured right or up component by the injected sign before aggregation. Reference data enter only the simulator and the downstream audit.
 
+## Measured results on the synthetic camera recordings
+
+The [verified results](metrics/rates_842/summary.csv) cover 72,576 comparisons. The table below uses noisy reports, the 2 m/s threshold and 288 windows per setting. Control responses count windows with a post-change crossing on unchanged reports. Quiet controls exclude both early and later crossings. Paired counts require usable quiet controls and verified first responses. Delay is the median availability time after onset for the first qualifying vote made entirely of post-change measurements in the 5 m/s lateral case.
+
+| Optical window | Scale | Control responses | Quiet controls | Paired lateral 2 m/s | Paired climb 2 m/s | Paired lateral 5 m/s | Delay |
+|---|---|---:|---:|---:|---:|---:|---:|
+| 0.4 s | Report range | 7 | 276 | 275 | 273 | 276 | 0.67 s |
+| 1 s | Report range | 0 | 288 | 288 | 288 | 288 | 0.95 s |
+| 2 s | Report range | 0 | 288 | 288 | 288 | 288 | 1.45 s |
+| 0.4 s | Visual span | 27 | 257 | 236 | 256 | 257 | 0.67 s |
+| 1 s | Visual span | 4 | 284 | 253 | 284 | 284 | 0.95 s |
+| 2 s | Visual span | 4 | 284 | 231 | 284 | 284 | 1.45 s |
+
+**For a velocity-only change, start with the one-second fit at report range and a 2 m/s threshold.** The median of per-window median transverse errors on unchanged reports was 0.41 m/s, compared with 0.63 for the shorter fit and 0.35 for the longer one. The two-second fit added half a second to the median response. The one-second span estimate had a median error of 0.57 m/s. Retain it as a separate check when the reported position itself is questionable. The report-range result does not validate the scale it uses.
+
+At the proposed setting a 1 m/s lateral change produced only 38/288 paired responses. Reducing the threshold to 1 m/s raised this to 191/288 but left just 191 usable quiet controls. The full count for 2 m/s changes at the 2 m/s threshold describes whether a vote crossed at least once over nine seconds. Individual estimates fluctuate around the threshold, so the count cannot be read as instantaneous accuracy.
+
+### Why the direction matters
+
+At the one-second report-range setting, a 10 m/s change along horizontal travel yielded 239/288 paired responses, including 19/48 for the A320neo and 72/72 for each Diamond. The median projected change was only 1.22 m/s for the A320neo and 1.88–1.95 m/s for the Diamonds. Aspect and speed differ across passes. A 10 m/s radial change gave **zero** paired responses. The same camera responded to 201/288 eastward and 288/288 northward changes of 3 m/s, and to 288/288 horizontal course changes of 5°. The 200 ms velocity lag produced four paired responses. Timing remains a possible explanation for small differences.
+
+The weather panels share these trajectories and the heavy-rain subset contains only Diamonds. No new aircraft passes or real receiver traffic were collected. Use these results to prioritize further evaluation, without inferring a field detection probability.
+
 ## Local replay
 
 With the earlier Cadence836 cache and project Python environment, use a separate output folder. The worker stops between blocks at the supplied deadline and checks receipts before resuming.
