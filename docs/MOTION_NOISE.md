@@ -15,3 +15,12 @@ Keep the eight [report covariance models](NOISE_FIT.md). Give each of them a sec
 * **Guard** blends the previous aligned estimate with the original Linked estimate using the fitted weight of the jitter alternatives. It tests whether retaining the older method when timing appears irregular would help. It does not change eligibility.
 
 Use the same Gate902 development stations, two delay conditions, nine measurement settings, directions and magnitudes as [Precision914](STEP_PRECISION.md). Include the original Linked and the earlier aligned weighted fit as exact references. Require the same baseline outcomes, controls and counts. Show gains and losses versus each. Both the selection of alternative models and their evaluation are exploratory. Later data cannot turn these measurements into a prospective test.
+
+## Reproduction
+
+With the original 680 local receipts under `Results/Recognition/weather/Gate902`, run the following with a new output path. The second command verifies the published summaries without needing local receipts. It checks both earlier references, coverage, matched gains and losses, error quantiles and weight ranges.
+
+```powershell
+python -m airwatch.motion_fit_report --source Results/Recognition/weather/Gate902 --publish Results/Motion916
+python -m airwatch.motion_fit_report
+```
