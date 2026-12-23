@@ -24,3 +24,9 @@ Given one optical track already associated with a report stream, what discrepanc
 4. **Field validation.** Requires synchronized local camera and decoded feed recordings, a surveyed or independently calibrated camera pose, a height datum check and reference correspondence independent of the compared report. Synthetic outcomes cannot establish these facts.
 
 Archive the configurations, full denominators, direction-dependent sensitivity, initial and steady errors, timing of decisions and matched controls. Counts on overlapping windows and repeated measurements should never be presented as independent flights. Any change informed by prospective results requires a fresh confirmation set.
+
+## Second motion family under preparation
+
+`airwatch.analytic_pass.Pass` evaluates a path relative to the optical center without calling the airport flight simulator. At time zero, the defined horizontal speed, bearing, course and height are exact. In a fixed basis pointing forward and right at zero, acceleration has a constant longitudinal component and a sinusoidal lateral component. Vertical acceleration is constant. The closed-form position, velocity and acceleration are computed at the requested times, including distinct report and exposure times. Course does not establish body yaw, pitch or bank.
+
+The path's clearance test lower-bounds **horizontal distance to the camera and height above the eye**, without examining any sensor samples. It makes no claim about obstacles, terrain or visibility. Hand-constructed fixtures check derivatives, signs and clearance over the valid interval from −17 to +10 seconds. No random validation draws were needed to implement these checks. The eventual sampling protocol must specify prior distributions, exclusions, a bounded redraw procedure and the number of geometric redraws reported.
