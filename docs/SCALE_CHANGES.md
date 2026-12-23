@@ -22,3 +22,14 @@ $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
 python -m unittest airwatch.test_scale_changes
 python -m airwatch.scale_controls "$r/Scale897" --until $until
 ```
+
+## First-response sensitivity
+
+Scale898 tests the same 18 policies on 680 development stations with new measurement draws, new maneuver geometry and repeated circuits. Keep the 41 interventions and the simultaneous onset delay of either 0 or 200 ms. Profiles cover nominal, fast, 6 m intermediate correlations of 0.65 and 0.8, slow, switching, combined, and two independent error replacements. For replacements draw an independent stationary 6 m error beginning at onset. Use either 3 m or 6 m stationary errors before the change, with correlation 0.9 throughout. Both the shifted inputs and their unchanged controls share that replacement.
+
+Compare first decisions against the unguarded version of each block branch as well as the unmodified Angle60. A guard can delay the original fitted jump or replace it with another source on the same packet. The source code 1 denotes a jump, 2 a level, and 3 a block. Keep the original estimate each branch supplied. Re-estimation improvements from Refit895 must be reported separately.
+
+```powershell
+python -m unittest airwatch.test_scale_trials
+python -m airwatch.scale_trials "$r/Scale898" --until $until
+```
