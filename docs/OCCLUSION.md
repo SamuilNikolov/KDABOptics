@@ -41,3 +41,20 @@ For each image arm, `eligible` requires a gap fit after onset and `verified` req
 python -m airwatch.occlusion_report controls "$r/Cadence836" "$r/Occlusion884" --publish "$r/Occlusion884Tables"
 python -m airwatch.occlusion_report recorded "$r/Cadence836" "$r/Occlusion885" --publish "$r/Occlusion885Tables"
 ```
+
+## Unchanged controls
+
+The [Occlusion884 control archive](metrics/occlusion_884/summary.csv) contains 118,240 scheduled gaps, 14,780 per condition. The combined condition allowed 11,160 fits because longer omissions overlapped other scheduled gaps. All other conditions allowed 14,780 fits. The comparison thresholds are nested.
+
+| Noise setting | Contrast | Timed | Guarded | Strict |
+|---|---:|---:|---:|---:|
+| Matched | 1 | 0 | 0 | 0 |
+| Larger | 276 | 0 | 0 | 0 |
+| Slow 6 m | 0 | 0 | 0 | 0 |
+| Fast 6 m | 2,774 | 3 | 0 | 0 |
+| Rough bearing | 554 | 0 | 0 | 0 |
+| Switching noise | 190 | 13 | 12 | 3 |
+| Clock | 52 | 0 | 0 | 0 |
+| Combined | 796 | 9 | 4 | 0 |
+
+Optical contrast alone responded to 18.8% of the fast 6 m controls. Guarded removed those responses. Switching noise still produced three Strict responses. Even a strong gap fit cannot establish the cause of a discrepancy. The [receiver](SOURCE_HEALTH.md) exposes all four as diagnostic fields without extending the continuous alert across gaps.
