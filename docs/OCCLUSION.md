@@ -1,0 +1,32 @@
+# What if the camera loses the aircraft at the instant the report jumps?
+
+[Recorded877](JOINT_CHANGE.md) showed a sharp loss of sensitivity when a 0.4 s blackout straddled an injected shift. The 25 m lateral change fell from 206 signed Joint5 indications to 50 in 288 synthetic replays. Every attached estimate disappeared. The tests below are additional **development work** prompted by that result. They leave the previously frozen validation policies unchanged.
+
+## One attempt on return
+
+Use position reports at 5 Hz. Look for six consecutive paired bearings, one or two reports with no optical measurement, then three consecutive paired bearings. Require the same track, association epoch and camera origin on each side. An invalid position, report separation above 300 ms, or a gap above 650 ms between observed endpoints on either measurement clock cancels the comparison. No interpolation is used. The method does not re-identify the aircraft after a broken association.
+
+At the third returning sample, compute an optical jump from the nine visible samples using their actual packet times and the same quadratic [contrast](REPORT_STEPS.md). The reported position enters these residuals. The optical jump measures a change in disagreement and cannot establish independent 3D coordinates. Search the uninterrupted position stream only for a possible report onset, from the first missing bearing to the first returning bearing. Choose the largest scatter-adjusted report jump. Retain the optical time bracket separately from the narrower report bracket.
+
+| Rule | Additional requirements, cumulative |
+|---|---|
+| Contrast | At least two prior reports inside the angular gate, optical score at least 4 and cosine above 0.7 between jump and post-gap mean |
+| Timed | Report jump score at least 5 after allowing ±250 ms of motion |
+| Guarded | Agreement with the projected report jump within the larger of three contrast noise scales and 35% of report jump size |
+| Strict | At least four prior reports in gate, guarded time score at least 6 and optical score at least 5 |
+
+Both jump measures share report data. They must not be treated as two independent votes. Errors in the retained identity, camera alignment, report timing or local motion fit may all produce a misleading estimate.
+
+## Tests
+
+Occlusion884 uses 20 matched draws on each of the five analytical circuits, separately for each of eight settings, including fast and slow 6 m position errors, changes in timing and combined disturbances. Mask one or two optical measurements near each five-second boundary. Count possible comparisons, usable gaps and false responses separately. The combined setting already includes one-second losses. Skip intervals overlapping those losses but keep them in the number scheduled. These are repeatable stress tests with known continuity and artificial gap frequency.
+
+Occlusion885 uses the original 24 synthetic 720p clips and 12 report draws. Mask 0.2 s starting at onset, 0.4 s centered at onset, 0.4 s starting at onset, or a full two seconds centered at onset. Preserve all preceding and returning observations. Measure the first candidate after onset without searching for a more favorable match. Audit all visible frames from the beginning to the end of the gap fit against the withheld reference. The clock for these results is the exposure clock, before transport and buffering.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m unittest airwatch.test_occluded_change
+python -m airwatch.occlusion_controls "$r/Occlusion884" --until $until
+python -m airwatch.occlusion_recorded "$r/Cadence836" "$r/Occlusion885" --until $until
+```
