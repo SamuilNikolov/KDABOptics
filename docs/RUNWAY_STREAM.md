@@ -23,3 +23,14 @@ A 150 m increase in slant distance begins after seven seconds. The [standard pos
 | 45 m | 0 | — | — | 708 m |
 
 The 10 m result became unresolved again while the offset was still present. On the separate A320neo squall replay the same four limits produced no persistent sign in either channel. These are overlapping decision packets on two previously used synthetic examples. They do not describe independent events. Selecting a narrower width after seeing a response is inappropriate.
+
+## Local video
+
+```powershell
+$r = "Results/Recognition/weather"
+python -m airwatch.runway_film "$r" "$r/Depth912"
+```
+
+The 16-second video `Depth912/KDAB_Runway_Depth.mp4` shows the same DA42 replay with the conditional intervals on a common scale. The gold marker is the injected radial distance change. The teal bar requires three signed comparisons. The gray bar includes zero or has insufficient persistence. The small inset follows the earlier linked image track for display only. Both interval calculations use every eligible measured direction. The original Fast angle-based position check had no sustained indication over this clip. The aircraft's actual bearing still changes during departure.
+
+The builder requires the native archived synthetic camera recording and the corresponding Cadence836 observations. It matches the packet clock, verifies the crop identity against withheld labels, and decodes all 480 output frames at 30 fps. The 1920 × 1080 layout embeds original 1280 × 720 imagery. A timeline, preview sheet and hashes are written alongside the video.
