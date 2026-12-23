@@ -9,6 +9,7 @@ import numpy as np
 
 from flight import sample
 from .gap_evidence import GapScan,Packet,limits
+from .prior_scatter import PriorScatter,adjusted
 from .reserve_protocol import identifier
 
 
@@ -62,11 +63,13 @@ def evaluate(packets,info,hz,orders=(1,2)):
     counts beside time-based rates and never pool overlapping detector arms.
     """
     detectors = {m:GapScan(hz,m) for m in orders}
+    scale = PriorScatter(hz)
     totals = {(m,g):Counter() for m in orders for g in limits(hz)}
     examples = {k:[] for k in totals}
     phases = {k:Counter() for k in totals}
     valid = invalid = 0
     for p in packets:
+        prior = scale.push(p)
         scored = 0<=p.available<info['period']
         if scored:
             valid += int(p.point is not None)
@@ -79,20 +82,26 @@ def evaluate(packets,info,hz,orders=(1,2)):
                 k = m,budget
                 row = totals[k]
                 row['tested'] += 1
+                row['calibrated'] += int(prior is not None)
                 if not e['peak']:
                     continue
                 row['raw'] += 1
                 if not e['time_guarded']:
                     continue
                 row['alarms'] += 1
+                score = adjusted(e,prior)
+                row['adjusted'] += int(score>=5.)
+                row['cold_alarms'] += int(prior is None)
                 label = phase(info,e['onset_s'])
                 phases[k][label] += 1
                 # Bound the audit examples even under severe model mismatch.
                 if len(examples[k])<3:
                     examples[k].append(dict(decision_s=e['decision_s'],onset_s=e['onset_s'],
                                             phase=label,bracket_s=e['bracket_s'],score=e['score'],
-                                            min_step_m=e['min_step_m'],time_score=e['time_score']))
+                                            min_step_m=e['min_step_m'],time_score=e['time_score'],
+                                            prior=prior,adjusted_score=score))
     return [dict(order=m,budget=g,seconds=info['period'],valid=valid,invalid=invalid,
                  tested=row['tested'],raw=row['raw'],alarms=row['alarms'],
+                 calibrated=row['calibrated'],adjusted=row['adjusted'],cold_alarms=row['cold_alarms'],
                  phases=dict(phases[m,g]),examples=examples[m,g])
             for (m,g),row in totals.items()]

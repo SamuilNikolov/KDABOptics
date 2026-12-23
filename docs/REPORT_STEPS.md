@@ -62,3 +62,37 @@ Run `python -m airwatch.step_availability Results/Recognition/weather/Cadence836
 | 10 | 3/288 | 175/288 | 260/288 |
 
 At 10 Hz the fit and its neighbors need 20 packets in sequence. A single lost packet inside that sequence interrupts the current scan. More frequent reports can therefore reduce exact-onset eligibility even when the optical average remains usable. The relaxed columns describe hypothetical schedules. Crossing a long gap changes timing uncertainty and can invalidate identity or smooth-motion assumptions. Any relaxed estimator needs control runs with gaps and genuine maneuvers before interpreting its extra responses.
+
+## Evaluating relaxed gap limits
+
+After the two earlier studies complete, use the same source folders and a fresh UTC deadline.
+
+```powershell
+$until = (Get-Date).ToUniversalTime().AddHours(3).ToString("o")
+python -m airwatch.gap_campaign "$r/Cadence836" "$r/Steps837" "$r/Gaps838" --until $until
+python -m airwatch.gap_report "$r/Cadence836" "$r/Steps837" "$r/Gaps838"
+python -m airwatch.circuit_campaign "$r/Circuits839" --until $until --repeats 10
+python -m airwatch.circuit_report "$r/Circuits839"
+```
+
+The gap study applies **the same loss mask** to noisy, delay, lateral 25 m, vertical 10 m and radial 150 m conditions. The strict lateral replay must reproduce the earlier peak counts, eligibility, first guarded decision time and alignment. At 1 Hz cap the largest allowed interval at 2.25 s. At other rates test 1.5, 2.25 and 3.25 nominal report intervals. Each fit uses the delivered packet times with no interpolated positions. An explicit invalid fix always clears the fit. A new optical lock, ambiguous association or long gap prevents camera support even when a trajectory estimate remains possible.
+
+Score the **first guarded alarm** after the intervention. Its time bracket runs from the last report before the fitted jump, exclusive, to the first report after the jump, inclusive. An alarm is aligned only if the bracket contains the true intervention time. Extra opportunities can also introduce an earlier incorrect alarm, so compare both gains and losses relative to strict scanning. The noisy control has no step. A delayed report has a real spatial discrepancy attributable to timing in this simulation. Report the number of alerts in both controls, regardless of timing. Keep errors conditional on bracket coverage separate from the fraction of all trials with a correctly bracketed estimate within 5 m.
+
+## Full-circuit controls
+
+The circuit study uses **analytical report trajectories without images**. It measures how often the report continuity test reacts to a maneuver, noise or a time error. It cannot measure the optical monitor's false alarm rate. Each trial runs from lineup through taxi back to the starting point, with 12 s of unscored history. Across the five aircraft one repeat covers 3,720 s per condition and rate. Count decision times inside the scored interval. Normalize by elapsed time, including gaps, and inspect tested opportunities and circuits with alerts. Multiple peaks can belong to one disturbance. Overlapping detector settings and shared trajectories must not be pooled as independent hours.
+
+| Control | Change relative to the baseline measurement process |
+|---|---|
+| matched | 3 m standard deviation per axis with correlation 0.9 at 200 ms |
+| missing | Omit 15% of reports at random |
+| clock_step | Use positions from 200 ms earlier during the second half of every minute |
+| time_jitter | Perturb measurement time by Gaussian noise with 40 ms standard deviation, clipped to ±120 ms |
+| short_memory | Reduce correlation at 200 ms to 0.4 |
+| larger_noise | Raise position noise to 6 m per axis |
+| invalid_fix | Mark position unavailable for four seconds beginning 30 s into each minute |
+
+Alongside the raw and time-guarded scores, test a conservative noise adjustment. For each triple of timestamps, subtract the middle position from the linear interpolation of the two neighbors. Normalize the length of this residual by its modeled per-axis standard deviation times 1.53817, the median length of a three-component standard normal vector. Take the median of up to the last 12 nominal seconds or 30 triples, whichever is larger. Exclude **all packets** in the three fits used to select the current peak. A gap over 2.25 reporting intervals or an invalid fix clears the scale estimate. With fewer than 12 earlier triples, keep the original score. Otherwise clip the scale to [1, 4] and use the larger of that scale and the fit's existing scatter adjustment.
+
+This adjustment can only suppress alerts. Real acceleration can increase the inferred scale. A reduction in control responses is useful only if measured alongside sensitivity to known discrepancies on separate positive trials. Phase counts identify the fitted onset phase of time-guarded peaks. They are counts, without normalization by phase duration.
