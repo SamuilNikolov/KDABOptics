@@ -1,0 +1,65 @@
+{
+  "comparisons": 147456,
+  "lf_tables": {
+    "summary.csv": "b3fbddd107d045192da49afa63a3066ffd37a9c27561cb83e612201726c0b982"
+  },
+  "plan": {
+    "channels": {
+      "change4": [
+        4.0,
+        3.0,
+        null
+      ],
+      "change5": [
+        5.0,
+        4.0,
+        null
+      ],
+      "joint3": [
+        3.0,
+        3.0,
+        "peak"
+      ],
+      "joint4": [
+        4.0,
+        3.0,
+        "nominal"
+      ],
+      "joint5": [
+        5.0,
+        4.0,
+        "nominal"
+      ],
+      "joint_soft": [
+        4.0,
+        3.0,
+        "soft"
+      ]
+    },
+    "code": {
+      "anchor_trial": "f22a1c88b915b802092a2ca7c0f07adb22d4fa32dd59f9ce00935429b2ee8969",
+      "change_recorded": "28e8a7c364b3dcd0a80221ba4b37e7824f349f2361cfd897dd0c953a962c039c",
+      "change_recorded_campaign": "dc4f316f324e0e3a92aa5952d03c4bc26c443cd5a043ff0a87b4bb8082f76e10",
+      "change_stream": "cc3a10423f46449bc33ed9a84d74d8fc30c134e079d035ac5b3105c7443616f3",
+      "joint_change": "bfcf2711ac10b8ec7c90747deea22b6ad4c41e068123f66f2d91060b5581c9bc",
+      "joint_controls": "6922292dfbc575526ea3f8ad18daa8610a102be1cb4695e6e470abf3ad5aa9b0",
+      "joint_observer": "304b47b99d552dad0359682a262a45006201ef0bec7e164177a3421e6a2ea926",
+      "local_replay": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "step_evidence": "541ea47b4799c7a22dd3e4bbd33d1112806ac4c492754d4c424b40bc36d7c939"
+    },
+    "experiment": "recorded877",
+    "floor": [
+      6.0,
+      0.975,
+      4.75
+    ],
+    "follow": 2.2,
+    "keep": 8,
+    "prior": "3ca3aea8114a84f569b71550e7c50d8f92fa41549b9162b28d35ac247d8fcbfd",
+    "references": "8f1d9b28fd681039fbd55ba65fea4a388d4a9d8ef6421dd83e5a10de69228d06",
+    "split": "development",
+    "tasks": "97f71a4165f25df33ebe52f34cfaada448721b6f23b20683d93c29f8bb2204ee"
+  },
+  "report": "a233335b2a69ef9ede5f0a54616237b5f5fe3993478a2560a8c6984cbaab6f65",
+  "results": "8188723b315881dd5ff1545ac163ca6833daedaef94d92a8be579eda6221b4a5"
+}

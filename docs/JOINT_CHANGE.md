@@ -121,3 +121,24 @@ Joint5 improved the estimate at the first response in 246 of 258 matched attache
 Matched 10 m and 15 m lateral shifts produced only 13 and 139 Joint5 signed responses, respectively. For matched 50, 100 and 150 m lateral shifts, all 320 stations in each group responded with the correct direction and the attached fits identified the first altered packet in all three groups. At 150 m the median optical change error was 2.39 m compared with 106.79 m for the immediate rolling estimate. These results assume an abrupt step and a continuous optical association. Quick6 illustrates the cost of rapid position errors. None of its 22 attached optical estimates at 25 m was within 5 m.
 
 [Timing, sensitivity and estimate errors](metrics/joint_876/summary.csv) · [Checksums](metrics/joint_876/manifest.json) · [Selection rule](INTEGRITY_VALIDATION.md)
+
+## Recorded877 · synthetic camera results
+
+The [full table](metrics/recorded_877/summary.csv) reconciled 147,456 comparisons, including the original Peak results for the same optical histories and noise draws. Each row below has 288 opportunities, from 24 synthetic clips at 720p with 12 report draws. There are no new rendered flights. Delay is measured on the exposure clock without delivery buffering. A signed change needs a quiet usable paired control and verified attribution from the relevant optical history. A signed response means the correct half-plane. The estimate can still be inaccurate.
+
+| Injected change | Peak signed | Joint5 signed | Joint5 by 2 s | Attached jump | Jump within 5 m | Rolling estimate within 5 m |
+|---|---:|---:|---:|---:|---:|---:|
+| Lateral 10 m | 90 | 9 | 9 | 9 | 9 | 7 |
+| Lateral 25 m | 287 | 206 | 186 | 186 | 183 | 0 |
+| Lateral 100 m | 276 | 276 | 206 | 179 | 176 | 0 |
+| Vertical 10 m | 170 | 41 | 41 | 41 | 40 | 35 |
+| North 25 m with 200 ms lag | 275 | 191 | 189 | 189 | 184 | 7 |
+| Lateral growth 2 m/s | 196 | 0 | 0 | — | — | — |
+
+The last two columns compare optical estimates against the first altered packet on the same attached fits. Vertical here describes the injected change. The scoring target remains its projection onto the optical plane. Under the mixed change, only 18 of 189 full ENU report jumps were within 5 m of the geographic translation. Their median error was 9.12 m. The optical contrast reached 2.32 m median transverse error. Timing and position remain confounded in the full report change.
+
+For 25 m lateral steps, the median matched jump error was 1.99 m versus 10.48 m for the current rolling mean. All 186 attached fits correctly located the first altered report. Among 175 verified follow-ups 2.2 s after first response, 146 rolling estimates were within 5 m versus three at that first response. Those follow-ups have a different denominator. The Joint5 response counts were 29/48 for Heavy, 91/120 for ReserveLight and 86/120 for ReserveSquall. The Heavy group contains only the two Diamond models and the other groups include more aircraft. Weather alone cannot explain the difference.
+
+**The main loss was interruption at the change.** Masking 0.4 s of camera observations around onset reduced Joint5 from 206 to 50 signed responses at 25 m and eliminated every attached fit. Peak retained 282. With no prior association or a two-second interruption, neither rule produced a verified response at 25 m. At 100 m Joint5 gave 12 raw indications in each of those latter conditions, all with unknown attribution. The intact camera trials had zero Joint5 indications on the unchanged, 200 ms delayed and 150 m purely radial controls. These are short clips, so they cannot replace the full-circuit false-response study.
+
+The sharp-change rule misses gradual errors and can lose its comparison across a visual interruption. Preserve the [drift measurements](DRIFT.md) separately. A future gap-aware test must retain or verify the same optical association, expose the missing interval explicitly and evaluate false responses with gaps in unchanged data.
