@@ -9,7 +9,7 @@ METRICS = Path(__file__).resolve().parents[1]/'docs'/'metrics'
 STUDIES = ('contrast_811','decisions_821','line_811','mount_811','native_pair_811',
            'native_pose_811','paired_paint_821','portable_series_811','rate_811','repeat_822',
            'reserve_811','row_811','row_flow_811','training_821','training_822','transfer_822',
-           'velocity_811')
+           'uhd_serial_811','velocity_811')
 COUNTS = ('correct','wrong','abstained','missed')
 
 
@@ -94,6 +94,13 @@ def verify_controls(root):
             checked += 1
     if checked!=30:
         raise ValueError('incomplete decision comparison')
+    for r in rows(root/'uhd_serial_811/paced.csv'):
+        slots,processed,stale,injected,late,on_time = (
+            int(r[k]) for k in ('slots','processed','stale','injected','late','on_time_correct'))
+        if (slots!=540 or processed+stale+injected!=slots
+                or sum(int(r[k]) for k in COUNTS)!=processed
+                or not 0<=on_time<=min(int(r['correct']),processed-late)):
+            raise ValueError('inconsistent paced UHD comparison')
 
 
 def verify(root=METRICS):

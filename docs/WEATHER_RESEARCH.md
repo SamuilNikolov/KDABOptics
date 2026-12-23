@@ -294,6 +294,23 @@ After completion, run `python -m airwatch.rate_audit NativePair811 Rate811`. The
 
 The [coverage counts](metrics/rate_811/coverage.csv) give no credit for skipped ticks. The bursty run labeled a white departing DA62 as DA42 once. It also produced seven calls near partial aircraft at the edge and one unexplained call. The 24 Hz schedule had two edge calls. These [exceptions](metrics/rate_811/errors.csv) are separate from fully projected secondary labels. At 15 Hz, regularly spaced updates finished before the next scheduled tick on every analyzed frame. At 24 Hz, seven updates ran over their interval. Use 30 Hz where delivery allows it and evaluate regular 15 Hz when compute is limited. The [timings](metrics/rate_811/timing.csv) cover serial offline recognition on this Windows laptop under variable load. Live camera queues need a separate measurement.
 
+### Paced 4K after training
+
+**The laptop nearly kept pace with a saved 4K30 departure after training finished.** This is one 18-second heavy-rain blue DA42 recording at 3840 × 2160. The joint UHD analyzer searches at reduced resolution and uses native image detail for anchor and silhouette estimates. Its settings differ from the Full HD guarded comparison. The [live capture test](#compact-uhd-transfer) delivered 23.40 fps at 108.37 ms p95 age. These file measurements exclude rendering, transport and display.
+
+The [unpaced repeats](metrics/uhd_serial_811/throughput.csv) decoded one frame ahead and ran at 55.09–65.03 fps. All four reproduced the full observation digest from the earlier, slower replay under concurrent workloads. This comparison cannot attribute the entire difference to training load. Each run classified 404 exposures correctly with 116 withheld labels, 20 misses and no wrong types.
+
+The [paced repeats](metrics/uhd_serial_811/paced.csv) scheduled one exposure every 33.33 ms and included serial decoding and inference in the deadline. Each processed 539 exposures, skipped one stale frame and returned 407 correct primary labels with 114 withheld, 18 misses and no wrong labels. Skipping an exposure changes the motion history, so the unpaced and paced decisions need not match. A processed frame can arrive too late. Track deadline failures separately from recognition errors.
+
+| Run | Group detector windows | Frame age p95 | Late decisions | Correct and on time / 540 |
+|---|---|---:|---:|---:|
+| 1 | No | 29.90 ms | 6 | 404 |
+| 2 | Yes | 29.25 ms | 7 | 404 |
+| 3 | Yes | 29.64 ms | 14 | 395 |
+| 4 | No | 30.05 ms | 9 | 403 |
+
+Run `python -m airwatch.uhd_pipeline UHDSerial811 --grouped-vs UHDPipeline811`, then `python -m airwatch.uhd_paced UHDPacedSerial811`. Both use two decoder threads and one OpenCV thread. The paced timer starts after opening the recording. The unpaced throughput includes open and close. Both exclude loading weights. Do not extrapolate this one-file result to a six-camera system or a sustained outdoor session.
+
 ## Color conversion and local contrast
 
 **Keep the original grayscale conversion as the development default.** Removing the channel weights slightly improved matched bearing precision, but fewer exposures were correctly typed across all five finishes. Adding local contrast produced new errors in both directions between the Diamonds. The [control replay](metrics/contrast_811/control.csv) reproduced all 10,800 native guarded observation records exactly, excluding timing.

@@ -10,7 +10,7 @@ from .check_archive import verify,verify_files,counts
 class ArchiveTests(unittest.TestCase):
     def test_published_results(self):
         n,report = verify()
-        self.assertEqual(n,76)
+        self.assertEqual(n,78)
         self.assertEqual(report,{'target':(10166,73,285,157),'secondary':(1153,393,1051,1844)})
 
     def test_windows_checkout_and_changed_values(self):

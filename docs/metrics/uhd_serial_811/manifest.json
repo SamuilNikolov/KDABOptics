@@ -1,0 +1,42 @@
+{
+  "lf_tables": {
+    "paced.csv": "df489ef908d1ffcd3b6a2f8aa4bfb0cb32e5ba1911e131f6becd9b3638c0e4e9",
+    "throughput.csv": "3208e23e2819b7cf96a75dc5e1c318437f582096f33c5e5261ef6d0ce54178ca"
+  },
+  "original_receipt": {
+    "code": "70aff858727f2ce81c62aa379234bc59c2b99c986d0471f3de8dffcaa6892d4c",
+    "reference": {
+      "anchors": "UHDAnchor811",
+      "architecture": "AMD64",
+      "backend": [
+        "CPUExecutionProvider"
+      ],
+      "decoder_threads": 2,
+      "grouped_vs": "UHDPipeline811",
+      "inputs": {
+        "Live.mp4": "b8c877a3cf296b848577c679a23b9a219f815bea1eb2150a1c13713a8da2e4dd",
+        "film.json": "6fe3a63e8afb44d07998ef07489514d8af77e6972a15da3fef50c7553d8a0bc1",
+        "timestamps.csv": "55f43c8f48750da5b7c7b48966505e74114ab5cda57095d310f1c3dadff70339",
+        "trial.json": "01313470654f5aa1f1f37b6d29b921f55babf5dc56bf4240154cb0bd8c799fcc"
+      },
+      "name": "UHDSerial811",
+      "observations_sha256": "085e2989249606db42c75b3cff5b3443f8c3c4287f1c848f59a0c485baeba71a",
+      "opencv": "4.11.0",
+      "opencv_threads": 1,
+      "outlines": "UHDOutline811",
+      "system": "Windows",
+      "weights": {
+        "Edge811/mask.onnx": "8953aa41d93dd3b8c0e756dc4f6a572c0890741b3d936003d80e43b495b8b505",
+        "Robust811/detail.onnx": "23520b763e70992708476e7d1279445d4e718c8dc87867f0ee27a504af5231f7",
+        "Standard811/mask.onnx": "cda4df7f0370f641eb3af78b443e2b5a8327b3d0ac2786e21a38414ac740331f",
+        "Standard811/outline.onnx": "381657d77eb1fe2334ba79760facc87af54e4714e0ef3e90897a3029a43b9472",
+        "TrafficMix811/outline.onnx": "9ba820ca063fb3dc4bb10696ece70986063bd0c1c8fb5eb61b40058fdacf526f"
+      }
+    },
+    "tables": {
+      "frames.csv": "1ee75f57578929688b7a3666f999b95331e03e2abd2948513f0cf3e3384555ce",
+      "summary.csv": "1356e6fdc1318448da689fe8064aefa42c856e392b30fb478137c1a179ffa679"
+    }
+  },
+  "throughput_frames": "21e6cdc00d4d48624a7df5ad71b37fc56fdad654c4364fa707143225c68132bb"
+}

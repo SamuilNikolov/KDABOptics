@@ -24,7 +24,9 @@ The Python tracker uses calibrated rooftop images to find motion and classify ai
 
 The current research artifacts are local to the experiment workspace. The earlier gallery release below contains the simulation recordings. Preserve the [source notices](docs/SOURCES.md) and keep provider credits visible.
 
-To check the archived research results from the repository root, run `python -m airwatch.check_archive` with Python 3.11 or later. It checks 76 table hashes across 17 studies, reconciles the held-out error episodes and checks reused controls. This takes no model downloads, GPU or simulator. Replaying the original experiments requires the local inputs described in the [research log](docs/WEATHER_RESEARCH.md).
+The [paced 4K replay](docs/WEATHER_RESEARCH.md#paced-4k-after-training) processed 539 of 540 scheduled frames in each of four runs after training ended. The [live Unreal capture](docs/WEATHER_RESEARCH.md#compact-uhd-transfer) still fell short of 30 Hz.
+
+To check the archived research results from the repository root, run `python -m airwatch.check_archive` with Python 3.11 or later. It checks 78 table hashes across 18 studies, reconciles the held-out error episodes and checks reused controls. This takes no model downloads, GPU or simulator. Replaying the original experiments requires the local inputs described in the [research log](docs/WEATHER_RESEARCH.md).
 
 ## Watch without installing Unreal
 
