@@ -1,0 +1,37 @@
+{
+  "comparisons": 5400,
+  "images": "d2cf685ef465af438fed59f93662b2c0f44648e2c56c61902070e387c00d1485",
+  "lf_tables": {
+    "circuits.csv": "ce67f4f5e57f42becc72d6dffbbe99c489b08cea05104d1f21831dcc5a08920a",
+    "summary.csv": "84c8665dbbd6bc07837cb7d8701dfdb21ab8e6015d9ff2d3c486405b863da721"
+  },
+  "plan": {
+    "baseline": "898ab1de324704ef23c7d29e916380f97ea8c84d1210e06efd1d45ae4cc5d839",
+    "code": {
+      "displacement": "a75e27a6b7945ec1b09b0636d9264c6f4b6755caabd858ccd303b5fdb88815d6",
+      "local_replay": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "prior_scatter": "956f06215ee466eed9e0ddd95e0010c3075fd1eb3015566aed5645dc9c2e8fcc",
+      "rapid_campaign": "e21c8327a1c242ec8866af024ef62f02b28f57ca9ab0bf0efe502c9c231caf59",
+      "rapid_scale": "e60a384d0d874a08148e75b293b06f58c318d3d488f036166f035bd3237a15ff",
+      "recorded_startup_campaign": "83ad29fb56439c10cbe83a1a5902b44b3e8fb9676c12f24c9f26b0dfdd05f889",
+      "startup_campaign": "12a2b6498842e01cd83b357353dda78462f6c287113f7c039995bdcac95c9d4b",
+      "startup_region": "43efb3117e8c19f157ea6eda9f358f54baaddddf2a66ec707fcf961596ac3484",
+      "transverse_region": "f1dc56f84892bae598edc97ec637c9b7ced48a3d634337c76e6810589d670d15"
+    },
+    "experiment": "rapid858",
+    "methods": [
+      "nominal",
+      "roughness",
+      "sustained",
+      "fast",
+      "peak",
+      "buffered"
+    ],
+    "references": "a375881ed793fd32d353caa6af391e82ab4dca2da277c96b8a0610a1830c38c7",
+    "source": "controls",
+    "split": "development",
+    "tasks": "30620ae23f190dd7551acfd2464a4190f4509836edf61ef133577dc8b2a708d6"
+  },
+  "report": "081bd5b6c3cc162afdf4fa5d771951015c469da96e1bfbcab311d73c8fbda0b5",
+  "rows": "771c2a455e3db63247e3d304c15f3b224b23b8bbc339e631e00103b62239a3f9"
+}

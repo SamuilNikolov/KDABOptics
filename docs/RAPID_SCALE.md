@@ -31,3 +31,18 @@ python -m airwatch.rapid_report controls "$r" "$r/Rapid858" --publish "$r/Rapid8
 python -m airwatch.rapid_campaign recorded "$r" "$r/Rapid859" --until $until
 python -m airwatch.rapid_report recorded "$r" "$r/Rapid859" --publish "$r/Rapid859Tables"
 ```
+
+## Long synthetic controls
+
+[Rapid858](metrics/rapid_858/summary.csv) contains 5,400 comparisons across 900 analytical circuits. Each entry counts false response episodes in 20.67 simulated hours of that condition. All policies reuse the same simulated inputs. The [circuit rows](metrics/rapid_858/circuits.csv) retain activity and cluster counts.
+
+| Condition | Nominal | Roughness | Sustained | Fast | Peak | Buffered |
+|---|---:|---:|---:|---:|---:|---:|
+| Matched | 10 | 6 | 6 | 2 | 2 | 0 |
+| Larger noise | 3314 | 11 | 11 | 10 | 5 | 0 |
+| Switching noise | 1571 | 266 | 266 | 18 | 7 | 0 |
+| Interrupted with noise | 3204 | 15 | 15 | 31 | 2 | 0 |
+| Combined | 1761 | 206 | 206 | 23 | 5 | 1 |
+| Rough bearing | 29 | 24 | 24 | 12 | 12 | 0 |
+
+Fast reduced the switching rate from 12.87 to 0.87 episodes per hour relative to roughness, but more than doubled the count with interrupted noisy reports. Peak retained 90% exposure on interrupted controls, compared with 71% for roughness, and reduced switching to 0.34 episodes per hour. Buffered had only one episode across the nine conditions. These are development controls with repeated trajectories and assumed association. Zero events gives no guarantee about a new environment. Run `python -m airwatch.check_rapid controls` to reconcile the tables with Startup853.
