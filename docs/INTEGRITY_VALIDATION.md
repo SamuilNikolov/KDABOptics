@@ -67,3 +67,13 @@ Report the candidate and reference totals, paired gains and losses, and the chan
 Under independent draws conditional on the design, a conservative pointwise Hoeffding interval extends by the outcome width times √(log(2/α)/(2n)) on each side. Width is one for a binary proportion and two for a paired difference. Intersect with the possible outcome range. When an arm sees zero occurrences of an outcome in n trials, the separate one-sided upper bound on that unseen outcome is 1 − α^(1/n). The product of independent nonoccurrence probabilities is at most the nth power of their arithmetic mean. This allows unequal probabilities across predetermined stations. At α = 0.05, zero events over 320 independent draws still permits a mean probability around 0.93%. No such interpretation applies to 320 overlapping windows from one recording.
 
 These intervals quantify sampling variability under the generator only. They are pointwise and give no simultaneous guarantee over a sweep. A family of primary comparisons needs a predeclared multiplicity rule. No interval here bounds simulator bias or field error.
+
+## Candidate interventions for the analytical position test
+
+The detector sees only measurement timestamps, independent optical bearings and relative reported positions. A single paired block changes the reported position while preserving the prior trajectory, noise, observation sequence and clock. A second block uses exactly the same draws with 200 ms of additional report sampling delay from the intervention onward. Both contain their own zero-spatial-change control.
+
+* At 5, 10, 15, 25, 50 and 100 m test instantaneous lateral displacement, true vertical, fixed east, fixed north, fixed horizontal at 45° to the initial azimuth, and fixed horizontal along that azimuth.
+* Include a 150 m change along the evolving three-dimensional ray. It has zero true transverse component. Keep it distinct from a fixed horizontal shift along the initial azimuth, which can be visible.
+* Test a simultaneous 20 m fixed sideways and 15 m vertical change, plus lateral drifts of 1 and 2 m/s. The drifts have only nine seconds of observation after onset. Do not generalize them to the longer [drift replay](DRIFT.md).
+
+This gives 41 arms per block. A block shares one sign with its timing counterpart. Retain the sign in the reference and balance it by design. These are candidate measurements until the protocol, analysis and seeds are frozen.
