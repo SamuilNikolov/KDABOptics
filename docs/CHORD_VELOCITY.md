@@ -59,3 +59,12 @@ $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
 python -m airwatch.chord_campaign "$r/Cadence836" "$r/Chord880" --until $until
 python -m unittest airwatch.test_chord_trial
 ```
+
+### Reading the table
+
+`raw` counts every residual at or above 2 m/s. `flag` requires verified attribution, and `control` counts verified quiet controls. `paired` requires both a flag and its corresponding quiet control. For fixed scales only, `detected_accurate` also requires vector error at most 1 m/s. The profiled methods have no point-error scores. In the Ray and Span rows, `matched` and `reference` give error on identical verified support for the chord and rate estimator respectively. `common` counts pairs of quiet controls, with `both`, `gain` and `loss` counting shared flags, chord-only and derivative-only flags on those controls.
+
+```powershell
+python -m airwatch.chord_report "$r/Cadence836" "$r/Chord880" --publish "$r/Chord880Tables"
+python -m unittest airwatch.test_chord_report
+```
