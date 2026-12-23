@@ -75,6 +75,23 @@ At 5 Hz, compare reported distance minus apparent-span distance before and after
 
 Evaluate unchanged, delayed by 200 ms, shifted laterally by 25 m and shifted radially by 25, 50, 100 or 150 m. All shifts begin at 7 s. Keep the first response after onset, including a response pointing at the wrong boundary. Credit a paired hit only when that response identifies the first changed packet, all its span observations belong to the target, and the matched unchanged control is quiet and has a verified estimate at the same boundary. The detector receives neither the change time nor reference IDs. The separate known-boundary error uses reference timing and includes available estimates below threshold. It measures estimation quality under ideal localization.
 
+### Results for abrupt radial shifts
+
+The [120,960 comparisons](metrics/range_850/summary.csv) reuse four synthetic flights. The table uses the guarded image analysis, three reports on each side, a shared linear trend and the joint rule. Every row has 240 opportunities. The last column measures absolute error in the span residual change among paired responses.
+
+| Radial shift | Paired at 720p | Paired at 1080p | Within 25% at 1080p | Median error at 1080p |
+|---|---:|---:|---:|---:|
+| 25 m | 35 | 45 | 22 | 6.32 m |
+| 50 m | 119 | 155 | 119 | 8.57 m |
+| 100 m | 142 | 189 | 177 | 10.17 m |
+| 150 m | 155 | 189 | 189 | 10.17 m |
+
+The joint rule produced no post-onset responses on unchanged, delayed or lateral-only controls at either resolution for this configuration. Every paired response had the correct sign. Median delay was 0.67 s. At 1080p the known-boundary estimate was available in 189 cases. In 46 of the 51 remaining cases the visual type was unstable. The 100 m step illustrates the cost of relying on span alone. Only 104 unchanged controls stayed quiet throughout and only 69 changes earned paired credit without the trajectory check.
+
+For the 100 m step at 1080p, changing the guarded trend window to five reports per side reduced paired responses from 189 to 153. With eight per side the count fell to 90. The rank analyzer with three per side yielded 204, including 203 within 25% and a median error of 5.64 m. Stable type assignments matter even when measuring a change rather than an absolute range.
+
+The projected trajectory peak alone had a median error of 0.87 m on the 189 guarded 1080p paired responses for 100 m. This accurate number comes from the simulated report discontinuity. Both estimates depend on the report. Agreement with span adds a consistency check but cannot verify absolute depth. A gradual radial drift or an offset present from first sight may leave no such peak.
+
 ## Local replay
 
 Use the original verified NativePair811 material and a fresh cache path. Both cached inputs and per-block outputs stay local.
@@ -94,4 +111,5 @@ Run the radial comparison separately with the same cache.
 ```powershell
 python -m airwatch.range_campaign "$r/NativeInputs843" "$r/Range850" --until $until --repeats 12
 python -m airwatch.range_report "$r/NativeInputs843" "$r/Range850" --publish "$r/Range850Tables"
+python -m airwatch.check_range
 ```
