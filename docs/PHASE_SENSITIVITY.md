@@ -39,6 +39,38 @@ Trajectory error is the Euclidean difference between the fitted jump and the inj
 
 The geometry panels use matched measurement noise only. Each panel partitions the same 160 stations per report rate. Range bins split at 1, 2 and 4 km, horizontal aspect at 30° and 150° from nose-on, horizontal speed at 20 and 60 m/s, absolute bank at 10° and height above the camera at 100 m. Exact boundaries enter the upper bin. A banked aircraft can also be far away or moving fast. Differences between these panels are descriptive and do not isolate a single causal effect.
 
+## Measured development results
+
+The [conditions table](metrics/phase_840/conditions.csv) covers all 32,000 analytical windows. Each row below uses 160 paired stations at 5 Hz with matched noise. No unchanged or 200 ms delay control crossed either threshold in this subset. Delay is the median time to a qualifying response among successes. Error is for the estimated **report jump**, including any depth component, conditional on correct localization.
+
+| Report change | Persistent optical responses | Optical delay | Adjusted trajectory localizations | Trajectory delay | Jump error median / p95 |
+|---|---:|---:|---:|---:|---:|
+| 25 m lateral | 146 | 1.27 s | 153 | 0.67 s | 2.47 / 4.19 m |
+| 10 m up | 116 | 2.27 s | 140 | 0.67 s | 2.37 / 3.90 m |
+| 150 m along the ray | 0 | — | 160 | 0.67 s | 2.57 / 4.50 m |
+
+At 5 Hz the optical check responded to 4, 63 and 146 of 160 lateral changes of 5, 10 and 25 m respectively. It responded to 98 lateral ramps of 2 m/s. Doubling the rate to 10 Hz improved the 25 m trajectory count to 157 and reduced median jump error to 1.59 m, while optical responses stayed similar at 145. Rate alone did little to remove the geometric limitation.
+
+In the [geometry breakdown](metrics/phase_840/geometry.csv), the 5 Hz optical count for 25 m lateral changes was 28/28 below 1 km and 21/32 at 4 km or more. For 25 m eastward changes the corresponding counts were 17/28 and 5/32. At the 40 banked stations, 27 lateral changes and only four eastward changes registered. Vehicle, phase, speed, range and viewing direction vary together.
+
+Doubling report noise produced 44/160 post-onset responses on unchanged 5 Hz controls. Scaling the optical threshold with prior packet roughness reduced this to 1/160. But when only the error correlation changed to 0.4, the same adjustment cut paired lateral 25 m responses from 144 to 15 despite zero post-onset control responses for either method. A noisy first difference is a poor guide to the uncertainty of a two-second average when errors decorrelate rapidly.
+
+### Audit of optical support for trajectory jumps
+
+A separate [retrospective audit](metrics/support_840/summary.csv) revisited 25,600 step and delay windows across all rates and settings, excluding controls and ramps. It replays the original adjusted decision time on quiet pairs with correct localization and existing optical support. There is no second search for a better peak. This audit leaves the trajectory estimates and the persistent optical test above unchanged.
+
+The original support rule credited 198/3,200 radial changes with transverse agreement even though the simulated shift had no transverse component. The fitted jump and the optical residual share noisy reported positions. A strong overall jump can coincide with similar transverse noise in both estimates. The revised screen requires both the projected jump and the measured transverse change to exceed or equal four times their respective noise scales, with report noise adjusted for scatter. The vector difference must be at most the larger of three nominal report scales and 35% of the projected jump. These are development thresholds.
+
+| Change | Correct paired localizations | Original support | Retained support | Retained with ≤5 m jump error |
+|---|---:|---:|---:|---:|
+| 150 m radial | 3,200 | 198 | 0 | 0 |
+| 25 m lateral | 2,242 | 2,102 | 2,091 | 1,519 |
+| 10 m up | 846 | 596 | 589 | 537 |
+| 25 m east | 1,792 | 1,269 | 1,029 | 811 |
+| 25 m north | 2,323 | 2,076 | 1,953 | 1,441 |
+
+The screen withheld all 198 misleading radial confirmations on this grid, at a cost of 11 lateral and 240 eastward confirmations for 25 m changes. Small projected components are deliberately hard to confirm. Even retained support confirms only consistency in the image plane. It cannot verify range, guarantee a 5 m error bound or identify a cause. A fresh evaluation is needed before selecting this rule for new data.
+
 ## A worked example
 
 The DA42 crosswind replay below is 1,030 m from the camera, banked 23° and viewed from close to the tail. The aircraft travels almost due east. A 25 m northward change produced a persistent optical response in 1.47 s. A 25 m eastward change produced none. Both displaced the reported trajectory by the same amount, and both produced a guarded trajectory peak after 0.67 s. The 150 m radial change also yielded a trajectory peak without a persistent optical response. A 5 m lateral change triggered neither indicator. This one station illustrates why the direction of displacement matters when quoting thresholds.
@@ -53,6 +85,9 @@ $until = (Get-Date).ToUniversalTime().AddHours(3).ToString("o")
 python -m airwatch.phase_replay DA42 crosswind --hz 5 --condition matched --seed 0
 python -m airwatch.phase_campaign "$r/Phase840" --until $until --repeats 4
 python -m airwatch.phase_report "$r/Phase840"
+python -m airwatch.support_report "$r/Phase840"
+python -m airwatch.check_phase
+python -m airwatch.check_support
 ```
 
-Add `--publish <new-directory>` to the report after the 3,200 blocks finish. Preserve a separate prospective split with fresh station and noise draws for decisions frozen after development.
+Add `--publish <new-directory>` to each report after the 3,200 blocks finish. The checkers verify the committed tables. Preserve a separate prospective split with fresh station and noise draws for decisions frozen after development.
