@@ -1,0 +1,24 @@
+# Quantifying an observed change on the first alert
+
+The [camera analysis](BLOCK_CONTRAST.md) found 98 first estimates outside 5 m even among 288 fast-noise trials with a large 50 m shift. The level estimate can average across the onset. A short extrapolation can also mistake an instantaneous noise excursion for a translation. This development comparison will keep the **same alert and decision clock** throughout. No estimator can turn a missed alert into a detection.
+
+## Separate measurements
+
+* Estimate the change of observed **transverse disagreement** in local right and up coordinates. Each residual is the position report projected onto the plane perpendicular to that packet's optical ray. Optical up is the projection of the vertical onto that plane, normalized. It generally differs from geographic altitude.
+* Fit a change in the **reported ENU trajectory** using its own position history. This yields east, north and vertical discontinuities relative to the assumed smooth trajectory. It does not independently measure optical depth, altitude, or actual aircraft position.
+* For both, include the whole segment of discrepancies consistent with up to ±250 ms change in sample time, scaled by estimated velocity. Present the smallest compatible magnitude and width. The distance of the actual injected vector from this segment is for evaluation only. Noise and timing are separate.
+
+## Methods
+
+Analyze the last 18 reports including the decision, allowing 2 through 11 samples on the new side. For each potential onset form a generalized least squares step coefficient after removing the nuisance model. Use the largest fitted jump norm divided by its design scale to locate the split. Use actual times for a first-order error correlation of 0.7 per 200 ms. All components in one fit use a common split. Compare these optical estimates on exactly the same first alerts.
+
+1. The original alert estimate.
+2. A difference of ordinary optical means using the reported trajectory's fitted onset.
+3. A correlated optical step using that same onset.
+4. A correlated optical step with its own optical onset estimate.
+
+The report nuisance model is a quadratic per local coordinate. The optical nuisance is a constant residual per tangent component. No slope is removed from optical residuals. A separate quadratic fit to the observed unit rays, scaled by mean reported range, estimates the apparent velocity at the split. Fit report velocity from the smooth part of the ENU model. Moving tangent axes, curvature, an abrupt velocity change, a pre-existing bias, drift and a poorly identified split can all violate these approximations.
+
+Scale each fitted change using its design weight norm in the assumed covariance, multiplied by the larger of 1 m and pooled fit scatter. These are **uncalibrated scales**. The search over splits and conditioning on a first alert make nominal Gaussian confidence statements unreliable. Retain the standardized error to support later calibration. Measure coverage under distinct development and evaluation draws. Report missed, late and opposite estimates with explicit denominators.
+
+A zero-delay replay and a simultaneous 200 ms change will share the same position and optical noise. Keep intervention time, sign, magnitude, aircraft type, camera truth and flight model out of all fits. Never replace an early estimate with a better later one based on ground truth.
