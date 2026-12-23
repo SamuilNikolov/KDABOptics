@@ -50,4 +50,24 @@ python -m airwatch.rate_campaign "$r/Cadence836" "$r/Rates842" --until $until --
 python -m airwatch.rate_report "$r/Cadence836" "$r/Rates842"
 ```
 
-For an archive, add `--publish <new-directory>` to the report command after all 336 blocks complete. The archive includes hashes of the source plan, study code and output. This offline experiment currently consumes synthetic velocity fields. The existing position stream interface does not automatically perform these velocity checks.
+For an archive, add `--publish <new-directory>` to the report command after all 336 blocks complete. The archive includes hashes of the source plan, study code and output.
+
+## Single-target velocity stream
+
+Use the local JSONL adapter separately from the position monitor. It shares the [measurement and arrival time protocol](INTEGRITY.md). Supply a known target ID. The adapter considers other reports during association but only emits rows for the target. For a reproducible example from the cached squall A320neo landing, choose an unused output filename.
+
+```powershell
+python -m airwatch.rate_example "$r/Cadence836" example-velocity.jsonl --case side5 --profile prompt
+python -m airwatch.rate_stream --events example-velocity.jsonl --id A --hold-ms 250 --window 1 --threshold 2
+```
+
+Omit `--events` to read mixed frame, report and tick events from standard input. Report objects contain the position fields `id, t, lon, lat, h` and one velocity representation.
+
+- Use `velocity_enu_mps` for an array of three components in the **fixed KDAB** frame defined by [sitegeo](../sitegeo.py).
+- Alternatively supply `ground_speed_mps`, `track_deg` (clockwise from true north, 0 inclusive to 360 exclusive) and `vertical_speed_mps` (positive up). The adapter rotates the local velocity at the reported coordinates into the fixed KDAB basis. Supply compatible vertical measurements. Heading cannot substitute for ground track. Missing components withhold velocity evidence.
+
+Each released target report produces one output object in packet order. The `reported` and `span` fields carry separate evidence states and signed components. `discrepancy` means the three-report norm reached the threshold. `below_threshold` means it did not. Neither status certifies the position or cause. A missing comparison, track change, epoch boundary or packet gap over 1.5 nominal intervals clears voting history. Set `--report-hz` to match the source. Only 5 Hz is used for the development velocity comparison.
+
+Use `decision_s` for consumer timing, including the reorder wait. A null decision time marks an unfinished observation at end of input. `simulated_flush` marks artificial clock advancement when draining the queue after the last arrival. Use periodic ticks to drive deadlines and inspect standard error for dropped events. The consumer limits the number of intervening target reports to 512 without a frame and stops on invalid data.
+
+In this **one synthetic example** the CLI released 469 frames and 80 target packets. Five packets lacked a link and two lacked enough future history. Of the remaining 73, the reported-scale threshold was reached on 43 and the span-scale threshold on 42. The first responses arrived 0.80 s and 1.02 s after onset respectively. They can include pre-change packets in the three-report average. Median rightward estimates after onset were +5.04 and +4.85 m/s for the +5 m/s injection. Repeating with `nominal` and `radial10` triggered no reported-scale responses. A radial change can remain invisible.
