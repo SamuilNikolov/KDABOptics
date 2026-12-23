@@ -8,6 +8,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
+Start with [what one camera can check](docs/INTEGRITY_STATUS.md) for two short replays, measured displacement limits, timing errors and the field checklist.
+
 Run `python -m airwatch.replay_check` in the Airwatch environment to reproduce [two 16-second synthetic comparisons](docs/REPLAY_CHECK.md) using the included optical observations and report streams. One catches a lateral and vertical shift. The other shows why 150 m of extra reported distance can leave the bearing unchanged.
 
 [Compare abrupt changes](docs/JOINT_CHANGE.md) · [Measure velocity over an interval](docs/CHORD_VELOCITY.md) · [Check timing under drift](docs/MOTION_CLOCK.md) · [Plan a second optical station](docs/PAIRED_BEARINGS.md)
