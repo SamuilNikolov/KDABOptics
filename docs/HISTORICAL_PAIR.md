@@ -9,3 +9,18 @@ Before using the simulated identity labels, record the first Robust 4.5 response
 Re-use three Block891 profiles (nominal, fast 3 m and a doubling at onset) with all 24 clips, 12 draws and 11 conditions. Verify the earlier first-response counts. Keep matched unchanged controls and all early indications. Measure against the earliest report at which the evidence was available. Compare the original estimate, the historical comparison at that same policy threshold, and its correlated optical refit using the report split. Do not select the best time or method per example. Count all absent, unknown or wrong attributions, and later check the retained optical track against the synthetic labels over the full segment.
 
 Report the effects of separating evidence and identity, including all cases where the provisional comparison is wrong. This is a replay of single-report input with potentially multiple optical candidates. It cannot determine whether a feed is intentionally misleading or whether the measurement problem lies in the camera.
+
+## Reproduction
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m unittest airwatch.test_historical_pair airwatch.test_historical_report
+python -m airwatch.historical_trials "$r/Cadence836" "$r/Block891" "$r/Historical900" --until $until
+python -m airwatch.historical_report "$r" --publish "$r/Historical900Tables"
+python -m airwatch.check_historical
+```
+
+The raw decision is common to all three variants. The initial estimate requires a unique anchor in the current segment. The Linked row requires that anchor and the optical refit. Recent also requires three anchors, including one at most two seconds old. A refit is never substituted on a later packet. `competed` counts first responses with any competing report association in their current comparison segment. `competing` counts the subset with competition on that packet. `restored` counts checked correspondences where the earlier response had unknown attribution. It is evaluated with hidden synthetic labels. It cannot be used as an identity flag on incoming data.
+
+Compare `gained` and `lost` against the original Block891 estimate. The second pair of columns uses the Linked replacement on the ordinary association in Refit896. Counts for the same clips remain paired, including cases in which the provisional comparison became earlier but less accurate.
