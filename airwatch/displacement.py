@@ -67,7 +67,8 @@ def solve(samples,report_sigma=0.,correlation=0.):
 
 class Offset:
     """Single historical link. A scale estimate never enters the bearing calculation."""
-    def __init__(self,report_sigma_m=3.,optical_sigma_deg=.02,alignment_sigma_deg=.015,correlation=.9):
+    def __init__(self,report_sigma_m=3.,optical_sigma_deg=.02,alignment_sigma_deg=.015,
+                 correlation=.9,clock_bound_s=.25):
         if not all(math.isfinite(v) and v>=0 for v in (report_sigma_m,optical_sigma_deg,alignment_sigma_deg)):
             raise ValueError('uncertainties must be finite and nonnegative')
         if not report_sigma_m and not optical_sigma_deg:
@@ -75,12 +76,15 @@ class Offset:
         if not 0<=correlation<1:
             raise ValueError('invalid 200 ms report error correlation')
         self.rho = correlation
+        if not 0<=clock_bound_s<=1.:
+            raise ValueError('time bound must be in [0,1] seconds')
+        self.bound = clock_bound_s
         self.sigma = report_sigma_m
         self.random = math.radians(optical_sigma_deg)
         self.fixed = math.radians(alignment_sigma_deg)
-        self.samples = deque(maxlen=256)
+        self.samples = deque(maxlen=64)
         self.last = -math.inf
-        self.single = self.accumulated = self.angular = self.adjusted = 0
+        self.single = self.accumulated = self.angular = self.adjusted = self.timed = 0
 
     def step(self,t,o,p,*,fit=True):
         if not math.isfinite(t) or t<=self.last:
@@ -88,7 +92,7 @@ class Offset:
         projected = project(o,p)
         if t-self.last>.45 or projected is None:
             self.samples.clear()
-            self.single = self.accumulated = self.angular = self.adjusted = 0
+            self.single = self.accumulated = self.angular = self.adjusted = self.timed = 0
         self.last = t
         if projected is None:
             return dict(status='outside_geometry')
@@ -104,7 +108,7 @@ class Offset:
         self.single = self.single+1 if z>3.5 else 0
         out = dict(status='measured',right_m=float(y[0]),up_m=float(y[1]),transverse_m=math.hypot(*y),
                    angle_deg=angle,score=z,angular=self.angular>=3,normalized=self.single>=3,
-                   accumulated=False,correlation_adjusted=False)
+                   accumulated=False,correlation_adjusted=False,time_guarded=False,assessment='warming_up')
         recent = [s for s in self.samples if t-s[0]<=2.+1.e-7]
         if len(recent)>=6 and t-recent[0][0]>=.9:
             # A short vector sum retains direction. Do not count alignment bias as
@@ -119,11 +123,27 @@ class Offset:
             excess = float(rho.sum()-len(recent))*self.sigma**2/len(recent)**2
             adjusted = math.hypot(*mean)/math.sqrt(spread**2+max(0.,excess))
             self.adjusted = self.adjusted+1 if adjusted>4. else 0
+            # Fit the most favorable time shift within the stated synchronization budget.
+            # Use only optical motion for direction, scaled at the reported distance.
+            start = recent[0][1]
+            velocity = basis@(np.cross(basis[1],basis[0])-np.cross(start[1],start[0]))*d/(t-stamps[0])
+            speed2 = float(velocity@velocity)
+            dt = float(mean@velocity/speed2) if speed2>1.e-6 else 0.
+            remaining = mean-velocity*min(self.bound,max(-self.bound,dt))
+            minimum = math.hypot(*remaining)
+            guarded = minimum/math.sqrt(spread**2+max(0.,excess))
+            self.timed = self.timed+1 if guarded>4. else 0
             out.update(mean_right_m=float(mean[0]),mean_up_m=float(mean[1]),score_sum=score,
                        adjusted_score=adjusted,assumed_correlation=self.rho,
+                       mean_transverse_m=math.hypot(*mean),min_transverse_m=minimum,
+                       clock_bound_s=self.bound,best_time_shift_s=dt if speed2>1.e-6 else None,
+                       time_guarded=self.timed>=2,time_score=guarded,
+                       assessment=('spatial_mismatch' if self.timed>=2 else
+                                   'timing_ambiguous' if self.adjusted>=2 else
+                                   'pending' if adjusted>4. else 'no_persistent_transverse_mismatch'),
                        accumulated=self.accumulated>=2,correlation_adjusted=self.adjusted>=2)
         else:
-            self.accumulated = self.adjusted = 0
+            self.accumulated = self.adjusted = self.timed = 0
         if fit:
             out['constant_offset'] = solve(self.samples,self.sigma,self.rho)
         if o.get('metric') is not None:
@@ -133,9 +153,11 @@ class Offset:
 
 class LinkedOffsets:
     """Attach diagnostics to historical links without changing association or optical estimates."""
-    def __init__(self,sigma,correlation=.9):
+    def __init__(self,sigma,correlation=.9,clock_bound_s=.25):
         self.sigma = sigma
         self.correlation = correlation
+        self.bound = clock_bound_s
+        Offset(sigma,correlation=correlation,clock_bound_s=clock_bound_s)
         self.monitors = {}
 
     def update(self,t,obs,checks,reports):
@@ -148,5 +170,10 @@ class LinkedOffsets:
                 self.monitors.pop(key,None)
                 continue
             if key not in self.monitors:
-                self.monitors[key] = Offset(self.sigma,correlation=self.correlation)
-            r['displacement'] = self.monitors[key].step(r['packet_t'],o,reports[key[1]]['enu'])
+                self.monitors[key] = Offset(self.sigma,correlation=self.correlation,clock_bound_s=self.bound)
+            d = self.monitors[key].step(r['packet_t'],o,reports[key[1]]['enu'])
+            fit = d.get('constant_offset')
+            if fit and fit['status']!='conditional':
+                d['constant_offset'] = {k:v for k,v in fit.items() if k in
+                                        ('status','duration_s','samples','worst_sigma_m','normalized_scatter')}
+            r['displacement'] = d

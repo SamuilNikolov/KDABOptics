@@ -11,6 +11,17 @@ def obs(x):
 
 
 class DisplacementTests(unittest.TestCase):
+    def test_clock_allowance_preserves_cross_motion(self):
+        for offset,expected in [([-12.,0.,0.],False),([0.,0.,20.],True)]:
+            engine = Offset(report_sigma_m=1.)
+            for i in range(15):
+                p = np.array([12.*i,2000.,0.])
+                result = engine.step(.2*i,obs(p),p+offset)
+            self.assertTrue(result['correlation_adjusted'])
+            self.assertEqual(result['time_guarded'],expected)
+            self.assertLessEqual(result['min_transverse_m'],result['mean_transverse_m'])
+            self.assertEqual(result['assessment'],'spatial_mismatch' if expected else 'timing_ambiguous')
+
     def test_east_up_signs_and_radial_null(self):
         _,v,_ = project(obs([0,1,0]),[23,1300,10])
         np.testing.assert_allclose(v,[23,10])

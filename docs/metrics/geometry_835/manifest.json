@@ -1,0 +1,10 @@
+{
+  "code": {
+    "displacement": "fe13af55fd0abf5fc64ec62d50150d39aacd0ad0ff5eb8ef236876e43d72fb61",
+    "displacement_study": "6021d0f1eab9e5d18374c6ac52f4bf67d40a06e371c634156f0d786e8b85d5e8",
+    "displacement_validation": "d15f6951e2ee8020aab4d1af6f8504b2de4017857ca61ccdc7ad0a2b35a80f0b"
+  },
+  "lf_tables": {
+    "geometry.csv": "a2b344ea4deabe2be5dba935e2795bf07f10822cad8e99747a7f31e55b77c009"
+  }
+}

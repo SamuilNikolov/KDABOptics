@@ -16,7 +16,7 @@ from .reserve_protocol import digest,write_once
 from .score import table
 
 ONSET,END = 30,70
-METHODS = ('angular','normalized','accumulated','correlation_adjusted')
+METHODS = ('angular','normalized','accumulated','correlation_adjusted','time_guarded')
 CASES = [('nominal',0),('lag',0),('radial',150),('ramp',2),('ramp',5)]
 CASES += [(axis,m) for axis in ('east','north','height','right') for m in (5,10,25,100)]
 PROFILES = ('exact','independent3','independent6','correlated3')
