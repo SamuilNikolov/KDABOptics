@@ -34,6 +34,27 @@ First measure the time of the initial persistent timing-guarded transverse alert
 
 The consumer clock includes the simulated transport and reorder budget. It excludes wall time for rendering, image inference and replay computation. For release and late counts read one setting and case at a time. Every case reuses the same arrivals. Do not pool these repetitions as independent observations. The experiment checks consistency under the simulated timing model and cannot diagnose interference.
 
+## Measured delivery tradeoffs
+
+The [verified table](metrics/delivery_841/summary.csv) contains 10,800 comparisons from 24 synthetic clips. Each row below uses 144 replays of a **25 m lateral shift** with the same six noise draws per clip. Response counts use all 144 opportunities. Latency percentiles use only verified responses delivered before the nine-second deadline.
+
+| Delivery profile | Wait | No evidence | By 2 s | By 9 s | Median / p95 latency |
+|---|---:|---:|---:|---:|---:|
+| Prompt | 65 ms | 0 | 106 | 144 | 1.34 / 4.86 s |
+| Prompt | 250 ms | 0 | 101 | 144 | 1.52 / 5.05 s |
+| Bursty | 65 ms | 144 | 0 | 0 | — |
+| Bursty | 150 ms | 6 | 51 | 129 | 2.62 / 7.14 s |
+| Bursty | 250 ms | 0 | 94 | 144 | 1.71 / 5.11 s |
+| Bursty | 500 ms | 0 | 96 | 144 | 1.77 / 5.32 s |
+| Bursty | 800 ms | 0 | 56 | 144 | 2.07 / 5.60 s |
+| Slow | 250 ms | 144 | 0 | 0 | — |
+| Slow | 500 ms | 3 | 53 | 138 | 2.67 / 7.22 s |
+| Slow | 800 ms | 0 | 51 | 144 | 2.26 / 5.66 s |
+
+The 250 ms setting gave useful results for prompt and bursty transport. It dropped 9,050 of 11,520 reports on the slow path and left every comparison without evidence. Waiting 800 ms on the slow path kept 10,815 reports and recovered all 144 responses. In contrast, moving from 250 to 800 ms on the bursty path cost 38 responses by two seconds with no gain at nine seconds. Measure transport on the actual device before choosing a wait.
+
+Smaller shifts were harder to see. At 250 ms under bursty delivery, 77 of 144 lateral 10 m changes and 121 of 144 vertical 10 m changes reached the consumer in time. The slow profile at 800 ms delivered 76 and 120 respectively. Neither the unchanged nor the 200 ms lag controls produced a raw response across the grid. Some settings had no usable evidence even on controls. These replay results cannot establish a field false-alarm rate.
+
 ## Reproduction
 
 Use the project Python environment and verified cadence cache. The worker writes checked receipts and stops between blocks at the specified deadline. The report prints completed repeats until all 432 blocks are available.
@@ -43,6 +64,7 @@ $r = "Results/Recognition/weather"
 $until = (Get-Date).ToUniversalTime().AddHours(3).ToString("o")
 python -m airwatch.delivery_campaign "$r/Cadence836" "$r/Delivery841" --until $until --repeats 6
 python -m airwatch.delivery_report "$r/Cadence836" "$r/Delivery841"
+python -m airwatch.check_delivery
 ```
 
 For a reproducible archive, add `--publish <new-directory>` to the report command after completion. It records the plan, code hashes, a digest of the 10,800 results and the LF-normalized table checksum.
