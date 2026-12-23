@@ -6,9 +6,12 @@ from pathlib import Path
 import sys
 
 from .arrival import lines
+from .gap_evidence import Packet
 from .integrity import MAX_AGE
+from .occluded_change import AFTER,BEFORE,Occlusion
 from .rate_stream import velocity
 from .source_health import Updates,Watch
+from .track_stream import contributors
 from .unified_stream import Unified,record
 
 
@@ -23,6 +26,29 @@ class Packets(Updates):
             if len(self.new)>=512:
                 raise ValueError('expected the configured 5 Hz target rate')
             self.new.append((row['t'],self.points[self.target][-1],velocity(row)))
+
+
+class Session(Unified):
+    """Attach an optional diagnostic without modifying the continuous-track policies."""
+    def __init__(self,target,epoch):
+        super().__init__(target,epoch)
+        self.gaps = Occlusion()
+
+    def position(self,packet,association,frame,index):
+        row = super().position(packet,association,frame,index)
+        stamp,point,_ = packet
+        if frame['t']-stamp>MAX_AGE or row['support']=='competing':
+            self.gaps = Occlusion()
+            return row
+        obs = association[0] if row['link_sequence'] is not None else None
+        # Continuous position windows reset on every missing observation.
+        # Only the trajectory retains the underlying association's identity.
+        epoch = self.trajectory.epoch if obs is not None else None
+        gap = self.gaps.push(Packet(stamp,frame['t'],point,index,obs,epoch))
+        if gap is not None:
+            row['gap_check'] = dict(gap,association_epoch=epoch,
+                                    links=contributors(self.support,BEFORE+AFTER+gap['missing']))
+        return row
 
 
 class Receiver(Watch):
@@ -64,7 +90,7 @@ class Receiver(Watch):
         if self.tracker is None:
             yield from self.remove_unmatched(frame['t'])
             self.session += 1
-            self.tracker = Unified(self.feed.target,frame.get('epoch'))
+            self.tracker = Session(self.feed.target,frame.get('epoch'))
         self.previous_frame = frame['t']
         row = dict(record(self.feed.target,frame),kind='exposure',session=self.session,unfinished=[])
         self.tracker.frame(frame,self.feed,self.index,row)

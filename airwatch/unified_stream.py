@@ -26,9 +26,11 @@ class Unified(Track):
         row = super().position(packet,association,frame,index)
         stamp,point,_ = packet
         obs = association[0] if row['link_sequence'] is not None else None
-        epoch = self.trajectory.epoch if obs else None
-        measurement = Packet(stamp,frame['t'],point,index,obs,epoch)
+        # Level and change windows require the same uninterrupted segment.
+        # A retained trajectory may span several such segments after a miss.
+        measurement = Packet(stamp,frame['t'],point,index,obs,row['link_sequence'])
         changes = self.changes.push(measurement,row['support'])
+        changes['link_epoch'] = self.trajectory.epoch if obs is not None else None
         if changes.pop('peak')!=row['regions']['peak']:
             raise ValueError('position and change evidence have different support')
         row['changes'] = changes

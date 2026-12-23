@@ -45,3 +45,15 @@ Use one synchronized time base, 5 Hz target reports, camera exposures and indepe
 * `closed` gives counts of released and still-buffered inputs. Send a final real tick after outstanding deadlines before ending a complete replay. The receiver never invents future data or advances time on shutdown.
 
 During a test outage with 800 consecutive reports without imagery, each packet received one explicit unavailable result in all three channels. The next frame started a separate session. On the two bundled examples, every ordinary exposure matched the existing comparison, with 474 and 480 frames and 80 reports each. Three in-memory runs with JSON serialization took median 546 ms and 669 ms for the respective 16 s replays on the Windows laptop during another computation. This excludes parsing, sensor acquisition, recognition, transport and output I/O. The numbers measure processing cost only.
+
+## Brief loss of a bearing
+
+The receiver now adds an optional `gap_check` to a position report on the third linked report after a short optical interruption. The camera must keep releasing exposures throughout the interruption. The [rules and measurement assumptions](OCCLUSION.md) require six linked reports before the gap, one or two missing bearings, three linked reports after it and no loss of the underlying association. The record includes both onset brackets, the report and optical changes, association support and four experimental policy votes. A fit is emitted even if every vote is false. Its absence is not evidence of agreement. The continuous track decisions remain separate.
+
+A missing observation can break a rolling measurement window even while the association survives. `link_sequence` identifies that uninterrupted window. `changes.link_epoch` and `gap_check.association_epoch` identify the retained link within a camera session. Comparing these two identifiers as if they were interchangeable previously stopped the unified consumer once it filled a new window after a brief interruption. The two rolling estimators now share the window identifier. A camera timeout, new session, competition, invalid position or missed packet cannot supply a bridge.
+
+As a local regression check, masking the S04 [squall example](REPLAY_CHECK.md) from 3.8 to 4.2 s produced a single fit at the 4.60 s packet. The optical jump was +24.43 m right and +10.31 m up, with all three returning observations depending on the retained link. The artificial mask and known injected timing make this a demonstration only. Both unmasked CLI examples retained all existing position, height and velocity outputs.
+
+```sh
+python -m unittest airwatch.test_receiver_gap airwatch.test_receiver airwatch.test_unified_stream
+```
