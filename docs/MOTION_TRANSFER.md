@@ -37,3 +37,20 @@ Compare Persistent to **both** references on the six contrasts below. Pool the t
 | replacement | 0 ms | vertical 25 m |
 
 Commit the executable plan, verification code and source fingerprints before generating prospective measurements. Require complete matching receipts before publication. Smoke tests must use a different namespace and development stations. This is a separate prospective study of the optional estimator. It does not replace any prior confirmation measurements.
+
+## Reproduction
+
+Use the source revision bound to `docs/MOTION_917.json` with the listed Python and NumPy versions. The initial freeze uses `python -m airwatch.motion_protocol --freeze` once on committed code. Reuse the committed plan for reproduction. Checking that plan requires a Git checkout. The table audit uses the standard library and requires neither the original receipt folder nor the simulator.
+
+```powershell
+python -m unittest airwatch.test_motion_transfer airwatch.test_motion_transfer_report
+python -m airwatch.motion_protocol --check
+$until = (Get-Date).ToUniversalTime().AddMinutes(30).ToString("o")
+python -m airwatch.motion_protocol --run Results/Motion917 --until $until
+python -m airwatch.motion_transfer_report Results/Motion917 --publish Results/Motion917Tables
+python -m airwatch.check_motion_transfer
+```
+
+Use a new folder for a reproduction. Continuing an interrupted run rechecks the input hashes and all existing receipts. The worker shares the same single execution lane as the other trials and checks the deadline between stations. The publisher checks every receipt against the plan, verifies both estimated vectors against the same decision schedule as the reference, and writes a new folder only after an audit. The last command checks the repository archive.
+
+In each intervention row, `raw` counts any response, `quiet` requires both a quiet prehistory and no post-onset indication in the matching control, and `clean_raw` requires both response and quiet. `signed`, `prompt` and `accurate` successively require positive dot product, latency at most two seconds and error at most five metres. Error and latency quantiles include only the signed cases, including late ones. Subtracting adjacent counts partitions failures by stage. Each method's gained and lost counts use the same paired stations as the named reference. Control and radial cases never receive directional credit.
