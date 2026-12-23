@@ -25,3 +25,17 @@ python -m airwatch.response_levels
 ```
 
 The last command verifies the secondary table by recomputing it from Confirm904. Pass `--publish <new-file.csv>` for a fresh export. `observed_m` uses the measured fraction. `supported_m` uses the simultaneous lower bound. The five loss and success columns are for 25 m. Signed, prompt and accurate counts and lower bounds are also given individually for each size.
+
+## Findings on the frozen receiver
+
+![Success rates over nominal, timing and noise settings](metrics/response_913.png)
+
+The [reconciled table](metrics/response_913.csv) contains 72 grids per policy. Each grid follows one direction in one trajectory family under one noise and timing condition. Within a grid, the same stations contribute to all five sizes.
+
+* The selected policy cleared the simultaneous 90% lower bound for a timely **direction** by a 50 m shift in all 72 grids. Six already cleared it at 25 m. This pertains to lateral and vertical perturbations only.
+* Requiring a timely **vector within 5 m** left just seven grids clearing 90% anywhere. The first supported size was 25 m in one, 50 m in five and 100 m in one. The remaining 65 had no supported size through 100 m. The original Angle60 had none.
+* With nominal errors and no extra delay, that accuracy threshold was supported at 50 m lateral in both families, 50 m vertical on circuits and 25 m vertical on turning passes. At 25 m vertical on circuits, observed success was 1,482/1,600 (92.6%) and the simultaneous lower bound still fell short of 90%.
+
+Two 25 m lateral conditions illustrate different failure mechanisms. In fast noise, 1,112 of 1,620 turning passes had no indication at all. Seventy-eight had timely but inaccurate estimates, leaving 430 successes. During simultaneous measurement source and scale change, 437 were silent, three failed the clean direction test, nine were late, 807 missed on precision and 364 succeeded. Lowering a detection threshold can only address some of those failures. These analytical outcomes assume a previously established correspondence. They do not quantify a real camera's probability of finding or identifying the aircraft.
+
+Run `python -m airwatch.response_figure <new-output.png>` to regenerate the figure. The table is verified against the [prospective results](CONFIRM_RESULTS.md) before drawing.
