@@ -1,0 +1,76 @@
+{
+  "lf_tables": {
+    "summary.csv": "5f1c635812cb2358591d6a9aca9a56619488241dd0fcf3f3e1e7749645775fdf"
+  },
+  "plan": {
+    "bounds": [
+      0.0,
+      0.25
+    ],
+    "cases": [
+      "noisy",
+      "delay",
+      "east25",
+      "north25",
+      "up10",
+      "mixed",
+      "side10",
+      "side25",
+      "radial150",
+      "drift2"
+    ],
+    "clips": {
+      "WX_Heavy_departure_DA42": "23ff09a866226ae0f56c495f89e38a640aa0cf391cef77f3aa37eaf29ddf58cb",
+      "WX_Heavy_departure_DA62": "7e6006759cdd25d4f2040208bd2a1d33b74a04782b521a4101af6893682a1b54",
+      "WX_Heavy_landing_DA42": "d983bc6319e2226349a16fdf953eed7a9f7931f00597fc374cf98afc6005368b",
+      "WX_Heavy_landing_DA62": "1dd1582a0c2dbf2885a3de62603e9f1430c1ff1a856217994c4c8bb8f612dd99",
+      "WX_ReserveLight_departure_A320neo": "b5a5c198b4163756f4170957fa6c06aa1a7e9511d7acb40efe82b338489fc5d1",
+      "WX_ReserveLight_departure_B739": "50a899cd6dbbd86f340449c28d1398b1d5a76fe16cf23292b97ea13872c30573",
+      "WX_ReserveLight_departure_C172P": "6002adebe51bf839ad1a675a15e8b55f2f7ca3720b5bc24adb61dc6c36614edf",
+      "WX_ReserveLight_departure_DA42": "09783f3da6a89510c672e11fe0f4270916a956a7eada9782724a9eddc88726ab",
+      "WX_ReserveLight_departure_DA62": "6c541bc44624caed5797d9e5ad9436437c77298019429487abe18b021f0952c6",
+      "WX_ReserveLight_landing_A320neo": "51669d3a1547b0c44c8a458260cf21bdcc671850d88f42622fb1614b6a1032b6",
+      "WX_ReserveLight_landing_B739": "0fc9d4fd5b4052834643274e17f9f07136cce77c750fd1806ad1c5ca7ea92f9f",
+      "WX_ReserveLight_landing_C172P": "dcfde2e0c3b805389665ca79ae948c3549973795d259235767f49b95c3d0d1ef",
+      "WX_ReserveLight_landing_DA42": "087634f8868d87aa0db6c807bbb4c2deb80ec476136650c133942d63400103ec",
+      "WX_ReserveLight_landing_DA62": "182991b187992c330c4c9b0548df553f77820680cdcd0acaf649cd8b7abf1533",
+      "WX_ReserveSquall_departure_A320neo": "2d97347b2ee3f0bde9b882cb62efbab19013a3f2dd2a33184569f1e0a8b958cd",
+      "WX_ReserveSquall_departure_B739": "0078e19ddad7a38e63dd07acdbd51c83cb0b1328fdc557084d9265cf317e729a",
+      "WX_ReserveSquall_departure_C172P": "8b3df597d917e0f259721bdbbae05c7c28e173380d132796c43936fbcb455aa3",
+      "WX_ReserveSquall_departure_DA42": "9cc80988e7d7754f25ace062efd5f4610f795949509081a695c3b85d3226d06c",
+      "WX_ReserveSquall_departure_DA62": "74490789cbecc737a8003f1be55415efdaa550ebf0f3d7b3068b53564f468e34",
+      "WX_ReserveSquall_landing_A320neo": "ab324bc2be5637fe9ed1b41a3cccd6eb1545a8395c12d121c98950b8ad5ba466",
+      "WX_ReserveSquall_landing_B739": "2ce03b5f34161fd86bc4975e42a92a6cfdddc4808569c09a1255dedab96f8dd4",
+      "WX_ReserveSquall_landing_C172P": "bfa3b7be48239e2f85989a648c301bc400769336aff29b2622f7fb2047a7da11",
+      "WX_ReserveSquall_landing_DA42": "df960bdc39fc434995855425ed1891e15d94d748e4fc71ca1c02129f8c142852",
+      "WX_ReserveSquall_landing_DA62": "1e0ff38c0455e4dc1aa2603bcc2ddbe368efac46bbe40dbf8b146735f1f79864"
+    },
+    "code": {
+      "airwatch/bearing_rate.py": "fac8dbb2388b01e52818a01c0792dead879ceeb20d84b3b0fe9be273be35daac",
+      "airwatch/clock_profile.py": "4c8b58fc5e2410e7df390f41f0b54a4938070ae406ffe27c5727a233d9539d76",
+      "airwatch/clock_recorded.py": "7a57d3ac66835bf21994f3407943b4df70690dd1b8b33e4008a8c62cdbe72da0",
+      "airwatch/clock_stream.py": "a2247a1cebcf6c2991401c53b4b6b83d68d6eecde638196907dd8bef0108bd88",
+      "airwatch/local_replay.py": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "airwatch/rate_capture.py": "4df7649faeb159761467b04aa5aee26c2a7ceffe6ae4076a99a6be9e28eb3193",
+      "airwatch/recorded_clock_campaign.py": "76f115f054e1e376fe5a3dac241952770a6ab8a4261ab8515b0dc35c975e5aa4",
+      "airwatch/recordings.py": "0db087047066aa9af4657f2e095af9e3b32ddbd87269796fc62112f46fafb520",
+      "airwatch/reserve_protocol.py": "ed36f54a03ad746ee1ea10c94b5e716e3a4ada4d9b6f761e0778bf462d12c998",
+      "airwatch/step_replay.py": "6e10222f0eb7253a88e95db92965bc9ba32cf5506c5f0edf26111f6af8a6b66b",
+      "airwatch/step_stream.py": "88779fbb9a773ad3c3bc913b62d6e47a0cd641e29dbd76c6f36a1fff1dd1038a",
+      "airwatch/weather_campaign.py": "409e9a2e631660660a4ff11de2a822467000130fe61a4768413bf9cb1730d46e"
+    },
+    "durations": [
+      4.0,
+      6.0
+    ],
+    "experiment": "recorded_clock846",
+    "hz": 5,
+    "index": 73,
+    "repeats": 12,
+    "source": "a948c1a3f0d7e394da79971f54622b4f91d51f8094eae0fe1115933e42452857",
+    "split": "development"
+  },
+  "report": "8f179b22d7d85dae20d2a98ab000a6b7befce5befd23902575bb96714770168f",
+  "rows": "90825e120a8462e0a6394f1f0b298c7ec57cc6a86135e8d1ad66df83ba2a2e42",
+  "windows": 11520
+}

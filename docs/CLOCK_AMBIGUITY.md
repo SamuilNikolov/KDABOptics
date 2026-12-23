@@ -96,4 +96,24 @@ The resulting 11,520 comparisons are grouped by aircraft, phase and simulated we
 $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
 python -m airwatch.recorded_clock_campaign "$r/Cadence836" "$r/RecordedClock846" --repeats 12 --until $until
 python -m airwatch.recorded_clock_report "$r/Cadence836" "$r/RecordedClock846" --publish "$r/RecordedClock846Tables"
+python -m airwatch.check_recorded_clock
 ```
+
+### Results from synthetic images
+
+The [verified fixed-endpoint replay](metrics/recorded_clock_846/summary.csv) used a ±250 ms timing allowance for the comparisons below. Every row has 288 opportunities. All cases had a median decision time of about 15.65 s after recording began. This is a fixed evaluation time, so it cannot measure the earliest possible detection.
+
+| Change | Valid 4 s | Paired responses 4 s | Valid 6 s | Paired responses 6 s |
+|---|---:|---:|---:|---:|
+| Unchanged | 237 | 0 | 220 | 0 |
+| 200 ms delay | 229 | 0 | 219 | 0 |
+| 10 m up | 223 | 166 | 211 | 185 |
+| 10 m lateral | 218 | 106 | 199 | 125 |
+| 25 m lateral | 202 | 192 | 170 | 159 |
+| 25 m north | 202 | 192 | 179 | 168 |
+| 25 m north and 200 ms delay | 202 | 192 | 177 | 166 |
+| 150 m radial | 237 | 0 | 223 | 0 |
+
+The longer window helped the smaller vertical and lateral shifts. It required longer continuous support and lost opportunities for larger changes. The 4 s northward test had 214 raw responses. Twelve lacked verified correspondence, and ten more lacked a valid quiet control. The remaining 192 paired responses represent 30/48 heavy, 79/120 reserve light and 83/120 reserve squall cases. These sets differ in aircraft composition and reuse recordings.
+
+No valid fit narrowed the ±250 ms time interval or released a full position vector under this timing allowance. A detected spatial difference alone cannot tell us the clock error or the complete displacement. Neither the unchanged nor the pure delay case produced any raw spatial response.
