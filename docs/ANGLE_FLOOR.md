@@ -14,3 +14,12 @@ python -m airwatch.angle_controls "$r/Angle887" --until $until
 ```
 
 Control improvements must be weighed against missed or delayed real shifts in separate development comparisons. Any decision based on this study requires fresh validation.
+
+## Paired sensitivity
+
+Angle888 compares the same four methods on 320 development circuit stations and 360 maneuver draws. The task layout follows [Pass878](PASS_RESULTS.md), with a separate development namespace for measurement errors and maneuvers. Circuit station locations reuse the development sampling schedule. Each profile has 41 control and intervention cases and two report delays. Keep the first indication, including failures of sign, accuracy or timing. All intervention arms use identical optical measurements. Every higher threshold must either preserve the first indication, delay it or withhold it. A later first indication may still be more accurate.
+
+```powershell
+python -m unittest airwatch.test_angle_sensitivity
+python -m airwatch.angle_sensitivity "$r/Angle888" --until $until
+```
