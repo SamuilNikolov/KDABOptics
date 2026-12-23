@@ -1,0 +1,27 @@
+# Short-memory report errors
+
+[Dose866](DIRECTIONAL_SENSITIVITY.md) showed only 17 of 320 signed lateral detections at 25 m with Fast when successive 3 m errors had correlation 0.4. The median late error was smaller than under 0.9 correlation. The original roughness rule treated larger packet-to-packet changes as a reason to widen the uncertainty region. It could miss a sustained discrepancy when successive errors cancel rapidly in the two-second mean.
+
+## Causal correction
+
+Keep the same optical measurements, transverse positions, ±250 ms timing segment and two-vote rule as [Peak](RAPID_SCALE.md). A separate history compares the report's departure from a constant velocity prediction over two time scales. Each triple compares its middle position with a time-weighted interpolation of the endpoints. Normalize its Euclidean residual using the exact timestamps under 3 m errors and nominal correlation 0.9. Compare triples with neighbors one packet apart against triples five apart, paired by **last** timestamp. Take the ratio R of the long-lag median to the short-lag median over 50 pairs ending ten reports before the decision. This needs 70 uninterrupted 5 Hz packets. Use Peak during warmup and reset on the same interruptions.
+
+For an AR(1) coefficient r and equally spaced packets, the variance factor of a lag-j triple is 1.5 − 2 rʲ + 0.5 r²ʲ. The variance factor of the mean is the average of r raised to each absolute pairwise index difference in 11 packets. These define a reference table at r from 0 to 0.9 in steps of 0.01. Its horizontal coordinate is the ratio of long to short triple standard deviations relative to that ratio at 0.9. Its vertical coordinate is the ratio of mean to short-triple standard deviation, again normalized at 0.9. This approximation ignores the effect of jitter on the mapping and the actual number of packets in the optical mean. It does not measure the physical receiver noise.
+
+- Direct, Moderate and Cautious multiply the Peak inflation by the interpolated table value at R, R + 0.10 or R + 0.20 respectively, bounded between 0.25 and 1.
+- Screened and Strict use a multiplier of 0.45 only if R ≤ 0.80 and the median short-lag scale in **each** 25-pair half reaches 2.25 or 2.50 respectively. Otherwise keep Peak.
+- All radii remain at least nominal. Corrections affect the full region, including its angular contribution. The estimated transverse vector never changes.
+
+A small pilot showed new false episodes with the direct correction under abrupt noise changes. The two screened variants were added after this observation. All results here are development evidence. A late report jump eventually enters the calibration history. Maneuvers, timing jitter, slowly varying bias and combinations of noise parameters can invalidate this model.
+
+## Evaluation
+
+Memory870 repeats all 900 analytical circuits from Rapid858. Identical nominal, Fast and Peak exposure and episode counts are required for every circuit. A reduced threshold may join or split episodes. Compare both active packet counts and clusters. Memory871 repeats the complete analytical grid from Dose866 with five extra treatments. Every earlier output, including signs, time, displacement errors and interval containment, must reproduce its original receipt. The three original rules are reference comparisons. This adds 3,136,000 model comparisons on the same development stations. No visual detection, independent aircraft identification or prospective trial is implied.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m airwatch.memory_controls "$r" "$r/Memory870" --until $until
+python -m airwatch.memory_trial "$r" "$r/Memory871" --until $until
+python -m unittest airwatch.test_memory_scale
+```
