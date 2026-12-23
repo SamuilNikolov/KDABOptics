@@ -1,0 +1,11 @@
+{
+  "comparisons": 892160,
+  "lf_tables": {
+    "precision.csv": "b06819bf800bef3ef098db59e0380602a831841a814cb68e1e60bc6f91d583a3",
+    "stations.csv": "1fa95554dea9bbf7e68a122a97cf415e86743bdc5cae8be704edddaada5888ed",
+    "subgroups.csv": "d1f5e39049e3e6c5682fd2b0c3432ca2d4b96ae4253b8a0ae4c9228bcc233f3f",
+    "summary.csv": "8154509c27814388a78e8062f4d74f0254f091282b6daa50a802472508af9771"
+  },
+  "plan": "f614337ed2d12b025cd484603c679b7bd46f569fb4f0440abd0f7cf47ee80dbb",
+  "results": "4cdd57225d40f3cdde698145e71daed9089fbb241998a843ac313dc0d743bf6b"
+}
