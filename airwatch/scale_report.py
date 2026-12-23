@@ -8,6 +8,7 @@ from . import local_replay
 from .recordings import read
 from .reserve_protocol import digest,identifier,write_once
 from .scale_campaign import design,validate
+from .score import table
 from .step_report import quantiles
 
 
