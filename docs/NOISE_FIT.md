@@ -13,3 +13,14 @@ Use the existing report-derived split and the right and up optical residuals. Fi
 5. Separately account for the measured exposure lag. Approximate the optical direction at the report stamp by interpolating the current and preceding directions and renormalizing. Keep the first direction unchanged. Report the corrected weighted vector and the corrected equal covariance fit. This only compensates for the known exposure clock difference. It cannot correct unknown delays in the feed.
 
 Use the same paired Gate902 development opportunities, component error definitions, unchanged levels and control requirements as Precision914. Require identical outcomes for Linked and the earlier four-model Mixture. Report all candidates and losses. Withhold a step for missing support or a malformed time series. Do not substitute an estimator selectively using hidden information. Confirm904 is excluded from fitting and tuning. No method replaces the frozen policy.
+
+## Reproduction
+
+```powershell
+$r = "Results/Recognition/weather"
+python -m unittest airwatch.test_noise_fit airwatch.test_noise_report
+python -m airwatch.noise_report --source "$r/Gate902" --publish "$r/Noise915Tables"
+python -m airwatch.noise_report
+```
+
+The first command includes a dense Gaussian likelihood check after independent orthogonal projection of the trajectory and step. Publishing verifies the exact earlier receipt digest and both reference estimates. The final command checks committed summaries. All step error quantiles include incorrect directions and use every released step with quiet matched history and control. Gained and lost counts are relative to Linked.
