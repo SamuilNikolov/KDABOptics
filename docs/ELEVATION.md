@@ -68,6 +68,24 @@ At 50 m allowance, height with lateral drift had median absolute error 0.89 m an
 
 Verify the analytical archive with `python -m airwatch.check_elevation analytical`.
 
+## Recorded synthetic results
+
+[Elevation857](metrics/elevation_857/summary.csv) contains 10,368 fits on **24 image recordings** with 12 report draws apiece. The following six-second results use a 50 m horizontal allowance. Count every replay in the denominator of 288. Only windows with verified camera support contribute error measurements. A paired success also requires a valid quiet control. The constant column reproduces the [earlier fixed displacement results](HEIGHT_PROFILE.md) for comparison.
+
+| Height change | Valid | Paired constant | Paired elevation | Paired within 2 m | Median absolute error | p95 error |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 m | 211 | 144 | 195 | 145 | 1.32 m | 4.06 m |
+| 25 m | 205 | 198 | 198 | 143 | 1.32 m | 4.05 m |
+| 10 m with delay | 206 | 143 | 194 | 144 | 1.29 m | 4.03 m |
+| 10 m with lateral drift | 204 | 90 | 188 | 140 | 1.45 m | 4.12 m |
+| 10 m with lateral step | 170 | 117 | 165 | 122 | 1.37 m | 4.04 m |
+
+With lateral drift and no height change, the new method gave zero false signs among 208 verified windows, down from 29 with the constant model. With both changes, 72 replays lacked a complete window and 12 had unknown optical correspondence. Of 208 raw signs, 196 were verified and 188 had a usable quiet control. The paired results broke down as 23/48 in heavy rain, 80/120 in light rain and 85/120 in squall. These groups have different aircraft mixes and share optical frames within each clip.
+
+Pure ground errors of 150 m and 500 m triggered 3/215 and 108/212 false height signs respectively. Widening the allowance to 200 m removed the first three but left 50 false signs at 500 m and reduced paired 10 m height detections from 195 to 156. A 500 m allowance left no false signs in either ground case, with only 44 paired height detections. The shallow sightlines in these recordings do not reproduce the full range of simulated circuit elevations.
+
+Verify the recorded archive with `python -m airwatch.check_elevation recorded`.
+
 ## Comparative protocol
 
 Elevation856 reuses the 320 analytical stations of Height851. Elevation857 reuses the 24 recorded synthetic clips and 12 noise draws of RecordedHeight852. Both preserve the earlier durations, clock settings and original changes. The recorded trial verifies links and decision times against the earlier receipts after computing estimates. Only verified links count toward measured performance. An analytical track assumes an uninterrupted sightline.
