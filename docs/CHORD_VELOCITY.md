@@ -31,3 +31,14 @@ The packet observer uses five, ten and twenty packet intervals at 5 Hz. Every in
 ```powershell
 python -m unittest airwatch.test_chord_velocity
 ```
+
+## Single-stream consumer
+
+```powershell
+python -m airwatch.unified_stream --id S04 --events Results/Recognition/weather/AxisExample852/events.jsonl
+python -m unittest airwatch.test_unified_stream
+```
+
+This accepts the same local arrivals as [track_stream](TRACK_STREAM.md), including stdin. Each report gains a `changes` object from the [change comparison](JOINT_CHANGE.md). Each released velocity fit may include `chords`, with actual endpoint times, interval count, weakest contributing support and a map of residuals. An empty list means there was insufficient contiguous support. Missing scales have no measurement. A position change and a velocity discrepancy can share an erroneous range or association. They are correlated evidence. No combined probability or automatic identification is implied.
+
+In a local CLI check, all previous position, height and velocity fields matched the original consumer for every packet on two 16 s development streams. The S04 example had 474 released frames, 80 reports, one Joint5 start and no velocity packets with measured speed. The DA42 heavy departure from Cadence836 with the speed10 and radial150 perturbations had 480 frames, 80 reports and 73 velocity estimates. It yielded 68, 63 and 53 contiguous comparisons at one, two and four seconds respectively, including 66, 61 and 51 with span. Median processing over three in-memory passes was 551 ms and 645 ms respectively on the development laptop while another replay ran. This excludes parsing, serialization, rendering, inference and waiting for future images. No camera-to-display timing is implied.
