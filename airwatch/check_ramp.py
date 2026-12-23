@@ -59,8 +59,8 @@ def check_grid(positions,trends,per_actor=4):
     if grid:
         raise ValueError('missing position panel')
     for (condition,scope,c,m),a in pos.items():
-        b = pos[condition,scope,'delay' if c=='side1_delay' else 'noisy',m]
-        if (a['early']!=b['early'] or a['quiet']!=b['quiet']
+        b = pos[condition,scope,'delay' if c in ('delay','side1_delay') else 'noisy',m]
+        if (a['early']!=pos[condition,scope,'noisy',m]['early'] or a['quiet']!=b['quiet']
                 or a['quiet']>a['windows']-b['raw']
                 or a['quiet']<a['windows']-b['early']-b['raw']):
             raise ValueError('position control mismatch')
@@ -97,8 +97,8 @@ def check_grid(positions,trends,per_actor=4):
     if grid:
         raise ValueError('missing slope panel')
     for (condition,c,m,d,clock),a in trend.items():
-        b = trend[condition,'delay' if c=='side1_delay' else 'noisy',m,d,clock]
-        if (a['early']!=b['early'] or a['quiet']!=b['quiet']
+        b = trend[condition,'delay' if c in ('delay','side1_delay') else 'noisy',m,d,clock]
+        if (a['early']!=trend[condition,'noisy',m,d,clock]['early'] or a['quiet']!=b['quiet']
                 or not total-b['early']-b['raw']<=a['quiet']<=total-b['raw']
                 or clock=='step' and a['raw']>trend[condition,c,m,d,'common']['raw']):
             raise ValueError('trend control mismatch')

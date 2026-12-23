@@ -65,9 +65,13 @@ class RampTests(unittest.TestCase):
                  and r['method']=='nominal' and r['case']=='side1_delay')
         self.assertEqual(a['raw'],1)
         self.assertEqual(a['paired'],0)
+        control = next(r for r in position_summary(x) if r['scope']=='all'
+                       and r['method']=='nominal' and r['case']=='delay')
+        self.assertEqual(control['quiet'],0)
+        self.assertEqual(a['quiet'],control['quiet'])
         self.assertIsNone(a['time_s_p50'])
         for r in trend_summary(y):
-            if r['case']=='side1_delay' and r['method']=='nominal':
+            if r['case'] in ('delay','side1_delay') and r['method']=='nominal':
                 self.assertEqual(r['common_quiet'],0)
             if r['case']=='delay':
                 self.assertEqual(r['paired'],0)

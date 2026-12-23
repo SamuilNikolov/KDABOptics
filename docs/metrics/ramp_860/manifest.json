@@ -1,0 +1,126 @@
+{
+  "lf_tables": {
+    "positions.csv": "e9d30312e21f6c429254e27560ec79f1431b7c216e9ede59d31ec9c572838927",
+    "trends.csv": "b376d1d400e41fbe7c2392db69fcaeeb1cf6af9cbba9d1d0898296b0c0765ccf"
+  },
+  "plan": {
+    "actors": [
+      "C172P",
+      "DA42",
+      "DA62",
+      "A320neo",
+      "B739"
+    ],
+    "after": 60,
+    "before": 36,
+    "bound_s": 0.25,
+    "cases": [
+      "noisy",
+      "delay",
+      "side025",
+      "side05",
+      "side1",
+      "side2",
+      "rise05",
+      "rise1",
+      "east1",
+      "north1",
+      "radial25",
+      "side1_delay"
+    ],
+    "clocks": [
+      "common",
+      "step"
+    ],
+    "code": {
+      "Data/Circuits/A320neo.bin": "ffbcbf0c7e490cbc626a3fd200c8112bef13e6e7c4f062c970246a2ee14db017",
+      "Data/Circuits/B739.bin": "7ad02e9ced0cdc924137e8c2ff5e83cff5ff2312f4f014f114b4c4856366430b",
+      "Data/Circuits/C172P.bin": "88f6bce1d44c5dde8d3723b47e479236ea42b7ed7a49f22acaf9ff748c108c66",
+      "Data/Circuits/DA42.bin": "53d9750659d3fd5856213b802adb4c62c1da7ccdc94639ed10a2e7a8e4545f7a",
+      "Data/Circuits/DA62.bin": "ea58e72da0e380c2fc5818bd008fc60f86f61a3c3a42ed39aef64b240f29e929",
+      "Data/circuits.json": "713ee9255204c9b08cdfd0851fe0c8c6df48d14947a31b4501016dcc6b578c12",
+      "airwatch/cadence_campaign.py": "a544cd22970df4c7fa3cc9ae1c9dcb57f660cbc8387ebe19f895f35497797279",
+      "airwatch/compare.py": "a57123fee29fbcbe20b04bcc6d6113c34e2c2e971d6d3fe168752ebf35ee8a8e",
+      "airwatch/displacement.py": "a75e27a6b7945ec1b09b0636d9264c6f4b6755caabd858ccd303b5fdb88815d6",
+      "airwatch/gap_evidence.py": "57205d7eec3017f96458bedae4dc3f081655b877903772a6bcc361d12e6e407f",
+      "airwatch/geometry.py": "bfd4af817aafd28d12be0da1968fb9f2bbae42243a0c0bec9b4060108c0948a8",
+      "airwatch/integrity.py": "aeda4a12b969cc32c6be028cac04bcc1e47509f2dabd81af454fee819b3c647b",
+      "airwatch/integrity_inputs.py": "1adacf1f660a1c1de0a87e5f25d9f702845f516f19f0a60e24b8abd2de9a3df0",
+      "airwatch/local_replay.py": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "airwatch/optical_velocity.py": "de01b32a2df7c74db383fb2b277a9d1851008f49d64c9358c8c54e996e545bfb",
+      "airwatch/phase_inputs.py": "d15c354c39dbcc3f17371deabdbc3c62003648197291a1705a453d5b8f0fe0e9",
+      "airwatch/prior_scatter.py": "956f06215ee466eed9e0ddd95e0010c3075fd1eb3015566aed5645dc9c2e8fcc",
+      "airwatch/ramp_campaign.py": "4a5d68bae57d0126a52f1c344fd2f56b51526cb473c05e93aa34a3e3f6b16015",
+      "airwatch/ramp_inputs.py": "dc65537fb745a58ac8ed1238b05d09eb59f8e23968da8b97f286f4590fbafd28",
+      "airwatch/ramp_monitor.py": "542452b85f9a74358ce23d81cd1476b4ea14cca53fb9ed75539b821658e421d8",
+      "airwatch/ramp_trial.py": "f914b4f93710771a3690d8a81ea2692227de8f8c6066e47eb911fb1f666df352",
+      "airwatch/rapid_scale.py": "e60a384d0d874a08148e75b293b06f58c318d3d488f036166f035bd3237a15ff",
+      "airwatch/recordings.py": "0db087047066aa9af4657f2e095af9e3b32ddbd87269796fc62112f46fafb520",
+      "airwatch/reserve_protocol.py": "ed36f54a03ad746ee1ea10c94b5e716e3a4ada4d9b6f761e0778bf462d12c998",
+      "airwatch/step_evidence.py": "541ea47b4799c7a22dd3e4bbd33d1112806ac4c492754d4c424b40bc36d7c939",
+      "airwatch/track_audit.py": "8896d6e9db9613c0cdecd1017a3c1079c55eac078ab8b0e414bb98d276ce507c",
+      "airwatch/transverse_region.py": "f1dc56f84892bae598edc97ec637c9b7ced48a3d634337c76e6810589d670d15",
+      "airwatch/transverse_trend.py": "fffc04ffac7fb819a2f64e2121f020c1a972314b21588bea059fbfe65f180792",
+      "airwatch/weather_campaign.py": "409e9a2e631660660a4ff11de2a822467000130fe61a4768413bf9cb1730d46e",
+      "flight.py": "4a728c04fb13a4badaed7005e3175861516e06383fae76b9c941becdf18ea95e",
+      "sitegeo.py": "ba37fdbd08f46b953ed133924af6fe68c6603a40cf61820e53fe418410fd8e14"
+    },
+    "conditions": [
+      "matched",
+      "larger_noise",
+      "switch",
+      "rough_bearing",
+      "combined"
+    ],
+    "durations": [
+      8,
+      16,
+      30
+    ],
+    "experiment": "ramp860",
+    "eye": [
+      1416.291171150197,
+      413.6133118903172,
+      17.80937817633152
+    ],
+    "fps": 30,
+    "hz": 5,
+    "methods": [
+      "nominal",
+      "roughness",
+      "fast",
+      "peak",
+      "buffered"
+    ],
+    "multiplier": 4.0,
+    "phases": [
+      "rotation",
+      "liftoff",
+      "crosswind",
+      "downwind",
+      "base",
+      "final",
+      "flare",
+      "exit"
+    ],
+    "rates": {
+      "delay": 0.0,
+      "east1": 1.0,
+      "noisy": 0.0,
+      "north1": 1.0,
+      "radial25": 2.5,
+      "rise05": 0.5,
+      "rise1": 1.0,
+      "side025": 0.25,
+      "side05": 0.5,
+      "side1": 1.0,
+      "side1_delay": 1.0,
+      "side2": 2.0
+    },
+    "repeats": 4,
+    "split": "development"
+  },
+  "report": "3dc00e2b481e651bf9f32315793b105becce2a5d089b02953cec14c10f527d33",
+  "rows": "4eee0db781908b707bde9ea9ed93110a5f780a3a84218f502af71ccf8b58293a",
+  "stations": 800
+}

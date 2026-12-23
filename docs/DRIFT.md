@@ -35,3 +35,30 @@ $until = (Get-Date).ToUniversalTime().AddHours(2).ToString("o")
 python -m airwatch.ramp_campaign "$r/Ramp860" --until $until
 python -m airwatch.ramp_report "$r/Ramp860" --publish "$r/Ramp860Tables"
 ```
+
+## Development results
+
+[Position measurements](metrics/ramp_860/positions.csv) and [trend measurements](metrics/ramp_860/trends.csv) cover 9,600 analytical cases. Every row below represents **160 onset stations** for the Fast position rule. Counts require quiet paired controls. Median times and displacements use detected trials only. Combined adds switching report noise, rougher bearings and jitter.
+
+| Growth | Matched by 10 s | By 30 s | By 60 s | Median time | Median visible shift at alert | Combined by 60 s |
+|---|---:|---:|---:|---:|---:|---:|
+| Lateral 0.25 m/s | 1 | 14 | 118 | 43.27 s | 10.81 m | 53 |
+| Lateral 0.5 m/s | 1 | 88 | 150 | 27.47 s | 13.73 m | 123 |
+| Lateral 1 m/s | 4 | 147 | 160 | 15.87 s | 15.85 m | 158 |
+| Lateral 2 m/s | 103 | 160 | 160 | 8.87 s | 17.69 m | 160 |
+| Vertical 0.5 m/s | 1 | 146 | 160 | 22.05 s | 10.89 m | 137 |
+| Vertical 1 m/s | 32 | 160 | 160 | 12.67 s | 12.59 m | 160 |
+| East 1 m/s | 0 | 96 | 143 | 25.47 s | 13.64 m | 114 |
+| North 1 m/s | 1 | 136 | 156 | 17.87 s | 14.80 m | 141 |
+
+At 1 m/s lateral growth, the median error of the two-component mean at the first response was 3.11 m in the matched condition. With a simultaneous 200 ms timing step it grew to 4.76 m. Fast responded on 1/160 delay-only controls in the matched condition and 2/160 in combined. Neither setting produced Fast position alerts on unchanged or purely radial growth. A radial discrepancy approached 150 m without showing up as a transverse shift.
+
+In combined conditions at 0.5 m/s lateral growth the nominal rule responded in all 160 windows, but just 29 had quiet controls and prehistory. Fast retained 123 paired responses, Peak 116 and Buffered 100. Raw detections alone would favor the rule with the greatest contamination from control alarms.
+
+### When the slope helps
+
+For 1 m/s lateral growth, the median error of the transverse growth vector under matched noise fell from 0.73 m/s at 8 seconds to 0.30 at 16 seconds and 0.14 at 30 seconds. The 30 s p95 was 0.29 m/s, rising to 0.54 in combined conditions. These are **end-window errors**, measured even when no alarm fired. They describe the discrepancy slope, not the aircraft velocity.
+
+Allowing a clock step removed all 18 of the matched Fast 30 s trend responses on delay-only controls. The price was lower sensitivity. At 0.5 m/s lateral growth it reduced paired responses from 132 to 62. With a common clock the trend found seven additional cases beyond position on common quiet controls, and led by a median 7.4 s in 30 cases where both fired and trend was first. With the step allowance it added zero cases and led in five. Combined conditions still gave four trend alarms on each of the unchanged and delay-only controls. Preserve the slope as a separate measurement.
+
+Run `python -m airwatch.check_ramp` to reconcile the tables. The first export failed this check because the quiet column of delay-only rows had used the unchanged control. The corrected export uses each control's own quiet count. The raw receipt digest, all intervention results and all measurements are unchanged.

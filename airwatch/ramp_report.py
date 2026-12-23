@@ -21,7 +21,9 @@ def paired(data):
     for spec,block in data:
         results = block['results']
         for case,trial in results.items():
-            ref = results['delay' if case=='side1_delay' else 'noisy']
+            # Each control's quiet column counts its own uninterrupted
+            # quiet trials, so the denominator matches its intervention.
+            ref = results['delay' if case in ('delay','side1_delay') else 'noisy']
             groups = [(spec['condition'],'all')]
             if spec['condition']=='matched':
                 groups.append(('matched',spec['phase']))
