@@ -17,8 +17,8 @@ PROFILES = ('late','late100','late050','jitter100','speed_bias','noisy100','wron
 SHIFTS = dict(clean=0,side25=0,forward25=25,back25=-25,forward50=50,back50=-50)
 
 
-def summarize(raw):
-    expected = set(product(range(256,264),read(SOURCE)['plan']['clips'],PROFILES))
+def summarize(raw,start=256,boundary=False):
+    expected = set(product(range(start,start+8),read(SOURCE)['plan']['clips'],PROFILES))
     groups = defaultdict(list)
     for line in raw.splitlines():
         item = json.loads(line)
@@ -26,6 +26,12 @@ def summarize(raw):
         if label not in expected or set(item['data'])!=set(SHIFTS):
             raise ValueError('invalid block or repeat')
         expected.remove(label)
+        if start==384:
+            for key,values in item['data'].items():
+                for v in values:
+                    if len(v)!=7 or v[0]!=3 or type(v[-1]) is not bool:
+                        raise ValueError('invalid boundary decision')
+                item['data'][key] = [v[:-1] for v in values if not boundary or v[-1]]
         for case,seq in item['data'].items():
             previous = -7.
             for n,x,v,t,early,identity in seq:
@@ -33,7 +39,8 @@ def summarize(raw):
                         or early not in (0,1) or identity not in ('verified','wrong','unknown')):
                     raise ValueError('invalid directional observation')
                 previous = t
-        for n,threshold in product((2,3,4),(2,3,4,6)):
+        settings = [(3,3)] if start==384 else product((2,3,4),(2,3,4,6))
+        for n,threshold in settings:
             hits = {k:next((r for r in seq if r[0]==n and r[1]>threshold),None)
                     for k,seq in item['data'].items()}
             for k,value in hits.items():

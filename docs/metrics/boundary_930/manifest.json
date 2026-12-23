@@ -1,0 +1,13 @@
+{
+  "observations": "a0a9ae954938ebe61b0a8ef1cc3ffc64772d3096edcc02c5cafe6f8b50814d67",
+  "sources": {
+    "airwatch/boundary_trials.py": "1547ebc783ce374508e5f7ecec54351eb0dcbb9f97b6cc8681c6b9c5de09b70b",
+    "airwatch/sparse_boundary.py": "7485b4dec5f43c139cafe4602de8ab6d3d9f7f37d73bf9330639bc61f990f0b8",
+    "airwatch/sparse_motion.py": "7cb15b0b3b8fa0f8eef1301afc131dbf727660e89fdd24c275ff1a1d9082e329",
+    "airwatch/sparse_support.py": "c9f81ac29ca9a8ff400effa0c94fd018d7f4159d0467325439df0e018fae673d",
+    "airwatch/sparse_trials.py": "d282ad084f9c20c4eb498ccc9f417be1565db189c84cd8a2f6326e0da922986a",
+    "airwatch/support_trials.py": "db863bb7db5fe735acdcb791673f3fd4f00624ab38431f68320dc062f644c4f4",
+    "docs/BOUNDARY_PLAN.md": "94f803b752a3c9307377291df9a8dcac39b39b406dc813c56fce4280e0f943da"
+  },
+  "summary": "e7b6e01392e21c602fbacc2407e82770996b78d3ff574cef136b2f2467f6a3ab"
+}
