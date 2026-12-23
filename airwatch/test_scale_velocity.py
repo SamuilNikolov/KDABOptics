@@ -12,6 +12,27 @@ def fit(span=None):
 
 
 class ScaleVelocityTests(unittest.TestCase):
+    def test_stream_extension_keeps_old_fields(self):
+        from .test_rate_stream import inputs
+        from .rate_stream import ArrivalQueue,stream
+        original = list(stream(inputs(),ArrivalQueue(),'A'))
+        extended = list(stream(inputs(),ArrivalQueue(),'A',extended=True))
+        for a,b in zip(original,extended,strict=True):
+            self.assertEqual(a,{k:b[k] for k in a})
+            self.assertIsNone(b['scale_conflict'])
+        self.assertEqual(extended[26]['ray']['status'],'discrepancy')
+        self.assertEqual(extended[26]['segment']['status'],'no_scale')
+
+    def test_scale_conflict(self):
+        from .rate_stream import Votes as Stream
+        stream = Stream(5,1.,2.,extended=True)
+        for t in (0.,.2,.4):
+            row = stream.emit('A',(t,[0.,1150.,0.],[23.,0.,0.]),fit(1000.),t+.6)
+        self.assertTrue(row['scale_conflict'])
+        self.assertEqual(row['span']['status'],'discrepancy')
+        self.assertEqual(row['segment']['status'],'below_threshold')
+        self.assertTrue(row['free']['profiled'])
+
     def test_profile_positive_distances_only(self):
         for d,w,lo,hi,expected in [
                 ([10,3],[.01,0],0,math.inf,[0,3]),

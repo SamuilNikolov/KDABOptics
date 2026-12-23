@@ -59,7 +59,7 @@ class RateFeed(Feed):
 
 
 class Votes:
-    def __init__(self,hz,window,threshold):
+    def __init__(self,hz,window,threshold,*,extended=False):
         if window not in WINDOWS or threshold not in THRESHOLDS:
             raise ValueError('unknown window or threshold')
         self.last = -math.inf
@@ -68,6 +68,10 @@ class Votes:
         self.threshold = threshold
         self.gap = 1.5/hz
         self.values = {k:deque(maxlen=3) for k in SCALES}
+        self.extra = None
+        if extended:
+            from .scale_velocity import Votes as DistanceVotes
+            self.extra = DistanceVotes(hz)
 
     def emit(self,target,packet,estimate,when):
         t,p,v = packet
@@ -97,11 +101,30 @@ class Votes:
                 entry.update(status='discrepancy' if score>=self.threshold else 'below_threshold',
                              mean_right_mps=float(mean[0]),mean_up_mps=float(mean[1]),score_mps=score)
             result[scale] = entry
+        if self.extra is not None:
+            from .scale_velocity import SCALES as methods,POINTS
+            comparisons = self.extra.push(t,estimate,p,v)
+            for k in methods:
+                if k in SCALES:
+                    continue
+                if k not in comparisons:
+                    result[k] = dict(status='no_scale' if status=='estimated' else status)
+                    continue
+                delta,score = comparisons[k]
+                entry = dict(status='accumulating',right_mps=float(delta[0]),up_mps=float(delta[1]),
+                             profiled=k not in POINTS)
+                if score is not None:
+                    entry.update(status='discrepancy' if score>=self.threshold else 'below_threshold',
+                                 score_mps=score)
+                result[k] = entry
+            flags = [result[k]['status'] for k in ('reported','span')]
+            ready = all(f in ('discrepancy','below_threshold') for f in flags)
+            result['scale_conflict'] = flags[0]!=flags[1] if ready else None
         self.last,self.track = t,track
         return dict(result,status=status,rate_delta_mrad_s=check.get('rate_delta_mrad_s'))
 
 
-def stream(events,queue,target,hz=5,window=1.,threshold=2.):
+def stream(events,queue,target,hz=5,window=1.,threshold=2.,*,extended=False):
     """Lazy consumption preserves bounded feed history and actual receiver release times."""
     if not target or len(target)>80 or queue.pending or queue.feed.stamps or queue.closed:
         raise ValueError('expected a target ID and fresh arrival queue')
@@ -120,7 +143,7 @@ def stream(events,queue,target,hz=5,window=1.,threshold=2.):
             yield dict(votes.emit(target,packet,r,when),simulated_flush=simulated)
     epoch = None
     engine = Capture(hz,target,(window,))
-    votes = Votes(hz,window,threshold)
+    votes = Votes(hz,window,threshold,extended=extended)
     for frame in queue.frames(events):
         t = frame['t']
         when = frame['delivery']['decision_s']
@@ -129,7 +152,7 @@ def stream(events,queue,target,hz=5,window=1.,threshold=2.):
             record(engine.clear('epoch_change'))
             yield from emit(when,simulated)
             engine = Capture(hz,target,(window,))
-            votes = Votes(hz,window,threshold)
+            votes = Votes(hz,window,threshold,extended=extended)
             epoch = frame.get('epoch')
         fresh = []
         while feed.new:
@@ -155,10 +178,12 @@ def main():
     p.add_argument('--hold-ms',type=int,default=250)
     p.add_argument('--window',type=float,choices=WINDOWS,default=1.)
     p.add_argument('--threshold',type=float,choices=THRESHOLDS,default=2.)
+    p.add_argument('--compare-scales',action='store_true',help='include four additional distance checks')
     args = p.parse_args()
     q = ArrivalQueue(args.hold_ms/1000.)
     with args.events.open(encoding='utf-8-sig') if args.events else sys.stdin as source:
-        for row in stream(lines(source),q,args.id,args.report_hz,args.window,args.threshold):
+        for row in stream(lines(source),q,args.id,args.report_hz,args.window,args.threshold,
+                          extended=args.compare_scales):
             print(json.dumps(row,allow_nan=False,separators=(',',':')),flush=True)
     print(json.dumps(dict(q.counts),sort_keys=True),file=sys.stderr)
 
