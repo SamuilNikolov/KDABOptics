@@ -1,0 +1,92 @@
+{
+  "lf_tables": {
+    "phase.csv": "9e17f45f30ef39c9c21afbf9720e38af026d9c36bbeac894080e81c9f002ce31",
+    "summary.csv": "9239fbf8b4e12a6d3d04b3c21a8c13d4f38f6ac3726e408e6bfafbfa312d2da6"
+  },
+  "plan": {
+    "actors": [
+      "C172P",
+      "DA42",
+      "DA62",
+      "A320neo",
+      "B739"
+    ],
+    "bounds": [
+      0.0,
+      0.25
+    ],
+    "cases": [
+      "quiet",
+      "clock",
+      "large_clock",
+      "up10",
+      "east25",
+      "north25",
+      "along10",
+      "mixed",
+      "radial150",
+      "drift2"
+    ],
+    "code": {
+      "Data/Circuits/A320neo.bin": "ffbcbf0c7e490cbc626a3fd200c8112bef13e6e7c4f062c970246a2ee14db017",
+      "Data/Circuits/B739.bin": "7ad02e9ced0cdc924137e8c2ff5e83cff5ff2312f4f014f114b4c4856366430b",
+      "Data/Circuits/C172P.bin": "88f6bce1d44c5dde8d3723b47e479236ea42b7ed7a49f22acaf9ff748c108c66",
+      "Data/Circuits/DA42.bin": "53d9750659d3fd5856213b802adb4c62c1da7ccdc94639ed10a2e7a8e4545f7a",
+      "Data/Circuits/DA62.bin": "ea58e72da0e380c2fc5818bd008fc60f86f61a3c3a42ed39aef64b240f29e929",
+      "Data/circuits.json": "713ee9255204c9b08cdfd0851fe0c8c6df48d14947a31b4501016dcc6b578c12",
+      "airwatch/bearing_rate.py": "fac8dbb2388b01e52818a01c0792dead879ceeb20d84b3b0fe9be273be35daac",
+      "airwatch/cadence_campaign.py": "a544cd22970df4c7fa3cc9ae1c9dcb57f660cbc8387ebe19f895f35497797279",
+      "airwatch/clock_campaign.py": "443d6b37edd39ec9c6c19524ed8a53d06a3c9767e5d0688b275141f7c5f08d2c",
+      "airwatch/clock_profile.py": "4c8b58fc5e2410e7df390f41f0b54a4938070ae406ffe27c5727a233d9539d76",
+      "airwatch/clock_trial.py": "8a3855ddac4b3894ea31d01737fb4c0debd313af5ed9b7258ee7a565997145b0",
+      "airwatch/compare.py": "a57123fee29fbcbe20b04bcc6d6113c34e2c2e971d6d3fe168752ebf35ee8a8e",
+      "airwatch/displacement.py": "a75e27a6b7945ec1b09b0636d9264c6f4b6755caabd858ccd303b5fdb88815d6",
+      "airwatch/geometry.py": "bfd4af817aafd28d12be0da1968fb9f2bbae42243a0c0bec9b4060108c0948a8",
+      "airwatch/integrity.py": "aeda4a12b969cc32c6be028cac04bcc1e47509f2dabd81af454fee819b3c647b",
+      "airwatch/integrity_inputs.py": "1adacf1f660a1c1de0a87e5f25d9f702845f516f19f0a60e24b8abd2de9a3df0",
+      "airwatch/local_replay.py": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "airwatch/optical_velocity.py": "de01b32a2df7c74db383fb2b277a9d1851008f49d64c9358c8c54e996e545bfb",
+      "airwatch/phase_inputs.py": "d15c354c39dbcc3f17371deabdbc3c62003648197291a1705a453d5b8f0fe0e9",
+      "airwatch/recordings.py": "0db087047066aa9af4657f2e095af9e3b32ddbd87269796fc62112f46fafb520",
+      "airwatch/reserve_protocol.py": "ed36f54a03ad746ee1ea10c94b5e716e3a4ada4d9b6f761e0778bf462d12c998",
+      "airwatch/track_audit.py": "8896d6e9db9613c0cdecd1017a3c1079c55eac078ab8b0e414bb98d276ce507c",
+      "airwatch/weather_campaign.py": "409e9a2e631660660a4ff11de2a822467000130fe61a4768413bf9cb1730d46e",
+      "flight.py": "4a728c04fb13a4badaed7005e3175861516e06383fae76b9c941becdf18ea95e",
+      "sitegeo.py": "ba37fdbd08f46b953ed133924af6fe68c6603a40cf61820e53fe418410fd8e14"
+    },
+    "durations": [
+      6,
+      14,
+      30
+    ],
+    "experiment": "clock845",
+    "eye": [
+      1416.291171150197,
+      413.6133118903172,
+      17.80937817633152
+    ],
+    "fps": 30,
+    "hz": 5,
+    "phases": [
+      "rotation",
+      "liftoff",
+      "crosswind",
+      "downwind",
+      "base",
+      "final",
+      "flare",
+      "exit"
+    ],
+    "repeats": 8,
+    "sigmas": [
+      0.5,
+      3.0,
+      6.0
+    ],
+    "span": 2.0,
+    "split": "development"
+  },
+  "report": "5127b64e8fb442fca0fd2421442b1a70606b688c1d97bdda6ff435882170d5ca",
+  "rows": "f305244d9eba22ab57e25aba096cb481c84601cd6d9178a28331311140c2dee1",
+  "windows": 57600
+}

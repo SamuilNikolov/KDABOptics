@@ -35,6 +35,23 @@ Each setting includes unchanged positions, a 200 ms shift, a 450 ms shift outsid
 
 The 57,600 comparisons use common controls. `alerts` counts all position responses. `paired` additionally requires an unchanged counterpart with acceptable scatter and no response. `gained` and `lost` compare raw responses to the synchronized assumption on the same station. `excludes_zero` and `covers` count valid timing intervals excluding zero or containing the applied shift respectively. A zero-width timing budget is a fixed-clock assumption and cannot discover a clock shift. Evaluate these counts against all opportunities, including inconsistent fits. Error percentiles use only the recorded eligible denominator.
 
+## What the analytical replay resolved
+
+The [verified clock tables](metrics/clock_845/summary.csv) cover 57,600 comparisons. At 3 m report noise over 30 seconds, the synchronized assumption flagged a spatial discrepancy for 133 of 320 pure 200 ms shifts. Permitting ±250 ms reduced that count to zero. Only 17 intervals excluded zero timing error, all with the correct sign. In 263 cases the entire time domain remained plausible. At 0.5 m and 6 m noise the signed timing counts were 97 and four respectively.
+
+| Applied change | Paired spatial responses with ±250 ms | Full vectors released | Released vectors within 5 m |
+|---|---:|---:|---:|
+| None | 0 | 38 | 5 |
+| 10 m along flight direction | 23 | 38 | 5 |
+| 10 m up | 307 | 38 | 5 |
+| 25 m north | 315 | 39 | 6 |
+| 25 m north plus 200 ms | 307 | 35 | 4 |
+| 150 m along changing sightline | 0 | 42 | No constant target |
+
+Every row uses all 320 stations at 3 m noise and 30 seconds. Allowing for timing reduced along-flight detections from 125 to 23. The 10 m up case had a median absolute vertical error of 0.93 m among just 38 released vectors, yet median 3D error was 17.34 m there. Estimating one component accurately does not establish full spatial accuracy.
+
+The permitted domain matters. A 450 ms timing error alone produced 133 spatial responses. Conversely, a 2 m/s lateral drift with zero clock error yielded 37 timing intervals excluding zero. This fit assumes a constant translation. A changing discrepancy can look like a timing error even when the model passes its scatter check.
+
 ## Reproduction
 
 From the project root with the local research dependencies available, run the following commands in sequence. The campaign can resume the same plan after a bounded stop. Use a new destination for publishing results.
@@ -45,6 +62,7 @@ $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
 python -m airwatch.clock_campaign "$r/Clock845" --repeats 8 --until $until
 python -m airwatch.clock_report "$r/Clock845"
 python -m airwatch.clock_report "$r/Clock845" --publish "$r/Clock845Tables"
+python -m airwatch.check_clock
 ```
 
 ## Using the timing check with local events
