@@ -64,3 +64,10 @@ Each delay refers to the following 30 Hz camera exposure. Rendering, inference a
 python -m airwatch.sustained_campaign "$r" "$r/Sustained874" --until $until
 python -m unittest airwatch.test_sustained_grid airwatch.test_sustained_trial
 ```
+
+The `secondary` count identifies paired signed first responses with no simultaneous Peak indication. `initial_matched` and `follow_error` use exactly the same signed responses with enough remaining time, regardless of later alert status.
+
+```powershell
+python -m airwatch.sustained_report "$r" "$r/Sustained874" --publish "$r/Sustained874Tables"
+python -m airwatch.check_sustained
+```
