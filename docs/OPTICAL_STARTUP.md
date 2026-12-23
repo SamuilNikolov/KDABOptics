@@ -31,6 +31,24 @@ The reference case has 3 m position noise per axis with correlation 0.9 over 200
 
 Count each newly persistent response once per episode. Group consecutive episode starts separated by at most ten seconds into one cluster. Divide counts by elapsed circuit hours including gaps. The measured fraction uses all scheduled reports. Active fraction uses measurements that the method actually released. Stage counts classify episodes by the second vote. A threshold can split one long response into multiple short ones, so fewer active packets need not mean fewer episodes.
 
+### False responses over long runs
+
+The [circuit results](metrics/startup_853/summary.csv) and per-circuit receipts reconcile across all 6,300 runs with `python -m airwatch.check_startup`. Rates below count episodes per **elapsed simulated hour**, including periods when no comparison was available. Each cell covers 100 circuits. Simulated noise changes make a substantial difference.
+
+| Condition | Nominal | Roughness | Minimum | Guarded |
+| --- | ---: | ---: | ---: | ---: |
+| Matched | 0.48 | 0.29 | 0.44 | 0.44 |
+| 6 m report noise | 160.35 | 0.53 | 8.32 | 8.52 |
+| Alternating 3 and 6 m noise | 76.02 | 12.87 | 21.53 | 21.53 |
+| Alternating clock error | 0.58 | 0.44 | 0.53 | 0.53 |
+| Noisier bearings | 1.40 | 1.16 | 1.16 | 1.16 |
+| Interrupted with 6 m noise | 155.03 | 0.73 | 4.94 | 9.24 |
+| Combined disturbances | 85.21 | 9.97 | 17.27 | 18.87 |
+
+With 6 m position noise, roughness alone measured 99.35% of packets and produced 11 episodes, against 172 with minimum and 3,314 with nominal. Interrupted tracks cost more. Roughness measured 71.00%, minimum 42.51% and guarded 90.00% of packets. Under interrupted noisy conditions guarded produced 191 episodes. Of those, 77 started before the first noise estimate and 102 after both became available. Raising the initial factor to two removed those 77 early episodes.
+
+**Changing noise remains the major failure.** With the alternating noise scale, 95 of 100 circuits had a roughness response. All 445 guarded episodes started after both factors became available. Raising the initial threshold cannot fix that pattern. The short unchanged camera clips with zero nominal alerts gave too little exposure to characterize this risk. These are analytical controls, without the visual tracking errors of a deployed camera.
+
 ## Short synthetic camera passes
 
 RecordedStartup854 uses the 24 tracked synthetic image recordings, 12 paired report draws and ten position cases of RecordedRegion848. Position changes begin seven seconds into each 16-second clip. The trial verifies that nominal, roughness and minimum replay the earlier receipts exactly. The provisional methods must preserve the nominal camera support. An unsupported first response cannot be replaced by a later success.
