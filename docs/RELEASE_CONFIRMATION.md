@@ -29,3 +29,19 @@ The following six paired comparisons against Angle60 are primary, once per stati
 For each contrast, form four Bernoulli counts across independent stations, representing candidate success, reference success, a paired gain and a paired loss. The cells may have different expected probabilities. For a mean probability p, the product of station moment generating functions is bounded above by `(1 − p + p exp(t))^n` by the arithmetic–geometric mean inequality. Optimizing the exponential tail bound for observed fraction f gives `exp(−n D(f || p))`, with binary relative entropy D. Invert each tail at 0.05/96, covering two tails, four counts, six contrasts and two families by a union bound. Intersect the candidate-minus-reference and gain-minus-loss bounds. This preserves at least 95% simultaneous coverage for the specified comparisons under independent station draws without treating settings as independent or pooling repeated measurements. A bound spanning zero is inconclusive. No difference is claimed outside this design.
 
 Commit the plan and the exact source versions before the first confirmation draw. The reference tables and source hashes are part of the plan. The workers check the plan at startup, resume only matching receipt prefixes, and stop at their deadline. Do not choose the cohort size based on interim outcomes. Publish only a fully reconciled cohort.
+
+## Running and archiving
+
+On a new study, first commit the development archives and sources. Run `python -m airwatch.confirm_protocol` once and commit the generated `docs/CONFIRM_903_904.json` before starting either panel. Retain the original plan on a reproduction checkout. The campaign checks the Git tree, frozen plan, software versions and development ranking. Use a new output directory. To resume a partial panel, use `--mode controls` or `--mode shifts` and pass the corresponding existing panel folder directly.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(2).ToString("o")
+python -m unittest airwatch.test_confirm_measurements airwatch.test_confirm_report airwatch.test_release_precision
+python -m airwatch.confirm_campaign "$r" --until $until
+python -m airwatch.confirm_report controls "$r/Confirm903" --publish "$r/Confirm903Tables"
+python -m airwatch.confirm_report shifts "$r/Confirm904" --publish "$r/Confirm904Tables"
+python -m airwatch.check_confirmation
+```
+
+The last command uses only the standard library and checks the frozen plan against the archived tables in `docs/metrics/confirm_903` and `docs/metrics/confirm_904`. The merged source inventory includes the code used to calculate the primary intervals. Record results separately from this document.
