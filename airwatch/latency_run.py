@@ -22,7 +22,15 @@ def now():
 def save(path,record):
     tmp = path.with_suffix('.tmp')
     tmp.write_text(json.dumps(record,sort_keys=True,allow_nan=False)+'\n',encoding='utf8')
-    tmp.replace(path)
+    # A concurrent Windows reader can briefly deny rename/delete sharing.
+    for attempt in range(9):
+        try:
+            tmp.replace(path)
+            return
+        except PermissionError:
+            if attempt==8:
+                raise
+            time.sleep(min(.02*2**attempt,.4))
 
 
 @contextmanager
