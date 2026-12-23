@@ -78,33 +78,47 @@ class Watch(ArrivalQueue):
             state = 'silent'
         return dict(state=state,latest_t=stamp,last_arrival_s=arrival)
 
+    def advance(self,e):
+        """Consume a single arrival and yield each exposure at its release time."""
+        if self.closed:
+            raise ValueError('cannot reuse a watch')
+        now = seconds(e['arrival_s'])
+        if self.started is None:
+            self.started = now
+        if now<self.last:
+            raise ValueError('arrival times must be nondecreasing')
+        self.last = now
+        tick = e['kind']=='tick'
+        if tick:
+            self.tick = now
+        for f in self.release(now,inclusive=tick):
+            self.frame = (f['t'],'observations' if f['observations'] else 'empty')
+            yield f
+        if not tick:
+            self.add(e['kind'],e['data'],now)
+
+    def snapshot(self,all_ticks=False):
+        report = self.status('report',self.feed.latest,self.last)
+        camera = self.status('frame',self.frame,self.last)
+        state = report['state'],camera['state']
+        changed = state!=self.previous
+        self.previous = state
+        if all_ticks or changed:
+            return dict(id=self.feed.target,decision_s=self.last,report=report,camera=camera,
+                        target_released=dict(self.feed.released),frames_released=self.counts['frames_released'],
+                        delivery=dict(self.rejected))
+
     def follow(self,events,all_ticks=False):
         """Output on real input ticks only. Do not invent future receiver time at EOF."""
         if self.closed:
             raise ValueError('cannot reuse a watch')
         for e in events:
-            now = seconds(e['arrival_s'])
-            if self.started is None:
-                self.started = now
-            if now<self.last:
-                raise ValueError('arrival times must be nondecreasing')
-            self.last = now
-            tick = e['kind']=='tick'
-            if tick:
-                self.tick = now
-            for f in self.release(now,inclusive=tick):
-                self.frame = (f['t'],'observations' if f['observations'] else 'empty')
-            if not tick:
-                self.add(e['kind'],e['data'],now)
-                continue
-            report = self.status('report',self.feed.latest,now)
-            camera = self.status('frame',self.frame,now)
-            state = report['state'],camera['state']
-            if all_ticks or state!=self.previous:
-                yield dict(id=self.feed.target,decision_s=now,report=report,camera=camera,
-                           target_released=dict(self.feed.released),frames_released=self.counts['frames_released'],
-                           delivery=dict(self.rejected))
-            self.previous = state
+            for _ in self.advance(e):
+                pass
+            if e['kind']=='tick':
+                row = self.snapshot(all_ticks)
+                if row:
+                    yield row
         self.closed = True
 
 

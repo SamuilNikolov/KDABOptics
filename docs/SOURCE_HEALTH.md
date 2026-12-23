@@ -26,4 +26,22 @@ A measurement remains current until its timestamp plus the reorder buffer and th
 
 In the bundled squall replay, the first report and empty frame are released 0.26 s after the start. Optical observations appear at 0.51 s. All 474 camera frames and 80 reports are delivered. The example's final timer ticks intentionally continue beyond the recording. They show camera silence at 16.46 s and report silence at 16.81 s. Those two events mark the end of available data. No interference was introduced.
 
-This monitor tracks releases with bounded storage even when hundreds of reports arrive without imagery. It is a separate diagnostic. A stalled camera can still exhaust the unified comparator's pending queue on a long uninterrupted feed. Restart the comparator with a new evidence interval after a prolonged outage.
+## One process for health and comparison
+
+For prolonged camera outages, use the combined consumer. The original unified comparator queues up to 512 target reports while waiting for imagery. This adapter retires unusable reports without waiting for a future frame.
+
+```sh
+python -m airwatch.receiver --id S04 --events docs/examples/synthetic_tracks/squall.jsonl
+python -m airwatch.receiver --id A --events docs/examples/synthetic_tracks/heavy.jsonl
+python -m unittest airwatch.test_receiver airwatch.test_source_health
+```
+
+Use one synchronized time base, 5 Hz target reports, camera exposures and independent ticks. The input can also come from stdin. Each output line has a `kind` field.
+
+* `exposure` carries the original unified comparison fields. Keep `session`, camera epoch, target ID and report time together when joining delayed outputs.
+* `source_health` gives the status changes described above, even if no frame arrives.
+* `session_end` releases pending velocity and height fits as unavailable and marks unfinished follow-ups. A gap of 250 ms between exposures or an explicit camera epoch change ends the session. A new session requires a fresh association. A frame with no detections is still an exposure.
+* `unobserved` gives a no-exposure result for each released report that cannot be matched during camera downtime. Once the camera is inactive the adapter waits until the 65 ms matching period has passed, including the input hold time. End of input also releases unmatched reports.
+* `closed` gives counts of released and still-buffered inputs. Send a final real tick after outstanding deadlines before ending a complete replay. The receiver never invents future data or advances time on shutdown.
+
+During a test outage with 800 consecutive reports without imagery, each packet received one explicit unavailable result in all three channels. The next frame started a separate session. On the two bundled examples, every ordinary exposure matched the existing comparison, with 474 and 480 frames and 80 reports each. Three in-memory runs with JSON serialization took median 546 ms and 669 ms for the respective 16 s replays on the Windows laptop during another computation. This excludes parsing, sensor acquisition, recognition, transport and output I/O. The numbers measure processing cost only.
