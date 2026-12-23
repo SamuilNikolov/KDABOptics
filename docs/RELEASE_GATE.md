@@ -39,3 +39,15 @@ python -m airwatch.gate_trials "$r/Gate902" --until $until
 ## Candidate ranking before the full development results
 
 Require worst pooled circuit episode rate ≤0.5 per simulated hour across the 15 profiles, worst active fraction ≤0.001, and worst radial-only raw response fraction ≤0.05 across both station families, profiles and timing conditions. Compare all 38 refit alternatives to Angle60. Among qualifying alternatives, first maximize prompt accuracy summed over 25 m lateral, vertical, oblique and sloped changes, both families, both timing arms and all profiles. Then maximize the corresponding 15 m lateral and vertical total, then minimize the worst control rate, then break ties lexically. If none qualifies, sort first by smallest worst limit ratio and flag the failure. This is a development ranking. It does not establish a field false-alarm rate, a likelihood of deliberate manipulation or a claim that the winning variant is superior on independent measurements.
+
+## Reproduction and verification
+
+```powershell
+python -m unittest airwatch.test_gate_report airwatch.test_gate_selection
+python -m airwatch.gate_report controls "$r/Gate901" --publish "$r/Gate901Tables"
+python -m airwatch.gate_report shifts "$r/Gate902" --publish "$r/Gate902Tables"
+python -m airwatch.check_gate
+python -m airwatch.gate_selection
+```
+
+The last two commands read the committed tables under `docs/metrics/gate_901` and `docs/metrics/gate_902`. The verifier checks table hashes, inventories, every scheduled denominator, source partitions, paired gains and losses, and subgroup aggregation. Ranking uses exact fractions of counts before converting to decimals for display. A limit ratio of exactly one qualifies.
