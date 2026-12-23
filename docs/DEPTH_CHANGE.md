@@ -39,3 +39,12 @@ python -m airwatch.depth_change_campaign cadence "$r" "$r/Depth868" --until $unt
 python -m airwatch.depth_change_campaign native "$r" "$r/Depth869" --until $until
 python -m unittest airwatch.test_depth_change
 ```
+
+After each complete run use a new export directory. The independent checker reads the archived tables in this repository.
+
+```powershell
+python -m airwatch.depth_change_report cadence "$r" "$r/Depth868" --publish "$r/Depth868Tables"
+python -m airwatch.depth_change_report native "$r" "$r/Depth869" --publish "$r/Depth869Tables"
+python -m airwatch.check_depth_change cadence
+python -m airwatch.check_depth_change native
+```
