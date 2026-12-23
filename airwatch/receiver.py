@@ -14,6 +14,7 @@ from .occluded_change import AFTER,BEFORE,Occlusion
 from .rate_stream import velocity
 from .refit_stream import History
 from .rolling_contrast import Companion
+from .sight_envelope import Monitor,RULES
 from .source_health import Updates,Watch
 from .track_stream import contributors
 from .unified_stream import Unified,record
@@ -34,17 +35,20 @@ class Packets(Updates):
 
 class Session(Unified):
     """Attach an optional diagnostic without modifying the continuous-track policies."""
-    def __init__(self,target,epoch,contrast=False,refit=False,bounds=False,gate=None):
+    def __init__(self,target,epoch,contrast=False,refit=False,bounds=False,gate=None,envelope=None):
         super().__init__(target,epoch)
         self.gaps = Occlusion()
         self.companion = Companion() if contrast or refit or bounds or gate else None
         self.gate = Stream(gate) if gate is not None else None
+        self.envelope = Monitor(envelope) if envelope is not None else None
         self.refit = History() if refit or bounds else None
         self.bounds = First() if bounds else None
 
     def position(self,packet,association,frame,index):
         row = super().position(packet,association,frame,index)
         stamp,point,_ = packet
+        if self.envelope is not None:
+            row['envelope'] = self.envelope.push(stamp,frame['t'],point,frame['observations'])
         obs = association[0] if row['link_sequence'] is not None else None
         if self.companion is not None:
             measurement = Packet(stamp,frame['t'],point,index,obs,row['link_sequence'])
@@ -76,11 +80,14 @@ class Session(Unified):
 
 class Receiver(Watch):
     """Bound each camera session separately. Do not carry optical links over a timeout."""
-    def __init__(self,target,hold_s=.25,*,contrast=False,refit=False,bounds=False,gate=None):
+    def __init__(self,target,hold_s=.25,*,contrast=False,refit=False,bounds=False,gate=None,envelope=None):
         super().__init__(target,hold_s)
         if gate is not None and gate not in CHOICES:
             raise ValueError('invalid release gate')
         self.gate = gate
+        if envelope is not None and envelope not in RULES:
+            raise ValueError('invalid sight envelope')
+        self.envelope = envelope
         self.contrast = contrast
         self.refit = refit
         self.bounds = bounds
@@ -119,7 +126,8 @@ class Receiver(Watch):
         if self.tracker is None:
             yield from self.remove_unmatched(frame['t'])
             self.session += 1
-            self.tracker = Session(self.feed.target,frame.get('epoch'),self.contrast,self.refit,self.bounds,self.gate)
+            self.tracker = Session(self.feed.target,frame.get('epoch'),self.contrast,self.refit,
+                                   self.bounds,self.gate,self.envelope)
         self.previous_frame = frame['t']
         row = dict(record(self.feed.target,frame),kind='exposure',session=self.session,unfinished=[])
         self.tracker.frame(frame,self.feed,self.index,row)
@@ -157,8 +165,10 @@ if __name__=='__main__':
     p.add_argument('--refit',action='store_true',help='include contrast and experimental step estimates at Robust 4.5 indications')
     p.add_argument('--bounds',action='store_true',help='include refits and development ranges at the first indication per segment')
     p.add_argument('--gate',choices=CHOICES,metavar='POLICY',help='add one experimental release policy from RELEASE_GATE.md')
+    p.add_argument('--envelope',choices=tuple(RULES),help='conditional comparison with all current camera bearings')
     a = p.parse_args()
-    receiver = Receiver(a.id,a.hold_ms/1000.,contrast=a.contrast,refit=a.refit,bounds=a.bounds,gate=a.gate)
+    receiver = Receiver(a.id,a.hold_ms/1000.,contrast=a.contrast,refit=a.refit,
+                        bounds=a.bounds,gate=a.gate,envelope=a.envelope)
     with a.events.open(encoding='utf-8-sig') if a.events else sys.stdin as f:
         for row in receiver.run(lines(f)):
             print(json.dumps(row,allow_nan=False,separators=(',',':')),flush=True)
