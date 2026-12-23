@@ -70,3 +70,18 @@ This is a local [arrival-event consumer](DELIVERY.md). Omit `--events` to read s
 * A new episode schedules one follow-up at the first packet at least 2.2 s later, even if the episode clears. `active_now` only describes that packet. Lost support, new camera epochs and end of input explicitly abandon outstanding measurements. Look for `followups` at report level and `unfinished` at frame level.
 
 On the [illustrative S04 replay](EVIDENCE_PASS.md), the command released 474 exposures and 80 packets. All 71 available Peak intervals and their support agreed exactly with the combined stream. Five grouped follow-ups completed. The first change fit used six current matches and three historical associations. Its reported jump was approximately (0.00, 25.00, 10.00) m ENU and its optical jump was (25.46, 10.64) m right and up. The axes differ. This is one synthetic shift without added position noise. A three-run median of 171 ms per 16 seconds of precomputed events on the Windows CPU excludes rendering, recognition, parsing, output and transport delay.
+
+## Replaying the streaming reporter on recorded synthetic imagery
+
+Recorded877 uses the same 24 synthetic image sequences, twelve measurement draws per clip and four visibility profiles as [Anchor872](LINK_AGE.md). These are 1,152 paired blocks of 16 report conditions and eight policies, giving 147,456 comparisons. The studies share the same detections, optical tracks and simulated position errors. The visibility masks are applied to observations supplied to association. They do not rerender a physical occlusion or rerun the tracker.
+
+The decision input ends at the first available exposure. Only the scorer receives the recording's reference labels or true onset. Require the exact original Peak first response, rolling error, age and attribution in every block. The bridge audit also covers all camera frames with visible observations of the same track back through the earliest contributing change sample, both rolling windows and the two last match anchors. An unknown or incorrect bridge excludes that first indication. A quiet paired baseline must have verified post-onset support. Keep unpaired raw alerts, including timing and radial controls, in their own counts.
+
+The attached fit counts describe signed first responses with an eligible jump. The step accuracy denominator excludes gradual drift. A mixed delay and northward offset is scored against the northward displacement, with the delay treated as a nuisance. For follow-up errors both the initial and later supporting observations must be verified, including intervening visible frames. Missing updates remain missing. The weather, aircraft and flight phase splits use only the original uninterrupted inputs.
+
+```powershell
+python -m unittest airwatch.test_change_stream airwatch.test_change_recorded
+python -m airwatch.change_recorded_campaign "$r" "$r/Recorded877" --until $until
+python -m airwatch.change_recorded_report "$r" "$r/Recorded877" --publish "$r/Recorded877Tables"
+python -m airwatch.check_change_recorded
+```
