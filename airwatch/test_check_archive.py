@@ -4,10 +4,19 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from .check_archive import verify,verify_files,counts
+from .check_archive import verify,verify_files,counts,verify_paced,rows,METRICS
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_paced_deadlines(self):
+        runs = rows(METRICS/'uhd_serial_811/paced.csv')
+        with self.assertRaisesRegex(ValueError,'run order'):
+            verify_paced(runs[:-1])
+        for updates in [dict(late=-1),dict(on_time_correct=0),dict(on_time_correct=408),
+                        dict(stale=0),dict(late=539)]:
+            with self.subTest(updates=updates),self.assertRaisesRegex(ValueError,'paced UHD'):
+                verify_paced([dict(runs[0],**updates),*runs[1:]])
+
     def test_published_results(self):
         n,report = verify()
         self.assertEqual(n,78)

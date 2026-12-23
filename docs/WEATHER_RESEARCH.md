@@ -300,7 +300,7 @@ The [coverage counts](metrics/rate_811/coverage.csv) give no credit for skipped 
 
 The [unpaced repeats](metrics/uhd_serial_811/throughput.csv) decoded one frame ahead and ran at 55.09–65.03 fps. All four reproduced the full observation digest from the earlier, slower replay under concurrent workloads. This comparison cannot attribute the entire difference to training load. Each run classified 404 exposures correctly with 116 withheld labels, 20 misses and no wrong types.
 
-The [paced repeats](metrics/uhd_serial_811/paced.csv) scheduled one exposure every 33.33 ms and included serial decoding and inference in the deadline. Each processed 539 exposures, skipped one stale frame and returned 407 correct primary labels with 114 withheld, 18 misses and no wrong labels. Skipping an exposure changes the motion history, so the unpaced and paced decisions need not match. A processed frame can arrive too late. Track deadline failures separately from recognition errors.
+The [paced repeats](metrics/uhd_serial_811/paced.csv) scheduled one exposure every 33.33 ms and included serial decoding and inference in the deadline. In all four runs the first frame was already stale after the initial decoder grab. Each run processed the remaining 539 exposures and returned 407 correct primary labels with 114 withheld, 18 misses and no wrong labels. Skipping an exposure changes the motion history, so the unpaced and paced decisions need not match. The last column excludes correct decisions that arrived after the deadline.
 
 | Run | Group detector windows | Frame age p95 | Late decisions | Correct and on time / 540 |
 |---|---|---:|---:|---:|

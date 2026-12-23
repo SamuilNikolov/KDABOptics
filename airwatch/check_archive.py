@@ -94,12 +94,19 @@ def verify_controls(root):
             checked += 1
     if checked!=30:
         raise ValueError('incomplete decision comparison')
-    for r in rows(root/'uhd_serial_811/paced.csv'):
+    verify_paced(rows(root/'uhd_serial_811/paced.csv'))
+
+
+def verify_paced(runs):
+    if [(int(r['order']),r['grouped']) for r in runs]!=list(enumerate(('False','True','True','False'),1)):
+        raise ValueError('unexpected paced run order')
+    for r in runs:
         slots,processed,stale,injected,late,on_time = (
             int(r[k]) for k in ('slots','processed','stale','injected','late','on_time_correct'))
-        if (slots!=540 or processed+stale+injected!=slots
-                or sum(int(r[k]) for k in COUNTS)!=processed
-                or not 0<=on_time<=min(int(r['correct']),processed-late)):
+        correct = counts(dict(r,projected=processed))[0]
+        if (slots!=540 or processed+stale!=slots or injected!=0 or stale<0
+                or not 0<=late<=processed
+                or not max(0,correct-late)<=on_time<=min(correct,processed-late)):
             raise ValueError('inconsistent paced UHD comparison')
 
 
