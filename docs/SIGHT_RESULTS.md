@@ -28,3 +28,16 @@ At the fixed packet around four seconds, the nominal synchronized 25 m case reta
 The [earlier cold-link study](LINK_AGE.md) had zero verified assigned measurements for 25 m. The new result answers a different question. An unassigned contradiction can coexist with an identity abstention. Operational use would require independent checks of visibility, timing, location tolerances and optical calibration. A contradiction alone establishes neither deliberate spoofing nor jamming.
 
 Audit with `python -m airwatch.check_sight`. See the [frozen inputs and table digest](metrics/sight_906/manifest.json).
+
+## Replaying a contested example
+
+```powershell
+$r = "Results/Recognition/weather"
+python -m airwatch.sight_film "$r" "$r/Optical907"
+```
+
+The 24-second local film uses the 1280 × 720 stock DA42 heavy-rain departure from NativePair811. The two-times crop and original view use the same stored pixels. The plotted position is the latest reported point projected into that camera. The graph uses a 12 m allowance and synchronized clocks. It starts without a prior link seven seconds into the source, at the simulated 25 m left shift. At the third qualifying observation, 0.433 s after onset, the conditional interval was 1.38 to 38.46 m. It briefly included zero again at the next observation.
+
+A second aircraft appears nearby. The ordinary Robust 4.5 comparison had no indication. The [historical comparison](HISTORICAL_PAIR.md) preserved the prior link provisionally and measured 26.73 m left and 1.90 m down after 1.267 s, a vector error of 2.57 m. This is nominal draw 1 selected to illustrate disagreement under competition. The displayed position check is independent of identity assignment. The signed estimate depends on earlier optical support. Neither operation can certify the aircraft identity. The film uses the original stored development replay and does not show the pending confirmation study.
+
+The exporter checks the selected Block891, Historical900 and Sight906 receipts, matches optical timestamps to the native recording and validates decoding all 720 output frames at 30 fps. The output folder includes a contact sheet, chart, 80-packet timeline and checksums. The video remains local.
