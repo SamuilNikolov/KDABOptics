@@ -1,0 +1,871 @@
+{
+  "lf_tables": {
+    "summary.csv": "7b4bce57f8eafdff2de17e4b4b9cdebf65def85264710cc2fed60eeea13d2809"
+  },
+  "plan": {
+    "arms": {
+      "DA42_departure_blue_1280_guarded": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "blue",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA42_departure_blue_1280_rank": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "blue",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA42_departure_blue_1920_guarded": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "blue",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA42_departure_blue_1920_rank": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "blue",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA42_departure_red_1280_guarded": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "red",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA42_departure_red_1280_rank": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "red",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA42_departure_red_1920_guarded": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "red",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA42_departure_red_1920_rank": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "red",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA42_departure_repeat_1280_guarded": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "repeat",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA42_departure_repeat_1280_rank": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "repeat",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA42_departure_repeat_1920_guarded": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "repeat",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA42_departure_repeat_1920_rank": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "repeat",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA42_departure_stock_1280_guarded": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "stock",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA42_departure_stock_1280_rank": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "stock",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA42_departure_stock_1920_guarded": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "stock",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA42_departure_stock_1920_rank": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "stock",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA42_departure_white_1280_guarded": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "white",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA42_departure_white_1280_rank": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "white",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA42_departure_white_1920_guarded": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "white",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA42_departure_white_1920_rank": {
+        "actor": "DA42",
+        "clock": "7e843f47846c239875b6fc3765d7a71a89fa5df03a795f60d1d9caae20feedc1",
+        "coat": "white",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA42_landing_blue_1280_guarded": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "blue",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA42_landing_blue_1280_rank": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "blue",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA42_landing_blue_1920_guarded": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "blue",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA42_landing_blue_1920_rank": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "blue",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA42_landing_red_1280_guarded": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "red",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA42_landing_red_1280_rank": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "red",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA42_landing_red_1920_guarded": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "red",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA42_landing_red_1920_rank": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "red",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA42_landing_repeat_1280_guarded": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "repeat",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA42_landing_repeat_1280_rank": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "repeat",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA42_landing_repeat_1920_guarded": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "repeat",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA42_landing_repeat_1920_rank": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "repeat",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA42_landing_stock_1280_guarded": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "stock",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA42_landing_stock_1280_rank": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "stock",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA42_landing_stock_1920_guarded": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "stock",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA42_landing_stock_1920_rank": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "stock",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA42_landing_white_1280_guarded": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "white",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA42_landing_white_1280_rank": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "white",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA42_landing_white_1920_guarded": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "white",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA42_landing_white_1920_rank": {
+        "actor": "DA42",
+        "clock": "c0b9b30b03109102e2c8782053a3c949c314296ae4fd62dd1d69d6413cdc5561",
+        "coat": "white",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA62_departure_blue_1280_guarded": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "blue",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA62_departure_blue_1280_rank": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "blue",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA62_departure_blue_1920_guarded": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "blue",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA62_departure_blue_1920_rank": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "blue",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA62_departure_red_1280_guarded": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "red",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA62_departure_red_1280_rank": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "red",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA62_departure_red_1920_guarded": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "red",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA62_departure_red_1920_rank": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "red",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA62_departure_repeat_1280_guarded": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "repeat",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA62_departure_repeat_1280_rank": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "repeat",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA62_departure_repeat_1920_guarded": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "repeat",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA62_departure_repeat_1920_rank": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "repeat",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA62_departure_stock_1280_guarded": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "stock",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA62_departure_stock_1280_rank": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "stock",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA62_departure_stock_1920_guarded": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "stock",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA62_departure_stock_1920_rank": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "stock",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA62_departure_white_1280_guarded": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "white",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA62_departure_white_1280_rank": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "white",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1280
+      },
+      "DA62_departure_white_1920_guarded": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "white",
+        "method": "guarded",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA62_departure_white_1920_rank": {
+        "actor": "DA62",
+        "clock": "d1d2c3c142709beb365dd78c909950ac559f31527b997b2bc0c996095bb20a3a",
+        "coat": "white",
+        "method": "rank",
+        "phase": "departure",
+        "width": 1920
+      },
+      "DA62_landing_blue_1280_guarded": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "blue",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA62_landing_blue_1280_rank": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "blue",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA62_landing_blue_1920_guarded": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "blue",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA62_landing_blue_1920_rank": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "blue",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA62_landing_red_1280_guarded": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "red",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA62_landing_red_1280_rank": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "red",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA62_landing_red_1920_guarded": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "red",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA62_landing_red_1920_rank": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "red",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA62_landing_repeat_1280_guarded": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "repeat",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA62_landing_repeat_1280_rank": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "repeat",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA62_landing_repeat_1920_guarded": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "repeat",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA62_landing_repeat_1920_rank": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "repeat",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA62_landing_stock_1280_guarded": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "stock",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA62_landing_stock_1280_rank": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "stock",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA62_landing_stock_1920_guarded": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "stock",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA62_landing_stock_1920_rank": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "stock",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA62_landing_white_1280_guarded": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "white",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA62_landing_white_1280_rank": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "white",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1280
+      },
+      "DA62_landing_white_1920_guarded": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "white",
+        "method": "guarded",
+        "phase": "landing",
+        "width": 1920
+      },
+      "DA62_landing_white_1920_rank": {
+        "actor": "DA62",
+        "clock": "33784ad735d79c04a7a4eef38d771d572d5f9f9f710e25a86280a0735e5e6ac7",
+        "coat": "white",
+        "method": "rank",
+        "phase": "landing",
+        "width": 1920
+      }
+    },
+    "bounds": [
+      0.0,
+      0.25
+    ],
+    "cases": {
+      "anchored150": [
+        150,
+        300,
+        0,
+        0,
+        0
+      ],
+      "constant150": [
+        150,
+        150,
+        0,
+        0,
+        0
+      ],
+      "delay": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "delay150": [
+        0,
+        150,
+        1,
+        0,
+        0
+      ],
+      "ground150": [
+        0,
+        150,
+        0,
+        0,
+        0
+      ],
+      "ground500": [
+        0,
+        500,
+        0,
+        0,
+        0
+      ],
+      "noisy": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "side150": [
+        0,
+        150,
+        0,
+        25,
+        0
+      ],
+      "side25": [
+        0,
+        0,
+        0,
+        25,
+        0
+      ],
+      "step50": [
+        0,
+        50,
+        0,
+        0,
+        0
+      ],
+      "up10": [
+        0,
+        0,
+        0,
+        0,
+        10
+      ],
+      "up_ground150": [
+        0,
+        150,
+        0,
+        0,
+        10
+      ]
+    },
+    "clips": {
+      "DA42_departure_blue_1280_guarded": "4ba938e2ead27a7ea37b3de9332571f38af9a9320b0c24ce0d5d9b97e339909a",
+      "DA42_departure_blue_1280_rank": "2fc6daa66e351b5a95781b644d552ce28c29343700b593d4e0b758b9c43aa64d",
+      "DA42_departure_blue_1920_guarded": "d3592069f5d5fff30d46467384f6fe5586ecd7257f880805bd9972f83121c8f6",
+      "DA42_departure_blue_1920_rank": "c9b60af3213ef09f33c6c875b20d0fddbaaab30c676b15c8946d5764b1b9faed",
+      "DA42_departure_red_1280_guarded": "5d786238b20f307c5584939106bbd46440115dc3479879c8d792205499e3e9b8",
+      "DA42_departure_red_1280_rank": "a3201128fdbc15a66988e2a28f63bc31a6c9af9dad1ba7767a746a42cf2ecc74",
+      "DA42_departure_red_1920_guarded": "cd967a9e75512daaee77dce009081fd3c298c2e959a3a70b0bad4e3fb507037e",
+      "DA42_departure_red_1920_rank": "29df7cc8ba19bf0a821a9ee91facb422ce5ba4a0b31e48af213065f100064611",
+      "DA42_departure_repeat_1280_guarded": "ec8a043dc9e68df5172e7f66d04ff2f6db9b85d773164b63a682c45bcd4e1277",
+      "DA42_departure_repeat_1280_rank": "8ff4aa4f1e50244f424e2c085da8fac6d251beefdb639b12b63ec10b0351080c",
+      "DA42_departure_repeat_1920_guarded": "476c0bad7f127f8b2ed92f3351256cb42cc91605ee855dabb5bf314f7c18ed39",
+      "DA42_departure_repeat_1920_rank": "156900e47d8f1954c71e7c1821cced1779b9b93c64ffd06f1bbf94df8bab52d5",
+      "DA42_departure_stock_1280_guarded": "f4339a955cdbe3bacf0e74344e9471f2fb2736497597ea8aa8da93ed8205aefe",
+      "DA42_departure_stock_1280_rank": "b5d44141ec546727fb65f6fc7d0139d9b2395ef56a054da511635bff88984063",
+      "DA42_departure_stock_1920_guarded": "17ade1d79c6efd7b106c9b4ebf88ddc976ef71db665a5de06e627495dceae0e8",
+      "DA42_departure_stock_1920_rank": "5d6f2754c8e2073a250b164818ed4ea2c5ecb122b015a97a60aaaf0aa2a01383",
+      "DA42_departure_white_1280_guarded": "474e9bb4ad640ad3bb9661c94439ac87d4f6f567817a45d23a9ae6a3b8c220b7",
+      "DA42_departure_white_1280_rank": "2e1531d38a7c9a875ea843c7113045e0b06233e44ca72d19534f4f053c581a00",
+      "DA42_departure_white_1920_guarded": "d1cba3c9e61a0ab1db6ea98f91af8fafec67a053fd1dd85fc539fe6298348a84",
+      "DA42_departure_white_1920_rank": "52730404256e0496d9bebb27c263c9743827bb01957736b29aa3ac0cc30d7492",
+      "DA42_landing_blue_1280_guarded": "fe3821630188cbeee55acab44957a23ce3dbe998346263542d3de89c9a953d73",
+      "DA42_landing_blue_1280_rank": "2d2e559884e6f43116dc083385f9239a4bf8a8801788e878a448e3dde4a8e9ef",
+      "DA42_landing_blue_1920_guarded": "eb8fae17de8792b29e9e165f3e41a91a0c056ebe1ebd93dadcd65b2f50c482c5",
+      "DA42_landing_blue_1920_rank": "0eba55e2d8d4f4280e53aaa57cd010a0833813dd59a9f4cacedd6b3172324f67",
+      "DA42_landing_red_1280_guarded": "57fe52efb37a7c239617635834581f3388c19ff8b7a0e407e927e79fd6698f91",
+      "DA42_landing_red_1280_rank": "ffe6eb0ce7fc17b29a1cd356241cf9ff39c7f3ecb653b84d3601786305762ad1",
+      "DA42_landing_red_1920_guarded": "7bef8db0938a7890f61c7e54347264d798ab680e9fcac4f6d359a7b218c4b1b2",
+      "DA42_landing_red_1920_rank": "da442f4b2229218a53acb48f6375412b362a7346384e24df3a9670bfc26341e1",
+      "DA42_landing_repeat_1280_guarded": "0c00133606c6764714e321aee8ce0b7636a4f5ae1b2e67b94fa3baae7cd880d8",
+      "DA42_landing_repeat_1280_rank": "20aef2d79e946ecb9f1115bc6e35aa823fd4f7116d8b86cbc06cfbdc775b5ab4",
+      "DA42_landing_repeat_1920_guarded": "6073b3ae5121311c60a3e5519ebb8b6bfc33cafe2d7f718e30a3a14e486b5a97",
+      "DA42_landing_repeat_1920_rank": "0ca47645d7690516e8effedd30e72f5c9626ab2412844b23a1e2df5a1e5580b2",
+      "DA42_landing_stock_1280_guarded": "cadc3f0745a733b60ad0eb1a8671c845448662657c642da7bc782bf22480a669",
+      "DA42_landing_stock_1280_rank": "812ab11619f6d7d9b7be865776da8ba7b79ca5f90231e09c1fdce3d47de5f3b7",
+      "DA42_landing_stock_1920_guarded": "47a1dff0f6a019c947195f6ed337c8dcdca2240429356e6fe5f80bd497bf4d03",
+      "DA42_landing_stock_1920_rank": "831f8083fe4abfeb9e3ecca4f810995d9e0dce0dcf57182b9dfbc1233493ffc0",
+      "DA42_landing_white_1280_guarded": "07a6c861e1f97920da6eb81a016e9978ef2f526fb198a8e9f9bd726921002de8",
+      "DA42_landing_white_1280_rank": "9fe570b25f93ab4ed7e30fc55ddc4dbe98f64f846d08fc24929ff341e1fae23a",
+      "DA42_landing_white_1920_guarded": "62dfd16f065b9db2d744b252e59094011b4bd6bf88fc6a500ac47c7436a5dfd4",
+      "DA42_landing_white_1920_rank": "e88eb05bfcfc81e0a5b9bf705cc97fda315bd9a7d19eeb02280c01114fb40034",
+      "DA62_departure_blue_1280_guarded": "1f10e5f8ab52acafb6e7679147655e114f8546e198a5ed24a89bf0b709b94196",
+      "DA62_departure_blue_1280_rank": "a67425dc57761fb785f982086123685218726b42d0dc00149ee744148e33b092",
+      "DA62_departure_blue_1920_guarded": "c131c789415edaea0acadb62ee5c382f4da5f023a7ea8667f5cdb5329f112340",
+      "DA62_departure_blue_1920_rank": "413f098ba2c3b8418cd3a1f384296343ce0b407e10503cb12293dfff112f2b24",
+      "DA62_departure_red_1280_guarded": "545e5b71195e56ae1569cc362786bf1ce42a081d78da8f2638ed4751c51cd488",
+      "DA62_departure_red_1280_rank": "9eac7e4e7477c9076ae055970965a1c348a21ea0fa9357205d70d0541ca8b713",
+      "DA62_departure_red_1920_guarded": "4104fba24069bf68d27814b3a470b1ca2ae5f8f66e5e9be4f9b437fb41550e04",
+      "DA62_departure_red_1920_rank": "b388a0252b77b5232200d268f219fac85631038114af5f0ef3498996f7ab6bd8",
+      "DA62_departure_repeat_1280_guarded": "e1d9f2b5064b54e3bb0757d0b417bdd6c3c85a1848ba77160f7ebdd31df3eb89",
+      "DA62_departure_repeat_1280_rank": "94ad2e9e18c5010f9334f0c401e8778a9fd956fa91510b1a79e25739feaef2b5",
+      "DA62_departure_repeat_1920_guarded": "b0a6760218b3c22a4a71ce08a53354d7851c0d2dd4d319ee58785d2c7aa453cd",
+      "DA62_departure_repeat_1920_rank": "b2869c093ee8fcf52f508e768e37b4b1b3cb129a75e2093ecb699087ee329034",
+      "DA62_departure_stock_1280_guarded": "2e248f4bddc130bd27ae608d9f324fb062a7b5686920094102a16718f0c0e995",
+      "DA62_departure_stock_1280_rank": "05e73ebfc7b6be2663ef7b128e53df7504f1ee2d978b91032c148e629ad9a999",
+      "DA62_departure_stock_1920_guarded": "77691b9db6d7bd1a7e77322520f0830d4d75f4ccc61f8adc7c78ec5944d95645",
+      "DA62_departure_stock_1920_rank": "544ccc6f172c0df88a4446a5dd14e64d11097110f87ea601e6d76010f96783f4",
+      "DA62_departure_white_1280_guarded": "efad91d0e2728c7c68d506584518fd20ab8bf55ed098b0a598478aa45bf36649",
+      "DA62_departure_white_1280_rank": "b670cffe7040033ab73ab6cd16905b741070d1df6c6aa5c8cbbc88bc766bb7b9",
+      "DA62_departure_white_1920_guarded": "a97d3801a7658b2cd642e056cb7447d06173ad2ddcd04db531a9c299bb231552",
+      "DA62_departure_white_1920_rank": "7d9c7d60ead71d1291eb3019e67baa04b76b52a451b675c58a4c5fea480938d5",
+      "DA62_landing_blue_1280_guarded": "6017d806921ce0d241a16df0326efca1232913f9843d6def526766a88639dfa1",
+      "DA62_landing_blue_1280_rank": "a275d5c45b9f79e333e8fae54d9001c1a47f3df6957dfb6877ac3da615b3cb2f",
+      "DA62_landing_blue_1920_guarded": "82ccbe289be98bb9297fa7a8ee4159e59c44fc62fa1da5aaa15952385fc3f3cf",
+      "DA62_landing_blue_1920_rank": "9246e677478ca1607d0f2c3cb21f19869251de66c98055663088984291b70f5c",
+      "DA62_landing_red_1280_guarded": "f9924bd94f9d8127d389c4439d8dc5eef859a0a40efde7af4a45521a4196d1d4",
+      "DA62_landing_red_1280_rank": "3f24a0b82c4e8ca0c47b831babfa52acf1b3a55c4a117897fe389ac0668bb893",
+      "DA62_landing_red_1920_guarded": "af7d70d2579187e372ffa4ec5d19e6380804aa5e9707e4b1ae2fb21f60f6c00e",
+      "DA62_landing_red_1920_rank": "637d04e763f9cd187b34f368c2cb6cc417659669848d560e8887871510d16251",
+      "DA62_landing_repeat_1280_guarded": "fd50f9b4580cced4d9174e9b0ad9c723d96aa551cfc72b52d25c4a10f814a340",
+      "DA62_landing_repeat_1280_rank": "7e2e9b4ed78defacb0a57115ef2f5a6acb6352369be6f4619fc39c9bf058b9b9",
+      "DA62_landing_repeat_1920_guarded": "d5d193bb05a7557d023e7fba1403453c4cc9c03346e665962bb38364adb14a49",
+      "DA62_landing_repeat_1920_rank": "e375f99882c1072dad4f4f13f512e73d60d8fff3e526bcb41b49c70f904a786a",
+      "DA62_landing_stock_1280_guarded": "85856756ef7f3437bea42869530e199183aab8801e9886e1df68f9e5896ed77f",
+      "DA62_landing_stock_1280_rank": "72b6afb6e398f73324f49f404433e0d0de0ceca5b1866981c962ea53e48fa405",
+      "DA62_landing_stock_1920_guarded": "a2538423c49db30645a0a29130ecbd58bb884eacef63f623e303448f534c241f",
+      "DA62_landing_stock_1920_rank": "8c378e1dfb538cb732b6ea0395d964f5c611d50e462887b9c832c2fbded4af81",
+      "DA62_landing_white_1280_guarded": "77e20b9b155aa965dce4285604997a5ef8e3df0c7fdeb7929d093b1685bf75b3",
+      "DA62_landing_white_1280_rank": "ce7b8f39bd6ec5423e9db18050a29ce7246f77012b0f4c088ae2f23c2aad5eb5",
+      "DA62_landing_white_1920_guarded": "c76254004618ebb4114262e0dce5348bad8ec9671d6000c995cfb3750990bc29",
+      "DA62_landing_white_1920_rank": "4ea13ef477f7e28dc082cd78b40c6ea0208cd7607d46d05d268437345c43a0cf"
+    },
+    "code": {
+      "cadence_campaign": "a544cd22970df4c7fa3cc9ae1c9dcb57f660cbc8387ebe19f895f35497797279",
+      "depth_change": "5efd795ab4fbbacc40756236004d86ada2bef1ba7bc0a80a298cfbcfbf58b119",
+      "depth_change_campaign": "0e8e66a5f46085d8e4cadec5940fb335d80a0aae6bb35464370faa2799bb0b53",
+      "depth_change_trial": "114904b6178c81691212c553ce41174f86ba4440cde179200a13642a529da4f4",
+      "integrity": "aeda4a12b969cc32c6be028cac04bcc1e47509f2dabd81af454fee819b3c647b",
+      "local_replay": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "step_replay": "6e10222f0eb7253a88e95db92965bc9ba32cf5506c5f0edf26111f6af8a6b66b"
+    },
+    "controls": {
+      "anchored150": "constant150",
+      "delay150": "delay",
+      "ground150": "noisy",
+      "ground500": "noisy",
+      "side150": "side25",
+      "step50": "noisy",
+      "up_ground150": "up10"
+    },
+    "count": 65,
+    "endpoint": 73,
+    "experiment": "depth869",
+    "fractions": [
+      0.0,
+      0.025,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "methods": [
+      "absolute",
+      "difference",
+      "ratio"
+    ],
+    "prior": "4f61411c646f737d9905bcfed0b8a7434857a414351623f6512d48874c5606c1",
+    "refs": "5cf869d9349c81d185bbf40122bba3e9a92c047a449aa215b3dca7315e941384",
+    "shared": [
+      "noisy",
+      "delay",
+      "up10",
+      "ground150",
+      "ground500",
+      "up_ground150"
+    ],
+    "side": 21,
+    "source": "native",
+    "split": "development",
+    "tasks": "3fb6f441c1a03f27c61bda51f878030d343eb925dabfcce56cdca72247f51849"
+  },
+  "report": "7a04a66b0cc4e34080e86f6e5cb9cd0dcbd31b040c79598457f3ef2dc42ceb69",
+  "rows": "d9df43c3b94b8781eefeeab9209ae1019a7029073f527951e8f96e789371b8ba",
+  "windows": 11520
+}

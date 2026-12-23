@@ -62,3 +62,18 @@ python -m airwatch.check_depth_change native
 Earlier measurements reduced median error on unchanged controls but did not improve the paired count at the wider allowance. At 20% **none** of the paired 150 m detections measured the magnitude within 25 m. All 205 verified unchanged windows met the 20% optical assumption for every method. The same clips serve as development inputs throughout.
 
 A persistent 150 m error also exposes the distinction between level and change. At 10%, difference and ratio produced 26 and 43 false change signs among 199 verified histories. At 20% neither signaled a change, as desired, even though a discrepancy was present the entire time. Do not treat silence from an anchored estimator as agreement on absolute depth.
+
+## Depth869 results
+
+[11,520 synthetic Diamond windows](metrics/depth_869/summary.csv) repeat four flight paths with changes in appearance and processing. Within a row all three estimators used identical support. Median absolute errors below refer to unchanged reports. Each row has 240 opportunities per condition.
+
+| Input | Verified unchanged | Absolute error | Difference error | Ratio error |
+|---|---:|---:|---:|---:|
+| 720p guarded | 124 | 102.22 m | 151.51 m | 137.38 m |
+| 720p rank | 112 | 61.93 m | 83.12 m | 76.23 m |
+| 1080p guarded | 127 | 70.27 m | 114.78 m | 102.38 m |
+| 1080p rank | 70 | 13.63 m | 51.79 m | 43.47 m |
+
+The earlier history made the median error worse in each row. With a 10% allowance and ±250 ms clock budget, 720p guarded gave zero false absolute signs on unchanged reports, versus 24 false difference and 23 false ratio signs. A stable optical scale over this interval cannot be assumed.
+
+At 1080p, the absolute method under those allowances provided 72 paired 150 m detections on guarded and 49 on rank. Of these, zero guarded and 41 rank estimates were within 25 m of the actual change. That leaves only **41/240** accurate and paired rank detections, even though the error on many verified estimates looks promising. The recordings do not support adopting a universal early correction or treating a signed alert as a precise distance.
