@@ -1,0 +1,19 @@
+{
+  "hashes": {
+    "endurance.csv": "92005ceee17280d8097f69996f7c14b1de7229779ab5a46cb7b8144dd24b3a38",
+    "long.jsonl": "25b4680b51e5aacd09e07d81268135c243041d09b44c9c9f0554dc4a59bd2b4b",
+    "replays.jsonl": "324343819c1c957d38774d3014f292be8b26603d67c28f2867993ad5ee6df1b1",
+    "summary.csv": "62a3baabc3fb136718de016da8f96da06fea06b862912ec94a1b3c2e371a9137"
+  },
+  "sources": {
+    "airwatch/epoch_endurance.py": "d15186abdbb2f0b10db991e7a90c75bf17aa498190d4e9561f7c8f084bb1e4a6",
+    "airwatch/epoch_shift.py": "b4db33d1d46e0505e032db2e01467859d18d624fe4ddc0705621d8fa692d74f0",
+    "airwatch/epoch_trials.py": "ccb9688b21a3e4e67d2b09f363e13787fcbb377c489c6fdec1c7d8c3adb1f755",
+    "airwatch/freshness.py": "51e716b0b718cd5ebcf12e1a1adf1792a64df743165ac44dd77d501f25fe60fb",
+    "airwatch/freshness_trials.py": "cea4ef60b27548401ebc7d5ff01e0ed92421c88fe6c4d23923cf35b22f9bccc5",
+    "airwatch/sparse_boundary.py": "7485b4dec5f43c139cafe4602de8ab6d3d9f7f37d73bf9330639bc61f990f0b8",
+    "docs/ENDURANCE_PLAN.md": "d4952c33f787947d8661513af6aa8170bc74bdc0dc78b7460487d35b5cbf00d0",
+    "docs/EPOCH_PLAN.md": "aff7cf8c4bcfeceb335e52e9e7b521bac26a7067a14cf52bb7fe07032ffb2515",
+    "flight.py": "4a728c04fb13a4badaed7005e3175861516e06383fae76b9c941becdf18ea95e"
+  }
+}
