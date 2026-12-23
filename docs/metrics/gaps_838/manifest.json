@@ -1,0 +1,47 @@
+{
+  "lf_tables": {
+    "summary.csv": "43e5643b06a28e33bc59d0aa26dfd36c977cdc2889490a93e1890bed3318fe11"
+  },
+  "plan": {
+    "budgets": {
+      "1": [
+        1.5,
+        2.25
+      ],
+      "10": [
+        1.5,
+        2.25,
+        3.25
+      ],
+      "2": [
+        1.5,
+        2.25,
+        3.25
+      ],
+      "5": [
+        1.5,
+        2.25,
+        3.25
+      ]
+    },
+    "cases": [
+      "noisy",
+      "delay",
+      "side25",
+      "up10",
+      "radial150"
+    ],
+    "code": {
+      "airwatch/gap_campaign.py": "22ba83daec8609b289c878df8d59f095cd03985f00aabe1f4a876a33a484d671",
+      "airwatch/gap_evidence.py": "57205d7eec3017f96458bedae4dc3f081655b877903772a6bcc361d12e6e407f",
+      "airwatch/gap_replay.py": "97fed6ca8b403cd7755e2fd6cd8487118bc2c67b68e478854901caf0770e232d",
+      "airwatch/local_replay.py": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2"
+    },
+    "pairs": "4674933a53b4937c8e362df77e61310141af54fe0f08a5ad904a0803ec21a3be",
+    "repeats": 12,
+    "source": "dcf48daea62cfc64e385015a82a7d612259202146674d583d224c6946a0d2e2f"
+  },
+  "report": "753f63a044a0882b933b8f5611811ebccf4f6d5ca5c42961fe5e6bd5388fbeb9",
+  "rows": "5173fd02edb52d5688eedc14dff3280825814fc865d79647f3b397b58e2137a9",
+  "windows": 31680
+}

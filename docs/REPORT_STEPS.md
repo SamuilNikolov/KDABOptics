@@ -138,6 +138,29 @@ The gap study applies **the same loss mask** to noisy, delay, lateral 25 m, vert
 
 Score the **first guarded alarm** after the intervention. Its time bracket runs from the last report before the fitted jump, exclusive, to the first report after the jump, inclusive. An alarm is aligned only if the bracket contains the true intervention time. Extra opportunities can also introduce an earlier incorrect alarm, so compare both gains and losses relative to strict scanning. The noisy control has no step. A delayed report has a real spatial discrepancy attributable to timing in this simulation. Report the number of alerts in both controls, regardless of timing. Keep errors conditional on bracket coverage separate from the fraction of all trials with a correctly bracketed estimate within 5 m.
 
+### Results with missing reports
+
+[Sparse replay table](metrics/gaps_838/summary.csv) · [Manifest](metrics/gaps_838/manifest.json)
+
+Each row covers the same **288 simulated 25 m lateral changes per rate** under 15% random loss, fitted with a quadratic trajectory. The gap budget is the maximum number of nominal reporting intervals permitted between two delivered packets. “Aligned” requires a time-guarded trajectory alert whose first estimated onset bracket contains the injected change. The last three counts are subsets of aligned windows, with separate checks for estimation error and camera support.
+
+| Hz | Budget | Eligible | Aligned | ENU error ≤5 m | Verified optical support | Supported beyond persistent optical alerts |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 2.25 | 234 | 195 | 95 | 19 | 1 |
+| 2 | 3.25 | 282 | 268 | 189 | 57 | 2 |
+| 5 | 1.50 | 58 | 58 | 56 | 45 | 0 |
+| 5 | 2.25 | 223 | 223 | 209 | 156 | 0 |
+| 5 | 3.25 | 273 | 273 | 252 | 190 | 0 |
+| 10 | 1.50 | 3 | 3 | 3 | 1 | 0 |
+| 10 | 2.25 | 175 | 175 | 175 | 115 | 0 |
+| 10 | 3.25 | 260 | 260 | 259 | 169 | 0 |
+
+Allowing two skipped reports restored many estimates at 5 and 10 Hz. At 5 Hz the median decision delay was 0.68 s and median vector error was 2.55 m among the 273 aligned estimates. At 10 Hz those values were 0.75 s and 1.73 m among 260. The persistent camera monitor already detected all 288 shifts at both rates. The additional benefit here is estimating **when and by how much the reported trajectory changed**. At 1 Hz, 122 aligned trajectory responses occurred when the persistent camera alert was absent, but just one had complete supporting visual evidence.
+
+With the widest budget, a 10 m vertical step gave 175 aligned estimates at 5 Hz and 255 at 10 Hz, with verified optical support in 149 and 215 respectively. The 150 m radial step had **zero** such support at either rate. The 200 ms timing control produced 122 and 203 raw responses respectively, all suppressed by the guard. No raw quadratic alerts appeared in the matched noisy control at either rate. These short repeated clips cannot bound rare false alarms under different motion or noise.
+
+Run `python -m airwatch.check_gaps` to audit 31,680 fitted windows, the timestamp eligibility counts, paired changes, file checksums and overlap with the preceding strict replay. Regenerate the archive with `--publish <new-directory>` on the gap report command above.
+
 ## Full-circuit controls
 
 The circuit study uses **analytical report trajectories without images**. It measures how often the report continuity test reacts to a maneuver, noise or a time error. It cannot measure the optical monitor's false alarm rate. Each trial runs from lineup through taxi back to the starting point, with 12 s of unscored history. Across the five aircraft one repeat covers 3,720 s per condition and rate. Count decision times inside the scored interval. Normalize by elapsed time, including gaps, and inspect tested opportunities and circuits with alerts. Multiple peaks can belong to one disturbance. Overlapping detector settings and shared trajectories must not be pooled as independent hours.
