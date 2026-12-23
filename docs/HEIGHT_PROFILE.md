@@ -26,6 +26,20 @@ RecordedHeight852 repeats the fixed endpoint of RecordedClock846 using independe
 
 For both studies, a paired detection needs the correct sign and a valid control whose interval contains zero. For combinations, use the corresponding horizontal or timing discrepancy alone as the control. The radial intervention varies with the sightline and has no constant height target. It receives no height error score. Clock-study vector counts are included only where that baseline ran. A measured vertical difference cannot establish a cause.
 
+## Analytical results
+
+[Height851 tables](metrics/height_851/summary.csv) cover 216,000 fits, verified by `python -m airwatch.check_height`. At 3 m report noise and 30 s, each column below counts 320 stations. A false height sign means a purely horizontal change produced an interval excluding zero. The two rightmost columns add the same 10 m height change to their matched drift control.
+
+| Model | Quiet false signs | Lateral drift false signs | East drift false signs | North drift false signs | Paired height alone | Paired with lateral drift | Paired with east drift |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Constant | 0 | 212 | 120 | 169 | 294 | 105 | 189 |
+| Selected | 0 | 88 | 73 | 77 | 294 | 195 | 193 |
+| Horizontal | 1 | 1 | 1 | 1 | 166 | 165 | 167 |
+
+With height alone the constant fit recovered 256 correct signs even where the baseline withheld the full vector. The median absolute error was 1.06 m and 242 of the 294 paired estimates were within 2 m. Adding 200 ms time error left 292 paired detections. But lateral drift alone caused a false height sign in 212 stations. Model selection reduced this failure without resolving it.
+
+Allowing horizontal drift gave the strongest protection here. With lateral drift plus height, the horizontal model contained the true height in 319 intervals while its 95th percentile absolute point error reached **271.58 m**. Large uncertainties explain how both can hold. Only 114 stations achieved a paired detection within 2 m. A sign alone is insufficient for accurate ranging. Use the horizontal result to check sensitivity to drift and withhold precise height claims on wide intervals. These are repeated analytical geometries with simulated noise.
+
 ## Local arrival stream
 
 The CLI reads the [mixed arrival format](DELIVERY.md) from a file or standard input. It emits one JSON line per released target packet. Times refer to the report endpoint, the midpoint of the fitted interval and the actual decision time. A solution requires one second of optical observations beyond the endpoint and may be delayed further by transport. Incomplete or interrupted links must warm up again.

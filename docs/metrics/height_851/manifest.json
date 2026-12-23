@@ -1,0 +1,55 @@
+{
+  "lf_tables": {
+    "summary.csv": "a673a55a819e829422003f37e8dda6d0b1a417839a12f8ea697e6f80ce792d4f"
+  },
+  "plan": {
+    "arms": [
+      "constant",
+      "horizontal",
+      "linear",
+      "lateral",
+      "selected"
+    ],
+    "bound": 0.25,
+    "cases": [
+      "quiet",
+      "clock",
+      "large_clock",
+      "up10",
+      "east25",
+      "north25",
+      "along10",
+      "mixed",
+      "radial150",
+      "drift2",
+      "east_drift",
+      "north_drift",
+      "up_east_drift",
+      "up_lateral_drift",
+      "up_clock"
+    ],
+    "code": {
+      "axis_profile": "b854328b7a7d0e6e3c880248e1f51549dcb87462a176a51782cf9ec35130d588",
+      "height_campaign": "c4aa04d7987b38dcab5c41af1b6b62b6283c7e6936425f149ce957494c737893",
+      "height_trial": "236a1640f5af51fc0fb9b6e2041564dd1248ddf94ab8360b1d5db601b0466ac8"
+    },
+    "durations": [
+      6,
+      14,
+      30
+    ],
+    "experiment": "height851",
+    "references": "6a2195dece914b86cc20bf75b8203c1e45a293d5dc0f40c9f706f31e2b0ba53a",
+    "repeats": 8,
+    "sigmas": [
+      0.5,
+      3.0,
+      6.0
+    ],
+    "source": "1a9eb10544ade5214f656624141ca57a0c4256b7af63a39fdb804cd8015929f6",
+    "split": "development"
+  },
+  "report": "b092a591313d7bf13669a18ba017579d093eff31feb96aac496e0f5775e6e27c",
+  "rows": "82c1d1d513ee4f2f315a20778d8707f589db1886f54190022851f9cbfb9e6daf",
+  "windows": 216000
+}
