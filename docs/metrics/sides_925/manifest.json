@@ -1,0 +1,10 @@
+{
+  "code": "8d883f79b25700514d973d8c3a084775d2a19b32e7d25bbb30216cdadf25ad1c",
+  "experiment": "sides925",
+  "lf_tables": {
+    "outcomes.csv": "2c17d1e5017adde71940dd12610666cc5e10816eccd100c1a437a3df0dbd07df",
+    "summary.csv": "f200204973c147aa25140363d5ac9125689c665388759b1391cf5228fe818771"
+  },
+  "source": "562825b89e7f379f2ede180bd1674e86de58336712c34b597fd7fafedc9784cf",
+  "split": "development"
+}
