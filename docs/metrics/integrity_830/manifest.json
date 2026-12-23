@@ -1,0 +1,48 @@
+{
+  "lf_tables": {
+    "baseline.csv": "602348d75db4552e8adf4a9f423f261e139ae93b8d6b4b3b69e2ad11e02654dc",
+    "events.csv": "cbf87c3e22e6b67c040c3143b5199b60ca7410669f523ec0a76836b803e3f1c0"
+  },
+  "receipt": {
+    "code": {
+      "compare": "a57123fee29fbcbe20b04bcc6d6113c34e2c2e971d6d3fe168752ebf35ee8a8e",
+      "integrity": "297a3afebf7b409440ada410589ca4004501c5839157871fca0f5c28547d7d54",
+      "integrity_study": "ec67b11ac2b9758a88389c228039000fb30fc67d810db2a50dce5f7116f21fca",
+      "optical_velocity": "de01b32a2df7c74db383fb2b277a9d1851008f49d64c9358c8c54e996e545bfb"
+    },
+    "inputs": {
+      "clips": {
+        "WX_Heavy_departure_DA42.json": "1db4dfe6369bbba5cd531dfa05320b6418b1fee3753561d92c4d0675cad5f2b4",
+        "WX_Heavy_departure_DA62.json": "696e4c7439b69d3253e9439d537e702be3169523fc8d5a0f2a8be2357bb6cec7",
+        "WX_Heavy_landing_DA42.json": "2ea76cfe6942ee8a880bd34d467717cc00df110ab6c15ce560969f9ed914df2f",
+        "WX_Heavy_landing_DA62.json": "75eab776f8831756e7e0f20b6d42e82d90a62c27b27c22288c454e67cf317e46",
+        "WX_ReserveLight_departure_A320neo.json": "59efdcbc2ac1fc081f0233843384399b3cf5dd8f412f9f635beb26484b72768b",
+        "WX_ReserveLight_departure_B739.json": "a09646ac1ec89cbe817e3439f141d29a92d67662ccf49e7c07c1ad4ca8298bcf",
+        "WX_ReserveLight_departure_C172P.json": "a96ad8c4c8af57ee9e4fd5cbf4d012599982c1b1f1178e8e2c5523aad445797c",
+        "WX_ReserveLight_departure_DA42.json": "1b14cd6435f7eb583d0e84b114d285371bda0856aef3dcfb0dffe570975b57f8",
+        "WX_ReserveLight_departure_DA62.json": "503eaf7a423ee04dcbf8cc39e0d2ff5de02cd998422cbaf102920696abac0958",
+        "WX_ReserveLight_landing_A320neo.json": "0ee959ff8c82d870339abc5a325702e0a48fb21a3e4315fe552932334500b1a6",
+        "WX_ReserveLight_landing_B739.json": "dc7ad16e602bcf63b059cfb3f8a06b88c70a9ca0f618c0719285a3f193a72b84",
+        "WX_ReserveLight_landing_C172P.json": "0c0dd67582860a7d048e3001a9b6a0bb0f901124a0a5a14514b6a92f408456d6",
+        "WX_ReserveLight_landing_DA42.json": "b7b77bba7602eaa54589ebad6121775914d843421779b0e53a3b0d7157350008",
+        "WX_ReserveLight_landing_DA62.json": "1ae25b6442478beec37118e339904b299420003a44f79aca226cfa5764aa154d",
+        "WX_ReserveSquall_departure_A320neo.json": "52e676f85c95bdd942efc8b269e66c4a4520ff7ecdd4b04f0e5395c8bbb6a82d",
+        "WX_ReserveSquall_departure_B739.json": "7efdb9a805975c50d91fababba405a8ec6169d400649fe8dff63ad475438fc93",
+        "WX_ReserveSquall_departure_C172P.json": "5fd8c7aa45f3f1e0d258972c2bf4dc1e09c83a37c933b78d07c1fc2812f5f498",
+        "WX_ReserveSquall_departure_DA42.json": "2690374ea4f70e0a5b39617116a3d3a83e6b968e13a2d2285b1d79edf2888aeb",
+        "WX_ReserveSquall_departure_DA62.json": "af8f191c27846041814b73641191a962e55a94bd50a0b1f74b5b2b7f3ab39a7a",
+        "WX_ReserveSquall_landing_A320neo.json": "e0bc017bfca0309d89be6b2f226085381d23e77ed4778460ca53e5ea184b46e2",
+        "WX_ReserveSquall_landing_B739.json": "7581fa446d398bf8b9ec0a8f713e05f5559d5562ce509a226d63968d9a0b88bc",
+        "WX_ReserveSquall_landing_C172P.json": "7e7f1320e5caebd79b14f90e1381aa97173e235d4ce439b9f6bf2a9afe5b5add",
+        "WX_ReserveSquall_landing_DA42.json": "da7961c6f7bdf69d817b1509994da724633f417985014296edf59b40ca6c615b",
+        "WX_ReserveSquall_landing_DA62.json": "9cf12c04ff4105653d07a1593b41f03cf1fbd59a3b0f22c6c303d9e00b9c2fa0"
+      },
+      "code": "1adacf1f660a1c1de0a87e5f25d9f702845f516f19f0a60e24b8abd2de9a3df0"
+    },
+    "results": {
+      "baseline.csv": "c8d69631f9c4ea399f1d80e1a6bbd31418213e882b7df528fd9385e471006a5b",
+      "trials.csv": "35467b27071d68de148c84f8af7dbc6a9913e1bfd8266f0187f90abde71009d5"
+    }
+  },
+  "summary": "96b2e93c66677595defe93e161b2c0ebd6fa995f276024819889114aa04b8f00"
+}
