@@ -44,3 +44,22 @@ python -m airwatch.check_transition
 ```
 
 The paired columns with `base` in their names compare to Angle60 alone. Those with `same` compare to the corresponding unguarded policy with the same additional block. Counts of starts can rise if a guard breaks one episode into several. The nesting check therefore uses the number of active packets. Support includes the full schedule for hourly rates, with measured packets as the denominator for active fractions. The station comparisons include silent cases. Quantiles use only signed responses with a quiet matched control and prehistory.
+
+## Control results
+
+[Scale897](metrics/scale_897/summary.csv) examined 7,365,600 scheduled reports. Each profile covers 37.2 simulated hours, with the same five circuit paths and 36 sensor repeats. The table reports episode starts. Meeting 0.5 starts per hour requires at most 18 starts in a profile.
+
+| Short jump rule | Block addition | Same error doubled | Independent 3 m | Independent 6 m | Independent 3 and 6 m |
+|---|---|---:|---:|---:|---:|
+| Original | None | 20 | 0 | 34 | 53 |
+| Fixed 12 m | None | 8 | 0 | 31 | 38 |
+| Fixed 15 m | None | 0 | 0 | 28 | 24 |
+| Guard 8 m | None | 5 | 0 | 32 | 48 |
+| Guard 10 m | None | 1 | 0 | 31 | 38 |
+| Guard 12 m | None | 0 | 0 | 30 | 29 |
+| Guard 12 m | Strict5 | 0 | 0 | 40 | 32 |
+| Guard 12 m | Cautious14 | 0 | 1 | 64 | 37 |
+
+Every guarded or fixed-floor alternative cleared the episode target on the original eight settings in this study, including delay, interruptions and the same error doubling. Across all 18 variants the maximum active fraction was 0.0184%, below 0.1%. But **every policy exceeded the episode target in both independent 6 m settings**. The smallest worst rate was 28/37.2 = 0.753 per hour, for the fixed 15 m floor without a block addition. In the constant 6 m replacement case, Guard 12 m with Strict5 attributed 30 starts to jumps and 10 to blocks. None came from the sustained level. Under Cautious14 the split was 30 and 34.
+
+These replacement controls reset the error source every 30 s. They are deliberately demanding laboratory conditions. They cannot be interpreted as a field frequency for receiver resets. A sudden change in measured position error can produce a genuine bearing discrepancy even if the true flight trajectory is smooth. The cause remains unresolved. A short-branch-only guard is insufficient when the block branch can independently cross the episode budget.
