@@ -26,5 +26,27 @@ class DeliveryTrialTests(unittest.TestCase):
     def test_missing_identity_is_not_credited(self):
         row = trial(self.events,250,5,4.,10.,'A','other',self.labels)
         self.assertIsNone(row['alert_s'])
+        self.assertIsNotNone(row['raw_s'])
+        self.assertTrue(row['unsupported'] and row['raw_in_time'])
         self.assertGreater(row['wrong_link'],0)
         self.assertEqual(row['reports_released'],50)
+
+    def test_unverified_history_cannot_be_repaired(self):
+        ref = trial(self.events,250,5,4.,10.,'A','sim',self.labels)
+        self.assertTrue(ref['raw_in_time'] and not ref['unsupported'])
+        for lag in (.2,2.2):
+            t = round(4.+ref['measurement_s']-lag,1)
+            labels = dict(self.labels)
+            labels[t] = {1:None}
+            result = trial(self.events,250,5,4.,10.,'A','sim',labels)
+            self.assertTrue(result['unsupported'])
+            self.assertEqual(result['raw_s'],ref['measurement_s'])
+            self.assertIsNone(result['alert_s'])
+            self.assertGreater(result['usable'],0)
+
+    def test_an_unlinked_exposure_does_not_invalidate_unrelated_votes(self):
+        labels = dict(self.labels)
+        labels[121/30] = {1:None}
+        result = trial(self.events,250,5,4.,10.,'A','sim',labels)
+        self.assertEqual(result['unknown_link'],1)
+        self.assertIsNotNone(result['alert_s'])

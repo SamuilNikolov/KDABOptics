@@ -6,6 +6,7 @@ from .delivery_report import aggregate
 
 def row(case,hold):
     return dict(case=case,hold_ms=hold,measurement_s=None,alert_s=None,
+                raw_s=None,raw_in_time=False,unsupported=False,
                 usable=18,pre_alarm=0,history_only=0,wrong_link=0,unknown_link=0,
                 gaps=0,late_alarms=0,reports_released=80,frames_released=480,
                 frame_late=0,report_late=0,frame_reordered=0,report_reordered=0)
@@ -31,17 +32,17 @@ class DeliveryCampaignTests(unittest.TestCase):
             changed = dict(obj,rows=records[:-1]+[dict(records[-1],**change)])
             with self.assertRaises(ValueError):
                 validate(spec,changed)
-        records[-1].update(measurement_s=8.3,late_alarms=1)
+        records[-1].update(measurement_s=8.3,raw_s=8.3,late_alarms=1)
         validate(spec,obj)
-        records[-1].update(measurement_s=2.,alert_s=2.806)
+        records[-1].update(measurement_s=2.,raw_s=2.,raw_in_time=True,alert_s=2.806)
         validate(spec,obj)
 
     def test_paired_population_does_not_hide_dropped_windows(self):
         a = dict(row('side25',500),clip='x',standard_s=1.25,control_alarm=False,
-                 measurement_s=1.,alert_s=1.5)
+                 raw_s=1.,raw_in_time=True,measurement_s=1.,alert_s=1.5)
         b = dict(a,standard_s=None,control_alarm=True)
-        c = dict(a,measurement_s=8.75,alert_s=None,late_alarms=1)
-        d = dict(a,standard_s=None,measurement_s=None,alert_s=None,usable=0)
+        c = dict(a,measurement_s=8.75,raw_s=8.75,raw_in_time=False,alert_s=None,late_alarms=1)
+        d = dict(a,standard_s=None,measurement_s=None,raw_s=None,raw_in_time=False,alert_s=None,usable=0)
         result = aggregate([a,b,c,d])
         self.assertEqual(result['windows'],4)
         self.assertEqual(result['measured'],3)

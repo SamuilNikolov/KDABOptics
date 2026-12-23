@@ -31,7 +31,7 @@ def collect(source,folder,partial=False):
             control = rows[hold,'noisy']
             baseline = rows[250,case]
             data.append(dict(spec,**r,weather=weather,phase=phase,actor=actor,
-                             control_alarm=bool(control['pre_alarm'] or control['measurement_s'] is not None),
+                             control_alarm=bool(control['pre_alarm'] or control['raw_s'] is not None),
                              standard_s=baseline['alert_s']))
     return data
 
@@ -48,6 +48,10 @@ def aggregate(rows):
                   unverified=sum(r['unknown_link']>0 for r in rows),
                   wrong=sum(r['wrong_link']>0 for r in rows),
                   gaps=sum(r['gaps']>0 for r in rows),
+                  raw=sum(r['raw_s'] is not None for r in rows),
+                  raw_in_time=sum(r['raw_in_time'] for r in rows),
+                  unsupported=sum(r['unsupported'] for r in rows),
+                  rejected_in_time=sum(r['unsupported'] and r['raw_in_time'] for r in rows),
                   measured=sum(r['measurement_s'] is not None for r in rows),
                   censored=sum(r['measurement_s'] is not None and r['alert_s'] is None for r in rows),
                   delivered=len(alerts),control_alarm=sum(r['control_alarm'] for r in rows),

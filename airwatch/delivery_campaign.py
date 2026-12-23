@@ -100,6 +100,12 @@ def validate(spec,obj):
             raise ValueError('inconsistent wait budgets')
         previous = r
         m,a = r['measurement_s'],r['alert_s']
+        raw = r['raw_s']
+        if (raw is not None and not 0<=raw<END-ONSET
+                or raw is None and (r['unsupported'] or r['raw_in_time'])
+                or (None if r['unsupported'] else raw)!=m
+                or (r['raw_in_time'] and not r['unsupported'])!=(a is not None)):
+            raise ValueError('invalid first response attribution')
         if m is not None and (not r['usable'] or not 0<=m<END-ONSET
                               or a is None and not r['late_alarms']):
             raise ValueError('inconsistent measurement time')
