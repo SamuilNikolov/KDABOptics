@@ -1,0 +1,90 @@
+{
+  "code": {
+    "check_exposure": "530e60911ffb6b8e8e019602ab24c91b7d67bfcd23af304baa904a61cc7ff25a",
+    "control_exposure": "b240c767b44b2469e6e05dfb9f6d20db5c2c0987e0e10bd4e3fb1b833aae9be4",
+    "exposure_campaign": "d36e6438e6bd9a0d086f5153d42fc4a0df3acbb27a1e3813c3e3e52d92c83982",
+    "exposure_report": "46c646220d58942256f475850a3f456505a31168d97352953cf8345a739fef69",
+    "gap_evidence": "57205d7eec3017f96458bedae4dc3f081655b877903772a6bcc361d12e6e407f",
+    "joint_controls": "6922292dfbc575526ea3f8ad18daa8610a102be1cb4695e6e470abf3ad5aa9b0"
+  },
+  "experiment": "exposure879",
+  "methods": [
+    "peak",
+    "joint5"
+  ],
+  "namespace": "KDAB-exposure-879-v1",
+  "prior": "f614337ed2d12b025cd484603c679b7bd46f569fb4f0440abd0f7cf47ee80dbb",
+  "repeats": 20,
+  "settings": [
+    [
+      "nominal",
+      "steady"
+    ],
+    [
+      "larger",
+      "steady"
+    ],
+    [
+      "quick",
+      "steady"
+    ],
+    [
+      "slow",
+      "steady"
+    ],
+    [
+      "optics",
+      "steady"
+    ],
+    [
+      "persistent_optics",
+      "steady"
+    ],
+    [
+      "jitter",
+      "steady"
+    ],
+    [
+      "combined",
+      "steady"
+    ],
+    [
+      "nominal",
+      "delayed"
+    ],
+    [
+      "nominal",
+      "interrupted"
+    ],
+    [
+      "nominal",
+      "both"
+    ],
+    [
+      "slow",
+      "delayed"
+    ],
+    [
+      "slow",
+      "interrupted"
+    ],
+    [
+      "slow",
+      "both"
+    ],
+    [
+      "combined",
+      "delayed"
+    ],
+    [
+      "combined",
+      "interrupted"
+    ],
+    [
+      "combined",
+      "both"
+    ]
+  ],
+  "split": "prospective",
+  "tasks": "713a0597923affce1b0ded5b429db868411f1dcca290218952d69fc182e11855"
+}
