@@ -77,3 +77,15 @@ The detector sees only measurement timestamps, independent optical bearings and 
 * Test a simultaneous 20 m fixed sideways and 15 m vertical change, plus lateral drifts of 1 and 2 m/s. The drifts have only nine seconds of observation after onset. Do not generalize them to the longer [drift replay](DRIFT.md).
 
 This gives 41 arms per block. A block shares one sign with its timing counterpart. Retain the sign in the reference and balance it by design. These are candidate measurements until the protocol, analysis and seeds are frozen.
+
+## First indications and fixed estimates
+
+The paired analytical scorer in `airwatch.pass_assessment` uses the first active exposure after onset. It records any activity over the entire 16 s lead-in and rejects an attribution to the injected change if the corresponding zero-spatial-change arm was active before or after onset. This includes the timing-only control when both arms have a sampling delay. The denominator retains every station.
+
+If a supporting change fit is available at that first response, take its two-component optical change as the immediate estimate. Otherwise take the trailing level estimate. This rule assumes the discrepancy began from a baseline of zero. Compare the chosen vector with the instantaneous projected spatial intervention at that packet. Record both the unmodified level error and the rolling-target error alongside it. Preserve the original rolling sign separately for comparison with earlier studies.
+
+A correct direction requires at least 0.1 m of transverse signal and a positive dot product. A prompt accurate response additionally requires vector error at most 5 m and availability by two seconds. This is a stricter endpoint than a direction alone. It measures the transverse component, even for changes originally specified in geographic coordinates. Measure the signed vertical error of a **report jump** separately. The jump estimate cannot establish an optical altitude. Withhold step-accuracy scores for the ramps.
+
+For a later estimate, select the first report at least 2.2 s after the initial indication whether or not the alert remains active. For an unselected accuracy check use the first report at or after five seconds on **every** station, even if no alert occurred. Both use the rolling mean and the contemporaneous projected target. Latencies in this study refer to the next 30 Hz exposure, excluding processing and transport.
+
+Unit tests exercised hand-defined inputs, plus a separate code check over 40 earlier development stations with no reserved draws.
