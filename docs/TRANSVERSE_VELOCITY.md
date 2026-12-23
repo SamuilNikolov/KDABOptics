@@ -75,6 +75,43 @@ python -m airwatch.rate_report "$r/Cadence836" "$r/Rates842"
 
 For an archive, add `--publish <new-directory>` to the report command after all 336 blocks complete. The archive includes hashes of the source plan, study code and output.
 
+## When reported position and velocity can both be wrong
+
+Joint849 holds the analysis window at one second and the response threshold at 2 m/s. It crosses seven position conditions with six reported velocity conditions. Each trial uses the same 5 Hz report clock and noise draws as the corresponding Rates842 comparison. Every unshifted position row must reproduce its original velocity result. All 24 recorded synthetic clips are replayed for 12 noise draws. Each comparison uses both reported distance and an apparent-span estimate where available.
+
+Position settings are noisy control, 25 m north, 25 m east, 10 m up, 150 m along the changing sightline, 2 m/s lateral drift and a 200 ms delay. Velocity settings are nominal, 2 or 5 m/s lateral, 2 m/s vertical, 10 m/s along the horizontal direction of travel and a 200 ms delay. Spatial and velocity signs alternate together across report draws. This isolates sensitivity to each channel. The two fields need not describe a physically integrated trajectory.
+
+The optical track is fitted before velocity comparisons or reference checks. Position can affect which observations stay linked. It can also affect how a measured angular rate converts to metres per second. A velocity response on a nominal velocity trial therefore needs scrutiny even if the reported position is displaced.
+
+* `confirmed_on_original_quiet` counts responses where the original nominal position and velocity comparison was usable and quiet.
+* `paired` requires a quiet, usable nominal velocity comparison **at the same position perturbation**. Controls with no settled votes cannot qualify.
+* `shared_quiet` requires usable votes before and after the position change and both corresponding nominal velocity controls to be quiet. The shared gained and lost columns compare detections on these common trials.
+* `error_delta_mps` compares trial median vector errors when both versions have measurements. Changes projected exactly along the sightline can escape the velocity comparison.
+
+```powershell
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m airwatch.joint_campaign "$r/Cadence836" "$r/Rates842" "$r/Joint849" --until $until
+python -m airwatch.joint_report "$r/Cadence836" "$r/Rates842" "$r/Joint849" --publish "$r/Joint849Tables"
+python -m airwatch.check_joint
+```
+
+### How much does a wrong position change the velocity result?
+
+The [24,192 comparisons](metrics/joint_849/summary.csv) show that velocity evidence depends strongly on the distance used to convert angular motion to linear speed. Each cell below covers 288 synthetic replays. The nominal column counts confirmed responses when no velocity change was applied. The last two columns count confirmed responses paired with a usable quiet control at the same position setting.
+
+| Position change | Distance source | Nominal velocity responses | Paired 2 m/s lateral | Paired 10 m/s along travel |
+|---|---|---:|---:|---:|
+| None | Report | 0 | 288 | 239 |
+| 25 m east | Report | 0 | 188 | 228 |
+| 25 m north | Report | 24 | 264 | 155 |
+| 150 m radial | Report | 59 | 211 | 14 |
+| None | Optical span | 4 | 253 | 151 |
+| 25 m east | Optical span | 4 | 252 | 135 |
+| 25 m north | Optical span | 4 | 240 | 150 |
+| 150 m radial | Optical span | 4 | 253 | 151 |
+
+With a 150 m radial shift, the median of trial median velocity errors on unchanged velocity rose from 0.41 to 0.83 m/s using report distance. Span scaling stayed at 0.57 m/s. On 222 common trials where both report-distance controls were quiet and usable, the radial change lost 164 along-travel detections and gained none. A wrongly scaled optical rate can mask a real discrepancy or mimic one. The signs here were coupled, so the loss counts cannot be generalized to arbitrary offset directions. Keep both distance sources visible and treat conflicting velocity conclusions as unresolved.
+
 ## Single-target velocity stream
 
 Use the local JSONL adapter separately from the position monitor. It shares the [measurement and arrival time protocol](INTEGRITY.md). Supply a known target ID. The adapter considers other reports during association but only emits rows for the target. For a reproducible example from the cached squall A320neo landing, choose an unused output filename.
