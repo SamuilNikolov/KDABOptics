@@ -61,3 +61,16 @@ python -m airwatch.block_report controls "$r/Block889" --publish "$r/Block889Tab
 python -m airwatch.block_report shifts "$r/Block890" --publish "$r/Block890Tables"
 python -m airwatch.check_block
 ```
+
+## Optional bounded receiver
+
+```sh
+python -m airwatch.receiver --events docs/examples/synthetic_tracks/squall.jsonl --id S04 --contrast
+python -m unittest airwatch.test_rolling_contrast
+```
+
+The [local receiver](SOURCE_HEALTH.md) adds `reports[].contrast` only when requested. This development option keeps the angular floor and a 14-sample window with three adjacent scores. It accepts report separations of 100 to 300 ms for the window and uses the actual times. An invalid position, missing observation, changed track, link window or camera center discards its history. An eligible score is released at the confirming report. Its `split_s` is only an estimated first post-change sample. The enclosing frame supplies the decision clock, including delivery buffering.
+
+`angle60` reports the adjusted level or supported jump. The `methods` map includes each active addition surviving the preliminary control screen. The existing jump or level takes priority over a simultaneous block response. The raw block diagnostics include the failed experimental variants for comparison. `timing_only` gives the range of discrepancies for ±250 ms along estimated apparent motion with zero added noise allowance. It is a sensitivity calculation with no statistical coverage guarantee.
+
+The online and array implementations agreed on 1,760 eligible test windows from four intervention channels under fast and combined errors. The two [portable replays](REPLAY_CHECK.md) retained all prior outputs. The squall comparison produced one Robust 4.5 peak, at the report 5.20 s into the clip, with a split at 4.00 s and a contrast of +24.23 m right and +10.09 m up. Its minimum across the timing segment was 24.82 m. The heavy-rain example had no peak under any of the six rules. These clocks are relative to the first exposure and precede buffering.
