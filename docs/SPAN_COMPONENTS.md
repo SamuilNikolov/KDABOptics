@@ -50,3 +50,20 @@ python -m airwatch.span_component_report cadence "$r" "$r/Components863" --publi
 python -m airwatch.span_component_campaign native "$r" "$r/Components864" --until $until
 python -m airwatch.span_component_report native "$r" "$r/Components864" --publish "$r/Components864Tables"
 ```
+
+## Components863 results
+
+[3,168 development windows](metrics/components_863/summary.csv) reproduced the shared bearing estimates. Counts below are paired signed detections out of 288 opportunities per shift. False signs use the verified control denominator. The height control has a pure 500 m ground error. The depth control has only report noise.
+
+| Method and allowance | 10 m up | 25 m up | False height / 212 | 150 m depth | 500 m depth | False depth / 220 |
+|---|---:|---:|---:|---:|---:|---:|
+| Bearing, 50 m ground | 195 | 198 | 108 | — | — | — |
+| Span, 5% | 106 | 198 | 0 | 59 | 125 | 88 |
+| Span, 10% | 73 | 198 | 0 | 72 | 180 | 23 |
+| Span, 20% | 32 | 198 | 0 | 35 | 146 | 0 |
+
+The span path removed these false height signs while retaining the 25 m paired count. A 10 m sign was much harder to establish. Even at 20% only 182/211 verified 10 m windows met both optical assumptions, including 24 of 32 paired signs. Do not use the simulator audit as an input gate.
+
+Depth has a substantial scale bias. In unchanged reports, median signed depth error was +88.13 m, with median absolute errors of 105.27 m on departures and 78.93 m on landings. At 5% just 36/220 met the optical limits. Increasing the allowance initially raises the 500 m paired count because more matched controls become quiet. At 20%, 185/220 met both limits and 119 of 146 paired 500 m measurements met them. A quiet control does not establish reliable range.
+
+Recheck with `python -m airwatch.check_span_components cadence`.
