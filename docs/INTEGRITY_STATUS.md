@@ -4,6 +4,8 @@
 
 For the rooftop baseline, start with the [1 Hz comparison and freshness benchmark](FRESHNESS_RESULTS.md). It separates time in transit from uncertainty in the original position time and measures the cost of each.
 
+The [1 Hz direction and displacement study](SPARSE_RESULTS.md) shows which timing fields to record, how to reproduce an ambiguous along-track shift and when the camera can support the reported direction.
+
 ## Reproduce two comparisons
 
 Use the [Airwatch environment](RECOGNITION.md) from the repository root. These examples contain optical observations and decoded reports. They need no renderer, live feed, model weights or private recordings.

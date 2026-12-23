@@ -1,5 +1,7 @@
 # Can a delayed ADS-B feed explain the apparent displacement?
 
+The [follow-up study](SPARSE_RESULTS.md) compares first and updated displacement estimates at 1 Hz, tests forward and backward changes and separates camera evidence from velocity consistency.
+
 **Use one distinct position per second as the baseline.** Buffer the camera directions and compare the position with the exposures it could represent. At 1 Hz, adding one second of cache delay produced false alerts on 55 of 192 clean synthetic replays when we compared at arrival. Preserving the original position timestamp brought that count to zero. The cache still cost a second of response time.
 
 [Protocol](FRESHNESS_PLAN.md) · [Summary CSV](metrics/freshness_927/summary.csv) · [Individual outcomes](metrics/freshness_927/outcomes.csv.gz) · [Implementation](../airwatch/freshness.py)

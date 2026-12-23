@@ -8,6 +8,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
+Run `python -m airwatch.sparse_demo` in the Airwatch environment to see when a 25 m backward shift and a stale report look identical. [Review the 1 Hz displacement results](docs/SPARSE_RESULTS.md) for the timing requirements, camera evidence and streaming commands.
+
 Start with [what one camera can check](docs/INTEGRITY_STATUS.md) for two short replays, measured displacement limits, timing errors and the field checklist.
 
 For a once-per-second feed, run `python -m airwatch.freshness_demo` in the Airwatch environment. [Compare 1, 2, 5 and 10 Hz](docs/FRESHNESS_RESULTS.md) with delayed delivery, stale positions, repeated snapshots, packet loss and a two-second outage.
