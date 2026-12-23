@@ -1,0 +1,5 @@
+seed,actor,phase,frames,ms50,ms95,over_budget
+822,DA42,departure,1086,10.1617,11.2793,0
+822,DA62,departure,1086,10.2407,11.4007,0
+822,DA42,landing,1086,10.6518,12.1561,0
+822,DA62,landing,1086,10.6026,12.1165,0

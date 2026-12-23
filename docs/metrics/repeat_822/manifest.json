@@ -1,0 +1,92 @@
+{
+  "lf_tables": {
+    "decisions_samples.csv": "ea410870263ea1c98ed6602cb3c8356889ddc7403a7c090daad5c4547a6ec556",
+    "decisions_totals.csv": "4937fed4b4d708af2606a3c209a5ff3d212a59480849b6172ccc485f4c6edfd0",
+    "paired_by_clip.csv": "6da0c03e9f6697cc4b30e52abe94107645a04d163ea21e8aef61d67835816f1d",
+    "paired_stability.csv": "0d7c2f61778344a1c42a321b7faf4c16ff2468d9df8a1c12f0cf1cc745eaaf1a",
+    "paired_timing.csv": "3002c8290aa182917b7fd900ab2fea11f2f8e6b688a848a7af100619e1846fb0",
+    "paired_variants.csv": "fec1dbf48afa1b93a5b23eadad1165e43cf39779e87f903e6ed02316583a0ca0"
+  },
+  "receipts": {
+    "decisions": {
+      "code": "f5d7436d4b6d75254d934e8ee13fc413d6bc78763457a214f66b490f4f7171f7",
+      "frames": {
+        "LiveRateBalanced822": "dac5ede1c21a3c128cc70b685def6fb430f75cc182905f4427e8b8630d817448",
+        "LiveRateBroad822": "dc006be90ad4e380d59b7042b5bd00c595fcddd50bba1d0918875076144a0131",
+        "LiveRateDetect822": "39e72f95903c8694c928dcb26ee4d0655ab56757d918c049b75ff16d95844e02"
+      },
+      "seeds": [
+        822
+      ],
+      "tables": {
+        "samples.csv": "3109df157546ecfc9a1a838ac2e132bec03b021639cd2a6647ce88aaf852ff9a",
+        "totals.csv": "17e02b1afbf1555b5e29b3779b7494f4d5986f76ef5f51bee51f2557d9366233"
+      }
+    },
+    "paired": {
+      "audit_time_dependencies": {
+        "Data/exterior_groups.json": "789753efd69a40abc75998a372aae535e8bcbc729b120518fdcff8ff311e1c68",
+        "Data/gear.json": "2015015278330652ab18b1c730f60cbf14e3bbbf4a34b1b19f859c8a37000ffb",
+        "Sim/Content/KDABTiles/ground_0_0.glb": "347e5827fc216738c6ec491ab3df7def07340911490e7361d7d54e9027a3fcd8",
+        "Sim/Content/KDABTiles/ground_0_1.glb": "c19d785e3b84cb2df54d8320a4783ce91619ae1688eef8fb9d82dfb0011fccf3",
+        "Sim/Content/KDABTiles/ground_0_2.glb": "01e20c7c3c9c454012282f2ca5a705ed1a1e4358fe3108a275af3c83888dda3f",
+        "Sim/Content/KDABTiles/ground_0_3.glb": "65c868ffd84e8ee8e8baeab1bb8ea09c73cab3126922600df51603eaea08da33",
+        "Sim/Content/KDABTiles/ground_1_0.glb": "b1603885c91b04eea41847e04d01275877cce137f8e7e3489ca970afc4a9e842",
+        "Sim/Content/KDABTiles/ground_1_1.glb": "ace9c753e46922d2cbd2d0c4a8b4261963558f1a4b877013545aa4115470fe1d",
+        "Sim/Content/KDABTiles/ground_1_2.glb": "cae11a417329d6f6054073c2938a2370b10eeb3af743111a84f365129998f412",
+        "Sim/Content/KDABTiles/ground_1_3.glb": "989ff218cf505eb8517d5790f43a16633c2103df6cf83f4b53f8cd90d7f1df1a",
+        "Sim/Content/KDABTiles/ground_2_0.glb": "922836463dca0c480850841e37ef5da04ce44ad336b272bfbe2df8aed922bd74",
+        "Sim/Content/KDABTiles/ground_2_1.glb": "9afa2815a8567c7630eadcf5ab3b2869ee714238acf0ef80861beb7a5c579cd4",
+        "Sim/Content/KDABTiles/ground_2_2.glb": "5be63cb244c5658505192709a6279493c85bb2b0f269d09783f4c87630d15d07",
+        "Sim/Content/KDABTiles/ground_2_3.glb": "a84053a8309c6ed76bc4e6d48ade09b1f435217520d77840e299cea82e3bedc6",
+        "Sim/Content/KDABTiles/ground_3_0.glb": "ae9f847d410eaaa1bbe92c9115838af37363eb12e0ae04a3105ec81c6510f8aa",
+        "Sim/Content/KDABTiles/ground_3_1.glb": "56f8fa86c38b167101089cf9e3fd0182aecc2afc4f495e5a02c41e4f84af13a6",
+        "Sim/Content/KDABTiles/ground_3_2.glb": "f991ceb21bdbbc9cd34865b178beb4a9abc95bb12c53b1a887d71ef09aefede4",
+        "Sim/Content/KDABTiles/ground_3_3.glb": "eb9edab7da0d61a80d61363daa28c42073f6e3c1fc0427afd244164ddc94b3d3",
+        "SourceAssets/Fleet/A320neo/A320neo.obj": "f8a52e907931215b8e79a94168684b7a5ed3a411997feb0cff5fb3073ccb346a",
+        "SourceAssets/Fleet/B737_900ER/B737_900ER.obj": "f6083f07eb535534a5b1721ae0f57d3d8064ffa1380fd66913bf7bf895370cab",
+        "SourceAssets/Fleet/C172P/C172P.obj": "4dc51f4c4d1f8014ee551ca2d2a799f715965390ab817716600dea83acef3873",
+        "SourceAssets/Fleet/DA42VI/DA42VI_Proxy.obj": "be318d58fda6f2e94a01c3e565551be7ed3347188170d8419d9463d8f91944a4",
+        "SourceAssets/Fleet/DA52_DA62/DA52_Prototype_Mock.obj": "09accaa491c7b80ec9852ad72b93b0c23d34c226e64ae3f6f07343ec1d81dfa9",
+        "airwatch/geometry.py": "bfd4af817aafd28d12be0da1968fb9f2bbae42243a0c0bec9b4060108c0948a8",
+        "airwatch/images.py": "04fe9bf93f733bfc7f994158028afd5d971242340348b9a52dd1d37bc1c4bfc3",
+        "airwatch/infer.py": "4b500045f9014197b53c50775d6f826c42f6310d3ac1fbeeec449ff64f14d335",
+        "airwatch/recheck.py": "224d3ab2fbd9865991e8cb4053661e13c03350fdcc32717daa59b7c2e13d71c2",
+        "airwatch/recordings.py": "0db087047066aa9af4657f2e095af9e3b32ddbd87269796fc62112f46fafb520",
+        "airwatch/refine.py": "f1469020df5e2b09fd61bc709d6a8d0a3c5304ec347b31b34bce2df7ac48dec5",
+        "airwatch/release.py": "f70d171dcbd289fbc224ee308ee29a41c433e305b36ddcb0700f6f3c644e6fa7",
+        "airwatch/reserve_audit.py": "49420a5fb8e255b6052ee7295152340ed64cc9f23e51ab22d5efbeb22cd81c16",
+        "airwatch/reserve_protocol.py": "ed36f54a03ad746ee1ea10c94b5e716e3a4ada4d9b6f761e0778bf462d12c998",
+        "airwatch/reserve_run.py": "9431bd4a5376fae66dd68079c1ab9b5292b60063fb1516b1c138bc7746be20ba",
+        "airwatch/run.py": "ea5150f3ab07912d2747abe8bc7a06132b2649846e63b272f4a1eeb5e3c7e7d9",
+        "airwatch/score.py": "399a051be2b7ef0e5acb906ff44d05b6e599cd6d3254d6241404d7bc4a70aab8",
+        "airwatch/sensor_delta.py": "efb8251e92da32bbf25f22499521c3c433a741f3816a2a462a225c9f23814a3f",
+        "airwatch/shape.py": "c92bab01d9d0c9ff7fc5d57f06f8da105e86799436f8c8be6db1127970344bcb",
+        "airwatch/sweep_delta.py": "f6883b5e003a8dcc65d13223bb1e7a05aa6ef653d6333d1fded1a36133824bbc",
+        "airwatch/track_audit.py": "8896d6e9db9613c0cdecd1017a3c1079c55eac078ab8b0e414bb98d276ce507c",
+        "airwatch/weather_data.py": "d1684ebcb6594a24b11e8b713fa3c02323600fd9b58ce61a0d88738b04b2d9de",
+        "airwatch/weather_fleet.py": "d2b2c4b8e4cf05916ee08ae78e7e00b2d0f93dcc2160cc2a8380b9bb2a3bd815",
+        "airwatch/weather_trials.py": "67319b7dc700d13c828eb89b33c96e61eae7263ef8f3e9bf97fb33ce8162b84d",
+        "contact.py": "dc6ef8e6915858405e8701efe43ecadb45ea6e74bdcc73af98449ca3ac1de5c3",
+        "flight.py": "4a728c04fb13a4badaed7005e3175861516e06383fae76b9c941becdf18ea95e",
+        "ground.py": "a21475c676c1eeabf223f3c45461a66e65b0b5857cd22295a91067c030f3712c",
+        "mesh_audit.py": "6e9974a2e5196c4e1c8520409cd73695c003ea42c559d0823206091783c75f32",
+        "optics.py": "30f90e9a49040a55e09bcb2c5c51a9295c88be80eb2c34ddcd120a62c8cd1313",
+        "passage_fit.py": "60205a6a573829bcfd26ee8a32e51541d861ebff7a75a140dcbf079ab22ed692",
+        "registration.py": "ea89d9cbe0dc6d2f2d7b7676f635cc19800438fc83c66d4714c867b408a2abf7",
+        "runway_view.py": "3fa03d9eb785aaf333808e724a291dfb3884197c16c85484cd74e628eae66834",
+        "sitegeo.py": "ba37fdbd08f46b953ed133924af6fe68c6603a40cf61820e53fe418410fd8e14"
+      },
+      "code": "6fcef1245754cd804c2f17e54ff498244f17c3795e0c80d21304eea97c5b68e4",
+      "receipts": {
+        "822": "578b0631474b0cba51cf40f80e4b783f03a0ffc2daf743d850bbb20a8df103d5"
+      },
+      "tables": {
+        "by_clip.csv": "15835e71dd0fd5d6e4cc476b626adea01f9cb8c8b4beb241b4b6010d99d7eecb",
+        "stability.csv": "d9cfae88ab2e7250e94ff83934d92e6942ea4a2e5f593b82ac54b6822964d83f",
+        "timing.csv": "a8beaa77112f51366fd5b45729d063343804d4f74853a63d741d10cd15e50d88",
+        "variants.csv": "93fac05ecc828d2b7d531616db7e2c91cc10376a951120d4144d6dcfb88c26ab"
+      }
+    }
+  }
+}

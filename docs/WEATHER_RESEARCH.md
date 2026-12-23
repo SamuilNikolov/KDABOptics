@@ -115,6 +115,26 @@ Run `python -m airwatch.training_matrix TrainingCheck818 811 812 813 814 815 816
 
 The totals table distinguishes coverage, errors per opportunity and errors among published calls. In each paired comparison a recipe wins a seed if it produces at least as many correct calls and no more wrong calls, with at least one strict improvement. A tradeoff means that it changed both counts in the same direction. A tie means that both counts matched. The undominated count shows how often no other recipe won against that recipe on that seed. These comparisons give equal weight to the same simulated exposures within each repeat. The repeated trainings measure sensitivity to initialization and training randomness on familiar scenes.
 
+#### Final comparison across twelve training seeds
+
+The [completed matrix](metrics/training_822/totals.csv) covers **5,347 distinct primary exposures** on ten heavy-rain development clips. The same exposures were evaluated twelve times, giving 64,164 opportunities per recipe. Every recipe missed 3,257. The results describe retraining variability on these clips. Only the separate [sealed weather comparison](#held-out-results) measures the guarded pipeline on reserved conditions.
+
+| Recipe | Correct | Wrong | Withheld | DA42 correct / wrong | DA62 correct / wrong |
+|---|---:|---:|---:|---:|---:|
+| Detect | 47,904 | 2,177 | 10,826 | 6,133 / 1,418 | 9,714 / 242 |
+| Standard | 52,656 | 1,177 | 7,074 | 11,061 / 20 | 4,743 / 1,120 |
+| Balanced | 54,824 | 733 | 5,350 | 11,116 / 1 | 7,202 / 630 |
+| Twin | 53,601 | 817 | 6,489 | 11,188 / 0 | 6,410 / 703 |
+| Unpaired | 54,940 | 1,116 | 4,851 | 11,390 / 1 | 6,802 / 957 |
+| Wide | 55,532 | 803 | 4,572 | 11,300 / 9 | 7,185 / 766 |
+| Broad | 56,033 | 762 | 4,112 | 11,346 / 16 | 7,445 / 704 |
+
+Broad returned the most correct types. Balanced made the fewest errors overall. The two [traded more correct labels for more errors](metrics/training_822/pairs.csv) on eight of twelve seeds. Detect, the original mask and outline with the trained detector, performed best on DA62 alone but made 1,418 DA42 errors in 12,804 opportunities. The two Diamonds appear in different shots, so the results cannot justify choosing a head based on the true aircraft.
+
+In the [final repeat](metrics/training_822/windows.csv), every retrained silhouette head again called the DA62 a DA42 throughout landing frames 188–209. Detect withheld all 22 labels. Across all twelve repeats the six retrained recipes never correctly classified this interval. The [single-seed policy check](metrics/repeat_822/decisions_totals.csv) reproduced all 30 comparable counts by policy and aircraft from the fusion evaluation. In the [paired paint test](metrics/repeat_822/paired_stability.csv) for seed 822, requiring agreement eliminated wrong types but also reduced correct identification across all six finishes from 483 to 139 of 724 opportunities.
+
+To reproduce the cumulative results, use the two eleven-seed commands below with output names `TrainingCheck822` and `LandingWindow822` and append `822` to each seed list. For the final repeat alone, run `python -m airwatch.decision_pairs DecisionPairs822 822`, `python -m airwatch.paired_paint PairedPaint822 822` and `python -m airwatch.paired_paint_audit PairedCheck822 822`. Use fresh destinations. The earlier results below preserve the eleven-seed cohort used to fit the decision tables.
+
 #### Eleven training repeats
 
 For [these totals](metrics/training_821/totals.csv), use `python -m airwatch.training_matrix TrainingCheck821 811 812 813 814 815 816 817 818 819 820 821`. Every recipe had 58,817 opportunities across the eleven repeats, including 2,982 misses. The first eight seeds reproduce all 210 prior rows of counts. These are development results on the same 5,347 primary exposures. The guarded release experiment is separate.
