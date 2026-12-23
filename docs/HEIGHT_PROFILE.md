@@ -40,6 +40,22 @@ With height alone the constant fit recovered 256 correct signs even where the ba
 
 Allowing horizontal drift gave the strongest protection here. With lateral drift plus height, the horizontal model contained the true height in 319 intervals while its 95th percentile absolute point error reached **271.58 m**. Large uncertainties explain how both can hold. Only 114 stations achieved a paired detection within 2 m. A sign alone is insufficient for accurate ranging. Use the horizontal result to check sensitivity to drift and withhold precise height claims on wide intervals. These are repeated analytical geometries with simulated noise.
 
+## Recorded synthetic results
+
+The [RecordedHeight852 tables](metrics/recorded_height_852/summary.csv) contain 40,320 comparisons verified by `python -m airwatch.check_recorded_height`. Each six-second row below starts from 288 replays. Valid estimates require verified camera support. Paired detections additionally require a correct vertical sign and a valid, quiet matched control. Error percentiles include every valid estimate, even those with an unresolved direction.
+
+| Intervention | Valid constant | Paired constant | Paired within 2 m | Median absolute error | p95 error | Paired horizontal |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 10 m height | 211 | 144 | 98 | 1.75 m | 5.18 m | 0 |
+| 25 m height | 205 | 198 | 110 | 1.74 m | 5.12 m | 5 |
+| 10 m with delay | 206 | 143 | 101 | 1.79 m | 5.20 m | 0 |
+| 10 m with lateral drift | 204 | 90 | 19 | 5.30 m | 10.92 m | 0 |
+| 10 m with lateral step | 170 | 117 | 82 | 1.74 m | 5.18 m | 0 |
+
+The constant model improved from 97 to 144 paired signs for 10 m height alone when extending four seconds to six. For lateral drift alone, verified false signs rose from 10 of 220 to 29 of 208 valid fits. At six seconds the unchanged noisy control produced one raw sign with unverified support and zero verified signs in 220 valid fits. The delay control produced one verified sign among 219 valid fits.
+
+Allowing unrestricted horizontal drift removed the 29 verified false signs, at the cost of very wide intervals. For 10 m height alone their median width reached 433.89 m. The selection heuristic retained all 29 false signs. The optical discrepancy monitor can flag movement without being able to resolve which spatial component changed. Its [detection counts](REPORT_STEPS.md) answer a different question.
+
 ## Local arrival stream
 
 The CLI reads the [mixed arrival format](DELIVERY.md) from a file or standard input. It emits one JSON line per released target packet. Times refer to the report endpoint, the midpoint of the fitted interval and the actual decision time. A solution requires one second of optical observations beyond the endpoint and may be delayed further by transport. Incomplete or interrupted links must warm up again.
