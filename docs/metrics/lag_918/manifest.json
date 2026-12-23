@@ -1,0 +1,35 @@
+{
+  "bank_ms": [
+    -100,
+    -50,
+    -25,
+    0,
+    25,
+    50,
+    100,
+    150,
+    175,
+    200,
+    225,
+    250,
+    300
+  ],
+  "code": {
+    "airwatch/lag_report.py": "1e9830b50c38c9dfafd4e0f19a768d834b278585ed4176d2733a2afd6b361d27",
+    "airwatch/lag_sensitivity.py": "5150448690eb700e2fa3f0d2411659619f20034ffd8ddf7b8cdfbf5f5108f92c",
+    "airwatch/motion_fit_report.py": "0935a84e78aab20af396123c8f29dd699dea0e6cf6d34ed3e0764a000b554844",
+    "airwatch/motion_noise.py": "b2829b0ebf8881766dcff99f95e32c3083111ffc17b99a738c277842a1161422",
+    "airwatch/noise_fit.py": "5d93499f32a0e48fa3caa11b009af00d3a0261cf2c22ac3598ea3fe406523956",
+    "airwatch/onset_refit.py": "3f4f2cf33c4f7137616f2e2f643b7851dfd104a3d3f32d1a5495e5d40df4b2a7",
+    "airwatch/precision_report.py": "dbad602da5ba2747c92a92d27a04da92490ce2f5244e2f944bdca3e319c4e3d4",
+    "docs/LAG_SENSITIVITY.md": "e735e434f78831962f7fe5150a9652bdf1823e9424848fee4c1bcb252b3251a9"
+  },
+  "experiment": "lag918",
+  "jobs": 680,
+  "lf_tables": {
+    "summary.csv": "9f312175559a4ef0a2ffdd4736e835d000cac4619bca108c53e8fef9929b8288"
+  },
+  "policy": "cautious14_raw18",
+  "reference": "0424b9bddb4ba5e2217cefaf42f114e4b36c887073436b5337f7655c623e0346",
+  "split": "development"
+}
