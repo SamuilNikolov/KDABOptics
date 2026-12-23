@@ -132,6 +132,23 @@ Both engines chose the same leading class for all 8,192 model and input pairs in
 
 To reproduce on Apple Silicon, copy the generated `portable` folder intact. From its parent directory use `python3 portable/outline_bench.py MacCPU --replay portable` in a native ARM64 environment with NumPy, OpenCV and ONNX Runtime installed. The replay checks the model and input files, compares predictions to the exported Windows OpenCV results and writes `MacCPU/run.json` and `MacCPU/scores.csv`. Check the machine architecture and compare both engines’ reference deltas and leader changes. The Windows runs used Python 3.13.0, NumPy 2.1.3, OpenCV 4.11.0 and ONNX Runtime 1.32.0. Apple hardware and Core ML remain unmeasured here.
 
+#### Portable guarded replay from video
+
+The [Windows replay results](metrics/guarded_portable_811.json) compare two patch detectors on the same decoded pixels. Both use the same OpenCV mask and outline networks, calibrated rays, tracker and release rules. Four native development clips contain 2,160 exposures and 3,134 track observations in heavy rain. Each includes all visible traffic. The extracted ONNX Runtime CPU replay matched every reference track ID, label, abstention and ray. Switching the detector to OpenCV changed 29 frames. It withheld 27 previously published types and released two previously withheld ones. No published label changed directly to another type. Maximum ray drift was 0.00203°. Matching the outline classifier alone therefore leaves a measurable difference in the pipeline.
+
+Each cell below gives ONNX Runtime CPU / OpenCV DNN. Timings include the first frame, with other training running on the laptop. The serial totals include file decoding. Both timers exclude model loading, pixel hashing, rendering, transport and display. These single runs describe budget pressure under load. The Full HD departure exceeded 33.33 ms on 37 of 540 frames even with the faster observed backend.
+
+| Clip | Inference p95, ms | With decode p95, ms | Over budget with decode | Changed frames vs reference |
+|---|---:|---:|---:|---:|
+| Blue DA42 departure, 720p | 20.22 / 22.12 | 23.67 / 25.56 | 0 / 1 | 0 / 0 |
+| Blue DA42 departure, 1080p | 26.15 / 28.13 | 33.72 / 35.52 | 37 / 111 | 0 / 27 |
+| Stock DA62 landing, 1080p | 21.84 / 23.95 | 29.36 / 31.31 | 3 / 8 | 0 / 0 |
+| Stock DA62 landing, 720p | 15.79 / 16.19 | 19.21 / 19.42 | 1 / 0 | 0 / 2 |
+
+Build a local kit from the completed development study with `python -m airwatch.portable_pack Results/Recognition/weather/NativePair811 KDAB_Guarded_811.zip`. Use a new filename. The kit contains the five checked weights, four unmodified videos, minimal camera records and scene clocks, inference code, source notes and reduced Windows reference outputs. Keep the kit local. No simulator, live feed, credentials or training data are needed to replay it.
+
+On Apple Silicon, extract the same archive and follow its README in a native ARM64 environment. Run `python -m airwatch.portable_replay cpu.json` before testing `python -m airwatch.portable_replay coreml.json --backend coreml`. Confirm matching manifest hashes and decoded sensor pixel hashes before attributing differences to inference. The comparison matches tracks by ID within each frame. It measures reproducibility, and it cannot establish which labels are correct. Apple hardware remains untested and registering Core ML does not prove full accelerator execution.
+
 ## Fixed MicaPlex camera layouts
 
 The same command projects aircraft hull vertices at the 5,347 original times into proposed cameras. It first checks the original projected widths to 0.001 px. The [geometry table](metrics/fixed_views_817.csv) contains the fleet and Diamond subsets. The local output adds each aircraft separately. It compares three sensor widths, nine horizontal pinhole fields on 16∶9 sensors and a circular 180° equidistant fisheye on square sensors. Each mount is level, then tested independently at ±2° yaw, ±1° pitch and +5° roll. The 07R and 07L headings are 233.33° and 253.49° true. The middle view aims at 243.41°. The pair counts a complete outline once at the larger available image width.

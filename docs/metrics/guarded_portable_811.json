@@ -1,0 +1,219 @@
+{
+  "zip_sha256": "78612c956e182ccc8303067d7970c66218b9bbd2237b9c01042467170a534bcf",
+  "runs": {
+    "cpu": {
+      "manifest_sha256": "4a59b2461033f5b108bf116291348ea168886d4e4a63dfa90674a5f134c3ea24",
+      "source_plan": "4a3b1c24a2cfa6480a0861a80b231328da0d8b1b207ee9f87aeef7779b46c407",
+      "backend": "cpu",
+      "providers": [
+        "CPUExecutionProvider"
+      ],
+      "system": "Windows",
+      "machine": "AMD64",
+      "python": "3.13.0",
+      "numpy": "2.1.3",
+      "scipy": "1.15.1",
+      "opencv": "4.11.0",
+      "pyproj": "3.8.0",
+      "onnxruntime": "1.32.0",
+      "frames_per_clip": 540,
+      "results": {
+        "A720": {
+          "inference": {
+            "p50_ms": 18.0014,
+            "p95_ms": 20.2219,
+            "over_30hz": 0
+          },
+          "decode_and_infer": {
+            "p50_ms": 21.187,
+            "p95_ms": 23.6662,
+            "over_30hz": 0
+          },
+          "changed_frames": 0,
+          "missing_ids": 0,
+          "extra_ids": 0,
+          "shared_ids": 981,
+          "label_swaps": 0,
+          "new_abstentions": 0,
+          "new_labels": 0,
+          "max_ray_delta_deg": 0.0,
+          "same_decoded_pixels": true,
+          "pixels_sha256": "c54b9753e7d7e0635fa1f7e86fd55dd07fb007f11a1305c2ef82cf55ea73a9f2"
+        },
+        "A1080": {
+          "inference": {
+            "p50_ms": 22.9655,
+            "p95_ms": 26.1527,
+            "over_30hz": 0
+          },
+          "decode_and_infer": {
+            "p50_ms": 29.8271,
+            "p95_ms": 33.7154,
+            "over_30hz": 37
+          },
+          "changed_frames": 0,
+          "missing_ids": 0,
+          "extra_ids": 0,
+          "shared_ids": 1024,
+          "label_swaps": 0,
+          "new_abstentions": 0,
+          "new_labels": 0,
+          "max_ray_delta_deg": 0.0,
+          "same_decoded_pixels": true,
+          "pixels_sha256": "4ab0a7a40eab786999a95e4a6aea2b795bb374497c300d47c633c3861eed2808"
+        },
+        "B1080": {
+          "inference": {
+            "p50_ms": 19.0119,
+            "p95_ms": 21.8448,
+            "over_30hz": 0
+          },
+          "decode_and_infer": {
+            "p50_ms": 25.7459,
+            "p95_ms": 29.3566,
+            "over_30hz": 3
+          },
+          "changed_frames": 0,
+          "missing_ids": 0,
+          "extra_ids": 0,
+          "shared_ids": 590,
+          "label_swaps": 0,
+          "new_abstentions": 0,
+          "new_labels": 0,
+          "max_ray_delta_deg": 0.0,
+          "same_decoded_pixels": true,
+          "pixels_sha256": "a55b79dcf1fb419af41cae924f4cb3c3cdc5518ca14edff2627c4fefb00b88ac"
+        },
+        "B720": {
+          "inference": {
+            "p50_ms": 12.2959,
+            "p95_ms": 15.7873,
+            "over_30hz": 0
+          },
+          "decode_and_infer": {
+            "p50_ms": 15.5379,
+            "p95_ms": 19.2147,
+            "over_30hz": 1
+          },
+          "changed_frames": 0,
+          "missing_ids": 0,
+          "extra_ids": 0,
+          "shared_ids": 539,
+          "label_swaps": 0,
+          "new_abstentions": 0,
+          "new_labels": 0,
+          "max_ray_delta_deg": 0.0,
+          "same_decoded_pixels": true,
+          "pixels_sha256": "24b014530af0b72b88200ea45f777ff4bc5f71111ebf24f9090e6a4bc558b22c"
+        }
+      }
+    },
+    "opencv": {
+      "manifest_sha256": "4a59b2461033f5b108bf116291348ea168886d4e4a63dfa90674a5f134c3ea24",
+      "source_plan": "4a3b1c24a2cfa6480a0861a80b231328da0d8b1b207ee9f87aeef7779b46c407",
+      "backend": "opencv",
+      "providers": [
+        "OpenCV"
+      ],
+      "system": "Windows",
+      "machine": "AMD64",
+      "python": "3.13.0",
+      "numpy": "2.1.3",
+      "scipy": "1.15.1",
+      "opencv": "4.11.0",
+      "pyproj": "3.8.0",
+      "onnxruntime": "1.32.0",
+      "frames_per_clip": 540,
+      "results": {
+        "A720": {
+          "inference": {
+            "p50_ms": 19.6953,
+            "p95_ms": 22.12,
+            "over_30hz": 0
+          },
+          "decode_and_infer": {
+            "p50_ms": 22.8602,
+            "p95_ms": 25.5605,
+            "over_30hz": 1
+          },
+          "changed_frames": 0,
+          "missing_ids": 0,
+          "extra_ids": 0,
+          "shared_ids": 981,
+          "label_swaps": 0,
+          "new_abstentions": 0,
+          "new_labels": 0,
+          "max_ray_delta_deg": 0.0011232013117270375,
+          "same_decoded_pixels": true,
+          "pixels_sha256": "c54b9753e7d7e0635fa1f7e86fd55dd07fb007f11a1305c2ef82cf55ea73a9f2"
+        },
+        "A1080": {
+          "inference": {
+            "p50_ms": 24.5066,
+            "p95_ms": 28.134,
+            "over_30hz": 0
+          },
+          "decode_and_infer": {
+            "p50_ms": 31.2906,
+            "p95_ms": 35.5152,
+            "over_30hz": 111
+          },
+          "changed_frames": 27,
+          "missing_ids": 0,
+          "extra_ids": 0,
+          "shared_ids": 1024,
+          "label_swaps": 0,
+          "new_abstentions": 25,
+          "new_labels": 2,
+          "max_ray_delta_deg": 0.002029303414950732,
+          "same_decoded_pixels": true,
+          "pixels_sha256": "4ab0a7a40eab786999a95e4a6aea2b795bb374497c300d47c633c3861eed2808"
+        },
+        "B1080": {
+          "inference": {
+            "p50_ms": 20.255,
+            "p95_ms": 23.9542,
+            "over_30hz": 0
+          },
+          "decode_and_infer": {
+            "p50_ms": 27.0074,
+            "p95_ms": 31.3123,
+            "over_30hz": 8
+          },
+          "changed_frames": 0,
+          "missing_ids": 0,
+          "extra_ids": 0,
+          "shared_ids": 590,
+          "label_swaps": 0,
+          "new_abstentions": 0,
+          "new_labels": 0,
+          "max_ray_delta_deg": 0.00019619582380578395,
+          "same_decoded_pixels": true,
+          "pixels_sha256": "a55b79dcf1fb419af41cae924f4cb3c3cdc5518ca14edff2627c4fefb00b88ac"
+        },
+        "B720": {
+          "inference": {
+            "p50_ms": 13.5562,
+            "p95_ms": 16.1947,
+            "over_30hz": 0
+          },
+          "decode_and_infer": {
+            "p50_ms": 16.5863,
+            "p95_ms": 19.4152,
+            "over_30hz": 0
+          },
+          "changed_frames": 2,
+          "missing_ids": 0,
+          "extra_ids": 0,
+          "shared_ids": 539,
+          "label_swaps": 0,
+          "new_abstentions": 2,
+          "new_labels": 0,
+          "max_ray_delta_deg": 5.397675228228713e-05,
+          "same_decoded_pixels": true,
+          "pixels_sha256": "24b014530af0b72b88200ea45f777ff4bc5f71111ebf24f9090e6a4bc558b22c"
+        }
+      }
+    }
+  }
+}
