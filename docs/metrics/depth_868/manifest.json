@@ -1,0 +1,174 @@
+{
+  "lf_tables": {
+    "summary.csv": "bfb26ceee5c3b69e7eff3e89692b6dcaa8ce243db0120b9a60f66de4dd09026b"
+  },
+  "plan": {
+    "arms": {},
+    "bounds": [
+      0.0,
+      0.25
+    ],
+    "cases": {
+      "anchored150": [
+        150,
+        300,
+        0,
+        0,
+        0
+      ],
+      "constant150": [
+        150,
+        150,
+        0,
+        0,
+        0
+      ],
+      "delay": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "delay150": [
+        0,
+        150,
+        1,
+        0,
+        0
+      ],
+      "ground150": [
+        0,
+        150,
+        0,
+        0,
+        0
+      ],
+      "ground500": [
+        0,
+        500,
+        0,
+        0,
+        0
+      ],
+      "noisy": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "side150": [
+        0,
+        150,
+        0,
+        25,
+        0
+      ],
+      "side25": [
+        0,
+        0,
+        0,
+        25,
+        0
+      ],
+      "step50": [
+        0,
+        50,
+        0,
+        0,
+        0
+      ],
+      "up10": [
+        0,
+        0,
+        0,
+        0,
+        10
+      ],
+      "up_ground150": [
+        0,
+        150,
+        0,
+        0,
+        10
+      ]
+    },
+    "clips": {
+      "WX_Heavy_departure_DA42": "23ff09a866226ae0f56c495f89e38a640aa0cf391cef77f3aa37eaf29ddf58cb",
+      "WX_Heavy_departure_DA62": "7e6006759cdd25d4f2040208bd2a1d33b74a04782b521a4101af6893682a1b54",
+      "WX_Heavy_landing_DA42": "d983bc6319e2226349a16fdf953eed7a9f7931f00597fc374cf98afc6005368b",
+      "WX_Heavy_landing_DA62": "1dd1582a0c2dbf2885a3de62603e9f1430c1ff1a856217994c4c8bb8f612dd99",
+      "WX_ReserveLight_departure_A320neo": "b5a5c198b4163756f4170957fa6c06aa1a7e9511d7acb40efe82b338489fc5d1",
+      "WX_ReserveLight_departure_B739": "50a899cd6dbbd86f340449c28d1398b1d5a76fe16cf23292b97ea13872c30573",
+      "WX_ReserveLight_departure_C172P": "6002adebe51bf839ad1a675a15e8b55f2f7ca3720b5bc24adb61dc6c36614edf",
+      "WX_ReserveLight_departure_DA42": "09783f3da6a89510c672e11fe0f4270916a956a7eada9782724a9eddc88726ab",
+      "WX_ReserveLight_departure_DA62": "6c541bc44624caed5797d9e5ad9436437c77298019429487abe18b021f0952c6",
+      "WX_ReserveLight_landing_A320neo": "51669d3a1547b0c44c8a458260cf21bdcc671850d88f42622fb1614b6a1032b6",
+      "WX_ReserveLight_landing_B739": "0fc9d4fd5b4052834643274e17f9f07136cce77c750fd1806ad1c5ca7ea92f9f",
+      "WX_ReserveLight_landing_C172P": "dcfde2e0c3b805389665ca79ae948c3549973795d259235767f49b95c3d0d1ef",
+      "WX_ReserveLight_landing_DA42": "087634f8868d87aa0db6c807bbb4c2deb80ec476136650c133942d63400103ec",
+      "WX_ReserveLight_landing_DA62": "182991b187992c330c4c9b0548df553f77820680cdcd0acaf649cd8b7abf1533",
+      "WX_ReserveSquall_departure_A320neo": "2d97347b2ee3f0bde9b882cb62efbab19013a3f2dd2a33184569f1e0a8b958cd",
+      "WX_ReserveSquall_departure_B739": "0078e19ddad7a38e63dd07acdbd51c83cb0b1328fdc557084d9265cf317e729a",
+      "WX_ReserveSquall_departure_C172P": "8b3df597d917e0f259721bdbbae05c7c28e173380d132796c43936fbcb455aa3",
+      "WX_ReserveSquall_departure_DA42": "9cc80988e7d7754f25ace062efd5f4610f795949509081a695c3b85d3226d06c",
+      "WX_ReserveSquall_departure_DA62": "74490789cbecc737a8003f1be55415efdaa550ebf0f3d7b3068b53564f468e34",
+      "WX_ReserveSquall_landing_A320neo": "ab324bc2be5637fe9ed1b41a3cccd6eb1545a8395c12d121c98950b8ad5ba466",
+      "WX_ReserveSquall_landing_B739": "2ce03b5f34161fd86bc4975e42a92a6cfdddc4808569c09a1255dedab96f8dd4",
+      "WX_ReserveSquall_landing_C172P": "bfa3b7be48239e2f85989a648c301bc400769336aff29b2622f7fb2047a7da11",
+      "WX_ReserveSquall_landing_DA42": "df960bdc39fc434995855425ed1891e15d94d748e4fc71ca1c02129f8c142852",
+      "WX_ReserveSquall_landing_DA62": "1e0ff38c0455e4dc1aa2603bcc2ddbe368efac46bbe40dbf8b146735f1f79864"
+    },
+    "code": {
+      "cadence_campaign": "a544cd22970df4c7fa3cc9ae1c9dcb57f660cbc8387ebe19f895f35497797279",
+      "depth_change": "5efd795ab4fbbacc40756236004d86ada2bef1ba7bc0a80a298cfbcfbf58b119",
+      "depth_change_campaign": "0e8e66a5f46085d8e4cadec5940fb335d80a0aae6bb35464370faa2799bb0b53",
+      "depth_change_trial": "114904b6178c81691212c553ce41174f86ba4440cde179200a13642a529da4f4",
+      "integrity": "aeda4a12b969cc32c6be028cac04bcc1e47509f2dabd81af454fee819b3c647b",
+      "local_replay": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "step_replay": "6e10222f0eb7253a88e95db92965bc9ba32cf5506c5f0edf26111f6af8a6b66b"
+    },
+    "controls": {
+      "anchored150": "constant150",
+      "delay150": "delay",
+      "ground150": "noisy",
+      "ground500": "noisy",
+      "side150": "side25",
+      "step50": "noisy",
+      "up_ground150": "up10"
+    },
+    "count": 65,
+    "endpoint": 73,
+    "experiment": "depth868",
+    "fractions": [
+      0.0,
+      0.025,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "methods": [
+      "absolute",
+      "difference",
+      "ratio"
+    ],
+    "prior": "a34722d71f947c425ed910cee38840ddec5537225b57fdde6d5300477f2befe0",
+    "refs": "e2d8b70fdd42ae4ac8c6f247e454e38248481e80dce744971e7eeb2fa9ef3f9a",
+    "shared": [
+      "noisy",
+      "delay",
+      "up10",
+      "ground150",
+      "ground500",
+      "up_ground150"
+    ],
+    "side": 21,
+    "source": "cadence",
+    "split": "development",
+    "tasks": "5c75d31bc224ab9f03c5685d780f6b0e3a881b6f8d43eb6076a55f28dcaf6e4a"
+  },
+  "report": "7a04a66b0cc4e34080e86f6e5cb9cd0dcbd31b040c79598457f3ef2dc42ceb69",
+  "rows": "3c9bec23c8b0910fbad033f0280678aaa8185aa6db199db048f95d24d8c0036c",
+  "windows": 3456
+}

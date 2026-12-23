@@ -48,3 +48,17 @@ python -m airwatch.depth_change_report native "$r" "$r/Depth869" --publish "$r/D
 python -m airwatch.check_depth_change cadence
 python -m airwatch.check_depth_change native
 ```
+
+## Depth868 results
+
+[3,456 synthetic recording windows](metrics/depth_868/summary.csv) provided 288 opportunities per condition. The comparison below uses the ±250 ms clock allowance. The error column is the median absolute error on the 205 verified unchanged windows. False signs also refer to those 205. Paired counts retain all 288 opportunities.
+
+| Method | Error | False signs at 10% | False signs at 20% | 150 m paired at 20% | 500 m paired at 20% |
+|---|---:|---:|---:|---:|---:|
+| Absolute | 103.38 m | 40 | 0 | 49 | 148 |
+| Difference | 88.13 m | 26 | 0 | 33 | 124 |
+| Ratio | 85.65 m | 31 | 0 | 45 | 136 |
+
+Earlier measurements reduced median error on unchanged controls but did not improve the paired count at the wider allowance. At 20% **none** of the paired 150 m detections measured the magnitude within 25 m. All 205 verified unchanged windows met the 20% optical assumption for every method. The same clips serve as development inputs throughout.
+
+A persistent 150 m error also exposes the distinction between level and change. At 10%, difference and ratio produced 26 and 43 false change signs among 199 verified histories. At 20% neither signaled a change, as desired, even though a discrepancy was present the entire time. Do not treat silence from an anchored estimator as agreement on absolute depth.
