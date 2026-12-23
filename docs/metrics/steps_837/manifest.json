@@ -1,0 +1,72 @@
+{
+  "lf_tables": {
+    "accuracy.csv": "80e80694c61afe9b4bff8834b1b35315dfc12a75fa718f65f6b76160c2614b5f",
+    "decisions.csv": "c4d928bd55f2e8b04f81e82f1ff36fcb4d50edf70325bd511310146bcf56d871"
+  },
+  "plan": {
+    "cases": [
+      "clean",
+      "delay",
+      "noisy",
+      "side10",
+      "side25",
+      "up10",
+      "north25",
+      "east25",
+      "drift2",
+      "radial150",
+      "loss_side25"
+    ],
+    "clips": {
+      "WX_Heavy_departure_DA42": "23ff09a866226ae0f56c495f89e38a640aa0cf391cef77f3aa37eaf29ddf58cb",
+      "WX_Heavy_departure_DA62": "7e6006759cdd25d4f2040208bd2a1d33b74a04782b521a4101af6893682a1b54",
+      "WX_Heavy_landing_DA42": "d983bc6319e2226349a16fdf953eed7a9f7931f00597fc374cf98afc6005368b",
+      "WX_Heavy_landing_DA62": "1dd1582a0c2dbf2885a3de62603e9f1430c1ff1a856217994c4c8bb8f612dd99",
+      "WX_ReserveLight_departure_A320neo": "b5a5c198b4163756f4170957fa6c06aa1a7e9511d7acb40efe82b338489fc5d1",
+      "WX_ReserveLight_departure_B739": "50a899cd6dbbd86f340449c28d1398b1d5a76fe16cf23292b97ea13872c30573",
+      "WX_ReserveLight_departure_C172P": "6002adebe51bf839ad1a675a15e8b55f2f7ca3720b5bc24adb61dc6c36614edf",
+      "WX_ReserveLight_departure_DA42": "09783f3da6a89510c672e11fe0f4270916a956a7eada9782724a9eddc88726ab",
+      "WX_ReserveLight_departure_DA62": "6c541bc44624caed5797d9e5ad9436437c77298019429487abe18b021f0952c6",
+      "WX_ReserveLight_landing_A320neo": "51669d3a1547b0c44c8a458260cf21bdcc671850d88f42622fb1614b6a1032b6",
+      "WX_ReserveLight_landing_B739": "0fc9d4fd5b4052834643274e17f9f07136cce77c750fd1806ad1c5ca7ea92f9f",
+      "WX_ReserveLight_landing_C172P": "dcfde2e0c3b805389665ca79ae948c3549973795d259235767f49b95c3d0d1ef",
+      "WX_ReserveLight_landing_DA42": "087634f8868d87aa0db6c807bbb4c2deb80ec476136650c133942d63400103ec",
+      "WX_ReserveLight_landing_DA62": "182991b187992c330c4c9b0548df553f77820680cdcd0acaf649cd8b7abf1533",
+      "WX_ReserveSquall_departure_A320neo": "2d97347b2ee3f0bde9b882cb62efbab19013a3f2dd2a33184569f1e0a8b958cd",
+      "WX_ReserveSquall_departure_B739": "0078e19ddad7a38e63dd07acdbd51c83cb0b1328fdc557084d9265cf317e729a",
+      "WX_ReserveSquall_departure_C172P": "8b3df597d917e0f259721bdbbae05c7c28e173380d132796c43936fbcb455aa3",
+      "WX_ReserveSquall_departure_DA42": "9cc80988e7d7754f25ace062efd5f4610f795949509081a695c3b85d3226d06c",
+      "WX_ReserveSquall_departure_DA62": "74490789cbecc737a8003f1be55415efdaa550ebf0f3d7b3068b53564f468e34",
+      "WX_ReserveSquall_landing_A320neo": "ab324bc2be5637fe9ed1b41a3cccd6eb1545a8395c12d121c98950b8ad5ba466",
+      "WX_ReserveSquall_landing_B739": "2ce03b5f34161fd86bc4975e42a92a6cfdddc4808569c09a1255dedab96f8dd4",
+      "WX_ReserveSquall_landing_C172P": "bfa3b7be48239e2f85989a648c301bc400769336aff29b2622f7fb2047a7da11",
+      "WX_ReserveSquall_landing_DA42": "df960bdc39fc434995855425ed1891e15d94d748e4fc71ca1c02129f8c142852",
+      "WX_ReserveSquall_landing_DA62": "1e0ff38c0455e4dc1aa2603bcc2ddbe368efac46bbe40dbf8b146735f1f79864"
+    },
+    "code": {
+      "airwatch/cadence_report.py": "74cb1e7f5de330720b0a7896e17a1038a53be651fbbdb273e8995cd9228d7a97",
+      "airwatch/recordings.py": "0db087047066aa9af4657f2e095af9e3b32ddbd87269796fc62112f46fafb520",
+      "airwatch/reserve_protocol.py": "ed36f54a03ad746ee1ea10c94b5e716e3a4ada4d9b6f761e0778bf462d12c998",
+      "airwatch/step_campaign.py": "f4ea79142ccb8e795ffd051ffdb393e62a40c505d59ac9960351c5922a256235",
+      "airwatch/step_evidence.py": "541ea47b4799c7a22dd3e4bbd33d1112806ac4c492754d4c424b40bc36d7c939",
+      "airwatch/step_replay.py": "6e10222f0eb7253a88e95db92965bc9ba32cf5506c5f0edf26111f6af8a6b66b",
+      "airwatch/weather_campaign.py": "409e9a2e631660660a4ff11de2a822467000130fe61a4768413bf9cb1730d46e"
+    },
+    "orders": [
+      1,
+      2
+    ],
+    "rates": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "repeats": 12,
+    "source": "a948c1a3f0d7e394da79971f54622b4f91d51f8094eae0fe1115933e42452857"
+  },
+  "radius95": 2.7954834829151074,
+  "report": "ac8bf9b7d0764fdd36d5ba711e5f995daa1368f59bb2046c0a2318f10a6c847c",
+  "rows": "c29b500cfa6fc2a044fa3fb8467d0b342f114a96d6a06f5ac520adc16378740b",
+  "windows": 25344
+}

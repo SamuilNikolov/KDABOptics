@@ -25,6 +25,44 @@ At 5 Hz the timing guard reduced 10 m lateral responses from 244 to 173 of 288 w
 
 The [manifest](metrics/cadence_836/manifest.json) records source hashes and the table checksum. Run `python -m airwatch.check_cadence` without the camera recordings to verify the checksum, 26,208 windows, conditional counts and agreement across aircraft, weather and phase groups. To regenerate the table after the first campaign below, run `python -m airwatch.cadence_report "$r/Cadence836" --publish <new-directory>` with a new destination under an existing directory. The CSV contains the rate-matched and fixed 5 Hz settings. Use the `all` scope for totals.
 
+## What the trajectory fit added
+
+[Decision counts](metrics/steps_837/decisions.csv) · [Conditional accuracy](metrics/steps_837/accuracy.csv) · [Reproducibility record](metrics/steps_837/manifest.json)
+
+**Use separate indicators for a report jump, a persistent optical disagreement and a change with both kinds of evidence.** In these development replays, the first two often caught different events. The table uses the quadratic fit at 5 Hz. Every row has 288 windows. “Either” means one or both indicators fired, even if their decisions occurred at different times. The final column has stricter requirements. It needs the first peak to match the first changed report, pass the timing guard and agree with a complete optical history linked to the correct aircraft.
+
+| Injected change | Persistent optical | Guarded trajectory | Either | Verified transverse support |
+|---|---:|---:|---:|---:|
+| 10 m lateral | 173 | 242 | 270 | 190 |
+| 25 m lateral | 288 | 288 | 288 | 194 |
+| 10 m vertical | 249 | 235 | 284 | 193 |
+| 25 m east or west | 205 | 285 | 286 | 168 |
+| 25 m north or south | 288 | 288 | 288 | 200 |
+| 150 m along sightline | 0 | 288 | 288 | 0 |
+| 25 m lateral with packet loss | 288 | 58 | 288 | 45 |
+| 2 m/s lateral drift | 251 | 0 | 251 | No abrupt step |
+
+For the **25 m lateral change**, the median trajectory alarm arrived 0.65 s after onset. In paired windows it led the optical monitor by a median of 0.60 s. The 3D report jump estimate had a median vector error of 2.43 m and p95 of 4.25 m. It was within 5 m in 282/288 windows. The 194 supported transverse estimates had median error 1.98 m, with 191/288 windows both supported and within 5 m. Those two error distributions measure different quantities.
+
+**Why did 94 windows lack direct optical support even though the optical monitor eventually alerted?** The trajectory fit needs usable observations for every packet around the jump. All 94 had at least one competing candidate during that short interval. In 78, the otherwise identical noisy control had no competition there. In 16, both versions had competition. A displaced report can make its own association ambiguous. The longer optical monitor could accumulate usable measurements later. Preserve that ambiguity when reporting identity. Reproduce the breakdown with `python -m airwatch.step_support "$r/Cadence836" "$r/Steps837"`.
+
+For a **10 m vertical change** at 5 Hz the median absolute error in the up component was 0.98 m among 241 correctly timed first peaks before imposing the timing guard. After the guard, 232/288 windows had a correctly timed first peak and total vector error within 5 m. This measures an abrupt change in reported height. It does not establish absolute camera altitude accuracy.
+
+For **150 m along the sightline**, the report fit had median 3D error 2.41 m at 5 Hz. It used continuity of reported motion. None of the 288 jumps was verified by the transverse camera measurement. A constant radial offset already present throughout the observation would have neither this discontinuity nor a bearing signature.
+
+### Sensitivity to rate, motion model and time error
+
+| Hz | Guarded 10 m lateral, linear | Guarded 10 m lateral, quadratic | Quadratic 25 m lateral, median 3D error after guard | Quadratic 25 m with loss, eligible |
+|---:|---:|---:|---:|---:|
+| 1 | 3/288 | 6/288 | 5.14 m | 58/288 |
+| 2 | 43/288 | 45/288 | 3.58 m | 61/288 |
+| 5 | 259/288 | 242/288 | 2.43 m | 58/288 |
+| 10 | 288/288 | 288/288 | 1.58 m | 3/288 |
+
+At 5 Hz the linear model caught more small steps in these mostly straight passes. The quadratic fit caught more 25 m lateral changes at 1 Hz (280 versus 254). At 10 Hz the time guard rejected all 250 raw quadratic responses to a 200 ms report delay. At 5 Hz it rejected all 148. Neither model gave a guarded response to the unshifted noisy control across these rates. Validate performance separately during genuine maneuvers, timing jitter and noise mismatch. These are paired analyses on the same data used for development.
+
+Run `python -m airwatch.check_steps` to verify the 25,344 fits against the cadence tables using Python alone. To regenerate the archive from local jobs, add `--publish` and a new destination folder to the step report command below.
+
 ## Reproduction
 
 Run from the project directory with the local replay recordings, optical results and the [recognition dependencies](../README.md). Use a future UTC deadline. Existing verified job blocks are reused. Publication requires a complete inventory and a new output directory. The two campaigns share a lock and run sequentially.
