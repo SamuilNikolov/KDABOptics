@@ -67,7 +67,29 @@ $r = "Results/Recognition/weather"
 $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
 python -m airwatch.region_campaign "$r/Region847" --until $until
 python -m airwatch.region_report "$r/Region847" --publish "$r/Region847Tables"
+python -m airwatch.region_stations "$r/Region847" --publish "$r/Region847Stations"
+python -m airwatch.check_region
+python -m airwatch.check_stations
 ```
+
+### Diagnostic results on analytical rays
+
+The [condition tables](metrics/region_847/summary.csv) show why looking at a single noise setting can be misleading. With ±250 ms timing allowance and the fixed nominal radius, unchanged reports triggered zero persistent alerts on the 160 matched stations and 60 on the same stations with double the report noise. Minimum scaling reduced the latter count to two. Using only packet roughness reduced it to zero, but under short-memory noise that method found only 18 of the 160 lateral changes of 25 m. Minimum scaling found 145 there.
+
+The [joint station comparison](metrics/stations_847/summary.csv) sets a stricter test across **all five noise settings**. Each row has 160 diagnostic stations and ±250 ms time allowance. Quiet requires both unchanged and 200 ms delayed controls to stay free of persistent alerts under all settings. Coverage requires all 45 targets in each of the 50 case and noise combinations at a station. A response counts only if the controls stayed quiet and the change was detected under every noise setting.
+
+| Scaling | Multiplier | Quiet | Covered | 25 m lateral | 10 m up | 2 m/s drift |
+|---|---:|---:|---:|---:|---:|---:|
+| Nominal | 4 | 91 | 87 | 82 | 62 | 39 |
+| Nominal | 5.590 | 148 | 147 | 124 | 1 | 25 |
+| Roughness | 4 | 159 | 158 | 18 | 0 | 0 |
+| Residual | 4 | 158 | 155 | 103 | 28 | 16 |
+| Minimum | 4 | 158 | 154 | 122 | 34 | 19 |
+| Minimum | 3.568 | 150 | 147 | 123 | 53 | 35 |
+
+At minimum scaling, lowering the multiplier gained just one robust lateral response while eight more stations had a control alert. It helped smaller vertical changes and drift. The fixed multiplier of four with minimum scaling is a candidate for longer validation. This comparison assumes continuous association and enough prior history to initialize both scale estimators. The short image replay below tests how much coverage remains without those assumptions.
+
+The archived [station extrema](metrics/stations_847/stations.csv) allow an independent check of calibration and joint counts. The controls and interventions share the same underlying draws. The 2,250 comparisons within a station are highly dependent.
 
 ## Recorded optical replay
 
