@@ -12,6 +12,7 @@ from .gap_evidence import Packet
 from .integrity import MAX_AGE
 from .motion_stream import POLICY,Readout
 from .occluded_change import AFTER,BEFORE,Occlusion
+from .pose_stream import Monitor as PoseMonitor,PoseAssociations
 from .rate_stream import velocity
 from .refit_stream import History
 from .rolling_contrast import Companion
@@ -36,8 +37,12 @@ class Packets(Updates):
 
 class Session(Unified):
     """Attach an optional diagnostic without modifying the continuous-track policies."""
-    def __init__(self,target,epoch,contrast=False,refit=False,bounds=False,gate=None,envelope=None,motion_fit=False):
+    def __init__(self,target,epoch,contrast=False,refit=False,bounds=False,gate=None,envelope=None,
+                 motion_fit=False,pose=False):
         super().__init__(target,epoch)
+        self.pose = PoseMonitor() if pose else None
+        if pose:
+            self.capture.links = PoseAssociations(5)
         if motion_fit and gate!=POLICY:
             raise ValueError('motion fit requires '+POLICY)
         self.gaps = Occlusion()
@@ -54,6 +59,8 @@ class Session(Unified):
         if self.envelope is not None:
             row['envelope'] = self.envelope.push(stamp,frame['t'],point,frame['observations'])
         obs = association[0] if row['link_sequence'] is not None else None
+        if self.pose is not None:
+            row['pose'] = self.pose.push(row,obs)
         if self.companion is not None:
             measurement = Packet(stamp,frame['t'],point,index,obs,row['link_sequence'])
             row['contrast'] = self.companion.push(measurement,self.changes,
@@ -88,8 +95,10 @@ class Session(Unified):
 
 class Receiver(Watch):
     """Bound each camera session separately. Do not carry optical links over a timeout."""
-    def __init__(self,target,hold_s=.25,*,contrast=False,refit=False,bounds=False,gate=None,envelope=None,motion_fit=False):
+    def __init__(self,target,hold_s=.25,*,contrast=False,refit=False,bounds=False,gate=None,envelope=None,
+                 motion_fit=False,pose=False):
         super().__init__(target,hold_s)
+        self.pose = pose
         self.motion_fit = motion_fit
         if motion_fit:
             if gate is not None and gate!=POLICY:
@@ -140,7 +149,7 @@ class Receiver(Watch):
             yield from self.remove_unmatched(frame['t'])
             self.session += 1
             self.tracker = Session(self.feed.target,frame.get('epoch'),self.contrast,self.refit,
-                                   self.bounds,self.gate,self.envelope,self.motion_fit)
+                                   self.bounds,self.gate,self.envelope,self.motion_fit,self.pose)
         self.previous_frame = frame['t']
         row = dict(record(self.feed.target,frame),kind='exposure',session=self.session,unfinished=[])
         self.tracker.frame(frame,self.feed,self.index,row)
@@ -179,10 +188,11 @@ if __name__=='__main__':
     p.add_argument('--bounds',action='store_true',help='include refits and development ranges at the first indication per segment')
     p.add_argument('--gate',choices=CHOICES,metavar='POLICY',help='add one experimental release policy from RELEASE_GATE.md')
     p.add_argument('--motion-fit',action='store_true',help='include the '+POLICY+' gate and experimental step vector')
+    p.add_argument('--pose',action='store_true',help='include signed body angle and frontal span histories')
     p.add_argument('--envelope',choices=tuple(RULES),help='conditional comparison with all current camera bearings')
     a = p.parse_args()
     receiver = Receiver(a.id,a.hold_ms/1000.,contrast=a.contrast,refit=a.refit,
-                        bounds=a.bounds,gate=a.gate,envelope=a.envelope,motion_fit=a.motion_fit)
+                        bounds=a.bounds,gate=a.gate,envelope=a.envelope,motion_fit=a.motion_fit,pose=a.pose)
     with a.events.open(encoding='utf-8-sig') if a.events else sys.stdin as f:
         for row in receiver.run(lines(f)):
             print(json.dumps(row,allow_nan=False,separators=(',',':')),flush=True)
