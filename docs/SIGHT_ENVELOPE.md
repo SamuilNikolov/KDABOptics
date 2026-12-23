@@ -42,3 +42,18 @@ python -m airwatch.receiver --envelope wide --id A --events docs/examples/synthe
 The optional `reports[].envelope` compares each measured report with all directions at the receiving exposure. A missing position, expired exposure or empty direction set makes this measurement unavailable. A gap or change of camera center resets the counter. The `positive_triple` field is an ongoing condition, not a count of incident starts. It remains conditional on target visibility and must never be interpreted as a track ID.
 
 The portable synthetic squall replay gave a first positive synchronized triple with an interval of 8.91 to 43.48 m at report time 937.604 s. The radial heavy-rain replay stayed silent under the same assumption. Both combined CLI runs retained the ordinary output after removing optional diagnostics. The portable examples are demonstrations, not a calibration dataset.
+
+## Sight906 procedure
+
+The camera data contain 45 report opportunities after the cold start. Use zero-based index 20 for the fixed exposure statistic. Match exposure clocks strictly and fail a trial if any report has no timely camera frame. Empty frames are still allowed and break the three-packet run. The synthetic audit computes the actual displacement between the base position used by the report and the camera exposure position. This checks the assumed motion allowance directly. It does not establish that the actual clock error lies within the stated allowance.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddMinutes(15).ToString("o")
+python -m unittest airwatch.test_sight_envelope airwatch.test_sight_trial
+python -m airwatch.sight_trial "$r/Cadence836" "$r/Sight906" --until $until
+python -m airwatch.sight_report "$r/Cadence836" "$r/Sight906" --publish "$r/Sight906Tables"
+python -m airwatch.check_sight
+```
+
+The 16 cases include unchanged position, delay only, 25 m east, 25 m north, 10 m up, mixed delay with north, 150 m radial, 2 m/s lateral drift, and eight lateral step sizes. An upper endpoint that spans unrelated detections can be much larger than the actual shift. These bounds cannot replace a reliable link.
