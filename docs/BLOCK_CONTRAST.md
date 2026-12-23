@@ -74,3 +74,13 @@ The [local receiver](SOURCE_HEALTH.md) adds `reports[].contrast` only when reque
 `angle60` reports the adjusted level or supported jump. The `methods` map includes each active addition surviving the preliminary control screen. The existing jump or level takes priority over a simultaneous block response. The raw block diagnostics include the failed experimental variants for comparison. `timing_only` gives the range of discrepancies for ±250 ms along estimated apparent motion with zero added noise allowance. It is a sensitivity calculation with no statistical coverage guarantee.
 
 The online and array implementations agreed on 1,760 eligible test windows from four intervention channels under fast and combined errors. The two [portable replays](REPLAY_CHECK.md) retained all prior outputs. The squall comparison produced one Robust 4.5 peak, at the report 5.20 s into the clip, with a split at 4.00 s and a contrast of +24.23 m right and +10.09 m up. Its minimum across the timing segment was 24.82 m. The heavy-rain example had no peak under any of the six rules. These clocks are relative to the first exposure and precede buffering.
+
+## Image replay design
+
+Block891 uses the same 24 recorded synthetic optical histories at 720p and the 12 paired position noise draws per clip used in Cadence836. Evaluate the online implementation with the original noise, fast 3 m noise (correlation 0.4), intermediate 6 m (0.65), slow 6 m (0.975), and a doubling of the original 3 m noise scale to 6 m precisely at the intervention. The camera observations remain fixed. This isolates changes in the reports while retaining image-based errors, dropouts and ambiguous associations. Repeated trials share images and report innovations.
+
+Each of the 11 interventions is processed with the Angle60 reference and the three additions that cleared the preliminary control screen. Keep the earliest response and its estimated two-component vector. Compare against the transverse component of the injected spatial shift at that report. Under the mixed intervention, exclude the known timing displacement from the scoring target. Audit all available frames for the contributing optical track since the beginning of its current uninterrupted association. If the latest unique anchor is older than that segment or absent, treat the attribution as unknown unless an incorrect identity is already established. A first response with uncertain attribution cannot be replaced later.
+
+```powershell
+python -m airwatch.block_camera "$r/Cadence836" "$r/Block891" --until $until
+```
