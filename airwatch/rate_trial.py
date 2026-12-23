@@ -73,7 +73,7 @@ def score(t,change_at,end,truth,verified,window,events):
     post = t>=change_at
     reasons = Counter(verified[i,window] for i in np.flatnonzero(post))
     for scale,items in records.items():
-        errors,expected,lags = [],[],[]
+        errors,expected,lags,signed = [],[],[],[]
         scores = []
         unverified = missed_deadline = 0
         for i,available,delta,value in items:
@@ -86,6 +86,7 @@ def score(t,change_at,end,truth,verified,window,events):
                     errors.append(float(np.linalg.norm(delta-truth[i])))
                     expected.append(float(np.linalg.norm(truth[i])))
                     lags.append(float(available-t[i]))
+                    signed.append(delta)
                 else:
                     unverified += 1
             if value is not None:
@@ -107,6 +108,8 @@ def score(t,change_at,end,truth,verified,window,events):
                        withheld=int(post.sum())-len(errors)-unverified-missed_deadline,
                        expected_p50=percentile(expected,50),error_p50=percentile(errors,50),
                        error_p95=percentile(errors,95),lag_p50=percentile(lags,50),
+                       right_mps=percentile([v[0] for v in signed],50),
+                       up_mps=percentile([v[1] for v in signed],50),
                        votes=sum(1 for i,_,_,ok in scores if post[i] and ok),
                        settled_votes=sum(1 for i,_,_,ok in scores if post[i-2] and ok),
                        early=any(not post[i] for i,_,_ in triggered),
