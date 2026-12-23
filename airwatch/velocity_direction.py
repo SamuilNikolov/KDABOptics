@@ -32,7 +32,10 @@ def observe(t,estimates,points,velocity):
 
 def score(series,t,start,verified,truth):
     """Use all contributors to each vote. Never retry the first failed attribution."""
-    post = t>=start+ONSET
+    # Match the absolute change timestamp used by Joint849. Subtracting
+    # start and ONSET separately rounds some response delays differently.
+    change_at = start+ONSET
+    post = t>=change_at
     ok = [verified[i,WINDOW]=='verified' for i in range(len(t))]
     for k,events in series.items():
         first = settled = None
@@ -58,13 +61,13 @@ def score(series,t,start,verified,truth):
                 early = True
                 continue
             if first is None:
-                first = (when-start-ONSET,clean)
+                first = (when-change_at,clean)
             if post[i-2] and settled is None:
-                settled = (when-start-ONSET,clean)
+                settled = (when-change_at,clean)
         yield dict(scale=k,verified=verified_samples,early=early,votes=votes,settled_votes=settled_votes,
                    first_s=first[0] if first else None,verified_s=first[0] if first and first[1] else None,
                    settled_s=settled[0] if settled and settled[1] else None,
-                   error_p50=float(np.median(errors)) if errors else None)
+                   error_p50=float(np.percentile(errors,50)) if errors else None)
 
 
 def block(fleet,clip,name,seed):

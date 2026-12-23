@@ -1,10 +1,23 @@
 import unittest
+import numpy as np
 
 from .check_direction import check_pair
 from .direction_report import aggregate,pair
+from .velocity_direction import score, WINDOW
 
 
 class DirectionReportTests(unittest.TestCase):
+    def test_delay_uses_absolute_onset_timestamp(self):
+        start = 59.1
+        when = 67.5
+        self.assertNotEqual(when-start-7.,when-(start+7.))
+        t = np.array([66.2,66.4,66.6])
+        labels = {(i,WINDOW):'verified' for i in range(3)}
+        data = {'reported':[(2,when,np.zeros(2),5.)]}
+        row, = score(data,t,start,labels,np.zeros((3,2)))
+        for key in ('first_s','verified_s','settled_s'):
+            self.assertEqual(row[key],when-(start+7.))
+
     def test_match_control_to_direction_and_scale(self):
         rows = []
         for o in ('same','opposite'):
