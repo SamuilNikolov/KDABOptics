@@ -11,6 +11,8 @@ Research plan, 22 December 2026. The existing results are synthetic. The first f
 - [ ] Record a continuous 20-minute clip. Count unique exposures, time gaps, blur, camera drift and temperature-related changes. Verify the target stays inside the view long enough to build track history.
 - [ ] Compare sensor readout time at each resolution and frame rate if the device reports it. Track static features near the top, middle and bottom during vibration. Save an unstabilized reference where available. In the [synthetic vibration comparison](WEATHER_RESEARCH.md#rolling-readout-during-vibration), the 24 ms scan left 3.29 px residual motion at p95 across five image locations and nearly doubled primary misses compared with an instantaneous scan. Check the actual phone before choosing a mode.
 
+The [experimental row correction](WEATHER_RESEARCH.md#correcting-row-dependent-motion) reduced the simulated residual from 3.29 to 0.44 px and recovered 127 missed primary detections with a known 24 ms scan. It slightly worsened primary bearing p95. Keep the originals, record the physical scan direction relative to the saved image and check several different recording starts against independent landmarks.
+
 ### Planning geometry
 
 The [simulation camera](../airwatch/micaplex_8deg.json) is near 29.18364° N, 81.04348° W, approximately 28.38 m MSL including an assumed 6 m mast. Its nominal center looks toward 254.29° true at +0.13° elevation. The [local runway model](../sitegeo.py) places the midpoint of 07L/25R about 1.97 km away at 253.49° true and the midpoint of 07R/25L about 1.07 km away at 233.33°. These are initial aiming estimates. One fixed 8° horizontal view cannot center both. Check actual obstructions and mount coordinates on site.

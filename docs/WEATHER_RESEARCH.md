@@ -343,6 +343,20 @@ The [coverage audit](metrics/row_811/coverage.csv) found zero wrong types among 
 
 Run `python -m airwatch.row_replay Row811 --execute` then `python -m airwatch.row_audit Row811`. The evaluator solves the exposure row separately for each projected hull point and accounts for the measured stabilization shift. The recognizer receives only the corrected image, nominal lens and frame clock.
 
+#### Correcting row-dependent motion
+
+**On the 24 ms synthetic scan, accounting for row motion reduced primary misses from 229 to 102.** A translation-only stabilizer can keep the center steady while the rest of the image moves. The [new comparison](metrics/row_flow_811/coverage.csv) fits horizontal and vertical displacement as linear functions of the reference image row. It trims inconsistent feature tracks and limits the correction to the measured sensor margin. The relative version aligns to the first frame, which already has rolling distortion. The calibrated version also estimates first-frame distortion from the center shift over the first interval and the known readout duration. Both work forward in time. Neither sees the simulated mount trajectory.
+
+| Method | Rejected | Worst residual p95 | Primary correct | Missed | Withheld | Secondary correct | Registration + analysis p95 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Translation | 194 | 3.29 px | 3,388 | 229 | 703 | 1,001 | 23.07 ms |
+| Relative row fit | 0 | 2.58 px | 3,403 | 91 | 826 | 1,068 | 25.18 ms |
+| Row fit with readout time | 0 | 0.44 px | 3,429 | 102 | 789 | 1,078 | 22.64 ms |
+
+Compared with translation alone, the calibrated version gained 227 primary calls and lost 186 across 4,320 exposures. It gained 104 secondary calls and lost 27 across 2,498 opportunities. All matched calls were correct, with [one unexplained call](metrics/row_flow_811/errors.csv) for the calibrated version. Bearing accuracy did not improve uniformly. On [matched detections](metrics/row_flow_811/paired.csv), secondary bearing error p95 improved from 0.02848° to 0.02298° while primary p95 increased from 0.02973° to 0.03078°. The [Windows timings](metrics/row_flow_811/timing.csv) came from separate passes under different loads.
+
+Run `python -m airwatch.row_flow_replay Row811 Flow811 --execute` and `python -m airwatch.row_flow_audit Row811 Flow811`. The archived translation control reproduced every coverage and timing row from the earlier 24 ms trial. The readout-aware estimate assumes that the first interval represents initial velocity. Check multiple first-frame phases, sensor scan directions and real camera motion before using it outside this development probe.
+
 ## Native resolution and release settings
 
 **Full HD improved primary recognition for both methods in simulated heavy rain.** Guarded gained 712 correct primary labels and lost 119 compared with 720p, a net increase of 593 over 10,800 exposures (+5.49 percentage points). Its 90 wrong primary calls at 720p all came from a single blue DA42 landing labeled DA62. There were no wrong primary calls at Full HD in these development clips. The comparison is separate from the held-out weather trial.

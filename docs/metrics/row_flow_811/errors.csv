@@ -1,0 +1,7 @@
+actor,phase,coat,mode,frame,track,role,reference,label
+DA42,landing,blue,translation,313,3,unexplained,,DA42
+DA62,departure,blue,translation,260,1,unexplained,,DA62
+DA62,departure,blue,translation,320,1,unexplained,,DA62
+DA62,departure,blue,relative,260,1,unexplained,,DA62
+DA62,departure,blue,calibrated,260,1,unexplained,,DA62
+DA62,landing,blue,relative,153,1,unexplained,,DA62
