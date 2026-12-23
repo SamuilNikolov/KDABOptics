@@ -138,3 +138,21 @@ The two feeds use the same 25 m rightward injection at 7 s with different fast 3
 * Seed 4 peaked at 4.098. Neither method responded before the end of the pass.
 
 The closing chart reads the verified image study. The encoder checks the two archived first decisions against recomputation, matches source frames by scene time, and decodes all 720 output frames. The output folder also contains a contact sheet, chart, packet timeline and hashes. The simulation captures remain local.
+
+## Image results
+
+The [verified table](metrics/block_891/summary.csv) comprises 63,360 paired development comparisons from **24 synthetic recordings**, with repeated observations, shifted reports, controls and methods. Each row below scores the first 25 m lateral response over the same 288 clip and report pairs. The additional rule is Robust 4.5. See the [failure breakdown](metrics/failures_891/summary.csv) and [per-clip counts](metrics/failures_891/clips.csv).
+
+| Report error | Accurate baseline | Accurate with addition | Gains / losses | Any response with addition | Unknown attribution |
+|---|---:|---:|---:|---:|---:|
+| Nominal 3 m | 183 | 181 | 0 / 2 | 200 | 12 |
+| Fast 3 m | 33 | 76 | 43 / 0 | 114 | 0 |
+| Intermediate 6 m | 0 | 15 | 15 / 0 | 105 | 17 |
+| Slow 6 m | 161 | 155 | 1 / 7 | 200 | 36 |
+| Noise doubles at onset | 91 | 91 | 1 / 1 | 239 | 50 |
+
+For fast 3 m error, 19 clips improved, five tied and none regressed. Dropping any one recording retained 69 to 76 accurate out of 276. The median delay and error were 1.25 s and 3.71 m **among the 114 signed responses**. Of the 212 failures, 171 were silent with a contrast opportunity, three had no contrast opportunity, and 38 exceeded the error limit. The 43 gains include changes in which first estimate won. The extra rule raised the number of alerts by 42. Prompt accuracy rose from 6 to 16 of 48 on heavy rain, 13 to 31 of 120 on the light set and 14 to 29 of 120 on squalls. The heavy set contains only Diamond aircraft, so these counts cannot isolate weather effects.
+
+With the same fast errors, neither 15 m lateral nor 10 m vertical shifts triggered a response. All 288 lateral 50 m shifts triggered, but 90 had unverified attribution, one was late and 98 were too inaccurate. That leaves **99 accurate first estimates**. A larger shift can make it harder to verify which aircraft was seen. A change directly along the line of sight remains poorly observable.
+
+Neither method indicated a mismatch after onset on the 288 unchanged fast controls. When report noise doubled, both produced two indications on unchanged controls, one on timing alone and six on radial-only changes. These short windows cannot establish an hourly false alarm rate. Gains under rapid noise and regressions under nominal and slow noise argue against universally enabling the additional rule. The [next study](ADAPTIVE_CONTRAST.md) tests whether local measurements can help select the noise allowance.
