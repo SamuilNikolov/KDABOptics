@@ -14,6 +14,24 @@ For example, a mean of +10 m right and −4 m up, optical velocity of +20 m/s ri
 
 This model uses the report for range scaling. A radial error can affect that scale while leaving the optical bearing unchanged. The calculation does not supply independent depth or identify the source of a discrepancy.
 
+## Local streaming example
+
+The command below reads [mixed arrival events](DELIVERY.md) from a file, retaining the existing trajectory and bearing checks. It emits JSONL per camera frame with a `region` inside each newly available target report. To use a live local pipeline omit `--events` and provide the same events, including timer ticks, on standard input. Use an unused output filename for the event generator.
+
+```powershell
+$r = "Results/Recognition/weather"
+python -m airwatch.delivery_replay "$r/SingleOffset835" --profile prompt --seed 0 --output "$r/region-input.jsonl"
+python -m airwatch.region_stream --events "$r/region-input.jsonl" --id S04 --hold-ms 250 --report-hz 5 --method nominal --bound 0.25 --multiplier 4
+```
+
+Only a `measured` region has magnitude limits. `center_m` gives mean signed right and up, `lower_m` and `upper_m` bound its magnitude, and `component_low_m` and `component_high_m` bound each component separately. `persistent` requires two consecutive regions with a positive lower limit. A gap exceeding 1.5 report periods, invalid position, lost observation or change of optical link restarts this check. The separate trajectory peak uses its own gap budget. The timing allowance supplied with `--bound` affects only the new region.
+
+The `nominal` method needs no prior noise calibration. The optional `roughness`, `residual` and `minimum` methods withhold a decision until the chosen estimates exist. This exposes a cost that matters for short clips. Unavailable or warming comparisons cannot count as agreement.
+
+In the [A320neo demonstration](DISPLACEMENT.md), a 25 m north and 10 m up report shift lasted from 4 to 12 s in the unchanged synthetic imagery. The local CLI reproduced the in-memory replay for 474 exposures and 80 reports. The first persistent nominal result reached the consumer at 5.26 s, 1.26 s after onset. In the 30 reports from 6 up to 12 s, the median signed components were +24.11 m right and +9.98 m up. The median lower and upper limits were 13.86 and 38.36 m. The true transverse magnitude had a median of 25.82 m. This is one illustrative replay with otherwise exact reports and a nominal 3 m uncertainty assumption.
+
+The roughness method first responded at 6.06 s. The minimum method responded at 11.86 s. The residual adjustment alone gave no persistent response. It produced only three measured regions during the settled interval, scaling the noise by a median factor of 3.51 as earlier windows included the step. This example illustrates why a scale inferred from recent history can hide the very discrepancy under study.
+
 ## Development protocol
 
 The study reuses the [analytical circuit geometry](PHASE_SENSITIVITY.md) and the same 5 Hz measurement model. There are five aircraft, eight phases, eight stations per aircraft and phase, five measurement conditions, ten report cases, two timing allowances and four ways of scaling the noise. These yield 128,000 comparisons, with 45 overlapping two-second averages in each nine-second evaluation. All use a continuous known correspondence, including during turns. There is no visibility simulation or image recognition here.
