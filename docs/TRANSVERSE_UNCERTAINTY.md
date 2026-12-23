@@ -115,4 +115,20 @@ A replay can cover all of its available targets while missing most of the aircra
 $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
 python -m airwatch.recorded_region_campaign "$r/Cadence836" "$r/RecordedRegion848" --repeats 12 --until $until
 python -m airwatch.recorded_region_report "$r/Cadence836" "$r/RecordedRegion848" --publish "$r/RecordedRegion848Tables"
+python -m airwatch.check_recorded_region
 ```
+
+### What survives on short image tracks
+
+The [recorded synthetic results](metrics/recorded_region_848/summary.csv) cover 11,520 comparisons. With nominal scaling, a 25 m lateral shift triggered a verified paired response in 288/288 replays. Only 133 provided uninterrupted verified measurements across the whole evaluation. These answer different questions. A few good observations can expose a disagreement even when a full position history is unavailable.
+
+| Scaling for 25 m lateral | At least one measurement | All 45 verified | Paired detections | Within 2 s | Median paired delay |
+|---|---:|---:|---:|---:|---:|
+| Nominal | 288 | 133 | 288 | 211 | 1.27 s |
+| Roughness | 272 | 128 | 266 | 183 | 1.44 s |
+| Residual | 154 | 0 | 136 | 0 | 4.65 s |
+| Minimum | 154 | 0 | 146 | 0 | 4.65 s |
+
+At nominal scale, median settled lower and upper limits were 13.04 and 37.48 m on the 265 lateral replays with late measurements. The 10 m vertical shift gave 249 paired responses, 68 within two seconds, with a median delay of 2.48 s. The 2 m/s lateral drift gave 251, with a median delay of 7.05 s. No unchanged, delayed-only or radial-only replay had a confirmed response at nominal scale.
+
+The minimum method spent 7,108 of the 12,960 lateral opportunities calibrating. Its advantage on uninterrupted analytical tracks does not justify waiting for calibration on these clips. A useful next comparison is to switch from an explicitly provisional threshold to adaptive scaling when enough history exists, measuring the cost of startup alarms on long controls.
