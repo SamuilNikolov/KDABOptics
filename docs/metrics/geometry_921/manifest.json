@@ -1,0 +1,58 @@
+{
+  "cells": [
+    [
+      "lateral",
+      10
+    ],
+    [
+      "lateral",
+      15
+    ],
+    [
+      "lateral",
+      25
+    ],
+    [
+      "lateral",
+      50
+    ],
+    [
+      "lateral",
+      100
+    ],
+    [
+      "vertical",
+      10
+    ],
+    [
+      "vertical",
+      15
+    ],
+    [
+      "vertical",
+      25
+    ],
+    [
+      "vertical",
+      50
+    ],
+    [
+      "vertical",
+      100
+    ]
+  ],
+  "code": "086211932925def2602d9a9d7c4a23d9beeb0d985d38bad250c4e6a7d6a206f8",
+  "cuts": [
+    12.5,
+    25.0,
+    50.0
+  ],
+  "experiment": "geometry921",
+  "lf_tables": {
+    "paired.csv": "4a4379a54d81301dae1bddbab5e93e6b371ec03fcf5db4aed109a8f6d6184f02",
+    "summary.csv": "97eccc1ac4d922bcfe782f0bbd2d06956ecbfdc98031a19b80ddeacd0a339b38"
+  },
+  "policy": "cautious14_raw18",
+  "source": "0a60956c19523ea032dc5d6e100230a91dad865f08a35ccbe26fc33483b67564",
+  "split": "secondary"
+}
