@@ -67,3 +67,18 @@ The span path removed these false height signs while retaining the 25 m paired c
 Depth has a substantial scale bias. In unchanged reports, median signed depth error was +88.13 m, with median absolute errors of 105.27 m on departures and 78.93 m on landings. At 5% just 36/220 met the optical limits. Increasing the allowance initially raises the 500 m paired count because more matched controls become quiet. At 20%, 185/220 met both limits and 119 of 146 paired 500 m measurements met them. A quiet control does not establish reliable range.
 
 Recheck with `python -m airwatch.check_span_components cadence`.
+
+## Components864 results
+
+[10,560 native Diamond windows](metrics/components_864/summary.csv) compare resolution and estimator on four shared flight paths. Each row has 240 opportunities per condition. Error and assumption checks below refer to verified unchanged depth estimates. Paired counts use a 10% allowance.
+
+| Input | Verified unchanged | Median absolute depth error | Within both optical limits | Paired 150 m | Paired 500 m |
+|---|---:|---:|---:|---:|---:|
+| 720p guarded | 150 | 81.01 m | 0 | 77 | 134 |
+| 720p rank | 149 | 41.10 m | 81 | 75 | 145 |
+| 1080p guarded | 180 | 55.90 m | 56 | 98 | 148 |
+| 1080p rank | 116 | 12.75 m | 116 | 71 | 77 |
+
+The lowest error belongs to the smallest verified subset. The 1080p guarded path retained 64 more unchanged estimates than 1080p rank. At 10% there were no verified false depth signs on unchanged reports in any of the four rows. Yet none of the 720p guarded unchanged windows satisfied both optical assumptions. The quiet count alone would miss this problem. At 20% all four rows met both limits on verified unchanged windows, but neither 1080p path retained a paired 150 m sign.
+
+A pure 500 m depth shift produced zero verified span-based height signs in all four rows at both 10% and 20%. The 20% setting yielded 127, 136, 115 and 61 paired 25 m height signs respectively. The [depth change experiment](DEPTH_CHANGE.md) checks whether earlier history can reduce the observed range bias. Recheck with `python -m airwatch.check_span_components native`.
