@@ -82,3 +82,22 @@ In the synthetic squall replay the example's first release estimated (+24.89, +1
 | Cautious14 timed 18 | 5 | 10 | 9 | 0.242 |
 
 The explicit CLI example above missed the episode limit under both independent replacements. Requiring a 15 m timing-adjusted current residual alongside the 15 m step instead cleared both controls with Strict5. The 18 m current-only floor suppressed even more independent replacement starts but retained five indications when the same error doubled. These are simulated measurement discontinuities without an added spatial shift. They are not observed receiver failure frequencies.
+
+## Selection result
+
+[Gate902](metrics/gate_902/summary.csv) reconciled 9,534,960 comparisons of 41 methods on 680 development stations. Eleven alternatives cleared all three screens. The locked ranking selected **`cautious14_raw18`**, which requires an 18 m current residual without timing adjustment on a jump or block. A short indication still requires the linked history. The sustained test remains separate.
+
+Its worst observed control rate was 12 starts in 41⅓ simulated hours (0.290/h) during independent 6 m replacement, split evenly between jumps and blocks. Independent 3 and 6 m replacement produced 11, the same error doubling six, and the 6 m profile at 0.8 correlation two. All other profiles had zero. The maximum active fraction was 0.00283%. The highest radial-only indication fraction was 2.78%.
+
+| Intervention group | Scheduled per policy | Angle60 | Cautious14 | Selected gate |
+|---|---:|---:|---:|---:|
+| 10 m lateral and vertical | 24,480 | 714 | 704 | 270 |
+| 15 m lateral and vertical | 24,480 | 3,475 | 3,628 | 2,156 |
+| 25 m lateral and vertical | 24,480 | 7,135 | 8,074 | 9,265 |
+| 25 m lateral, vertical, sloped and oblique | 48,960 | 12,956 | 14,325 | 15,871 |
+| 50 m lateral and vertical | 24,480 | 10,140 | 10,178 | 12,246 |
+| 100 m lateral and vertical | 24,480 | 10,162 | 10,162 | 12,164 |
+
+These counts require prompt accurate measurements. On the four-axis 25 m target the selected gate had 30,050 raw indications and achieved 15,871 qualifying estimates (32.4%). It gained 4,957 and lost 2,042 against Angle60, including timing and replacement challenges. The net improvement includes the changed estimator. The 25 m lateral subset without added delay rose from 498 to 539 of 680 under nominal error and from 72 to 216 under fast error. The moderate 6 m case rose from zero to 82, still only 12.1%.
+
+This selection favors the predeclared 25 m objective at a substantial cost on small changes. These are repeated analytical development comparisons. Re-evaluate once using the [new confirmation design](RELEASE_CONFIRMATION.md). To reproduce the selected live comparison use `--gate cautious14_raw18` in place of the earlier CLI example.
