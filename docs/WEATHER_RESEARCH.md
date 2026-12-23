@@ -140,6 +140,14 @@ The same command projects aircraft hull vertices at the 5,347 original times int
 
 At 10° the pair had median projected widths of 87, 130 and 261 px at 720p, Full HD and UHD. The centered 3840-wide 65° camera had a median width of 37 px. The square 3840-wide fisheye had 15 px. These estimates assume complete optical sampling without terrain occlusion, blur or weather. The 180 px count is a planning reference. Only the original recordings have measured recognition outcomes. All denominators are limited to the preselected portions of these flights.
 
+## Color conversion and local contrast
+
+This four-way development experiment uses the same 20 native Full HD heavy-rain Diamond recordings and guarded settings as the [resolution comparison](#native-resolution-and-release-settings). Run `python -m airwatch.contrast_replay Contrast811` to check inputs, then append `--execute` to run 80 CPU passes. Each group of four uses a new tracking history per treatment. The order balances the starting position across clips.
+
+The first factor is the monochrome image passed to motion detection and recognition. The control uses OpenCV's standard weighted grayscale conversion. The alternative averages the minimum and maximum channel values at each pixel. This gives identical values under any permutation of red, green and blue. It can still respond to changes in brightness, saturation, shadows, material and compression. The second factor switches contrast-limited adaptive histogram equalization on or off with a clip limit of 1.5 over a 12 × 8 grid. Each treatment operates on every active pixel, without paint masks, aircraft locations or a feed.
+
+The output records filtering time separately because the initial grayscale conversion moved outside the analyzer. Compare the **sum** of filtering and inference for each exposure with the 30 Hz budget. Repeating the original conversion also provides a check that the new timing boundary preserves the control's visual observations.
+
 ## Camera vibration and stabilization
 
 Run `python -m airwatch.mount_replay Mount811` to validate the 20 Full HD heavy-rain Diamond captures. Append `--execute` for the 80 serial CPU replays. The guarded pipeline uses the same 1280 × 720 nominal calibration for all four treatments within each shot.
