@@ -25,3 +25,12 @@ python -m airwatch.memory_controls "$r" "$r/Memory870" --until $until
 python -m airwatch.memory_trial "$r" "$r/Memory871" --until $until
 python -m unittest airwatch.test_memory_scale
 ```
+
+The control archive counts additional active packets relative to Peak, alongside the number of packets with calibrated histories and reduced thresholds. Directional gains and losses are paired comparisons with Peak at the same station, noise draw and dose. A method can lose paired credit when its own control alerts.
+
+```powershell
+python -m airwatch.memory_report controls "$r" "$r/Memory870" --publish "$r/Memory870Tables"
+python -m airwatch.memory_report direction "$r" "$r/Memory871" --publish "$r/Memory871Tables"
+python -m airwatch.check_memory controls
+python -m airwatch.check_memory direction
+```
