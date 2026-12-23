@@ -1,0 +1,9 @@
+{
+  "comparisons": 3400,
+  "lf_tables": {
+    "circuits.csv": "f33ce536bc8abedf3d10a57d65ad977c718e61e8587707d341d1d5b5955a5092",
+    "summary.csv": "91288f97992e43b620a24cf73011157abf577d801890297709cc3f4590280639"
+  },
+  "plan": "35c3a05421b0235186f18c30b435ef835d9507ac1e1caa6deeb1391531e497d2",
+  "results": "0565db874c44129b6a9452d72b93c45abff49f2fc57d1ebe654ac570d413f4fe"
+}

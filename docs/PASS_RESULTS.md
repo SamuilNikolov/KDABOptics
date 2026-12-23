@@ -32,3 +32,20 @@ The [paired comparison table](metrics/pass_878/precision.csv) contains all 24 in
 [All conditions and failure counts](metrics/pass_878/summary.csv) · [Range, speed and aspect groups](metrics/pass_878/subgroups.csv) · [Archive checksums](metrics/pass_878/manifest.json)
 
 Run `python -m airwatch.check_pass` from the project root for a local audit. The source-bound regeneration procedure is in the [original validation plan](INTEGRITY_VALIDATION.md). Any subsequent changes based on these results require a separate fresh evaluation.
+
+## Longer controls with no injected spatial shift
+
+**Joint5 missed the false-episode goal in all four combined-noise settings.** The nominal steady control had zero episode starts in 20.67 simulated hours. The combined steady control had 15 over the same duration, across 11 of 100 circuits. The predeclared goal allows 0.5 starts per hour. This is an important failure even though the active fraction stayed below 0.1% in all 17 settings. The long controls expose failures that short unchanged trials missed.
+
+Each setting reuses the same 100 aircraft and draw pairs across methods. All hours include warm-up and missing frames. The active fraction counts eligible samples only. Delay alternates between zero and 200 ms every 30 s. Interruption masks a second of observations every 20 s. Combined noise includes slowly varying 6 m position error, persistent 0.06° bearing error, 0.03° alignment uncertainty and 40 ms timing jitter.
+
+| Combined noise | Peak starts/h | Joint5 starts/h | Joint5 active | Circuits affected | Longest run at 5 Hz |
+|---|---:|---:|---:|---:|---:|
+| Steady | 98.71 | 0.726 | 0.0250% | 11 | 27 reports |
+| Delay | 99.05 | 0.774 | 0.0283% | 12 | 24 reports |
+| Interruption | 81.87 | 0.823 | 0.0248% | 10 | 32 reports |
+| Both | 81.82 | 0.823 | 0.0317% | 11 | 32 reports |
+
+All combined Joint5 episodes occurred on A320neo or B739 circuits. At the aircraft level each of these exceeded the episode limit in all four combined settings. B739 also exceeded it under persistent optical noise alone (1.125/h), even though the fleet rate there was 0.387/h. Geometry, range and speed vary together with aircraft. This cannot isolate an aircraft-type effect. Peak exceeded the fleet episode limit for steady optical noise, persistent optical noise and all slow and combined settings. Peak exceeded the active-fraction limit for the same cases except steady optical noise.
+
+Inspect [all settings and aircraft](metrics/exposure_879/summary.csv), [individual circuits](metrics/exposure_879/circuits.csv) and [checksums](metrics/exposure_879/manifest.json). Run `python -m airwatch.check_exposure` to audit all 3,400 method and circuit comparisons. Any response to these findings is development work requiring fresh evaluation.
