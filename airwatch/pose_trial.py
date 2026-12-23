@@ -96,6 +96,8 @@ def score(events,verified,first,at,end,expected,field):
                 diff = wrap(diff)
             yield dict(field=field,method=method,threshold=threshold,expected=expected,
                        votes=len(after),verified_votes=sum(e['verified'] for e in after),
+                       verified_mask=sum(1<<(e['last']-first) for e in after if e['verified']),
+                       alert_index=alert['last']-first if alert else None,
                        eligible=len(complete),estimate=float(np.median(values)) if values else None,
                        error=float(np.median(errors)) if errors else None,
                        early=any(abs(e['value'])>=threshold for e in before),
