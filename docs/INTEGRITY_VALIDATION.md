@@ -120,3 +120,19 @@ The main table keeps raw indications, direction, promptness, displacement accura
 6. Timely, correctly directed and accurate within 5 m.
 
 Subgroups by initial slant range, aspect and horizontal speed are descriptive. They cover selected nominal and combined cases without added delay. A stratum with no sampled members contributes no row. Radial and zero-shift controls have no direction success outcome. Count all their raw indications including those already active on entry.
+
+## Freeze and verification procedure
+
+The selector writes `docs/PASS_878.json` exactly once. Its entry point constructs the schedule and fingerprints the implementation and input circuits without sampling stations. Record the chosen candidate and its development rationale first. Commit the plan before invoking the campaign. The campaign compares the plan with the committed file and reconstructs its fingerprints before it can access a reserved station. A changed fingerprint, invalid geometry or incomplete receipt stops the study. Keep the failed case in the record. Never replace it with a more favorable seed.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m airwatch.pass_campaign "$r/Pass878" --until $until
+python -m airwatch.pass_report "$r/Pass878" --publish "$r/Pass878Tables"
+python -m airwatch.check_pass
+```
+
+The last command audits the published summary using the Python standard library. It checks the frozen protocol identifier, file hashes, paired count identities, coverage denominators, station roster, mutually exclusive failure counts, subgroup reconciliation and adjusted primary intervals. The original local receipts are required to recompute the optical measurements. All elapsed times are measured on the exposure clock. The two estimates of signed error along the camera axes are fixed-time values. The signed altitude jump column compares the fitted report change with the injected geographic vertical component at onset. Other error quantiles use absolute values or vector norms.
+
+These commands describe the procedure only. The source and archive tests used hand-built fixtures and development inputs. Tests that fill a table using repeated copies of a fixture validate accounting and do not provide evidence of performance.

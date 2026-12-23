@@ -46,6 +46,7 @@ def measure(group,policy):
     # Up here is the optical tangent axis and is not geographic vertical.
     for k in ('right_error','up_error'):
         quantiles(stats,k,np.abs(outcome(group,k)))
+        quantiles(stats,k+'_signed',outcome(group,k))
     for subset,fields in [('signed',('time','target','estimate','first_error','rolling_error','estimate_error')),
                           ('followed',('follow_time','follow_error')),
                           ('fit',('enu_error','change_error','onset_delta','altitude_jump_error'))]:
@@ -53,6 +54,7 @@ def measure(group,policy):
             values = np.abs(outcome(records,field))
             quantiles(stats,field,np.where(y[subset],values,np.nan))
     quantiles(stats,'initial_matched',np.where(y['followed'],outcome(records,'first_error'),np.nan))
+    quantiles(stats,'altitude_jump_signed',np.where(y['fit'],outcome(records,'altitude_jump_error'),np.nan))
     return stats,y
 
 
