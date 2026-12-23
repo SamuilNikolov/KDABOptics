@@ -29,3 +29,16 @@ Use the 24 existing clips, 12 draws and six noise profiles of [Camera905](GATE_C
 Retain the 16 Sight906 interventions. Also evaluate a position 200 ms ahead, shifts of 25 and 50 m vertically, and a 25 m lateral shift with each sign of the 200 ms time error. Use the unshifted measurement clock for the lateral direction. For the timing-only cases the three-dimensional spatial target is zero. A radial-only 150 m shift has spatial magnitude but earns no visual detection credit. Changes start at seven seconds. Interventions are offline and confined to this local simulation.
 
 Require a positive lower bound at three consecutive packets. Preserve the first qualifying triple, including all unsupported responses. Score its lower endpoint on the final packet, with the effective position time, target identity and perturbation supplied only after all decisions. Check visibility and angular tolerance at the required frames, motion limits, clock range and position allowance on each packet. Verify every bound whenever its assumptions hold. Report failed assumptions separately. Also retain fixed-packet measurements at index 55, including cases without an indication. Quantify paired gains and losses relative to Single at the same E. Treat results as repeated development cases. A positive lower bound is conditional on target presence even before an identity can be assigned.
+
+## Reproduction
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddMinutes(30).ToString("o")
+python -m unittest airwatch.test_clock_window airwatch.test_window_camera
+python -m airwatch.window_camera "$r/Cadence836" "$r/Window908" --until $until
+python -m airwatch.window_report "$r" --publish "$r/Window908Tables"
+python -m airwatch.check_window
+```
+
+Regeneration requires the same stored camera observations and Sight906 receipts. The table verifier uses the archived summaries. When comparing to Sight906 the earlier final packet at index 79 cannot enter any timing-window evaluation. Do not retrospectively replace the first response with a different clock value or method.
