@@ -44,7 +44,9 @@ def score(clip,state,delta,record):
                peak_aligned=bool(flags and flags[0]['onset_s']==t),
                alert_s=None,bracket_s=None,aligned=False,vector_error_m=None,
                vertical_error_m=None,plane_error_m=None,visual='no_alert',
-               correct_link=False,support=False,peak_gap_s=None)
+               correct_link=False,support=False,peak_gap_s=None,
+               bracket_start_s=None,bracket_end_s=None,enu_m=None,
+               expected_enu_m=None,scale_m=None,scaled_error=None)
     if not alarms:
         return out
     e = alarms[0]
@@ -53,10 +55,13 @@ def score(clip,state,delta,record):
     if contains!=(e['onset_s']==t):
         raise ValueError('inconsistent temporal bracket or packet mask')
     out.update(alert_s=e['decision_s']-start,bracket_s=e['bracket_s'],aligned=contains,
+               bracket_start_s=e['last_before_s']-start,bracket_end_s=e['onset_s']-start,
+               enu_m=e['enu_m'],scale_m=e['noise_m']*max(1.,e['scatter']),
                visual=v['status'],support=e['transverse_supported'],peak_gap_s=e['scan_gap_s'])
     if contains:
         diff = np.asarray(e['enu_m'])-delta[j]
         out.update(vector_error_m=float(np.linalg.norm(diff)),vertical_error_m=abs(float(diff[2])))
+        out.update(expected_enu_m=delta[j].tolist(),scaled_error=out['vector_error_m']/out['scale_m'])
     if v['status']=='available':
         for frame in e['frames']:
             links = {o['track']:target for o,target in zip(
