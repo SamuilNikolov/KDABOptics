@@ -150,3 +150,11 @@ python -m airwatch.exposure_campaign --folder "$r/Exposure879" --until $until
 python -m airwatch.exposure_report "$r/Exposure879" --publish "$r/Exposure879Tables"
 python -m airwatch.check_exposure
 ```
+
+## Candidate selection on development controls
+
+Use the four rules requiring both optical level and jump support for their change branch. Screen each candidate using the worst setting, including timed and high-persistence cases. The research limits are 0.5 false episode starts per elapsed hour, 0.1% of measured control packets active and 5% raw responses on the purely radial 150 m shift. Use the complete Joint875 and Joint876 tables. These limits are design goals for method selection. They are not an aviation safety standard.
+
+Among candidates meeting all three limits, maximize the sum of paired signed responses by two seconds over the 16 settings for lateral 25 m, vertical 15 m and oblique 25 m. Break ties using the number of attached optical change estimates within 5 m of their onset targets, then by the fixed order Joint5, Joint4, Joint soft, Joint3. If all fail, compare each candidate's largest ratio to its limit and use the smallest such ratio before the same tie rules. In this case explicitly report the failed development screen even if a later comparison is favorable.
+
+The ranking uses development measurements only. The grouped scores are for selection, with repeated stations contributing across settings. Do not interpret them as independent observations. The selection procedure was set after pilot work and before the full sensitivity outcomes were available. Run `python -m airwatch.pass_selection` to audit it.

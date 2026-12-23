@@ -24,7 +24,7 @@ def design(candidate):
     if candidate not in CHANNELS:
         raise ValueError('expected a development change candidate')
     entries = list(tasks())
-    files = ('pass_protocol','pass_campaign','pass_report','check_pass','pass_assessment',
+    files = ('pass_protocol','pass_campaign','pass_report','check_pass','pass_assessment','pass_selection',
              'pass_validation','pass_interventions','pass_measurements','pass_schedule',
              'pass_panels','station_precision','analytic_pass','phase_inputs','joint_change',
              'dose_grid','dose_report','prior_scatter','step_evidence','local_replay',
@@ -56,9 +56,13 @@ def require():
 
 
 if __name__=='__main__':
+    from .pass_selection import selection
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--candidate',choices=CHANNELS,required=True)
     a = p.parse_args()
+    ranking = selection()
+    if a.candidate!=ranking[0]['method']:
+        p.error('the selected candidate must match the verified development ranking')
     plan = design(a.candidate)
     write_once(PLAN,plan)
     print('Prepared without sampling',identifier(plan))
