@@ -1,0 +1,13 @@
+{
+  "code": {
+    "evidence": "cfa0a398eb238579046f6b62cb810e4866beec7061c4a603f5a4baac22818402",
+    "evidence_study": "011a08e9c444287709ed56d18426258628d0565788d8acbd1c9d2db132dd84a0",
+    "integrity": "efabbc9352dbb32aa2d95d2e2e802f0b12cd59d29577f397674cad9013006264",
+    "integrity_study": "ec67b11ac2b9758a88389c228039000fb30fc67d810db2a50dce5f7116f21fca"
+  },
+  "inputs": "dacc315a7c0fa1c72954725957d64048c1e9a99d7c45484b7374ff8df139e0e6",
+  "lf_tables": {
+    "summary.csv": "401d9c5f6ae8559247d54988454567e413f777fd0914ff0bdae91d9ebe662a18",
+    "windows.csv": "7147dbd6caf413306e5f1ca603e1cb19294729d464649b52634bd24d5611a00a"
+  }
+}

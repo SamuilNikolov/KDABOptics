@@ -24,14 +24,22 @@ MAX_AGE, GAP, RETIRE, VISUAL_GAP = .065, .75, 2., .65
 FIELDS = ('ground_speed_mps','vertical_speed_mps','heading_deg','pitch_deg','roll_deg')
 
 
-class Feed(Reports):
+class Feed:
     """Already decoded state vectors. Optional attitude and model are external metadata."""
     def __init__(self, bounded=False):
-        super().__init__()
+        self._positions = Reports()
+        self.stamps = self._positions.stamps
+        self.points = self._positions.points
         self.extra = defaultdict(list)
         self.bounded = bounded
 
     def add(self,row):
+        if not isinstance(row,dict) or type(row.get('position_valid',True)) is not bool:
+            raise ValueError('expected a state vector and optional boolean position_valid')
+        key,t = row['id'],row['t']
+        if (not isinstance(key,str) or not 0<len(key)<=80 or
+                type(t) not in (int,float) or not math.isfinite(t)):
+            raise ValueError('invalid report ID or time')
         extra = {k:row[k] for k in FIELDS if row.get(k) is not None}
         if any(type(v) not in (int,float) or not math.isfinite(v) for v in extra.values()):
             raise ValueError('invalid supplemental measurement')
@@ -41,10 +49,15 @@ class Feed(Reports):
             if not isinstance(row['model'],str) or not 0<len(row['model'])<=48:
                 raise ValueError('invalid model')
             extra['model'] = row['model']
-        key = row['id']
         if self.bounded and key not in self.stamps and len(self.stamps)>=256:
             raise ValueError('too many IDs')
-        super().add(row)
+        if row.get('position_valid',True):
+            self._positions.add(row)
+        else:
+            if self.stamps[key] and t<=self.stamps[key][-1]:
+                raise ValueError('non-increasing report time')
+            self.stamps[key].append(t)
+            self.points[key].append(None)
         self.extra[key].append(extra)
         if self.bounded:
             for series in (self.stamps,self.points,self.extra):
@@ -54,9 +67,22 @@ class Feed(Reports):
         result = {}
         for key,ts in self.stamps.items():
             i = bisect_right(ts,t)-1
-            if i>=0 and t-ts[i]<=MAX_AGE:
+            if i>=0 and t-ts[i]<=MAX_AGE and self.points[key][i] is not None:
                 result[key] = dict(t=ts[i],enu=self.points[key][i],**self.extra[key][i])
         return result
+
+    def health(self,t,cohort=None):
+        status = {}
+        for key in cohort or self.stamps:
+            ts = self.stamps.get(key,())
+            i = bisect_right(ts,t)-1
+            if i<0:
+                if cohort:
+                    status[key] = 'not_seen'
+                continue
+            status[key] = ('silent' if t-ts[i]>=GAP else
+                           'position_unavailable' if self.points[key][i] is None else 'recent')
+        return status
 
 
 def motion(frames):
@@ -257,18 +283,22 @@ class Integrity:
         return checks,scene
 
 
-def stream(frames,feed,cohort=None):
+def stream(frames,feed,cohort=None,trusted_until=None):
     """One independent comparison per camera epoch."""
     from .evidence import Cohort
+    from .attribution import Attribution
     for _,group in groupby(frames,key=lambda f:f.get('epoch')):
         history = Integrity()
+        attribution = Attribution(trusted_until)
         evidence = Cohort(cohort) if cohort else None
         for frame,enriched in motion(group):
             t = frame['t']
             reports = feed.snapshot(t)
             checks,scene = history.frame(t,enriched,reports)
+            attribution.update(t,checks,scene)
             matched = {r['report_id'] for r in checks}
-            result = dict(frame,integrity=checks,scene_check=scene,unmatched=sorted(set(reports)-matched))
+            result = dict(frame,integrity=checks,scene_check=scene,unmatched=sorted(set(reports)-matched),
+                          report_health=feed.health(t,cohort))
             if evidence:
                 result['cohort_check'] = evidence.step(t,enriched,reports,checks)
             yield result
@@ -304,23 +334,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--frames',type=Path,help='JSONL from airwatch.run, default stdin')
     parser.add_argument('--cohort',nargs='+',help='fixed complete list of synchronized report IDs')
+    parser.add_argument('--trusted-until',type=float,help='end of an independently trusted start interval')
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--reports',type=Path)
     source.add_argument('--report-port',type=int)
     args = parser.parse_args()
     feed = Feed(bounded=bool(args.report_port))
     if args.reports:
-        with args.reports.open(encoding='utf8-sig') as f:
+        with args.reports.open(encoding='utf-8-sig') as f:
             for line in f:
                 if line.strip():
                     feed.add(json.loads(line))
     elif not 1<=args.report_port<=65535:
         parser.error('invalid UDP port')
-    with args.frames.open(encoding='utf8-sig') if args.frames else sys.stdin as f:
+    with args.frames.open(encoding='utf-8-sig') if args.frames else sys.stdin as f:
         frames = (json.loads(line) for line in f if line.strip())
         if args.report_port:
             frames = listen(frames,feed,args.report_port)
-        for row in stream(frames,feed,args.cohort):
+        for row in stream(frames,feed,args.cohort,args.trusted_until):
             print(json.dumps(row,allow_nan=False,separators=(',',':')),flush=True)
 
 

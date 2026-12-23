@@ -1,6 +1,6 @@
 """Independent set consistency and changes in report trajectories on synchronized cohorts."""
 from collections import deque
-from math import atan2,degrees,dist,hypot
+from math import dist,hypot
 from statistics import median
 
 import numpy as np
@@ -20,6 +20,7 @@ class Cohort:
         self.ages = {}
         self.group = ()
         self.history = deque(maxlen=7)
+        self.individual = {}
         self.positions = {k:deque(maxlen=8) for k in self.keys}
         self.measured = {}
 
@@ -47,6 +48,7 @@ class Cohort:
             self.ages.clear()
             self.measured.clear()
             self.history.clear()
+            self.individual.clear()
         self.packet = max(p['t'] for p in reports.values())
         self.ages = {o['track']:self.ages.get(o['track'],0)+1 for o in obs}
         stable = [o for o in obs if self.ages[o['track']]>=4]
@@ -55,16 +57,31 @@ class Cohort:
             self.group = group
             self.history.clear()
         out.update(tracks=len(stable),status='insufficient_tracks')
+        previous = self.individual
+        self.individual = {}
         if stable and len(stable)<=len(reports):
             # A new assignment may be chosen at every epoch, independently of locks.
             angles = np.array([[separation(o,reports[k]['enu']) for k in self.keys] for o in stable])
-            limits = [[max(ANGLE,degrees(atan2(6.,dist(o['eye_enu'],reports[k]['enu']))))
-                       for k in self.keys] for o in stable]
-            score = bottleneck(angles/limits)
+            ranges = np.array([[dist(o['eye_enu'],reports[k]['enu']) for k in self.keys] for o in stable])
+            limits = np.maximum(ANGLE,np.degrees(np.arctan2(6.,ranges)))
+            # Point-to-forward-ray distance. A report behind the observer is never a fit.
+            transverse = ranges*np.sin(np.radians(np.minimum(angles,90.)))
+            normalized = angles/limits
+            score = bottleneck(normalized)
             self.history.append(score>1.)
-            out.update(best_worst_deg=bottleneck(angles),normalized=score,
-                       failures=sum(self.history),samples=len(self.history),
-                       status=('set_mismatch' if sum(self.history)>=6 and self.history[-1]
+            # A single row with no possible report proves the whole matching infeasible.
+            # Preserve that proof across unrelated track losses, never across its own gap.
+            isolated = []
+            for o,values in zip(stable,normalized,strict=True):
+                track = o['track']
+                votes = previous.get(track,deque(maxlen=7))
+                votes.append(bool(np.min(values)>1.))
+                self.individual[track] = votes
+                if votes[-1] and sum(votes)>=6:
+                    isolated.append(track)
+            out.update(best_worst_deg=bottleneck(angles),best_worst_m=bottleneck(transverse),normalized=score,
+                       failures=sum(self.history),samples=len(self.history),isolated_tracks=isolated,
+                       status=('set_mismatch' if isolated or (sum(self.history)>=6 and self.history[-1])
                                else 'pending' if score>1. else 'set_compatible'))
         # Report-only motion jumps and separate, conditional corroboration by optical range.
         old = self.measured

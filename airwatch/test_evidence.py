@@ -6,6 +6,24 @@ from .test_integrity import observation,packet
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_unrelated_track_loss_preserves_singleton_proof(self):
+        c = Integrity()
+        g = Cohort(['A','B'])
+        for i in range(14):
+            t = i*.2
+            obs = [observation(1,-4),observation(2,4)]
+            if i==10:
+                obs.pop()
+            if i==13:
+                obs.pop(0)
+            feed = dict(A=packet(t,-40),B=packet(t,4))
+            result = g.step(t,obs,feed,c.step(t,obs,feed))
+            if 9<=i<13:
+                self.assertEqual(result['status'],'set_mismatch')
+                self.assertEqual(result['isolated_tracks'],[1])
+            if i==13:
+                self.assertNotEqual(result['status'],'set_mismatch')
+
     def test_no_lock_displacement(self):
         c = Integrity()
         g = Cohort(['A','B'])
