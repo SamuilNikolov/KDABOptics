@@ -1,0 +1,5 @@
+# Challenge each candidate with continuous velocity error
+
+The first 1 Hz analysis produced frequent false episodes when speed carried a sustained 4 m/s bias. Compare each detected step against three alternatives. A speed error can cover the full window, end at any knot, or begin at any knot. Include the observation epochs and their midpoints as knots. Compare the weighted squared error of the best such continuous trajectory against the selected step. Both use a free intercept and amplitude. This secondary check uses diagonal weights for simplicity, so the improvement score has no probability interpretation.
+
+Freeze the primary margin at 4 and examine 0 and 9 for sensitivity. Repeat [six short cases](EPOCH_PLAN.md) and [four endurance conditions](ENDURANCE_PLAN.md) on seeds 640–655. Use the same clocks and delivery for all methods. Preserve first-response scoring and include every opportunity, including abstentions. Separate the conditional velocity check, clock screen and optional camera support. A continuous-velocity challenge cannot on its own reject a sudden unreported clock step.
