@@ -164,6 +164,24 @@ Agreement suppressed many wrong answers but it gave the DA42 a correct label on 
 
 Use `python -m airwatch.paired_paint PairedPaint811 811` once per seed with the matching output suffix, then `python -m airwatch.paired_paint_audit PairedCheck821 811 812 813 814 815 816 817 818 819 820 821`. The audit reconstructs the two control summaries, checks each policy against both labels and verifies the input records. The additional 51 dependency checksums collected at audit time match the earlier native study. Sampling used every third frame. Across 44 clip and seed combinations, the median [per-clip p95](metrics/paired_paint_821/timing.csv) was 11.76 ms and the largest was 16.09 ms. This times one grayscale image with both heads, excluding decoding, conversion, editing and rendering. The six variants ran serially.
 
+#### Can a fusion rule learned on departures work on landings?
+
+The [last repeat](metrics/transfer_822/rain.csv) tests a small decision table on seed 822. For each pair of published labels, count how often each proposed type was right or wrong on the opposite maneuver across seeds 811–821. Return a proposed type only if its correct count exceeds the wrong count multiplied by the chosen cost. Unseen pairs and ties give no type. The table uses original appearances only during fitting. This split applies to fusion alone. The underlying models use the existing training recipes. Seed 822 is another training repeat on familiar development clips, separate from the reserved weather evaluation.
+
+| Rule | Correct of 5,347 | Wrong | Withheld | Correct on all six finishes of 724 | Wrong on any finish |
+|---|---:|---:|---:|---:|---:|
+| Balanced | 4,642 | 65 | 365 | 483 | 28 |
+| Both agree | 3,563 | 1 | 1,508 | 139 | 0 |
+| Fill unanswered types | 4,878 | 110 | 84 | 586 | 40 |
+| Wrong costs 1 | 4,872 | 110 | 90 | 585 | 40 |
+| Wrong costs 5 | 4,399 | 108 | 565 | 394 | 34 |
+| Wrong costs 20 | 4,359 | 105 | 608 | 306 | 32 |
+| Wrong costs 100 | 4,298 | 105 | 669 | 306 | 32 |
+
+Every rule missed 275 primary exposures. Even the highest penalty left more errors than Balanced while losing 344 correct calls. It introduced 17 DA42 mistakes. [Paint results](metrics/transfer_822/paint.csv) also show the cost of agreement. It made no wrong call in the six-finish screen, but fewer than one in five exposures had a correct label on all six versions. Keep the [learned rules](metrics/transfer_822/rules.csv) experimental. The training frequencies do not transfer reliably between these two maneuvers.
+
+Run `python -m airwatch.phase_transfer PhaseTransfer822 --freeze` after DecisionPairs821 and repeat without the flag after PairedPaint822. The first command saves the four tables and their inputs. The second checks them before scoring. The tables were fixed before scoring this comparison, after seed 822 full-rate outputs already existed.
+
 #### Portable classifier timing
 
 Use `python -m airwatch.outline_bench OutlineCPU818 811 812 813 814 815 816 817 818 --export`. The benchmark interleaves OpenCV DNN and ONNX Runtime with one CPU thread, one outline at a time. Every model receives 24 warmups followed by the same 256 nonempty segmenter outputs sampled from the seed 811 training cache. The order rotates so each of the eight combinations occupies every slot equally often. This measures input scaling, the classifier and the probability calculation. It excludes segmentation, tracking, image decoding and rendering. These training inputs serve only for runtime and numerical checks.
@@ -290,6 +308,20 @@ The source ray map checks the full 1312 × 752 image before each exposure. A 16-
 To recreate the 15-second split-screen demonstration after auditing, use `python -m airwatch.mount_demo Mount811 MountDemo811` with Pillow and FFmpeg available. The local video is `Results/Recognition/weather/MountDemo811/KDAB_Mount_Comparison.mp4`. Three selected five-second examples illustrate detection recovery, a DA62 misclassification and withheld labels on a blue DA42. Each pair uses the same simulated exposure and fixed crop. The colored brackets come from saved observations associated with the primary aircraft during scoring. The graphs show center displacement on a shared scale. Counts restart at each cut and describe only the selected excerpts.
 
 After completion, run `python -m airwatch.mount_audit Mount811` once. The audit projects each aircraft hull through the actual moving camera and recorded crop offset at every exposure. It keeps the tracker's nominal bearing estimates unchanged so the angular error includes residual mount movement. The paired table uses shared projections, and its paired angular percentiles additionally require localization by all four treatments. Gains and losses count changes relative to the steady control. The timing table reports the displacement at the image center and the largest displacement among the center and four corners in nominal pixels. Total milliseconds and the 30 Hz budget count combine registration and analysis on each frame. They exclude decoding and synthetic image generation.
+
+### Rolling readout during vibration
+
+Longer sensor scans increased registration error. Each trial used the same eight heavy-rain clips, covering both Diamonds on departure and landing with the stock and blue finishes. The virtual camera reads the 1,312 × 752 sensor from top to bottom and uses the same optical-flow translation correction and 1,280 × 720 output. The scene stays frozen at the exposure midpoint while the mount rotates between rows. This isolates camera vibration. It omits motion of the aircraft within a frame, exposure blur, lens stabilization and phone processing.
+
+| Readout | Worst of center and four corners, p95 | Corrections rejected | Primary correct / 4,320 | Missed | Withheld | Secondary correct / 2,498 | Registration + analysis p95 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0 ms | 0.08 px | 0 | 3,448 | 116 | 756 | 1,092 | 23.32 ms |
+| 8 ms | 0.96 px | 0 | 3,444 | 120 | 756 | 1,087 | 23.87 ms |
+| 24 ms | 3.29 px | 194 | 3,388 | 229 | 703 | 1,001 | 23.07 ms |
+
+The [coverage audit](metrics/row_811/coverage.csv) found zero wrong types among associated projections, with one, two and three [unexplained calls](metrics/row_811/errors.csv) respectively. Across the 4,085 primary exposures located in all three trials, [bearing error p95](metrics/row_811/paired.csv) fell slightly from 0.03108° to 0.02968° at 24 ms. On the 993 shared secondary detections it rose from 0.02309° to 0.02868°. The lower primary error on the common subset accompanied 113 additional misses overall. The [timings](metrics/row_811/timing.csv) exclude capture, decoding and simulation of the sensor.
+
+Run `python -m airwatch.row_replay Row811 --execute` then `python -m airwatch.row_audit Row811`. The evaluator solves the exposure row separately for each projected hull point and accounts for the measured stabilization shift. The recognizer receives only the corrected image, nominal lens and frame clock.
 
 ## Native resolution and release settings
 

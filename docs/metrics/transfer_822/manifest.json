@@ -1,0 +1,460 @@
+{
+  "lf_tables": {
+    "paint.csv": "67d9ccf3618a34bdee50e8f1dbfeb7003c8c9ac0ed2764ea7bc113b0ed582f3b",
+    "rain.csv": "3fef3e054c994b79bce293b8b2274d33a4031b076289a46b6cce24f5badabe40",
+    "rules.csv": "6b0418567080db899091fce830c3110efb140f742bd88b5f131aeb889b1764bb"
+  },
+  "original_receipt": {
+    "frames": {
+      "LiveRateBalanced822": "dac5ede1c21a3c128cc70b685def6fb430f75cc182905f4427e8b8630d817448",
+      "LiveRateDetect822": "39e72f95903c8694c928dcb26ee4d0655ab56757d918c049b75ff16d95844e02"
+    },
+    "paint": "578b0631474b0cba51cf40f80e4b783f03a0ffc2daf743d850bbb20a8df103d5",
+    "spec": "4c42c27d4b4701903002f6d7d7d8beb424be54e767170f6c8880b862aa20671b",
+    "tables": {
+      "paint.csv": "8294efb23bc212d82a5e0c8ff88a1a9ba876cfd7b97260e1299d07f32a87ffd7",
+      "rain.csv": "8d4e03b6810de091f3fc2c091384371bf64193c562a4e247814875515a7ff344",
+      "rules.csv": "e739dc84cbb99bc5d06e6e1f121195bb875f79384c4813e09d1256b7e8504d2c"
+    }
+  },
+  "spec": {
+    "code": "6834b01d461c587a2ca3ca7c1167832802f7bf22bcd628f136596c3c2cc4530e",
+    "rules": [
+      {
+        "balanced": null,
+        "cost1": null,
+        "cost100": null,
+        "cost20": null,
+        "cost5": null,
+        "stock": null,
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": null,
+        "cost1": "B739",
+        "cost100": "B739",
+        "cost20": "B739",
+        "cost5": "B739",
+        "stock": "B739",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "B739",
+        "cost1": "B739",
+        "cost100": "B739",
+        "cost20": "B739",
+        "cost5": "B739",
+        "stock": "B739",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "B739",
+        "cost1": "B739",
+        "cost100": "B739",
+        "cost20": "B739",
+        "cost5": "B739",
+        "stock": null,
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "A320neo",
+        "cost1": "A320neo",
+        "cost100": null,
+        "cost20": "A320neo",
+        "cost5": "A320neo",
+        "stock": null,
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "A320neo",
+        "cost1": "A320neo",
+        "cost100": "A320neo",
+        "cost20": "A320neo",
+        "cost5": "A320neo",
+        "stock": "A320neo",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": null,
+        "cost1": "A320neo",
+        "cost100": "A320neo",
+        "cost20": "A320neo",
+        "cost5": "A320neo",
+        "stock": "A320neo",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "A320neo",
+        "cost1": "A320neo",
+        "cost100": null,
+        "cost20": null,
+        "cost5": null,
+        "stock": "B739",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "DA42",
+        "cost1": "DA42",
+        "cost100": null,
+        "cost20": null,
+        "cost5": null,
+        "stock": null,
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "DA42",
+        "cost1": "DA42",
+        "cost100": "DA42",
+        "cost20": "DA42",
+        "cost5": "DA42",
+        "stock": "DA42",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "DA42",
+        "cost1": "DA42",
+        "cost100": null,
+        "cost20": null,
+        "cost5": null,
+        "stock": "DA62",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "C172P",
+        "cost1": "C172P",
+        "cost100": "C172P",
+        "cost20": "C172P",
+        "cost5": "C172P",
+        "stock": "C172P",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": null,
+        "cost1": null,
+        "cost100": null,
+        "cost20": null,
+        "cost5": null,
+        "stock": "DA42",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "DA62",
+        "cost1": "DA62",
+        "cost100": "DA62",
+        "cost20": "DA62",
+        "cost5": "DA62",
+        "stock": "DA42",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "DA62",
+        "cost1": "DA62",
+        "cost100": "DA62",
+        "cost20": "DA62",
+        "cost5": "DA62",
+        "stock": null,
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "DA62",
+        "cost1": "DA62",
+        "cost100": "DA62",
+        "cost20": "DA62",
+        "cost5": "DA62",
+        "stock": "DA62",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": null,
+        "cost1": "DA62",
+        "cost100": "DA62",
+        "cost20": "DA62",
+        "cost5": "DA62",
+        "stock": "DA62",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "B739",
+        "cost1": "B739",
+        "cost100": "B739",
+        "cost20": "B739",
+        "cost5": "B739",
+        "stock": "A320neo",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "C172P",
+        "cost1": "C172P",
+        "cost100": "C172P",
+        "cost20": "C172P",
+        "cost5": "C172P",
+        "stock": null,
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": "A320neo",
+        "cost1": "A320neo",
+        "cost100": "A320neo",
+        "cost20": "A320neo",
+        "cost5": "A320neo",
+        "stock": "DA62",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": null,
+        "cost1": "C172P",
+        "cost100": "C172P",
+        "cost20": "C172P",
+        "cost5": "C172P",
+        "stock": "C172P",
+        "tested_on": "departure",
+        "trained_on": "landing"
+      },
+      {
+        "balanced": null,
+        "cost1": null,
+        "cost100": null,
+        "cost20": null,
+        "cost5": null,
+        "stock": null,
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "B739",
+        "cost1": "B739",
+        "cost100": "B739",
+        "cost20": "B739",
+        "cost5": "B739",
+        "stock": "B739",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "B739",
+        "cost1": "B739",
+        "cost100": "B739",
+        "cost20": "B739",
+        "cost5": "B739",
+        "stock": null,
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "B739",
+        "cost1": "B739",
+        "cost100": "B739",
+        "cost20": "B739",
+        "cost5": "B739",
+        "stock": "DA62",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "B739",
+        "cost1": "B739",
+        "cost100": "B739",
+        "cost20": "B739",
+        "cost5": "B739",
+        "stock": "A320neo",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "A320neo",
+        "cost1": "A320neo",
+        "cost100": "A320neo",
+        "cost20": "A320neo",
+        "cost5": "A320neo",
+        "stock": "A320neo",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "A320neo",
+        "cost1": "A320neo",
+        "cost100": "A320neo",
+        "cost20": "A320neo",
+        "cost5": "A320neo",
+        "stock": null,
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": null,
+        "cost1": "A320neo",
+        "cost100": "A320neo",
+        "cost20": "A320neo",
+        "cost5": "A320neo",
+        "stock": "A320neo",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "DA42",
+        "cost1": "DA42",
+        "cost100": "DA42",
+        "cost20": "DA42",
+        "cost5": "DA42",
+        "stock": "DA42",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "DA42",
+        "cost1": "DA42",
+        "cost100": "DA42",
+        "cost20": "DA42",
+        "cost5": "DA42",
+        "stock": null,
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "DA42",
+        "cost1": "DA42",
+        "cost100": null,
+        "cost20": null,
+        "cost5": "DA42",
+        "stock": "DA62",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": null,
+        "cost1": "DA62",
+        "cost100": null,
+        "cost20": null,
+        "cost5": null,
+        "stock": "DA62",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "C172P",
+        "cost1": "C172P",
+        "cost100": "C172P",
+        "cost20": "C172P",
+        "cost5": "C172P",
+        "stock": "C172P",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "DA62",
+        "cost1": "DA62",
+        "cost100": "DA62",
+        "cost20": "DA62",
+        "cost5": "DA62",
+        "stock": null,
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "DA62",
+        "cost1": "DA62",
+        "cost100": "DA62",
+        "cost20": "DA62",
+        "cost5": "DA62",
+        "stock": "DA62",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": null,
+        "cost1": "DA42",
+        "cost100": null,
+        "cost20": null,
+        "cost5": "DA42",
+        "stock": "DA42",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "C172P",
+        "cost1": "C172P",
+        "cost100": "C172P",
+        "cost20": "C172P",
+        "cost5": "C172P",
+        "stock": null,
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": null,
+        "cost1": "B739",
+        "cost100": "B739",
+        "cost20": "B739",
+        "cost5": "B739",
+        "stock": "B739",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "A320neo",
+        "cost1": null,
+        "cost100": null,
+        "cost20": null,
+        "cost5": null,
+        "stock": "B739",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": "DA62",
+        "cost1": "DA62",
+        "cost100": "DA62",
+        "cost20": "DA62",
+        "cost5": "DA62",
+        "stock": "DA42",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      },
+      {
+        "balanced": null,
+        "cost1": "C172P",
+        "cost100": "C172P",
+        "cost20": "C172P",
+        "cost5": "C172P",
+        "stock": "C172P",
+        "tested_on": "landing",
+        "trained_on": "departure"
+      }
+    ],
+    "seeds": [
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821
+    ],
+    "source": "57ec20c963c9a30e01654494bbbcd96390d165d1c0b814c4bd972f2d7ad73ed9",
+    "test": 822
+  }
+}

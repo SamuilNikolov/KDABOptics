@@ -9,6 +9,7 @@ Research plan, 22 December 2026. The existing results are synthetic. The first f
 - [ ] Use a distant static target of known width and range to estimate image scale near the center. Verify actual resolved detail and contrast on the original frames. A digital crop can enlarge a blur.
 - [ ] Measure the apparent span in pixels at the intended aircraft distances. Select a closer segment or stronger optical magnification if aircraft remain small. Verify the test aircraft types actually use that segment.
 - [ ] Record a continuous 20-minute clip. Count unique exposures, time gaps, blur, camera drift and temperature-related changes. Verify the target stays inside the view long enough to build track history.
+- [ ] Compare sensor readout time at each resolution and frame rate if the device reports it. Track static features near the top, middle and bottom during vibration. Save an unstabilized reference where available. In the [synthetic vibration comparison](WEATHER_RESEARCH.md#rolling-readout-during-vibration), the 24 ms scan left 3.29 px residual motion at p95 across five image locations and nearly doubled primary misses compared with an instantaneous scan. Check the actual phone before choosing a mode.
 
 ### Planning geometry
 
