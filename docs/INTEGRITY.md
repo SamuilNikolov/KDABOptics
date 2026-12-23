@@ -17,6 +17,18 @@ Use one JSON object per line or loopback datagram. Feed a normalized receiver ex
 
 Times increase per ID in the same seconds as optical exposures. Height is WGS84 ellipsoid metres. Do not pass pressure altitude as geometric height. Optional ground speed and climb are in m/s. Optional `model`, `heading_deg`, `pitch_deg`, and `roll_deg` require separate trusted metadata or simulator truth. Leave unavailable fields out. Ground track is different from aircraft heading. The [FAA ADS-B FAQ](https://www.faa.gov/air_traffic/technology/equipadsb/resources/faq) explains the altitude and velocity fields.
 
+### Report frequency
+
+For one detail camera, pass `--report-hz 1`, `2`, `5` or `10` according to the nominal **per-aircraft position rate**. The default remains 5. Keep continuous optical frames between reports. Each packet counts at most once for a given linked track. The optional synchronized cohort analysis still requires 5 Hz.
+
+| Rate | Max interval retained by the displacement monitor | Averaging window | Minimum distinct measurements | Position gap |
+|---|---:|---:|---:|---:|
+| 1 Hz | 1.40 s | 3.4 s | 4 | 1.5 s |
+| 2 Hz | 0.70 s | 2 s | 4 | 0.75 s |
+| 5 or 10 Hz | 0.45 s | 2 s | 6 | 0.75 s |
+
+The rate setting does not enlarge the 65 ms exposure matching allowance. The monitor requires at least 0.9 s of measurements and two consecutive threshold violations for the time-guarded decision. Sparse streams can spend a substantial fraction of the observation warming up. A 1 Hz feed cannot support the separate 12-observation constant translation fit in a six-second window. When data are missing, inspect the gap and evidence counts before interpreting a lack of warnings.
+
 ## Interpretation
 
 - Select `--report-sigma-m 3 --report-correlation 0.9 --clock-bound-s 0.25` to reproduce the default conservative settings. These are assumptions about report error per axis, temporal correlation at 200 ms and maximum timing error. Adjust them only using independent calibration. `mean_right_m` and `mean_up_m` use reported minus optical, relative to the viewing direction. `min_transverse_m` allows the most favorable time shift. `constant_offset` is a separate conditional fit for a fixed ENU translation. Weak fits omit the 3D vector. For compatibility, the older `residual.east_m`, `north_m`, `height_m` and `range_m` have the opposite sign.

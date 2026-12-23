@@ -68,7 +68,12 @@ def solve(samples,report_sigma=0.,correlation=0.):
 class Offset:
     """Single historical link. A scale estimate never enters the bearing calculation."""
     def __init__(self,report_sigma_m=3.,optical_sigma_deg=.02,alignment_sigma_deg=.015,
-                 correlation=.9,clock_bound_s=.25):
+                 correlation=.9,clock_bound_s=.25,report_hz=5):
+        if report_hz not in (1,2,5,10):
+            raise ValueError('unsupported report rate')
+        self.max_gap = max(.45,1.4/report_hz)
+        self.window = max(2.,3.4/report_hz)
+        self.minimum = 4 if report_hz<=2 else 6
         if not all(math.isfinite(v) and v>=0 for v in (report_sigma_m,optical_sigma_deg,alignment_sigma_deg)):
             raise ValueError('uncertainties must be finite and nonnegative')
         if not report_sigma_m and not optical_sigma_deg:
@@ -90,7 +95,7 @@ class Offset:
         if not math.isfinite(t) or t<=self.last:
             raise ValueError('expected a new report timestamp')
         projected = project(o,p)
-        if t-self.last>.45 or projected is None:
+        if t-self.last>self.max_gap or projected is None:
             self.samples.clear()
             self.single = self.accumulated = self.angular = self.adjusted = self.timed = 0
         self.last = t
@@ -109,8 +114,8 @@ class Offset:
         out = dict(status='measured',right_m=float(y[0]),up_m=float(y[1]),transverse_m=math.hypot(*y),
                    angle_deg=angle,score=z,angular=self.angular>=3,normalized=self.single>=3,
                    accumulated=False,correlation_adjusted=False,time_guarded=False,assessment='warming_up')
-        recent = [s for s in self.samples if t-s[0]<=2.+1.e-7]
-        if len(recent)>=6 and t-recent[0][0]>=.9:
+        recent = [s for s in self.samples if t-s[0]<=self.window+1.e-7]
+        if len(recent)>=self.minimum and t-recent[0][0]>=.9:
             # A short vector sum retains direction. Do not count alignment bias as
             # independent noise on repeated frames.
             mean = np.mean([s[2] for s in recent],axis=0)
@@ -153,15 +158,21 @@ class Offset:
 
 class LinkedOffsets:
     """Attach diagnostics to historical links without changing association or optical estimates."""
-    def __init__(self,sigma,correlation=.9,clock_bound_s=.25):
+    def __init__(self,sigma,correlation=.9,clock_bound_s=.25,report_hz=5):
         self.sigma = sigma
         self.correlation = correlation
         self.bound = clock_bound_s
-        Offset(sigma,correlation=correlation,clock_bound_s=clock_bound_s)
+        self.hz = report_hz
+        self.expire = max(.65,Offset(sigma,correlation=correlation,clock_bound_s=clock_bound_s,
+                                     report_hz=report_hz).max_gap+.065)
         self.monitors = {}
 
     def update(self,t,obs,checks,reports):
-        self.monitors = {k:v for k,v in self.monitors.items() if t-v.last<.65}
+        self.monitors = {k:v for k,v in self.monitors.items() if t-v.last<self.expire}
+        # Dropped associations must not be revived when a local track number is reused.
+        for r in checks:
+            if r['report_id'] is None:
+                self.monitors = {k:v for k,v in self.monitors.items() if k[0]!=r['track']}
         for o,r in zip(obs,checks,strict=True):
             if 'residual' not in r:
                 continue
@@ -170,7 +181,8 @@ class LinkedOffsets:
                 self.monitors.pop(key,None)
                 continue
             if key not in self.monitors:
-                self.monitors[key] = Offset(self.sigma,correlation=self.correlation,clock_bound_s=self.bound)
+                self.monitors[key] = Offset(self.sigma,correlation=self.correlation,
+                                            clock_bound_s=self.bound,report_hz=self.hz)
             d = self.monitors[key].step(r['packet_t'],o,reports[key[1]]['enu'])
             fit = d.get('constant_offset')
             if fit and fit['status']!='conditional':

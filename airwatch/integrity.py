@@ -71,7 +71,7 @@ class Feed:
                 result[key] = dict(t=ts[i],enu=self.points[key][i],**self.extra[key][i])
         return result
 
-    def health(self,t,cohort=None):
+    def health(self,t,cohort=None,gap=GAP):
         status = {}
         for key in cohort or self.stamps:
             ts = self.stamps.get(key,())
@@ -80,7 +80,7 @@ class Feed:
                 if cohort:
                     status[key] = 'not_seen'
                 continue
-            status[key] = ('silent' if t-ts[i]>=GAP else
+            status[key] = ('silent' if t-ts[i]>=gap else
                            'position_unavailable' if self.points[key][i] is None else 'recent')
         return status
 
@@ -163,7 +163,10 @@ class Link:
 
 class Integrity:
     """Input at exposure time, with earlier or exact packets in a short alignment window."""
-    def __init__(self):
+    def __init__(self,report_hz=5):
+        if report_hz not in (1,2,5,10):
+            raise ValueError('unsupported report rate')
+        self.gap = max(GAP,1.5/report_hz)
         self.links = {}
         self.last = -math.inf
         self.group = ()
@@ -193,7 +196,7 @@ class Integrity:
         for o in observations:
             track = o['track']
             link = self.links.setdefault(track,Link(t))
-            if t-link.seen>.26 or t-link.packet>GAP:
+            if t-link.seen>.26 or t-link.packet>self.gap:
                 link.angular = link.radial = 0
                 if not link.locked:
                     link.votes = 0
@@ -224,7 +227,7 @@ class Integrity:
                     continue
             elif link.key not in reports or reports[link.key]['t']<=link.packet:
                 row.update(report_id=link.key,support='history_only',age_s=t-link.packet,
-                           status='report_gap' if t-link.packet>=GAP else 'awaiting_packet')
+                           status='report_gap' if t-link.packet>=self.gap else 'awaiting_packet')
                 continue
             k = link.key
             p = reports[k]
@@ -254,7 +257,7 @@ class Integrity:
         locked = [r for r in checks if r['report_id']]
         group = tuple(sorted((r['track'],r['report_id']) for r in locked))
         scene = dict(status='no_lock',tracks=len(group))
-        if group!=self.group or t-self.newest>GAP:
+        if group!=self.group or t-self.newest>self.gap:
             self.group = group
             self.confirmed = self.swaps = 0
             self.newest = -math.inf
@@ -283,15 +286,18 @@ class Integrity:
         return checks,scene
 
 
-def stream(frames,feed,cohort=None,trusted_until=None,report_sigma_m=3.,report_correlation=.9,clock_bound_s=.25):
+def stream(frames,feed,cohort=None,trusted_until=None,report_sigma_m=3.,report_correlation=.9,
+           clock_bound_s=.25,report_hz=5):
     """One independent comparison per camera epoch."""
     from .evidence import Cohort
     from .attribution import Attribution
     from .displacement import LinkedOffsets
+    if cohort and report_hz!=5:
+        raise ValueError('fixed cohort analysis requires synchronized 5 Hz packets')
     for _,group in groupby(frames,key=lambda f:f.get('epoch')):
-        history = Integrity()
+        history = Integrity(report_hz)
         attribution = Attribution(trusted_until)
-        offsets = LinkedOffsets(report_sigma_m,report_correlation,clock_bound_s)
+        offsets = LinkedOffsets(report_sigma_m,report_correlation,clock_bound_s,report_hz)
         evidence = Cohort(cohort) if cohort else None
         for frame,enriched in motion(group):
             t = frame['t']
@@ -301,7 +307,7 @@ def stream(frames,feed,cohort=None,trusted_until=None,report_sigma_m=3.,report_c
             attribution.update(t,checks,scene)
             matched = {r['report_id'] for r in checks}
             result = dict(frame,integrity=checks,scene_check=scene,unmatched=sorted(set(reports)-matched),
-                          report_health=feed.health(t,cohort))
+                          report_health=feed.health(t,cohort,history.gap))
             if evidence:
                 result['cohort_check'] = evidence.step(t,enriched,reports,checks)
             yield result
@@ -341,6 +347,8 @@ def main():
     parser.add_argument('--report-sigma-m',type=float,default=3.,help='assumed per-axis report std dev in metres')
     parser.add_argument('--report-correlation',type=float,default=.9,help='assumed 200 ms noise correlation')
     parser.add_argument('--clock-bound-s',type=float,default=.25,help='maximum timing uncertainty in seconds')
+    parser.add_argument('--report-hz',type=int,choices=(1,2,5,10),default=5,
+                        help='expected position rate per aircraft, independent of camera FPS')
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--reports',type=Path)
     source.add_argument('--report-port',type=int)
@@ -358,7 +366,7 @@ def main():
         if args.report_port:
             frames = listen(frames,feed,args.report_port)
         for row in stream(frames,feed,args.cohort,args.trusted_until,args.report_sigma_m,
-                          args.report_correlation,args.clock_bound_s):
+                          args.report_correlation,args.clock_bound_s,args.report_hz):
             print(json.dumps(row,allow_nan=False,separators=(',',':')),flush=True)
 
 
