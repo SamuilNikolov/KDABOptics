@@ -58,3 +58,17 @@ The [Occlusion884 control archive](metrics/occlusion_884/summary.csv) contains 1
 | Combined | 796 | 9 | 4 | 0 |
 
 Optical contrast alone responded to 18.8% of the fast 6 m controls. Guarded removed those responses. Switching noise still produced three Strict responses. Even a strong gap fit cannot establish the cause of a discrepancy. The [receiver](SOURCE_HEALTH.md) exposes all four as diagnostic fields without extending the continuous alert across gaps.
+
+## Image replay with missing bearings
+
+The [Occlusion885 image archive](metrics/occlusion_885/summary.csv) reconciles 41,472 comparisons. Each row below uses 288 opportunities. A 0.4 s interval centered on the displacement is the main interruption condition.
+
+| Change | Guarded fit available | Guarded signed | Guarded within 5 m by 1 s | Strict signed | Strict within 5 m by 1 s |
+|---|---:|---:|---:|---:|---:|
+| Lateral 25 m | 195 | 191 | 130 | 185 | 130 |
+| Lateral 10 m | 234 | 29 | 14 | 2 | 0 |
+| Vertical 10 m | 245 | 29 | 8 | 0 | 0 |
+
+At 25 m, 93 trials lacked any eligible fit. Of 193 Guarded responses, two lacked a quiet and verified control. The remaining 191 correctly bracketed the first altered report. Their median transverse error was 3.83 m at a median 0.65 s delay. Strict gave the same 130 prompt accurate responses in this condition and fewer false responses on the separate long controls. It sacrificed sensitivity to small shifts. The gap measurement and Joint5 operate with different support requirements. Their counts cannot be summed to estimate overall recovery.
+
+The timing of the obstruction changes the result. For the same 25 m shift, hiding just 0.2 s from onset gave 192 signed Guarded responses, 179 within 5 m by one second. Hiding 0.4 s starting at onset gave 191 and 139. Hiding two seconds gave no fit. Across all masks, Guarded gave no raw response to unchanged positions, delay alone, a 150 m radial displacement or gradual growth of 2 m/s. Growth and depth need other measurements. Zero responses on these short replays cannot establish a field false alarm rate.
