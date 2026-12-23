@@ -33,3 +33,14 @@ Compare first decisions against the unguarded version of each block branch as we
 python -m unittest airwatch.test_scale_trials
 python -m airwatch.scale_trials "$r/Scale898" --until $until
 ```
+
+## Reporting
+
+```powershell
+python -m airwatch.transition_report controls "$r/Scale897" --publish "$r/Scale897Tables"
+python -m airwatch.transition_report shifts "$r/Scale898" --publish "$r/Scale898Tables"
+python -m unittest airwatch.test_transition_report
+python -m airwatch.check_transition
+```
+
+The paired columns with `base` in their names compare to Angle60 alone. Those with `same` compare to the corresponding unguarded policy with the same additional block. Counts of starts can rise if a guard breaks one episode into several. The nesting check therefore uses the number of active packets. Support includes the full schedule for hourly rates, with measured packets as the denominator for active fractions. The station comparisons include silent cases. Quantiles use only signed responses with a quiet matched control and prehistory.
