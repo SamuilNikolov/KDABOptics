@@ -283,7 +283,7 @@ class Integrity:
         return checks,scene
 
 
-def stream(frames,feed,cohort=None,trusted_until=None,report_sigma_m=3.):
+def stream(frames,feed,cohort=None,trusted_until=None,report_sigma_m=3.,report_correlation=.9):
     """One independent comparison per camera epoch."""
     from .evidence import Cohort
     from .attribution import Attribution
@@ -291,7 +291,7 @@ def stream(frames,feed,cohort=None,trusted_until=None,report_sigma_m=3.):
     for _,group in groupby(frames,key=lambda f:f.get('epoch')):
         history = Integrity()
         attribution = Attribution(trusted_until)
-        offsets = LinkedOffsets(report_sigma_m)
+        offsets = LinkedOffsets(report_sigma_m,report_correlation)
         evidence = Cohort(cohort) if cohort else None
         for frame,enriched in motion(group):
             t = frame['t']
@@ -339,6 +339,7 @@ def main():
     parser.add_argument('--cohort',nargs='+',help='fixed complete list of synchronized report IDs')
     parser.add_argument('--trusted-until',type=float,help='end of an independently trusted start interval')
     parser.add_argument('--report-sigma-m',type=float,default=3.,help='assumed per-axis report std dev in metres')
+    parser.add_argument('--report-correlation',type=float,default=.9,help='assumed 200 ms noise correlation')
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument('--reports',type=Path)
     source.add_argument('--report-port',type=int)
@@ -355,7 +356,7 @@ def main():
         frames = (json.loads(line) for line in f if line.strip())
         if args.report_port:
             frames = listen(frames,feed,args.report_port)
-        for row in stream(frames,feed,args.cohort,args.trusted_until,args.report_sigma_m):
+        for row in stream(frames,feed,args.cohort,args.trusted_until,args.report_sigma_m,args.report_correlation):
             print(json.dumps(row,allow_nan=False,separators=(',',':')),flush=True)
 
 

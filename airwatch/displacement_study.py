@@ -16,7 +16,7 @@ from .reserve_protocol import digest,write_once
 from .score import table
 
 ONSET,END = 30,70
-METHODS = ('angular','normalized','accumulated')
+METHODS = ('angular','normalized','accumulated','correlation_adjusted')
 CASES = [('nominal',0),('lag',0),('radial',150),('ramp',2),('ramp',5)]
 CASES += [(axis,m) for axis in ('east','north','height','right') for m in (5,10,25,100)]
 PROFILES = ('exact','independent3','independent6','correlated3')
@@ -57,7 +57,7 @@ def evaluate(data,profile,seed,axis,m,base,track):
     eye = np.array(data['eye'])
     origin = samples[ONSET]['t']
     noise,sigma = perturbations(seed,len(samples),profile)
-    monitor = Offset(sigma)
+    monitor = Offset(sigma,correlation=.9 if profile=='correlated3' else 0.)
     row = dict(group=data['group'],phase=data['phase'],actor=data['actor'],profile=profile,
                seed=seed,axis=axis,magnitude=abs(m),sign=int(np.sign(m)),acquired=int(track is not None),
                visible=0,correct_link=0,wrong_link=0)

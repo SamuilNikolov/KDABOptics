@@ -25,7 +25,7 @@ def project(observation,point):
     return basis,basis@delta,float(np.linalg.norm(delta))
 
 
-def solve(samples):
+def solve(samples,report_sigma=0.,correlation=0.):
     """Fit a constant ENU report bias. Independent position noise, shared boresight sensitivity."""
     if len(samples)<12 or samples[-1][0]-samples[0][0]<3.:
         return None
@@ -34,18 +34,29 @@ def solve(samples):
     y = np.asarray(residuals).ravel()
     design = b.reshape(-1,3)
     w = np.repeat(1./np.asarray(variance),2)
-    gram = (design.T*w)@design
+    if correlation and report_sigma:
+        # Correlated ENU errors projected onto a changing tangent plane.
+        epochs = np.repeat(times,2)
+        lag = np.abs(epochs[:,None]-epochs[None,:])/.2
+        noise = report_sigma**2*(correlation**lag)*(design@design.T)
+        noise.flat[::len(noise)+1] = 1./w
+        L = np.linalg.cholesky(noise)
+        transformed = np.linalg.solve(L,np.column_stack((design,y)))
+        weighted,observed = transformed[:,:3],transformed[:,3]
+    else:
+        weighted,observed = design*np.sqrt(w[:,None]),y*np.sqrt(w)
+    gram = weighted.T@weighted
     values = np.linalg.eigvalsh(gram)
     if values[0]<=1.e-10*values[-1]:
         return dict(status='unobservable')
     cov = np.linalg.inv(gram)
-    mapping = (cov@design.T)*w
-    x = mapping@y
-    e = y-design@x
+    mapping = cov@weighted.T
+    x = mapping@observed
+    e = observed-weighted@x
     # Treat constant alignment error as shared across all observations in the window.
     bias = np.vstack([np.eye(2)*v for v in systematic])
-    sensitivity = mapping@bias
-    scale = max(1.,float((w*e)@e)/(len(y)-3))
+    sensitivity = mapping@(np.linalg.solve(L,bias) if correlation and report_sigma else bias*np.sqrt(w[:,None]))
+    scale = max(1.,float(e@e)/(len(y)-3))
     total = cov*scale+sensitivity@sensitivity.T
     sigma = float(np.sqrt(np.linalg.eigvalsh(total)[-1]))
     status = 'weak_geometry' if sigma>50. else 'inconsistent' if scale>4. else 'conditional'
@@ -56,17 +67,20 @@ def solve(samples):
 
 class Offset:
     """Single historical link. A scale estimate never enters the bearing calculation."""
-    def __init__(self,report_sigma_m=3.,optical_sigma_deg=.02,alignment_sigma_deg=.015):
+    def __init__(self,report_sigma_m=3.,optical_sigma_deg=.02,alignment_sigma_deg=.015,correlation=.9):
         if not all(math.isfinite(v) and v>=0 for v in (report_sigma_m,optical_sigma_deg,alignment_sigma_deg)):
             raise ValueError('uncertainties must be finite and nonnegative')
         if not report_sigma_m and not optical_sigma_deg:
             raise ValueError('provide a nonzero random uncertainty')
+        if not 0<=correlation<1:
+            raise ValueError('invalid 200 ms report error correlation')
+        self.rho = correlation
         self.sigma = report_sigma_m
         self.random = math.radians(optical_sigma_deg)
         self.fixed = math.radians(alignment_sigma_deg)
         self.samples = deque(maxlen=256)
         self.last = -math.inf
-        self.single = self.accumulated = self.angular = 0
+        self.single = self.accumulated = self.angular = self.adjusted = 0
 
     def step(self,t,o,p,*,fit=True):
         if not math.isfinite(t) or t<=self.last:
@@ -74,7 +88,7 @@ class Offset:
         projected = project(o,p)
         if t-self.last>.45 or projected is None:
             self.samples.clear()
-            self.single = self.accumulated = self.angular = 0
+            self.single = self.accumulated = self.angular = self.adjusted = 0
         self.last = t
         if projected is None:
             return dict(status='outside_geometry')
@@ -90,7 +104,7 @@ class Offset:
         self.single = self.single+1 if z>3.5 else 0
         out = dict(status='measured',right_m=float(y[0]),up_m=float(y[1]),transverse_m=math.hypot(*y),
                    angle_deg=angle,score=z,angular=self.angular>=3,normalized=self.single>=3,
-                   accumulated=False)
+                   accumulated=False,correlation_adjusted=False)
         recent = [s for s in self.samples if t-s[0]<=2.+1.e-7]
         if len(recent)>=6 and t-recent[0][0]>=.9:
             # A short vector sum retains direction. Do not count alignment bias as
@@ -99,12 +113,19 @@ class Offset:
             spread = math.sqrt(sum(s[3] for s in recent)+sum(s[4] for s in recent)**2)/len(recent)
             score = math.hypot(*mean)/spread
             self.accumulated = self.accumulated+1 if score>4. else 0
+            # Bound the variance from time-correlated ENU noise for any direction.
+            stamps = np.array([s[0] for s in recent])
+            rho = self.rho**(np.abs(stamps[:,None]-stamps[None,:])/.2)
+            excess = float(rho.sum()-len(recent))*self.sigma**2/len(recent)**2
+            adjusted = math.hypot(*mean)/math.sqrt(spread**2+max(0.,excess))
+            self.adjusted = self.adjusted+1 if adjusted>4. else 0
             out.update(mean_right_m=float(mean[0]),mean_up_m=float(mean[1]),score_sum=score,
-                       accumulated=self.accumulated>=2)
+                       adjusted_score=adjusted,assumed_correlation=self.rho,
+                       accumulated=self.accumulated>=2,correlation_adjusted=self.adjusted>=2)
         else:
-            self.accumulated = 0
+            self.accumulated = self.adjusted = 0
         if fit:
-            out['constant_offset'] = solve(self.samples)
+            out['constant_offset'] = solve(self.samples,self.sigma,self.rho)
         if o.get('metric') is not None:
             out['span_enu_m'] = np.subtract(p,o['metric']['enu_m']).tolist()
         return out
@@ -112,8 +133,9 @@ class Offset:
 
 class LinkedOffsets:
     """Attach diagnostics to historical links without changing association or optical estimates."""
-    def __init__(self,sigma):
+    def __init__(self,sigma,correlation=.9):
         self.sigma = sigma
+        self.correlation = correlation
         self.monitors = {}
 
     def update(self,t,obs,checks,reports):
@@ -126,5 +148,5 @@ class LinkedOffsets:
                 self.monitors.pop(key,None)
                 continue
             if key not in self.monitors:
-                self.monitors[key] = Offset(self.sigma)
+                self.monitors[key] = Offset(self.sigma,correlation=self.correlation)
             r['displacement'] = self.monitors[key].step(r['packet_t'],o,reports[key[1]]['enu'])
