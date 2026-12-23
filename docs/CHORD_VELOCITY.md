@@ -42,3 +42,20 @@ python -m unittest airwatch.test_unified_stream
 This accepts the same local arrivals as [track_stream](TRACK_STREAM.md), including stdin. Each report gains a `changes` object from the [change comparison](JOINT_CHANGE.md). Each released velocity fit may include `chords`, with actual endpoint times, interval count, weakest contributing support and a map of residuals. An empty list means there was insufficient contiguous support. Missing scales have no measurement. A position change and a velocity discrepancy can share an erroneous range or association. They are correlated evidence. No combined probability or automatic identification is implied.
 
 In a local CLI check, all previous position, height and velocity fields matched the original consumer for every packet on two 16 s development streams. The S04 example had 474 released frames, 80 reports, one Joint5 start and no velocity packets with measured speed. The DA42 heavy departure from Cadence836 with the speed10 and radial150 perturbations had 480 frames, 80 reports and 73 velocity estimates. It yielded 68, 63 and 53 contiguous comparisons at one, two and four seconds respectively, including 66, 61 and 51 with span. Median processing over three in-memory passes was 551 ms and 645 ms respectively on the development laptop while another replay ran. This excludes parsing, serialization, rendering, inference and waiting for future images. No camera-to-display timing is implied.
+
+## Fixed-time development comparison
+
+Chord880 uses the 24 archived 720p optical histories and 12 clock and noise draws from [Direction855](VELOCITY_SCALE.md). There is one opportunity per combination, fixed at packet index 73 (about 14.64 s), even if the camera has lost the aircraft. The full trailing one, two or four seconds follow the 7 s intervention. No best time or peak is selected. These repeated draws reuse camera data. They cannot establish accuracy on real aircraft.
+
+Test unchanged noisy positions, ±150 m along the instantaneous sightline, a 25 m east shift, a 10 m upward shift and a 200 ms position lag. For the two radial arms the original and reversed signs are relative to the velocity intervention sign, which alternates by draw. Each position is crossed with unchanged velocity, 2 or 5 m/s lateral or vertical changes, 10 m/s along travel or the sightline, and a five-degree course change. The two channels vary independently. Even an instantaneous radial change can have a small nonzero time-averaged projection in a turn.
+
+Rate_ray and Rate_span use the same centered optical fits and corresponding scales to compute the instantaneous [velocity residual](VELOCITY_SCALE.md) at each report. Lift each two-component residual back to east, north and up using its local tangent axes. Average using actual packet times and project onto the common endpoint plane. This comparator needs the scale at **every** packet. It discards each instantaneous radial component and so need not equal the displacement approach on curved tracks.
+
+Only after both methods run, project the trapezoidal mean of the known injected velocity change onto the true endpoint plane. Score right and up errors together as a vector norm. Check reference attribution for every contributing optical fit, including the interior of each chord. Keep unverified, wrong and unsupported comparisons in the study. Compare the fixed 2 m/s threshold to a matched unchanged-velocity control at the same position. This fixed-time screen cannot measure first-alert delay or continuous false alarm exposure.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m airwatch.chord_campaign "$r/Cadence836" "$r/Chord880" --until $until
+python -m unittest airwatch.test_chord_trial
+```
