@@ -63,3 +63,20 @@ The paired columns with `base` in their names compare to Angle60 alone. Those wi
 Every guarded or fixed-floor alternative cleared the episode target on the original eight settings in this study, including delay, interruptions and the same error doubling. Across all 18 variants the maximum active fraction was 0.0184%, below 0.1%. But **every policy exceeded the episode target in both independent 6 m settings**. The smallest worst rate was 28/37.2 = 0.753 per hour, for the fixed 15 m floor without a block addition. In the constant 6 m replacement case, Guard 12 m with Strict5 attributed 30 starts to jumps and 10 to blocks. None came from the sustained level. Under Cautious14 the split was 30 and 34.
 
 These replacement controls reset the error source every 30 s. They are deliberately demanding laboratory conditions. They cannot be interpreted as a field frequency for receiver resets. A sudden change in measured position error can produce a genuine bearing discrepancy even if the true flight trajectory is smooth. The cause remains unresolved. A short-branch-only guard is insufficient when the block branch can independently cross the episode budget.
+
+## First-response results
+
+[Scale898](metrics/scale_898/summary.csv) reconciles 9,033,120 method comparisons. Each column below includes 24,480 paired opportunities across lateral and vertical shifts, two timing arms, nine measurement profiles and 680 stations. The numerator requires a quiet control and prehistory, correct sign, response by 2 s and transverse vector error at most 5 m. There is no added block in these rows.
+
+| Short jump rule | 10 m | 15 m | 25 m | 50 m | 100 m |
+|---|---:|---:|---:|---:|---:|
+| Original | 745 | 3,498 | 7,405 | 10,332 | 10,356 |
+| Fixed 12 m | 285 | 3,372 | 7,405 | 10,332 | 10,356 |
+| Fixed 15 m | 0 | 2,035 | 7,405 | 10,332 | 10,356 |
+| Guard 8 m | 495 | 3,263 | 7,401 | 10,332 | 10,356 |
+| Guard 10 m | 275 | 3,039 | 7,392 | 10,332 | 10,356 |
+| Guard 12 m | 95 | 2,491 | 7,358 | 10,332 | 10,356 |
+
+The 15 m fixed floor preserved every qualifying 25 m lateral and vertical result while losing 1,463 at 15 m and all 745 at 10 m. Raw indications at 25 m declined from 15,735 to 15,645. All 24,480 of the 100 m cases triggered an indication with every jump-only policy, yet only 42.3% met the prompt accuracy criterion. Detecting a large displacement is easier than estimating the vector accurately.
+
+The policies still exceeded the control episode budget. The [release comparison](RELEASE_GATE.md) tests a current-state requirement on both short branches, using a linked refit and retaining the sustained level. All results here are analytical development trials, with repeated observations of common stations.
