@@ -106,3 +106,35 @@ The image summary separates `ready` (at least one post-onset position window) fr
 python -m airwatch.block_camera_report "$r/Cadence836" "$r/Block891" --publish "$r/Block891Tables"
 python -m airwatch.check_block_camera
 ```
+
+## Why a decision missed the target
+
+The failure analysis assigns one outcome to each first response, in this order.
+
+1. **Control unavailable or active.** The matched unshifted run must supply a position window and remain quiet.
+2. **Missing position window.** No position measurement after onset.
+3. **No response.** Separate cases with no eligible contrast window (`no_peak_window`) from silence despite at least one window (`silent`). The window refers to the common support for both methods. Angle60 does not require a contrast window.
+4. **Wrong or unknown attribution.** The independent simulation audit must verify the contributing track.
+5. **Direction, time, error.** An opposite direction fails first. Then a delay above 2 seconds fails, even if the error also exceeds 5 m. A prompt estimate with excess error is `imprecise`. The remainder are `accurate`.
+
+Use the per-clip table to assess how strongly the result depends on reusing a scene. The last two columns of the summary give the smallest and largest retained accurate counts when removing one of 24 clips and all 12 of its draws. Divide these by **276**. This is sensitivity to leaving out a single recording. It does not supply a confidence interval for other airports or weather.
+
+```powershell
+python -m unittest airwatch.test_block_failures
+python -m airwatch.block_failures "$r/Block891" --publish "$r/FailureTables"
+```
+
+## Paired departure film
+
+```powershell
+python -m airwatch.block_film "$r" "$r/Paired894"
+```
+
+The 24-second local film shows a B737-900 departing in synthetic squall conditions. It starts two seconds into the source recording. The 1080p presentation preserves a 1280×720 sensor image. Its inset uses the current image and projects the latest available 5 Hz packets. Small differences can arise from the age of each packet. The analyzer uses the original times, including jitter. The clock measures simulation exposures without additional transport or processing latency.
+
+The two feeds use the same 25 m rightward injection at 7 s with different fast 3 m report noise and sampling times. They were selected after reviewing the results to illustrate a hit and a miss. The chart shows the confirmed score on release. A threshold crossing alone does not qualify without a local maximum and compatible direction. The unmodified Angle60 comparison stayed silent on both runs.
+
+* Seed 0 peaked at 4.565 against the 4.5 threshold. The extra contrast triggered 1.283 s after onset and estimated +26.71 m right and +0.63 m up. Vector error was 1.82 m against the projection at release.
+* Seed 4 peaked at 4.098. Neither method responded before the end of the pass.
+
+The closing chart reads the verified image study. The encoder checks the two archived first decisions against recomputation, matches source frames by scene time, and decodes all 720 output frames. The output folder also contains a contact sheet, chart, packet timeline and hashes. The simulation captures remain local.
