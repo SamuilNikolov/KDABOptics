@@ -36,3 +36,22 @@ python -m airwatch.joint_controls "$r" "$r/Joint875" --until $until
 python -m airwatch.joint_control_report "$r" "$r/Joint875" --publish "$r/Joint875Tables"
 python -m airwatch.check_joint_controls
 ```
+
+## Sensitivity and quantification protocol
+
+Joint876 uses the same 5,120 analytical station and error combinations as [Sustained874](PERSISTENT_DIRECTION.md). A signed response always requires a quiet control, no early response, an observable rolling transverse target and a positive dot product with it. No later response repairs the first. Keep every original Peak time, direction check and follow-up estimate unchanged.
+
+The initial indication and the measurement of the displacement are distinct. A step can trigger before a two-second mean has settled. At each first response with an eligible change fit, evaluate three estimates against the **first altered packet**.
+
+* Compare the optical step estimate and the current two-second optical mean with the same injected two-component transverse target at onset. The two ratios within 5 m share the same denominator.
+* Compare the three-component report jump with the full injected displacement. A simultaneous clock change is an uncorrected nuisance for this measurement. This is a report estimate conditional on a locally smooth path. It cannot establish the aircraft's position along the camera ray.
+* Measure onset error relative to the first changed report. Include fits with an incorrect onset. Decision delay instead uses actual exposure time from intervention, including the two post-onset reports needed by an exactly aligned fit.
+
+The attached estimate count is a subset of signed first responses. The raw count also includes unsupported directions and nonquiet controls. A Floor response may have no fitting change. Compare first and 2.2 s follow-up mean errors separately with their contemporaneous targets. Report absent support as missing.
+
+```powershell
+python -m unittest airwatch.test_joint_sensitivity
+python -m airwatch.joint_sensitivity "$r" "$r/Joint876" --until $until
+python -m airwatch.joint_sensitivity_report "$r" "$r/Joint876" --publish "$r/Joint876Tables"
+python -m airwatch.check_joint_sensitivity
+```
