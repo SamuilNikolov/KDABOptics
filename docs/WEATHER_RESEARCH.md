@@ -235,6 +235,21 @@ Run `python -m airwatch.velocity_audit NativePair811 Velocity811`. The estimator
 
 These percentiles cover [each variant's accepted estimates](metrics/velocity_811/coverage.csv). Just 356 exposures were accepted by all 16 settings, including 263 from DA62 landings. On that [matched subset](metrics/velocity_811/accuracy.csv), Full HD guarded at 1.5 seconds gave median absolute speed errors of 15.39 m/s from wingspan and 0.64 m/s with the centerline. [Processing both windows](metrics/velocity_811/timing.csv) added 0.36–0.73 ms at p95 per geometry source across all observed tracks in a frame. This remains an offline diagnostic. The live configuration is unchanged.
 
+### Sensitivity to camera and runway alignment
+
+**A small lateral error can dominate the estimated position.** The following controlled changes reuse the same Full HD guarded observations and 1.5 s fits. All 19 cases share 9,437 position estimates from 10,800 projected exposures and 8,648 accepted rates from 10,780 opportunities. Each interval below spans the results from the two signs of a single change. These are absolute p95 errors.
+
+| Change to the assumed geometry | Horizontal | Vertical | Ground speed |
+|---|---:|---:|---:|
+| Nominal 07R alignment | 3.10 m | 0.27 m | 2.34 m/s |
+| Line displaced ±2 m | 13.92–15.07 m | 0.29–0.43 m | 2.38–2.45 m/s |
+| Line displaced ±5 m | 34.81–35.04 m | 0.52–0.70 m | 2.64–2.80 m/s |
+| Line displaced ±10 m | 69.33–69.90 m | 0.95–1.14 m | 3.43–3.50 m/s |
+| Yaw ±0.05° | 9.20–10.27 m | 0.24–0.35 m | 2.39–2.47 m/s |
+| Pitch ±0.05° | 3.10 m | 1.38–1.39 m | 2.34 m/s |
+
+Run `python -m airwatch.line_sensitivity NativePair811 Line811`. The [position table](metrics/line_811/position.csv) and [rate table](metrics/line_811/velocity.csv) also cover ±0.02° and ±0.10° rotations, split by aircraft and maneuver. Positive line displacement is to the left along runway 07R. Positive yaw rotates clockwise about local up. Positive pitch raises the optical axis about camera right. This reinterprets saved rays under alternate geometry. It leaves the simulated flight and recorded pixels unchanged. A real offset flight could also change the projected shape or leave the aperture.
+
 ## Full HD on-demand processing across 20 paint clips
 
 The [matched comparison](metrics/demand_hd_summary_811.csv) covers the two Diamonds, two flight phases and five rendered finishes including a stock repeat. The long-history backup ran only on selected observations. On 10,800 primary exposures it returned 9,437 correct, 184 missed, 1,179 withheld and zero wrong calls. Of 8,310 secondary projections it returned 2,944 correct, 5,027 missed, 339 withheld and zero wrong calls. An independent fleet audit counted no unmatched, duplicate or edge type calls.

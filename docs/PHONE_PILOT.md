@@ -34,6 +34,7 @@ In the [fixed-view projection study](WEATHER_RESEARCH.md#fixed-micaplex-camera-l
 
 ## 2 · Calibrate the installed camera
 
+- [ ] Record a static reference before and after each pass. Measure residual landmark motion with stabilization off and on, including the corners. Keep both clips and calibrate the crop for each setting. The [vibration replay](WEATHER_RESEARCH.md#camera-vibration-and-stabilization) showed that a few pixels of camera movement can disrupt the detector even if the aircraft remains in frame.
 - [ ] Save original full frames and a camera log. Include phone and physical lens IDs, mode, native dimensions, actual output crop, frame presentation times, exposure times with clock source, exposure duration, focus, gain, zoom, rolling shutter information where available and all changes during the session.
 - [ ] Measure the optical center and its displacement from the surveyed reference, including height datum. Record phone position and uncertainty, gravity and compass as initial estimates. Check true versus magnetic north and phone body versus optical axis.
 - [ ] Calibrate focal lengths, principal point and distortion using target images across the frame in the recording mode. Rectify to a fixed pinhole image with square pixels and known crop before replay. The current pinhole reader uses a single focal length. A phone distortion vector cannot be copied into the simulator's fisheye parameters.
@@ -110,6 +111,12 @@ python -m airwatch.run --source rectified.mov --calibration field.json --exposur
 - [ ] Validate report clocks, altitude references and quality independently. The comparator expects WGS84 ellipsoid height in metres. Keep pressure altitude separate. Confirm clean association before measuring residuals. Record ambiguous and stale data explicitly.
 - [ ] Begin with angular residuals. Test known offsets in saved report copies only. Estimate false alarms on clean flights before interpreting injected differences. A discrepancy may reflect clock, calibration, association or feed errors. It cannot establish intent.
 - [ ] For independent depth, add a second surveyed and synchronized viewpoint with enough parallax, or an independently instrumented cooperative aircraft. Evaluate altitude, range and speed against separate reference measurements. Test a runway constraint only on verified centerline segments and report those results separately.
+
+### Check assumptions before using runway alignment
+
+In the [simulated 07R alignment test](WEATHER_RESEARCH.md#sensitivity-to-camera-and-runway-alignment), shifting the assumed line sideways by just 2 m raised horizontal p95 error from 3.1 m to 13.9–15.1 m. A pointing error of ±0.05° in yaw gave 9.2–10.3 m. A ±0.05° pitch error raised vertical p95 from 0.27 m to about 1.38 m. These figures apply to the simulated MicaPlex geometry. Use the measured uncertainties from the installed phone when budgeting field error.
+
+During scouting, preserve bearing-only results for every pass. Keep [single-camera size estimates](WEATHER_RESEARCH.md#position-and-orientation-from-a-single-detail-camera) and [runway-constrained speeds](WEATHER_RESEARCH.md#speed-and-vertical-rate-on-saved-tracks) in separate columns. Mark segments with independently verified alignment before scoring. A position calculated by assuming an aircraft lies on a runway cannot establish that it stayed on that runway.
 
 ## Readiness decisions
 
