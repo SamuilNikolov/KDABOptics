@@ -51,3 +51,17 @@ python -m airwatch.gate_selection
 ```
 
 The last two commands read the committed tables under `docs/metrics/gate_901` and `docs/metrics/gate_902`. The verifier checks table hashes, inventories, every scheduled denominator, source partitions, paired gains and losses, and subgroup aggregation. Ranking uses exact fractions of counts before converting to decimals for display. A limit ratio of exactly one qualifies.
+
+## Optional packet replay
+
+```sh
+python -m unittest airwatch.test_gate_stream
+python -m airwatch.receiver --gate strict5_timed15x12 --id S04 --events docs/examples/synthetic_tracks/squall.jsonl
+python -m airwatch.receiver --gate strict5_timed15x12 --id A --events docs/examples/synthetic_tracks/heavy.jsonl
+```
+
+This example is a specific development alternative. The flag enables the ordinary contrast comparison as well. It leaves previous receiver outputs in place. The new `reports[].gate` record contains the policy, measurement status and indication flag. On a short candidate it records whether the linked history was long enough, and when measurable, the step size after the clock allowance, the current magnitude and the floor decision. A surviving response gives its source and a signed optical vector in meters. A rejected step can still have a sustained `rolling_mean`. A link gap discards the history. Inspect the parent report's support before using any estimate. A surviving historical link can be ambiguous.
+
+The online screening window holds at most 31 packets, excluding the confirming packet from the covariance fit. The linked estimate uses the last 18 including confirmation. Tests compared four selected alternatives with the array implementation across 1,500 packets per alternative and exercised silence, jumps, levels and blocks. Neither the new estimate nor its gate changes the existing [first-indication ranges](CONDITIONAL_COVERAGE.md). Those remain tied to Robust 4.5.
+
+In the synthetic squall replay the example's first release estimated (+24.89, +10.37) m, with minimum timing-adjusted step 25.54 m. The heavy-rain radial case stayed silent. The combined CLI with `--bounds` retained all previous outputs across 80 reports each. Median local processing times for five alternating repetitions after one warm-up were 222 to 241 ms for the complete squall replay, and 270 to 293 ms for heavy rain, from base to this gate. These timings use preloaded camera observations in memory and include association. They exclude rendering, detection, file reads, process startup and JSON output. Other studies were running during the measurement.

@@ -7,6 +7,7 @@ import sys
 
 from .arrival import lines
 from .first_bounds import First
+from .gate_stream import CHOICES,Stream
 from .gap_evidence import Packet
 from .integrity import MAX_AGE
 from .occluded_change import AFTER,BEFORE,Occlusion
@@ -33,10 +34,11 @@ class Packets(Updates):
 
 class Session(Unified):
     """Attach an optional diagnostic without modifying the continuous-track policies."""
-    def __init__(self,target,epoch,contrast=False,refit=False,bounds=False):
+    def __init__(self,target,epoch,contrast=False,refit=False,bounds=False,gate=None):
         super().__init__(target,epoch)
         self.gaps = Occlusion()
-        self.companion = Companion() if contrast or refit or bounds else None
+        self.companion = Companion() if contrast or refit or bounds or gate else None
+        self.gate = Stream(gate) if gate is not None else None
         self.refit = History() if refit or bounds else None
         self.bounds = First() if bounds else None
 
@@ -48,6 +50,8 @@ class Session(Unified):
             measurement = Packet(stamp,frame['t'],point,index,obs,row['link_sequence'])
             row['contrast'] = self.companion.push(measurement,self.changes,
                                                    row['regions']['peak'],row['changes'])
+            if self.gate is not None:
+                row['gate'] = self.gate.push(measurement,row['regions']['peak'],row['contrast'])
             if self.refit is not None:
                 active = 'robust45' in row['contrast'].get('methods',{})
                 fit = self.refit.push(measurement,active)
@@ -72,8 +76,11 @@ class Session(Unified):
 
 class Receiver(Watch):
     """Bound each camera session separately. Do not carry optical links over a timeout."""
-    def __init__(self,target,hold_s=.25,*,contrast=False,refit=False,bounds=False):
+    def __init__(self,target,hold_s=.25,*,contrast=False,refit=False,bounds=False,gate=None):
         super().__init__(target,hold_s)
+        if gate is not None and gate not in CHOICES:
+            raise ValueError('invalid release gate')
+        self.gate = gate
         self.contrast = contrast
         self.refit = refit
         self.bounds = bounds
@@ -112,7 +119,7 @@ class Receiver(Watch):
         if self.tracker is None:
             yield from self.remove_unmatched(frame['t'])
             self.session += 1
-            self.tracker = Session(self.feed.target,frame.get('epoch'),self.contrast,self.refit,self.bounds)
+            self.tracker = Session(self.feed.target,frame.get('epoch'),self.contrast,self.refit,self.bounds,self.gate)
         self.previous_frame = frame['t']
         row = dict(record(self.feed.target,frame),kind='exposure',session=self.session,unfinished=[])
         self.tracker.frame(frame,self.feed,self.index,row)
@@ -149,8 +156,9 @@ if __name__=='__main__':
     p.add_argument('--contrast',action='store_true',help='include development angle and block comparisons')
     p.add_argument('--refit',action='store_true',help='include contrast and experimental step estimates at Robust 4.5 indications')
     p.add_argument('--bounds',action='store_true',help='include refits and development ranges at the first indication per segment')
+    p.add_argument('--gate',choices=CHOICES,metavar='POLICY',help='add one experimental release policy from RELEASE_GATE.md')
     a = p.parse_args()
-    receiver = Receiver(a.id,a.hold_ms/1000.,contrast=a.contrast,refit=a.refit,bounds=a.bounds)
+    receiver = Receiver(a.id,a.hold_ms/1000.,contrast=a.contrast,refit=a.refit,bounds=a.bounds,gate=a.gate)
     with a.events.open(encoding='utf-8-sig') if a.events else sys.stdin as f:
         for row in receiver.run(lines(f)):
             print(json.dumps(row,allow_nan=False,separators=(',',':')),flush=True)
