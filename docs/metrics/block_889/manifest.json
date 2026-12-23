@@ -1,0 +1,113 @@
+{
+  "jobs": 1800,
+  "lf_tables": {
+    "summary.csv": "86c2a3cfaddf0addca640c06a5a99e067caf3d2ed214c95a6b0c071bf83f92e9"
+  },
+  "plan": {
+    "code": {
+      "Data/Circuits/A320neo.bin": "ffbcbf0c7e490cbc626a3fd200c8112bef13e6e7c4f062c970246a2ee14db017",
+      "Data/Circuits/B739.bin": "7ad02e9ced0cdc924137e8c2ff5e83cff5ff2312f4f014f114b4c4856366430b",
+      "Data/Circuits/C172P.bin": "88f6bce1d44c5dde8d3723b47e479236ea42b7ed7a49f22acaf9ff748c108c66",
+      "Data/Circuits/DA42.bin": "53d9750659d3fd5856213b802adb4c62c1da7ccdc94639ed10a2e7a8e4545f7a",
+      "Data/Circuits/DA62.bin": "ea58e72da0e380c2fc5818bd008fc60f86f61a3c3a42ed39aef64b240f29e929",
+      "Data/circuits.json": "e984d7e63311b5b491851874dfdb7e6f38a603fe408c59430dc1f1799096a612",
+      "airwatch/analytic_pass.py": "89b200d9455599a5af442249a587d1aab27c7e86fdb9c4ec777ac7a27d4535ef",
+      "airwatch/block_contrast.py": "fd2c9a590e19076785c737f843c82d46d0ec4fa1ed43e0b2b15a80c59dc94a09",
+      "airwatch/block_controls.py": "d830afce85d4546c429980e8e9deda4e8e053c6ac2d0cb4c5b9f84f88e13891d",
+      "airwatch/cadence_campaign.py": "a544cd22970df4c7fa3cc9ae1c9dcb57f660cbc8387ebe19f895f35497797279",
+      "airwatch/check_pass.py": "f63cabe183d7fb0302ec49f7965af487ea5ac244d36b4a48d8ebd8c0161d5039",
+      "airwatch/compare.py": "a57123fee29fbcbe20b04bcc6d6113c34e2c2e971d6d3fe168752ebf35ee8a8e",
+      "airwatch/control_exposure.py": "b240c767b44b2469e6e05dfb9f6d20db5c2c0987e0e10bd4e3fb1b833aae9be4",
+      "airwatch/displacement.py": "a75e27a6b7945ec1b09b0636d9264c6f4b6755caabd858ccd303b5fdb88815d6",
+      "airwatch/dose_grid.py": "08e2d3466492c052caad707afcad0871503bce5214906a6d90497d755834c43c",
+      "airwatch/dose_report.py": "19c0c42dd149c82a9e33713b3aa610671377b2fca7da79f03901ce12bc91540a",
+      "airwatch/gap_evidence.py": "57205d7eec3017f96458bedae4dc3f081655b877903772a6bcc361d12e6e407f",
+      "airwatch/geometry.py": "bfd4af817aafd28d12be0da1968fb9f2bbae42243a0c0bec9b4060108c0948a8",
+      "airwatch/integrity.py": "aeda4a12b969cc32c6be028cac04bcc1e47509f2dabd81af454fee819b3c647b",
+      "airwatch/integrity_inputs.py": "1adacf1f660a1c1de0a87e5f25d9f702845f516f19f0a60e24b8abd2de9a3df0",
+      "airwatch/joint_change.py": "bfcf2711ac10b8ec7c90747deea22b6ad4c41e068123f66f2d91060b5581c9bc",
+      "airwatch/joint_controls.py": "6922292dfbc575526ea3f8ad18daa8610a102be1cb4695e6e470abf3ad5aa9b0",
+      "airwatch/local_replay.py": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "airwatch/optical_velocity.py": "de01b32a2df7c74db383fb2b277a9d1851008f49d64c9358c8c54e996e545bfb",
+      "airwatch/pass_assessment.py": "756861673a8c87a3bee6ea707f8bf260bc810b29aef447cee47207221cdf9979",
+      "airwatch/pass_campaign.py": "7834a260b82a406a2d87cb3366c5e08c8ce1e11285daf0e648441ffac9648531",
+      "airwatch/pass_interventions.py": "79b6a8e9d045f3bd19a99a4a9ca82c79838b2ebf7e565a4c8f5a0a3dcd9326a4",
+      "airwatch/pass_measurements.py": "051588198ec99daef6eeb0c260bfdf5fa2ef7b109a5948a0df056fd5d3b50287",
+      "airwatch/pass_panels.py": "eb59a2aadba0d4d0e6c1ccea7b47fba24e337a09efeb1556e37bca84cc4cf68b",
+      "airwatch/pass_protocol.py": "9a6f66eb8f4f0444150c3f05ed15610e4f1d8461aa34c6384b860ff471b25db6",
+      "airwatch/pass_report.py": "fac8ae8910c60faf4e27edbf1992d38c6ec927b2591de46914471e2faf17ea81",
+      "airwatch/pass_schedule.py": "203bb9d548a343446fc2cc1b8cac6d163066cadf3def4df7b43c4126b1f13da5",
+      "airwatch/pass_selection.py": "0f14355978efe369d66bffcf78abcec5c05280d44a0db77dffc5a7023a112d8b",
+      "airwatch/pass_validation.py": "0c897a613af4627722cc07e7a51951f126959d63f23aed3915a1a8958c8e2bc7",
+      "airwatch/phase_inputs.py": "d15c354c39dbcc3f17371deabdbc3c62003648197291a1705a453d5b8f0fe0e9",
+      "airwatch/prior_scatter.py": "956f06215ee466eed9e0ddd95e0010c3075fd1eb3015566aed5645dc9c2e8fcc",
+      "airwatch/recordings.py": "0db087047066aa9af4657f2e095af9e3b32ddbd87269796fc62112f46fafb520",
+      "airwatch/reserve_protocol.py": "ed36f54a03ad746ee1ea10c94b5e716e3a4ada4d9b6f761e0778bf462d12c998",
+      "airwatch/score.py": "399a051be2b7ef0e5acb906ff44d05b6e599cd6d3254d6241404d7bc4a70aab8",
+      "airwatch/startup_controls.py": "73bd7a99ab68752cb29933401c338706701a7e9965ae734ab6457979a05e5e58",
+      "airwatch/station_precision.py": "af76f27f0ad41aaf30caa6646e1ea375d4cb29239082868e18ab9475443e86e1",
+      "airwatch/step_evidence.py": "541ea47b4799c7a22dd3e4bbd33d1112806ac4c492754d4c424b40bc36d7c939",
+      "airwatch/stress_noise.py": "49888522318375ff9fd0a9aa64130863fcd3882c98842f5fe7f2061fe0c94c5a",
+      "airwatch/track_audit.py": "8896d6e9db9613c0cdecd1017a3c1079c55eac078ab8b0e414bb98d276ce507c",
+      "airwatch/weather_campaign.py": "409e9a2e631660660a4ff11de2a822467000130fe61a4768413bf9cb1730d46e",
+      "docs/INTEGRITY_VALIDATION.md": "bc7e2db975ce712a8eb4099f77772d79995f36280a38601006c14a7e16995f14",
+      "docs/metrics/joint_875/manifest.json": "87d700177d3aa577b8e763bd27d94a0d049c2249e1770dba7c4bb75a0fbda2c6",
+      "docs/metrics/joint_876/manifest.json": "ffea3c20b4d5af5a486c06516a2c3a8ee236aee49632910456403feecd69a5a4",
+      "flight.py": "4a728c04fb13a4badaed7005e3175861516e06383fae76b9c941becdf18ea95e",
+      "sitegeo.py": "ba37fdbd08f46b953ed133924af6fe68c6603a40cf61820e53fe418410fd8e14"
+    },
+    "experiment": "block889",
+    "methods": {
+      "plain": [
+        "limited",
+        0.0,
+        4.75
+      ],
+      "robust4": [
+        "wide",
+        0.25,
+        4.0
+      ],
+      "robust45": [
+        "wide",
+        0.25,
+        4.5
+      ],
+      "robust5": [
+        "wide",
+        0.25,
+        5.0
+      ],
+      "robust55": [
+        "wide",
+        0.25,
+        5.5
+      ],
+      "timed": [
+        "limited",
+        0.25,
+        4.75
+      ]
+    },
+    "namespace": "KDAB-dev-block889-v1",
+    "profiles": [
+      "nominal",
+      "larger",
+      "quick",
+      "slow",
+      "persistent_optics",
+      "combined",
+      "delay",
+      "both",
+      "switch",
+      "quick6",
+      "middle6",
+      "timed_quick6"
+    ],
+    "repeats": 30,
+    "split": "development",
+    "tasks": "e2121fb89f439bec389291234fd4917482dcd8645c50e07ac7ce68255c398493"
+  },
+  "report": "ac91ba06b22651cb1b6e19bbc83b9d6e46869bdca3d40beed21b7ca30687362d",
+  "rows": "a9442c254668f63af1d109eeb9e78be6c61b142cfee63394a3c034235e46d2a0"
+}

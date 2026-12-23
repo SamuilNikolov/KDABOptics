@@ -36,3 +36,28 @@ python -m unittest airwatch.test_block_contrast airwatch.test_block_trials
 python -m airwatch.block_controls "$r/Block889" --until $until
 python -m airwatch.block_trials "$r/Block890" --until $until
 ```
+
+## Control measurements
+
+The [Block889 table](metrics/block_889/summary.csv) contains 6,696,000 scheduled analytical reports. Each condition covers 31 simulated hours. The columns count individual peaks in the **additional rule alone**. Multiple nearby peaks can belong to one disturbance. The table also reports clusters, affected circuits, and rates per elapsed hour.
+
+| Condition | Plain | Timed | Robust 4 | Robust 4.5 | Robust 5 | Robust 5.5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Nominal, fast 3 m, persistent optics (each) | 0 | 0 | 0 | 0 | 0 | 0 |
+| 6 m, correlation 0.9 | 1,547 | 1,087 | 3 | 0 | 0 | 0 |
+| 6 m, correlation 0.975 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 6 m, correlation 0.65 | 5,045 | 3,675 | 51 | 4 | 1 | 0 |
+| 6 m, correlation 0.4 | 1,896 | 1,310 | 3 | 0 | 0 | 0 |
+| Fast 6 m with jitter | 1,956 | 1,311 | 3 | 0 | 0 | 0 |
+| 3 to 6 m switches | 780 | 505 | 2 | 0 | 0 | 0 |
+| Combined | 6 | 1 | 0 | 0 | 0 | 0 |
+| Delay | 54 | 0 | 0 | 0 | 0 | 0 |
+| Combined with delay and interruptions | 46 | 1 | 0 | 0 | 0 | 0 |
+
+Allowing for timing eliminated the 54 nominal delay indications. It still left 3,675 peaks at intermediate correlation. Robust 4 also exceeded the 0.5 per hour goal in that setting (51/31). Robust 4.5, 5 and 5.5 stayed below it in every setting. Their largest counts were 4, 1 and 0. The controls screen the additional rules only. A combined policy needs its own full-circuit check before confirmation.
+
+```powershell
+python -m airwatch.block_report controls "$r/Block889" --publish "$r/Block889Tables"
+python -m airwatch.block_report shifts "$r/Block890" --publish "$r/Block890Tables"
+python -m airwatch.check_block
+```
