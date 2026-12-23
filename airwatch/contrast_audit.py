@@ -15,6 +15,7 @@ from .reserve_protocol import identifier,digest,write_once
 from .reserve_run import verified
 from .score import table
 from .track_audit import reference_scene
+from .weather_campaign import lock
 from .weather_fleet import measure,summary
 
 
@@ -206,11 +207,11 @@ def audit(folder,native):
     return output
 
 
-if __name__=='__main__':
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('name')
     parser.add_argument('--control',default='NativePair811')
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if not args.name.isidentifier() or not args.control.isidentifier():
         parser.error('use local development names')
     with lock('contrast_replay.lock'):
@@ -220,3 +221,7 @@ if __name__=='__main__':
             for row in result[section]:
                 if row['actor']==row['coat']=='all':
                     print(row)
+
+
+if __name__=='__main__':
+    main()

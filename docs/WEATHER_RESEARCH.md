@@ -161,6 +161,19 @@ After completion, run `python -m airwatch.rate_audit NativePair811 Rate811`. The
 
 ## Color conversion and local contrast
 
+**Keep the original grayscale conversion as the development default.** Removing the channel weights slightly improved matched bearing precision, but fewer exposures were correctly typed across all five finishes. Adding local contrast produced new errors in both directions between the Diamonds. The [control replay](metrics/contrast_811/control.csv) reproduced all 10,800 native guarded observation records exactly, excluding timing.
+
+| Conversion | Primary correct | Wrong | Withheld | Missed | All finishes correct | Bearing p95 | CPU p95 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Weighted grayscale | 9,437 | 0 | 1,179 | 184 | 1,348 | 0.030215° | 24.14 ms |
+| Channel midrange | 9,411 | 0 | 1,198 | 191 | 1,301 | 0.029265° | 25.57 ms |
+| Weighted + local contrast | 8,836 | 84 | 1,699 | 181 | 1,207 | 0.031595° | 27.58 ms |
+| Midrange + local contrast | 8,819 | 88 | 1,692 | 201 | 1,165 | 0.030452° | 28.59 ms |
+
+[Primary counts](metrics/contrast_811/quality.csv) cover 10,800 exposures. [All finishes correct](metrics/contrast_811/stability.csv) requires correct answers on the same tick across five recordings, giving 2,160 opportunities. Bearing errors use the 10,588 shared localizations. [CPU p95](metrics/contrast_811/timing.csv) includes conversion. With channel midrange, the blue finish changed 563 labels against stock while a [second stock render](metrics/contrast_811/paint.csv) changed 63. Channel symmetry alone cannot ensure livery independence.
+
+[Local contrast on weighted grayscale](metrics/contrast_811/effects.csv) gained 84 correct answers and lost 685. All 84 wrong primary calls labeled a blue DA42 as DA62. With midrange plus local contrast, 80 wrong primary calls involved a white DA62 labeled DA42 and eight occurred on the repeated stock render. The [error ledger](metrics/contrast_811/errors.csv) includes secondary and unassigned calls.
+
 This four-way development experiment uses the same 20 native Full HD heavy-rain Diamond recordings and guarded settings as the [resolution comparison](#native-resolution-and-release-settings). Run `python -m airwatch.contrast_replay Contrast811` to check inputs, then append `--execute` to run 80 CPU passes. Each group of four uses a new tracking history per treatment. The order balances the starting position across clips.
 
 The first factor is the monochrome image passed to motion detection and recognition. The control uses OpenCV's standard weighted grayscale conversion. The alternative averages the minimum and maximum channel values at each pixel. This gives identical values under any permutation of red, green and blue. It can still respond to changes in brightness, saturation, shadows, material and compression. The second factor switches contrast-limited adaptive histogram equalization on or off with a clip limit of 1.5 over a 12 × 8 grid. Each treatment operates on every active pixel, without paint masks, aircraft locations or a feed.

@@ -1,0 +1,17 @@
+actor,phase,method,ticks,all_correct,gained,lost,any_wrong,common_controls,paint_correct,paint_wrong,paint_missed,paint_abstained
+DA42,departure,luma,540,285,0,0,0,518,1302,0,7,245
+DA42,departure,midrange,540,251,6,40,0,518,1273,0,11,270
+DA42,departure,luma_local,540,290,32,27,0,518,1320,0,4,230
+DA42,departure,midrange_local,540,284,29,30,0,518,1314,0,20,220
+DA42,landing,luma,540,260,0,0,0,496,1246,0,0,242
+DA42,landing,midrange,540,263,5,2,0,496,1251,0,0,237
+DA42,landing,luma_local,540,282,24,2,84,496,1270,84,0,134
+DA42,landing,midrange_local,540,287,60,33,0,496,1261,0,0,227
+DA62,departure,luma,540,338,0,0,0,387,1096,0,0,65
+DA62,departure,midrange,540,345,9,2,0,387,1103,0,1,57
+DA62,departure,luma_local,540,344,8,2,0,387,1071,0,1,89
+DA62,departure,midrange_local,540,346,26,18,0,387,1120,0,3,38
+DA62,landing,luma,540,465,0,0,0,334,998,0,0,4
+DA62,landing,midrange,540,442,4,27,0,334,1002,0,0,0
+DA62,landing,luma_local,540,291,1,175,0,334,959,0,0,43
+DA62,landing,midrange_local,540,248,0,217,80,334,909,0,0,93

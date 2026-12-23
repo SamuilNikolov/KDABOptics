@@ -29,6 +29,14 @@ def samples():
 
 
 class ContrastAuditTests(TestCase):
+    def test_cli_takes_lock_before_loading_records(self):
+        with patch.object(audit,'lock') as guard,patch.object(audit,'audit',side_effect=ValueError('unfinished')) as run:
+            with self.assertRaisesRegex(ValueError,'unfinished'):
+                audit.main(['Example','--control','Other'])
+            guard.assert_called_once_with('contrast_replay.lock')
+            guard.return_value.__enter__.assert_called_once()
+            run.assert_called_once_with(audit.ROOT/'Example',audit.ROOT/'Other')
+
     def test_control_drift_is_reported(self):
         _,_,frames = next(samples())
         old = frames['luma']

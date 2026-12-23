@@ -1,0 +1,58 @@
+{
+  "environment": {
+    "machine": "AMD64",
+    "numpy": "2.1.3",
+    "onnxruntime": "1.32.0",
+    "opencv": "4.11.0",
+    "pyproj": "3.8.0",
+    "python": "3.13.0",
+    "scipy": "1.15.1",
+    "system": "Windows"
+  },
+  "lf_tables": {
+    "confusion.csv": "0d861b5222edc294a60fcb214a995ba839bfe3677eb52713423829a820c38c44",
+    "control.csv": "9a1038b2535e5389289753fb279d6f7538282a24c7ebdfc0bcda3fcea74ff8d2",
+    "effects.csv": "f3b5c45412082b0f4ea48e5343eaeff4f2a1b660f935cc718a1fdea90bc3ee33",
+    "errors.csv": "22b847fc0467681e7d22415b4999d7f98bcc2705b5dfd9feed3bb06647b540b6",
+    "paint.csv": "d0eb3a5bb6c040cdb2b13f110cc77c529033d01c8a4df7e2ef87468a3ffa7457",
+    "quality.csv": "2fbc15b3e8c355d3eb8d4c3ced9dd96239b34c0f81acb65ffe15136c92041c5d",
+    "stability.csv": "78b7026696cde4a1f95960b2d0e05fe9a7b7530dc22145551314a0cc8c91bc8e",
+    "timing.csv": "848b0761ffa60789a3a9c2861105d7fa9afa6c2afaf35e7a967670071a7712b8"
+  },
+  "models": {
+    "Edge811/mask.onnx": "8953aa41d93dd3b8c0e756dc4f6a572c0890741b3d936003d80e43b495b8b505",
+    "Robust811/detail.onnx": "23520b763e70992708476e7d1279445d4e718c8dc87867f0ee27a504af5231f7",
+    "Standard811/mask.onnx": "cda4df7f0370f641eb3af78b443e2b5a8327b3d0ac2786e21a38414ac740331f",
+    "Standard811/outline.onnx": "381657d77eb1fe2334ba79760facc87af54e4714e0ef3e90897a3029a43b9472",
+    "TrafficMix811/outline.onnx": "9ba820ca063fb3dc4bb10696ece70986063bd0c1c8fb5eb61b40058fdacf526f"
+  },
+  "original_receipt": {
+    "code": {
+      "contrast_audit.py": "d20e98735471c5bc487fee0da1175184cf8a08378eb8848ad91389b25d945c72",
+      "native_pair_audit.py": "218111a2ce316d5626539e9025edfa94bbb992ca6922317aba9a5563f5a2a0d5"
+    },
+    "control": "8b4b430360a9486db78402ab92435f808784c009cd2f0c5eee64e01604bf33fd",
+    "plan": "bf51fcf4ec357a821303d7126008b229e2b84fd4708daf76078b09c298247023",
+    "source": "4c2aa8102ebf62eaadb4f144349a224714beebb9170243b48f3a45428b084a50",
+    "tables": {
+      "confusion.csv": "ed21141108f9fa85b03c4525d2b9b10ed24f97389bb88dad6a9861c916c2328e",
+      "control.csv": "e289aa2fa6ae2c18a6b5d9b234f95031e9a8cc3702a1a8533f1fc197f6cbec02",
+      "effects.csv": "3acd32e872e7cf600e511a494b4ef60334010debc2e067e718baeb5364cb1cd8",
+      "errors.csv": "919dadf95f53a7f8f12cf060380b3545f85412a9df1e7f18ee8637a7077eebc5",
+      "paint.csv": "dcef70f6f9668b0989e0e9a752d854ebbc0a118eee7c433cd7eb84e410a2f689",
+      "quality.csv": "c564655d405a982b189a921f343260eebf0620b5e53458f36995eddfdd099c4d",
+      "stability.csv": "ca5c8762b290a7feae4df1ecb8b3b2ff8d6580f84da9cef7b34c602c1a5773b4",
+      "timing.csv": "81f6a853071c313980f93010a75f9ea1836b52baa61753e2b762c3579ca72b7c"
+    }
+  },
+  "protocol": "bf51fcf4ec357a821303d7126008b229e2b84fd4708daf76078b09c298247023",
+  "runtime": {
+    "backend": "cpu",
+    "clock": "strictly increasing scene time",
+    "decoder_threads": 1,
+    "opencv_threads": 2,
+    "reports": false,
+    "reset_each_clip": true,
+    "runway": null
+  }
+}
