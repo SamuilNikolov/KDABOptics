@@ -1,0 +1,115 @@
+{
+  "lf_tables": {
+    "summary.csv": "f3a3ca1a1d81fd5e6ffb5ad65699b0f055619084be8b5286b4e00eb89c36e65b"
+  },
+  "plan": {
+    "baseline": "3b80c2a62698ac0a98299346c49e1b1de19eeb5b12aa084e239a45baa29cadc4",
+    "clips": {
+      "WX_Heavy_departure_DA42": "23ff09a866226ae0f56c495f89e38a640aa0cf391cef77f3aa37eaf29ddf58cb",
+      "WX_Heavy_departure_DA62": "7e6006759cdd25d4f2040208bd2a1d33b74a04782b521a4101af6893682a1b54",
+      "WX_Heavy_landing_DA42": "d983bc6319e2226349a16fdf953eed7a9f7931f00597fc374cf98afc6005368b",
+      "WX_Heavy_landing_DA62": "1dd1582a0c2dbf2885a3de62603e9f1430c1ff1a856217994c4c8bb8f612dd99",
+      "WX_ReserveLight_departure_A320neo": "b5a5c198b4163756f4170957fa6c06aa1a7e9511d7acb40efe82b338489fc5d1",
+      "WX_ReserveLight_departure_B739": "50a899cd6dbbd86f340449c28d1398b1d5a76fe16cf23292b97ea13872c30573",
+      "WX_ReserveLight_departure_C172P": "6002adebe51bf839ad1a675a15e8b55f2f7ca3720b5bc24adb61dc6c36614edf",
+      "WX_ReserveLight_departure_DA42": "09783f3da6a89510c672e11fe0f4270916a956a7eada9782724a9eddc88726ab",
+      "WX_ReserveLight_departure_DA62": "6c541bc44624caed5797d9e5ad9436437c77298019429487abe18b021f0952c6",
+      "WX_ReserveLight_landing_A320neo": "51669d3a1547b0c44c8a458260cf21bdcc671850d88f42622fb1614b6a1032b6",
+      "WX_ReserveLight_landing_B739": "0fc9d4fd5b4052834643274e17f9f07136cce77c750fd1806ad1c5ca7ea92f9f",
+      "WX_ReserveLight_landing_C172P": "dcfde2e0c3b805389665ca79ae948c3549973795d259235767f49b95c3d0d1ef",
+      "WX_ReserveLight_landing_DA42": "087634f8868d87aa0db6c807bbb4c2deb80ec476136650c133942d63400103ec",
+      "WX_ReserveLight_landing_DA62": "182991b187992c330c4c9b0548df553f77820680cdcd0acaf649cd8b7abf1533",
+      "WX_ReserveSquall_departure_A320neo": "2d97347b2ee3f0bde9b882cb62efbab19013a3f2dd2a33184569f1e0a8b958cd",
+      "WX_ReserveSquall_departure_B739": "0078e19ddad7a38e63dd07acdbd51c83cb0b1328fdc557084d9265cf317e729a",
+      "WX_ReserveSquall_departure_C172P": "8b3df597d917e0f259721bdbbae05c7c28e173380d132796c43936fbcb455aa3",
+      "WX_ReserveSquall_departure_DA42": "9cc80988e7d7754f25ace062efd5f4610f795949509081a695c3b85d3226d06c",
+      "WX_ReserveSquall_departure_DA62": "74490789cbecc737a8003f1be55415efdaa550ebf0f3d7b3068b53564f468e34",
+      "WX_ReserveSquall_landing_A320neo": "ab324bc2be5637fe9ed1b41a3cccd6eb1545a8395c12d121c98950b8ad5ba466",
+      "WX_ReserveSquall_landing_B739": "2ce03b5f34161fd86bc4975e42a92a6cfdddc4808569c09a1255dedab96f8dd4",
+      "WX_ReserveSquall_landing_C172P": "bfa3b7be48239e2f85989a648c301bc400769336aff29b2622f7fb2047a7da11",
+      "WX_ReserveSquall_landing_DA42": "df960bdc39fc434995855425ed1891e15d94d748e4fc71ca1c02129f8c142852",
+      "WX_ReserveSquall_landing_DA62": "1e0ff38c0455e4dc1aa2603bcc2ddbe368efac46bbe40dbf8b146735f1f79864"
+    },
+    "code": {
+      "direction_campaign": "99292e9e24763cbca6b84186bb28c399d0a562d4e2e9a03aad3fd2c8efa59272",
+      "scale_velocity": "f803c7b20bf5e1f110f56e75cef2b264efe90d0d53ca9fb12db7b4432059b91e",
+      "velocity_direction": "c0b0b587f72e4d789260bff10b7b4b3af18afe19fff72973663ffaeb7532f4eb"
+    },
+    "directions": [
+      [
+        "noisy",
+        "base"
+      ],
+      [
+        "north25",
+        "same"
+      ],
+      [
+        "north25",
+        "opposite"
+      ],
+      [
+        "east25",
+        "same"
+      ],
+      [
+        "east25",
+        "opposite"
+      ],
+      [
+        "up10",
+        "same"
+      ],
+      [
+        "up10",
+        "opposite"
+      ],
+      [
+        "radial150",
+        "same"
+      ],
+      [
+        "radial150",
+        "opposite"
+      ],
+      [
+        "drift2",
+        "same"
+      ],
+      [
+        "drift2",
+        "opposite"
+      ],
+      [
+        "delay",
+        "base"
+      ]
+    ],
+    "experiment": "direction855",
+    "hz": 5,
+    "references": "c6bc84eb9441d7f656051f32d6c964522b2a2cca81f2155c6684dfa5a4b7e917",
+    "repeats": 12,
+    "scales": [
+      "reported",
+      "ray",
+      "span",
+      "midpoint",
+      "segment",
+      "free"
+    ],
+    "source": "a948c1a3f0d7e394da79971f54622b4f91d51f8094eae0fe1115933e42452857",
+    "split": "development",
+    "threshold": 2.0,
+    "velocities": [
+      "nominal",
+      "side2",
+      "side5",
+      "climb2",
+      "speed10"
+    ],
+    "window": 1.0
+  },
+  "report": "83f6c737dfd02a0451c68849e8cc82917e5676de1b17765d0ebe12888918edcc",
+  "rows": "ff48ec7efd079d7282e773c438d2ef0fa2266de410ee448622bc74f213928e73",
+  "windows": 103680
+}

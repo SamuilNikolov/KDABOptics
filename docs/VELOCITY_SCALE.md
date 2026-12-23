@@ -48,6 +48,25 @@ The reference remains downstream. A confirmed response requires verification of 
 
 ```powershell
 $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
-python -m airwatch.direction_campaign "$r/Cadence836" "$r/Rates842" "$r/Joint849" "$r/Direction855" --until $until
-python -m airwatch.direction_report "$r/Cadence836" "$r/Rates842" "$r/Joint849" "$r/Direction855" --publish "$r/Direction855Tables"
+python -m airwatch.direction_campaign "$r/Cadence836" "$r/Rates842" "$r/Joint849" "$r/Direction855B" --until $until
+python -m airwatch.direction_report "$r/Cadence836" "$r/Rates842" "$r/Joint849" "$r/Direction855B" --publish "$r/Direction855Tables"
 ```
+
+## What changing the direction revealed
+
+[All 103,680 comparisons](metrics/direction_855/summary.csv) passed `python -m airwatch.check_direction`. The first run stopped at the third job because a different order of timestamp subtraction changed a delay by about 7 femtoseconds. The completed run uses the same absolute onset timestamp and percentile calculation as the reference, with exact checks retained.
+
+The following paired detections each have **288 opportunities**. The 150 m position offset is along the instantaneous sightline. Original and reversed denote the sign of that position offset relative to the signed velocity intervention. The sign alternates by report draw. Reversing position leaves the velocity change and simulated optical exposures unchanged.
+
+| Distance method | 10 m/s along travel, position unchanged | 10 m/s original | 10 m/s reversed | 2 m/s lateral original | 2 m/s lateral reversed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Reported | 239 | 14 | 208 | 211 | 87 |
+| Measured ray | 235 | 10 | 208 | 212 | 86 |
+| Span | 151 | 151 | 151 | 253 | 253 |
+| Midpoint | 212 | 102 | 247 | 276 | 206 |
+| Segment | 145 | 7 | 154 | 236 | 105 |
+| Free distance | 0 | 0 | 0 | 0 | 0 |
+
+For the 10 m/s intervention the reported scale gained 158 and lost zero detections when reversing position among 216 common quiet controls. With the original sign, reported scale had just 222 usable quiet controls, compared with 284 at span scale. A radial position change alone produced 59 confirmed velocity responses using reported scale, four using span and two using midpoint. Apparent speed discrepancies can arise from position error alone.
+
+The measured ray helped when the **direction** of the reported position was wrong. Under a 25 m east shift with a 2 m/s lateral velocity error of the original sign it recovered 287 paired responses against 188 at reported scale, with 99 gains and zero losses on common quiet controls. Reversing that position shift gave both methods 288. Projecting onto the measured ray still inherits errors in reported distance. Span is a useful independent check on that sensitivity, but also lost 88 paired responses relative to the report total for the along-travel change without a position shift. Preserve both outputs and their disagreement flag.
