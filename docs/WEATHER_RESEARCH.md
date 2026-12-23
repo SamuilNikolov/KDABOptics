@@ -192,6 +192,21 @@ After all 80 replays finish, run `python -m airwatch.native_pair_audit NativePai
 * **paint** compares each finish with stock. Type changes include gaining or losing a label. State changes also count switching between a miss and abstention. The kept, wrong, missed and abstained columns cover only ticks where both stock runs returned the correct type. This checks sensitivity to the rendered treatments and repeated captures. It cannot establish independence from every real livery.
 * **confusion** includes assigned type calls. **errors** retains individual wrong and unassigned calls, with the match category, frame and track for review.
 
+### Position and orientation from a single detail camera
+
+**Full HD rank gave the smallest matched position errors. Full HD guarded produced more estimates.** Run `python -m airwatch.native_pose NativePair811 NativePose811` after the native replays. This analysis uses stored observations. Range comes from estimated image width and the wingspan of the reported aircraft under a near-frontal viewing assumption. Wrong classifications remain in the analysis. These clips supply neither known runway alignment nor report data to recognition.
+
+The [matched pose estimates](metrics/native_pose_811/accuracy.csv) cover 8,150 of 10,800 primary exposures with estimates from all four methods. The first numeric column gives [availability](metrics/native_pose_811/coverage.csv) over all exposures. The remaining columns show absolute error on the shared subset. Horizontal distance uses the east and north components. Height is local vertical position relative to the simulated reference. The evaluator wraps angle differences across 360°.
+
+| Setting | Poses available | Median range error | Horizontal p50 / p95 | Height p95 | Heading p95 | Pitch p95 | Roll p95 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 720p rank | 8,813 | 3.41% | 40.9 / 105.5 m | 1.65 m | 4.59° | 3.15° | 0.88° |
+| Full HD rank | 9,258 | 2.09% | 24.4 / 70.2 m | 1.08 m | 3.83° | 2.92° | 0.84° |
+| 720p guarded | 8,934 | 4.70% | 56.7 / 143.2 m | 2.24 m | 6.87° | 3.25° | 1.10° |
+| Full HD guarded | 9,437 | 3.45% | 42.1 / 100.9 m | 1.56 m | 6.26° | 3.03° | 1.06° |
+
+The lowest matched horizontal p95 still exceeds 70 m. At Full HD rank it reached 90.3 m on DA42 departures. In the guarded runs the longest gap without a pose lasted 461 frames at 720p and 211 frames at Full HD, about 15.4 and 7.0 seconds at 30 Hz. Both involved the blue DA42. Matching filters out difficult gaps, so the accuracy file also reports every available estimate and the wrong-type subset. No speed or climb estimate was issued by this configuration. Real camera alignment, distance and timing checks remain necessary before interpreting discrepancies against a flight feed.
+
 ## Full HD on-demand processing across 20 paint clips
 
 The [matched comparison](metrics/demand_hd_summary_811.csv) covers the two Diamonds, two flight phases and five rendered finishes including a stock repeat. The long-history backup ran only on selected observations. On 10,800 primary exposures it returned 9,437 correct, 184 missed, 1,179 withheld and zero wrong calls. Of 8,310 secondary projections it returned 2,944 correct, 5,027 missed, 339 withheld and zero wrong calls. An independent fleet audit counted no unmatched, duplicate or edge type calls.
