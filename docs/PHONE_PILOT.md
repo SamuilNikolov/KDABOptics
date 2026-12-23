@@ -87,6 +87,8 @@ The time experiment interpolates the simulated ENU trajectory between adjacent o
 
 ## 3 · Replay with the correct timebase
 
+If the device provides exposure times on a separate local clock, use the [independent timing mark workflow](EXPOSURE_CLOCK.md) to check the mapping before replay. Preserve the original times and the mapping diagnostics.
+
 The local reader supports a file with one measured time per decoded frame in display order. A separate capture or conversion tool must supply this CSV. No phone application is included. Use a single clock in seconds for exposures and the later reports. The following times are illustrative.
 
 ```csv

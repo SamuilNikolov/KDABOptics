@@ -1,0 +1,5 @@
+role,camera_s,reference_low_s,reference_high_s
+fit,0,999.995,1000.005
+check,0.05,1000.045,1000.055
+check,0.15,1000.145,1000.155
+fit,1,1000.995035,1001.005035
