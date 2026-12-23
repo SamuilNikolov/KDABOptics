@@ -10,6 +10,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 [Measure a simulated ADS-B discrepancy](docs/DISPLACEMENT.md) · [Connect normalized position reports](docs/INTEGRITY.md) · [View results](docs/metrics/displacement_835/summary.csv)
 
+[Compare report rates and packet loss](docs/REPORT_STEPS.md) · [Download the rate study table](docs/metrics/cadence_836/summary.csv)
+
 The single-aircraft experiment changes a WGS84 report while keeping the rendered motion and camera estimates fixed. The main output measures the displacement perpendicular to the camera's line of sight. A displacement directly along the bearing can remain invisible. Run `python -m airwatch.check_displacement` to verify the archived numerical results.
 
 [Run the visual tracker](docs/RECOGNITION.md) · [Experiments and limits](docs/AIRWATCH_RESULTS.md) · [Machine-readable scores](docs/metrics/airwatch)

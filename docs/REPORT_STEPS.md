@@ -4,6 +4,27 @@ The camera sees an angle. A sequence of position reports supplies a trajectory. 
 
 **Keep the estimates separate.** A 150 m jump along the line of sight can put the report far from its earlier trajectory while leaving the bearing unchanged. A well timed trajectory estimate can quantify that jump if physical motion was smooth. It cannot establish a 150 m optical range error. A constant displacement already present at the start, gradual drift, a clock step, a change of receiver or a genuine maneuver all deserve separate checks. Neither method establishes the cause of a discrepancy.
 
+## Recorded synthetic results by position report rate
+
+The [rate comparison](metrics/cadence_836/summary.csv) uses **24 previously recorded synthetic camera tracks**, each replayed with 12 report noise realizations per rate. The image-only observations are fixed. The injected change lasts nine seconds. Counts include windows with no usable comparison. Delays describe only windows that alerted. All results in the table use the timing guard and the matching nominal rate.
+
+| Reports/s | 25 m right or left | Median delay | p95 delay | 25 m with 15% loss | 10 m right or left | 10 m up or down | Drift 2 m/s |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 252/288 | 2.28 s | 7.22 s | 81/288 | 124/288 | 192/288 | 136/288 |
+| 2 | 288/288 | 1.63 s | 4.98 s | 244/288 | 144/288 | 234/288 | 240/288 |
+| 5 | 288/288 | 1.27 s | 4.78 s | 288/288 | 173/288 | 249/288 | 251/288 |
+| 10 | 288/288 | 1.15 s | 4.17 s | 288/288 | 177/288 | 238/288 | 260/288 |
+
+**Use 5 Hz as a starting point for these replay conditions.** Doubling the rate shortened the median 25 m response by about 0.12 s. It gave no additional 25 m lateral detections. Each rate used different jitter and noise draws, so small cross-rate differences cannot establish superiority. A 1 Hz feed with loss often had too little evidence to run the check at all (173/288 windows). Leaving the monitor at its 5 Hz default on a 1 or 2 Hz feed produced no usable 25 m lateral scores in either set of 288. Correct configuration matters before interpreting misses.
+
+At 5 Hz, the camera detected 288/288 northward or southward 25 m shifts and 205/288 eastward or westward shifts. **A 150 m shift along the instantaneous line of sight triggered zero transverse alerts at all four rates.** The same was true for unaltered noisy reports and for a 200 ms timestamp discrepancy. This is a small control set with shared trajectories. It cannot establish a field false alarm rate or reliably identify the cause of a mismatch.
+
+For 25 m lateral shifts at 5 Hz, the median late transverse vector error was **3.12 m**, p95 **5.93 m**. These are percentiles across 265 windows that had a late estimate, using the median within each window from five seconds after onset. All 288 windows produced an earlier or later alert. Detection and sustained measurement have different coverage. The unverified links in 12 of those windows were traced to the same heavy-rain DA62 departure frame at 15.133 s, while waiting for another packet. The evaluator could not assign a reference there. No displacement was measured on that frame. No known wrong links were counted in the rate study.
+
+At 5 Hz the timing guard reduced 10 m lateral responses from 244 to 173 of 288 windows. A shift that could be explained by a timestamp error is harder to distinguish. In a separate four-second interruption, both silence and explicit invalid fixes produced gaps in 288/288 windows at 5 Hz. Both recovered a correctly linked position comparison in 287/288. Distinguish the two using the source health fields described in [the input protocol](INTEGRITY.md). Neither gap alone diagnoses jamming.
+
+The [manifest](metrics/cadence_836/manifest.json) records source hashes and the table checksum. Run `python -m airwatch.check_cadence` without the camera recordings to verify the checksum, 26,208 windows, conditional counts and agreement across aircraft, weather and phase groups. To regenerate the table after the first campaign below, run `python -m airwatch.cadence_report "$r/Cadence836" --publish <new-directory>` with a new destination under an existing directory. The CSV contains the rate-matched and fixed 5 Hz settings. Use the `all` scope for totals.
+
 ## Reproduction
 
 Run from the project directory with the local replay recordings, optical results and the [recognition dependencies](../README.md). Use a future UTC deadline. Existing verified job blocks are reused. Publication requires a complete inventory and a new output directory. The two campaigns share a lock and run sequentially.
