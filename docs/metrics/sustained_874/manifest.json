@@ -1,0 +1,320 @@
+{
+  "comparisons": 2211840,
+  "lf_tables": {
+    "summary.csv": "d7a6ea457c134736d0683e9731326957e3652c585ae70eec82cb305ff085626c"
+  },
+  "plan": {
+    "baseline": "37c5ed18cefe90eeddb9c0eac3bd30fbf46e4ee10de4dd4c3f4f934f14b8c81b",
+    "code": {
+      "dose_grid": "08e2d3466492c052caad707afcad0871503bce5214906a6d90497d755834c43c",
+      "dose_trial": "edbb7b30a7e247e6e8f264809babfbdcc5296fa83cb7e7bf26d10829686e0bdc",
+      "local_replay": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "memory_scale": "52c711113b15e40ee55d1b0eb854c9670efaaca93216ef60eabda4130c201b77",
+      "memory_trial": "068939d224a9b1c7a3880a40e9d4baa89b9419435345e42bf61aaac26fb1ee8c",
+      "persistent_support": "f85245a7c763c8a9295029ee93c0dcc11e3366486362b3a6cbd959d9d2748c8a",
+      "phase_inputs": "d15c354c39dbcc3f17371deabdbc3c62003648197291a1705a453d5b8f0fe0e9",
+      "stress_noise": "49888522318375ff9fd0a9aa64130863fcd3882c98842f5fe7f2061fe0c94c5a",
+      "sustained_campaign": "c9b1c19306bfa173dc9459a8f55f333b83a6317b4155d9e7ccffd1c7edce0549",
+      "sustained_grid": "35884052ee84c0a5ddba37c21fbaf0187a2eca42b7ad4392f768b8e1328367ce",
+      "sustained_trial": "e87378755d30dcb958f4a020ea919da841e62dcfe4af5d165988db423da3b4af"
+    },
+    "experiment": "sustained874",
+    "follow_s": 2.2,
+    "grid": [
+      [
+        "control",
+        0
+      ],
+      [
+        "az0",
+        3
+      ],
+      [
+        "az0",
+        5
+      ],
+      [
+        "az0",
+        8
+      ],
+      [
+        "az0",
+        10
+      ],
+      [
+        "az0",
+        12
+      ],
+      [
+        "az0",
+        15
+      ],
+      [
+        "az0",
+        20
+      ],
+      [
+        "az0",
+        25
+      ],
+      [
+        "az0",
+        35
+      ],
+      [
+        "az0",
+        50
+      ],
+      [
+        "az0",
+        75
+      ],
+      [
+        "az0",
+        100
+      ],
+      [
+        "az0",
+        150
+      ],
+      [
+        "az45",
+        3
+      ],
+      [
+        "az45",
+        5
+      ],
+      [
+        "az45",
+        8
+      ],
+      [
+        "az45",
+        10
+      ],
+      [
+        "az45",
+        12
+      ],
+      [
+        "az45",
+        15
+      ],
+      [
+        "az45",
+        20
+      ],
+      [
+        "az45",
+        25
+      ],
+      [
+        "az45",
+        35
+      ],
+      [
+        "az45",
+        50
+      ],
+      [
+        "az45",
+        75
+      ],
+      [
+        "az45",
+        100
+      ],
+      [
+        "az45",
+        150
+      ],
+      [
+        "up",
+        3
+      ],
+      [
+        "up",
+        5
+      ],
+      [
+        "up",
+        8
+      ],
+      [
+        "up",
+        10
+      ],
+      [
+        "up",
+        12
+      ],
+      [
+        "up",
+        15
+      ],
+      [
+        "up",
+        20
+      ],
+      [
+        "up",
+        25
+      ],
+      [
+        "up",
+        35
+      ],
+      [
+        "up",
+        50
+      ],
+      [
+        "up",
+        75
+      ],
+      [
+        "up",
+        100
+      ],
+      [
+        "up",
+        150
+      ],
+      [
+        "lateral",
+        3
+      ],
+      [
+        "lateral",
+        5
+      ],
+      [
+        "lateral",
+        8
+      ],
+      [
+        "lateral",
+        10
+      ],
+      [
+        "lateral",
+        12
+      ],
+      [
+        "lateral",
+        15
+      ],
+      [
+        "lateral",
+        20
+      ],
+      [
+        "lateral",
+        25
+      ],
+      [
+        "lateral",
+        35
+      ],
+      [
+        "lateral",
+        50
+      ],
+      [
+        "lateral",
+        75
+      ],
+      [
+        "lateral",
+        100
+      ],
+      [
+        "lateral",
+        150
+      ],
+      [
+        "radial",
+        150
+      ]
+    ],
+    "policies": {
+      "fast": [
+        "fast",
+        2,
+        2
+      ],
+      "moderate11": [
+        "moderate",
+        11,
+        7
+      ],
+      "moderate21": [
+        "moderate",
+        21,
+        12
+      ],
+      "nominal11": [
+        "nominal",
+        11,
+        11
+      ],
+      "nominal21": [
+        "nominal",
+        21,
+        21
+      ],
+      "peak": [
+        "peak",
+        2,
+        2
+      ],
+      "screened11": [
+        "screened",
+        11,
+        5
+      ],
+      "strict11": [
+        "strict",
+        11,
+        5
+      ]
+    },
+    "split": "development",
+    "stress": {
+      "long3": [
+        3.0,
+        0.975,
+        0.0
+      ],
+      "long6": [
+        6.0,
+        0.975,
+        0.0
+      ],
+      "middle6": [
+        6.0,
+        0.65,
+        0.0
+      ],
+      "quick6": [
+        6.0,
+        0.4,
+        0.0
+      ],
+      "timed6": [
+        6.0,
+        0.9,
+        0.04
+      ],
+      "timed_quick6": [
+        6.0,
+        0.4,
+        0.04
+      ]
+    },
+    "tasks": "08e1cd50c33c81935baef49e5248eb6cf958ecf14aa7b99765fc5153de004e21"
+  },
+  "report": "3a7807005e11158033da130f4b6e7ef870e93bef391030328c7138ee332fdd43",
+  "results": "3b293e3e5038b735f3418fcb8edd4c344caa5c020de52123d74e547554578f5f"
+}

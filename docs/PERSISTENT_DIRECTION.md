@@ -91,3 +91,32 @@ Counts are false episodes per 20.67 hours of analytical simulation **for each ro
 Longer nominal voting can join distinct episodes. For Long6, Nominal11 had fewer starts than Peak but increased active packets from 35,537 to 41,376. Comparing episode totals alone would reward this increase in false evidence. Strict11 preserved Peak's packet totals in several settings and more than doubled them under Timed6. No additional rule can remove existing Peak responses by design. The [joint change experiment](JOINT_CHANGE.md) tests a separate absolute error allowance and a distinct transient criterion.
 
 [All conditions and rates](metrics/persistent_873/summary.csv) · [Per-circuit counts](metrics/persistent_873/circuits.csv) · [Checksums](metrics/persistent_873/manifest.json)
+
+## Sustained874 results
+
+The 2,211,840 analytical comparisons reuse 320 stations. The table shows paired signed responses to an instantaneous 25 m lateral step without an added clock shift. All denominators are 320, including contaminated controls.
+
+| Condition | Peak | Fast | Nominal11 | Nominal21 | Moderate21 | Strict11 |
+|---|---:|---:|---:|---:|---:|---:|
+| Short memory, 3 m | 7 | 17 | 284 | 274 | 253 | 209 |
+| Quick6 | 0 | 0 | 284 | 265 | 247 | 231 |
+| Larger noise, 6 m | 204 | 221 | 218 | 257 | 209 | 204 |
+| Long6 | 174 | 158 | 167 | 174 | 174 | 174 |
+
+Longer agreement helps under short memory. Nominal11's median delay was 3.07 seconds in both the short-memory and Quick6 conditions. Under larger noise Nominal11 left only 250 quiet pairs, compared with 319 for Peak. It also produced 1,168 false episodes in the corresponding full-circuit experiment. Long6 left just 196 quiet pairs for Peak. A simple extension of voting time cannot handle all these error processes.
+
+### Quantification after a level response
+
+For matched noise, use only the Peak responses that reached a follow-up at least 2.2 s later. Both errors use the current injected transverse vector at their respective report times. The count meeting a 5 m error budget is computed on the same pairs for both estimates.
+
+| Lateral step | Signed | Followed | Median initial error | Median later error | Within 5 m, initial → later |
+|---|---:|---:|---:|---:|---:|
+| 10 m | 91 | 79 | 4.15 m | 3.52 m | 53 → 57 |
+| 25 m | 286 | 285 | 6.83 m | 3.26 m | 90 → 226 |
+| 50 m | 320 | 320 | 27.08 m | 3.33 m | 2 → 245 |
+| 100 m | 320 | 320 | 70.17 m | 3.45 m | 0 → 240 |
+| 150 m | 320 | 320 | 110.74 m | 3.30 m | 0 → 246 |
+
+For 150 m, the first response occurred at a median of 0.47 s, when the rolling mean still contained mostly unchanged reports. Later measurements resolved most of the initial lag. This is conditional on a sustained change and a surviving link. Under larger noise at 25 m the number within 5 m actually fell from 73 to 68 of 179 followed responses. A later mean does not eliminate measurement noise.
+
+[Full sensitivity, timing and error table](metrics/sustained_874/summary.csv) · [Checksums](metrics/sustained_874/manifest.json)
