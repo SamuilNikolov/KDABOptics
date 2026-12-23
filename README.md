@@ -14,6 +14,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 [Check reported velocity against camera motion](docs/TRANSVERSE_VELOCITY.md)
 
+[Compare body attitude, height and slant range across native Diamond views](docs/POSE_COMPARISON.md)
+
 [Evaluate delayed and reordered measurements](docs/DELIVERY.md)
 
 [Explore the effect of flight geometry on discrepancy detection](docs/PHASE_SENSITIVITY.md)
