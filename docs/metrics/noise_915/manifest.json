@@ -1,0 +1,68 @@
+{
+  "code": {
+    "airwatch/noise_fit.py": "5d93499f32a0e48fa3caa11b009af00d3a0261cf2c22ac3598ea3fe406523956",
+    "airwatch/noise_report.py": "c757079711b18fce3f1325353d1421c2569c47af08cf70b6207261f022f5ebea",
+    "airwatch/precision_replay.py": "162d9560019592ac5d08951f9bdaf5479851c103772753ab28273694b8c04aa5",
+    "airwatch/precision_report.py": "dbad602da5ba2747c92a92d27a04da92490ce2f5244e2f944bdca3e319c4e3d4",
+    "airwatch/step_precision.py": "4c4687ea7c6da81b04d04065ed088c6720432db9221cc1ba313d9d0332c237cc",
+    "docs/NOISE_FIT.md": "b3c80798f1d6be5300619596ffe5e380380cac0299467a90c756397812bf9a65"
+  },
+  "experiment": "noise915",
+  "jobs": 680,
+  "lf_tables": {
+    "summary.csv": "c6e09f743a44dc0b8ee11c33b616f49009d67a5c0c31af7b98c6dc04353f93cb"
+  },
+  "models": [
+    [
+      3.0,
+      3.0,
+      0.4,
+      false
+    ],
+    [
+      3.0,
+      3.0,
+      0.9,
+      false
+    ],
+    [
+      6.0,
+      6.0,
+      0.65,
+      false
+    ],
+    [
+      6.0,
+      6.0,
+      0.9,
+      false
+    ],
+    [
+      6.0,
+      6.0,
+      0.975,
+      false
+    ],
+    [
+      3.0,
+      6.0,
+      0.9,
+      false
+    ],
+    [
+      3.0,
+      6.0,
+      0.9,
+      true
+    ],
+    [
+      6.0,
+      6.0,
+      0.9,
+      true
+    ]
+  ],
+  "policy": "cautious14_raw18",
+  "reference": "0424b9bddb4ba5e2217cefaf42f114e4b36c887073436b5337f7655c623e0346",
+  "split": "development"
+}
