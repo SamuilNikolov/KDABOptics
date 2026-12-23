@@ -133,6 +133,20 @@ Broad gained 1,164 correct calls over Balanced but added 23 errors overall and 6
 
 Run `python -m airwatch.landing_window ReleasePair811 LandingWindow821 811 812 813 814 815 816 817 818 819 820 821` for the [22-frame DA62 failure](metrics/training_821/windows.csv). The earlier unanimous error no longer held across all repeats. Yet none of the six silhouette recipes gave a single correct answer during frames 188–209 on any of the eleven seeds. Balanced made 190 DA42 calls in 242 opportunities and withheld the other 52. Broad made 204 and withheld 38. Detect was correct 47 times in this window with no wrong calls, including 43 correct answers from just two seeds. Its high overall error rate makes unrestricted fallback risky. The [44-run width comparison](metrics/training_821/persistence.csv) found errors on 296 distinct exposures and no type in any run on 297.
 
+#### Do two visual decisions help?
+
+Run `python -m airwatch.decision_pairs DecisionPairs821 811 812 813 814 815 816 817 818 819 820 821` for the [paired screen](metrics/decisions_821/totals.csv). All three arms use the same trained patch detector per seed. Detect here uses the bundled mask and outline, while Balanced and Broad use newly trained silhouettes. Only the two published visual labels enter the decision. The archived primary results have no track IDs. The screen checks the clip, frame, detection state, angular error, anchor error and other-track count for exact agreement and reproduces each original summary. It cannot measure stream performance, secondary aircraft or new paint combinations.
+
+| Balanced with Detect | Correct | Wrong | Withheld | Errors among calls |
+|---|---:|---:|---:|---:|
+| Balanced alone | 50,182 | 668 | 4,985 | 1.31% |
+| Require both to publish the same type | 40,481 | 41 | 15,313 | 0.10% |
+| Withhold explicit conflicts | 48,773 | 468 | 6,594 | 0.95% |
+| Fill unanswered types from Detect | 53,605 | 1,198 | 1,032 | 2.19% |
+| Accept either unless they conflict | 52,196 | 998 | 2,641 | 1.88% |
+
+Every row has another 2,982 missed exposures. Strict agreement reduced errors on all eleven seeds, but withheld every call in the 22-frame DA62 failure window. It cost 4,546 correct DA42 calls and prevented zero DA42 errors. Filling unanswered types added 2,531 correct DA62 calls but increased DA42 errors from one to 441. Even two trained heads can share a mistake. Requiring Broad and Balanced to agree left 527 errors. These are exploratory comparisons on the same initialization repeats and scenes used to identify the problem.
+
 #### Portable classifier timing
 
 Use `python -m airwatch.outline_bench OutlineCPU818 811 812 813 814 815 816 817 818 --export`. The benchmark interleaves OpenCV DNN and ONNX Runtime with one CPU thread, one outline at a time. Every model receives 24 warmups followed by the same 256 nonempty segmenter outputs sampled from the seed 811 training cache. The order rotates so each of the eight combinations occupies every slot equally often. This measures input scaling, the classifier and the probability calculation. It excludes segmentation, tracking, image decoding and rendering. These training inputs serve only for runtime and numerical checks.

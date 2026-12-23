@@ -1,0 +1,61 @@
+{
+  "lf_tables": {
+    "samples.csv": "ac5472ce68f948eece279977e5fdf9124d7367bb1cd9b1095f0923785fe65a8e",
+    "totals.csv": "626fc4ab40295fd0020d9b93e4b4b83f646c616b8d8f10b559a1342409817e0a"
+  },
+  "original_receipt": {
+    "code": "f5d7436d4b6d75254d934e8ee13fc413d6bc78763457a214f66b490f4f7171f7",
+    "frames": {
+      "LiveRateBalanced811": "3cddb36736c309bc9ff9d20f617ad94dd1cae7f9a5ce5b8ebf353743be0fc376",
+      "LiveRateBalanced812": "58a16a5465aefc572eb8cd04cf3a4d62de59deae472088852658fdb96f510054",
+      "LiveRateBalanced813": "b2c8953031e80187c3531068b9d1b8e1761bfba2f0c3f7993003f67c319e0c23",
+      "LiveRateBalanced814": "57fb074e7273c4d24c2b0454219f8f6ac42464e52421212bda3f7f8d7a392755",
+      "LiveRateBalanced815": "61863d17cd23ca7f8daa56e30fc8cff0d967e6bd63d455752a7c9d22f0213e6d",
+      "LiveRateBalanced816": "523979340684bd57803276cba6f83345c8b93ae985e8881410db9b8259e2c5c2",
+      "LiveRateBalanced817": "d502453205576ab392786fca1dc881a970cf457cfe2403dc9af51a74fccee185",
+      "LiveRateBalanced818": "898b1b93aa1702969bdc3cf880e601f8fab7f628a5ff3884240dc57c0f5ed34c",
+      "LiveRateBalanced819": "922c83da7be09863c09eb1f8d0af1b6f12c03ffa0369835d9ae9234723388163",
+      "LiveRateBalanced820": "2caecc0b61d75b4e9fd54abaf6a4d383a36b7e9253d36099c7a8d8baacec7827",
+      "LiveRateBalanced821": "142197ad81c53673407e03216b47a8291c382fc6812548900ff2a58b77d2238c",
+      "LiveRateBroad811": "17ce8a14393c9c34ede4aa9ea667837068ab0101482dd62d032d3617ef3ffe85",
+      "LiveRateBroad812": "d12de964fb138f158532d91d2bf7bb8950db48c12a1fa532d2144370ecdc48b5",
+      "LiveRateBroad813": "282f19fe191c2b6c7631ceaec616babf561d96c65a14fc064ccf97b14a152c45",
+      "LiveRateBroad814": "c3018378c42a241a8e4c48fa58cf26a68bbb001fa0ff0049f03969caa106548a",
+      "LiveRateBroad815": "6269e6245f93033980472f9c7eed06da364b88d994239f6c7585a3dfa0988ede",
+      "LiveRateBroad816": "5d931f66a1d577b5070caea54aaa03f0d2a479586ca06c8c40f3d0c2c8098a94",
+      "LiveRateBroad817": "c7c25dbaa38a22c32448b3bc2cc81af60487b126bdb90332b294e601ec530aa5",
+      "LiveRateBroad818": "a76c8a169d9f9b354e141081cd976cf1ab48810b5449df4927b28d15bfbbbbf7",
+      "LiveRateBroad819": "82a9ec9c6d75600ee8dee179cd4671ebcffe959b55c06242ed12dd855e14cd2e",
+      "LiveRateBroad820": "eea797193da7476bd4e2eba0e8522c377b3a067db20a338155e84f270f68ca62",
+      "LiveRateBroad821": "cead8dd46e00f973c31867efb8f44289d08c35b59baa1f501eabd39f03c987ae",
+      "LiveRateDetect811": "7cf61937327bd4fc2abd2fc1137c070974dc160cd6ceb92ce40e0569cf220c4f",
+      "LiveRateDetect812": "f75ce9be36ad7432469ce84a4174d20403b7966505d3076fdea4b677d4ffcfb1",
+      "LiveRateDetect813": "a31b5126e28007d927d5276bb3c827718ac41d8c8501e2fcc36de60dc02f7f1f",
+      "LiveRateDetect814": "a7255dbf4cd114efe762453b1a1787970bd1262ff3626c9387994a6069fe53ff",
+      "LiveRateDetect815": "6d13633543d28a3a69f4670659c9cb6acf81e83e33cb760aeaa775ea0fac5162",
+      "LiveRateDetect816": "02b8423862a7e7ccfb5827a80ef33a6f3d661c5d43b3cefae39b302f1abff8b8",
+      "LiveRateDetect817": "62d9feb059ffc601908cbe63fd48a16463c3fc9a050d86624709eab6bd4a466c",
+      "LiveRateDetect818": "14c99df86a016d04d4fedf7a5f163073db73139b4a38e735efebd03d9d6f9977",
+      "LiveRateDetect819": "9b7349d16f68647626724d2f786672b15ac21e3941935e5831893c2fd152883c",
+      "LiveRateDetect820": "44bb4a00e06ba93f5f2bf4e2154e88250a87ce4dfe57ce98390ece9473872d62",
+      "LiveRateDetect821": "97fef01170d891ac128a3f47286b14b381740a3aed0413baab6e6ad6a9f7dc19"
+    },
+    "seeds": [
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821
+    ],
+    "tables": {
+      "samples.csv": "abc0a679bfaf02ea04423938e03acaf2f433826103c1fdf3df10dcfecc7dcd03",
+      "totals.csv": "7ee7fe7a0a99d6af7b5d284797153917047b29a65c97f7851f5ab60f0586f98c"
+    }
+  }
+}
