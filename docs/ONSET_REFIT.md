@@ -38,3 +38,16 @@ python -m airwatch.receiver --refit --events docs/examples/synthetic_tracks/squa
 ```
 
 On the portable squall example, the first linked fit estimated +24.89 m right and +10.37 m optical up. Separately the ENU report discontinuity was approximately 0.00 m east, +25.00 m north and +10.01 m vertical. This example has no added report noise. Its almost exact reported trajectory step is not evidence for centimeter-level optical localization. The heavy-rain radial example produced no Robust 4.5 indication, hence no refit. Both retained the full ordinary 80-packet output when the optional fields were removed.
+
+Refit896 returns to the [camera study](BLOCK_CONTRAST.md) and the same 24 synthetic tracks. Reuse the frozen control and attribution outcomes. Recreate every verified first indication on shifted input and check its full audit against the original. A missing history stops the refit. Never replace that first response. The eight spatial cases use the same 12 report draws per clip and five noise profiles as Block891. A paired improvement is a change in prompt accuracy on the same trigger. No additional detections are possible. The report-only ENU fit is evaluated against a different target, so its estimates cannot count as optical gains.
+
+```powershell
+python -m airwatch.refit_camera "$r/Cadence836" "$r/Block891" "$r/Refit896" --until $until
+python -m unittest airwatch.test_refit_camera
+```
+
+## Scale calibration rule
+
+Split the analytical development stations by replicate index modulo four. Indices 0 and 1 within each group calibrate, 2 and 3 assess transfer. This keeps both signs within each half of each stratum. Entire correlated groups stay together. Do not fit scale multipliers on the image data. Keep the image reanalysis as a synthetic transfer check on previously studied recordings. Calibration and evaluation reuse underlying circuit paths. This is not prospective validation.
+
+For each fit separately, pool prompt or late paired first measurements of abrupt non-radial spatial changes across calibration stations, profiles, sizes and timing arms. Include wrong signs. Exclude the zero-shift controls, radial-only case and ramp. Compute the empirical 95th percentile (higher order statistic) of distance from the spatial target to the timing segment divided by uncalibrated scale. Use that one multiplier across both families and the image replays. The distance threshold adds an isotropic radius to the segment. The reported lower bound is the larger of zero and nearest segment magnitude minus this radius. A positive lower bound is a sensitivity diagnostic. It is not a new alarm rule or a guarantee of 95% coverage. Show coverage and nonzero bounds among measured responses, and unconditional prompt accuracy over scheduled trials. Preserve the original first estimate and 5 m endpoint for comparison.
