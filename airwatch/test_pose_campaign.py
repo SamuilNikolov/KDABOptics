@@ -9,7 +9,8 @@ from sitegeo import llh
 from .geometry import unit
 from .pose_campaign import (AIRFRAMES,ARMS,PASSES,COATS,ANGLES,block,inventory,name,
                             schedule,validate)
-from .pose_report import aggregate,contrast,paired
+from .pose_report import aggregate,contrast,paired,summarize
+from .check_pose import reconcile
 
 
 def fixture():
@@ -83,3 +84,17 @@ class PoseCampaignTests(unittest.TestCase):
         self.assertFalse(any(r['a_only'] or r['b_only'] for r in panels))
         with self.assertRaises(ValueError):
             list(contrast(data[:-1]))
+
+    def test_published_inventory(self):
+        data = []
+        for a,p,c,(w,m) in product(AIRFRAMES,PASSES,COATS,ARMS):
+            arm = dict(actor=a,phase=p,coat=c,width=w,method=m)
+            spec = dict(seed=1,clip=name(a,p,c,w)+'_'+m)
+            data.extend(paired(spec,arm,self.rows))
+        records,panels = list(summarize(data)),list(contrast(data))
+        self.assertEqual(reconcile(records,panels,1),6400)
+        with self.assertRaises(ValueError):
+            reconcile(records,panels[:-1],1)
+        panels[0]['a_only'] += 1
+        with self.assertRaises(ValueError):
+            reconcile(records,panels,1)
