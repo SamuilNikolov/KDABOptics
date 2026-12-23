@@ -1,0 +1,41 @@
+{
+  "landing_code": "7f373f9e3370e5837dc60d2e50ee55e99f577832019f58553326b17999e850f9",
+  "lf_tables": {
+    "cohorts.csv": "a3bc22a135b4d572a3a2dc2d934b8857938ecec378a4dcce92423bcf0225deaa",
+    "pairs.csv": "e43136a7b10ccc5d1b870e33217ee4d015021a818eda40cbd40e6eec5291f7e6",
+    "persistence.csv": "2f8b79fa5feea32d0431309ebd4d2bab520b0d196fe88d7a3dad6e0261929fc5",
+    "recipe.csv": "28147c3cec005f55fcc6b82529f47459a08257c36cf2b8886001ec82e5566eac",
+    "timing.csv": "de7c09c86c6cd35bf03b9428fd2fd53be70ea7e9b5f14a8b9aae6d0c7dab8686",
+    "totals.csv": "1566e088fdbf6f131b11714e54ffe22eafa3704012e44f0dddec2a6637fda043",
+    "width.csv": "a2831c52cb4a3cb7579ba969cbee725bdba6ff0aedc09ff53d3febc021d9359c",
+    "windows.csv": "cc39497c973510679cafbc4e3879c7a86351aa5778c149655ce5ab2fb6e8f3e6"
+  },
+  "original_receipt": {
+    "code": {
+      "broad_audit.py": "70cc2c2c042b039caf699d8dedd02a9a8c34910f0abc53e1940fdd820a272a47",
+      "recipe_repeat.py": "d7b72131fd27415f0e78901f4d6b3634b4a2b003c1880bbd79fcd8b5cdc34c36",
+      "training_matrix.py": "606aafd41b3f70107b29780f6eaf7bd2651dda82a8054526c48e43e3a43466c0"
+    },
+    "seeds": [
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817,
+      818,
+      819,
+      820,
+      821
+    ],
+    "tables": {
+      "pairs.csv": "1ff64f4310506ff49135b690321532f45a053834a0c64427993606c943578d91",
+      "persistence.csv": "c127d7ceec15b81ccf54f1763931b0cd6f1f11ae6ca00c13aeab33099c9606da",
+      "recipe.csv": "6e8437d918839a975b0e0225d84e9fa5701e1499377c8123243e58dc5c69abbc",
+      "timing.csv": "f2f639c41aa1945e5ef3f8923075b841d2728201ab74a7caa354f0fb5ef20a81",
+      "totals.csv": "36cf2432c906f906e1eca8d5d5a30a8f1bf7fbd0d212d55eb4dafc1ef3d49fb0",
+      "width.csv": "843668f9558c84e6b89cd4020bd9956475bf0cbcff7e3adfabe929252de8a10b"
+    }
+  }
+}

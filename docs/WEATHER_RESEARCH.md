@@ -115,6 +115,24 @@ Run `python -m airwatch.training_matrix TrainingCheck818 811 812 813 814 815 816
 
 The totals table distinguishes coverage, errors per opportunity and errors among published calls. In each paired comparison a recipe wins a seed if it produces at least as many correct calls and no more wrong calls, with at least one strict improvement. A tradeoff means that it changed both counts in the same direction. A tie means that both counts matched. The undominated count shows how often no other recipe won against that recipe on that seed. These comparisons give equal weight to the same simulated exposures within each repeat. The repeated trainings measure sensitivity to initialization and training randomness on familiar scenes.
 
+#### Eleven training repeats
+
+For [these totals](metrics/training_821/totals.csv), use `python -m airwatch.training_matrix TrainingCheck821 811 812 813 814 815 816 817 818 819 820 821`. Every recipe had 58,817 opportunities across the eleven repeats, including 2,982 misses. The first eight seeds reproduce all 210 prior rows of counts. These are development results on the same 5,347 primary exposures. The guarded release experiment is separate.
+
+| Recipe | Correct | Wrong | Withheld | Errors among calls | Seeds undominated |
+|---|---:|---:|---:|---:|---:|
+| Detect | 44,104 | 1,980 | 9,751 | 4.30% | 0 |
+| Standard | 48,547 | 1,017 | 6,271 | 2.05% | 3 |
+| Balanced | 50,182 | 668 | 4,985 | 1.31% | 6 |
+| Twin | 49,060 | 749 | 6,026 | 1.50% | 0 |
+| Unpaired | 50,284 | 1,042 | 4,509 | 2.03% | 1 |
+| Wide | 50,846 | 742 | 4,247 | 1.44% | 4 |
+| Broad | 51,346 | 691 | 3,798 | 1.33% | 6 |
+
+Broad gained 1,164 correct calls over Balanced but added 23 errors overall and 68 on the DA62. On just the three new seeds Broad gained 382 correct and made 12 fewer errors overall. The [paired counts](metrics/training_821/pairs.csv) show Broad winning three seeds, Balanced winning one and seven tradeoffs. Across 23,892 tail edits Broad changed fewer decisions than Balanced (4,553 versus 5,030) but made more errors (882 versus 825). For body edits it switched types on 381 of 11,417 jointly labeled observations versus 426 of 11,228. Both remain sensitive to paint.
+
+Run `python -m airwatch.landing_window ReleasePair811 LandingWindow821 811 812 813 814 815 816 817 818 819 820 821` for the [22-frame DA62 failure](metrics/training_821/windows.csv). The earlier unanimous error no longer held across all repeats. Yet none of the six silhouette recipes gave a single correct answer during frames 188–209 on any of the eleven seeds. Balanced made 190 DA42 calls in 242 opportunities and withheld the other 52. Broad made 204 and withheld 38. Detect was correct 47 times in this window with no wrong calls, including 43 correct answers from just two seeds. Its high overall error rate makes unrestricted fallback risky. The [44-run width comparison](metrics/training_821/persistence.csv) found errors on 296 distinct exposures and no type in any run on 297.
+
 #### Portable classifier timing
 
 Use `python -m airwatch.outline_bench OutlineCPU818 811 812 813 814 815 816 817 818 --export`. The benchmark interleaves OpenCV DNN and ONNX Runtime with one CPU thread, one outline at a time. Every model receives 24 warmups followed by the same 256 nonempty segmenter outputs sampled from the seed 811 training cache. The order rotates so each of the eight combinations occupies every slot equally often. This measures input scaling, the classifier and the probability calculation. It excludes segmentation, tracking, image decoding and rendering. These training inputs serve only for runtime and numerical checks.
