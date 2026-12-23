@@ -23,3 +23,14 @@ Angle888 compares the same four methods on 320 development circuit stations and 
 python -m unittest airwatch.test_angle_sensitivity
 python -m airwatch.angle_sensitivity "$r/Angle888" --until $until
 ```
+
+### Audit and regenerate
+
+The first table splits episode starts into level only, jump only and simultaneous support. Their sum is the episode count. The sensitivity table uses the [same denominators](PASS_RESULTS.md) as the previous analytical comparison. Gains and losses are relative to Joint5. The `later` count requires both methods to give a raw indication and the variant to respond later. `lost_by_2s` counts reference indications by 2 seconds that were later or absent with the variant. Neither raw timing column asserts correct direction.
+
+```powershell
+python -m airwatch.angle_report "$r/Angle887" --publish "$r/Angle887Tables"
+python -m airwatch.angle_cost "$r/Angle888" --publish "$r/Angle888Tables"
+python -m airwatch.check_angle
+python -m airwatch.check_angle_cost
+```
