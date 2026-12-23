@@ -31,3 +31,10 @@ $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
 python -m airwatch.anchor_campaign "$r" "$r/Anchor872" --until $until
 python -m unittest airwatch.test_anchor_trial
 ```
+
+The summary includes the age of each signed response when available, the number relying entirely on historical links across both rolling means, and the number whose two anchors predate the intervention. The age table counts all retained raw responses, including unknown and incorrect identities, as well as paired signed responses. An age limit may hide a disagreement without improving the underlying association.
+
+```powershell
+python -m airwatch.anchor_report "$r" "$r/Anchor872" --publish "$r/Anchor872Tables"
+python -m airwatch.check_anchor
+```
