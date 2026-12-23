@@ -16,9 +16,9 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 [Compare body attitude, height and slant range across native Diamond views](docs/POSE_COMPARISON.md)
 
-[Evaluate delayed and reordered measurements](docs/DELIVERY.md)
+[Evaluate delayed and reordered measurements](docs/DELIVERY.md) · [Separate clock uncertainty from position errors](docs/CLOCK_AMBIGUITY.md)
 
-[Explore the effect of flight geometry on discrepancy detection](docs/PHASE_SENSITIVITY.md)
+[Explore the effect of flight geometry on discrepancy detection](docs/PHASE_SENSITIVITY.md) · [Check how often optical support survives screening](docs/metrics/support_840/summary.csv)
 
 The single-aircraft experiment changes a WGS84 report while keeping the rendered motion and camera estimates fixed. The main output measures the displacement perpendicular to the camera's line of sight. A displacement directly along the bearing can remain invisible. Run `python -m airwatch.check_displacement` to verify the archived numerical results.
 
