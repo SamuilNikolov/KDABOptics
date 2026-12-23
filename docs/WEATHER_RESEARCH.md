@@ -218,6 +218,21 @@ The [matched pose estimates](metrics/native_pose_811/accuracy.csv) cover 8,150 o
 
 The lowest matched horizontal p95 still exceeds 70 m. At Full HD rank it reached 90.3 m on DA42 departures. In the guarded runs the longest gap without a pose lasted 461 frames at 720p and 211 frames at Full HD, about 15.4 and 7.0 seconds at 30 Hz. Both involved the blue DA42. Matching filters out difficult gaps, so the accuracy file also reports every available estimate and the wrong-type subset. No speed or climb estimate was issued by this configuration. Real camera alignment, distance and timing checks remain necessary before interpreting discrepancies against a flight feed.
 
+### Speed and vertical rate on saved tracks
+
+**Wingspan alone gave unreliable ground speed.** A separate experiment projected each observed ray onto the vertical plane through runway 07R. Both Diamond flights follow that runway in the simulation, so this supplies useful prior information. The result depends on being near the assumed centerline. It cannot independently verify lateral deviations or general flight speed.
+
+Run `python -m airwatch.velocity_audit NativePair811 Velocity811`. The estimator processes only the current and past visual observations by track ID. It resets after a change of reported type or a gap longer than 0.25 s. Each robust linear fit needs eight samples spanning at least 80% of its window. The original speed, climb and scatter limits from the centerline estimator determine acceptance. Only after estimation does the evaluator associate tracks and calculate reference velocities from consecutive scene positions. Each run has 10,780 primary opportunities after leaving out the initial exposure of each clip.
+
+| Full HD guarded | Window | Accepted | Ground speed error p50 / p95 | Vertical rate error p95 |
+|---|---:|---:|---:|---:|
+| Wingspan | 1.5 s | 7,589 | 19.16 / 64.10 m/s | 1.48 m/s |
+| Wingspan | 4.5 s | 1,564 | 17.46 / 29.15 m/s | 1.80 m/s |
+| Assumed 07R | 1.5 s | 8,648 | 0.82 / 2.34 m/s | 0.69 m/s |
+| Assumed 07R | 4.5 s | 7,070 | 2.02 / 4.33 m/s | 2.04 m/s |
+
+These percentiles cover [each variant's accepted estimates](metrics/velocity_811/coverage.csv). Just 356 exposures were accepted by all 16 settings, including 263 from DA62 landings. On that [matched subset](metrics/velocity_811/accuracy.csv), Full HD guarded at 1.5 seconds gave median absolute speed errors of 15.39 m/s from wingspan and 0.64 m/s with the centerline. [Processing both windows](metrics/velocity_811/timing.csv) added 0.36–0.73 ms at p95 per geometry source across all observed tracks in a frame. This remains an offline diagnostic. The live configuration is unchanged.
+
 ## Full HD on-demand processing across 20 paint clips
 
 The [matched comparison](metrics/demand_hd_summary_811.csv) covers the two Diamonds, two flight phases and five rendered finishes including a stock repeat. The long-history backup ran only on selected observations. On 10,800 primary exposures it returned 9,437 correct, 184 missed, 1,179 withheld and zero wrong calls. Of 8,310 secondary projections it returned 2,944 correct, 5,027 missed, 339 withheld and zero wrong calls. An independent fleet audit counted no unmatched, duplicate or edge type calls.

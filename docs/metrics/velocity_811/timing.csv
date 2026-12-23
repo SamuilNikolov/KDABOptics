@@ -1,0 +1,9 @@
+width,method,source,frames,both_windows_ms50,both_windows_ms95
+1280,guarded,assume_07R,10800,0.3385,0.7257
+1280,guarded,span,10800,0.3114,0.6648
+1280,rank,assume_07R,10800,0.3275,0.3883
+1280,rank,span,10800,0.30225,0.35801
+1920,guarded,assume_07R,10800,0.347,0.72002
+1920,guarded,span,10800,0.3193,0.66191
+1920,rank,assume_07R,10800,0.3277,0.3918
+1920,rank,span,10800,0.3029,0.3603
