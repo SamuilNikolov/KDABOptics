@@ -26,3 +26,24 @@ python -m airwatch.dose_campaign "$r/Dose866" --until $until
 python -m airwatch.dose_report "$r/Dose866" --publish "$r/Dose866Tables"
 python -m unittest airwatch.test_dose_grid airwatch.test_dose_trial
 ```
+
+## Results
+
+[Response levels](metrics/dose_866/levels.csv) and [individual doses](metrics/dose_866/summary.csv) verified over 1,881,600 analytical comparisons. The table gives the smallest sustained 90% dose for the Fast rule with matched noise and no added delay, in metres. The final column counts paired signs by nine seconds at 25 m.
+
+| Displacement | 2 s | 5 s | 9 s | 25 m signs / 320 |
+|---|---:|---:|---:|---:|
+| Fixed up | 25 | 15 | 15 | 320 |
+| Moving lateral | 50 | 35 | 35 | 287 |
+| Fixed +45° | 50 | 50 | 35 | 240 |
+| Fixed along initial horizontal azimuth | — | — | — | 13 |
+
+The 25 m lateral case missed the criterion by one station. Median time among its paired signs was 1.47 s. At 150 m along the initial horizontal azimuth only 106/320 responded, with a median true late transverse component of 7.05 m. A 150 m displacement staying exactly on each instantaneous 3D ray produced zero raw responses. This is why a small measured transverse error cannot rule out a large 3D error.
+
+At nine seconds the matched Fast lateral level was 15 m for nose views (155 stations), 35 m for side views (78), and 25 m for tail views (87). Near and middle groups both reached 20 m versus 35 m far away. Conditional levels mix speed, geometry and aircraft class.
+
+### Noise tradeoff
+
+With 6 m position noise, nominal kept only 142/320 paired controls quiet. Fast kept 317/320 and reached 90% at 50 m lateral by five seconds. With 3 m noise but lower correlation (0.4 instead of 0.9), both kept 320/320 quiet. Yet Fast produced only **17/320** signed 25 m lateral responses by nine seconds and needed 50 m to reach 90%, versus 25 m for nominal. The median late transverse error was actually smaller at 1.92 m versus 3.19 m under matched noise. Higher short-term roughness can inflate the alert threshold even when averaging succeeds. The comparison motivates estimating correlation separately from position noise before selecting an adaptive rule.
+
+Recheck with `python -m airwatch.check_dose`.

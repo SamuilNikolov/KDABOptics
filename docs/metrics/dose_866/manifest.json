@@ -1,0 +1,91 @@
+{
+  "blocks": 3200,
+  "hashes": "424196042dce10fed725ba58b4bddfc0e72b8b01615602c6034857fb24796098",
+  "lf_tables": {
+    "levels.csv": "979c6048e73e3c81831aa4bd6c9ab9bf60735226fee5cc3438555a2ec899e4cf",
+    "summary.csv": "77cd25b63357c22f760d3db0cdad84c47c5889414521607f8366cc0e4551f4de"
+  },
+  "plan": {
+    "actors": [
+      "C172P",
+      "DA42",
+      "DA62",
+      "A320neo",
+      "B739"
+    ],
+    "code": {
+      "dose_campaign": "2651ed39fcf991409fa57eddecd10dde290e618e765f122133c4c3ad0d60e54a",
+      "dose_grid": "08e2d3466492c052caad707afcad0871503bce5214906a6d90497d755834c43c",
+      "dose_trial": "edbb7b30a7e247e6e8f264809babfbdcc5296fa83cb7e7bf26d10829686e0bdc",
+      "rapid_scale": "e60a384d0d874a08148e75b293b06f58c318d3d488f036166f035bd3237a15ff",
+      "transverse_region": "f1dc56f84892bae598edc97ec637c9b7ced48a3d634337c76e6810589d670d15"
+    },
+    "conditions": [
+      "matched",
+      "larger_noise",
+      "short_memory",
+      "rough_bearing",
+      "time_jitter"
+    ],
+    "delays": [
+      0,
+      200
+    ],
+    "directions": [
+      "az0",
+      "az15",
+      "az-15",
+      "az30",
+      "az-30",
+      "az45",
+      "az-45",
+      "az60",
+      "az-60",
+      "az75",
+      "az-75",
+      "az90",
+      "up",
+      "lateral",
+      "radial"
+    ],
+    "experiment": "dose866",
+    "hz": 5,
+    "methods": [
+      "nominal",
+      "fast",
+      "peak"
+    ],
+    "metres": [
+      3,
+      5,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      35,
+      50,
+      75,
+      100,
+      150
+    ],
+    "phases": [
+      "rotation",
+      "liftoff",
+      "crosswind",
+      "downwind",
+      "base",
+      "final",
+      "flare",
+      "exit"
+    ],
+    "prior": "da932105dd183d7eb617ee6d43ca0b631888b4b09a2d9607edbab11fbd6b654c",
+    "repeats": 8,
+    "seconds": 9,
+    "split": "development",
+    "tasks": "d1b81687c13e25d9dd536f173b5e058ee767748ad64b813e57995ab970b70b74"
+  },
+  "report": "19c0c42dd149c82a9e33713b3aa610671377b2fca7da79f03901ce12bc91540a",
+  "windows": 1881600
+}
