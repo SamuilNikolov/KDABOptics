@@ -65,3 +65,20 @@ This example is a specific development alternative. The flag enables the ordinar
 The online screening window holds at most 31 packets, excluding the confirming packet from the covariance fit. The linked estimate uses the last 18 including confirmation. Tests compared four selected alternatives with the array implementation across 1,500 packets per alternative and exercised silence, jumps, levels and blocks. Neither the new estimate nor its gate changes the existing [first-indication ranges](CONDITIONAL_COVERAGE.md). Those remain tied to Robust 4.5.
 
 In the synthetic squall replay the example's first release estimated (+24.89, +10.37) m, with minimum timing-adjusted step 25.54 m. The heavy-rain radial case stayed silent. The combined CLI with `--bounds` retained all previous outputs across 80 reports each. Median local processing times for five alternating repetitions after one warm-up were 222 to 241 ms for the complete squall replay, and 270 to 293 ms for heavy rain, from base to this gate. These timings use preloaded camera observations in memory and include association. They exclude rendering, detection, file reads, process startup and JSON output. Other studies were running during the measurement.
+
+## Full-circuit controls
+
+[Gate901](metrics/gate_901/summary.csv) reconciled 11,160,000 scheduled reports. Each profile has 41⅓ simulated hours across 200 repeated circuits. A profile fails the observed episode screen at 21 starts. Eleven of the 38 refit alternatives cleared both full-circuit limits across all 15 profiles. No rule exceeded the 0.1% active threshold. This is only the control portion of the development ranking.
+
+| Policy | Error doubled | Independent 6 m | Independent 3 and 6 m | Worst starts/hour |
+|---|---:|---:|---:|---:|
+| Angle60 | 17 | 38 | 63 | 1.524 |
+| Strict5 | 17 | 45 | 66 | 1.597 |
+| Cautious14 | 17 | 64 | 78 | 1.887 |
+| Strict5 step 15 | 0 | 38 | 33 | 0.919 |
+| Strict5 timed 15 + 12 | 0 | 24 | 25 | 0.605 |
+| Strict5 timed 15 + 15 | 0 | 14 | 15 | 0.363 |
+| Strict5 timed 18 | 5 | 5 | 8 | 0.194 |
+| Cautious14 timed 18 | 5 | 10 | 9 | 0.242 |
+
+The explicit CLI example above missed the episode limit under both independent replacements. Requiring a 15 m timing-adjusted current residual alongside the 15 m step instead cleared both controls with Strict5. The 18 m current-only floor suppressed even more independent replacement starts but retained five indications when the same error doubled. These are simulated measurement discontinuities without an added spatial shift. They are not observed receiver failure frequencies.
