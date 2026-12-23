@@ -206,3 +206,25 @@ The circuit study uses **analytical report trajectories without images**. It mea
 Alongside the raw and time-guarded scores, test a conservative noise adjustment. For each triple of timestamps, subtract the middle position from the linear interpolation of the two neighbors. Normalize the length of this residual by its modeled per-axis standard deviation times 1.53817, the median length of a three-component standard normal vector. Take the median of up to the last 12 nominal seconds or 30 triples, whichever is larger. Exclude **all packets** in the three fits used to select the current peak. A gap over 2.25 reporting intervals or an invalid fix clears the scale estimate. With fewer than 12 earlier triples, keep the original score. Otherwise clip the scale to [1, 4] and use the larger of that scale and the fit's existing scatter adjustment.
 
 This adjustment can only suppress alerts. Real acceleration can increase the inferred scale. A reduction in control responses is useful only if measured alongside sensitivity to known discrepancies on separate positive trials. Phase counts identify the fitted onset phase of time-guarded peaks. They are counts, without normalization by phase duration.
+
+### Results over complete analytical circuits
+
+[Control counts and rates](metrics/circuits_839/summary.csv) · [Manifest](metrics/circuits_839/manifest.json) · [Sensitivity study](PHASE_SENSITIVITY.md)
+
+At **5 Hz**, the quadratic model with a gap budget of 2.25 intervals produced the following local peak counts. Each row covers 50 simulated circuits, **10.33 hours** of elapsed simulation per condition, including time when no fit was possible. All conditions share the five underlying trajectories and use ten coupled noise repeats.
+
+| Control | Tested peak locations | Raw | Timing guard | Guard and earlier noise adjustment |
+|---|---:|---:|---:|---:|
+| Matched | 186,000 | 0 | 0 | 0 |
+| Missing reports | 125,344 | 0 | 0 | 0 |
+| Invalid fix | 167,400 | 0 | 0 | 0 |
+| Clock step | 186,000 | 440 | 0 | 0 |
+| Time jitter | 186,000 | 908 | 1 | 0 |
+| Larger noise | 186,000 | 293 | 87 | 1 |
+| Short memory | 186,000 | 359 | 73 | 0 |
+
+The timing guard alone left **8.42 peaks/hour** when the position standard deviation doubled. Adding the earlier noise estimate reduced that to **0.097/hour**. This is one surviving event under a specific simulated error model. With 15% random packet loss, prior calibration was available at 90,622 of 125,344 tested locations. Widening the budget to 3.25 raised the number tested to 152,669 without increasing the number calibrated. Extra coverage can mean more decisions without the adjustment.
+
+At **10 Hz**, there was one adjusted peak in the matched control. The same DA42 repeat (seed 6) also alerted at the same time, 194.217 s, in the clock-step and invalid-fix conditions. A wider 3.25-interval scan of the missing-report version alerted at 194.319 s without prior calibration. The shared episode illustrates why adding up counts or hours across settings would overstate the evidence. No setting has established a field false alarm rate.
+
+Use `python -m airwatch.check_circuits` to verify the 7,700 detector rows, elapsed time, rate normalization, nested gap counts and phase and aircraft totals. These rows come from 1,400 trials shared across multiple detector settings. The report command accepts `--publish <new-directory>` to regenerate the archive.
