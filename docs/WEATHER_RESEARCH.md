@@ -154,6 +154,17 @@ The stability table counts ticks correctly typed in **all five** recordings of e
 
 ## Camera vibration and stabilization
 
+**Stabilize the phone before relying on motion detection.** Synthetic vibration cut correct primary labels from 9,194 to 1,456 out of 10,800 exposures. Both image stabilizers recovered most of the lost coverage. Sparse optical flow left less residual movement and consumed less CPU time. Phase correlation returned 58 more correct primary labels. Both methods made more wrong calls than the steady camera.
+
+| Camera | Correct | Wrong | Withheld | Missed | Center movement p95 | Bearing error p95 | CPU p95 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Steady | 9,194 | 71 | 1,342 | 193 | 0 px | 0.032824° | 16.73 ms |
+| Vibrating | 1,456 | 840 | 1,567 | 6,937 | 9.707 px | 0.068776° | 16.73 ms |
+| Phase correlation | 9,189 | 133 | 1,269 | 209 | 0.236 px | 0.032796° | 24.08 ms |
+| Optical flow | 9,131 | 130 | 1,299 | 240 | 0.068 px | 0.032562° | 20.75 ms |
+
+[Primary counts](metrics/mount_811/coverage.csv) use every exposure. Only 3,859 primary exposures were localized by all four methods for [paired bearing errors](metrics/mount_811/paired.csv). This small subset favors easier exposures. [CPU measurements](metrics/mount_811/timing.csv) include both registration and analysis. Optical flow exceeded 33.33 ms on five frames and phase correlation on four. Neither rejected a correction in this particular motion test. The [failure ledger](metrics/mount_811/errors.csv) preserves wrong and unmatched calls. These tests support a rigid mount and a registration check for the phone pilot. They do not establish handheld performance.
+
 Run `python -m airwatch.mount_replay Mount811` to validate the 20 Full HD heavy-rain Diamond captures. Append `--execute` for the 80 serial CPU replays. The guarded pipeline uses the same 1280 × 720 nominal calibration for all four treatments within each shot.
 
 * The steady control samples an inset detail view at 75% of the source focal length in pixels.

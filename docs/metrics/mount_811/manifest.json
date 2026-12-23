@@ -1,0 +1,48 @@
+{
+  "environment": {
+    "machine": "AMD64",
+    "numpy": "2.1.3",
+    "onnxruntime": "1.32.0",
+    "opencv": "4.11.0",
+    "pyproj": "3.8.0",
+    "python": "3.13.0",
+    "scipy": "1.15.1",
+    "system": "Windows"
+  },
+  "lf_tables": {
+    "coverage.csv": "991757e22fa5015af35c5c45630aa62c14c8b8ffba61d43153e149510a991e8b",
+    "errors.csv": "31119d68259af2d342fa937ddae62fa383fe9e1025c1668e3dc04ff15401f08d",
+    "paired.csv": "62c69bcbae404dd27c17c55f46791795b5fb0eea6f69a39f6b77dd69677267da",
+    "timing.csv": "14497898ad48008b046b6f77847a6bf1cfa67b55f920d95d84a04c8e4dabd9a9"
+  },
+  "models": {
+    "Edge811/mask.onnx": "8953aa41d93dd3b8c0e756dc4f6a572c0890741b3d936003d80e43b495b8b505",
+    "Robust811/detail.onnx": "23520b763e70992708476e7d1279445d4e718c8dc87867f0ee27a504af5231f7",
+    "Standard811/mask.onnx": "cda4df7f0370f641eb3af78b443e2b5a8327b3d0ac2786e21a38414ac740331f",
+    "Standard811/outline.onnx": "381657d77eb1fe2334ba79760facc87af54e4714e0ef3e90897a3029a43b9472",
+    "TrafficMix811/outline.onnx": "9ba820ca063fb3dc4bb10696ece70986063bd0c1c8fb5eb61b40058fdacf526f"
+  },
+  "original_receipt": {
+    "code": {
+      "fixed_audit.py": "670cfc8fedad9991e4209542926ad579fc0950af0bae2013cfbd9a60312a4f24",
+      "mount_audit.py": "163b4959d86c25913bf2742ce469d71b92702275f895ee54267e468ebc2d318e"
+    },
+    "source": "c04d526dced884052b57afe79a8d10638034a380adfde0a5fe44c8b0f65ca8b0",
+    "tables": {
+      "coverage.csv": "2e750c1be5280fc2c733ea6e962cb2544e9b127b36562140ed10296fce8ecb38",
+      "errors.csv": "5f6fbc85e925eb6323d6e49b2113d4f3e2288dbb41436ad7f3fd59eb97e94fb3",
+      "paired.csv": "f7d5d41db2113d9134c641b98f382d07f71807cdf89a8b1cd8c11b013c352de0",
+      "timing.csv": "69a870200ea549165a71db52ca6f55b07e7e5e8b4de13cd08c92e9bab5dc1566"
+    }
+  },
+  "protocol": "d53b0c67947e3378c596abbb223a0498358932f4c9739be41491397ff48f9ad6",
+  "runtime": {
+    "backend": "cpu",
+    "clock": "strictly increasing scene time",
+    "decoder_threads": 1,
+    "opencv_threads": 2,
+    "reports": false,
+    "reset_each_clip": true,
+    "runway": null
+  }
+}
