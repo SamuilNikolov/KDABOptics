@@ -68,3 +68,26 @@ python -m unittest airwatch.test_chord_trial
 python -m airwatch.chord_report "$r/Cadence836" "$r/Chord880" --publish "$r/Chord880Tables"
 python -m unittest airwatch.test_chord_report
 ```
+
+## Measured development results
+
+[Chord880](metrics/chord_880/summary.csv) covers 331,776 comparisons. Each row below starts with 288 opportunities. The velocity changes are in m/s. Entries give paired indications at the 2 m/s threshold, followed by the number of those estimates within 1 m/s of the projected change. A nominal 2 m/s change sits at the decision boundary, so even small errors affect which side it falls on.
+
+| Velocity change | Position change | Ray, 4 s | Span, 4 s |
+|---|---|---:|---:|
+| 5 lateral | Noise only | 238 / 238 | 227 / 185 |
+| 5 vertical | Noise only | 238 / 238 | 227 / 185 |
+| 2 lateral | Noise only | 128 / 128 | 114 / 92 |
+| 2 vertical | Noise only | 126 / 126 | 172 / 131 |
+| 10 along travel | Noise only | 62 / 62 | 85 / 64 |
+| 10 along travel | 150 m along the ray, same sign | 0 / 0 | 87 / 66 |
+| 10 along travel | 150 m along the ray, opposite sign | 188 / 115 | 83 / 64 |
+| 10 radial | Noise only | 0 / 0 | 0 / 0 |
+
+At four seconds with no injected position shift, 238 Ray and 227 Span comparisons had verified attribution. Neither flagged any verified unchanged velocity. For the 5 m/s lateral change, 249 raw Ray flags included 11 without verified attribution. Ignoring attribution would inflate this result.
+
+**Longer intervals reduced error but also changed sensitivity.** With nominal position noise and a 10 m/s along-travel change, Ray median vector error fell from 0.255 to 0.167 to 0.099 m/s over one, two and four seconds. Median true transverse signal fell from 1.93 to 1.91 to 1.86 m/s, and verified support from 251 to 245 to 238. The paired indication count fell from 101 to 79 to 62. At four seconds on identical support, the integrated derivative comparator had slightly lower median error than Ray (0.092 versus 0.099 m/s). The Span chord had a small advantage over its comparator (0.573 versus 0.591 m/s on 224 common fits).
+
+**The assumed distance can hide or amplify the same velocity error.** A radial position shift in the same direction as the along-travel speed change eliminated all four-second Ray indications for that change. Span retained 87. Optimizing across all nonnegative distances erased every 5 m/s lateral indication in the unshifted arm but retained 238 for the 5 m/s vertical change. The two components have different observability in these geometries. Carry both fixed-scale residuals, the range sensitivity and missing-support counts forward. A small best-fit residual alone cannot rule out a velocity problem.
+
+Audit with `python -m airwatch.check_chord`. See [checksums](metrics/chord_880/manifest.json).
