@@ -36,7 +36,7 @@ def masks(group):
     return out,stats
 
 
-def panels(data,summary,subgroups):
+def panels(data,summary,subgroups,methods=trials.METHODS):
     groups = defaultdict(list)
     stations = []
     subsets = defaultdict(list)
@@ -51,7 +51,7 @@ def panels(data,summary,subgroups):
     family = stations[0]['family']
     for p,ms in product(trials.PROFILES,trials.DELAYS):
         references = {}
-        for m in trials.METHODS:
+        for m in methods:
             out,stats = masks(groups.pop((p,ms,m)))
             addition = m.split('_')[0]
             if m==addition:

@@ -22,9 +22,9 @@ CONTROLS = ('nominal','switch','middle6','tail6','sudden6','both','combined','de
 SETTINGS = ('nominal','quick','middle6','tail6','slow','switch','combined','reset6','reset_switch')
 DETAIL = ('nominal','quick','switch','reset_switch')
 KEYS = (('lateral',25),('vertical',25),('oblique',25),('sloped',25),('control',0),('radial',150))
-def exposure(data):
+def exposure(data,methods=METHODS,repeats=40):
     fields = ('circuits','affected','packets','paired','active','starts','jumps','levels','blocks','clusters')
-    expected = set(product(('all',*TYPES),CONTROLS,METHODS))
+    expected = set(product(('all',*TYPES),CONTROLS,methods))
     index = {}
     for r in data:
         key = actor,p,m = r['scope'],r['profile'],r['method']
@@ -39,7 +39,7 @@ def exposure(data):
         if actor!='all':
             n = 4800 if actor in ('A320neo','B739') else 3000
             q = n*9//10 if p=='both' else n-5
-            if (x['circuits'],x['packets'],x['paired'])!=(40,40*n,40*q):
+            if (x['circuits'],x['packets'],x['paired'])!=(repeats,repeats*n,repeats*q):
                 raise ValueError('different scheduled exposure')
         hours = x['packets']/18000.
         rates = dict(hours=hours,starts_per_hour=x['starts']/hours,clusters_per_hour=x['clusters']/hours,
@@ -57,15 +57,16 @@ def exposure(data):
     return sum(index['all',p,'angle60']['packets'] for p in CONTROLS)
 
 
-def shifts(data,groups,sizes):
-    expected = {(f,p,h,m,*c) for f,p,h,m,c in product(N,SETTINGS,(0,200),METHODS,CASES)}
+def shifts(data,groups,sizes,methods=METHODS,totals_by_family=None):
+    n = N if totals_by_family is None else totals_by_family
+    expected = {(f,p,h,m,*c) for f,p,h,m,c in product(n,SETTINGS,(0,200),methods,CASES)}
     index = {}
     for r in data:
         key = f,p,h,m,d,z = r['family'],r['profile'],int(r['delay_ms']),r['method'],r['axis'],int(r['size'])
         if key not in expected:
             raise ValueError('unexpected station row')
         expected.remove(key)
-        x = counts(r,N[f])
+        x = counts(r,n[f])
         index[key] = x
         for k in ('time','error'):
             a,b = r[k+'_p50'],r[k+'_p95']
@@ -78,17 +79,17 @@ def shifts(data,groups,sizes):
         branch = m.split('_')[0]
         ctrl = index[f,p,h,m,'control',0]
         same = index[f,p,h,branch,d,z]
-        if (x['quiet']!=ctrl['quiet'] or ctrl['raw']+x['quiet']>N[f]
+        if (x['quiet']!=ctrl['quiet'] or ctrl['raw']+x['quiet']>n[f]
                 or x['raw']>same['raw'] or same['quiet']>x['quiet']
                 or m=='angle60' and x['block']):
             raise ValueError('inconsistent paired controls')
         for tag,ref in [('base',index[f,p,h,'angle60',d,z]),('same',same)]:
             for k in PAIRED:
                 g,l = x[k+'_'+tag+'_gained'],x[k+'_'+tag+'_lost']
-                if (g-l!=x[k]-ref[k] or g>min(N[f]-ref[k],x[k]) or l>min(N[f]-x[k],ref[k])
+                if (g-l!=x[k]-ref[k] or g>min(n[f]-ref[k],x[k]) or l>min(n[f]-x[k],ref[k])
                         or tag=='same' and k=='raw' and g or x is ref and (g or l)):
                     raise ValueError('inconsistent paired differences')
-    expected = {(f,label,p,m,*c) for (f,label),p,m,c in product(sizes,DETAIL,METHODS,KEYS)}
+    expected = {(f,label,p,m,*c) for (f,label),p,m,c in product(sizes,DETAIL,methods,KEYS)}
     totals = defaultdict(Counter)
     for r in groups:
         key = f,label,p,m,d,z = r['family'],r['scope'],r['profile'],r['method'],r['axis'],int(r['size'])
