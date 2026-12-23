@@ -4,7 +4,7 @@ from itertools import product
 import json
 import math
 
-from .check_archive import METRICS
+from .check_archive import METRICS,read,rows,verify_files
 from .check_delivery import archive,check_panels,partitions
 from .check_recorded_clock import CASES as BASE,verify as verify_clock
 
@@ -78,7 +78,9 @@ def reconcile(data,ref,clips):
 def verify(root=METRICS):
     verify_clock(root)
     meta,ref = archive(root,'recorded_clock_846')
-    manifest,data = archive(root,'recorded_height_852')
+    folder = root/'recorded_height_852'
+    verify_files(folder)
+    manifest,data = read(folder/'manifest.json'),rows(folder/'summary.csv')
     p = manifest['plan']
     expected = sha256(json.dumps(meta['plan'],sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
     if (p['experiment']!='recorded_height852' or p['split']!='development' or p['source']!=expected
