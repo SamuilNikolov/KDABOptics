@@ -1,0 +1,29 @@
+{
+  "code": {
+    "airwatch/motion_fit_report.py": "0935a84e78aab20af396123c8f29dd699dea0e6cf6d34ed3e0764a000b554844",
+    "airwatch/motion_noise.py": "b2829b0ebf8881766dcff99f95e32c3083111ffc17b99a738c277842a1161422",
+    "airwatch/noise_fit.py": "5d93499f32a0e48fa3caa11b009af00d3a0261cf2c22ac3598ea3fe406523956",
+    "airwatch/noise_report.py": "c757079711b18fce3f1325353d1421c2569c47af08cf70b6207261f022f5ebea",
+    "airwatch/precision_replay.py": "162d9560019592ac5d08951f9bdaf5479851c103772753ab28273694b8c04aa5",
+    "airwatch/precision_report.py": "dbad602da5ba2747c92a92d27a04da92490ce2f5244e2f944bdca3e319c4e3d4",
+    "docs/MOTION_NOISE.md": "550c1f948ccdb60d768b97ea3c98c40fcd9d02617aefc885c346314ee36fe9d7"
+  },
+  "experiment": "motion916",
+  "jitter_s": 0.05,
+  "jobs": 680,
+  "lf_tables": {
+    "summary.csv": "0db1c1f6a5a89dded2a5213d67cbc0b23447cc5c755ef39e22a2a0a351904e20"
+  },
+  "methods": [
+    "linked",
+    "aligned_average",
+    "cross",
+    "marginal",
+    "projected",
+    "persistent",
+    "guard"
+  ],
+  "policy": "cautious14_raw18",
+  "reference": "0424b9bddb4ba5e2217cefaf42f114e4b36c887073436b5337f7655c623e0346",
+  "split": "development"
+}
