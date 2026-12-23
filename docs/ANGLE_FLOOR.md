@@ -34,3 +34,16 @@ python -m airwatch.angle_cost "$r/Angle888" --publish "$r/Angle888Tables"
 python -m airwatch.check_angle
 python -m airwatch.check_angle_cost
 ```
+
+## Measured controls
+
+**The false episodes concentrated at long range and began on the sustained level branch.** The [Angle887 table](metrics/angle_887/summary.csv) covers 5,356,800 scheduled reports, paired across methods. Each of the eight settings has 37.2 elapsed hours with 3.298 hours at 5 km or more. The latter group accounted for 19 of 21 Joint5 starts under steady combined noise, and all 15 starts under persistent optical noise alone. No jump branch participated at any episode onset. This finding isolates the affected decision path in these simulations. It cannot isolate the causal effect of distance from the flight patterns, speed and geometry that accompany it.
+
+| Combined setting | Joint5 starts | At ≥5 km | Joint5 starts/h | Extra 0.03° starts/h | Extra 0.06° starts/h |
+|---|---:|---:|---:|---:|---:|
+| Steady | 21 | 19 | 0.565 | 0.242 | 0 |
+| Delay | 25 | 21 | 0.672 | 0.296 | 0 |
+| Interruption | 28 | 26 | 0.753 | 0.242 | 0 |
+| Both | 33 | 29 | 0.887 | 0.269 | 0 |
+
+The 0.03° allowance met the fleet episode goal on every setting but left eight starts at 5 km or more in **each** combined setting. That works out to 2.43 starts per far-range hour. With Joint5 the corresponding rates were 5.76 to 8.79 per hour and 0.206% to 0.252% of eligible far-range samples were active. These settings share random draws. They are correlated repetitions. The 0.06° and 0.09° allowances produced zero starts across the eight settings. This cannot establish a zero false alarm rate, particularly with little far-range exposure. See the [archive manifest](metrics/angle_887/manifest.json).
