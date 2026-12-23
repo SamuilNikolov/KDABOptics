@@ -18,3 +18,21 @@ The [first analytical comparison](PASS_RESULTS.md) identified rapid 3 m position
 * Can the same calculation be made online with bounded memory, with a verified match to the analytical comparison?
 
 Select variants on development draws only. A new confirmation requires new measurement seeds, appropriately separated motion samples and a committed test specification. These experiments address disagreement between measurements. They cannot identify a radio interference source.
+
+## Implemented development comparison
+
+Block889 estimates how often the **additional** rule fires on otherwise unchanged circuits. Use 30 independent draws per aircraft for 12 settings, reusing innovations across related settings. The last four conditions use the earlier development simulator with new seed indices. They include a 3 m to 6 m noise switch every 30 seconds and 6 m noise at different correlations with and without timing jitter. The other eight use the [paired measurement simulator](INTEGRITY_VALIDATION.md). The combined and interrupted condition includes a delay and one second of bearing loss every twenty seconds. A new uninterrupted interval needs 16 reports to test its first peak.
+
+Take the maximum contrast variance over three position models (3 m with correlations 0.4 or 0.9 and 6 m with 0.975) for the limited scale. The wide scale also includes 6 m with correlations 0.4, 0.65 and 0.9. Add the larger optical variance at 0.06° with correlation 0 or 0.95, plus a 0.03° common alignment term. These approximations assume the optical axes rotate very little within a window. They do not bound arbitrary changes in sensor noise. Plain takes the unadjusted norm over the limited scale with threshold 4.75. Timed uses the same scale and threshold after allowing ±250 ms of motion. Four robust rules use that allowance and wide scale with thresholds 4, 4.5, 5 and 5.5. No distributional tail probabilities are implied by these scores.
+
+The clock allowance uses the chord of the endpoint bearings scaled by mean reported range, expressed in the tangent axes at the split. Test a local score maximum at the previous report using the two neighboring scores. Require the original contrast and post-window mean to have cosine above 0.7. Each accepted maximum gives one instantaneous indication. Also count clusters separated by more than 10 s. Starts from this additional detector cannot be added directly to those from another method.
+
+Block890 tests each addition to [Angle60](ANGLE_FLOOR.md). The unchanged baseline wins ties. An earlier block peak uses the original mean contrast, with the time stamp of its first post-split report as a tentative onset. The comparison uses its actual release time. The reported error is measured against the spatial projection at release, so timing error still counts. Reuse the earlier 320 development circuit stations. Draw 360 maneuvers and new measurement errors in a separate namespace. Use all 41 cases, eight profiles and both delays. The controls and shifts remain paired.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m unittest airwatch.test_block_contrast airwatch.test_block_trials
+python -m airwatch.block_controls "$r/Block889" --until $until
+python -m airwatch.block_trials "$r/Block890" --until $until
+```
