@@ -51,3 +51,19 @@ python -m unittest airwatch.test_refit_camera
 Split the analytical development stations by replicate index modulo four. Indices 0 and 1 within each group calibrate, 2 and 3 assess transfer. This keeps both signs within each half of each stratum. Entire correlated groups stay together. Do not fit scale multipliers on the image data. Keep the image reanalysis as a synthetic transfer check on previously studied recordings. Calibration and evaluation reuse underlying circuit paths. This is not prospective validation.
 
 For each fit separately, pool prompt or late paired first measurements of abrupt non-radial spatial changes across calibration stations, profiles, sizes and timing arms. Include wrong signs. Exclude the zero-shift controls, radial-only case and ramp. Compute the empirical 95th percentile (higher order statistic) of distance from the spatial target to the timing segment divided by uncalibrated scale. Use that one multiplier across both families and the image replays. The distance threshold adds an isotropic radius to the segment. The reported lower bound is the larger of zero and nearest segment magnitude minus this radius. A positive lower bound is a sensitivity diagnostic. It is not a new alarm rule or a guarantee of 95% coverage. Show coverage and nonzero bounds among measured responses, and unconditional prompt accuracy over scheduled trials. Preserve the original first estimate and 5 m endpoint for comparison.
+
+## Summary fields and checks
+
+```powershell
+python -m airwatch.refit_report analytic "$r" --publish "$r/Refit895Tables"
+python -m airwatch.refit_report images "$r" --publish "$r/Refit896Tables"
+python -m airwatch.check_refit
+```
+
+The image report loads the archived analytical factors. Both reports check the original pooled accuracy counts against the previous tables and the image report additionally checks the exact first responses. The analytical trial deliberately masks early responses, so its raw count may be lower. A checked but incomplete image window retains its original count and contributes no refit, even if a later window is complete.
+
+* `measured` needs a response on a quiet matched pair and, for image estimates, verified attribution. All error quantiles and coverage counts are conditional on this denominator, even for wrong directions and late releases. Divide `accurate` by `stations` for first-response performance including misses.
+* `required` is the minimum distance from the target to the ±250 ms segment. `timing_compatible` counts prompt signed estimates whose required distance is at most 5 m. The unknown timing correction is never chosen using the target for online estimates.
+* `covered` counts targets inside the enlarged segment. `positive` counts bounds that exclude zero. Their intersection is `positive_covered`. A coverage failure and a bound that includes zero answer different questions.
+* `up_positive` counts up-component intervals that exclude zero in either direction. `up_correct` requires a matching sign. Use these fields on vertical or sloped changes. Tiny up projections of horizontal displacements carry little practical information about altitude. `planar_error` is absolute right-axis error for optical fits and horizontal EN error norm for ENU.
+* The image case name includes its nominal shift, so `size` is left at zero for this family. `mixed` includes 200 ms extra delay and 25 m north. The known delay is excluded from the spatial scoring target. `exact` counts selection of the first changed packet, independent of the final vector accuracy.
