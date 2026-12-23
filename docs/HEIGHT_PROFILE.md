@@ -56,6 +56,8 @@ The constant model improved from 97 to 144 paired signs for 10 m height alone wh
 
 Allowing unrestricted horizontal drift removed the 29 verified false signs, at the cost of very wide intervals. For 10 m height alone their median width reached 433.89 m. The selection heuristic retained all 29 false signs. The optical discrepancy monitor can flag movement without being able to resolve which spatial component changed. Its [detection counts](REPORT_STEPS.md) answer a different question.
 
+The [horizontal sensitivity study](ELEVATION.md) tests intermediate assumptions about horizontal error and shows how the height interval changes with each assumption.
+
 ## Local arrival stream
 
 The CLI reads the [mixed arrival format](DELIVERY.md) from a file or standard input. It emits one JSON line per released target packet. Times refer to the report endpoint, the midpoint of the fitted interval and the actual decision time. A solution requires one second of optical observations beyond the endpoint and may be delayed further by transport. Incomplete or interrupted links must warm up again.
