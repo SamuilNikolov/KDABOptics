@@ -26,6 +26,20 @@ RecordedHeight852 repeats the fixed endpoint of RecordedClock846 using independe
 
 For both studies, a paired detection needs the correct sign and a valid control whose interval contains zero. For combinations, use the corresponding horizontal or timing discrepancy alone as the control. The radial intervention varies with the sightline and has no constant height target. It receives no height error score. Clock-study vector counts are included only where that baseline ran. A measured vertical difference cannot establish a cause.
 
+## Local arrival stream
+
+The CLI reads the [mixed arrival format](DELIVERY.md) from a file or standard input. It emits one JSON line per released target packet. Times refer to the report endpoint, the midpoint of the fitted interval and the actual decision time. A solution requires one second of optical observations beyond the endpoint and may be delayed further by transport. Incomplete or interrupted links must warm up again.
+
+```powershell
+$r = "Results/Recognition/weather"
+python -m airwatch.delivery_replay "$r/SingleOffset835" --profile prompt --seed 0 --output "$r/axis-input.jsonl"
+python -m airwatch.axis_stream --events "$r/axis-input.jsonl" --id S04 --model constant --duration 6 --hold-ms 250 --bound 0.25
+```
+
+Inspect each axis separately. `bounded` means a finite interval exists. It can be hundreds of metres wide. Read `low_m`, `high_m` and `sign` before using `estimate_m`. A sign of zero means the interval still includes zero. The point estimates have no independent field accuracy guarantee. An inconsistent fit has no usable axes.
+
+On the [A320neo replay](DISPLACEMENT.md), the CLI matched the in-memory estimates across all 80 reports. The visual track was unchanged while the reported position shifted 25 m north and 10 m up from 4 to 12 s. In the ten fully shifted six-second windows the constant model returned a positive vertical sign every time. The median estimate was +9.83 m, with median endpoints +2.05 and +17.56 m. The first decision was available 11.30 s into the clip. Although the north point estimate had a median of +21.25 m, the median endpoints were −165.16 and +206.09 m. No north sign was resolved. Allowing arbitrary horizontal drift also left the vertical sign unresolved in all ten windows. This is one synthetic sequence with exact baseline reports and an assumed 3 m noise scale. Its overlapping windows are not independent trials.
+
 ## Local reproduction
 
 Run the two clock studies first. Use the research dependencies, local cached inputs and fresh destinations. Allow each campaign to finish before starting the next.
