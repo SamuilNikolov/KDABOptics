@@ -57,3 +57,13 @@ Simulate 80 prior and 45 subsequent reports with intervals near 200 ms and selec
 | Combined | 6 m / 0.975 | 0.06° / 0.95 | 0.03° | 40 ms |
 
 Position standard deviations apply to each ENU coordinate and angular standard deviations to both tangent axes. Clip jitter at ±120 ms. When a report has both a fixed delay and sampling jitter, evaluate its position once at the jointly shifted time. A camera calibration error stays fixed for the station. Scoring must retain both apparent disagreements in the absence of any spatial intervention and undetected shifts, including when matched baseline errors already triggered an indication.
+
+## Counting independent opportunities
+
+For binary endpoints, `airwatch.station_precision.binary` takes one paired row per station in a **single** condition and intervention. Treat an unavailable estimate as a failure for an unconditional measurement success endpoint. Publish the number of unavailable estimates separately. Never pool profiles, interventions, repeated video frames or fitted windows as additional independent stations. Coupled arms always use the same station. Keep the circuit and independent path families separate.
+
+Report the candidate and reference totals, paired gains and losses, and the change in success proportion. The weights are each stratum's share of the allocated stations. The descriptive standard error uses the sum over strata of sample variance times stratum count, divided after taking the square root by the total number of stations. Compute it directly on within-station differences for paired comparisons. A stratum with only one station makes that standard error unavailable.
+
+Under independent draws conditional on the design, a conservative pointwise Hoeffding interval extends by the outcome width times √(log(2/α)/(2n)) on each side. Width is one for a binary proportion and two for a paired difference. Intersect with the possible outcome range. When an arm sees zero occurrences of an outcome in n trials, the separate one-sided upper bound on that unseen outcome is 1 − α^(1/n). The product of independent nonoccurrence probabilities is at most the nth power of their arithmetic mean. This allows unequal probabilities across predetermined stations. At α = 0.05, zero events over 320 independent draws still permits a mean probability around 0.93%. No such interpretation applies to 320 overlapping windows from one recording.
+
+These intervals quantify sampling variability under the generator only. They are pointwise and give no simultaneous guarantee over a sweep. A family of primary comparisons needs a predeclared multiplicity rule. No interval here bounds simulator bias or field error.
