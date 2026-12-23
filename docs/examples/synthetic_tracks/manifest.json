@@ -1,0 +1,26 @@
+{
+  "heavy": {
+    "counts": {
+      "frame": 480,
+      "report": 80,
+      "tick": 2100
+    },
+    "hold_ms": 250,
+    "id": "A",
+    "kind": "synthetic",
+    "lf_sha256": "a4afe6412d61a21fdc34e3c8b4ffedb343af06cf041586de93750d900b1f1116",
+    "source_events": "fde2d97c5b580ad77cbca9f095d05a9c54f3ccdddeaf8da4b6f178a5d5c8bfda"
+  },
+  "squall": {
+    "counts": {
+      "frame": 474,
+      "report": 80,
+      "tick": 2099
+    },
+    "hold_ms": 250,
+    "id": "S04",
+    "kind": "synthetic",
+    "lf_sha256": "eb829b92015de8dd8b847571c0a451bc7bbadf5994145ad621cfc770c353c7f4",
+    "source_events": "371a394b5e554279f3ee301e7387b1d4343f7055d020d41619f0ff83e7501148"
+  }
+}
