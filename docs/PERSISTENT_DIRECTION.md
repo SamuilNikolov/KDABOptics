@@ -45,3 +45,22 @@ Archive and independently verify the circuit tables after completion.
 python -m airwatch.persistent_report "$r" "$r/Persistent873" --publish "$r/Persistent873Tables"
 python -m airwatch.check_persistent
 ```
+
+## Directional sensitivity protocol
+
+Sustained874 uses 320 development stations and the original [Dose866](DIRECTIONAL_SENSITIVITY.md) sampling and noise settings. The six additional stress settings use the same observation geometry, nominal camera noise and no extra 200 ms delay. The four directional sweeps are vertical, instantaneous lateral, fixed horizontal at the initial azimuth and fixed at +45° relative to that azimuth. Each uses 13 magnitudes between 3 and 150 m. There is also one control with no spatial change and one 150 m displacement remaining along the full three-dimensional ray. This gives 5,120 paired sets of 54 scenarios and eight policies.
+
+Every original Fast and Peak first response, first error and sign must match the corresponding reference. A paired sign requires no early alarm, a quiet zero-shift counterpart and alignment of the first transverse estimate with a rolling target of at least 0.1 m. Additional indications do not change the Peak region. They cannot be interpreted as a positive lower bound when that region still covers zero.
+
+The comparison distinguishes three errors.
+
+- At the first response, compare the measured mean with the true transverse vector averaged over exactly the same packets.
+- At the same response, compare that mean with the current injected transverse component. This measures how much the rolling estimate lags a step.
+- Update the estimate at the first report at least 2.2 seconds after that response. Compare with the current injected vector again. Keep that update even if the alert clears. Report missing updates beyond the end of observation. Compare errors on identical eligible follow-up pairs to avoid censoring bias.
+
+Each delay refers to the following 30 Hz camera exposure. Rendering, inference and transport are excluded. A continuous optical link is assumed and no reference is used in forming the measurements or selecting the alert.
+
+```powershell
+python -m airwatch.sustained_campaign "$r" "$r/Sustained874" --until $until
+python -m unittest airwatch.test_sustained_grid airwatch.test_sustained_trial
+```
