@@ -1,0 +1,278 @@
+{
+  "cases": [
+    [
+      "control",
+      0
+    ],
+    [
+      "lateral",
+      10
+    ],
+    [
+      "lateral",
+      15
+    ],
+    [
+      "lateral",
+      25
+    ],
+    [
+      "lateral",
+      50
+    ],
+    [
+      "lateral",
+      100
+    ],
+    [
+      "vertical",
+      10
+    ],
+    [
+      "vertical",
+      15
+    ],
+    [
+      "vertical",
+      25
+    ],
+    [
+      "vertical",
+      50
+    ],
+    [
+      "vertical",
+      100
+    ],
+    [
+      "oblique",
+      25
+    ],
+    [
+      "sloped",
+      25
+    ],
+    [
+      "east",
+      25
+    ],
+    [
+      "north",
+      25
+    ],
+    [
+      "forward",
+      100
+    ],
+    [
+      "radial",
+      150
+    ],
+    [
+      "ramp",
+      1
+    ],
+    [
+      "ramp",
+      2
+    ]
+  ],
+  "code": {
+    "Data/Circuits/A320neo.bin": "ffbcbf0c7e490cbc626a3fd200c8112bef13e6e7c4f062c970246a2ee14db017",
+    "Data/Circuits/B739.bin": "7ad02e9ced0cdc924137e8c2ff5e83cff5ff2312f4f014f114b4c4856366430b",
+    "Data/Circuits/C172P.bin": "88f6bce1d44c5dde8d3723b47e479236ea42b7ed7a49f22acaf9ff748c108c66",
+    "Data/Circuits/DA42.bin": "53d9750659d3fd5856213b802adb4c62c1da7ccdc94639ed10a2e7a8e4545f7a",
+    "Data/Circuits/DA62.bin": "ea58e72da0e380c2fc5818bd008fc60f86f61a3c3a42ed39aef64b240f29e929",
+    "Data/circuits.json": "e984d7e63311b5b491851874dfdb7e6f38a603fe408c59430dc1f1799096a612",
+    "airwatch/adaptive_contrast.py": "b90aa423c52d3ec36a2111da0868fb724a7c5baa4fa99c3f30d7927110e88ae4",
+    "airwatch/adaptive_controls.py": "2e64150147c430268d83a304bc425a837390a481ba312967a00f590108124d42",
+    "airwatch/adaptive_trials.py": "5252456b5ca5b7a434f74f12c61321b25306af036d087962aa480948304e7c9a",
+    "airwatch/analytic_pass.py": "89b200d9455599a5af442249a587d1aab27c7e86fdb9c4ec777ac7a27d4535ef",
+    "airwatch/angle_floor.py": "5c8a3cbd43b3970bbee48297d7e539760e0fae6ae45f84a9e3dce15f2e90b871",
+    "airwatch/block_contrast.py": "fd2c9a590e19076785c737f843c82d46d0ec4fa1ed43e0b2b15a80c59dc94a09",
+    "airwatch/block_controls.py": "d830afce85d4546c429980e8e9deda4e8e053c6ac2d0cb4c5b9f84f88e13891d",
+    "airwatch/cadence_campaign.py": "a544cd22970df4c7fa3cc9ae1c9dcb57f660cbc8387ebe19f895f35497797279",
+    "airwatch/check_archive.py": "2e852edb19882312d7809c017dcd046cf38cf1fee94a28c0f43e48a4fa239228",
+    "airwatch/check_block.py": "2b194718c0e6a4a6150d36472e3fd8f35a60cb6947f39f3dafe01cc9ceded261",
+    "airwatch/check_confirmation.py": "c15c49ee09466900f80a3cfee9e4d300bba02fcaaab4d4219a5836649ce78fc3",
+    "airwatch/check_delivery.py": "c3a3ae33c9a2f1d24a59963261b7851ef78ebab802fe5ae29be4089ee8c8d25f",
+    "airwatch/check_gate.py": "cb323c0362d126e6d5fe89b1978ea20037a0372d45def31d61e31ef52bab3c69",
+    "airwatch/check_pass.py": "f63cabe183d7fb0302ec49f7965af487ea5ac244d36b4a48d8ebd8c0161d5039",
+    "airwatch/check_transition.py": "e569be53d2d3ef259ac8b35b0ac3fa272d00313d01f4378acfcdd4c9b417c9c4",
+    "airwatch/compare.py": "a57123fee29fbcbe20b04bcc6d6113c34e2c2e971d6d3fe168752ebf35ee8a8e",
+    "airwatch/confirm_campaign.py": "692f10eaf05a396d0bd943595fc13275ec0e4f0ead30a79b9958c35256771a63",
+    "airwatch/confirm_measurements.py": "d0bdb4c0adf63147ae25d07323d1e59a8f2e0441dbf8bcf2ce7949ffe6533480",
+    "airwatch/confirm_protocol.py": "bc0c1e86beb782065f9994ada1b065f180e522761dd74842e2318a845816ffff",
+    "airwatch/confirm_report.py": "eafd4dfca9691e6087f499a6272f1229e9953c0a5ec4cd350cb6ebbeec095808",
+    "airwatch/control_exposure.py": "b240c767b44b2469e6e05dfb9f6d20db5c2c0987e0e10bd4e3fb1b833aae9be4",
+    "airwatch/displacement.py": "a75e27a6b7945ec1b09b0636d9264c6f4b6755caabd858ccd303b5fdb88815d6",
+    "airwatch/dose_grid.py": "08e2d3466492c052caad707afcad0871503bce5214906a6d90497d755834c43c",
+    "airwatch/dose_report.py": "19c0c42dd149c82a9e33713b3aa610671377b2fca7da79f03901ce12bc91540a",
+    "airwatch/elevation_batch.py": "b12e7334bd28a30cb872f61d8b9aad50b7992d3e7ee725209aca0446a764393c",
+    "airwatch/gap_evidence.py": "57205d7eec3017f96458bedae4dc3f081655b877903772a6bcc361d12e6e407f",
+    "airwatch/gate_controls.py": "d2f6df797b257c690dbdec786195d2ea5022cb8fe343ac0be73b19051b43e59c",
+    "airwatch/gate_report.py": "475f60a5145b2859b70b1252bdd6c817db7a12954280714bbfe181b25fb67df6",
+    "airwatch/gate_selection.py": "1596d8b06ba18dba37dfa52c47a279a93cc4c06ec0b372cd3ebc991b8326823b",
+    "airwatch/gate_trials.py": "cde6a8fba47e12bd1313228e9f976db019afad530b3dbcc0fd35232530ba8eb5",
+    "airwatch/geometry.py": "bfd4af817aafd28d12be0da1968fb9f2bbae42243a0c0bec9b4060108c0948a8",
+    "airwatch/integrity.py": "aeda4a12b969cc32c6be028cac04bcc1e47509f2dabd81af454fee819b3c647b",
+    "airwatch/integrity_inputs.py": "1adacf1f660a1c1de0a87e5f25d9f702845f516f19f0a60e24b8abd2de9a3df0",
+    "airwatch/joint_change.py": "bfcf2711ac10b8ec7c90747deea22b6ad4c41e068123f66f2d91060b5581c9bc",
+    "airwatch/joint_controls.py": "6922292dfbc575526ea3f8ad18daa8610a102be1cb4695e6e470abf3ad5aa9b0",
+    "airwatch/local_replay.py": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+    "airwatch/onset_refit.py": "3f4f2cf33c4f7137616f2e2f643b7851dfd104a3d3f32d1a5495e5d40df4b2a7",
+    "airwatch/optical_velocity.py": "de01b32a2df7c74db383fb2b277a9d1851008f49d64c9358c8c54e996e545bfb",
+    "airwatch/pass_assessment.py": "756861673a8c87a3bee6ea707f8bf260bc810b29aef447cee47207221cdf9979",
+    "airwatch/pass_campaign.py": "7834a260b82a406a2d87cb3366c5e08c8ce1e11285daf0e648441ffac9648531",
+    "airwatch/pass_interventions.py": "79b6a8e9d045f3bd19a99a4a9ca82c79838b2ebf7e565a4c8f5a0a3dcd9326a4",
+    "airwatch/pass_measurements.py": "051588198ec99daef6eeb0c260bfdf5fa2ef7b109a5948a0df056fd5d3b50287",
+    "airwatch/pass_panels.py": "eb59a2aadba0d4d0e6c1ccea7b47fba24e337a09efeb1556e37bca84cc4cf68b",
+    "airwatch/pass_protocol.py": "9a6f66eb8f4f0444150c3f05ed15610e4f1d8461aa34c6384b860ff471b25db6",
+    "airwatch/pass_report.py": "fac8ae8910c60faf4e27edbf1992d38c6ec927b2591de46914471e2faf17ea81",
+    "airwatch/pass_schedule.py": "203bb9d548a343446fc2cc1b8cac6d163066cadf3def4df7b43c4126b1f13da5",
+    "airwatch/pass_selection.py": "0f14355978efe369d66bffcf78abcec5c05280d44a0db77dffc5a7023a112d8b",
+    "airwatch/pass_validation.py": "0c897a613af4627722cc07e7a51951f126959d63f23aed3915a1a8958c8e2bc7",
+    "airwatch/phase_inputs.py": "d15c354c39dbcc3f17371deabdbc3c62003648197291a1705a453d5b8f0fe0e9",
+    "airwatch/prior_scatter.py": "956f06215ee466eed9e0ddd95e0010c3075fd1eb3015566aed5645dc9c2e8fcc",
+    "airwatch/recordings.py": "0db087047066aa9af4657f2e095af9e3b32ddbd87269796fc62112f46fafb520",
+    "airwatch/release_gate.py": "8b0c4d75a32bb8bffd7c241c9c159e80e16f18e252f54dbbecd09585da213e04",
+    "airwatch/release_precision.py": "585b8d604eb0803b30ba32fc6c985aca0577dab6a08da188b19f2447e9465417",
+    "airwatch/reserve_protocol.py": "ed36f54a03ad746ee1ea10c94b5e716e3a4ada4d9b6f761e0778bf462d12c998",
+    "airwatch/scale_changes.py": "f4dc107cddcedb06d4686bb96b21179507e319fb44119a68b273dae0129827b8",
+    "airwatch/scale_controls.py": "2e7ddb5018d6ec30215a961ade664183357a568bff8d685ed0a6914f761ce815",
+    "airwatch/scale_trials.py": "346f1bdea13a2f5a1f48def8f5d2e0744e0bd669bee07a76690b154d3afee668",
+    "airwatch/score.py": "399a051be2b7ef0e5acb906ff44d05b6e599cd6d3254d6241404d7bc4a70aab8",
+    "airwatch/startup_controls.py": "73bd7a99ab68752cb29933401c338706701a7e9965ae734ab6457979a05e5e58",
+    "airwatch/station_precision.py": "af76f27f0ad41aaf30caa6646e1ea375d4cb29239082868e18ab9475443e86e1",
+    "airwatch/step_evidence.py": "541ea47b4799c7a22dd3e4bbd33d1112806ac4c492754d4c424b40bc36d7c939",
+    "airwatch/stress_noise.py": "49888522318375ff9fd0a9aa64130863fcd3882c98842f5fe7f2061fe0c94c5a",
+    "airwatch/track_audit.py": "8896d6e9db9613c0cdecd1017a3c1079c55eac078ab8b0e414bb98d276ce507c",
+    "airwatch/transition_report.py": "c4678d541242412c036d95332b3a29bd08ceee16bb9d79d5cf5946f436dede7b",
+    "airwatch/weather_campaign.py": "409e9a2e631660660a4ff11de2a822467000130fe61a4768413bf9cb1730d46e",
+    "docs/INTEGRITY_VALIDATION.md": "bc7e2db975ce712a8eb4099f77772d79995f36280a38601006c14a7e16995f14",
+    "docs/RELEASE_CONFIRMATION.md": "1e5721104d5af50441be9ec25f3e322e934ccfaaf85f103e77ed8261ff2bd335",
+    "docs/RELEASE_GATE.md": "4b0f81e9b86cb5c7b5b50e57fb4077446c71ba99c310405fe644eb8489300ffb",
+    "docs/metrics/gate_901/manifest.json": "331459d8750d8cc5f30cd5ef51cb34fd7e1f631ae9e880b0a15fa2da602e0402",
+    "docs/metrics/gate_902/manifest.json": "2d406782c7f8375b0e6f823a6a8c27b8d94bd131182f5664815812bb000c569b",
+    "docs/metrics/joint_875/manifest.json": "87d700177d3aa577b8e763bd27d94a0d049c2249e1770dba7c4bb75a0fbda2c6",
+    "docs/metrics/joint_876/manifest.json": "ffea3c20b4d5af5a486c06516a2c3a8ee236aee49632910456403feecd69a5a4",
+    "flight.py": "4a728c04fb13a4badaed7005e3175861516e06383fae76b9c941becdf18ea95e",
+    "sitegeo.py": "ba37fdbd08f46b953ed133924af6fe68c6603a40cf61820e53fe418410fd8e14"
+  },
+  "control_repeats": 60,
+  "control_start": 50000,
+  "controls": [
+    "nominal",
+    "switch",
+    "middle6",
+    "tail6",
+    "sudden6",
+    "both",
+    "combined",
+    "delay",
+    "reset3",
+    "reset6",
+    "reset_switch",
+    "quick",
+    "larger",
+    "slow",
+    "persistent_optics"
+  ],
+  "delays": [
+    0,
+    200
+  ],
+  "experiment": "confirm903_904",
+  "first": 1000,
+  "methods": [
+    "angle60",
+    "cautious14",
+    "cautious14_raw18"
+  ],
+  "namespace": "KDAB-release-confirmation-903-904-v1",
+  "primary": [
+    [
+      "nominal",
+      0,
+      "lateral",
+      25,
+      "accurate"
+    ],
+    [
+      "quick",
+      0,
+      "lateral",
+      25,
+      "accurate"
+    ],
+    [
+      "switch",
+      0,
+      "vertical",
+      25,
+      "accurate"
+    ],
+    [
+      "combined",
+      200,
+      "sloped",
+      25,
+      "accurate"
+    ],
+    [
+      "reset_switch",
+      0,
+      "lateral",
+      25,
+      "accurate"
+    ],
+    [
+      "reset6",
+      0,
+      "radial",
+      150,
+      "raw"
+    ]
+  ],
+  "repeats": {
+    "circuit": 40,
+    "maneuver": 90
+  },
+  "schedules": {
+    "controls": {
+      "count": 4500,
+      "hash": "33c932f37c8d042231faa4a1830d816fd9f0bf5ad13f769a46d77464f938f915"
+    },
+    "shifts": {
+      "count": 3220,
+      "hash": "9779e8d8b48a57ca2101de4c695e7ed157e08b52408e2eca2023015edbe67f5f"
+    }
+  },
+  "settings": [
+    "nominal",
+    "quick",
+    "middle6",
+    "tail6",
+    "slow",
+    "switch",
+    "combined",
+    "reset6",
+    "reset_switch"
+  ],
+  "software": {
+    "numpy": "2.1.3",
+    "python": "3.13.0"
+  },
+  "split": "prospective",
+  "tail": 0.0005208333333333333,
+  "winner": {
+    "active_fraction": 2.8263795423956932e-05,
+    "eligible": true,
+    "limit_ratio": 0.5806451612903226,
+    "method": "cautious14_raw18",
+    "radial": 0.027777777777777776,
+    "small": 2156,
+    "starts_per_hour": 0.2903225806451613,
+    "target": 15871
+  }
+}
