@@ -103,3 +103,21 @@ All 12,000 comparisons passed the receipt and pairing checks. The dominant devel
 Each row covers 20.67 hours of synthetic exposure. The values are episode counts. Requiring additional level evidence reduced the 17 isolated Change5 responses under Timed quick6 to zero for Joint5. In the switching condition Joint5 retained seven episodes, each on a different circuit, and increased active samples from Peak's 20 to 31. The six combined episodes under Joint5 exceeded Peak's five. The worst Joint5 rate was 0.339 starts per simulated hour. These development runs reuse trajectories and noise draws. They do not establish false-alarm rates from real camera observations.
 
 [Comparison by condition](metrics/joint_875/summary.csv) · [Per-circuit results](metrics/joint_875/circuits.csv) · [Checksums](metrics/joint_875/manifest.json)
+
+## Joint876 sensitivity and first estimates
+
+The 2,211,840 development comparisons reuse 320 analytical stations. The table shows 25 m lateral steps with no added delay. Denominators include all 320 stations for each policy, including those with prior indications or nonquiet control streams. Onset errors and the within-5 m counts use only the indicated attached fits. The optical and rolling measurements are compared with the same injected transverse step at onset.
+
+| Profile | Peak signed | Floor signed | Joint5 signed | Joint5 attached | Median optical / rolling error (m) | Within 5 m, optical / rolling |
+|---|---:|---:|---:|---:|---:|---:|
+| Matched | 286 | 45 | 258 | 258 | 2.16 / 9.56 | 249 / 40 |
+| Long6 | 174 | 102 | 253 | 252 | 2.13 / 10.32 | 243 / 23 |
+| Larger noise | 204 | 117 | 216 | 199 | 3.76 / 10.60 | 140 / 8 |
+| Short memory | 7 | 0 | 81 | 81 | 5.69 / 9.15 | 35 / 4 |
+| Quick6 | 0 | 0 | 22 | 22 | 12.36 / 9.47 | 0 / 1 |
+
+Joint5 improved the estimate at the first response in 246 of 258 matched attached cases. Its median response delay was 1.27 s. It lost 29 signed responses and gained one compared with Peak under matched noise. Under Long6 it gained 105 and lost 26. Peak had 196 quiet Long6 controls and Joint5 had 320, so the difference includes how often the monitoring rule had already responded to noise.
+
+Matched 10 m and 15 m lateral shifts produced only 13 and 139 Joint5 signed responses, respectively. For matched 50, 100 and 150 m lateral shifts, all 320 stations in each group responded with the correct direction and the attached fits identified the first altered packet in all three groups. At 150 m the median optical change error was 2.39 m compared with 106.79 m for the immediate rolling estimate. These results assume an abrupt step and a continuous optical association. Quick6 illustrates the cost of rapid position errors. None of its 22 attached optical estimates at 25 m was within 5 m.
+
+[Timing, sensitivity and estimate errors](metrics/joint_876/summary.csv) · [Checksums](metrics/joint_876/manifest.json) · [Selection rule](INTEGRITY_VALIDATION.md)

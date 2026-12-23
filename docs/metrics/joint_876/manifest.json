@@ -1,0 +1,281 @@
+{
+  "comparisons": 2211840,
+  "lf_tables": {
+    "summary.csv": "11346cb3694602a437e6733051a326d3efe713c133c5dbbfaf64294ace53067c"
+  },
+  "plan": {
+    "channels": {
+      "change4": [
+        4.0,
+        3.0,
+        null
+      ],
+      "change5": [
+        5.0,
+        4.0,
+        null
+      ],
+      "joint3": [
+        3.0,
+        3.0,
+        "peak"
+      ],
+      "joint4": [
+        4.0,
+        3.0,
+        "nominal"
+      ],
+      "joint5": [
+        5.0,
+        4.0,
+        "nominal"
+      ],
+      "joint_soft": [
+        4.0,
+        3.0,
+        "soft"
+      ]
+    },
+    "code": {
+      "dose_grid": "08e2d3466492c052caad707afcad0871503bce5214906a6d90497d755834c43c",
+      "dose_trial": "edbb7b30a7e247e6e8f264809babfbdcc5296fa83cb7e7bf26d10829686e0bdc",
+      "joint_change": "bfcf2711ac10b8ec7c90747deea22b6ad4c41e068123f66f2d91060b5581c9bc",
+      "joint_controls": "6922292dfbc575526ea3f8ad18daa8610a102be1cb4695e6e470abf3ad5aa9b0",
+      "joint_sensitivity": "e4f1aa57c01810c9566d1a295f96efb7fe3b41d7f6c918469aaed034969d067e",
+      "local_replay": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "phase_inputs": "d15c354c39dbcc3f17371deabdbc3c62003648197291a1705a453d5b8f0fe0e9",
+      "stress_noise": "49888522318375ff9fd0a9aa64130863fcd3882c98842f5fe7f2061fe0c94c5a",
+      "sustained_trial": "e87378755d30dcb958f4a020ea919da841e62dcfe4af5d165988db423da3b4af"
+    },
+    "experiment": "joint876",
+    "floor": [
+      6.0,
+      0.975,
+      4.75
+    ],
+    "grid": [
+      [
+        "control",
+        0
+      ],
+      [
+        "az0",
+        3
+      ],
+      [
+        "az0",
+        5
+      ],
+      [
+        "az0",
+        8
+      ],
+      [
+        "az0",
+        10
+      ],
+      [
+        "az0",
+        12
+      ],
+      [
+        "az0",
+        15
+      ],
+      [
+        "az0",
+        20
+      ],
+      [
+        "az0",
+        25
+      ],
+      [
+        "az0",
+        35
+      ],
+      [
+        "az0",
+        50
+      ],
+      [
+        "az0",
+        75
+      ],
+      [
+        "az0",
+        100
+      ],
+      [
+        "az0",
+        150
+      ],
+      [
+        "az45",
+        3
+      ],
+      [
+        "az45",
+        5
+      ],
+      [
+        "az45",
+        8
+      ],
+      [
+        "az45",
+        10
+      ],
+      [
+        "az45",
+        12
+      ],
+      [
+        "az45",
+        15
+      ],
+      [
+        "az45",
+        20
+      ],
+      [
+        "az45",
+        25
+      ],
+      [
+        "az45",
+        35
+      ],
+      [
+        "az45",
+        50
+      ],
+      [
+        "az45",
+        75
+      ],
+      [
+        "az45",
+        100
+      ],
+      [
+        "az45",
+        150
+      ],
+      [
+        "up",
+        3
+      ],
+      [
+        "up",
+        5
+      ],
+      [
+        "up",
+        8
+      ],
+      [
+        "up",
+        10
+      ],
+      [
+        "up",
+        12
+      ],
+      [
+        "up",
+        15
+      ],
+      [
+        "up",
+        20
+      ],
+      [
+        "up",
+        25
+      ],
+      [
+        "up",
+        35
+      ],
+      [
+        "up",
+        50
+      ],
+      [
+        "up",
+        75
+      ],
+      [
+        "up",
+        100
+      ],
+      [
+        "up",
+        150
+      ],
+      [
+        "lateral",
+        3
+      ],
+      [
+        "lateral",
+        5
+      ],
+      [
+        "lateral",
+        8
+      ],
+      [
+        "lateral",
+        10
+      ],
+      [
+        "lateral",
+        12
+      ],
+      [
+        "lateral",
+        15
+      ],
+      [
+        "lateral",
+        20
+      ],
+      [
+        "lateral",
+        25
+      ],
+      [
+        "lateral",
+        35
+      ],
+      [
+        "lateral",
+        50
+      ],
+      [
+        "lateral",
+        75
+      ],
+      [
+        "lateral",
+        100
+      ],
+      [
+        "lateral",
+        150
+      ],
+      [
+        "radial",
+        150
+      ]
+    ],
+    "keep": 8,
+    "prior": "ea2fc229bcee11d5dc855fbf00d105902ef51efb21d86e0f68f12c6d999a8d1a",
+    "split": "development",
+    "tasks": "08e1cd50c33c81935baef49e5248eb6cf958ecf14aa7b99765fc5153de004e21"
+  },
+  "report": "5c96faa553064c3321a9d7de655e31ef5ba8a300f22e6d660dd20606ac4c26c5",
+  "results": "f642731a5f5760297e5b525693e1927c7c3698d6bc74f2e1898d668a7cb96356"
+}
