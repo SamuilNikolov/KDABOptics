@@ -1,6 +1,7 @@
 """Prepare a source-bound analytical validation plan without drawing stations."""
 import argparse
 from dataclasses import asdict
+from hashlib import sha256
 import platform
 import subprocess
 
@@ -20,6 +21,13 @@ PLAN = PROJECT/'docs'/'PASS_878.json'
 NAMESPACE = 'KDAB-analytical-confirmation-878-v1'
 
 
+def fingerprint_file(path):
+    """Match tracked text on LF and CRLF checkouts. Binary asset bytes are exact."""
+    if path.suffix in ('.py','.json','.md'):
+        return sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
+    return digest(path)
+
+
 def design(candidate):
     if candidate not in CHANNELS:
         raise ValueError('expected a development change candidate')
@@ -29,9 +37,10 @@ def design(candidate):
              'pass_panels','station_precision','analytic_pass','phase_inputs','joint_change',
              'dose_grid','dose_report','prior_scatter','step_evidence','local_replay',
              'reserve_protocol','weather_campaign','recordings','score')
-    code = fingerprint()
-    for path in ['airwatch/'+name+'.py' for name in files]+['docs/INTEGRITY_VALIDATION.md']:
-        code[path] = digest(PROJECT/path)
+    sources = set(fingerprint())|{'airwatch/'+name+'.py' for name in files}
+    sources.update(('docs/INTEGRITY_VALIDATION.md','docs/metrics/joint_875/manifest.json',
+                    'docs/metrics/joint_876/manifest.json'))
+    code = {path:fingerprint_file(PROJECT/path) for path in sorted(sources)}
     return dict(experiment='pass878',split='prospective',namespace=NAMESPACE,code=code,
                 software=dict(numpy=np.__version__,python=platform.python_version()),
                 tasks=identifier(entries),stations=len(entries),repeats=REPEATS,

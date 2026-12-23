@@ -14,6 +14,15 @@ from .test_analytic_pass import EXAMPLE
 
 
 class ProtocolTests(unittest.TestCase):
+    def test_checkout_conventions(self):
+        with TemporaryDirectory() as tmp:
+            for suffix in ('.py','.json','.md','.bin'):
+                path = Path(tmp)/('input'+suffix)
+                path.write_bytes(b'abc\r\n')
+                old = pass_protocol.fingerprint_file(path)
+                path.write_bytes(b'abc\n')
+                self.assertEqual(old==pass_protocol.fingerprint_file(path),suffix!='.bin')
+
     def test_reject_uncommitted_or_changed_inputs_before_sampling(self):
         with patch('airwatch.pass_schedule.np.random.default_rng',side_effect=AssertionError):
             plan = pass_protocol.design('joint5')

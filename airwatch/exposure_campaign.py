@@ -7,7 +7,7 @@ from flight import Fleet
 from . import local_replay,pass_protocol
 from .control_exposure import REPEATS,SETTINGS,evaluate,tasks,validate
 from .recordings import read
-from .reserve_protocol import PROJECT,digest,identifier,write_once
+from .reserve_protocol import PROJECT,identifier,write_once
 
 PLAN = PROJECT/'docs'/'EXPOSURE_879.json'
 
@@ -15,7 +15,7 @@ PLAN = PROJECT/'docs'/'EXPOSURE_879.json'
 def design(pass_plan):
     files = ('control_exposure','joint_controls','gap_evidence','exposure_campaign',
              'exposure_report','check_exposure')
-    code = {f:digest(PROJECT/'airwatch'/(f+'.py')) for f in files}
+    code = {f:pass_protocol.fingerprint_file(PROJECT/'airwatch'/(f+'.py')) for f in files}
     return dict(experiment='exposure879',split='prospective',prior=identifier(pass_plan),
                 methods=pass_plan['methods'],repeats=REPEATS,settings=[list(v) for v in SETTINGS],
                 tasks=identifier(list(tasks())),namespace='KDAB-exposure-879-v1',code=code)
