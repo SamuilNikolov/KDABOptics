@@ -1,0 +1,46 @@
+{
+  "comparisons": 7200,
+  "formatter": "081bd5b6c3cc162afdf4fa5d771951015c469da96e1bfbcab311d73c8fbda0b5",
+  "lf_tables": {
+    "circuits.csv": "1edb2a340c60accb86a3f5de10d22698550282446f6729499b05b18a7372afc6",
+    "summary.csv": "c2ff9b91d59a06a239ca761ebeb1d4aa7d347a73bff1cf360eb067092128892a"
+  },
+  "plan": {
+    "code": {
+      "local_replay": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "memory_controls": "f528057f953c625107e9799071f17ab1c2efdba30621de748f14282cc2230a03",
+      "memory_scale": "52c711113b15e40ee55d1b0eb854c9670efaaca93216ef60eabda4130c201b77",
+      "prior_scatter": "956f06215ee466eed9e0ddd95e0010c3075fd1eb3015566aed5645dc9c2e8fcc",
+      "startup_controls": "73bd7a99ab68752cb29933401c338706701a7e9965ae734ab6457979a05e5e58"
+    },
+    "delay": 10,
+    "experiment": "memory870",
+    "gates": {
+      "screened": 2.25,
+      "strict": 2.5
+    },
+    "history": 50,
+    "lag": 5,
+    "margins": {
+      "cautious": 0.2,
+      "direct": 0.0,
+      "moderate": 0.1
+    },
+    "methods": [
+      "nominal",
+      "fast",
+      "peak",
+      "direct",
+      "moderate",
+      "cautious",
+      "screened",
+      "strict"
+    ],
+    "prior": "220057843186678cb17c3d414ab14a5601420ba7991eae59334d32fc96bda113",
+    "references": "d1763c6b7d8837f1bccb15d691a111ea045633b5fab8dbb4eba25084cf27d912",
+    "split": "development",
+    "tasks": "30620ae23f190dd7551acfd2464a4190f4509836edf61ef133577dc8b2a708d6"
+  },
+  "report": "c0b0ab8a4cc7c3ae54956951a1e41767b0d7e2e28c87b3022b12950001ff3962",
+  "results": "560ec71ee930f5e72081f07d2e2fbc2253490c197534b752afc84c483bd42aff"
+}

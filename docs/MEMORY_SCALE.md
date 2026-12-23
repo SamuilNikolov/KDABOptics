@@ -44,3 +44,18 @@ python -m airwatch.memory_stream --events "$r/AxisExample852/events.jsonl" --id 
 The CLI accepts the same local mixed arrival stream as [track replay](TRACK_STREAM.md). Every released report shows the original trajectory diagnostics, eight region policies and the elapsed time since the most recent unique association on that continuous history. A missing age means no retained unique association. A unique match is relative to the available tracks and reports. It cannot confirm identity. The separate support counts cover the current optical mean and, once ready, the 60 earlier packets used for the roughness comparison. Never use the history-only count as independent evidence of identity.
 
 On the 16-second A320neo development pass the CLI reproduced all 80 in-memory reports and matched every nominal, Fast and Peak region in the original combined replay. Of 71 measured reports, 40 were active under Fast and 36 under Peak. None of the five changes altered the active count. The maximum age of the last unique association was 7.95 seconds. The first eligible calibration history contained 20 unique and 40 historical links. With no added report noise the first ratio was 11.53, far above the table. This is one example of maneuver and step effects on the ratio. Seven in-memory passes after image inference took a median 87 ms per clip on this Windows CPU.
+
+## Memory870 control results
+
+[7,200 circuit comparisons](metrics/memory_870/summary.csv) cover 900 analytical runs under nine conditions. Every row below contains 20.67 simulated hours shared by all policies. These are false-response episodes, counted once per uninterrupted run of active packets. The [per-circuit table](metrics/memory_870/circuits.csv) also records clusters, active packet counts and support.
+
+| Condition | Peak | Fast | Direct | Moderate | Cautious | Screened | Strict |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Matched | 2 | 2 | 6 | 5 | 3 | 2 | 2 |
+| Short memory | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 6 m noise | 5 | 10 | 1,096 | 334 | 40 | 50 | 8 |
+| Switching noise | 7 | 18 | 600 | 211 | 56 | 16 | 8 |
+| Interrupted 6 m noise | 2 | 31 | 321 | 94 | 13 | 13 | 3 |
+| Combined | 5 | 23 | 396 | 180 | 75 | 18 | 11 |
+
+Even Strict introduced six more combined episodes than Peak. With 6 m noise it reduced the threshold on just 247 of 371,500 measurements but added seven active packets. With short memory it reduced the threshold on 201,289 measurements with zero observed false responses. A blanket relaxation would be poorly supported. These results motivate a separate sustained-direction test that keeps the original interval intact.
