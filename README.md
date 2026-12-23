@@ -14,7 +14,9 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 [Compare report rates and packet loss](docs/REPORT_STEPS.md) · [Download the rate study table](docs/metrics/cadence_836/summary.csv)
 
-[Check reported velocity against camera motion](docs/TRANSVERSE_VELOCITY.md)
+[Check reported velocity against camera motion](docs/TRANSVERSE_VELOCITY.md) · [See how range errors can mask a speed change](docs/VELOCITY_SCALE.md)
+
+[Compare optical calibration policies on short and long tracks](docs/OPTICAL_STARTUP.md)
 
 [Compare body attitude, height and slant range across native Diamond views](docs/POSE_COMPARISON.md)
 
