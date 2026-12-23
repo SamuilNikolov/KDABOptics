@@ -147,6 +147,23 @@ Run `python -m airwatch.decision_pairs DecisionPairs821 811 812 813 814 815 816 
 
 Every row has another 2,982 missed exposures. Strict agreement reduced errors on all eleven seeds, but withheld every call in the 22-frame DA62 failure window. Its correct coverage fell from 85.32% to 68.83% of all opportunities. The DA62 accounted for 38 of the remaining 41 errors and lost 303 correct calls. It cost 4,546 correct DA42 calls and prevented zero DA42 errors. Filling unanswered types added 2,531 correct DA62 calls but increased DA42 errors from one to 441. Even two trained heads can share a mistake. Requiring Broad and Balanced to agree left 527 errors. These are exploratory comparisons on the same initialization repeats and scenes used to identify the problem.
 
+#### Agreement under paint changes
+
+Two heads can agree less often on the same aircraft after repainting it. The [six-finish comparison](metrics/paired_paint_821/stability.csv) uses four simulated Diamond clips with one shared detector and tracker per finish and two independent silhouette histories. The 7,964 opportunities are 724 primary exposure positions repeated across eleven training seeds. Each opportunity includes the original frame and five local luminance edits using projected mesh masks. Missing detections and abstentions both count as no published type. A changed result includes gaining or losing a type. A type switch requires at least two distinct published labels among the six versions. Those categories overlap.
+
+| Visual rule | Correct on all six | Wrong on at least one | Never labeled | Changed result | Type switch |
+|---|---:|---:|---:|---:|---:|
+| Balanced alone | 4,164 | 599 | 381 | 3,419 | 538 |
+| Require agreement | 1,236 | 86 | 620 | 6,108 | 64 |
+| Withhold conflicts | 2,577 | 303 | 435 | 4,952 | 282 |
+| Fill unanswered types | 5,714 | 930 | 352 | 1,898 | 929 |
+| Accept either unless they conflict | 4,064 | 639 | 363 | 3,537 | 637 |
+| Bundled silhouette alone | 2,721 | 2,274 | 382 | 4,861 | 2,126 |
+
+Agreement suppressed many wrong answers but it gave the DA42 a correct label on all six finishes on only 116 of 3,982 opportunities, down from 2,930. On [tail edits](metrics/paired_paint_821/variants.csv), agreement made just three switches in 6,856 jointly answered comparisons against the original. It also withheld 13,522 of 23,892 answers. Filling unanswered types switched 903 times in 20,190 comparisons. Neither rule demonstrates livery independence.
+
+Use `python -m airwatch.paired_paint PairedPaint811 811` once per seed with the matching output suffix, then `python -m airwatch.paired_paint_audit PairedCheck821 811 812 813 814 815 816 817 818 819 820 821`. The audit reconstructs the two control summaries, checks each policy against both labels and verifies the input records. The additional 51 dependency checksums collected at audit time match the earlier native study. Sampling used every third frame. Across 44 clip and seed combinations, the median [per-clip p95](metrics/paired_paint_821/timing.csv) was 11.76 ms and the largest was 16.09 ms. This times one grayscale image with both heads, excluding decoding, conversion, editing and rendering. The six variants ran serially.
+
 #### Portable classifier timing
 
 Use `python -m airwatch.outline_bench OutlineCPU818 811 812 813 814 815 816 817 818 --export`. The benchmark interleaves OpenCV DNN and ONNX Runtime with one CPU thread, one outline at a time. Every model receives 24 warmups followed by the same 256 nonempty segmenter outputs sampled from the seed 811 training cache. The order rotates so each of the eight combinations occupies every slot equally often. This measures input scaling, the classifier and the probability calculation. It excludes segmentation, tracking, image decoding and rendering. These training inputs serve only for runtime and numerical checks.
