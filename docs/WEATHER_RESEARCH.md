@@ -140,6 +140,19 @@ The same command projects aircraft hull vertices at the 5,347 original times int
 
 At 10° the pair had median projected widths of 87, 130 and 261 px at 720p, Full HD and UHD. The centered 3840-wide 65° camera had a median width of 37 px. The square 3840-wide fisheye had 15 px. These estimates assume complete optical sampling without terrain occlusion, blur or weather. The 180 px count is a planning reference. Only the original recordings have measured recognition outcomes. All denominators are limited to the preselected portions of these flights.
 
+## Sampling a 30 Hz camera under a fixed compute budget
+
+Run `python -m airwatch.rate_replay NativePair811 Rate811` to check the native replay and inputs. Append `--execute` to run 80 serial passes. The Full HD guarded 30 Hz observations from the native comparison serve as the control. Each new pass starts an independent tracker and processes only the selected exposures from the original 30 Hz recordings. The tracker receives the original elapsed times. The experiment isolates sampling effects by keeping the schedule independent of machine load. For wall-clock delivery and queue behavior see [paced playback](#paced-playback).
+
+| Schedule | Keep from each source block | Exposures per 18 s clip | Longest interval |
+|---|---|---:|---:|
+| Regular 10 Hz | First of three | 180 | 100 ms |
+| Regular 15 Hz | First of two | 270 | 66.7 ms |
+| Bursty 15 Hz average | First six of twelve | 270 | 233.3 ms |
+| Periodic 24 Hz average | First four of five | 432 | 66.7 ms |
+
+After completion, run `python -m airwatch.rate_audit NativePair811 Rate811`. The coverage table counts skipped exposures separately from misses and abstentions. The effects table compares each schedule with the control on shared ticks only. It also compares the two 15 Hz schedules directly. Bearing statistics require a matched detection in both replays. Timing reports analysis milliseconds per scene second and counts frames that exceeded either the full-rate budget or the interval to the next selected exposure. The final interval ends at the clip boundary. Decoding and display are excluded. The longest gap without a correct primary decision counts skipped exposures and resets at every cut.
+
 ## Color conversion and local contrast
 
 This four-way development experiment uses the same 20 native Full HD heavy-rain Diamond recordings and guarded settings as the [resolution comparison](#native-resolution-and-release-settings). Run `python -m airwatch.contrast_replay Contrast811` to check inputs, then append `--execute` to run 80 CPU passes. Each group of four uses a new tracking history per treatment. The order balances the starting position across clips.
