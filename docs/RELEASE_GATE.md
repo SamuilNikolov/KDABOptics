@@ -19,3 +19,23 @@ Preliminary grid for the additional study
 * On short indications with an 18-sample linked history, test 12, 15, 18 and 21 m timing-adjusted change floors alone, and the same four on the current disagreement alone. Include paired 12+12, 15+12 and 15+15 m floors. Compare current magnitude both with and without timing adjustment.
 * Compare the same kinds of measures with Cautious14 if computationally practical. If neither branch can retain sensitivity with acceptable control episodes, treat a smaller unexplained discrepancy as provisional evidence only. No eligible visual state means abstention.
 * Record episode starts and active fractions for every condition, including independent reset controls. Keep separate metrics for weak 10–15 m, target 25 m, large and radial-only shifts. Confirm the ranking on new data only after selecting a specific rule, locking its protocol and recording all failed screens.
+
+## Frozen development grid
+
+Gate901 includes 40 repeats of five circuits per setting, or 41⅓ simulated hours. Use 15 profiles with new repeat indices starting at 20,000 relative to Scale897. The first 11 settings match its controls, including the three independent replacement challenges. Also include fast 3 m, 6 m with 0.9 correlation, slow 6 m and persistent bearing error. No report comparisons are dropped when a control causes a false indication.
+
+Gate902 uses 680 paired stations in a separate development namespace, new maneuver draws, repeated circuit geometry and new measurement draws including the independent replacements. Use the nine Scale898 profiles, both delays, lateral and vertical steps from 10 to 100 m, oblique, sloped, east, north, forward and radial changes, two ramps and the unchanged control. Each station has all 41 methods. Method names indicate the branch, then the release rule. The three original baselines use their earlier estimates. Each additional branch also has a refit comparator without magnitude requirements that still requires 18 reports. For instance, `strict5_timed15x12` requires 15 m change and 12 m current residual after timing adjustment. `strict5_raw15` requires 15 m current residual only, before timing adjustment. The fitted change, whenever required, uses the timing adjustment.
+
+When a valid jump and sustained level coincide, a qualifying jump wins. Otherwise the level wins over a block. Keep the level's rolling estimate in that case. Test an earlier response against the instantaneous transverse target at release. The truth is withheld from candidate generation, gating and estimation.
+
+```powershell
+$r = "Results/Recognition/weather"
+$until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
+python -m unittest airwatch.test_release_gate
+python -m airwatch.gate_controls "$r/Gate901" --until $until
+python -m airwatch.gate_trials "$r/Gate902" --until $until
+```
+
+## Candidate ranking before the full development results
+
+Require worst pooled circuit episode rate ≤0.5 per simulated hour across the 15 profiles, worst active fraction ≤0.001, and worst radial-only raw response fraction ≤0.05 across both station families, profiles and timing conditions. Compare all 38 refit alternatives to Angle60. Among qualifying alternatives, first maximize prompt accuracy summed over 25 m lateral, vertical, oblique and sloped changes, both families, both timing arms and all profiles. Then maximize the corresponding 15 m lateral and vertical total, then minimize the worst control rate, then break ties lexically. If none qualifies, sort first by smallest worst limit ratio and flag the failure. This is a development ranking. It does not establish a field false-alarm rate, a likelihood of deliberate manipulation or a claim that the winning variant is superior on independent measurements.
