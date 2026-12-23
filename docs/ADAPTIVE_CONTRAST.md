@@ -35,3 +35,16 @@ $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
 python -m unittest airwatch.test_adaptive_contrast airwatch.test_adaptive_controls
 python -m airwatch.adaptive_controls "$r/Adaptive892" --until $until
 ```
+
+## Paired shift experiment
+
+Adaptive893 uses the same 320 development circuit stations and 360 new maneuver draws with a separate sensor seed namespace. Use the original eight analytical error profiles, stationary 6 m errors with correlations 0.65 and 0.8, a 3 m to 6 m scale switch at the shift, and a change from fast 3 m to intermediate 6 m noise at the shift. The switching profiles and matched controls use the identical change in measurement errors. The detector receives only actual sample times, reported positions and observed bearings.
+
+All 41 interventions and zero-shift controls run both with and without 200 ms of additional sampling delay beginning at the change. An Angle60 indication always wins a tie. The first measurement must estimate the transverse discrepancy at release with the right sign and at most 5 m error within two seconds. Report both gains and losses relative to Angle60. The known trajectory and injected position shift enter only in scoring.
+
+When the added contrast wins, retain the actual point error and the distance of its error vector to the ±250 ms segment along measured apparent motion. This latter distance, called `required`, is the **minimum residual error after allowing a change in timing**. Scoring it needs the withheld target. It cannot be used to choose a timing correction in the stream. The separate `nearest` field is observable and measures the smallest disagreement over the same possible shift in time. The width is the largest minus smallest compatible magnitude. The right and up component minima are separate projections and need not occur at the same timing adjustment. These geometric sensitivity limits exclude all other errors.
+
+```powershell
+python -m unittest airwatch.test_adaptive_trials
+python -m airwatch.adaptive_trials "$r/Adaptive893" --until $until
+```
