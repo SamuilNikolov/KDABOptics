@@ -49,6 +49,25 @@ The command above reproduced all 80 in-memory records from the A320neo squall ex
 
 This is one shallow viewing geometry. The table describes repeated measurements of a single simulated event.
 
+## Analytical results
+
+[Elevation856](metrics/elevation_856/summary.csv) contains 54,720 analytical fits, each scored at six allowances. The table uses 3 m report noise, a 30 s interval and 320 stations. The first two columns count correctly signed 10 m height results paired with quiet controls. The last two count false height signs when the erroneous ground coordinates move along the horizontal bearing. The 500 m change left 24 stations outside valid geometry. All other columns had full support.
+
+| Allowance | Height alone | Height with lateral drift | False signs at 150 m ground error | False signs at 500 m ground error |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 m | 317 | 317 | 126 | 225 |
+| 25 m | 303 | 303 | 110 | 220 |
+| 50 m | 263 | 263 | 97 | 215 |
+| 100 m | 212 | 212 | 54 | 197 |
+| 200 m | 176 | 176 | 0 | 172 |
+| 500 m | 68 | 68 | 0 | 0 |
+
+At 50 m allowance, height with lateral drift had median absolute error 0.89 m and p95 2.98 m across all stations. Of the 263 paired signs, 225 were within 2 m. The [unrestricted horizontal model](HEIGHT_PROFILE.md) recovered 165 paired signs and 114 within 2 m. With east drift the new method recovered 260 paired signs and 220 within 2 m. Lateral, east and north drift alone each produced zero false signs in these runs.
+
+**This gain depends on the allowance.** The simulated horizontal drift reached at most 30 m from the midpoint position. A 150 m radial ground error exceeded the 50 m allowance and produced 97 false height signs. Combining that same ground error with a 10 m height error of the same sign produced 14 wrong directions among 194 signs. With 200 m allowance the pure ground error produced no false signs, at the cost of substantially fewer detections of a real height change. The critical allowance should accompany every sign. No value here constitutes an operational default.
+
+Verify the analytical archive with `python -m airwatch.check_elevation analytical`.
+
 ## Comparative protocol
 
 Elevation856 reuses the 320 analytical stations of Height851. Elevation857 reuses the 24 recorded synthetic clips and 12 noise draws of RecordedHeight852. Both preserve the earlier durations, clock settings and original changes. The recorded trial verifies links and decision times against the earlier receipts after computing estimates. Only verified links count toward measured performance. An analytical track assumes an uninterrupted sightline.

@@ -1,0 +1,75 @@
+{
+  "lf_tables": {
+    "summary.csv": "3fae64bd94c2b6303244b65f0a11fd4d5d0e65445662f3c7157d57f1d5dd374d"
+  },
+  "plan": {
+    "baseline": "7a413a491cd288d3d3b0cd3ca1a0feaa4d9aa0bb555af5bd548447a68dd8c3fd",
+    "bound_s": 0.25,
+    "caps": [
+      0.0,
+      25.0,
+      50.0,
+      100.0,
+      200.0,
+      500.0
+    ],
+    "cases": [
+      "quiet",
+      "clock",
+      "large_clock",
+      "up10",
+      "east25",
+      "north25",
+      "along10",
+      "mixed",
+      "radial150",
+      "drift2",
+      "east_drift",
+      "north_drift",
+      "up_east_drift",
+      "up_lateral_drift",
+      "up_clock",
+      "ground150",
+      "ground500",
+      "up_ground150",
+      "up_reverse150"
+    ],
+    "code": {
+      "clock_stream": "a2247a1cebcf6c2991401c53b4b6b83d68d6eecde638196907dd8bef0108bd88",
+      "elevation": "4b90cc8d53365e7f98b3ce729a5d66eb3bffb58705e8c608ad67fb3e99bfc1c9",
+      "elevation_campaign": "cec6c1a225343e487b1a839b97784892640e5178fd699a0f76acc1778571fa2c",
+      "elevation_stream": "e3a22bbfd51daace5848f4c0196d64747de47dce0ba7603738bfcc68d90cbe39",
+      "elevation_trial": "e251b06dd9d14c76c1ba1997ccea23346bd2565017b8726ea73f1dfd7c72d331",
+      "height_campaign": "c4aa04d7987b38dcab5c41af1b6b62b6283c7e6936425f149ce957494c737893",
+      "local_replay": "3c065bb12c72ff8d57409f00fc2e2f05ef7895aa63467a3470c28c164a31a6e2",
+      "recorded_height_campaign": "641d1b544d5d15a3ed52f951f043bec0bbcf8163decf0362c6a60dd7c1263ea4"
+    },
+    "controls": {
+      "up10": "quiet",
+      "up_clock": "clock",
+      "up_east_drift": "east_drift",
+      "up_ground150": "ground150",
+      "up_lateral_drift": "drift2",
+      "up_reverse150": "ground150"
+    },
+    "design_m": 50.0,
+    "durations": [
+      6,
+      14,
+      30
+    ],
+    "experiment": "elevation856",
+    "references": "761172bbb4e338dcf5ff474beea9b5844324abe771273ae48674c60a907d92a5",
+    "sigmas": [
+      0.5,
+      3.0,
+      6.0
+    ],
+    "source": "analytical",
+    "split": "development",
+    "tasks": "1f89349e5e8651782f7797bc834d2fc0ea5f7ebb5130ba819c415153df00d843"
+  },
+  "report": "2593f24c54f317101670c554910c954636433dc553d4206a0d70f9db0c45492b",
+  "rows": "ecdac783d6c3ab17f2ffd3b4b56d917e006190777951ddc363ef2a3976d3d9af",
+  "windows": 54720
+}

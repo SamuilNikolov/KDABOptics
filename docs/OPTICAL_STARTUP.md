@@ -55,6 +55,22 @@ RecordedStartup854 uses the 24 tracked synthetic image recordings, 12 paired rep
 
 A paired detection needs a verified first response and a usable unchanged control free of responses. The changes table reports gains and losses relative to nominal and minimum. Delay differences compare only trials with paired responses under both methods. These short clips and the analytical controls have different noise, visibility and association assumptions.
 
+### Recorded synthetic results
+
+[RecordedStartup854](metrics/recorded_startup_854/summary.csv) covers 20,160 case and policy evaluations. The [paired differences](metrics/recorded_startup_854/changes.csv) compare policies on exactly the same optical frames. Each column below has 288 opportunities. Delays apply only to successful paired 25 m responses.
+
+| Policy | 25 m lateral | Median delay | 10 m lateral | 10 m vertical | 2 m/s drift |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nominal | 288 | 1.27 s | 173 | 249 | 251 |
+| Roughness | 266 | 1.44 s | 113 | 198 | 208 |
+| Minimum | 146 | 4.65 s | 83 | 135 | 181 |
+| Immediate | 288 | 1.27 s | 165 | 248 | 246 |
+| Staged | 288 | 1.36 s | 157 | 240 | 245 |
+| Guarded | 288 | 1.45 s | 120 | 205 | 220 |
+| Cautious | 287 | 1.45 s | 120 | 203 | 213 |
+
+Minimum had an eligible measurement in only 154 of the 288 lateral 25 m trials. Guarded retained all 288 paired responses and 209 arrived within two seconds. Roughness gave fewer false episodes in the long noisy controls but lost 22 of these larger changes. None of the seven policies triggered on the unchanged short noisy clips. This agreement hides the large differences on longer and nonstationary controls. Verify with `python -m airwatch.check_recorded_startup`.
+
 ## Reproduction
 
 Use fresh folders or resume an identical campaign after it stops. Both studies are local development replays. They require the existing circuit inputs and, for the image study, the frozen optical and result receipts.
