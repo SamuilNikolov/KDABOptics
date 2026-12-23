@@ -1,0 +1,12 @@
+{
+  "code": "23d842c6121e5c99f4e4e2c4823545d2bac3f64aae4c98ccd1b497d1e480ff0c",
+  "experiment": "balance924",
+  "lf_tables": {
+    "summary.csv": "075e46d11762767c9815978c0899d5131566b072c3b31b30214e6921ff81d267"
+  },
+  "source": {
+    "errors.csv": "e4b36b43e9c6ceba8878edb88bef729485b698fe5113a2ab3a0f087c17f86c78",
+    "summary.csv": "89528b7b688c174dda33abfcdf803fa27c0d3247460bfa84750c149aa4809dc8"
+  },
+  "split": "development"
+}

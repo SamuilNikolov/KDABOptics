@@ -41,3 +41,13 @@ Run `python -m airwatch.exposure_pair_report` with standard Python to rebuild th
 ```sh
 python -m airwatch.exposure_pair_report --source Results/Recognition/weather/Cadence836 --publish Results/ExposureAudit
 ```
+
+## Why the later frame can look better
+
+A [secondary diagnostic](metrics/balance_924/summary.csv) used simulator truth twice on the **same measured ray**. First project the true position at frame time relative to the camera onto the plane perpendicular to the measured ray, giving error vector e. Then project the difference between the earlier report-time position and that frame-time position onto the same plane, giving m. The squared error of Current equals |e|² + |m|² + 2 e·m.
+
+Across the 22,626 verified opportunities these terms averaged **0.2290 + 0.0177 − 0.0589 = 0.1878 m²**. In 18,199 cases, evaluating the ray against the earlier position actually reduced the error. For B739, 220 observations crossed into the one-metre band and none crossed out when changing the reference from exposure time to report time. This is a different comparison from interpolating two rays in the earlier table.
+
+Part of the apparent benefit comes from errors canceling. This calculation cannot distinguish timing bias, the location of the detected point on the airframe, or the effects of the optical tracker. In particular, the [optical direction](../airwatch/geometry.py) already uses a recent fit to the image anchors. The result gives no reason to intentionally offset a camera clock. Check the synchronization and the 3D point represented by the image anchor on independent data.
+
+Run `python -m airwatch.exposure_balance` to check the decomposition, source counts and pooled results. To reconstruct from the original data, add `--source Results/Recognition/weather/Cadence836 --publish Results/BalanceAudit` with a fresh destination. Run `python -m unittest airwatch.test_exposure_balance` for exact cancellation and orthogonal examples.

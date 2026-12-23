@@ -42,6 +42,8 @@ These numbers describe the locked gate with its original estimate. The [optional
 
 ## Next evidence needed
 
+Use [independent exposure marks](EXPOSURE_CLOCK.md) to measure the camera timebase. A [paired timing study](AGE_BUDGET.md) found that the same event can pass at one end of a timing interval and fail at the other. [Interpolating camera directions](EXPOSURE_PAIR.md) increased the 95th percentile optical error on the recorded simulation. Comparison at the next exposure can partly cancel an existing optical error. Keep exposure-time and report-time errors separate.
+
 The [phone pilot](PHONE_PILOT.md) can start with optics and synchronization checks. Log original exposures, state times and arrival times separately. Check alignment against independent landmarks and record unchanged traffic first. Measure misses and abstentions at the flight level before interpreting altered copies of recorded reports. For independent depth, prioritize a [second surveyed optical station](PAIRED_BEARINGS.md) with useful angular separation and an independent position reference for evaluation.
 
 Run `python -m airwatch.check_confirmation`, `python -m airwatch.response_levels` and `python -m airwatch.geometry_timing` to audit the analytical tables. The simulations do not validate an operational alert threshold.
