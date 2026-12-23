@@ -1,0 +1,12 @@
+{
+  "observations": "1d90c2196b82b0b4ceaf4c2f22f5920f10ef0382fc1a69a9d87814dbba01f938",
+  "sources": {
+    "airwatch/freshness.py": "51e716b0b718cd5ebcf12e1a1adf1792a64df743165ac44dd77d501f25fe60fb",
+    "airwatch/freshness_trials.py": "cea4ef60b27548401ebc7d5ff01e0ed92421c88fe6c4d23923cf35b22f9bccc5",
+    "airwatch/sparse_motion.py": "7cb15b0b3b8fa0f8eef1301afc131dbf727660e89fdd24c275ff1a1d9082e329",
+    "airwatch/sparse_trials.py": "d282ad084f9c20c4eb498ccc9f417be1565db189c84cd8a2f6326e0da922986a",
+    "docs/SPARSE_PLAN.md": "7453ae37c63ca8b1710f6cf0b90d94ab1fb2bf2461c7abd56a6d4d131fc23389",
+    "flight.py": "4a728c04fb13a4badaed7005e3175861516e06383fae76b9c941becdf18ea95e"
+  },
+  "summary": "bc148a091c281b0f0ac5cb5973a736f7254df1729342e39104edc36704210c2d"
+}
