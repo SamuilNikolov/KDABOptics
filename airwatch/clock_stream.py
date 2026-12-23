@@ -44,10 +44,13 @@ class Window:
         ray = np.asarray(estimate['ray_enu'])
         derivative = plane(ray).T@estimate['rate_rad_s']
         q.append((t,track,eye,ray,derivative,point-eye,estimate['first_s'],estimate['last_s']))
-        while t-q[0][0]>self.duration+1.e-7:
+        # Retain the boundary sample within half a packet interval. Otherwise
+        # a few ms of positive jitter can discard a complete baseline.
+        tolerance = .5/self.hz+1.e-7
+        while t-q[0][0]>self.duration+tolerance:
             q.popleft()
         span = t-q[0][0]
-        ready = len(q)>=12 and span>=3. and span+1.e-7>=self.duration-.95/self.hz
+        ready = len(q)>=12 and span>=3. and span>=self.duration-tolerance
         return dict(status='ready' if ready else 'warming_up',track=track,
                     samples=len(q),duration_s=span,from_s=q[0][0],
                     first_exposure_s=q[0][6],last_exposure_s=q[-1][7])

@@ -68,6 +68,16 @@ class ClockStreamTests(unittest.TestCase):
         self.assertTrue(any('interval_s' in r for r in live(got)))
         self.assertEqual(live(got),live(full))
 
+    def test_small_timing_jitter_keeps_complete_windows(self):
+        events = inputs()
+        for event in events:
+            if event['kind']=='report':
+                event['data']['t'] += event['data']['t']*.001
+        rows = list(stream(events,ArrivalQueue(),'A'))
+        self.assertEqual(rows[40]['status'],'partial')
+        self.assertEqual(rows[40]['samples'],31)
+        self.assertAlmostEqual(rows[40]['duration_s'],6.006)
+
     def test_configuration_and_missing_exposures(self):
         for cfg in ((5,2.),(1,6.),(10,30.),(0,5.)):
             with self.assertRaises(ValueError):
