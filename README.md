@@ -8,6 +8,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
+**Latest 1 Hz receiver experiment.** Run `python -m airwatch.epoch_demo` in the [Airwatch environment](docs/RECOGNITION.md) to compare a real shift in the simulator with an unreported cache delay on the same camera track. [See the measured gains, false alerts and rooftop recording checklist](docs/EPOCH_RESULTS.md).
+
 Run `python -m airwatch.sparse_demo` in the Airwatch environment to see when a 25 m backward shift and a stale report look identical. [Review the 1 Hz displacement results](docs/SPARSE_RESULTS.md) for the timing requirements, camera evidence and streaming commands.
 
 Start with [what one camera can check](docs/INTEGRITY_STATUS.md) for two short replays, measured displacement limits, timing errors and the field checklist.

@@ -1,5 +1,7 @@
 # Measuring a 1 Hz displacement when the report may be stale
 
+The [receiver timing follow-up](EPOCH_RESULTS.md) tests signed jitter, cache changes, sustained velocity errors and delay drift. It includes portable A320neo and DA62 examples.
+
 **For the first rooftop session, prioritize a trustworthy position measurement time.** Save the original position timestamp and its precision, snapshot generation time, receiver arrival and camera exposure on a common clock. Also log the timing and provenance of velocity. Preserve every duplicate and gap in the raw capture. Measure a clean traffic baseline before setting age bounds. An API poll or last-contact time can describe another field entirely.
 
 ![Delayed position comparisons with first and updated displacement estimates](metrics/sparse_928.png)

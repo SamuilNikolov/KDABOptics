@@ -1,5 +1,7 @@
 # What one MicaPlex camera can check
 
+Start with the [receiver timing results](EPOCH_RESULTS.md) for 1 Hz along-track checks, long controls and a replay of hidden delay cancelling an imposed displacement.
+
 **A change across the camera view is measurable. A large error along the viewing direction can remain invisible.** These experiments use synthetic observations with deliberately altered reports. There are no real aircraft measurements in the results.
 
 For the rooftop baseline, start with the [1 Hz comparison and freshness benchmark](FRESHNESS_RESULTS.md). It separates time in transit from uncertainty in the original position time and measures the cost of each.
