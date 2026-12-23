@@ -17,5 +17,25 @@ Use the [Airwatch environment](RECOGNITION.md) and the local Cadence836 camera c
 ```powershell
 $r = 'Results/Recognition/weather'
 $until = (Get-Date).ToUniversalTime().AddHours(1).ToString('o')
-python -m airwatch.latency_run "$r/Cadence836" "$r/ReplayStudy" --until $until --limit 8
+python -m airwatch.latency_run "$r/Cadence836" "$r/ReplayStudy" --until $until --limit 24
+python -m airwatch.latency_study "$r/ReplayStudy" "$r/Pilot" --counts 10 6 8 --units 48
 ```
+
+## First comparison
+
+An image can corroborate an apparent jump even when a hidden delay caused it. In the omitted-age condition the camera rule responded on 42 of 192 clean histories. A 600 ms clock guard reduced that to one, yet only 3 of 384 shifted histories yielded an estimate within 5 m. The distance still includes the unobserved age change. Use these results to distinguish a reliable sign from a reliable distance.
+
+| Omitted age, ±25 m | False / 192 | Right sign / 384 | Within 5 m / 384 |
+|---|---:|---:|---:|
+| Velocity bias comparison | 56 | 161 | 23 |
+| With linked camera support | 42 | 117 | 9 |
+| Camera support and clock guard | 1 | 121 | 3 |
+| Camera residual change | 41 | 111 | 8 |
+| Linear ridge score | 1 | 17 | 3 |
+| Nonlinear motion score | 0 | 34 | 4 |
+| Nonlinear score with camera features | 0 | 49 | 5 |
+| Same score requiring explicit image support | 0 | 40 | 2 |
+
+[Full first-response table by profile and direction](metrics/latency936/pilot.csv). Each row for the same method and profile reuses the same controls. Count those controls once. The learned scores use weighted least squares with a ridge penalty. The nonlinear variants add 48 fixed random tanh features. Scores predict the presence of a correctly directed change and are not probabilities. Only explicit image decisions require a verified identity. A missing optical observation can itself affect a learned score. Distance is the original motion estimate for every method.
+
+Train on seeds 10000–10009, set a common threshold per model on clean maxima in 10010–10015 targeting at most 1% per calibration profile, then test on 10016–10023. No threshold is chosen from test outcomes. Training and evaluation reuse the same 24 simulated clips and the same change magnitudes. This measures sensitivity to new timing histories only. Zero observed errors here cannot establish a low field error rate. Where a delay and a displacement cancel, even the detected direction can become unreliable. Independent timing evidence is the next comparison.
