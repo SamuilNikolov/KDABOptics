@@ -136,3 +136,17 @@ python -m airwatch.check_pass
 The last command audits the published summary using the Python standard library. It checks the frozen protocol identifier, file hashes, paired count identities, coverage denominators, station roster, mutually exclusive failure counts, subgroup reconciliation and adjusted primary intervals. The original local receipts are required to recompute the optical measurements. All elapsed times are measured on the exposure clock. The two estimates of signed error along the camera axes are fixed-time values. The signed altitude jump column compares the fitted report change with the injected geographic vertical component at onset. Other error quantiles use absolute values or vector norms.
 
 These commands describe the procedure only. The source and archive tests used hand-built fixtures and development inputs. Tests that fill a table using repeated copies of a fixture validate accounting and do not provide evidence of performance.
+
+## Companion full-circuit controls
+
+Exposure879 will use the same selection and separate fresh measurement draws on the five existing analytical circuits. Keep eight steady sensor profiles. Also use nominal, slow and combined noise in three additional modes each. They introduce a 200 ms delay in the second half of every minute, a one-second loss of the camera bearing at the end of every 20 seconds, or both. A missing bearing resets the estimator. Reacquisition of the correct track is assumed. There is no deliberate position displacement in any of these controls.
+
+Each setting covers 20 draws per aircraft and 74,400 seconds of simulation (20.67 hours). The innovations are paired across methods and settings for each aircraft and repeat. Report the number of circuits with any indication and the longest uninterrupted run of active reports. Normalize episode starts and ten-second clusters by elapsed hours including outages. The fraction of active packets uses eligible measurements as its denominator. Five warm-up reports per continuous interval are ineligible. With one second of losses every twenty seconds this leaves 90% of the scheduled packets eligible. Check these counts independently in every circuit. Inspect both absolute time and count measures because an increase in alert duration can merge episodes.
+
+These are separate descriptive diagnostics from the short-station endpoints. Repeated circuits are not independent flight geometries. The tests used separate development fixtures, with no new confirmation seeds drawn. Prepare the companion plan from the committed station protocol and commit that second plan before either trial starts.
+
+```powershell
+python -m airwatch.exposure_campaign --folder "$r/Exposure879" --until $until
+python -m airwatch.exposure_report "$r/Exposure879" --publish "$r/Exposure879Tables"
+python -m airwatch.check_exposure
+```
