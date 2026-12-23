@@ -8,6 +8,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
+[Compare tracks with ADS-B](docs/INTEGRITY.md) · Check position discrepancies, missing reports and ambiguous aircraft identities downstream of optical inference.
+
 [Run the visual tracker](docs/RECOGNITION.md) · [Experiments and limits](docs/AIRWATCH_RESULTS.md) · [Machine-readable scores](docs/metrics/airwatch)
 
 The Python tracker uses calibrated rooftop images to find motion and classify aircraft outlines. It compares visual bearings with timestamped reports only after inference. The models run locally. All recognition results here use simulated imagery.
