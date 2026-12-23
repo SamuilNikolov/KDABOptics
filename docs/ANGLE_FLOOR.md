@@ -47,3 +47,17 @@ python -m airwatch.check_angle_cost
 | Both | 33 | 29 | 0.887 | 0.269 | 0 |
 
 The 0.03° allowance met the fleet episode goal on every setting but left eight starts at 5 km or more in **each** combined setting. That works out to 2.43 starts per far-range hour. With Joint5 the corresponding rates were 5.76 to 8.79 per hour and 0.206% to 0.252% of eligible far-range samples were active. These settings share random draws. They are correlated repetitions. The 0.06° and 0.09° allowances produced zero starts across the eight settings. This cannot establish a zero false alarm rate, particularly with little far-range exposure. See the [archive manifest](metrics/angle_887/manifest.json).
+
+## Paired cost on development shifts
+
+[Angle888](metrics/angle_888/summary.csv) retained all 1,784,320 comparisons on [680 stations](metrics/angle_888/stations.csv). Pooling the 39 non-control, non-radial cases across eight noise profiles, two delays and both families gives 424,320 repeated comparisons per method. These totals weight the design equally per trial. They do not estimate field probabilities.
+
+| Added angle | Indications lost | Indications delayed | Lost by 2 s | Prompt accurate gains | Prompt accurate losses |
+|---|---:|---:|---:|---:|---:|
+| 0.03° | 525 | 614 | 73 | 60 | 17 |
+| 0.06° | 1,076 | 506 | 179 | 75 | 27 |
+| 0.09° | 1,364 | 340 | 250 | 66 | 28 |
+
+Use **0.06° as the next development reference**. It was the smallest tested allowance with no episodes in the long controls, including the far group. It lost 1,055 signed responses and gained 92 relative to Joint5. Removing an early inaccurate indication can allow a later accurate one. With nominal noise and no delay the 25 m lateral condition kept all 247 prompt accurate responses on each of the 320 circuit and 360 maneuver sets. Under rapid 3 m errors it reached only 43 and 45, respectively. Under combined errors it lost eight and seven raw indications at 25 m. The extra allowance cannot fix fast errors or gradual drift. Follow the [different-window development comparison](BLOCK_CONTRAST.md) separately. Any claim of improvement still requires fresh confirmation.
+
+See [checksums and source identifiers](metrics/angle_888/manifest.json).
