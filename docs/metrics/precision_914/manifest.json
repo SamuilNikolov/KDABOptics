@@ -1,0 +1,15 @@
+{
+  "code": {
+    "airwatch/precision_replay.py": "162d9560019592ac5d08951f9bdaf5479851c103772753ab28273694b8c04aa5",
+    "airwatch/precision_report.py": "dbad602da5ba2747c92a92d27a04da92490ce2f5244e2f944bdca3e319c4e3d4",
+    "airwatch/step_precision.py": "4c4687ea7c6da81b04d04065ed088c6720432db9221cc1ba313d9d0332c237cc",
+    "docs/STEP_PRECISION.md": "0447ae3c1922bc3311e49648bc47f5b855074886b6585ab8f2f757f0c15a795c"
+  },
+  "jobs": 680,
+  "lf_tables": {
+    "summary.csv": "167325c3a6732c1e2da3b6035ce8e24499a553ef94b4ac6fe443f492752401f4"
+  },
+  "policy": "cautious14_raw18",
+  "reference": "0424b9bddb4ba5e2217cefaf42f114e4b36c887073436b5337f7655c623e0346",
+  "split": "development"
+}
