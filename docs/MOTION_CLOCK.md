@@ -47,3 +47,20 @@ This adapter uses the [fixed-lag arrival queue](CLOCK_AMBIGUITY.md) at nominal 5
 For the synthetic A320neo squall replay, all 80 CLI rows matched the in-memory comparator. At 6 seconds there were 39 complete windows. All ten accepted constant-model intervals matched the original solver. Admitting additional motion models yielded 18 accepted envelopes, all spanning the entire ±250 ms domain, and 21 rejected fits. This short pass contains abrupt spatial changes and provides no justified timing sign. At 30 seconds none of the 16 seconds of input could fill a window.
 
 On this Windows CPU, seven in-memory 6-second-window replays took a median 96 ms **per 16-second clip** after image inference. Fifty repeated solves of one analytical turning track per duration took 1.05, 4.43, 8.87 and 12.66 ms at the 95th percentile for 6, 30, 60 and 90 seconds. These are solver-only times with single-threaded numerical libraries. Frame acquisition, waiting for future optical support and recognition are separate costs.
+
+## Results
+
+[115,200 analytical comparisons](metrics/motion_clock_867/summary.csv) include five model outputs per observation history. Each column below has 320 opportunities per row. Clock signs must have a verified quiet matched control in the simulation. Drift-only columns count false timing signs. All rows use a 200 ms timing change where applicable.
+
+| Report noise | Duration | Model | Clock only, paired | Clock + lateral drift, paired | Lateral drift only, false | East drift only, false |
+|---|---:|---|---:|---:|---:|---:|
+| 3 m | 30 s | Constant | 17 | 10 | 37 | 19 |
+| 3 m | 30 s | Envelope | 0 | 0 | 0 | 0 |
+| 3 m | 90 s | Constant | 131 | 8 | 169 | 189 |
+| 3 m | 90 s | Envelope | 7 | 1 | 0 | 0 |
+| 0.5 m | 60 s | Envelope | 75 | 72 | 0 | 0 |
+| 0.5 m | 90 s | Envelope | 165 | 152 | 0 | 0 |
+
+Longer observation can reinforce a wrong explanation. With lateral drift and a real clock shift at 90 s and 3 m noise, the constant fit gave 85 correct and 85 reversed signs, and rejected 59 windows. Only eight correct signs had a quiet counterpart. The envelope retained all 320 windows but left 274 fully unresolved and released one correct sign. Under drift alone, it eliminated the observed false signs by allowing more explanations.
+
+Even the 90 s envelope at 3 m noise gave 57 paired signs when the shift was 450 ms. All intervals necessarily missed that true value because the search ends at 250 ms. A sign is not a timing correction. The low-noise results assume both an exceptionally clean simulated feed and a matched noise model. Neither has been demonstrated at KDAB. Recheck with `python -m airwatch.check_motion_clock`.

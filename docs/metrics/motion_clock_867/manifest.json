@@ -1,0 +1,57 @@
+{
+  "comparisons": 115200,
+  "lf_tables": {
+    "summary.csv": "392f471fada8314b9ffbdb12be819bccb4644968753bd7da37988da00403bcd6"
+  },
+  "plan": {
+    "bound_s": 0.25,
+    "cases": [
+      "quiet",
+      "clock",
+      "large_clock",
+      "north25",
+      "mixed",
+      "along10",
+      "radial150",
+      "drift2",
+      "drift_clock",
+      "east_drift",
+      "east_clock",
+      "side25"
+    ],
+    "code": {
+      "clock_motion": "15ac5c37eab90192f9c64e21977f79180785ea7acade48c1b95f6806c22e51a0",
+      "motion_clock_campaign": "176e50501e485b87bec58b56ef5ee7921b38a272e31d7314d52c8ae7e88856fc",
+      "motion_clock_trial": "e70627ede2c221c14be27852807966bb4529305ee712ef53a0023db8502091d0"
+    },
+    "controls": {
+      "clock": "quiet",
+      "drift_clock": "drift2",
+      "east_clock": "east_drift",
+      "large_clock": "quiet",
+      "mixed": "north25"
+    },
+    "durations": [
+      30,
+      60,
+      90
+    ],
+    "experiment": "motion_clock867",
+    "methods": [
+      "constant",
+      "world",
+      "camera",
+      "combined",
+      "envelope"
+    ],
+    "prior": "1a9eb10544ade5214f656624141ca57a0c4256b7af63a39fdb804cd8015929f6",
+    "refs": "3130e01b19d7443054b732b8b7bb8647fcab576893a5d2b0da4e08569fd6ef48",
+    "sigmas": [
+      0.5,
+      3.0
+    ],
+    "split": "development"
+  },
+  "report": "39b881cfb32504c1658e6d13b56b71f1b81a4e3f68611cf97ea9fe5a726e08b9",
+  "rows": "2edd1dcfdca6bf72c61d7725fd79f8f4d0b97469f26eaca480db28ff7e1dbc5d"
+}
