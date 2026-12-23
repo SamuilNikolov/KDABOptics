@@ -77,7 +77,20 @@ After inference, the scorer examines every packet-bearing observation in the cur
 
 The post-change denominator is 45 packets per method and case, including late and unavailable packets. The last four seconds contain 20 nominal opportunities for the settled statistics. Their medians use only available, verified measurements. The comparator receives seven seconds of pre-change history, which can be shorter than the calibration period. Compare the counts of eligible samples before comparing median width or detection sensitivity.
 
+| Column | Unit and denominator |
+|---|---|
+| `verified` | Individual post-change packets with verified optical support across the rolling average |
+| `uncovered` | Verified packet averages whose two-component target falls outside the joint region |
+| `eligible` / `available_covered` | Replays with any verified measurement / those covering every available target |
+| `complete` / `fully_covered` | Replays with all 45 measurements verified / those also covering all 45 targets |
+| `settled` / `settled_samples` | Replays with a verified late measurement / total verified late packets |
+| `quiet` | Paired unchanged replays with at least one verified measurement and no early or later response |
+| `confirmed` / `paired` | Replays with a verified first response / those also having a quiet unchanged replay |
+
+A replay can cover all of its available targets while missing most of the aircraft pass. For complete-pass performance divide `fully_covered` by `windows`. Use `fully_covered` divided by `complete` only to discuss coverage conditional on uninterrupted verified support.
+
 ```powershell
 $until = (Get-Date).ToUniversalTime().AddHours(1).ToString("o")
 python -m airwatch.recorded_region_campaign "$r/Cadence836" "$r/RecordedRegion848" --repeats 12 --until $until
+python -m airwatch.recorded_region_report "$r/Cadence836" "$r/RecordedRegion848" --publish "$r/RecordedRegion848Tables"
 ```
