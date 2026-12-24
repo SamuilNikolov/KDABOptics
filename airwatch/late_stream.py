@@ -32,6 +32,9 @@ class Join:
                        timing=dict(input_s=r.arrival,declared_s=r.declared,matched=item.matched,
                                    width_s=item.width,support=item.support))
 
+    def ingest_tag(self,key,row,now):
+        self.clock.tag(key,seconds(row['position_t']),now)
+
     def run(self,source):
         for e in source:
             now = seconds(e['arrival_s'])
@@ -47,7 +50,7 @@ class Join:
                 continue
             key = row['position_key']
             if kind=='position_tag':
-                self.clock.tag(key,seconds(row['position_t']),now)
+                self.ingest_tag(key,row,now)
                 continue
             data = normalize_report(row)
             if not data.get('position_valid',True):

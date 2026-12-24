@@ -58,16 +58,21 @@ class TestKinematicTables(unittest.TestCase):
                         self.assertEqual(r[key],other[key])
 
     def test_timing_blocks(self):
-        for r in read_timing('witness1200.csv'):
-            self.assertEqual(int(r['controls']),3600)
-            self.assertEqual(int(r['shifted']),14400)
+        for batches in (1200,6000):
+            self.check_blocks(batches)
+
+    def check_blocks(self,batches):
+        for r in read_timing(f'witness{batches}.csv'):
+            self.assertEqual(int(r['controls']),3*batches)
+            self.assertEqual(int(r['shifted']),12*batches)
             if r['rule']!='joint':
                 continue
-            pair, = [v for v in read_timing('paired1200.csv') if v['subset']=='all' and
+            pair, = [v for v in read_timing(f'paired{batches}.csv') if v['subset']=='all' and
                      v['clock']==r['clock'] and v['condition']==r['condition']]
-            self.assertEqual(int(pair['blocks']),10)
+            self.assertEqual(int(pair['blocks']),batches//120)
             for key in ('false','signed','within5'):
-                self.assertAlmostEqual(float(pair[key+'_pct']),int(r[key])/(36 if key=='false' else 144),4)
+                denominator = int(r['controls' if key=='false' else 'shifted'])
+                self.assertAlmostEqual(float(pair[key+'_pct']),100*int(r[key])/denominator,4)
 
 
 def read_timing(name):

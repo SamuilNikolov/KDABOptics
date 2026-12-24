@@ -71,6 +71,14 @@ The first ten blocks include the pilot. Each timing condition now has 3,600 clea
 
 At 25 m the precise smoothed rule got 31.46% within 5 m. At 10 m it got only 0.21%. The motion rule requires an estimated jump above 11 m, so this setup is unsuitable for small displacements. For independent 20 ms timing, simply carrying the recent correction scored 33.74% overall against 33.30% for smoothing. The small gap does not establish that smoothing is preferable. These repeated timing histories do not increase the number of underlying camera views.
 
+### Fifty balanced blocks
+
+[6,000-batch counts](metrics/latency936/witness6000.csv) · [Paired estimates](metrics/latency936/paired6000.csv)
+
+Across 18,000 unshifted histories and 72,000 shifted opportunities per condition, independent 20 ms timing with smoothing reduced false camera responses from 3,730 to 13. Estimates within 5 m rose from 7,668 to 23,852. The paired gain was **22.48 percentage points**, with Monte Carlo standard error 0.27 points. The 25 m success rate was 32.10%. At 10 m it was 0.29%. These counts include earlier blocks and still use just 24 synthetic camera recordings.
+
+Carrying the recent correction reached 24,047 within tolerance with 11 false responses. Requiring a direct match yielded 21,518 with zero observed false responses. With a shared stale cache, smoothing reached only 7,223 with 3,501 false responses. A timestamp is useful only to the extent that it supplies independent information. [Local arrival and receiver timing](RECEIVER.md) examines whether the extra stream itself can be checked.
+
 ### Reproduce with the local Cadence836 cache
 
 Choose a new output directory and an explicit UTC deadline. The worker also checks a local STOP file, a 3 GiB free space reserve and a 40,000 batch ceiling. Each completed batch stores per-clip paired outcome flags with a digest. The report checks the study design and every selected digest.
@@ -85,4 +93,4 @@ python -m airwatch.witness_analysis "$r/Timing" "$r/paired.csv" --limit 120
 
 The last command compares the same histories by direction, size and onset. With multiple complete blocks it reports a Monte Carlo standard error in percentage points for each paired difference. This quantifies simulation noise conditional on the recorded views. It cannot quantify transfer to new flights or field cameras.
 
-Use a new folder, new report names and `--limit 1200` in all three commands for the ten-block study. Allow sufficient time before the deadline.
+Use a new folder, new report names and `--limit 1200` for ten blocks or `--limit 6000` for fifty in all three commands. Allow sufficient time before the deadline.
