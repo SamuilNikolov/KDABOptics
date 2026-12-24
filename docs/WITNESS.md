@@ -50,6 +50,25 @@ With a separate time source and 20 ms additional noise, smoothing brought the sh
 
 The reference must supply new information. A second field derived from the compromised cache left 79 false controls and reduced distance accuracy. Requiring explicit image support also costs coverage. With precise smoothed timing, motion alone got 702/1,440 within 5 m and 1/360 false, compared with 487/1,440 and 0/360 with the camera. Zero observed false alerts in one block does not establish a reliable false alarm rate. These are paired observations on the same 24 recordings. Different timestamp policies are exploratory comparisons on one block.
 
+### Ten balanced blocks
+
+[1,200-batch counts](metrics/latency936/witness1200.csv) · [Paired differences and simulation uncertainty](metrics/latency936/paired1200.csv)
+
+The first ten blocks include the pilot. Each timing condition now has 3,600 clean controls and 14,400 shifted opportunities. The smoothed policy with independent timing improved the camera-backed within-5-m rate from 10.88% to 33.30%. That is a paired gain of 22.42 percentage points with a Monte Carlo standard error of 0.44 points. The larger run exposed six false controls where the pilot saw none. Four baseline camera indications failed identity verification and received no credit.
+
+| Camera-backed rule | False / 3,600 | Right sign / 14,400 | Within 5 m / 14,400 |
+|---|---:|---:|---:|
+| Original timing | 731 | 4,441 | 1,566 |
+| Independent 20 ms, smooth | 6 | 6,487 | 4,795 |
+| Independent 75 ms, smooth | 5 | 6,279 | 4,411 |
+| Independent 150 ms, smooth | 21 | 4,872 | 2,997 |
+| Sparse matches, smooth | 7 | 3,043 | 2,045 |
+| Same delayed cache, smooth | 685 | 4,263 | 1,449 |
+| Outliers, smooth | 27 | 5,078 | 3,514 |
+| Three seconds missing, smooth | 5 | 4,162 | 2,276 |
+
+At 25 m the precise smoothed rule got 31.46% within 5 m. At 10 m it got only 0.21%. The motion rule requires an estimated jump above 11 m, so this setup is unsuitable for small displacements. For independent 20 ms timing, simply carrying the recent correction scored 33.74% overall against 33.30% for smoothing. The small gap does not establish that smoothing is preferable. These repeated timing histories do not increase the number of underlying camera views.
+
 ### Reproduce with the local Cadence836 cache
 
 Choose a new output directory and an explicit UTC deadline. The worker also checks a local STOP file, a 3 GiB free space reserve and a 40,000 batch ceiling. Each completed batch stores per-clip paired outcome flags with a digest. The report checks the study design and every selected digest.
@@ -63,3 +82,5 @@ python -m airwatch.witness_analysis "$r/Timing" "$r/paired.csv" --limit 120
 ```
 
 The last command compares the same histories by direction, size and onset. With multiple complete blocks it reports a Monte Carlo standard error in percentage points for each paired difference. This quantifies simulation noise conditional on the recorded views. It cannot quantify transfer to new flights or field cameras.
+
+Use a new folder, new report names and `--limit 1200` in all three commands for the ten-block study. Allow sufficient time before the deadline.
