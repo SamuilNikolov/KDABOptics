@@ -2,6 +2,8 @@
 
 [Try the independent timestamp and camera replay](WITNESS.md)
 
+[Compare learned distance estimates on held-out aircraft](TRANSFER.md) including a local 1 Hz demo and direction-specific results when a feed catches up.
+
 This follows [the receiver experiment](EPOCH_RESULTS.md). A discontinuity in the reported clock can produce the same change in apparent position as a physical displacement. Camera agreement can support the movement inferred from a report while leaving its cause unresolved. The first question is how often a decision survives that ambiguity on a paired clean replay.
 
 ## Repeated simulated histories
