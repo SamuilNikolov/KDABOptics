@@ -65,13 +65,17 @@ def fit_ridge(data,image=True):
 
 
 def train(data,image,seed=936,epochs=10):
+    return train_encoded(data,image,inputs(data.observations,image),seed,epochs)
+
+
+def train_encoded(data,image,x,seed=936,epochs=10):
+    """Share the optimizer across different observation encodings."""
     import torch
     import torch.nn.functional as F
     from torch import nn
 
     torch.set_num_threads(1)
     torch.manual_seed(seed)
-    x = inputs(data.observations,image)
     spec = scale(x,image)
     X = torch.from_numpy(normalize(x,spec))
     y = torch.from_numpy(data.correct)
@@ -110,7 +114,11 @@ def predict(raw,spec):
         raise ValueError('expected a nonempty candidate matrix')
     if not (np.isfinite(raw[:,[0,1,2,3]]).all() and np.all(raw[:,3]>0)):
         raise ValueError('invalid kinematics')
-    x = normalize(inputs(raw,spec['image']),spec)
+    return predict_encoded(raw,spec,inputs(raw,spec['image']))
+
+
+def predict_encoded(raw,spec,x):
+    x = normalize(x,spec)
     if spec['kind']=='ridge':
         return x@spec['coef']+spec['intercept'],None
     for w,b in spec['layers'][:-1]:

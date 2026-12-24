@@ -1,5 +1,7 @@
 # Can a learned camera check recover the distance when a 1 Hz report ages?
 
+[Follow-up with repeated confirmations and an independent receiver clock](SEQUENCE.md)
+
 **A single percentage hides a strong direction effect.** In the fresh A320neo and DA62 test, the network estimated 62 of 960 simulated ±25 m shifts within 5 m when delay increased. All 62 were behind the aircraft. When the delayed data caught up, it got **zero of 960** within 5 m. The same network produced one false response in 480 unshifted histories during an increase and two during recovery. These are synthetic results and provide no evidence of operational readiness.
 
 ![Signed distance success in the held-aircraft replication](metrics/latency936/transfer/direction.png)
