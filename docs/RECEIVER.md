@@ -1,5 +1,7 @@
 # Can a local receiver separate staleness from displacement?
 
+[Follow-up on nearly head-on views](OPTICAL_PATH.md) compares velocity integration, learned camera checks and full-circuit controls.
+
 **Only if the local timing path is genuinely independent.** In this synthetic 1 Hz study we timestamp the position message before the application queue, compare its clock with a separate timestamp on the same message, and then check the displacement against recorded optical tracks.
 
 When extra API delay appeared, the first camera-supported estimate landed within 5 m on **221/720** imposed ±25 m shifts, up from **43/720** using API time. The paired gain was **24.72 percentage points** with a Monte Carlo standard error of 1.95 points. False responses fell from 104/360 to 0/360. When the delay cleared, the corresponding counts were 208 vs 43 and 0 vs 39. Zero observed false responses on these short synthetic controls gives no field false-alarm guarantee.
