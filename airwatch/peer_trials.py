@@ -28,7 +28,9 @@ def schedule(seed):
     return float(rng.uniform(5.,8.5)),float(rng.uniform(.16,.64))
 
 
-def packets(scene,name,seed,condition):
+def packets(scene,name,seed,condition,*,fraction=1.,shift_offset=0.):
+    if not 0.<=fraction<=1. or not np.isfinite(shift_offset):
+        raise ValueError('invalid target timing perturbation')
     pos,eye,frames,_,_,_,indices,t,noise,timing,spike,drop,repeat,vnoise = scene
     rng = np.random.default_rng(int(signature(['peer',seed,name])[:16],16))
     idx = indices[1]
@@ -47,7 +49,7 @@ def packets(scene,name,seed,condition):
     delay = change*active if condition in ('shared','individual') else np.zeros_like(stamp)
     if condition=='recovery':
         delay = change*(~active)
-    actual = stamp-base-phase-jitter-delay
+    actual = stamp-base-phase-jitter-delay*fraction
     speed = (pos(actual+.05)-pos(actual-.05))/.1
     axis = normalize(speed)
     speed += vnoise[idx]
@@ -60,7 +62,8 @@ def packets(scene,name,seed,condition):
         if drop[i]<.15:
             continue
         f = Fix(float(epoch[j]),float(stamp[j]+network[j]),triple(point[j]),.6,triple(speed[j]))
-        states = {s:triple(point[j]+s*axis[j]*active[j]) for s in SHIFTS}
+        shifted = stamp[j]>=start+shift_offset
+        states = {s:triple(point[j]+s*axis[j]*shifted) for s in SHIFTS}
         result[i] = f,states
     return start,result,repeat<.12
 

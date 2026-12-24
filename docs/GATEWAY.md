@@ -2,6 +2,8 @@
 
 [Previous peer experiment](PEER_CLOCK.md) · [Raw counts and delays](metrics/latency936/gateway12.csv)
 
+[Target timing uncertainty](GATEWAY_BOUNDS.md) measures what remains identifiable when the target shares some, all or none of the inferred delay.
+
 At 1 Hz, the same half-second increase in age corresponds to a 10 m shortfall at 20 m/s and a 35 m shortfall at 70 m/s. A common 25 m shift instead looks equally large in metres. This gives independent reference tracks a way to distinguish the two explanations when their speeds differ. At equal constant speeds the two inputs can be identical. The estimator then returns an ambiguous result.
 
 ## How the test works
