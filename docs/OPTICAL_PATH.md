@@ -1,5 +1,7 @@
 # Testing camera corroboration on nearly head-on tracks
 
+[Which update was in the snapshot?](POSITION_JOIN.md) tests this camera check when the receiver and API do not share an exact message key.
+
 **At 1 Hz, checking a smooth velocity path against the camera recovered useful Airbus evidence lost by a hard viewing-angle cutoff.** That cutoff returned zero accurate estimates on 288 Airbus shifts of ±25 m during hidden delay onset. On the same histories the original image check returned 52 and the integrated path with a signed residual returned 64. On DA62 views the counts were 121, 146 and 154 out of 432. These are repeated synthetic histories, with no field validation.
 
 The receiver must still be independent. When camera and feed disagree but two timing channels inherit the same stale data, the new camera rule alone gives little protection.
