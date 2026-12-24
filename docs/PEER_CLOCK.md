@@ -1,5 +1,7 @@
 # Can other visible aircraft expose a hidden clock change?
 
+[Follow-up using differences in speed](GATEWAY.md) tests shared seconds against common metres and evaluates recovery from a stale cache.
+
 A gateway that delays many positions together can leave evidence on other tracks. For each target this experiment withholds the target from a timing estimator and asks how well the remaining four tracks explain its apparent along-track jump. No separate receiver timestamp is provided.
 
 This is a **synthetic composite**, assembled from separate recorded views. It does not show that five usable aircraft are simultaneously visible at KDAB. Each group uses one C172P, DA42, DA62, A320neo and B739 tape under the same simulated weather and phase. Two weather sets and two phases give 20 target clips. The heavy-rain set has only two aircraft and is omitted. Independent report and frame delivery histories are aligned to a common 16 s window. Each target gets zero, ±25 and ±50 m along-track changes with identical observations, timing and losses across arms.
