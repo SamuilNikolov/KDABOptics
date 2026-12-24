@@ -2,6 +2,8 @@
 
 [Hidden age pilot](LATENCY_PLAN.md) · [Original 1 Hz receiver](EPOCH_RESULTS.md)
 
+[Late and missing timestamps](LATE_CLOCK.md) compares immediate release, waiting and filtering with separate delivery clocks.
+
 [Can other visible aircraft supply the timing information?](PEER_CLOCK.md) The composite replay tests this when the reference timestamp is absent.
 
 Use `python -m airwatch.witness_stream --demo` in the [Airwatch environment](RECOGNITION.md). This replays two synthetic recordings from the repository. The demo borrows **only** a position timestamp from the corresponding packet in the companion tape with intact age metadata. This is an ideal matching experiment. It does not find correspondences in live feeds.
