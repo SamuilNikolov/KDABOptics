@@ -12,6 +12,7 @@ from .epoch_shift import optical
 from .freshness import Monitor
 from .freshness_trials import SharedCamera,draw,score,timeline
 from .gateway_bounds import Observation,POLICIES,bounds
+from .gateway_async import asynchronous
 from .gateway_fit import Sample
 from .gateway_trials import decide,reference,timed
 from .peer_trials import groups,packets
@@ -69,7 +70,7 @@ def verified(scene,history,stamps):
     return score(scene,[event],'clean',0)['identity']=='verified'
 
 
-def target(scene,name,trace,event,offset):
+def target(scene,name,trace,event,offset,compare=False):
     until = min(16.,event.available+2.) if event and event.kind=='time' else None
     answers,labels = {},{}
     for s in SHIFTS:
@@ -79,9 +80,15 @@ def target(scene,name,trace,event,offset):
             rows,history = observations(scene,name,trace,s,until)
         labels[s] = history
         answers[s] = {k:bounds(rows,event,until,k) if until is not None else None for k in POLICIES}
+        if compare:
+            for k in POLICIES:
+                answers[s]['async_'+k] = asynchronous(rows,event,until,k) if until is not None else None
+            if compare=='strict':
+                answers[s]['strict_unknown'] = (asynchronous(rows,event,until,'unknown',3.75)
+                                                if until is not None else None)
     onset = trace[0]-scene[2][0]['t']+offset
     for s in SHIFTS[1:]:
-        for policy in POLICIES:
+        for policy in answers[s]:
             a = answers[s][policy]
             ctrl = answers[0][policy]
             eligible = bool(a and a.latest_snapshot>=onset)
@@ -100,7 +107,7 @@ def target(scene,name,trace,event,offset):
                            delay=until-onset if sign else None)
 
 
-def cohort(names,seed,folder,fleet):
+def cohort(names,seed,folder,fleet,compare=False):
     scenes = {n:draw(n,seed,folder,fleet) for n in names}
     for peer in ('shared','recovery'):
         inputs = {n:packets(scene,n,seed,peer) for n,scene in scenes.items()}
@@ -111,16 +118,16 @@ def cohort(names,seed,folder,fleet):
                 if scenario!=peer:
                     continue
                 trace = packets(scene,name,seed,scenario,fraction=fraction,shift_offset=offset)
-                for result in target(scene,name,trace,evidence,offset):
+                for result in target(scene,name,trace,evidence,offset,compare):
                     yield key,result
 
 
-def run(folder,first,count):
+def run(folder,first,count,compare=False):
     fleet = Fleet()
     stats = defaultdict(list)
     for seed in range(first,first+count):
         for names in groups():
-            for condition,r in cohort(names,seed,folder,fleet):
+            for condition,r in cohort(names,seed,folder,fleet,compare):
                 stats[condition,r['policy'],r['rule'],r['shift']].append(r)
         print('Completed',seed,flush=True)
     for (p,mode,rule,s),rows in sorted(stats.items()):
@@ -139,10 +146,12 @@ if __name__=='__main__':
     p.add_argument('dest',type=Path)
     p.add_argument('--first',type=int,default=660000)
     p.add_argument('--count',type=int,default=16)
+    p.add_argument('--compare',action='store_true')
+    p.add_argument('--strict',action='store_true',help='add conservative two-boundary policy')
     args = p.parse_args()
     if not 1<=args.count<=64 or args.dest.exists():
         p.error('use a new file and 1 to 64 timing histories')
-    records = list(run(args.folder,args.first,args.count))
+    records = list(run(args.folder,args.first,args.count,'strict' if args.strict else args.compare))
     with args.dest.open('x',newline='',encoding='utf8') as f:
         writer = csv.DictWriter(f,fieldnames=list(records[0]),lineterminator='\n')
         writer.writeheader()

@@ -48,7 +48,7 @@ class Decision:
         return .5*(self.after+self.through)
 
 
-def contrasts(records):
+def contrasts(records,cross=None):
     """One term per possible split. Inputs are one peer's released observations."""
     if not records:
         return []
@@ -94,6 +94,10 @@ def contrasts(records):
     cov += a@a.T+.01*np.eye(n-1)
     precision = np.linalg.solve(cov,np.eye(n-1))
     rhs = precision@residual
+    if cross is not None:
+        for j in range(2,n-2):
+            for k in range(2,n-2):
+                cross[seq[j].snapshot,seq[k].snapshot] = float(precision[j,k])
     return [Contrast(source,seq[j].snapshot,seq[j+1].snapshot,float(mid[j]),
                      float(rhs[j]),float(precision[j,j]),
                      any(r.linked for r in seq[j-1:j+1]) and any(r.linked for r in seq[j+1:j+3]))

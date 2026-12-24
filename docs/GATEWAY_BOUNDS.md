@@ -1,5 +1,7 @@
 # How much did the target's clock change?
 
+[Separate clock and displacement times](GATEWAY_ASYNC.md) addresses the failure when a displacement arrives before or after the clock change.
+
 [The peer timing test](GATEWAY.md) can find a delay on other tracks while the target's clock stays accurate. This experiment evaluates what can still be said if the target experienced any fraction of that change.
 
 On 16 new timing histories (660000–660015), a full clock correction produced **67 false camera indications in 320 clean controls** when the peers alone had been delayed. Using the entire range of possible corrections reduced that number to zero in this sample. The range can easily exceed the displacement of interest.
