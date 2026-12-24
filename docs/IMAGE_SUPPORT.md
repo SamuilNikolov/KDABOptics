@@ -4,6 +4,24 @@ An alert can survive a camera check simply because both tests reuse the same rep
 
 [Per-direction results](metrics/latency936/image16.csv) · [Shared cache estimates](PEER_CLOCK.md) · [Independent timing](WITNESS.md)
 
+## Validation with independent timestamp noise
+
+We fixed the gates, then reran the comparison on 16 new timing seeds (640000–640015) with the same 24 camera recordings. A selective estimate is accurate within 5 m on the original bearings and stays quiet when the bearings move with the shift. The [simulation of a second timestamp](WITNESS.md) uses the smoothed policy when available. Every condition here starts with hidden latency. Reports are displaced along the noisy reported velocity and the bearing intervention uses the simulated travel axis. A small difference between these axes remains. Shifts and delays start together.
+
+![Camera evidence with independent, missing and shared timing](metrics/latency936/optical.png)
+
+For 25 m, timing quality mattered much more than the camera gate. With 20 ms added noise on an independent update time, the scaled gate gave 163 selective estimates within 5 m against 161 for the level gate, a gain of 0.26 percentage points with a Monte Carlo standard error of 0.78 points. Raw estimates within 5 m fell from 251 to 225. At 40 m the selective gain was 4.95 points with a standard error of 1.12 points. At 15 m the scaled gate achieved only 42 selective estimates within 5 m out of 768.
+
+[Validation counts](metrics/latency936/validation16.csv) include paired differences in percentage points. Standard errors use the variation of paired gains across independent timing seeds conditional on the fixed recordings. They exclude uncertainty about new camera views and actual receiver latency. This result provides no clear reason to replace the original 25 m check with the scaled gate. A second timestamp from the same delayed cache performed poorly on both gates.
+
+```sh
+python -m airwatch.image_validation Results/Recognition/weather/Cadence836 validation --count 16
+python -m airwatch.image_validation Results/Recognition/weather/Cadence836 validation --count 16 --report validation16.csv
+python -m airwatch.image_figure
+```
+
+The first two commands require the local cache. The figure command reads and checks the public aggregate table.
+
 ## Three replays per comparison
 
 1. A control has the original simulated camera observations and zero imposed displacement.

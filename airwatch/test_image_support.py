@@ -1,4 +1,5 @@
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 import numpy as np
 
@@ -7,9 +8,47 @@ from .epoch_demo import load,events
 from .freshness_trials import draw
 from .image_support import ImageMonitor,METHODS
 from .image_trials import perturb,trial,evaluate
+from .image_validation import (SIZES,GATES,PROFILES,METRICS,run_clip,summary,write)
 
 
 class TestCameraEvidence(unittest.TestCase):
+    def test_validation_schedule(self):
+        name = 'cross_40_750'
+        scene = draw(name,22,Path('.'),None)
+        records = list(run_clip(scene,name,22))
+        expected = {(p,s*sign,m) for p in PROFILES for s in SIZES
+                    for sign in (-1,1) for m in GATES}
+        self.assertEqual({(p,s,r['method']) for p,s,r in records},expected)
+        self.assertEqual(len(records),len(expected))
+        for p,s,r in records:
+            self.assertLessEqual(r['selective5'],r['within5'])
+            self.assertLessEqual(r['selective5'],r['selective'])
+            if r['method']=='motion':
+                self.assertFalse(r['selective'])
+
+    def test_validation_summary(self):
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for seed in (1,2):
+                rows = []
+                for p in PROFILES:
+                    for s in SIZES:
+                        for sign in (-1,1):
+                            for m in GATES:
+                                values = dict.fromkeys(METRICS,0)
+                                if m=='scaled':
+                                    values.update(selective5=seed,within5=seed,selective=seed,correct=seed)
+                                rows.append(dict(seed=seed,profile=p,shift=s*sign,method=m,n=24,**values))
+                write(folder/f'{seed}.csv',rows)
+            result = next(r for r in summary(folder,1,2) if r['method']=='scaled')
+            self.assertEqual(result['controls'],48)
+            self.assertEqual(result['shifted'],96)
+            self.assertEqual(result['delta_vs_level_pp'],6.25)
+            self.assertAlmostEqual(result['delta_mcse_pp'],2.0833)
+            write(folder/'3.csv',rows[:-1])
+            with self.assertRaises(ValueError):
+                list(summary(folder,1,3))
+
     def test_original_support_parity(self):
         item = load('diamond')
         for condition in ('shift','hidden','clean'):
