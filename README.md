@@ -10,6 +10,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 Run `python -m airwatch.gateway_demo` for [a 1 Hz timing ambiguity demonstration](docs/GATEWAY_ASYNC.md). It shows when the camera and report stream can look identical under two different causes.
 
+[Single-target timing diagnostics](docs/KINEMATIC_CLOCK.md) compare turns, acceleration, angular tracks and hidden latency without requiring other aircraft or a second receiver.
+
 [Hidden latency at 1 Hz](docs/LATENCY_PLAN.md) compares camera agreement, timing guards and learned models on matched synthetic replays.
 
 [Camera evidence](docs/IMAGE_SUPPORT.md) tests whether changing only the bearings changes the decision. [Shared clock experiments](docs/PEER_CLOCK.md) quantify when other aircraft can help estimate a gateway delay.
