@@ -8,6 +8,7 @@ from .arrival import lines,seconds
 from .epoch_bias import reader
 from .epoch_demo import load,CLIPS,CASES
 from .late_stream import Join
+from .ray_change import RayChange
 from .receiver_clock import ReceiverClock,POLICIES,INGRESS
 from .witness_stream import demo_tape
 
@@ -69,12 +70,19 @@ def demo(policy,fault,delay=.012,tolerance=.080,wire=.003):
                        forwarded=adapter.clock.counts['emitted'],withheld=adapter.clock.counts['withheld'])
 
 
+def inspect_rays(target,stream):
+    monitor = reader(target)
+    monitor.monitor = RayChange()
+    yield from monitor.run(stream)
+
+
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--policy',choices=POLICIES+INGRESS,default='strict')
     p.add_argument('--events',type=Path)
     p.add_argument('--id')
     p.add_argument('--joined',action='store_true')
+    p.add_argument('--ray-checks',action='store_true',help='include experimental projected ray tests')
     p.add_argument('--demo',action='store_true')
     p.add_argument('--example',nargs=2,metavar=('CLIP','CASE'))
     p.add_argument('--fault',choices=('normal','queue','clock','shared'),default='normal')
@@ -82,6 +90,8 @@ if __name__=='__main__':
     p.add_argument('--delivery-ms',type=float,default=12.)
     p.add_argument('--tolerance-ms',type=float,default=80.)
     args = p.parse_args()
+    if args.ray_checks and (args.demo or args.example or args.joined):
+        p.error('--ray-checks applies to the camera analysis of an input event stream')
     if args.demo:
         for r in demo(args.policy,args.fault,args.delivery_ms/1000.,
                       args.tolerance_ms/1000.,args.wire_ms/1000.):
@@ -98,6 +108,11 @@ if __name__=='__main__':
                             args.tolerance_ms/1000.,args.wire_ms/1000.)
         with args.events.open(encoding='utf-8-sig') if args.events else sys.stdin as f:
             stream = join.run(lines(f))
-            for r in (stream if args.joined else reader(args.id).run(stream)):
+            results = stream
+            if args.ray_checks:
+                results = inspect_rays(args.id,stream)
+            elif not args.joined:
+                results = reader(args.id).run(stream)
+            for r in results:
                 print(json.dumps(r,allow_nan=False),flush=True)
         print(json.dumps(join.summary()),file=sys.stderr)

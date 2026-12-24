@@ -73,3 +73,41 @@ python -m airwatch.receiver_results "$r/Ingress36" "$r/ingress36.csv"
 python -m airwatch.receiver_plot
 python -m unittest airwatch.test_receiver_clock airwatch.test_receiver_tables
 ```
+
+## Does the answer actually depend on the camera?
+
+[36-seed pilot](metrics/latency936/receiver/ray36.csv) · [108-seed replication](metrics/latency936/receiver/ray108.csv)
+
+A camera response can be correct even if the same detector would have fired on contradictory imagery. We tested this by moving the simulated bearings in the direction of the imposed feed displacement, while keeping the reports, position errors, timing faults and all deliveries fixed. We changed all rays in each affected frame together, without singling out the known target. The motion decisions must stay identical. The camera should now be much less likely to corroborate. This is a geometric intervention on existing observations. It cannot reproduce changes in occlusion, tracking or detector output that a new render would introduce.
+
+For each size the 108-seed run has 360 controls, 720 shifts and 720 corresponding bearing interventions per condition. We use strict receiver timing throughout. We count the first in-sequence response. The `matched` column here means responses on the **moved bearings**. This differs from the count of joined timestamps in the receiver tables above. The stricter `selective5` score requires an accurate result on the original video and no response on its moved counterpart. A change in association can also suppress a response. This test alone cannot prove that a model used the right visual cue.
+
+In the 108-seed replication, the stricter test rejected more contradictory images but also lost useful responses. Here are the counts at a 25 m shift and motion threshold of 4.4.
+
+| Timing | Camera rule | Within 5 m / 720 | False / 360 | Fired on moved bearings / 720 | Accurate and silent on moved bearings / 720 |
+|---|---|---:|---:|---:|---:|
+| Hidden delay begins | Level | 240 | 2 | 105 | 155 |
+| Hidden delay begins | Difference | 138 | 1 | 28 | 112 |
+| Delay clears | Level | 231 | 0 | 97 | 155 |
+| Delay clears | Difference | 144 | 0 | 23 | 124 |
+| Shared stale source | Level | 50 | 79 | 127 | 36 |
+| Shared stale source | Difference | 37 | 23 | 17 | 31 |
+
+Moving the bearings suppressed the original camera decision in only 155 of 240 accurate onset cases. Requiring a better fit to the rays improved this fraction to 112 of 138, but the absolute number fell. The overall change in accurate and selective results was −5.97 percentage points (paired standard error 1.49). On a shared stale source the stricter rule cut false responses by 15.56 points (standard error 1.84) yet still produced 23/360. We retained the existing default. A second timing path must be independently verified even when the projected motion agrees.
+
+A lower threshold helped smaller shifts. For 15 m at hidden onset, moving from 4.4 to 3.4 increased accurate level responses from 29 to 66 of 720 and selective ones from 16 to 38. False controls increased from 0 to 2 of 360, and from 86 to 106 on the corresponding shared-source challenge. The optical magnitude blend also lost accuracy on the 25 m onset test, falling from 138 to 119. Neither adjustment is a blanket improvement.
+
+The original `level` rule tests the sign and size of the residual. For `gain` we estimate how much of the fitted step would be visible perpendicular to each reported line of sight. We require at least 15% median projection, complete optical support from two reports before the estimated split, and at least three post-split samples. Subtracting the proposed projected step must give a median reduction in absolute error of more than 1 m. The `difference` variant also requires that improvement after removing the median pre-change offset. The `fusion` variant blends in one quarter of a weighted median optical correction, capped at ±2 m net adjustment. The motion and camera estimates share timing errors, so their apparent agreement does not imply independent evidence.
+
+We vary the standardized motion threshold from 4.4 to 3.4 and 2.8, keeping the velocity-bias check and minimum jump size fixed. The thresholds describe a search over overlapping windows and do not represent calibrated false-alarm probabilities. Both signs share the same control. Each size uses separate timing seeds balanced over the three clock offsets. Differences and standard errors in the table are paired by seed against the 4.4 level rule at the same size. The replication tests new timing histories on the same ten optical tracks.
+
+```powershell
+python -m airwatch.receiver_stream --example diamond combined | python -m airwatch.receiver_stream --id DEMO --ray-checks
+python -m airwatch.ray_trials "$r/Cadence836" "$r/Ray36"
+python -m airwatch.ray_trials "$r/Cadence836" "$r/Ray108" --start 774000 --count 108
+python -m unittest airwatch.test_ray_change
+```
+
+The optional streaming output includes per-threshold `candidates` and `evidence`. It does not change the original verdict. Each replay saves aggregate data in `summary.csv` and `views.csv` and keeps the detailed arms local.
+
+**A failure hidden by the average.** In the [per-view breakdown](metrics/latency936/receiver/views108.csv), the difference rule at 4.4 recovered **0/288** Airbus shifts within 5 m, versus 68/288 for level. All 138 successful difference estimates came from the DA62 views. The 15% visibility threshold excludes nearly radial travel and strongly disadvantages these Airbus approaches. Aircraft type, speed and geometry vary together here. This result calls for testing more viewing angles before adopting any hard visibility cutoff.
