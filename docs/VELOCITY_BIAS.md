@@ -59,3 +59,39 @@ python -m unittest airwatch.test_forward_report
 ```
 
 Only report fully completed blocks. If the deadline arrives before 54 batches, select a smaller completed multiple of 18 with at least 36 batches. Create a file called `STOP` in the study folder to end a running study at the next internal check.
+
+## When should the camera change the estimate?
+
+Always applying a speed correction helps when velocity is wrong and can harm an already good estimate. We tested whether signed agreement and optical support can select the useful corrections. This changes only the displacement estimate after the initial response. It cannot prevent false responses.
+
+[Exploratory results](metrics/velocity/exploration.csv) · [Separate timing replication](metrics/velocity/replication.csv) · [Fitted coefficients](metrics/velocity/gate.json)
+
+The table uses the replication set at +3.5 s. Each row has 2,160 shifted trials and 1,080 controls. The columns count successes under the same strict rule as above. The last column gives the change from raw in percentage points and one paired standard error for the cautious policy. Six complete blocks provide only a rough estimate of uncertainty.
+
+| Condition | Raw | Always combined | Select | Cautious | Cautious gain ± SE |
+|---|---:|---:|---:|---:|---:|
+| Persistent 1–3 m/s bias, either sign | 137 | 321 | 299 | 261 | +5.74 ± 0.60 |
+| API delay begins | 520 | 424 | 505 | 516 | −0.19 ± 0.06 |
+| API delay clears | 501 | 439 | 490 | 499 | −0.09 ± 0.06 |
+| Persistent 0.25–1 m/s bias | 448 | 412 | 437 | 440 | −0.37 ± 0.29 |
+| Bias grows over two seconds | 406 | 383 | 390 | 389 | −0.79 ± 0.45 |
+| Both paths delayed | 150 | 176 | 155 | 147 | −0.14 ± 0.09 |
+| Hidden position age | 168 | 184 | 167 | 166 | −0.09 ± 0.12 |
+
+For the larger persistent bias, select recovered 162 of the 184 net extra successes from always combining. Its cost on a new API delay was 15 successes. Cautious lost four there and gained 124 under large bias. These are tradeoffs across separate simulated conditions. A deployment mix has yet to be measured. **The drift result did not replicate.** Select gained 1.48 points in exploration but lost 0.74 in replication. None of these policies addresses the 240/1,080 shared-delay or 232/1,080 hidden-age false responses. The reference remains raw.
+
+### Training and evaluation boundaries
+
+* We fit two regularized logistic models to verified responses on development recordings, using both decision time and +3.5 s. Histories can contribute multiple rows. The first 18 development seeds supplied 3,316 rows to the speed fault model, which distinguishes the persistent and growing speed errors from other development scenarios. The second fit uses 714 rows where only one estimate came within 5 m. It predicts which won. An early response has zero displacement as its training target.
+* Select uses the combined estimate above a fault score of 0.5. Cautious raises the threshold to 0.70063, the empirical 97th percentile rounded up to an observed score across 158 active API onset or recovery histories on the remaining nine development seeds. Each history contributes its maximum across arms and horizons. This is a development heuristic with no guaranteed error rate.
+* Soft uses the fault score as a continuous weight. Benefit uses the second model with a 0.5 cutoff. Shrink interpolates linearly from raw at a benefit score of 0.25 to combined at 0.75. All five require positive camera information and matching estimate signs. Their inputs exclude absolute time, aircraft, direction of shift, imposed conditions, link correctness and paired outcomes.
+* We examined batches [0, 216) and fixed select and cautious as the main comparisons for [252, 360) before scoring that range. These are disjoint simulated timings on the same ten evaluation clips. The 36 omitted batches separate the two ranges. The CSVs include secondary methods, the first response, and a separate 25 m breakdown. A timing replication does not establish performance on new footage.
+
+To reproduce with the local development cache and at least 360 complete forward batches, use new output filenames. Omit `--compact` for every individual size.
+
+```powershell
+python -m airwatch.speed_gate_train "$r/Speed" "$r/gate.json"
+python -m airwatch.speed_gate_report "$r/ForwardStudy" "$r/exploration.csv" --model "$r/gate.json" --stop 216 --compact
+python -m airwatch.speed_gate_report "$r/ForwardStudy" "$r/replication.csv" --model "$r/gate.json" --start 252 --stop 360 --compact
+python -m unittest airwatch.test_speed_gate airwatch.test_forward_report
+```
