@@ -85,6 +85,25 @@ Each scenario has 540 unshifted controls and 1,080 shifts. A control counts as f
 
 The CSV also reports accurate counts before requiring control silence, accepted reports, exact matches and paired differences in percentage points against A and B. A negative difference for false responses indicates improvement. Standard errors cluster all arms and clips by timing seed. These tests reuse footage. They measure sensitivity to synthetic clocks and dropout, not deployment performance.
 
+## Try the bundled replay
+
+The offline tool runs the camera-supported check on a single target with two tagged receipt sources. It uses the preference policy and rejects repeated tokens. These examples run on local synthetic fixtures. No receiver, credentials or tile service is needed.
+
+```powershell
+python -m airwatch.twin_stream --demo diamond hidden
+python -m airwatch.twin_stream --demo diamond hidden --echo
+python -m airwatch.twin_stream --demo diamond cancellation
+python -m airwatch.twin_stream --demo diamond combined --window short
+```
+
+The hidden delay alone gives a quiet result with an independent B. Copy A's timing into B using `--echo` and the first estimate becomes −18.51 m. With an independent B the +25 m cancellation example gives +25.69 m and the −25 m combined example gives −24.30 m. These illustrate how a timestamp can hide or mimic displacement. The fixtures do not estimate performance.
+
+Use `--id TARGET --events local.jsonl` for one local [position stream](POSITION_JOIN.md). Give each `position_receipt` a `data.receiver` value of `a` or `b`. Both receipts and API reports require the same nonnegative integer `data.position_token` for a physical update. It must distinguish different updates from that aircraft. Deliver observations in arrival order on one time base. Supply receipts first at tied times, then reports, frames and ticks. Use `--joined` to inspect the joined reports and their timing metadata instead of the optical estimates.
+
+The default `unique` window processes immediately. The `short` and `long` windows use 550 ms and 1,000 ms. Send ticks at deadlines to reproduce the timing experiment. On a sparse stream, the next tick, frame or report releases eligible snapshots using the actual processing time, so a late tick may change the result. End of file never forces a pending release. Counts and pending totals go to standard error.
+
+The first camera response starts revisions at zero, 1.5 and 3.5 seconds. Each record preserves the first decision, the time the contributing sample was available and the time the result was emitted. Positive `along_m` means ahead. A quiet replay does not certify absence of a discrepancy. This tool does not apply the optional coverage veto.
+
 ## Reproduction
 
 Use a local Cadence836 cache and an unused output filename. The worker resumes complete seeds, checks UTC, free disk space and STOP files in its own and parent folders, and rejects a changed generator.
@@ -96,5 +115,5 @@ python -m airwatch.twin_trials "$r/Cadence836" "$r/Twins" --until $until
 python -m airwatch.twin_results "$r/Twins" "$r/twins.csv"
 python -m airwatch.window_trials "$r/Cadence836" "$r/Windows" --until $until
 python -m airwatch.window_results "$r/Windows" "$r/Twins" "$r/windows.csv"
-python -m unittest airwatch.test_twin_clock airwatch.test_twin_window
+python -m unittest airwatch.test_twin_clock airwatch.test_twin_window airwatch.test_twin_stream
 ```
