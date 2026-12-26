@@ -47,3 +47,15 @@ python -m unittest airwatch.test_velocity_fit
 ```
 
 The follow-up in `airwatch.forward_run` evaluates six displacement sizes from 10 to 60 m across three onset offsets, 13 timing and velocity scenarios, both shift directions and an unshifted control. Each complete block contains 18 batches. It saves small, checksummed outcome arrays instead of the camera exposures and raw histories. Field names distinguish scores from post-hoc evaluation labels. Never supply link correctness, early flags, imposed timing, aircraft identity, control outcomes or simulated shift magnitude to an estimator.
+
+Use `airwatch.forward_report.COLUMNS` to read the version-one layout. Its original manifest names both the camera speed estimate and the optical displacement `optical`. The reader calls the first one `optical_mps` and retains `optical` for metres. The report compares each method with raw estimates from the same horizon and computes paired standard errors across complete 18-batch blocks. Each block includes all six sizes and offsets. The exploratory blend weights the combined estimate more when estimated speed bias is high and the camera and report estimates agree.
+
+```powershell
+# Use a fresh folder and a UTC deadline within ten hours. Example for a short run.
+$until = [DateTimeOffset]::UtcNow.AddMinutes(30).ToString("o")
+python -m airwatch.forward_run "$r/Cadence836" "$r/ForwardStudy" --until $until --limit 54
+python -m airwatch.forward_report "$r/ForwardStudy" "$r/Forward54.csv" --limit 54
+python -m unittest airwatch.test_forward_report
+```
+
+Only report fully completed blocks. If the deadline arrives before 54 batches, select a smaller completed multiple of 18 with at least 36 batches. Create a file called `STOP` in the study folder to end a running study at the next internal check.
