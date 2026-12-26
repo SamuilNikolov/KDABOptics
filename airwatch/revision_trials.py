@@ -36,7 +36,8 @@ def clips(role):
     return views('test' if role in ('test','fixed') else role)
 
 
-def sample(scene,source,selected,truth,onset,amount,case,seed,name):
+def sample(scene,source,selected,truth,onset,amount,case,seed,name,*,factory=TrackRevision,
+           audit=None):
     rng = np.random.default_rng(int(signature(['state_residual',seed,name])[:16],16))
     extra = rng.normal(0.,.15,len(source['pulse']))
     bias = rng.choice([-2.,2.])
@@ -58,7 +59,7 @@ def sample(scene,source,selected,truth,onset,amount,case,seed,name):
                 p -= .32*v
         d = source['axis'][j]*amount*active
         output[i] = Fix(t,arrival,triple(p),.6,triple(v)),{0:triple(p),1:triple(p+d),-1:triple(p-d)}
-    agents = {sign:TrackRevision() for sign in (0,1,-1)}
+    agents = {sign:factory() for sign in (0,1,-1)}
     results = {str(sign):None for sign in agents}
     camera = SharedCamera()
     frames = iter(sorted(scene[5],key=lambda x:x[0]))
@@ -85,6 +86,8 @@ def sample(scene,source,selected,truth,onset,amount,case,seed,name):
     for sign,agent in agents.items():
         if results[str(sign)]:
             results[str(sign)]['updates'] = [agent.at(h) for h in HORIZONS]
+            if audit is not None:
+                results[str(sign)]['audit'] = audit(agent)
     return results
 
 

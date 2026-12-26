@@ -4,6 +4,8 @@ In the held synthetic clips, allowing another **3.5 seconds of reports** after t
 
 [Variable displacements](metrics/latency936/revision/test.csv) · [Fixed sizes](metrics/latency936/revision/fixed.csv) · [Clock sweep](metrics/latency936/revision/budget.csv) · [Fitted parameters](metrics/latency936/revision/model.json)
 
+The [speed bias follow-up](VELOCITY_BIAS.md) tests when camera motion can improve the metre estimate.
+
 ## How much unobserved delay can the direction tolerate?
 
 For a raw estimate of magnitude D, calibrated half-width R and boundary speed v, the direction becomes ambiguous when the allowed clock step reaches max(0, D − R) / v. This is a local constant-speed sensitivity calculation. It does **not** measure the real hidden latency. When the position state itself is old, even correctly matched first-receipt timestamps can agree and still be misleading.
