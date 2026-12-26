@@ -6,6 +6,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 [Download the recordings](https://github.com/SamuilNikolov/KDABOptics/releases/tag/v1.0.0) · [Build and run](docs/SETUP.md) · [Camera controls](HYBRID.md) · [Weather](WEATHER.md) · [Live inputs](docs/RUNTIME.md) · [Benchmarks](docs/BENCHMARKS.md) · [Data sources](docs/SOURCES.md)
 
+**[Open the virtual tower](docs/TOWER.md)** with `Tower.cmd` after workstation setup. Drag to look around, right-click to aim the recognition lens and press **D** for a close-up. The default sequence alternates departures and landings using local scenery.
+
 ## Optical recognition research
 
 Run `python -m airwatch.gateway_demo` for [a 1 Hz timing ambiguity demonstration](docs/GATEWAY_ASYNC.md). It shows when the camera and report stream can look identical under two different causes.
