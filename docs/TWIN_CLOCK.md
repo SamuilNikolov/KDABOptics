@@ -29,6 +29,8 @@ The last three conditions matter for a rooftop pilot. The preference rule can st
 
 The carry rule can occasionally accept the same physical emission via two different snapshots when a receipt is missing and the two inferred epochs differ. The follow-up explicitly checks uniqueness before release.
 
+For the underlying-state failure, see the [matched age experiment](MATCHED_AGE.md). It compares the same apparent along-track shortfall with current and delayed velocity.
+
 ## What if the second clock is late or goes offline?
 
 [Release timing and coverage results](metrics/pulse/windows.csv)
