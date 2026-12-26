@@ -6,6 +6,8 @@ Even when two receivers capture an update at the correct instant, the underlying
 
 [All counts and scores](metrics/pulse/age.csv) · [Fitted combination](metrics/pulse/age.json) · [Independent timestamp experiment](TWIN_CLOCK.md)
 
+The [timing transfer and exposure study](AGE_TRANSFER.md) also tests forward changes when old data clears, with more camera samples and a separate ordinary control.
+
 ## What was observable?
 
 A 1 Hz API polls a nominal 2 Hz source. The API delay changes by 160–640 ms. An independently timed keyed receiver helps correct that delay. Each arm has the same emission times, snapshot and receipt losses, timing jitter, position noise and optical exposures. The initial monitor uses only delivered observations. It checks the motion residual against the camera and chooses a boundary. No classifier sees an imposed onset, scenario, identity, paired response, displacement label or true time of measurement.
