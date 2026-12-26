@@ -8,6 +8,8 @@ An independent receiver time only helps when we attach it to the right position 
 
 Follow-up experiments measure [how much clock uncertainty each signed estimate can tolerate and whether later observations improve it](REVISION.md).
 
+The [receipt timing study](PULSE_CLOCK.md) tests whether message spacing can warn that the receiver and API share the same delay.
+
 ## Matching under hidden delay
 
 The 36-seed comparison has 360 unshifted histories and 720 ±25 m shifts per condition. We reused ten synthetic A320neo and DA62 camera recordings. All methods see the same 4,874 API snapshot opportunities surviving simulated packet loss, including reports that arrive too late. This table uses the integrated path and signed residual camera check.
