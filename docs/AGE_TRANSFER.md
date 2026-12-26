@@ -65,3 +65,20 @@ python -m airwatch.age_bridge_results "$r/Transfer" "$r/bridge.json" "$r/transfe
 python -m airwatch.age_exposure_results "$r/Transfer" "$r/Cadence836" "$r/density.csv" --until $until
 python -m unittest airwatch.test_age_bridge airwatch.test_age_exposures airwatch.test_age_profile
 ```
+
+## Planned independent timing check
+
+We selected these comparisons after viewing the transfer results and before scoring the replication seeds. The replication reuses footage, with independent timing draws. It tests whether the clean recovery improvement persists and how much depends on optical weighting.
+
+* Generate separate development sets with seeds 798003–798056 and 799002–799037 on the 14 development recordings. Reserve seeds 800001–800108 on the ten evaluation recordings for replication.
+* Primary comparison uses clean recovery, first decision, paired balanced accuracy for changing acceleration with dense rays versus constant acceleration using velocities alone. Also report eligibility, false age calls and retained spatial responses over all 1,080 opportunities.
+* Compare the flexible model with sparse and dense rays. Reduce the total scalar weight of the dense rays to match sparse support, then separately increase sparse weights to the dense total. These comparisons keep the angular observations fixed within each weighting condition. Scalar weight cannot equalize the information in different viewing geometries.
+* Test an adaptive rule using the signed first estimate alone. Positive selects changing acceleration with dense rays. Negative selects constant acceleration with sparse rays. The input is the observed sign, never the simulated direction. Report both age onset and recovery, including drift, loss and jitter. The later revision retains the initial choice.
+
+Use a new run folder. Both commands require a future UTC deadline within ten hours. If resuming, keep the same folder for generation and use a fresh output filename for scoring.
+
+```powershell
+$until = [DateTimeOffset]::UtcNow.AddHours(2).ToString("o")
+python -m airwatch.age_replication "$r/Cadence836" "$r/Replication" --until $until
+python -m airwatch.age_exposure_results "$r/Replication" "$r/Cadence836" "$r/replication.csv" --replication --until $until
+```

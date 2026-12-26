@@ -4,6 +4,7 @@ import numpy as np
 from .age_profile import basis,inputs,least_squares
 
 MODES = ('velocity','sparse','dense','spline','spline_dense')
+ADDITIONAL = ('spline_sparse','dense_reduced','sparse_boost','by_sign')
 
 
 class Exposures:
@@ -66,26 +67,30 @@ class Exposures:
         return bearings(linked),bearings(dense)
 
 
+def sample_weight(times):
+    support = np.diff(np.r_[times[0]-.2,.5*(times[1:]+times[:-1]),times[-1]+.2])
+    return np.minimum(1.,support/.2)
+
+
 def camera_rows(series,epoch,knots,distance):
     times,rays = series
     _,op = basis(times-epoch,knots)
     # Orthogonal projection enforces both angular coordinates. Use the
     # same optical precision at both densities but reduce the influence
     # of nearly coincident samples with local time quadrature.
-    support = np.diff(np.r_[times[0]-.2,.5*(times[1:]+times[:-1]),times[-1]+.2])
-    weight = np.sqrt(np.minimum(1.,support/.2))/np.hypot(.65,.0004*distance)
+    weight = np.sqrt(sample_weight(times))/np.hypot(.65,.0004*distance)
     projection = np.eye(3)-rays[:,:,None]*rays[:,None,:]
     return (weight[:,None,None,None]*projection[:,:,None,:]*
             np.column_stack((np.ones(len(op)),op))[:,None,:,None]).reshape(len(times)*3,-1)
 
 
-def fit(t,k,v,anchor,lag,epoch,knots,series):
+def fit(t,k,v,anchor,lag,epoch,knots,series,weight=1.):
     # Reference point is a weak scale prior, the same under both hypotheses.
     # 100 m allows for the hypothesized position change on either side.
     rows = [np.pad(np.eye(3)/100.,((0,0),(0,3*(2+len(knots)))))]
     y = [anchor/100.]
     if series is not None:
-        rows.append(camera_rows(series,epoch,knots,np.linalg.norm(anchor)))
+        rows.append(camera_rows(series,epoch,knots,np.linalg.norm(anchor))*np.sqrt(weight))
         y.append(np.zeros(len(rows[-1])))
     prior = np.repeat([0.,0.,1./4.]+[1./1.2]*len(knots),3)
     target = np.concatenate([*y,v.ravel()/.55])
@@ -97,7 +102,7 @@ def fit(t,k,v,anchor,lag,epoch,knots,series):
     return cost(age)-cost(0.)
 
 
-def evaluate(first,update,audit,camera):
+def evaluate(first,update,audit,camera,extended=False):
     t,k,v,axis,anchor,_,_,lag = inputs(first,update,audit)
     linked = camera.linked(update,audit)
     if linked is None:
@@ -107,11 +112,19 @@ def evaluate(first,update,audit,camera):
     knots = np.arange(-10.,12.,2.)
     knots = knots[(knots>t.min()+.5)&(knots<t.max()-.5)]
     empty = np.array([])
-    def margin(part,series):
-        return fit(t,k,v,anchor,lag,epoch,part,series)
+    def margin(part,series,weight=1.):
+        return fit(t,k,v,anchor,lag,epoch,part,series,weight)
     scores = dict(velocity=margin(empty,None),sparse=margin(empty,sparse),
                   dense=margin(empty,dense),spline=margin(knots,None),
                   spline_dense=margin(knots,dense))
+    if extended:
+        # Match total scalar camera precision. This does not make the
+        # temporal distribution or the angular information identical.
+        ratio = sample_weight(dense[0]).sum()/sample_weight(sparse[0]).sum()
+        scores.update(spline_sparse=margin(knots,sparse),
+                      dense_reduced=margin(knots,dense,1./ratio),
+                      sparse_boost=margin(knots,sparse,ratio),
+                      by_sign=scores['spline_dense' if first['estimate']>0. else 'sparse'])
     if not np.isfinite(list(scores.values())).all():
         raise ValueError('invalid score')
     return dict(scores=scores,sparse=len(sparse[0]),dense=len(dense[0]))

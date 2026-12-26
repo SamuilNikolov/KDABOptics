@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from .age_exposures import Exposures,MODES,camera_rows,evaluate
+from .age_exposures import ADDITIONAL,Exposures,MODES,camera_rows,evaluate,sample_weight
 from .test_velocity_fit import fixture
 
 
@@ -20,6 +20,35 @@ def sample():
 
 
 class ExposureTests(unittest.TestCase):
+    def test_precision_controls_and_direction_rule(self):
+        first,update,audit,frames = sample()
+        camera = Exposures(frames)
+        first['estimate'] = -22.5
+        sparse,dense = camera.linked(update,audit)
+        def energy(series):
+            return np.sum(camera_rows(series,0.,np.array([]),800.)[:,:3]**2)
+        ratio = sample_weight(dense[0]).sum()/sample_weight(sparse[0]).sum()
+        self.assertGreater(ratio,1.)
+        self.assertAlmostEqual(energy(sparse)*ratio,energy(dense),places=8)
+        # Introduce a velocity error so the two fits differ.
+        audit['fixes'][6][2][0] += 1.5
+        baseline = evaluate(first,update,audit,camera)['scores']
+        extended = evaluate(first,update,audit,camera,True)['scores']
+        self.assertEqual(tuple(extended),MODES+ADDITIONAL)
+        self.assertEqual({k:extended[k] for k in MODES},baseline)
+        self.assertEqual(extended['by_sign'],extended['sparse'])
+        first['estimate'] = 22.5
+        reverse = evaluate(first,update,audit,camera,True)['scores']
+        self.assertEqual(reverse['by_sign'],reverse['spline_dense'])
+
+    def test_same_sampling_equal_methods(self):
+        first,update,audit,frames = sample()
+        first['estimate'] = -22.5
+        audit['fixes'][6][2][0] += 1.5
+        result = evaluate(first,update,audit,Exposures(frames[::10]),True)
+        for m in ('spline_sparse','sparse_boost','dense_reduced'):
+            self.assertAlmostEqual(result['scores'][m],result['scores']['spline_dense'])
+
     def test_straight_path_and_densities(self):
         first,update,audit,frames = sample()
         result = evaluate(first,update,audit,Exposures(frames))
