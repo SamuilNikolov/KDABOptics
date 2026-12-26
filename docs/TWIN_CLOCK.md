@@ -29,6 +29,29 @@ The last three conditions matter for a rooftop pilot. The preference rule can st
 
 The carry rule can occasionally accept the same physical emission via two different snapshots when a receipt is missing and the two inferred epochs differ. The follow-up explicitly checks uniqueness before release.
 
+## What if the second clock is late or goes offline?
+
+[Release timing and coverage results](metrics/pulse/windows.csv)
+
+We repeated the exact 54 seeds, requiring a unique emission token per accepted update within a rolling six-second window. This removed zero to six repeated emissions per scenario across the 540 input histories. We then held snapshots until 550 ms or 1,000 ms after their polling epoch. Reports arriving after that time receive no extra wait. Both receivers continue delivering evidence during the hold. The original end of the clip and stale cutoffs still apply.
+
+These are paired ablations on the original recordings and timing draws. Each cell shows **false responses / accurate first estimates / accurate by six seconds**. All columns below enforce uniqueness.
+
+| Scenario | Immediate | 550 ms | 1,000 ms | Immediate with 1.5 s coverage |
+|---|---:|---:|---:|---:|
+| API only | 0 / 382 / 321 | 0 / 389 / 322 | 0 / 386 / 311 | 0 / 366 / 307 |
+| Shared queue starts | 1 / 347 / 293 | 0 / 349 / 292 | 0 / 347 / 276 | 1 / 331 / 277 |
+| Slow B | 4 / 276 / 223 | 1 / 336 / 276 | 0 / 347 / 272 | 3 / 262 / 209 |
+| High loss on B | 8 / 236 / 195 | 10 / 239 / 203 | 11 / 237 / 179 | 4 / 162 / 132 |
+| B offline during switch | 80 / 125 / 93 | 79 / 130 / 98 | 77 / 128 / 89 | 2 / 16 / 12 |
+| Underlying state gets older | 159 / 76 / 67 | 158 / 74 / 67 | 158 / 72 / 58 | 155 / 75 / 66 |
+
+With slow B, the 550 ms rule produced 276 accurate estimates within six seconds versus 220 for the original preference rule. The gain was **5.19 percentage points** (paired SE 1.00). The 1,000 ms rule had more accurate results overall, but four fewer by the deadline. With ordinary B delivery, the 550 ms rule had almost no effect on the shared queue result. With heavy B loss, both waits produced more false responses.
+
+Coverage requires a paired emission on each side of the estimated boundary. The nearer timestamp to the start of each physical emission is approximated by the earlier of A and B. At the first decision, one such stamp must be within 1.5 seconds before the last pre-change report and another within 1.5 seconds after the first post-change report. We ignore any pair delivered later. The CSV also gives 1 and 2 second limits.
+
+During the B outage this check withheld 78 of 80 false responses, but also 109 of 125 accurate estimates with quiet controls. It would turn most of the outage into an interval of insufficient evidence. A silent detector is a poor substitute for a working clock. We never give credit for silencing the control in order to make a shifted response count. The CSV's paired changes compare with the original preference rule, before enforcing uniqueness.
+
 ## Protocol
 
 Replay ten held A320neo and DA62 synthetic recordings with 54 new timing seeds, 794007 through 794060. The same scene, API polling opportunities, delivered camera rays, state errors, receiver losses and displacements are shared across methods within each condition. Arms are unshifted, +25 m and −25 m along motion. The imposed displacement starts two seconds before, at, or two seconds after a queue change. A history lasts up to 16 seconds. We measure one first response per history.
@@ -71,5 +94,7 @@ $r = 'Results/Recognition/weather'
 $until = [DateTimeOffset]::UtcNow.AddMinutes(45).ToString("o")
 python -m airwatch.twin_trials "$r/Cadence836" "$r/Twins" --until $until
 python -m airwatch.twin_results "$r/Twins" "$r/twins.csv"
-python -m unittest airwatch.test_twin_clock
+python -m airwatch.window_trials "$r/Cadence836" "$r/Windows" --until $until
+python -m airwatch.window_results "$r/Windows" "$r/Twins" "$r/windows.csv"
+python -m unittest airwatch.test_twin_clock airwatch.test_twin_window
 ```
