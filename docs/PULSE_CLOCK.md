@@ -6,6 +6,8 @@ A receiver that timestamps after the same queue as the API can reinforce a false
 
 [All methods and counts](metrics/pulse/timing.csv) · [Matching assumptions](POSITION_JOIN.md) · [Speed error](VELOCITY_BIAS.md)
 
+The [two receiver study](TWIN_CLOCK.md) tests whether an independently timed copy can resolve a shared queue and what happens if that copy is unavailable.
+
 ## What changes in a replay
 
 Each of 54 evaluation seeds uses ten held synthetic camera recordings. Every scenario has 540 unshifted controls and 1,080 ±25 m displacements. Shift onset is two seconds before, concurrent with, or two seconds after a latency switch. Each history is at most 16 seconds. The API polls at 1 Hz with loss, variable delivery delay and duplicate reports. The side receiver observes nominal 2 Hz position updates. We assume matching opaque update tokens, a known aircraft, 15% independent loss on each path unless specified, and the existing short carry rule when a reference is missing.
