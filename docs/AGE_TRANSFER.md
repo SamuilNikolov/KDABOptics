@@ -6,6 +6,8 @@ A 1 Hz feed can appear to jump backwards when its underlying position and veloci
 
 [All exposure comparisons](metrics/pulse/density.csv) · [Timing and classification results](metrics/pulse/transfer.csv) · [Development weights](metrics/pulse/bridge.json) · [Original matched challenge](MATCHED_AGE.md)
 
+The [independent timing replication](AGE_REPLICATION.md) confirmed the recovery improvement and found similar results using sparse bearings with the flexible model. It also reports the number of estimates retained within 5 m.
+
 ## Separating frame density from the motion model
 
 All methods start with the same initial camera-supported response. The table gives first-decision balanced accuracy among pairs where both causes produced verified responses in the expected direction after the switch. A call of spatial change is correct in one arm and wrong in the age arm. A quiet classification counts as negative. The columns differ in the velocity fit and which bearings constrain that fit.

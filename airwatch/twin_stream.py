@@ -121,20 +121,29 @@ class Joined:
         return iter(events)
 
 
-def review(adapter,events):
+def review(adapter,events,age_fit=False):
     reader = Review(adapter.target)
     reader.adapter = Joined()
+    if age_fit:
+        from .age_sparse import diagnose
+        from .velocity_tapes import Capture,history
+        reader.agent = reader.reader.monitor = Capture()
     for result in reader.run(adapter.run(events)):
         sample = reader.agent.at(result['horizon_s'])
-        yield dict(id=adapter.target,horizon_s=result['horizon_s'],
+        out = dict(id=adapter.target,horizon_s=result['horizon_s'],
                    first_decision_s=result['first_decision_s'],emitted_s=result['emitted_s'],
                    available_s=sample['available_s'],n=sample['n'],along_m=sample['estimate_m'])
+        if age_fit:
+            out['age_fit'] = diagnose(reader.agent.initial,sample,history(reader.agent))
+        yield out
 
 
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--window',choices=HOLDS,default='unique')
-    p.add_argument('--joined',action='store_true')
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument('--joined',action='store_true')
+    mode.add_argument('--age-fit',action='store_true',help='include experimental sparse camera fit margins')
     p.add_argument('--id')
     p.add_argument('--echo',action='store_true')
     src = p.add_mutually_exclusive_group()
@@ -146,6 +155,6 @@ if __name__=='__main__':
     adapter = Dual('DEMO' if args.demo else args.id,args.window)
     with args.events.open(encoding='utf-8-sig') if args.events else sys.stdin as f:
         events = demo(*args.demo,args.echo) if args.demo else lines(f)
-        for r in adapter.run(events) if args.joined else review(adapter,events):
+        for r in adapter.run(events) if args.joined else review(adapter,events,args.age_fit):
             print(json.dumps(r,allow_nan=False),flush=True)
     print(json.dumps(dict(counts=adapter.log,pending=len(adapter.pending))),file=sys.stderr)

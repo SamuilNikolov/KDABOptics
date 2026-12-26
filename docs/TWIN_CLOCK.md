@@ -106,6 +106,8 @@ The default `unique` window processes immediately. The `short` and `long` window
 
 The first camera response starts revisions at zero, 1.5 and 3.5 seconds. Each record preserves the first decision, the time the contributing sample was available and the time the result was emitted. Positive `along_m` means ahead. A quiet replay does not certify absence of a discrepancy. This tool does not apply the optional coverage veto.
 
+Add `--age-fit` to include two [experimental camera timing margins](AGE_REPLICATION.md#online-computation). This does not change the original estimate or classify the cause.
+
 ## Reproduction
 
 Use a local Cadence836 cache and an unused output filename. The worker resumes complete seeds, checks UTC, free disk space and STOP files in its own and parent folders, and rejects a changed generator.
