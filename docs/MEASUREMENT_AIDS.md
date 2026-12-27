@@ -1,5 +1,7 @@
 # Which measurement helps at 1 Hz?
 
+The [unknown age study](UNTIMED.md) removes the position timestamp and tests changing age, including recovery and repeated delay.
+
 The [distance comparison](AID_DISTANCE.md) keeps the decisions fixed and tests four ways to estimate displacement at the first qualifying report.
 
 **Persistence matters.** The [clearance and reversal test](AID_CYCLE.md) found that the same step detector often continued reporting a shift after it disappeared.
