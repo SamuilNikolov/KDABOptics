@@ -1,5 +1,7 @@
 # Which timestamp would reduce along-track error?
 
+The [small-shift follow-up](FINE.md) tests a more sensitive camera check for 10–25 m discrepancies and measures how it fails when the position clock is unreliable.
+
 The [missing timestamp comparison](TAG_GAPS.md) measures the effects of waiting for the next tag or dropping untagged positions.
 
 When the simulated state became older, a hypothetical position timestamp with 50 ms noise raised strict first-decision hits from **157 to 946 out of 2,400 shifts**. The exact transmission time gave only 158. The [one- and two-boundary comparison](SPLIT_SCAN.md) uses the same timing conditions without any extra measurement timestamp.
