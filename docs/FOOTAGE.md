@@ -12,6 +12,8 @@ Use the original WebM files from these pages. Only the numerical annotations and
 | pdx | [Spirit Airlines A320neo landing at Portland](https://commons.wikimedia.org/wiki/File%3ASpirit_Airlines_A320neo_%28N902NK%29_Landing_Portland_Airport_%28PDX%29.webm) by PDX Aviation - HD(ish) Plane Spotting | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | `99ec6caa0e4cd7adaa9ba54832af4b1ca06bf2c935ffa06abffd295f02512740` |
 | accra | [Flight landing](https://commons.wikimedia.org/wiki/File%3AFlight_landing.webm) by Knowledge and philosophy | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | `cc08254a9c8e87c867e269723022bc0daba466ed96bb4bc236430819bd607f78` |
 | delta | [Delta Air Lines A330-300 landing at Portland](https://commons.wikimedia.org/wiki/File%3ADelta_Air_Lines_N809NW_A330-300_Landing_Portland_Airport_%28PDX%29.webm) by PDX Aviation - HD(ish) Plane Spotting | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | `0873a909bcffe5be8ac8967157b1746527a24e7095efece942593f3d5163b6d8` |
+| cve | [Cessna 182, Tour de Sky, clip 02](https://commons.wikimedia.org/wiki/File:Cessna_182_(OH-CVE)_Tour_de_Sky_2014-08-10_02.webm) by MKFI | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | `e7b90218ba1ce74b2921e9b4e78eac8d7b5a83d5f061e920d8b01c1fde6db67b` |
+| eko | [Cessna 182, Tour de Sky, clip 01](https://commons.wikimedia.org/wiki/File:Cessna_182_(OH-EKO)_Tour_de_Sky_2014-08-10_01.webm) by MKFI | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | `df8e16c6395b8616f8b199a6e4fbefb9a41cf03a6625acd8a74a8ab31d56d5c2` |
 
 ## Replay
 
@@ -90,3 +92,45 @@ Development replay with all 58 original typed rows visually reviewed. Counts bel
 The single-frame rule suppressed all 20 unsupported releases at a cost of four apparently correct releases. Additional persistence cost more without removing any further reviewed errors. These are four clips/profile combinations with repeated frames from just five typed tracks, not 58 independent flights. This review checked where the boxes lay and whether labels were consistent with the visible aircraft. It did not independently measure exact IoU on every typed frame. The original sparse localization scores above still apply.
 
 **Open-set limitation.** The A330 was outside the training classes. The C172P boxes covered small parts of it. No full A330 detection was given a known type in the reviewed sample. Rejecting fragment boxes therefore does not demonstrate recognition of an unknown aircraft with a correctly sized box. A full-size box with the wrong label can pass this gate. Test that case separately before enabling this on live imagery.
+
+## Pan compensation for small targets
+
+The experimental [pan option](../airwatch/pan_motion.py) aligns the last two grayscale frames with the current view using sparse optical flow and a robust similarity transform. Require residual motion against both frames. A local brightness envelope suppresses minor registration errors at edges. Up to three small, untyped proposals survive. When background alignment fails the module abstains.
+
+```powershell
+python -B -m airwatch.footage Results/levec.webm Results/levec-pan.jsonl --model pan
+python -B -m airwatch.footage_score levec Results/levec-pan.jsonl
+```
+
+On the 11 Levec anchors, the pan method matched 5 targets at IoU ≥ 0.50 and 8 at IoU ≥ 0.25. The smallest matched reference at 0.50 was 28 pixels wide. The original tower profiles located none, and Sky found two. The new method also produced six unmatched boxes in the 11 samples, including fragments. It issued 393 proposals over the entire recording. On the 12 Accra negative checks it produced three false proposals, all in a single frame. It found none of the 26 Portland airliner samples, with 11 unmatched boxes on each clip. This is a small-target experiment, not a general replacement. The measured processing rate was about 29 samples/s at Levec and 19–20 samples/s on the Portland recordings, under concurrent CPU load.
+
+**New Cessna footage.** After implementing pan compensation, we added two more recordings, both of Cessna 182 aircraft taxiing at an air show. These feature much larger targets amid parked aircraft. One is mostly white and one is strongly colored. The recordings are from the same event and creator. They do not independently replicate the distant Levec flyby.
+
+| Alias | Native video | Sampled frames | Manual checks | Pan unmatched | Guarded unmatched |
+|---|---|---:|---:|---:|---:|
+| cve | 1920 × 1080, 236 frames, 0.003–9.403 s | 79 | 9 | 4 | 1 |
+| eko | 1920 × 1080, 416 frames, 0.003–16.603 s | 139 | 15 | 10 | 2 |
+
+None of Pan, Sky, Treeline, Guarded or Bundled localized the primary aircraft in these 24 taxi samples at IoU ≥ 0.50. The manual checks start at frame 12 and continue every 27 frames through the last available sample, using four times the visible bounds on 480 × 270 contact sheets. The remaining gap is aircraft localization against ground clutter across a much wider range of apparent sizes.
+
+## Classifier with known boxes
+
+The [crop audit](../airwatch/crop_audit.py) provides a manually estimated center and width for each visible primary aircraft, excluding the five partial A320neo views. It feeds grayscale contrast and the original motion channel into each detail network. **These results cannot be counted as automatic detections.** The supplied location removes the search step. The tower's later segmentation, track history and label rules are absent.
+
+Use the five original landscape clips under their source aliases in one directory. Omit `--robust` to run only the bundled model.
+
+```powershell
+python -B -m airwatch.crop_audit Results --robust
+python -B -m unittest airwatch.test_pan_motion airwatch.test_crop_audit
+```
+
+A background maximum is an abstention. The top prediction otherwise names the highest scoring type. Strict requires a softmax score of at least 0.90. Consistent also requires all three crop widths (90%, 100%, 112%) to select that type with at least 0.70 each. These scores have not been calibrated on field data.
+
+| Detail network and rule | Correct, 21 known | Wrong, 21 known | Abstained, 21 known | Wrong, 35 unknown |
+|---|---:|---:|---:|---:|
+| Bundled, top | 3 | 2 | 16 | 0 |
+| Robust811, top | 1 | 7 | 13 | 8 |
+| Either, strict | 0 | 0 | 21 | 0 |
+| Either, consistent | 0 | 0 | 21 | 0 |
+
+Known samples include 11 Cessna 172 family views and 10 A320neo views. The 35 unsupported views are 11 A330 and 24 Cessna 182 samples. Robust811 assigned C172P to six A330 and two C182 crops. Both stricter policies rejected **every** sample, losing all correct type releases. An empty stream of labels would be misleading evidence of unknown-type recognition. The sparse annotations, large change of apparent scale, handheld motion and repeated samples prevent extrapolating these counts to the rooftop.
