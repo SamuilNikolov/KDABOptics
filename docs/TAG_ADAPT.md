@@ -1,5 +1,7 @@
 # What if the clock quality is unknown?
 
+The [sample clock smoothing study](TAG_FILTER.md) changes timestamp processing before optical association and measures errors during a sudden age change.
+
 **Requiring optical and motion agreement helped more than using one conservative allowance for every report.** On fresh synthetic 1 Hz timing histories the agreement rule supported 3,744 of 21,600 shifts, versus 735 under a single multiplier on the original uncertainty. Both used the same calibration challenge. The paired gain was 13.93 percentage points (SE 0.43). The agreement rule affected 23 of 1,200 groups with at least one excessive lower limit, versus five for the conservative rule.
 
 **A separate position sampling timestamp is still required.** We withheld its quality, including when it degraded. The result does not apply to a feed that only supplies arrival time. See the [untimed baseline](UNTIMED.md), [clock precision study](TAG_PRECISION.md), [frozen models](metrics/pulse/tag_adapt.json), [paired measurements](metrics/pulse/tag_adapt_group.csv) and [local streaming demonstration](TAG_STREAM.md).
