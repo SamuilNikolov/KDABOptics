@@ -1,5 +1,7 @@
 # Can a camera tell a backward shift from a late position?
 
+The [first-alert size study](BRIDGE_SIZE.md) keeps the decision fixed and tests how accurately its displacement can be estimated when the range of shifts changes.
+
 **A 70 m shift at 70 m/s can look exactly like one extra second of hidden age.** A perfect camera can see where the aircraft is. It cannot tell which earlier point the transmitter sampled. In the straight-track experiment below, 1,360 of 2,160 shifted inputs are also possible without displacement. At a 1% false alert budget, even an ideal rule can catch at most **38.04%** under that experiment's assumptions.
 
 This study follows the [temporary-delay tests](TRANSIENT.md). It evaluates first candidates offline. A mismatch does not determine the cause of the discrepancy. No tower or live warning default changed.

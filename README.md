@@ -20,6 +20,8 @@ Try `python -m airwatch.transient_stream --demo 110` to [separate a forward shif
 
 For a [backward shift and its timing ambiguity](docs/BACKWARD.md), compare `python -m airwatch.backward_stream --demo -110 --budget standard` with the same command using `--budget expanded`.
 
+To compare [nine displacement estimates on one alert](docs/BRIDGE_SIZE.md), run `python -m airwatch.bridge_size_stream --demo -110 --delay 1.8`. The study also tests shifts larger than the training examples.
+
 For an instrumented simulation, try `python -m airwatch.relative_stream --demo 44` and `python -m airwatch.relative_stream --demo 0 --fault both`. The [counter experiment](docs/COUNTER_CLOCK.md) shows how shared timing errors can create a false alert even with a camera.
 
 For a [signed displacement check on each new position](docs/ANCHOR_STREAM.md), run `python -m airwatch.anchor_stream --demo diamond --along-m 60`. The model can leave the direction unresolved. [Camera pointing and timing tests](docs/OPTICAL_FAULTS.md) show how the same model can flag an unshifted aircraft. These are synthetic replays.
