@@ -1,5 +1,7 @@
 # When does a larger shift make the aircraft harder to match?
 
+The [follow-up on first-report distance](ENDPOINTS.md) tests why this baseline underestimated large shifts and evaluates a correction on new timing draws.
+
 **At 65–120 m of simulated along-track displacement the camera still linked to the right aircraft at least once in 89.75% of histories with both measurement aids.** That fell by 10.00 percentage points (paired SE 0.56) from the 10–25 m band. Three usable links remained in 80.42%, down 14.83 points (SE 0.60). The study gives a range of outcomes across repeated synthetic approaches. It does not identify a universal distance at which association fails.
 
 **The amount of the shift was much harder to recover.** With both aids the original verified rule supported a lower limit above 10 m in 1,575 of 2,400 large shifts. It estimated the distance within 5 m in only 370. Its average magnitude bias on supported shifts was −37.21 m. The fitted joint correction reduced this bias to −27.01 m but cut the within-5 m count to 152.
