@@ -44,7 +44,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-338 | P0 | Ready | Prepare a synchronized fixed-camera field check | Verify the camera center, lens model, orientation and frame times. Project archived positions onto calibrated images, compare angular offsets and mark ambiguous or missing timestamps. No live feed. |
 | KD-339 | P1 | Done | Show actual real-video classifications alongside source labels | [Optical replay](HYBRID_REPLAY.md#real-video-type-check). Joined 2,844 samples, including one labeled type match on 44 located checks and a visible type error outside the checks. Kept footage, overlays and per-frame outputs local. |
 | KD-340 | P0 | Done | Separate missing type matches from classification errors | [Handoff and crop study](HYBRID_REPLAY.md#where-real-video-type-labels-disappear). Only three of 44 located checks had a paired box. Direct crops returned A320neo on seven of 15 Portland checks, with six wrong guesses. |
-| KD-341 | P1 | Ready | Evaluate causal silhouette voting on the same boxes as the generic detector | Compare single images and track votes at matched checks, retaining empty masks, unknown types and false releases. Do not use type to resolve report identity. |
+| KD-341 | P1 | Done | Evaluate causal silhouette voting on the same boxes as the generic detector | [Four new passes](REAL_PASSES.md). Five agreements and 40 withheld on 45 located checks with three crop sizes. Unknown aircraft still require separate evaluation. |
+| KD-342 | P0 | Active | Control vertically separated cloud layers and low-angle lighting from the tower | Verify packet handling, geometry, rendered differences and a repeatable local experiment without streaming. |
+| KD-343 | P1 | Ready | Measure releases on unknown aircraft | Use the previous C182 and A330 recordings to check false type releases at the same operating points as KD-341. |
 
 ## How to use this board
 
