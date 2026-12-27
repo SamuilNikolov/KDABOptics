@@ -6,6 +6,8 @@
 
 [Can changes in reported velocity help?](CANCEL_VELOCITY.md)
 
+[How much does an independent sample timer help?](RELATIVE_CLOCK.md)
+
 ## Why compare to a second control?
 
 At constant velocity v, a report sampled an extra time d ago and shifted forward by v × d gives exactly the same position and velocity as a timely report. The camera sees the same aircraft in both worlds. Comparing only to a delayed control makes the two reports look very different. A timely control reveals the ambiguity.
