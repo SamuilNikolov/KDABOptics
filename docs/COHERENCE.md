@@ -1,5 +1,7 @@
 # KD-301 and KD-302 · first-response screen
 
+[First 180 exploratory timing draws](COHERENCE_PILOT.md) · [Research tickets](TICKETS.md)
+
 ## Evaluation plan
 
 Does a camera-supported displacement still warrant review after allowing for a jump in the age of a 1 Hz position report? An unobserved time error Δt changes the along-track location by roughly speed × Δt. At 60 m/s a 0.5 s jump can resemble 30 m of displacement. Removing that delay can create the opposite sign. The camera can reveal disagreement with the feed without identifying the cause.

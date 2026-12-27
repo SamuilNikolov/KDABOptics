@@ -5,7 +5,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | Ticket | Priority | State | Work | Acceptance and evidence |
 |---|---|---|---|---|
 | KD-301 | P0 | Active | Screen first camera responses against shared delay and hidden position age | [Study plan](COHERENCE.md). Compare a physical bound and a learned score on disjoint timing draws. Report false controls and lost shifts in both directions. |
-| KD-302 | P0 | Active | Stress the screen beyond its design limits | Hold out delay recovery, older states and mixed velocity faults. Include paired uncertainty and cases that cannot be resolved. |
+| KD-302 | P0 | Active | Stress the screen beyond its design limits | [Early stress results](COHERENCE_PILOT.md). Hold out delay recovery, older states and mixed velocity faults. Include paired uncertainty and cases that cannot be resolved. |
 | KD-303 | P1 | Done | Establish a real-video baseline | [Source ledger and replay](FOOTAGE.md). Two clips tested with both tower profiles and no type input. |
 | KD-304 | P1 | Done | Score real image detections and type releases | [26 manually scored development samples](FOOTAGE.md#development-clips). Separate unmatched boxes from incorrect labels on the target. |
 | KD-305 | P1 | Done | Improve transfer to moving cameras | [Grayscale comparison and additional clips](FOOTAGE.md#independent-checks). Background clutter remains a failure. |
