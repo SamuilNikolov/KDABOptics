@@ -4,6 +4,8 @@
 
 The result is conditional on some position measurement timestamps being reliable. If none are available the new reader stays quiet. An API publication time or receipt time cannot establish when a position was measured. [Timing and pixels](IMAGE_BEARING.md) · [Without measurement timestamps](IMAGE_LOCAL.md)
 
+The [distance estimation study](IMAGE_WEIGHT.md) compares seven ways to quantify the shift while holding these decisions fixed.
+
 ## Try the offline reader
 
 ```powershell

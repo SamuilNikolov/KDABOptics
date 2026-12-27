@@ -10,18 +10,18 @@ POLICIES = ('adjacent','bridge','carry','api')
 METHODS = dict(strict='nominal',logistic='protected')
 
 
-def channel(ds,scenario):
+def channel(ds,scenario,*,salt=0):
     """Construct a synthetic measurement channel outside the estimator."""
     _,counts,_,r = ds
     if scenario not in SCENARIOS:
         raise ValueError('unknown source')
     tag,_ = epoch.measurement(r,dict(loss='loss',rough='ms100',jump='jump').get(scenario,'ms50'))
     idx = np.repeat(np.arange(len(counts)),counts)
-    u = np.random.default_rng(297619).random(len(r))
+    u = np.random.default_rng(297619+salt).random(len(r))
     if scenario=='absent':
         tag[:] = np.nan
     elif scenario=='burst':
-        start = np.random.default_rng(88422).uniform(2.,10.,len(counts))[idx]
+        start = np.random.default_rng(88422+salt).uniform(2.,10.,len(counts))[idx]
         tag[(r[:,0]>=start)&(r[:,0]<start+4.)] = np.nan
     elif scenario in ('half','quarter','jump','rough'):
         tag[u>=(.25 if scenario=='quarter' else .5)] = np.nan
@@ -51,7 +51,7 @@ def select(counts,release,api,tag,policy):
     return keep,sample[keep],index[keep]
 
 
-def decisions(ds,tag,policy,spec):
+def comparisons(ds,tag,policy):
     lengths,counts,frames,r = ds
     keep,sample,idx = select(counts,r[:,0],r[:,1],tag,policy)
     if not len(idx):
@@ -61,18 +61,22 @@ def decisions(ds,tag,policy,spec):
     data = r[keep]
     pos,available = epoch.nearest(frames,lengths,idx//len(epoch.study.CASES),sample,data[:,0])
     objects = frames[pos,2:].reshape(len(pos),epoch.study.SLOTS,5)
-    arms = {method:[] for method in METHODS}
     for sign in epoch.SIGNS:
         row = data[:,:8].copy()
         row[:,2:5] += sign*data[:,16:19]
         a,b = epoch.compare(row,sample,frames[pos,0],objects[:,:,:4],available,idx,
                             geometry.SIGMA,floor=geometry.FLOOR)
         labels = objects[np.arange(len(idx)),a['slot'],4]>0.
+        yield idx,data[:,0],a,b,labels,sign*data[:,15]
+
+
+def decisions(ds,tag,policy,spec):
+    arms = {method:[] for method in METHODS}
+    for idx,release,a,b,labels,y in comparisons(ds,tag,policy):
         choices = geometry.screens(a,b,spec['weights'])
         for method,key in METHODS.items():
             cut = spec['cuts'][method][key]
-            decision = report.first(len(counts),idx,choices[method],labels,sign*data[:,15],
-                                    method,cut,data[:,0])
+            decision = report.first(len(ds[1]),idx,choices[method],labels,y,method,cut,release)
             arms[method].append(decision)
     return arms
 

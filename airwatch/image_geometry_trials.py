@@ -15,8 +15,10 @@ CACHE = 'cache884000x200'
 CONTEXT = 'context885000x120'
 LOCAL = 'local886000x160'
 SPARSE = 'sparse887000x160'
+WEIGHT = 'weight888000x160'
 SPLITS = {REPEAT:DESIGN,CACHE:('test',884000,200),CONTEXT:('test',885000,120),
-          LOCAL:('test',886000,160),SPARSE:('test',887000,160)}
+          LOCAL:('test',886000,160),SPARSE:('test',887000,160),
+          WEIGHT:('test',888000,160)}
 
 
 @contextmanager
