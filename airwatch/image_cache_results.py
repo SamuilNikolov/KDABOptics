@@ -12,9 +12,9 @@ from . import image_geometry_trials as repeat
 from .receiver_results import save
 
 
-def predictions(ds,spec):
+def predictions(ds,spec,*,observe=model.observations):
     arms = {}
-    for idx,ok,scores,labels,y in model.observations(ds,spec['weights']):
+    for idx,ok,scores,labels,y in observe(ds,spec['weights']):
         for key,pair in scores.items():
             for policy,cut in spec['cuts'][key].items():
                 screen = model.base.select(ok,*pair,cut)

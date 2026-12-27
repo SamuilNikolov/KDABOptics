@@ -6,6 +6,8 @@
 
 ## What the reader sees
 
+The [five-report comparison](IMAGE_CONTEXT.md) separates the effect of waiting longer from the information in two additional observations. It also tests giving the most confusing unshifted histories more weight during training.
+
 The camera provides already delivered bearings. The API provides release time, comparison time, position and velocity. The original measurement time is hidden. An older payload can receive a new comparison time even when the visible aircraft follows a smooth path. The model must distinguish that case from a true displacement. It cannot determine the cause of a mismatch.
 
 ```powershell

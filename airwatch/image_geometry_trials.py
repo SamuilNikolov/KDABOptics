@@ -12,7 +12,8 @@ from . import image_epoch_trials as study
 REPEAT = 'geometry883000x200'
 DESIGN = ('test',883000,200)
 CACHE = 'cache884000x200'
-SPLITS = {REPEAT:DESIGN,CACHE:('test',884000,200)}
+CONTEXT = 'context885000x120'
+SPLITS = {REPEAT:DESIGN,CACHE:('test',884000,200),CONTEXT:('test',885000,120)}
 
 
 @contextmanager

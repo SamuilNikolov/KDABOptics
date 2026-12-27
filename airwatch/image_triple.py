@@ -75,21 +75,41 @@ def normalize(x,w):
     return z
 
 
-def fit(ex,mode):
+def hardest(z,params,controls):
+    """One strongest non-neutral logit margin per unshifted training episode."""
+    idx = np.flatnonzero(controls>=0)
+    if not len(idx):
+        raise ValueError('need unshifted controls')
+    a,b,c,d = params
+    logits = np.tanh(z[idx]@a+b)@c+d
+    margin = logits[:,1:3].max(1)-logits[:,0]
+    group = controls[idx]
+    order = np.lexsort((-margin,group))
+    return idx[order[np.r_[True,np.diff(group[order])!=0]]]
+
+
+def fit(ex,mode,*,controls=None):
     """Class logits, two conditional magnitudes and optional auxiliary age head."""
     if mode not in NAMES:
         raise ValueError('unknown triple model')
     x,y,age = ex
+    width = x.shape[1]
+    if controls is not None and (controls.shape!=y.shape or np.any(y[controls>=0]!=0.)):
+        raise ValueError('invalid hard-negative groups')
     w = dict(mode=mode,mean=x.mean(0).tolist(),sd=np.maximum(.05,x.std(0)).tolist(),n=len(x))
     z = normalize(x,w)
     label = (y>10.).astype(int)+2*(y< -10.).astype(int)
     w['counts'] = np.bincount(label,minlength=3).tolist()
     rng = np.random.default_rng(1888)
-    p = [rng.normal(0.,1./np.sqrt(WIDTH),(WIDTH,HIDDEN)),np.zeros(HIDDEN),
+    p = [rng.normal(0.,1./np.sqrt(width),(width,HIDDEN)),np.zeros(HIDDEN),
          rng.normal(0.,.04,(HIDDEN,6)),np.array([1.,0.,0.,1.,1.,.25])]
     mom,var = [[np.zeros_like(b) for b in p] for _ in range(2)]
     it = 0
-    for _ in range(22):
+    for epoch_id in range(22):
+        weight = None
+        if controls is not None and epoch_id>=5:
+            weight = np.ones(len(x))
+            weight[hardest(z,p,controls)] = 5.
         order = rng.permutation(len(x))
         for start in range(0,len(x),1024):
             ids = order[start:start+1024]
@@ -100,6 +120,8 @@ def fit(ex,mode):
             v = np.exp(raw[:,:3]-np.max(raw[:,:3],axis=1,keepdims=True))
             g[:,:3] = v/v.sum(1,keepdims=True)
             g[np.arange(len(ids)),q] -= 1.
+            if weight is not None:
+                g[:,:3] *= weight[ids,None]
             for k in (1,2):
                 error = raw[:,k+2]-abs(y[ids])/60.
                 g[:,k+2] = .7*(q==k)*error/np.hypot(.12,error)
@@ -174,10 +196,10 @@ def batches(ds,spec,policy):
         yield idx,None,screens,labels,y
 
 
-def validate_network(w,key):
+def validate_network(w,key,*,width=WIDTH):
     if w['mode']!=key or np.any(np.asarray(w['sd'])<=0.):
         raise ValueError('invalid normalization')
-    shapes = [(WIDTH,),(WIDTH,),(WIDTH,HIDDEN),(HIDDEN,),(HIDDEN,6),(6,)]
+    shapes = [(width,),(width,),(width,HIDDEN),(HIDDEN,),(HIDDEN,6),(6,)]
     for v,shape in zip([w['mean'],w['sd'],*w['params']],shapes,strict=True):
         if np.shape(v)!=shape or not np.isfinite(v).all():
             raise ValueError('invalid model weights')

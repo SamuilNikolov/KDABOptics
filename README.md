@@ -40,6 +40,8 @@ Try the [three-fix replay without measurement timestamps](docs/IMAGE_TRIPLE.md) 
 
 The [cache challenge](docs/IMAGE_CACHE.md) compares training on stale reports with changing only the decision thresholds. Run `python -m airwatch.image_cache_stream --demo 100 --depth 0` and repeat with `--depth 1`.
 
+The [five-report comparison](docs/IMAGE_CONTEXT.md) tests longer optical histories and extra training on false alarms. Try `python -m airwatch.image_context_stream --demo 100 --method hard`.
+
 For an instrumented simulation, try `python -m airwatch.relative_stream --demo 44` and `python -m airwatch.relative_stream --demo 0 --fault both`. The [counter experiment](docs/COUNTER_CLOCK.md) shows how shared timing errors can create a false alert even with a camera.
 
 For a [signed displacement check on each new position](docs/ANCHOR_STREAM.md), run `python -m airwatch.anchor_stream --demo diamond --along-m 60`. The model can leave the direction unresolved. [Camera pointing and timing tests](docs/OPTICAL_FAULTS.md) show how the same model can flag an unshifted aircraft. These are synthetic replays.

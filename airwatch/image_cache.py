@@ -15,7 +15,7 @@ BROAD = CASES[:8]
 NETWORKS = ('history','narrow','broad','auxiliary')
 METHODS = (*NETWORKS,'quiet4','quiet8','consensus')
 POLICIES = ('original','one','several')
-SEEDS = dict(fit=880000,cal=881000,test=884000)
+SEEDS = dict(fit=880000,cal=881000,test=884000,context=885000)
 
 
 def settings(n,split):
@@ -111,14 +111,14 @@ def batches(ds,spec,policy):
         yield idx,None,screens,labels,y
 
 
-def calibrate(ds,weights):
+def calibrate(ds,weights,*,methods=METHODS,observe=observations):
     n = len(ds[1])
-    maxima = {name:np.zeros((n,2)) for name in METHODS}
-    cuts = {name:{} for name in METHODS}
+    maxima = {name:np.zeros((n,2)) for name in methods}
+    cuts = {name:{} for name in methods}
     milestones = dict(original='original',unique_position='one',hold='several')
     for case in BROAD:
         sample = variant(ds,case,'cal')
-        idx,ok,scores,_,_ = next(observations(sample,weights,(0.,)))
+        idx,ok,scores,_,_ = next(observe(sample,weights,(0.,)))
         for key,(score,_) in scores.items():
             np.maximum.at(maxima[key],idx[ok],score)
             if case in milestones:
