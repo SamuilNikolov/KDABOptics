@@ -11,22 +11,26 @@ from . import image_epoch_trials as study
 # Include the seed range in the archive name and the manifest's image_split.
 REPEAT = 'geometry883000x200'
 DESIGN = ('test',883000,200)
+CACHE = 'cache884000x200'
+SPLITS = {REPEAT:DESIGN,CACHE:('test',884000,200)}
 
 
 @contextmanager
-def registered():
+def registered(name=REPEAT):
     """Expose the extra split only for the duration of a single CLI operation."""
-    if REPEAT in study.SETS:
+    if name not in SPLITS:
+        raise ValueError('unknown replication')
+    if name in study.SETS:
         raise RuntimeError('repeat already registered')
-    study.SETS[REPEAT] = DESIGN
+    study.SETS[name] = SPLITS[name]
     try:
-        yield REPEAT
+        yield name
     finally:
-        del study.SETS[REPEAT]
+        del study.SETS[name]
 
 
-def data(root,count=None):
-    with registered() as split:
+def data(root,count=None,*,name=REPEAT):
+    with registered(name) as split:
         return study.data(root,split,count=count)
 
 
@@ -34,9 +38,10 @@ if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('cache',type=Path)
     p.add_argument('root',type=Path)
+    p.add_argument('--panel',choices=SPLITS,default=REPEAT)
     p.add_argument('--until',type=datetime.fromisoformat,required=True)
     a = p.parse_args()
     if a.until.tzinfo is None or not 0<a.until.timestamp()-time.time()<=36000.:
         p.error('use a deadline within ten hours')
-    with registered() as key:
+    with registered(a.panel) as key:
         study.run(a.root,a.cache,key,a.until.timestamp())

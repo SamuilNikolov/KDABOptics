@@ -40,10 +40,13 @@ class Reader(stream.Reader):
                       for x,y in zip(self.penultimate,arrays,strict=True)]
         a,b = model.epoch.compare(*arrays,np.zeros(len(arrays[0]),int),.05,floor=model.FLOOR)
         ok,x = model.features(arrays[0],a,b)
-        scores = model.evidence(x[ok],self.spec['weights'])
-        selected = model.select(ok,*scores[self.method],self.spec['cuts'][self.method][self.policy])
+        selected = self.decision(arrays[0],ok,x)
         self.penultimate = self.previous
         return a,selected
+
+    def decision(self,row,ok,x):
+        scores = model.evidence(x[ok],self.spec['weights'])
+        return model.select(ok,*scores[self.method],self.spec['cuts'][self.method][self.policy])
 
 
 def demo(amount,lag,offset):

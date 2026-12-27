@@ -174,17 +174,20 @@ def batches(ds,spec,policy):
         yield idx,None,screens,labels,y
 
 
+def validate_network(w,key):
+    if w['mode']!=key or np.any(np.asarray(w['sd'])<=0.):
+        raise ValueError('invalid normalization')
+    shapes = [(WIDTH,),(WIDTH,),(WIDTH,HIDDEN),(HIDDEN,),(HIDDEN,6),(6,)]
+    for v,shape in zip([w['mean'],w['sd'],*w['params']],shapes,strict=True):
+        if np.shape(v)!=shape or not np.isfinite(v).all():
+            raise ValueError('invalid model weights')
+
+
 def validate(spec):
     if spec['version']!=1:
         raise ValueError('unknown triple study')
     for key in NAMES:
-        w = spec['weights'][key]
-        if w['mode']!=key or np.any(np.asarray(w['sd'])<=0.):
-            raise ValueError('invalid normalization')
-        shapes = [(WIDTH,),(WIDTH,),(WIDTH,HIDDEN),(HIDDEN,),(HIDDEN,6),(6,)]
-        for v,shape in zip([w['mean'],w['sd'],*w['params']],shapes,strict=True):
-            if np.shape(v)!=shape or not np.isfinite(v).all():
-                raise ValueError('invalid model weights')
+        validate_network(spec['weights'][key],key)
     for key in METHODS:
         c = np.array([spec['cuts'][key][s] for s in POLICIES])
         if c.shape!=(2,2) or not np.isfinite(c).all() or (c<0.).any() or (c[0]<c[1]).any():

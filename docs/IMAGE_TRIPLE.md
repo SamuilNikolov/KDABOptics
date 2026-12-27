@@ -6,6 +6,8 @@
 
 ## Local example
 
+The [cache follow-up](IMAGE_CACHE.md) tests training and calibration against one to three old releases, held positions, changed velocity and missing duplicates.
+
 ```powershell
 python -m airwatch.image_triple_stream --demo 100 --lag 0.3
 python -m airwatch.image_triple_stream --demo 100 --lag 1.8
