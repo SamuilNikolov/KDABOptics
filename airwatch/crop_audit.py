@@ -15,7 +15,7 @@ from .recordings import MODELS
 from .reserve_protocol import ROOT,NETWORKS
 
 
-def crops(video,labels):
+def crops(video,labels,prepare=None):
     ts = timestamps(video)
     source = cv2.VideoCapture(str(video))
     sweep = Sweep()
@@ -38,8 +38,11 @@ def crops(video,labels):
             if not (0<=l<r<=image.shape[1] and 0<=u<b<=image.shape[0]):
                 raise ValueError('annotation outside frame')
             x,y,w = (l+r)/2,(u+b)/2,r-l
-            patches = [extract(planes,x,y,w*factor) for factor in (.90,1.,1.12)]
-            yield group,target,np.stack(patches)
+            if prepare is None:
+                patches = [extract(planes,x,y,w*factor) for factor in (.90,1.,1.12)]
+                yield group,target,np.stack(patches)
+            else:
+                yield group,target,prepare(planes,x,y,w)
         if source.grab() or wanted:
             raise ValueError('incomplete timestamp alignment')
     finally:

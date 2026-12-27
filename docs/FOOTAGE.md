@@ -134,3 +134,27 @@ A background maximum is an abstention. The top prediction otherwise names the hi
 | Either, consistent | 0 | 0 | 21 | 0 |
 
 Known samples include 11 Cessna 172 family views and 10 A320neo views. The 35 unsupported views are 11 A330 and 24 Cessna 182 samples. Robust811 assigned C172P to six A330 and two C182 crops. Both stricter policies rejected **every** sample, losing all correct type releases. An empty stream of labels would be misleading evidence of unknown-type recognition. The sparse annotations, large change of apparent scale, handheld motion and repeated samples prevent extrapolating these counts to the rooftop.
+
+## Crop filtering and the motion channel
+
+The [paired sampling check](../airwatch/crop_sampling.py) repeats the manually located crop audit with two changes, separately and together. Area filtering first reduces each image plane with OpenCV area interpolation when the requested span exceeds 64 pixels, preserving the crop center. The still variant zeros the motion input after normalizing the two channels. It keeps grayscale intensity. No new training is involved.
+
+```powershell
+python -B -m airwatch.crop_sampling Results --robust
+python -B -m unittest airwatch.test_crop_sampling
+```
+
+These development results use the same 21 known and 35 unknown views. The table uses the highest score, with background as abstention. Gains and losses count matched changes in *correct* known labels relative to that network's original inputs.
+
+| Detail network | Inputs | Known correct | Known wrong | Correct gained / lost | Unknown wrong |
+|---|---|---:|---:|---:|---:|
+| Bundled | Original | 3 | 2 | 0 / 0 | 0 |
+| Bundled | No motion | 10 | 0 | 7 / 0 | 27 |
+| Bundled | Area | 1 | 1 | 0 / 2 | 0 |
+| Bundled | Area, no motion | 6 | 1 | 4 / 1 | 11 |
+| Robust811 | Original | 1 | 7 | 0 / 0 | 8 |
+| Robust811 | No motion | 0 | 8 | 0 / 1 | 13 |
+| Robust811 | Area | 1 | 7 | 0 / 0 | 7 |
+| Robust811 | Area, no motion | 0 | 8 | 0 / 1 | 12 |
+
+The 10 bundled successes without motion were all from the same A320neo flight. All 11 known C172 frames remained unresolved. Every A330 sample and 16 of 24 C182 samples received an incorrect known label. Requiring a 0.90 class score left a single correct release and no incorrect ones for this variant. The three-width rule produced the same result. All other variants abstained on every sample under either strict rule. The original-input counts reproduced the earlier crop audit. Removing motion is unsafe as a blanket solution to a moving background, and the 10/10 result on one aircraft does not establish livery independence.
