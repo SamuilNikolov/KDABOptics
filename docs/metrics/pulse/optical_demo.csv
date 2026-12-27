@@ -1,0 +1,8 @@
+clip,samples,typed_proposals,targets,located,typed_on_located,negatives,negative_proposals
+pdx,588,38,15,15,1,0,0
+delta,598,0,11,9,0,0,0
+cve,79,0,9,7,0,0,0
+levec,679,0,11,4,0,0,0
+cbr,389,2,15,1,0,0,0
+eko,139,0,15,8,0,0,0
+accra,372,,0,0,,12,2

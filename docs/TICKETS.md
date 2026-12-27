@@ -42,6 +42,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-336 | P0 | Done | Check direction-specific cutoffs when hidden age clears | [Matched recovery](MOTION_STRESS.md#results). Directional onset calibration released 9 severe-onset controls but 681 on recovery. |
 | KD-337 | P1 | Done | Defer expensive motion analysis | [Deferred replay](HYBRID_REPLAY.md#deferred-motion-check). Sparse results agreed, but 604 samples exceeded 250 ms simulated lag despite lower total processing time. |
 | KD-338 | P0 | Ready | Prepare a synchronized fixed-camera field check | Verify the camera center, lens model, orientation and frame times. Project archived positions onto calibrated images, compare angular offsets and mark ambiguous or missing timestamps. No live feed. |
+| KD-339 | P1 | Done | Show actual real-video classifications alongside source labels | [Optical replay](HYBRID_REPLAY.md#real-video-type-check). Joined 2,844 samples, including one labeled type match on 44 located checks and a visible type error outside the checks. Kept footage, overlays and per-frame outputs local. |
 
 ## How to use this board
 

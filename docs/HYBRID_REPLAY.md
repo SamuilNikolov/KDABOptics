@@ -56,3 +56,21 @@ $until = [DateTimeOffset]::UtcNow.AddMinutes(45).ToString('o')
 python -B -m airwatch.coco_lazy Results/footage Results/footage/cpu88.onnx Results/lazy2844.csv --until $until
 python -B -m unittest airwatch.test_coco_lazy
 ```
+
+## Real-video type check
+
+The [diagnostic](../airwatch/optical_demo.py) pairs the hybrid proposal with a separate Guarded 811 type output on the same source frame. It requires identical presentation times and a box intersection over union of at least 0.50. Multiple overlapping labels must agree. A miss or abstention never inherits a previous label. Accra is portrait and has no type stream. The [ledger](FOOTAGE.md) gives the source subjects and the limits of the human review. Reference labels enter scoring only.
+
+Among **44 located targets on 76 positive checks**, just **one** carried a matched type estimate, an A320neo in Portland. Two of 12 negative checks had proposals. Across the full recordings the pairing retained 38 A320neo estimates in the Portland A320neo clip and two C172P estimates in Canberra. Visual review of the latter showed a Cessna label attached to the Boeing 737. These frames fall outside the 88 sparse checks. A high generic airplane score does not establish a correct type. Adjacent estimates on one aircraft are correlated. The A330 and C182 are outside the five-class vocabulary. Type releases cannot establish identity, range or an ADS-B discrepancy.
+
+[Per-recording counts](metrics/pulse/optical_demo.csv). These are development diagnostics, including reused videos and selected examples. The local demonstration uses five excerpts with the original presentation times, plus two marked pauses. Its final summary covers all seven videos. No footage or per-frame data is included in this repository.
+
+To reproduce the table, follow the [original replay instructions](FOOTAGE.md) for all seven supported streams and six landscape auto streams, including Canberra. Save the statistics and JSONL with the mode name as in the example. The auto profile must resolve to Guarded 811 with local weights. Use the [packed CPU export](COCO_CPU.md) for the generic detector.
+
+```powershell
+$d = 'Results/footage'
+python -B -m airwatch.footage "$d/cbr.webm" "$d/cbr-auto.jsonl" --model auto |
+    Set-Content -Encoding utf8 "$d/cbr-auto-stats.json"
+python -B -m airwatch.optical_demo "$d" "$d/cpu88.onnx"
+python -B -m unittest airwatch.test_optical_demo
+```
