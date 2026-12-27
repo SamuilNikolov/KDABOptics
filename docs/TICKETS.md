@@ -27,7 +27,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-321 | P0 | Done | Test timing correction with asynchronous changes | [Onset and gap study](CLOCK_OFFSETS.md). A three-second witness outage reduced early correction from 173 to 25 successes in 360 broadside shifts when the age change came first. |
 | KD-322 | P0 | Done | Avoid interpreting a missing timestamp as zero age | [Gap policies](CLOCK_GAPS.md). Holding the last age estimate helped under shared delay until the actual age changed. Dropping unstamped reports recovered only 11/2,880 shifted histories. |
 | KD-323 | P1 | Done | Distinguish motion from image clutter | [Temporal support](FOOTAGE.md#support-from-earlier-frames). Removed 15 unmatched boxes, lost a small C172 and an A330. Verified 2,455 replayed samples. |
-| KD-324 | P0 | Active | Measure the cost of waiting for the second clock | Evaluate bounded delayed correction against immediate decisions. Respect delivery order and the 16 s cutoff, report additional misses, time to decision and displacement error. |
+| KD-324 | P0 | Done | Measure the cost of waiting for the second clock | [Bounded waiting](CLOCK_WAIT.md). Linear interpolation gained 70/360 successes for early age changes under shared delay. Later age changes pushed median successful delays over six seconds. |
+| KD-325 | P0 | Ready | Estimate alert yield at a common latency budget | Count correctly signed paired responses by 3, 5 and 8 s, with false controls, for immediate and delayed correction on new timing draws. |
+| KD-326 | P1 | Ready | Test the support rule on another recording | Use a new licensed recording with independent manual primary-aircraft annotations, compare original and filtered localization, keep the underlying video private. |
 
 ## How to use this board
 

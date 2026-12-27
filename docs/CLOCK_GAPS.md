@@ -1,5 +1,7 @@
 # What to do when the other clock goes missing
 
+[Follow-up measuring the cost of waiting for another independent timestamp](CLOCK_WAIT.md)
+
 Dropping every position without a second timestamp eliminated false alarms in this comparison. **It also left only 11 successful detections in 2,880 shifted histories.** At 1 Hz, removing three seconds of positions often breaks the sequence needed to estimate a step. A low false count alone would give the wrong answer.
 
 [Aggregate CSV](metrics/pulse/clock_gaps.csv) · [Replay code](../airwatch/clock_gaps.py) · [Staggered timing experiment](CLOCK_OFFSETS.md)
