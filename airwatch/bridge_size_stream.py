@@ -60,6 +60,11 @@ class First:
             return None
         f = model.features(last,motion,self.cap)
         f['design'] = np.column_stack((x,f['extra']))
+        result = self.resolve(f)
+        self.issued = True
+        return result
+
+    def resolve(self,f):
         points,width = model.estimates(f,self.weights)
         value = points['projected']
         if self.band=='envelope':
@@ -67,10 +72,9 @@ class First:
         else:
             _,lo,hi = next(row for row in model.intervals(
                 f,'projected',value,width,self.calibration) if row[0]==self.band)
-        self.issued = True
         return dict(direction='behind' if hi[0]< -10. else 'unresolved',
                     estimate_m=float(value[0]),interval_m=[float(lo[0]),float(hi[0])],
-                    policy=self.policy,band=self.band,linked_fixes=len(rows),
+                    policy=self.policy,band=self.band,linked_fixes=len(self.history),
                     alternatives_m={k:float(v[0]) for k,v in points.items() if k!='projected'})
 
 

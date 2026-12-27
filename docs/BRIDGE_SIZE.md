@@ -1,5 +1,7 @@
 # How much displacement is there at the first alert?
 
+The [follow-up study](BRIDGE_RANGE.md) tests 25 estimators up to 210 m and checks what happens when a few reports are older than the assumed limit.
+
 **The estimator learned the size range of the training examples.** On 1,802 first backward candidates with 10–120 m shifts, the projected estimate cut mean absolute error from 40.87 to 21.56 m. With 125–180 m shifts and the same nuisance draws, its error rose to 44.54 m, worse than the physical midpoint's 34.68 m. An estimator can improve on familiar displacements and still hide how far a report is wrong.
 
 This compares estimates on each [frozen first decision](BACKWARD.md). It does not change when the detector fires. All inputs are synthetic. No operational alarm default changed.
