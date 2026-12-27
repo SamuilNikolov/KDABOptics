@@ -1,5 +1,7 @@
 # How much can a 1 Hz API and one camera recover on their own?
 
+The [follow-up on temporary delays](TRANSIENT.md) isolates a transfer failure, compares new screens and adds a separate replay with uncertainty intervals.
+
 **On 2,378 first alerts, mean absolute error fell from 40.08 to 15.66 m with a robust regression.** The paired reduction was 24.42 m (SE 1.72). The number within 5 m rose from 448 to 490. That smaller gain of 1.77 percentage points (SE 2.19) is inconclusive. Only 2,378 of 32,400 synthetic histories triggered this comparison, including two unshifted controls. This is conditional accuracy.
 
 The [previous timing experiments](COUNTER_CLOCK.md) added sample clocks. This replay uses the API's own comparison time and positions, reported velocity and already delivered camera observations. No matched receiver, position token or original state sample time enters the estimator. The ten held clips are synthetic. No operational or rooftop accuracy follows from this experiment.
