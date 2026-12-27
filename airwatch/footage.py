@@ -53,7 +53,7 @@ def replay(video,output,profile='auto',stride=3,fov=12.,factory=Recognition):
         for chunk in iter(lambda:src.read(1024**2),b''):
             digest.update(chunk)
     pts = timestamps(video)
-    sky = profile in ('sky','clear')
+    sky = profile in ('sky','clear','treeline')
     reader = Sky(profile) if sky else factory(profile)
     capture = cv2.VideoCapture(str(video))
     counts = Counter()
@@ -99,7 +99,7 @@ if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('video',type=Path)
     p.add_argument('output',type=Path)
-    p.add_argument('--model',choices=['auto','bundled','guarded','sky','clear'],default='auto')
+    p.add_argument('--model',choices=['auto','bundled','guarded','sky','clear','treeline'],default='auto')
     p.add_argument('--stride',type=int,default=3)
     p.add_argument('--fov',type=float,default=12.)
     a = p.parse_args()

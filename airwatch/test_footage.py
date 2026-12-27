@@ -9,7 +9,7 @@ import numpy as np
 
 from optics import lens_from_record
 from . import footage as film
-from .footage_score import LABELS,iou,score
+from .footage_score import LABELS,iou,negative,score
 from .sky_proposal import propose
 
 
@@ -66,6 +66,14 @@ class ReplayTests(unittest.TestCase):
             for _,_,box in labels.values():
                 self.assertEqual(iou(box,box),1.)
 
+    def test_negative(self):
+        rows = [dict(frame=30,detections=[{},{}]),dict(frame=120,detections=[])]
+        self.assertEqual(negative(rows,(30,120))['negative'],
+                         dict(frames=2,frames_with_rows=1,unmatched=2))
+        for bad in (rows[:1],rows+rows):
+            with self.assertRaises(ValueError):
+                negative(bad,(30,120))
+
     def test_proposals(self):
         img = np.full((300,600,3),140,np.uint8)
         self.assertEqual(propose(img),[])
@@ -76,3 +84,16 @@ class ReplayTests(unittest.TestCase):
             self.assertIsNone(choices[0]['model'])
         img[110:190,:150:5] = 0
         self.assertEqual(propose(img,True),[])
+
+    def test_treeline(self):
+        # A clean wing bar with a tall centre, clutter underneath.
+        img = np.full((260,400,3),175,np.uint8)
+        cv2.rectangle(img,(110,110),(290,114),(25,25,25),-1)
+        cv2.ellipse(img,(200,112),(27,20),0,0,360,(40,40,40),-1)
+        img[145:240,::5] = 0
+        self.assertEqual(propose(img,strict=True),[])
+        rows = propose(img,treeline=True)
+        self.assertEqual(len(rows),1)
+        self.assertIsNone(rows[0]['model'])
+        img[30:80,::5] = 0
+        self.assertEqual(propose(img,treeline=True),[])

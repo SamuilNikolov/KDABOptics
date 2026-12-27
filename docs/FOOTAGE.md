@@ -52,3 +52,19 @@ The proposal rules were fixed before viewing the next two clips. The Accra video
 The Delta A330-300 recording comes from the same creator and airport as the A320neo. Its tree line, occlusions and aircraft type differ. On 598 samples (1,794 frames at 0.003–59.896 s), Guarded produced 142 rows, including seven C172P releases on one track. Bundled gave three unresolved rows. Sky and Clear produced 629 and five proposals. **None of the four methods localized the target on any of nine approach or two rollout checks**, even at 0.25 IoU. Unmatched counts across those 11 frames were 1 Guarded, 0 Bundled, 12 Sky and 0 Clear. The other aircraft in this video make clip-level label counts unsafe to interpret as target-specific confusion. The known classes exclude the A330. Cropped and heavily occluded views were left out of this check.
 
 The 37 positive samples and 12 negative checks were annotated by a single reviewer. They are correlated within clips. A repeat after tuning on the failures must be marked exploratory. The next useful test is near the tree line, where the assumption of smooth sky on every side of an aircraft fails.
+
+## Tree-line follow-up
+
+The first rules rejected aircraft if the region below them contained branches. The new `--model treeline` option checks for clear air above, a deeper central structure and thinner, roughly level outboard edges. This is an experimental, untyped location proposal. The geometric constraints can miss turns, small objects and aircraft that merge with branches. The A330 clip informed this design, so these are repeat development checks.
+
+| Target group | Matched primary targets | Other proposals |
+|---|---:|---:|
+| A320neo clean approach | 7/7 | 0 |
+| A320neo partial | 0/5 | 0 |
+| A320neo rollout | 0/3 | 2 |
+| A330-300 approach | 4/9 | 0 |
+| A330-300 rollout | 0/2 | 0 |
+| Small Cessna | 0/11 | 1 |
+| Accra negative checks | 4/12 frames with a false proposal | 5 |
+
+The four recovered A330 frames were 276, 384, 492 and 600, with IoU from 0.91 to 0.97. Full-clip proposal totals were 341 at Portland for the A320neo, 158 for the A330, 55 at Levec and 80 at Accra. The new rule lost the one Levec match that Clear found. Use `python -B -m airwatch.footage_score accra Results/accra-treeline.jsonl` for the 12 negative frames. No field-ready alert or aircraft identification follows from these proposals.

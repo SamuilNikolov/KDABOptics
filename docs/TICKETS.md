@@ -10,8 +10,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-304 | P1 | Done | Score real image detections and type releases | [26 manually scored development samples](FOOTAGE.md#development-clips). Separate unmatched boxes from incorrect labels on the target. |
 | KD-305 | P1 | Done | Improve transfer to moving cameras | [Grayscale comparison and additional clips](FOOTAGE.md#independent-checks). Background clutter remains a failure. |
 | KD-306 | P0 | Ready | Close the sprint | Verify reproducibility, regression tests, worker shutdown, publication and an honest report of limitations. |
-| KD-307 | P1 | Ready | Recover aircraft near trees and suppress background boxes | Recheck every positive group and the passenger-window negative controls. Count false proposals as well as recovered matches. Treat reuse as development. |
+| KD-307 | P1 | Done | Recover aircraft near trees and suppress background boxes | [Development recheck](FOOTAGE.md#tree-line-follow-up). Recovered 4/9 A330 approach views. Five false proposals remained on 12 negative checks. |
 | KD-308 | P1 | Ready | Verify open-set behavior | Test a rejection rule for aircraft outside the five supported types. Measure lost valid labels alongside remaining incorrect releases. |
+| KD-309 | P1 | Ready | Preserve small targets during a pan | Measure detection at Levec alongside false proposals and the size of the smallest matched targets. Check an unseen small-aircraft clip if a reusable source is available. |
+| KD-310 | P0 | Ready | Check whether camera evidence improves screening | Compare fusion against the report score at the same training and calibration budget. Include abstentions, uncertainty by timing block and cases with little transverse motion. |
 
 ## How to use this board
 

@@ -41,6 +41,24 @@ def iou(a,b):
     return common/(area(a)+area(b)-common)
 
 
+def negative(records,frames=range(30,1100,90)):
+    remaining = set(frames)
+    stats = Counter()
+    for row in records:
+        index = row['frame']
+        if index not in frames:
+            continue
+        if index not in remaining:
+            raise ValueError('duplicate negative anchor')
+        remaining.remove(index)
+        stats['frames'] += 1
+        stats['frames_with_rows'] += int(bool(row['detections']))
+        stats['unmatched'] += len(row['detections'])
+    if remaining:
+        raise ValueError('missing negative anchors')
+    return dict(negative=stats)
+
+
 def score(records,labels,threshold=.5):
     if not 0<threshold<=1:
         raise ValueError('invalid overlap')
@@ -75,9 +93,11 @@ def score(records,labels,threshold=.5):
 
 if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('clip',choices=LABELS)
+    p.add_argument('clip',choices=[*LABELS,'accra'])
     p.add_argument('record',type=Path)
     p.add_argument('--iou',type=float,default=.5)
     a = p.parse_args()
     with a.record.open(encoding='utf8') as f:
-        print(json.dumps(score(map(json.loads,f),LABELS[a.clip],a.iou),sort_keys=True))
+        rows = map(json.loads,f)
+        result = negative(rows) if a.clip=='accra' else score(rows,LABELS[a.clip],a.iou)
+        print(json.dumps(result,sort_keys=True))

@@ -3,7 +3,7 @@ import cv2
 import numpy as np
 
 
-def propose(image,strict=False):
+def propose(image,strict=False,treeline=False):
     h,w = image.shape[:2]
     scale = min(1.,960/w)
     gray = cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
@@ -28,7 +28,29 @@ def propose(image,strict=False):
         margin = max(10,round(.22*a))
         l,t,u,v = max(0,x-margin),max(0,y-margin),min(W,r+margin),min(H,s+margin)
         interior = total(x,y,r,s)
-        if interior<a or (total(l,t,u,v)-interior)>.005*((u-l)*(v-t)-a*b):
+        if interior<a:
+            continue
+        if treeline:
+            # Allow clutter below the wingtips. Require clear air overhead
+            # and thin outboard edges on either side of a deeper centre.
+            rise = max(14,round(.35*a))
+            ceiling = max(0,y-rise)
+            if y-ceiling<10 or total(l,ceiling,u,y)>.002*(u-l)*(y-ceiling):
+                continue
+            if a<32 or a<2.3*b or b<8:
+                continue
+            tip = max(4,a//6)
+            left_y = np.nonzero(edges[y:s,x:x+tip])[0]
+            right_y = np.nonzero(edges[y:s,r-tip:r])[0]
+            if min(len(left_y),len(right_y))<tip*.65:
+                continue
+            if max(np.ptp(left_y),np.ptp(right_y))>.52*b:
+                continue
+            if abs(np.median(left_y)-np.median(right_y))>.30*b:
+                continue
+            if total(x+tip,y,r-tip,s)<1.3*a:
+                continue
+        elif (total(l,t,u,v)-interior)>.005*((u-l)*(v-t)-a*b):
             continue
         if strict:
             # Reject signage and runway features embedded in a textured strip.
@@ -51,11 +73,14 @@ class Sky:
     epochs = 0
 
     def __init__(self,profile):
-        if profile not in ('sky','clear'):
+        if profile not in ('sky','clear','treeline'):
             raise ValueError('invalid proposal mode')
         self.strict = profile=='clear'
+        self.treeline = profile=='treeline'
         if self.strict:
             self.name = 'Grayscale with clutter rejection'
+        elif self.treeline:
+            self.name = 'Grayscale with overhead clearance and wing geometry'
 
     def step(self,meta,image):
-        return propose(image,self.strict)
+        return propose(image,self.strict,self.treeline)
