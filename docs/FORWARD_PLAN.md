@@ -24,3 +24,9 @@ The summary reads the original files in order, verifies the experiment manifest 
 For each method, `pp` and `se_pp` are the paired change from raw and its standard error in percentage points. The corresponding `combined_pp` and `combined_se_pp` columns use the always-combined estimate as the reference. The denominator includes all shifted histories. Control counts belong to the underlying detector, so they repeat across distance estimators. Mean errors use the eligible subset and include estimates that changed sign. The two horizons are paired measurements on the same histories.
 
 For a reproducibility check, the vectorized summary was compared with the original implementation on the first 108 saved batches and on the last 54 batches of that prefix. It reproduced counts, gains and standard errors on every row. The order of floating-point addition can change the last decimal of a mean rounded to four places. These checks use early batches, separate from the confirmation window.
+
+## Verify an aggregate table without Unreal
+
+With Python 3 and the public CSV, run `python airwatch/forward_check.py path/to/forward_final.csv`. The standalone reader checks the full set of conditions, sizes, horizons and methods. It verifies denominators, paired count changes, effect sizes and weighted errors. It prints the three planned conditions for each range. It cannot reconstruct the camera links or the variation across blocks from the public aggregates.
+
+To draw the confirmation chart with Pillow installed, use `python -m airwatch.forward_figure path/to/forward_final.csv comparison.png`. Use a fresh output path. The optional `--exploratory` flag selects the whole run.
