@@ -1,5 +1,7 @@
 # Can static reference bearings separate camera drift from a displaced aircraft?
 
+The [sparse reference follow-up](SPARSE_YAW.md) tests agreement across several exposures and the cost of withholding frames.
+
 **With all eight simulated references available, median correction reduced control flags from 127 to 2 of 1,200.** That is a 10.42 percentage point reduction (paired SE 0.75). Without the pointing change the count was also two. Support for real simulated shifts stayed close to the stable camera result, 393 versus 389 of 2,400 (difference +0.17 points, SE 0.28).
 
 **The same correction made things worse when 70% of reference observations were missing.** There were 339 control flags, 17.67 points above leaving the yaw error alone (SE 1.43). With only three matches, two bad readings can outvote one good reading. A reference check needs a way to reject uncertain estimates and withhold dependent claims. Even with full references, an additional 450 ms of hidden state age produced 76 control flags. Camera calibration cannot establish the aircraft measurement time.
