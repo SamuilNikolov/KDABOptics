@@ -1,5 +1,7 @@
 # Does timestamp provenance help when a flag is imperfect?
 
+[Evaluation results](IMAGE_QUALITY.md) · Original plan recorded in commit `4bb816d`.
+
 The previous [joint check](IMAGE_JOINT.md) discarded many real shifts while protecting against wrong measurement times. Test a different strategy. Screen every valid camera and velocity pair before selecting the first alert. Ignore timestamps rejected by an independent indication of source quality. Keep the last accepted observation frozen across the gap. The alert cannot inspect later measurements.
 
 ## Primary comparison

@@ -6,6 +6,8 @@
 
 When no source flag is available, the [mixed timing study](IMAGE_TIMING.md) tests whether the report history can identify misleading timestamps.
 
+The [source reliability study](IMAGE_QUALITY.md) compares different flag sensitivities and shows what happens when a clock jumps despite correct source labels.
+
 ## Try the source check
 
 ```powershell
