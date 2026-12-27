@@ -1,5 +1,7 @@
 # Running the generic aircraft detector on a laptop CPU
 
+[Complete seven-video replay with decoding, motion and queue estimates](HYBRID_REPLAY.md)
+
 On 88 manually reviewed frames, the two-thread CPU variant averaged **25.9 ms per RGB image** with 37.0 ms at the 95th percentile. It located 40 of 76 targets at IoU ≥0.50 and a detector score of at least 0.50. The 12 negative frames contained two false proposals. These measurements exclude decoding, temporal processing and camera I/O. The slower frames exceed a 30 fps frame interval.
 
 The [original study](COCO_AIR.md) provides the model source and the [video ledger](FOOTAGE.md) gives the authors, licenses and annotation limits. The model detects a generic airplane. It cannot establish the aircraft's subtype or verify its position.

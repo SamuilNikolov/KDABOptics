@@ -1,5 +1,13 @@
 # MicaPlex phone pilot · field checklist
 
+## Minimum recording for an initial overlay
+
+Use one rigidly mounted camera. Record the optical center's latitude, longitude and height with its vertical datum. Measure true heading, pitch and roll, then check the alignment against independent fixed landmarks distributed across the image. Record lens calibration, resolution, orientation, distortion, zoom and effective crop for that exact video mode. Keep the view fixed and avoid electronic stabilization that changes the image mapping. If the camera moves, record time-aligned poses instead.
+
+Keep each original frame timestamp and the mapping to UTC, including a clock check at the beginning and end. Retain time uncertainty. For the overlapping ADS-B archive, preserve the time of the last position update separately from message contact, API time and local receipt. Identify altitude type and units. A barometric altitude cannot be used directly as an ellipsoidal height. See the [OpenSky timestamp definitions](https://openskynetwork.github.io/opensky-api/rest.html), [camera projection](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) and [fisheye model](https://docs.opencv.org/4.x/db/d58/group__calib3d__fisheye.html).
+
+First compare the projected report with a manually marked aircraft in a clear, isolated pass. Log pixel and angular residuals before enabling automated associations. Compare timing sensitivity separately. At 60 m/s a 0.5 s uncertainty corresponds to 30 m along track, with image displacement depending on geometry. Use separate passes for alignment and evaluation. An aircraft used to set the clock or aim cannot independently verify those parameters on the same pass. A single image gives a bearing. Use independent range information to evaluate absolute 3D position or a separate reference to establish the cause of a discrepancy.
+
 After extracting calibrated bearings, use the [offline timing audit](IMAGE_SESSION.md) to check which reported measurements can be paired with camera exposures. Keep separate logs for exposure, measurement, publication and delivery.
 
 If a separate state timestamp is available, record its source and arrival for the [clock comparison](WITNESS_AUDIT.md). Leave the witness absent if the provider cannot supply one. Never substitute a phone receipt time for a position measurement time.

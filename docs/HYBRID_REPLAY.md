@@ -1,0 +1,44 @@
+# Complete CPU replay on seven real recordings
+
+**With both branches running on every third frame, the pipeline processed 2,844 samples in 230.4 seconds, or 12.3 samples/s.** Motion analysis averaged 49.0 ms per sample, the generic detector 24.3 ms, and decoding and preparation for the frame 7.7 ms. Sampling every third frame corresponds to about 8–10 samples/s for these files. This is not a full-rate 30 fps or multi-camera throughput result.
+
+[Per-clip aggregate table](metrics/pulse/hybrid2844.csv) · [Replay](../airwatch/coco_replay.py) · [Detector export](COCO_CPU.md) · [Source and license ledger](FOOTAGE.md)
+
+## What was measured
+
+Use the packed RGB detector with two CPU inference threads and take its highest scoring airplane proposal when the score reaches 0.50. Always advance the causal motion branch with one OpenCV thread. When the generic detector abstains, take the motion proposal only with support from the preceding sample. Both histories start empty per recording. No ground truth, timing reports or type labels are supplied to inference.
+
+The timing covers decoding skipped and sampled frames, inference and the fallback branch, including samples without detections. It excludes video hashing, timestamp extraction, model creation, verification and output writing. Timings are repeated on the three comparison rows for a clip. Count each clip once. Counts across every frame are proposal counts, not identified aircraft.
+
+| Recording | Samples | Mean work, ms | p95 work, ms | Simulated p95 lag, ms | Lag over 250 ms |
+|---|---:|---:|---:|---:|---:|
+| Levec C172 | 679 | 61.3 | 75.1 | 76.1 | 0 |
+| Portland A320neo | 588 | 84.6 | 98.0 | 103.7 | 0 |
+| Portland A330 | 598 | 83.4 | 101.9 | 108.8 | 0 |
+| Taxi CVE | 79 | 77.5 | 96.3 | 96.3 | 0 |
+| Taxi EKO | 139 | 87.8 | 103.2 | 123.8 | 0 |
+| Canberra 737 | 389 | 87.9 | 104.2 | 144.2 | 0 |
+| Accra window | 372 | 98.3 | 115.9 | 415.4 | 52 |
+
+Lag is simulated from the original presentation times and measured work per sample. A single consumer starts on an empty queue. Subtract the next interarrival time from outstanding work, floor at zero and add the current processing time. The resulting delay includes queueing and execution. The portrait Accra clip produced all 52 samples above 250 ms. Sustained short overloads matter even when mean throughput looks sufficient. This calculation omits sensor, network, display and other live acquisition delays.
+
+## Detection checks
+
+| Branch | Full-clip proposals | Located / 76 | Missed | Unmatched target-frame boxes | Boxes on 12 negative frames |
+|---|---:|---:|---:|---:|---:|
+| Generic | 1,306 | 40 | 36 | 4 | 2 |
+| Supported motion | 736 | 14 | 62 | 9 | 0 |
+| Combined | 1,518 | 44 | 32 | 7 | 2 |
+
+All 2,844 supported-motion outputs matched the previous replays. Generic and combined sparse scores reproduced the [earlier fallback comparison](COCO_CPU.md#small-aircraft-and-motion-fallback). The seven clips contain 76 manually reviewed targets and 12 negative samples. These are correlated development checks. They have no synchronized ADS-B truth. Frame timing here must not be treated as the actual latency of a rooftop clock.
+
+## Reproduce
+
+Run after the [local export and fallback replays](COCO_CPU.md#reproduction). The output path must be fresh.
+
+```powershell
+$d = 'Results/footage'
+$until = [DateTimeOffset]::UtcNow.AddMinutes(45).ToString('o')
+python -B -m airwatch.coco_replay "$d" "$d/cpu88.onnx" "$d/hybrid2844.csv" --until $until
+python -B -m unittest airwatch.test_coco_replay
+```
