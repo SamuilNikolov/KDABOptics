@@ -223,6 +223,9 @@ bool AOpticsFeed::ApplyWeather(const TSharedPtr<FJsonObject>& Inputs) {
             &&FMath::IsFinite(V)&&V>=Lo&&V<=Hi;
     };
     double Stamp,Azimuth,Elevation,Lux,Density,Factor;
+    double Kelvin=6500.;
+    const bool Tinted=Inputs->HasField(TEXT("sun_kelvin"));
+    if(Tinted && !Number(TEXT("sun_kelvin"),Kelvin,1700,12000)) return false;
     if(!Number(TEXT("t"),Stamp,0,1.e11)||Stamp<=WeatherStamp||
        !Number(TEXT("sun_azimuth"),Azimuth,0,360)||!Number(TEXT("sun_elevation"),Elevation,-90,90)||
        !Number(TEXT("sun_lux"),Lux,0,120000)||!Number(TEXT("sky_factor"),Factor,0,3)||
@@ -230,6 +233,8 @@ bool AOpticsFeed::ApplyWeather(const TSharedPtr<FJsonObject>& Inputs) {
     // UE +X east, +Y south. Light rays point away from the sun.
     Sun->SetWorldRotation(FRotator(-Elevation,Azimuth+90.,0.));
     Sun->SetIntensity(float(Lux));
+    Sun->SetUseTemperature(Tinted);
+    if(Tinted) Sun->SetTemperature(float(Kelvin));
     WeatherLight=float(Lux);
     Fill->SetIntensity(float(Factor));
     Haze->SetFogDensity(float(Density));
@@ -253,6 +258,7 @@ void AOpticsFeed::RecordWeather(TSharedRef<FJsonObject> Frame) const {
     Data->SetNumberField(TEXT("sun_azimuth"),FRotator::ClampAxis(R.Yaw-90.));
     Data->SetNumberField(TEXT("sun_elevation"),-R.Pitch);
     Data->SetNumberField(TEXT("sun_lux"),Sun->Intensity);
+    if(Sun->bUseTemperature) Data->SetNumberField(TEXT("sun_kelvin"),Sun->Temperature);
     Data->SetNumberField(TEXT("sky_factor"),Fill->Intensity);
     Data->SetNumberField(TEXT("fog_density"),Haze->FogDensity);
     if(DiffuseWeather) Data->SetNumberField(TEXT("cloud_diffusion"),Diffusion);
@@ -279,6 +285,7 @@ void AOpticsFeed::RecordWeather(TSharedRef<FJsonObject> Frame) const {
         Layer->SetNumberField(TEXT("density"),CloudDensity);
         Layer->SetNumberField(TEXT("base_m"),CloudBaseM);
         Layer->SetNumberField(TEXT("thickness_m"),CloudDepthM);
+        if(!ActiveDecks.IsEmpty()) Layer->SetArrayField(TEXT("layers"),ActiveDecks);
         Layer->SetNumberField(TEXT("study"),CloudStudy);
         Layer->SetNumberField(TEXT("noise_factor"),NoiseFactor);
         Layer->SetNumberField(TEXT("layout_factor"),LayoutFactor);

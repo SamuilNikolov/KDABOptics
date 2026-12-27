@@ -17,6 +17,7 @@ from optics import lens_from_record
 from preview_credits import Footer
 import studio_profile
 import weather_studio as studio
+import tower_weather as sky
 
 ROOT = Path(__file__).resolve().parent
 WINDOW = 'KDAB  /  MicaPlex tower'
@@ -82,12 +83,16 @@ def wrap(angle):
 
 
 class Director:
-    def __init__(self,hub,weather,auto=True):
+    def __init__(self,hub,weather,auto=True,profile=None):
         self.hub = hub
         self.rig = bridge.read('rig.json')
         self.program = passes()
         self.index = -1
         self.weather = weather
+        self.profile = profile
+        self.lut = None
+        self.panel = None
+        self.environment_epoch = 0
         self.auto = auto
         self.detail = False
         self.labels = True
@@ -117,9 +122,15 @@ class Director:
 
     def environment(self):
         local = {'fog_density':.0028} if not studio.use_realistic and self.weather=='scattered' else {}
-        packets = studio.config(preset=self.weather,hour=19.,field=42.,**local)
+        packets = (sky.packets(self.profile) if self.profile else
+                   studio.config(preset=self.weather,hour=19.,field=42.,**local))
+        self.lut = sky.response(self.profile)
+        self.environment_epoch += 1
+        self.stamps = []
         for kind,key,data in packets[:3]:
-            self.hub.push(kind,key,dict(t=self.stamp(),**data))
+            stamp = self.stamp()
+            self.stamps.append(stamp)
+            self.hub.push(kind,key,dict(t=stamp,**data))
         self.ev = packets[3][2]['ev']
         for i,width in enumerate((self.shot['field'],self.fov)):
             self.hub.push('lens',f'cam{i}',dict(t=self.stamp(),ev=self.ev,fov=width))
@@ -144,6 +155,8 @@ class Director:
             return False
         if m.get('weather',{}).get('t',-1)<self.weather_stamp-.001:
             return False
+        if self.profile and not sky.acknowledged(self.profile,m,self.stamps):
+            return False
         if not m.get('hybrid_ready',True) or not m.get('site_settled',True):
             return False
         if any(m['cameras'].get(k,{}).get('projection')!=1 for k in ('cam0','cam1')):
@@ -152,12 +165,15 @@ class Director:
             self.ready = True
             self.replay(self.shot['start'],1.)
             return False
-        if self.auto and self.rate and m['time_s']>=self.shot['start']+18.:
+        if self.panel is None and self.auto and self.rate and m['time_s']>=self.shot['start']+18.:
             self.select(self.index+1)
             return False
         return True
 
     def mouse(self,event,x,y,flags,_):
+        if self.panel:
+            self.panel.mouse(event,x,y,flags)
+            return
         lens = self.view
         if self.detail or lens is None:
             return
@@ -196,6 +212,19 @@ class Director:
             self.auto = False
 
     def key(self,key,meta):
+        if self.panel:
+            if key in (27,ord('c')):
+                self.panel = None
+            elif key in (10,13):
+                self.profile = self.panel.data
+                self.weather = self.profile['preset']
+                self.panel = None
+                self.environment()
+            elif key==ord('q'):
+                return False
+            else:
+                self.panel.key(key)
+            return True
         if key in (27,ord('q')):
             return False
         if key==ord('n'):
@@ -211,7 +240,16 @@ class Director:
             self.labels = not self.labels
         elif key==32 and self.ready:
             self.replay(meta['time_s'],0. if self.rate else 1.)
+        elif key==ord('c'):
+            self.drag = None
+            self.panel = sky.Panel(self.profile or sky.recipe('three-decks'))
+        elif key in (ord('['),ord(']')):
+            if not self.profile:
+                self.profile = sky.recipe('three-decks')
+            self.profile['minute'] = (self.profile['minute']+(15 if key==ord(']') else -15))%1440
+            self.environment()
         elif key==ord('w'):
+            self.profile = None
             choices = list(studio.presets)
             self.weather = choices[(choices.index(self.weather)+1)%len(choices)]
             self.environment()
@@ -226,12 +264,15 @@ class Tower:
     def flags(self,args):
         items = ['-OpticsActive=2','-OpticsPlates=2','-OpticsDense','-OpticsFleetAA',
                  '-OpticsFinish','-OpticsContact','-OpticsFanFinish','-OpticsIntegratedSun']
+        if not args.hybrid:
+            items.extend(['-OpticsDiffuse','-OpticsDropMS=2'])
         if args.hybrid:
             items += ['-OpticsCrown','-OpticsCopse','-OpticsLeaf=2',*studio_profile.renderer(args)]
         return list(dict.fromkeys(items))
 
     def capture(self,sub,args):
-        d = Director(bridge.hub,args.preset,not args.manual)
+        d = Director(bridge.hub,args.preset,not args.manual,args.profile)
+        previous_epoch = -1
         d.select(0)
         for i in range(2):
             d.hub.push('response',f'cam{i}',dict(t=d.stamp(),**studio_profile.camera_response(True)))
@@ -260,6 +301,9 @@ class Tower:
                 m = frame.meta
                 if m.get('rejected'):
                     raise RuntimeError('Unreal rejected a tower control packet.')
+                if d.environment_epoch!=previous_epoch:
+                    self.tracker.reset()
+                    previous_epoch = d.environment_epoch
                 if not d.resume_if_ready(m):
                     self.tracker.reset()
                     if args.check:
@@ -285,7 +329,7 @@ class Tower:
                     if args.check and d.index==0:
                         actual = math.degrees(math.atan2(*wide.R[0,:2]))-d.rig['heading_deg']
                         moved = moved or abs(wrap(actual-d.shot['heading']))>1.
-                    primary,panorama = (studio.image_gate(frame,i) for i in (1,2))
+                    primary,panorama = (sky.apply_response(studio.image_gate(frame,i),d.lut) for i in (1,2))
                     rows = self.tracker.step(m,primary)
                     combined = compose(primary,panorama,detail,wide,rows,d.detail,d.labels)
                     view = display(combined,detail if d.detail else wide,d.shot['phase'],
@@ -315,6 +359,8 @@ class Tower:
                         if total>=180:
                             break
                         continue
+                if d.panel:
+                    d.panel.draw(view)
                 cv2.imshow(WINDOW,self.footer.apply(view,m))
                 key = cv2.waitKey(1)&255
                 d.flush()
@@ -336,11 +382,23 @@ def main():
     p.add_argument('--manual',action='store_true',help='Run the continuous fleet without automatic cuts')
     p.add_argument('--model',choices=('auto','bundled','guarded'),default='auto')
     p.add_argument('--preset',choices=studio.presets,default='scattered')
+    group = p.add_mutually_exclusive_group()
+    group.add_argument('--sky',choices=sky.SKIES,help='Layered cloud and lighting profile')
+    group.add_argument('--sky-file',type=Path,help='Saved local sky JSON')
+    p.add_argument('--preview-sky',action='store_true',help='Print effective sky settings and exit without Unreal')
     p.add_argument('--seconds',type=int,default=3600)
     p.add_argument('--check',action='store_true',help='Exercise both lenses offscreen, then exit')
     p.add_argument('--sample',type=Path,help='Optional new PNG path for an offline check')
     p.add_argument('--clip',type=Path,help='New MP4 path for the extended offscreen demonstration')
     args = p.parse_args()
+    args.profile = sky.load(args.sky_file) if args.sky_file else sky.recipe(args.sky) if args.sky else None
+    if args.profile:
+        args.preset = args.profile['preset']
+    if args.preview_sky:
+        studio.use_realistic = args.hybrid
+        settings = args.profile or sky.recipe('three-decks')
+        print(json.dumps(dict(profile=settings,packets=sky.packets(settings)[:4]),indent=2))
+        return
     if not 20<=args.seconds<=30000 or (args.check and args.hybrid):
         p.error('Choose 20 to 30000 seconds. Checks use local scenery only.')
     if args.sample and (not args.check or args.sample.suffix.lower()!='.png' or args.sample.exists()):

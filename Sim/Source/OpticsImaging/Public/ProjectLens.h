@@ -15,6 +15,10 @@ struct FOpticalView {
     FVector4f SunVector=FVector4f(0,0,0,0);
     FVector4f AirModel=FVector4f(0,0,0,0);
     FVector4f CloudOffset=FVector4f(0,0,0,0);
+    uint32 BandCount=0;
+    FVector4f CloudLight=FVector4f(0,0,0,0);
+    FVector4f Bands[3]={FVector4f(0,0,0,0),FVector4f(0,0,0,0),FVector4f(0,0,0,0)};
+    FVector4f Forms[3]={FVector4f(0,0,0,0),FVector4f(0,0,0,0),FVector4f(0,0,0,0)};
     float ParticleMS=0.f;
     float LampClock=-1.f;
     float SupportDiameter=0.f;

@@ -524,7 +524,7 @@ void AOpticsFeed::UpdateImaging(double Now) {
         if(!HaveBackground) CubeValid=0;
     }
     CloudShift=FVector2D::ZeroVector;
-    if(Clouds && CloudCover>0 && MovingCapture) {
+    if(Clouds && CloudCover>0 && ActiveDecks.IsEmpty() && MovingCapture) {
         // The preview keeps clouds in the cached scenery. Even when its
         // show flag is off in the fleet capture, a registered cloud proxy
         // can induce expensive sky passes. Keep it active on every refresh.
@@ -594,6 +594,17 @@ void AOpticsFeed::UpdateImaging(double Now) {
             }
             ViewData.AirModel=FVector4f(CurrentWetness(),ShimmerMicroradians,Haze.IsValid()?Haze->FogDensity:0.f,ResolveCables?1.f:0.f);
             SetFleetLights(ViewData);
+            if(!ActiveDecks.IsEmpty() && Sun.IsValid() && CloudCover>0.) {
+                ViewData.BandCount=ActiveDecks.Num();
+                ViewData.SunVector=FVector4f(FVector3f(-Sun->GetForwardVector()),ViewData.SunVector.W);
+                const auto Tint=FLinearColor::MakeFromColorTemperature(Sun->bUseTemperature?Sun->Temperature:6500.f);
+                const double Seconds=ReplayRunning?Playhead:Now-Boot;
+                ViewData.CloudLight=FVector4f(Tint.R,Tint.G,Tint.B,float(Seconds));
+                for(int32 K=0;K<ActiveDecks.Num();++K) {
+                    ViewData.Bands[K]=CloudBands[K];
+                    ViewData.Forms[K]=CloudForms[K];
+                }
+            }
             if(DirectView(J)) {
                 // One extra degree prevents the interpolation footprint clipping at the optical gate.
                 DirectCapture->FOVAngle=S.Fov+1.f;

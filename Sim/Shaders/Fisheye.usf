@@ -186,6 +186,7 @@ float Hydrometeors(float3 ray, float farM, float amount, bool snow)
 #include "/Project/InsetDetail.ush"
 #include "/Project/PerspectiveWind.ush"
 #include "/Project/MixedResolution.ush"
+#include "/Project/CloudBands.ush"
 float3 WeatherRay(float3 light,float2 xy,float rim)
 {
     float r=length(xy);
@@ -221,6 +222,10 @@ float3 WeatherRay(float3 light,float2 xy,float rim)
             float chord=length(ray-SunVector.xyz);
             float core=1.-smoothstep(.0046,.008,chord);
             light*=1.+DiskBoost*core*smoothstep(19500.,51500.,lum);
+        }
+        [branch] if(BandCount>0) {
+            float limitM=min(depth>0.?depth*.01:95000.,movingDepth>0.?movingDepth*.01:95000.);
+            light=IntegrateBands(light,ray,limitM);
         }
         [branch] if(CasterCount>0 && SunVector.w>0. && SunVector.z>=.08 && !(movingDepth>0 && movingDepth<depth))
         {
@@ -405,7 +410,7 @@ void ProjectCS(uint3 tid:SV_DispatchThreadID)
         }
         radiance*=stepSize*stepSize;
     }
-    [branch] if(Precip.x+Precip.y>0 || CasterCount>0 || DiskBoost>0. || AirModel.x+AirModel.w+SupportDiameter+InsetDetail>0.) radiance=WeatherRay(radiance,refracted,rim);
+    [branch] if(BandCount>0 || Precip.x+Precip.y>0 || CasterCount>0 || DiskBoost>0. || AirModel.x+AirModel.w+SupportDiameter+InsetDetail>0.) radiance=WeatherRay(radiance,refracted,rim);
     float3 x=max(0,radiance)*Gain;
     // Normalize the row exposure by bin overlap, not by ray count.
     // All samples are linear light. The center time bin is rendered last.

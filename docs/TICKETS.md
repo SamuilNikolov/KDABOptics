@@ -45,8 +45,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-339 | P1 | Done | Show actual real-video classifications alongside source labels | [Optical replay](HYBRID_REPLAY.md#real-video-type-check). Joined 2,844 samples, including one labeled type match on 44 located checks and a visible type error outside the checks. Kept footage, overlays and per-frame outputs local. |
 | KD-340 | P0 | Done | Separate missing type matches from classification errors | [Handoff and crop study](HYBRID_REPLAY.md#where-real-video-type-labels-disappear). Only three of 44 located checks had a paired box. Direct crops returned A320neo on seven of 15 Portland checks, with six wrong guesses. |
 | KD-341 | P1 | Done | Evaluate causal silhouette voting on the same boxes as the generic detector | [Four new passes](REAL_PASSES.md). Five agreements and 40 withheld on 45 located checks with three crop sizes. Unknown aircraft still require separate evaluation. |
-| KD-342 | P0 | Active | Control vertically separated cloud layers and low-angle lighting from the tower | Verify packet handling, geometry, rendered differences and a repeatable local experiment without streaming. |
+| KD-342 | P0 | Done | Control vertically separated cloud layers and low-angle lighting from the tower | [Tower skies](TOWER_SKIES.md). Eight paired views, repeatable coastal capture, editable layers and an offscreen 30.79 Hz run. Physical realism remains uncalibrated. |
 | KD-343 | P1 | Done | Measure releases on unknown aircraft | [Unknown aircraft check](REAL_PASSES.md#unknown-aircraft-check). The three-size vote falsely typed 4/24 matched checks on the A330 and C182. |
+| KD-344 | P1 | Ready | Validate the layered sky on site | Collect matched rooftop footage and irradiance or exposure records. Compare horizon contrast, glare, sky texture and aircraft visibility. Test independent winds and terrain shadows. |
 
 ## How to use this board
 

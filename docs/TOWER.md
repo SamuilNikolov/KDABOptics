@@ -13,6 +13,8 @@ The automatic program alternates takeoffs and landings on 07L and 07R. It plays 
 | Space | Pause or resume the simulated fleet. |
 | N / R | Go to the next pass or restart this one with its original framing. |
 | A | Toggle the automatic sequence. |
+| C | Open the [cloud and lighting panel](TOWER_SKIES.md). Use 1–3 to choose a deck, drag sliders and press Enter to apply. |
+| [ / ] | Step 15 minutes backward or forward in UTC within the selected day. |
 | W | Cycle through eight weather presets. |
 | L | Show or hide labels and the inset. |
 | Esc or Q | Exit and release the local simulation. |
@@ -31,6 +33,8 @@ An offscreen local test produced 180 frames at 29.79 updates/s with median infer
 
 ```powershell
 .\Tower.cmd --manual
+.\Tower.cmd --sky three-decks
+.\Tower.cmd --sky sunset
 .\Tower.cmd --preset rain
 .\Tower.cmd --model bundled
 .\Tower.cmd --check

@@ -139,5 +139,5 @@ def display(img,lens,phase,runway,model,rate,fps,auto,zoomed,labels):
     text(top,('PAUSED' if not rate else f'{fps:.0f} FPS')+'    /    '+(model if labels else 'Labels off'),width-256,29)
     help_line = ('D  Return to free look' if zoomed else 'Drag  Pan     Wheel  Zoom     Right click  Aim detector     D  Detail')
     text(bottom,help_line,18,25,scale=.48)
-    text(bottom,'N  Next    A  Auto '+('on' if auto else 'off')+'    Space  Pause    W  Weather    L  Labels    Esc  Exit',width-658,25,scale=.45)
+    text(bottom,'N Next   A Auto '+('on' if auto else 'off')+'   Space Pause   C Sky   W Presets   L Labels   Esc Exit',width-658,25,scale=.45)
     return cv2.vconcat([top,img,bottom])

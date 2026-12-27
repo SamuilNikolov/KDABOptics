@@ -26,6 +26,21 @@ limits.update(sigma_center_px=(0,1.6),sigma_rim_px=(0,1.6),falloff_ev=(0,4),frin
 limits.update(calibration.ranges)
 limits.update(coverage=(0,1),density=(.01,3),base_m=(150,10000),thickness_m=(100,7500))
 cloud_keys=['t','coverage','density','base_m','thickness_m']
+limits.update(scale_m=(200,16000),billow=(0,1),sun_kelvin=(1700,12000))
+def validate_decks(layers):
+    if not isinstance(layers,list) or not 1<=len(layers)<=3:
+        raise ValueError('expected one to three cloud layers')
+    top=0.
+    for row in layers:
+        if not isinstance(row,dict) or set(row)!=set(cloud_keys[1:]+['scale_m','billow']):
+            raise ValueError('incomplete cloud layer')
+        for name,value in row.items():
+            lo,hi=limits[name]
+            if type(value) not in (int,float) or not lo<=value<=hi:
+                raise ValueError('invalid layer '+name)
+        if row['base_m']<top:
+            raise ValueError('cloud layers must be ordered without overlap')
+        top=row['base_m']+row['thickness_m']
 weather_keys=['t','sun_azimuth','sun_elevation','sun_lux','fog_density','sky_factor']
 def validate(kind,key,obj):
     if kind not in targets or key not in targets[kind] or not isinstance(obj,dict): raise ValueError('unknown target')
@@ -39,14 +54,21 @@ def validate(kind,key,obj):
         if type(obj.get('projection')) is not int or type(obj.get('fit')) is not int:raise ValueError('integer projection and fit required')
     if kind=='noise':keys={'t','electrons','read_e','seed'}
     if kind=='replay':keys={'t','seconds','rate'}
-    if kind=='weather':keys=set(weather_keys)
-    if kind=='clouds':keys=set(cloud_keys)
+    if kind=='weather':
+        keys=set(weather_keys)
+        if 'sun_kelvin' in obj:keys.add('sun_kelvin')
+    if kind=='clouds':
+        keys=set(cloud_keys)
+        if 'layers' in obj:
+            keys={'t','layers'}
+            validate_decks(obj['layers'])
     if kind=='precipitation':keys={'t','rain','snow','east_mps','north_mps'}
     if kind=='animation':
         keys={'t','gear','rpm'}
         if key=='C172P' and obj.get('gear')!=1:raise ValueError('C172P has fixed landing gear')
     if set(obj)!=keys:raise ValueError('expected '+', '.join(sorted(keys)))
     for name,val in obj.items():
+        if kind=='clouds' and name=='layers':continue
         low,high=limits[name]
         if type(val) not in (int,float) or not low<=val<=high:raise ValueError('invalid '+name)
     if kind=='calibration':calibration.validate_profile(obj)

@@ -34,6 +34,10 @@ class FProjectLensCS : public FGlobalShader {
         SHADER_PARAMETER(float, DiskBoost)
         SHADER_PARAMETER(FVector4f, AirModel)
         SHADER_PARAMETER(FVector4f, CloudOffset)
+        SHADER_PARAMETER(uint32, BandCount)
+        SHADER_PARAMETER(FVector4f, CloudLight)
+        SHADER_PARAMETER_ARRAY(FVector4f, Bands, [3])
+        SHADER_PARAMETER_ARRAY(FVector4f, Forms, [3])
         SHADER_PARAMETER(float, ParticleMS)
         SHADER_PARAMETER(float, LampClock)
         SHADER_PARAMETER(float, SupportDiameter)
@@ -139,6 +143,12 @@ void ProjectLens(FTextureRenderTargetResource* Source,FTextureRenderTargetResour
                 P->DiskBoost=V.DiskBoost;
                 P->AirModel=V.AirModel;
                 P->CloudOffset=V.CloudOffset;
+                P->BandCount=V.BandCount;
+                P->CloudLight=V.CloudLight;
+                for(int K=0;K<3;++K) {
+                    P->Bands[K]=V.Bands[K];
+                    P->Forms[K]=V.Forms[K];
+                }
                 P->ParticleMS=V.ParticleMS;
                 P->LampClock=V.LampClock;
                 P->SupportDiameter=V.SupportDiameter;

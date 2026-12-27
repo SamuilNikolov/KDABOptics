@@ -1,0 +1,83 @@
+// Single scattering approximation for tower lenses. Units are metres in the
+// same east, south, up tangent frame as WeatherEye. Keep the input sky intact
+// at the horizon, where the local flat approximation no longer holds.
+uint BandCount;
+float4 CloudLight;
+float4 Bands[3]; // base, thickness, coverage, density
+float4 Forms[3]; // horizontal scale, billow, reserved, reserved
+
+float4 BankHash(uint4 h)
+{
+    // Compute each corner identically from both sides of the cell.
+    h ^= h>>16; h*=0x7feb352du;
+    h ^= h>>15; h*=0x846ca68bu;
+    h ^= h>>16;
+    return float4(h>>9)*(1./8388608.);
+}
+float BankNoise(float3 p)
+{
+    float3 cell=floor(p);
+    float3 f=frac(p);
+    f=f*f*(3.-2.*f);
+    uint3 i=asuint(int3(cell));
+    uint4 a=i.x+i.y*31337u+i.z*92717u+uint4(0,1,31337,31338);
+    float4 rows=lerp(BankHash(a),BankHash(a+92717u),f.z);
+    float2 col=lerp(rows.xz,rows.yw,f.x);
+    return lerp(col.x,col.y,f.y);
+}
+float CloudMass(float3 p,float height,float billow,float cover)
+{
+    float rim=smoothstep(0.,.17,height)*(1.-smoothstep(lerp(.85,.49,billow),1.,height));
+    float coarse=BankNoise(p);
+    p.xy=float2(.8*p.x-.6*p.y,.6*p.x+.8*p.y);
+    float shape=.51*coarse+.26*BankNoise(p*2.13+19.)+
+                .15*BankNoise(p*4.51+45.)+.08*BankNoise(p*9.4-16.);
+    float cut=.825-.43*cover+.31*(1.-rim);
+    return rim*smoothstep(cut-.085,cut+.10,shape)*min(1.,cover*7.);
+}
+float3 IntegrateBands(float3 sky,float3 ray,float rangeM)
+{
+    if(ray.z<=.005 || rangeM<=0.) return sky;
+    float through=1.;
+    float3 sum=0.;
+    float3 sun=SunVector.xyz;
+    float cosine=saturate(dot(sun,ray));
+    float rimLight=.34*pow(cosine,8.)+.6*pow(cosine,72.);
+    float day=smoothstep(-.055,.25,sun.z);
+    float3 key=CloudLight.rgb*lerp(float3(1.,.42,.24),float3(1.,.98,.97),day);
+    float3 fill=lerp(float3(.48,.31,.35),float3(.60,.74,.94),day);
+    float fogFalloff=.000014+AirModel.z*.002;
+    [loop] for(uint k=0;k<BandCount;++k) {
+        float4 band=Bands[k];
+        if(band.z<=0.) continue;
+        float beginM=max(0.,(band.x-WeatherEye.z)/ray.z);
+        float endM=min(min(rangeM,95000.),(band.x+band.y-WeatherEye.z)/ray.z);
+        if(endM<=beginM) continue;
+        float2 shape=Forms[k].xy;
+        float3 unit=float3(lerp(.34,1.,shape.y)/shape.x,1./shape.x,lerp(.35,1.35,shape.y)/band.y);
+        float3 origin=float3(WeatherEye.xy-Precip.zw*CloudLight.w,WeatherEye.z-band.x);
+        float3 drift=float3(17.33,21.51,4.72)*(1.+float(k));
+        int steps=clamp(int((endM-beginM)*5./shape.x),14,36);
+        float spacing=(endM-beginM)/float(steps);
+        float aerial=exp(-beginM*fogFalloff)*(1.-smoothstep(47000.,95000.,beginM))*smoothstep(.012,.105,ray.z);
+        float3 source=ParticleLight*(.057*fill+.009*day);
+        [loop] for(int j=0;j<steps;++j) {
+            float t=beginM+(float(j)+.5)*spacing;
+            float3 world=origin+t*ray;
+            float h=world.z/band.y;
+            float3 p=world*unit+drift;
+            float mass=CloudMass(p,h,shape.y,band.z);
+            if(mass<.001) continue;
+            float shadow=CloudMass(p+sun*(unit*band.y*.28),h+sun.z*.28,shape.y,band.z);
+            float trans=exp(-mass*band.w*.0031*spacing*aerial);
+            float shine=exp(-band.w*(2.75*shadow+.66*mass)*(1.05-.64*h));
+            float3 lit=source+key*ParticleLight*(.092+.085*day+rimLight*.11)*shine;
+            float3 colour=lerp(min(sky,ParticleLight*.21),lit,aerial);
+            sum+=through*(1.-trans)*colour;
+            through*=trans;
+            if(through<.008) break;
+        }
+        if(through<.008) break;
+    }
+    return sum+through*sky;
+}

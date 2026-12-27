@@ -179,6 +179,9 @@ private:
     TWeakObjectPtr<class UExponentialHeightFogComponent> Haze;
     UPROPERTY(Transient) TObjectPtr<class UVolumetricCloudComponent> Clouds;
     UPROPERTY(Transient) TObjectPtr<class UMaterialInstanceDynamic> CloudMaterial;
+    FVector4f CloudBands[3],CloudForms[3];
+    TArray<TSharedPtr<class FJsonValue>> ActiveDecks;
+    bool ApplyDecks(const TSharedPtr<class FJsonObject>& Inputs,double Stamp);
     double CloudStamp=-1,CloudCover=0,CloudDensity=1,CloudBaseM=1500,CloudDepthM=1800;
     int32 CloudStudy=0;
     float NoiseFactor=1.f,LayoutFactor=1.f;
