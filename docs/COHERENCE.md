@@ -1,6 +1,6 @@
 # KD-301 and KD-302 · first-response screen
 
-[First 180 exploratory timing draws](COHERENCE_PILOT.md) · [Research tickets](TICKETS.md)
+[First 180 exploratory timing draws](COHERENCE_PILOT.md) · [Controlled viewing geometry](GEOMETRY_CONTROL.md) · [Research tickets](TICKETS.md)
 
 ## Evaluation plan
 

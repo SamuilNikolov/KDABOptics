@@ -17,8 +17,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-311 | P1 | Done | Separate poor localization from unfamiliar aircraft | [Classifier with known boxes](FOOTAGE.md#classifier-with-known-boxes). Strict threshold rejected all 56 samples, including every correct prediction. |
 | KD-312 | P0 | Active | Quantify hidden-age ambiguity | [Age allowance sweep](COHERENCE.md#hidden-age-sensitivity). Measure false controls and detection of 10–60 m shifts on exploratory timing blocks only. |
 | KD-313 | P1 | Done | Check crop aliasing and scale | [Sampling comparison](FOOTAGE.md#crop-filtering-and-the-motion-channel). Zeroing motion gained seven correct labels but introduced 27 errors on unsupported aircraft for the bundled model. |
-| KD-314 | P0 | Active | Separate geometry from speed | Hold speed and range constant while varying transverse motion. Determine which timing and position ambiguities survive better viewing geometry. |
-| KD-315 | P0 | Active | Check sensitivity outside the training angles | Compare camera feature removal and fallback to the report score, matching the original timing budgets and reporting lost detections. |
+| KD-314 | P0 | Done | Separate geometry from speed | [Controlled viewing experiment](GEOMETRY_CONTROL.md). All 720 matched cases had identical evidence for 30 m backward shifts and 0.5 s of extra age. |
+| KD-315 | P0 | Done | Check sensitivity outside the training angles | [Feature removal and fallback](GEOMETRY_CONTROL.md#follow-up-after-seeing-the-failure). The switch reduced broadside shared-delay false responses from 84 to 4 but lost 107 backward successes under API delay. |
+| KD-316 | P0 | Ready | Test independent timing evidence | Vary timestamp uncertainty, dropout and clock bias. Measure whether an independent state timestamp can break the constant-speed ambiguity. Include an untrusted shared-clock comparison. |
+| KD-317 | P1 | Ready | Compare controlled motion changes | Test turns and acceleration under physically delayed positions versus along-track offsets. Quantify the limits of camera support. |
 
 ## How to use this board
 
