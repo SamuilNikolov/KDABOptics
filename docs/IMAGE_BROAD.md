@@ -1,5 +1,7 @@
 # Can we recover from larger clock errors?
 
+Follow-up · [Repeat the threshold calibration 2,000 times](IMAGE_STABILITY.md)
+
 **On 10,800 unshifted histories with 0.95–1.65 s clock steps, the old network gave 1,054 false calls. Raising its threshold cut that to four. Retraining gave nine and recovered many more backward shifts.** Even with retraining, only 269 of 10,800 backward displacements were identified and measured within 5 m. This trade-off matters more than a high accuracy rate computed only on the few accepted answers.
 
 [Predeclared comparison](IMAGE_BROAD_PLAN.md) · [All counts](metrics/pulse/image_broad.csv) · [Paired changes](metrics/pulse/image_broad_pairs.csv) · [Control unions](metrics/pulse/image_broad_controls.csv) · [Model](metrics/pulse/image_broad.json)
