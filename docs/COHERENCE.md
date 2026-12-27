@@ -76,3 +76,15 @@ Use the same exclusive end and split as the main report. For confirmation append
 ### Calibration reproducibility
 
 Before examining exploratory outcomes, we found that batched dot products could change a tied score by about 10⁻¹⁶ when the control was evaluated alongside its two shifted copies. That released 16 rather than 15 controls in the worst calibration case for first-response fusion and revised report scoring. Explicit per-row summation restored bitwise equality between isolated and paired scoring. The worst profile now releases 15/1,512 controls for all three calibrated rules at both horizons. The features, candidate gate, loss, target and decision rule are unchanged.
+
+## Hidden-age sensitivity
+
+Use the separate [age allowance sweep](../airwatch/coherence_envelope.py) only on exploratory timing draws. It refuses incomplete blocks or any confirmation data. At the first camera-supported response, compute the remaining discrepancy in metres after subtracting speed × allowed age and a multiple of the original reported uncertainty from the absolute raw displacement. Clip negative results to zero and abstain at zero. Keep the original signed estimate for evaluating accuracy.
+
+For example, a 30 m change with constant 60 m/s motion can be explained by 0.5 s of hidden age change in either direction. If a position jumps forward by 45 m, the age change is bounded by 0.5 s and the error allowance is 3.92 m, that leaves 11.08 m unexplained under these assumptions. These allowances are hypotheses. The 1.96 multiplier is a sensitivity test, with no coverage guarantee after triggering or under misspecified timing errors.
+
+The grid uses 0, 0.25, 0.50, 0.65, 0.80, 1.00, 1.30 and 1.50 s with uncertainty factors 0 and 1.96. Count false controls, paired successes and paired successes within 5 m for each size separately and overall. All differences refer to zero age with no additional uncertainty allowance. A stricter gate may improve paired success by silencing a control, even as it reduces the number of shifted responses released.
+
+```powershell
+python -B -m airwatch.coherence_envelope Results/Recognition/weather/screen Results/allowances.csv --end 360
+```

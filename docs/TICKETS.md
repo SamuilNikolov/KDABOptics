@@ -15,7 +15,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-309 | P1 | Ready | Preserve small targets during a pan | Measure detection at Levec alongside false proposals and the size of the smallest matched targets. Check an unseen small-aircraft clip if a reusable source is available. |
 | KD-310 | P0 | Active | Check whether camera evidence improves screening | [Paired camera audit](COHERENCE.md#supplemental-paired-camera-comparison). Compare fusion against the report score, counting abstentions, uncertainty by timing block and cases with little transverse motion. |
 | KD-311 | P1 | Ready | Separate poor localization from unfamiliar aircraft | Evaluate unknown types with complete boxes. Count confidently wrong releases and lost known-aircraft labels separately. |
-| KD-312 | P0 | Ready | Quantify hidden-age ambiguity | Measure how a wider permissible age range changes false alerts and detection of 10–60 m shifts. Use exploratory timing blocks only. |
+| KD-312 | P0 | Active | Quantify hidden-age ambiguity | [Age allowance sweep](COHERENCE.md#hidden-age-sensitivity). Measure false controls and detection of 10–60 m shifts on exploratory timing blocks only. |
 
 ## How to use this board
 
