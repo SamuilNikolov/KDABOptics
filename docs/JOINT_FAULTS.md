@@ -1,5 +1,7 @@
 # When a displacement and a timing error coexist
 
+See the [age allowance comparison](STATE_SCREEN.md) for the tradeoff between false responses and missed shifts.
+
 A 25 m shift produced a response in **494 of 800** trials when the hidden time change reinforced it and **54 of 800** when the same time change opposed it. In both cases the displacement and age changes happened together. Only **38 and 34** trials respectively achieved the stricter signed 5 m target with a quiet paired control. A strong response can be a poor distance measurement.
 
 [Timing and displacement table](metrics/pulse/joint.csv) · [Direction and timing breakdown](metrics/pulse/alignment.csv) · [Earlier single-cause test](AGE_REPLICATION.md)
