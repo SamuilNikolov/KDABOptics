@@ -15,7 +15,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-309 | P1 | Done | Preserve small targets during a pan | [Pan compensation](FOOTAGE.md#pan-compensation-for-small-targets). Matched 5/11 Levec views, down to 28 pixels wide. No primary matches on two new C182 taxi clips. |
 | KD-310 | P0 | Active | Check whether camera evidence improves screening | [Paired camera audit](COHERENCE.md#supplemental-paired-camera-comparison). Compare fusion against the report score, counting abstentions, uncertainty by timing block and cases with little transverse motion. |
 | KD-311 | P1 | Done | Separate poor localization from unfamiliar aircraft | [Classifier with known boxes](FOOTAGE.md#classifier-with-known-boxes). Strict threshold rejected all 56 samples, including every correct prediction. |
-| KD-312 | P0 | Active | Quantify hidden-age ambiguity | [Age allowance sweep](COHERENCE.md#hidden-age-sensitivity). Measure false controls and detection of 10–60 m shifts on exploratory timing blocks only. |
+| KD-312 | P0 | Done | Quantify hidden-age ambiguity | [Age allowance sweep](COHERENCE_EXPLORE.md#age-sensitivity). Verified 1,792 exploratory comparisons. A large allowance sharply reduces sensitivity even under ordinary API latency. |
 | KD-313 | P1 | Done | Check crop aliasing and scale | [Sampling comparison](FOOTAGE.md#crop-filtering-and-the-motion-channel). Zeroing motion gained seven correct labels but introduced 27 errors on unsupported aircraft for the bundled model. |
 | KD-314 | P0 | Done | Separate geometry from speed | [Controlled viewing experiment](GEOMETRY_CONTROL.md). All 720 matched cases had identical evidence for 30 m backward shifts and 0.5 s of extra age. |
 | KD-315 | P0 | Done | Check sensitivity outside the training angles | [Feature removal and fallback](GEOMETRY_CONTROL.md#follow-up-after-seeing-the-failure). The switch reduced broadside shared-delay false responses from 84 to 4 but lost 107 backward successes under API delay. |
@@ -30,6 +30,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-324 | P0 | Done | Measure the cost of waiting for the second clock | [Bounded waiting](CLOCK_WAIT.md). Linear interpolation gained 70/360 successes for early age changes under shared delay. Later age changes pushed median successful delays over six seconds. |
 | KD-325 | P0 | Ready | Estimate alert yield at a common latency budget | Count correctly signed paired responses by 3, 5 and 8 s, with false controls, for immediate and delayed correction on new timing draws. |
 | KD-326 | P1 | Ready | Test the support rule on another recording | Use a new licensed recording with independent manual primary-aircraft annotations, compare original and filtered localization, keep the underlying video private. |
+| KD-327 | P0 | Done | Verify the full exploratory aggregates before confirmation | [50 timing blocks](COHERENCE_EXPLORE.md). Counts agree across both tables, all size and angle strata and the corresponding physical allowance rules. |
+| KD-328 | P0 | Ready | Separate first-candidate failures from screening losses | Diagnose absence and abstention by direction, displacement and geometry on exploration data, with no threshold selection or access to confirmation rows. |
 
 ## How to use this board
 
