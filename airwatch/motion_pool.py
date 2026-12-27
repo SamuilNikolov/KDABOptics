@@ -80,6 +80,10 @@ def collect(scene,name,seed,size,record,reference):
             m = row['change']
             result[arm,j] = (gate,1,pulse[t,arrival]<onset,verified,now-onset,
                              m['speed_mps'],m['estimate_m'],m['sigma_m'],abs(m['z']))
+        if case=='severe_clear' and reference is None:
+            # This extra stress profile has no original reference in the
+            # frozen study. Its paired severe-onset replay is checked separately.
+            continue
         original = result[arm,result[arm,:,0]==0,1:]
         actual = original[0] if len(original) else np.zeros(len(FIELDS))
         if not np.array_equal(actual,reference[arm,0,[run.FIELDS.index(k) for k in FIELDS]]):

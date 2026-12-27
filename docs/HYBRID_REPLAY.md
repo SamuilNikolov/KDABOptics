@@ -42,3 +42,17 @@ $until = [DateTimeOffset]::UtcNow.AddMinutes(45).ToString('o')
 python -B -m airwatch.coco_replay "$d" "$d/cpu88.onnx" "$d/hybrid2844.csv" --until $until
 python -B -m unittest airwatch.test_coco_replay
 ```
+
+## Deferred motion check
+
+A [separate replay](../airwatch/coco_lazy.py) kept the previous three decoded samples. When the detector abstained, it calculated the current proposal and, only if needed, the prior one from the buffered frames. This needs no future frames. It compared each used fallback with the stored reference after processing. The per-clip direct counts, total proposals and sparse scores agreed with the full version.
+
+[Deferred results](metrics/pulse/lazy2844.csv). Motion proposal calls fell from 2,844 to 1,558. Total processing time in this separate run was 161.0 s versus 230.4 s before. **Queueing got worse.** The number of samples with simulated lag above 250 ms increased from 52 to 604. The Accra clip alone had 368, with p95 lag around 9.0 s. The runs had different concurrent CPU loads. The measured difference cannot be attributed entirely to scheduling. Repeatedly rebuilding motion context and occasional stalls can overwhelm a consumer even when overall throughput improves.
+
+This test leaves both strategies experimental. Use a maximum queue age with explicit dropped-frame accounting before considering field use. A throughput mean is insufficient evidence of a latency bound.
+
+```powershell
+$until = [DateTimeOffset]::UtcNow.AddMinutes(45).ToString('o')
+python -B -m airwatch.coco_lazy Results/footage Results/footage/cpu88.onnx Results/lazy2844.csv --until $until
+python -B -m unittest airwatch.test_coco_lazy
+```

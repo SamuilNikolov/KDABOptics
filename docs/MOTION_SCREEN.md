@@ -1,5 +1,7 @@
 # Can an earlier motion check recover missed shifts?
 
+[Follow-up calibration against severe age onset and recovery](MOTION_STRESS.md)
+
 **Relaxing the motion threshold alone produced more candidates but no more correct detections under shared delay.** With the original first-response policy, lowering the standardized threshold from 4.4 to 2.8 increased shifted candidates from 1,140 to 1,252. The same 659 paired successes survived the calibrated screen. Changing the contrast check and allowing repeated decisions increased that count to 724, mostly for backward shifts. Severe hidden age still defeated the timing test.
 
 [Gate diagnosis](COHERENCE_LOSSES.md) · [Candidate replay](../airwatch/motion_pool.py) · [Comparison](../airwatch/motion_screen.py) · [Aggregate CSV](metrics/pulse/motion_screen.csv)
