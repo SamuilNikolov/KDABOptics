@@ -1,5 +1,7 @@
 # Camera timing replication at 1 Hz
 
+The [mixed error study](JOINT_FAULTS.md) asks what happens when a real displacement accompanies the timing change.
+
 **The recovery result repeated.** On 179 eligible clean recovery pairs, the changing-acceleration fit with dense bearings reached 74.86% balanced accuracy versus 65.64% for constant acceleration fitted to velocities. The paired gain was 9.22 percentage points (SE 2.30). The [original comparison](AGE_TRANSFER.md) gained 11.21 points. These tests use fresh timing draws on the same synthetic camera clips.
 
 The useful result for a live testbed is that **one linked bearing per accepted report was enough to recover a similar result**. In the flexible fit, sparse bearings reached 76.54%. Dense minus sparse was −1.68 points (SE 1.30). This does not establish equivalence. It does show why frame count alone is a weak explanation for the earlier gain.
