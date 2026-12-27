@@ -1,5 +1,7 @@
 # KDAB Optics
 
+[Research tickets](docs/TICKETS.md) · [Real video checks](docs/FOOTAGE.md) · [1 Hz timing study](docs/COHERENCE.md)
+
 A real-time, visual simulation of Daytona Beach International Airport from the MicaPlex research park. Watch a departure through a fixed runway lens, switch to six independent rooftop views, or drive aircraft and cameras from a local application.
 
 ![Simulated departure from MicaPlex with the runway in view](docs/Rooftop.png)
