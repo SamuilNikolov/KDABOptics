@@ -6,6 +6,8 @@ The follow-up to the [all-release interval test](BLIND_BAND.md) asks a narrower 
 
 [Interval results](metrics/pulse/blind_first.csv) · [Calibration coefficients](metrics/pulse/blind_first.json) · [Directional checks and false alarms](BLIND_DIRECTION.md)
 
+[Follow-up training on first triggers and smaller shifts](FIRST_CALIBRATION.md)
+
 ## Try a local replay
 
 Run in the [Airwatch environment](RECOGNITION.md). The examples use synthetic camera bearings and 1 Hz positions. A hidden increase in age precedes the requested spatial change by one second.
