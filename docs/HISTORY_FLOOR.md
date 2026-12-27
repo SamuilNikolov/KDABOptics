@@ -1,5 +1,7 @@
 # Does a reported jump still describe the current position?
 
+The [latest-ray comparison](ANCHOR.md) adds a direct check of the current payload to the history model.
+
 **A displacement measured across a change can outlive the error itself.** If a +40 m error disappears, a motion detector can see a −40 m jump when the current error is zero. If +40 m becomes −40 m, it can see −80 m. The earlier experiments mainly held the spatial error constant after onset. We now check every accepted prefix against the **latest released payload**, including after recovery and reversal.
 
 [Aggregate counts, thresholds and paired uncertainty](metrics/pulse/history.csv) · [Calibration and quantile models](metrics/pulse/history_floor.json) · [Earlier two-horizon test](DIRECTION_FLOOR.md)
