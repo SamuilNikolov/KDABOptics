@@ -1,5 +1,7 @@
 # Which measurement helps at 1 Hz?
 
+**Persistence matters.** The [clearance and reversal test](AID_CYCLE.md) found that the same step detector often continued reporting a shift after it disappeared.
+
 **An independent position timestamp made the largest difference.** With hidden latency and a moving optical reference, the primary camera check supported 241 of 2,400 shifted histories. A simulated 50 ms position clock raised that to 885. Combining it with surveyed camera bearings raised the count to 1,108 (46.17%). The paired gain was 36.13 percentage points over the original inputs (SE 1.33) and 9.29 points over the extra clock alone (SE 0.95).
 
 **Timing accuracy remains an assumption.** The 50 ms clock here measures when the position was sampled. No such clock is established for a live feed. A 300 ms clock change produced 61 false flags in 1,200 controls, even with the surveyed camera. The experiment uses synthetic persistent shifts and tests the current payload at every release. It cannot identify the source of the discrepancy.
