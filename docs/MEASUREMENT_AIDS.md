@@ -1,5 +1,7 @@
 # Which measurement helps at 1 Hz?
 
+The [distance comparison](AID_DISTANCE.md) keeps the decisions fixed and tests four ways to estimate displacement at the first qualifying report.
+
 **Persistence matters.** The [clearance and reversal test](AID_CYCLE.md) found that the same step detector often continued reporting a shift after it disappeared.
 
 **An independent position timestamp made the largest difference.** With hidden latency and a moving optical reference, the primary camera check supported 241 of 2,400 shifted histories. A simulated 50 ms position clock raised that to 885. Combining it with surveyed camera bearings raised the count to 1,108 (46.17%). The paired gain was 36.13 percentage points over the original inputs (SE 1.33) and 9.29 points over the extra clock alone (SE 0.95).
