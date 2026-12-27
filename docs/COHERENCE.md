@@ -1,5 +1,7 @@
 # KD-301 and KD-302 · first-response screen
 
+[Held-out confirmation on 123 paired timing blocks](COHERENCE_FINAL.md)
+
 [Full exploratory comparison](COHERENCE_EXPLORE.md) · [First 180 exploratory timing draws](COHERENCE_PILOT.md) · [Controlled viewing geometry](GEOMETRY_CONTROL.md) · [Research tickets](TICKETS.md)
 
 ## Evaluation plan
