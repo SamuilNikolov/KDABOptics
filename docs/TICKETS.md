@@ -26,8 +26,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-320 | P1 | Done | Compare pan and static detection in a single pass | [One primary subject](FOOTAGE.md#one-primary-subject-per-frame). Located 16/61, missed 45, produced 21 unmatched boxes and three on 12 negatives. Measured 17.7 samples/s. |
 | KD-321 | P0 | Done | Test timing correction with asynchronous changes | [Onset and gap study](CLOCK_OFFSETS.md). A three-second witness outage reduced early correction from 173 to 25 successes in 360 broadside shifts when the age change came first. |
 | KD-322 | P0 | Done | Avoid interpreting a missing timestamp as zero age | [Gap policies](CLOCK_GAPS.md). Holding the last age estimate helped under shared delay until the actual age changed. Dropping unstamped reports recovered only 11/2,880 shifted histories. |
-| KD-323 | P1 | Active | Distinguish motion from image clutter | Measure a temporal support rule for the one-subject proposals on all six clips. Include losses of genuine small targets and false proposals on the negative frames. |
-| KD-324 | P0 | Ready | Measure the cost of waiting for the second clock | Evaluate bounded delayed correction against immediate decisions. Respect delivery order and the 16 s cutoff, report additional misses, time to decision and displacement error. |
+| KD-323 | P1 | Done | Distinguish motion from image clutter | [Temporal support](FOOTAGE.md#support-from-earlier-frames). Removed 15 unmatched boxes, lost a small C172 and an A330. Verified 2,455 replayed samples. |
+| KD-324 | P0 | Active | Measure the cost of waiting for the second clock | Evaluate bounded delayed correction against immediate decisions. Respect delivery order and the 16 s cutoff, report additional misses, time to decision and displacement error. |
 
 ## How to use this board
 

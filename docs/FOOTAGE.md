@@ -192,3 +192,26 @@ foreach ($clip in 'levec','pdx','delta','cve','eko','accra') {
 python -B -m airwatch.primary_score "$d"
 python -B -m unittest airwatch.test_primary_proposal airwatch.test_footage airwatch.test_pan_motion
 ```
+
+## Support from earlier frames
+
+A second pass tested whether a candidate resembled a box in the previous one or two samples. The [filter](../airwatch/primary_support.py) accepts only earlier samples within 350 ms. It checks width and height ratios and center displacement with a time-dependent tolerance. It stores every raw candidate including blanks. A suppressed box can support a later one. Nothing is carried forward through a missing current detection. The comparison cannot establish identity.
+
+| Required support | Located / 61 | Unmatched on target frames | Negative frames with boxes / 12 | All proposals over 2,455 samples |
+|---|---:|---:|---:|---:|
+| None | 16 | 21 | 3 | 1,320 |
+| Previous sample | 14 | 6 | 0 | 674 |
+| Either of last two | 14 | 8 | 0 | 736 |
+| Both of last two | 12 | 5 | 0 | 557 |
+
+Requiring the previous sample removed 15 unmatched proposals at the cost of one small C172 and one A330 match. It preserved all seven detected A320neo targets. The C182 taxi clips still had no matches. Zero proposals on the 12 negative anchors is a limited result. The Accra clip still had two proposals elsewhere, and the remaining frames have no independent labels.
+
+The optional `--model supported` uses the previous sample. A fresh decode of all six videos matched the offline filter on every one of 2,455 samples, including empty frames and presentation times. It took 141.7 s of processing, or 17.3 samples/s. This is a development check on reused material. It cannot demonstrate a field false-alarm rate or real-time type recognition.
+
+[Per-clip comparison](metrics/pulse/primary_support.csv). After the earlier Primary replays, run the following from the configured project root.
+
+```powershell
+python -B -m airwatch.primary_support Results/footage
+python -B -m airwatch.footage Results/footage/levec.webm Results/footage/levec-supported.jsonl --model supported
+python -B -m unittest airwatch.test_primary_support airwatch.test_primary_proposal airwatch.test_footage
+```

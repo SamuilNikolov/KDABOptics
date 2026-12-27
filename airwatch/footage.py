@@ -15,6 +15,7 @@ from .tower import Recognition
 from .sky_proposal import Sky
 from .pan_motion import PanMotion
 from .primary_proposal import Primary
+from .primary_support import Support
 
 
 def timestamps(video):
@@ -55,8 +56,9 @@ def replay(video,output,profile='auto',stride=3,fov=12.,factory=Recognition):
         for chunk in iter(lambda:src.read(1024**2),b''):
             digest.update(chunk)
     pts = timestamps(video)
-    uncalibrated = profile in ('sky','clear','treeline','pan','primary')
-    if profile=='primary':
+    uncalibrated = profile in ('sky','clear','treeline','pan','primary','supported')
+    support = Support('previous') if profile=='supported' else None
+    if profile in ('primary','supported'):
         reader = Primary()
     elif profile=='pan':
         reader = PanMotion()
@@ -85,6 +87,8 @@ def replay(video,output,profile='auto',stride=3,fov=12.,factory=Recognition):
                 meta = (dict(time_s=float(stamp-pts[0])) if uncalibrated
                         else sensor(w,h,fov,stamp-pts[0]))
                 rows = [observation(row) for row in reader.step(meta,image)]
+                if support and not support.accept(float(stamp),rows[0]['box'] if rows else None):
+                    rows = []
                 counts.update(row['model'] or 'unresolved' for row in rows)
                 sampled += 1
                 seen += bool(rows)
@@ -96,7 +100,8 @@ def replay(video,output,profile='auto',stride=3,fov=12.,factory=Recognition):
     finally:
         capture.release()
     elapsed = time.perf_counter()-start
-    return dict(sha256=digest.hexdigest(),profile=reader.name,frames=len(pts),
+    name = reader.name+' with prior frame support' if support else reader.name
+    return dict(sha256=digest.hexdigest(),profile=name,frames=len(pts),
                 first_pts_s=float(pts[0]),last_pts_s=float(pts[-1]),dimensions=dimensions,
                 stride=stride,nominal_fov=None if uncalibrated else fov,sampled=sampled,epochs=reader.epochs,
                 frames_with_rows=seen,rows=dict(counts),elapsed_s=elapsed,
@@ -107,7 +112,8 @@ if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('video',type=Path)
     p.add_argument('output',type=Path)
-    p.add_argument('--model',choices=['auto','bundled','guarded','sky','clear','treeline','pan','primary'],default='auto')
+    p.add_argument('--model',choices=['auto','bundled','guarded','sky','clear','treeline','pan',
+                                      'primary','supported'],default='auto')
     p.add_argument('--stride',type=int,default=3)
     p.add_argument('--fov',type=float,default=12.)
     a = p.parse_args()
