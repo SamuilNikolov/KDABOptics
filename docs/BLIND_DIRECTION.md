@@ -1,5 +1,7 @@
 # Testing a direction under hidden latency
 
+The [first-report replay](BLIND_FIRST.md) tests how accurate a signed distance estimate is when a candidate first appears.
+
 **The original two-fix detector flagged 289 of 10,800 controls when delays extended beyond its calibration range.** Of those, 284 came from the 3,600 controls with 1.2–1.8 s extra age. Requiring the neural estimate and the current optical ray to agree reduced those long-delay flags to 33 at the original calibration and two after including the broader ages in calibration.
 
 This is a 1 Hz simulation with no position sample clock. The controls have realistic timing errors within the specified simulation model and no imposed spatial displacement. A discrepancy cannot identify a particular cause.
