@@ -13,24 +13,15 @@ from . import image_quality as model
 from . import image_weight_stream as base
 
 
-class Reader(base.Reader):
-    """Calibrated for a stated quality level. A missing source defaults to unknown."""
-    def __init__(self,models,spec,level='s99',method='quality',*,blind=False):
-        if level not in model.SENSITIVITY or method not in model.METHODS:
-            raise ValueError('unknown calibration')
+class SourceReader(base.Reader):
+    """Read only timestamps explicitly identified as position measurement times."""
+    def __init__(self,models,level,method,cut,*,blind=False):
         self.models = models
-        self.quality = spec['weights']
         self.screen = method
         self.blind = blind
         self.level = level
         super().__init__(models[1],models[0])
-        self.cut = spec['cuts'][level][method]['cut']
-
-    def score(self,arrays):
-        a,b = model.sparse.epoch.compare(*arrays,np.zeros(len(arrays[0]),int),
-                                         model.geometry.SIGMA,floor=model.geometry.FLOOR)
-        x = model.features(a,b,arrays[0][:,:2],arrays[1])
-        return a,model.screens(a,b,x,self.models,self.quality)[self.screen]
+        self.cut = cut
 
     def report(self,release,api,sample,point,velocity,time_source='unknown'):
         if time_source not in proxy.SOURCES:
@@ -40,6 +31,21 @@ class Reader(base.Reader):
         if value is not None:
             value.update(status='candidate',calibration=self.level,method=self.screen)
         return value
+
+
+class Reader(SourceReader):
+    """Calibrated for a stated quality level. A missing source defaults to unknown."""
+    def __init__(self,models,spec,level='s99',method='quality',*,blind=False):
+        if level not in model.SENSITIVITY or method not in model.METHODS:
+            raise ValueError('unknown calibration')
+        self.quality = spec['weights']
+        super().__init__(models,level,method,spec['cuts'][level][method]['cut'],blind=blind)
+
+    def score(self,arrays):
+        a,b = model.sparse.epoch.compare(*arrays,np.zeros(len(arrays[0]),int),
+                                         model.geometry.SIGMA,floor=model.geometry.FLOOR)
+        x = model.features(a,b,arrays[0][:,:2],arrays[1])
+        return a,model.screens(a,b,x,self.models,self.quality)[self.screen]
 
 
 def demo(amount,source,view):

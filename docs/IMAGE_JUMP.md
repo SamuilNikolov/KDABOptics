@@ -1,5 +1,7 @@
 # Can the camera distinguish displacement from an independent clock jump?
 
+Follow-up · [Recalibration versus retraining for larger clock errors](IMAGE_BROAD.md)
+
 **A new network recovered 828 backward shifts within 5 m, compared with 61 for the recalibrated logistic model, out of 10,800 trials.** The network also increased false calls from two to 16 in that scenario. Beyond the trained range, it flagged **1,119 of 10,800 unshifted histories**. This is a failure under larger timing errors. The model remains experimental.
 
 [Plan recorded before evaluation](IMAGE_JUMP_PLAN.md) · [All counts](metrics/pulse/image_jump.csv) · [Paired changes](metrics/pulse/image_jump_pairs.csv) · [Control unions](metrics/pulse/image_jump_controls.csv) · [Frozen network](metrics/pulse/image_jump.json)

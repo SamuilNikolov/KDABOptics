@@ -68,9 +68,9 @@ def design(a,b,inputs):
     return use,d,features,np.maximum(0.,np.minimum(z1,z2))
 
 
-def fit(ds,models):
+def fit(ds,models,channels=PROTECT):
     rows = []
-    for channel in PROTECT:
+    for channel in channels:
         tags = fixture(ds,channel,880000)[0]
         for _,_,a,b,inputs,labels,y in base.batches(ds,tags):
             use,d,x,_ = design(a,b,inputs)
@@ -88,15 +88,21 @@ def fit(ds,models):
 def screens(a,b,inputs,models,old,w):
     use,d,x,margin = design(a,b,inputs)
     _,original,point = base.screens(a,b,inputs,models,old['weights'])['quality']
+    scores = dict(source=original,recalibrated=original,margin=d*margin)
+    scores.update(network_scores(use,d,x,w))
+    return {k:(use,v,point) for k,v in scores.items()}
+
+
+def network_scores(use,d,x,w):
     z = base.band.weight.normalized(x[use],w['linear'])
     m,t,n,u = (np.asarray(p) for p in w['net'])
     logits = (np.tanh(z[:,1:]@m+t)@n+u)
     values = dict(logistic=z@w['linear']['beta'],direction=logits[:,0],distance=logits[:,1])
-    scores = dict(source=original,recalibrated=original,margin=d*margin)
+    scores = {}
     for key,v in values.items():
         scores[key] = np.zeros(len(x))
         scores[key][use] = d[use]*np.logaddexp(0.,v)
-    return {k:(use,v,point) for k,v in scores.items()}
+    return scores
 
 
 def calibrate(ds,models,old,w):
@@ -129,14 +135,7 @@ def validate(spec):
     if (spec['version']!=1 or spec['source']!=signature() or tuple(spec['features'])!=FEATURES
             or tuple(spec['conditions'])!=PROTECT or spec['n']!=8064):
         raise ValueError('incompatible clock model')
-    for key in ('beta','sd','mean'):
-        v = np.asarray(spec['weights']['linear'][key])
-        if v.shape!=(len(FEATURES)+int(key=='beta'),) or not np.isfinite(v).all() or (key=='sd' and (v<=0.).any()):
-            raise ValueError('bad linear coefficients')
-    shapes = [(len(FEATURES),timing.WIDTH),(timing.WIDTH,),(timing.WIDTH,2),(2,)]
-    for v,shape in zip(spec['weights']['net'],shapes,strict=True):
-        if np.shape(v)!=shape or not np.isfinite(v).all():
-            raise ValueError('invalid network')
+    validate_weights(spec['weights'])
     for key in METHODS:
         v = spec['cuts'][key]
         limit = spec['n'] if key=='source' else 8
@@ -148,10 +147,21 @@ def validate(spec):
     return spec
 
 
-def decisions(ds,tags,spec,models,old):
-    arms = {m:[] for m in METHODS}
+def validate_weights(w):
+    for key in ('beta','sd','mean'):
+        v = np.asarray(w['linear'][key])
+        if v.shape!=(len(FEATURES)+int(key=='beta'),) or not np.isfinite(v).all() or (key=='sd' and (v<=0.).any()):
+            raise ValueError('bad linear coefficients')
+    shapes = [(len(FEATURES),timing.WIDTH),(timing.WIDTH,),(timing.WIDTH,2),(2,)]
+    for v,shape in zip(w['net'],shapes,strict=True):
+        if np.shape(v)!=shape or not np.isfinite(v).all():
+            raise ValueError('invalid network')
+
+
+def decisions(ds,tags,spec,models,old,*,methods=METHODS,score=screens):
+    arms = {m:[] for m in methods}
     for idx,t,a,b,x,labels,y in base.batches(ds,tags):
-        for key,choice in screens(a,b,x,models,old,spec['weights']).items():
+        for key,choice in score(a,b,x,models,old,spec['weights']).items():
             cut = spec['cuts'][key]['cut']
             arms[key].append(base.sparse.report.first(len(ds[1]),idx,choice,labels,y,key,cut,t))
     return arms

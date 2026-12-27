@@ -25,13 +25,14 @@ CONFIRM = 'confirm894000x80'
 JOINT = 'joint895000x120'
 QUALITY = 'quality896000x120'
 JUMP = 'jump897000x120'
+BROAD = 'broad898000x120'
 SPLITS = {REPEAT:DESIGN,CACHE:('test',884000,200),CONTEXT:('test',885000,120),
           LOCAL:('test',886000,160),SPARSE:('test',887000,160),
           WEIGHT:('test',888000,160),BAND:('test',889000,160),
           GUARD:('test',890000,160),DEFENSE:('test',891000,160),
           PROXY:('test',892000,160),TIMING:('test',893000,160),
           CONFIRM:('test',894000,80),JOINT:('test',895000,120),
-          QUALITY:('test',896000,120),JUMP:('test',897000,120)}
+          QUALITY:('test',896000,120),JUMP:('test',897000,120),BROAD:('test',898000,120)}
 
 
 @contextmanager
