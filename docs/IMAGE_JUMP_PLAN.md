@@ -1,5 +1,7 @@
 # Independent clock faults and source mistakes
 
+[Evaluation results](IMAGE_JUMP.md) · Original plan recorded in commit `92c4870`.
+
 Record this plan before producing the 897000–897119 evaluation panel. Use a frozen 99% source sensitivity assumption with a 1% rejection rate for good timestamps. The reader never sees a clock fault flag, simulated age or injected displacement. Hold camera links and the existing two-report distance estimate fixed as functions of delivered data.
 
 ## Primary comparison

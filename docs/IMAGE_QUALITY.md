@@ -1,5 +1,7 @@
 # How much can a timestamp source flag help?
 
+Next study · [Independent clock jumps combined with source errors](IMAGE_JUMP.md)
+
 **Filtering and recalibration together improved backward estimates within 5 m from 286 to 401 in 10,800 histories.** Most of the gain came from moving the threshold. Applying that same threshold without the flag already gave 390. A second problem remains. A 600 ms clock jump triggered 172 false calls in 10,800 controls even with a good source flag.
 
 [Plan fixed before testing](IMAGE_QUALITY_PLAN.md) · [Counts](metrics/pulse/image_quality.csv) · [Changes against blind calibration](metrics/pulse/image_quality_pairs.csv) · [Control unions](metrics/pulse/image_quality_controls.csv) · [Model](metrics/pulse/image_quality.json)

@@ -1,0 +1,13 @@
+method,suite,calibration,n,false,added,lost,pp,se
+source,trained,330,10800,292,289,0,2.67593,0.17154
+source,all,330,10800,550,543,0,5.02778,0.21563
+recalibrated,trained,8,10800,3,0,0,0.0,0.0
+recalibrated,all,8,10800,7,0,0,0.0,0.0
+margin,trained,8,10800,35,35,3,0.2963,0.07146
+margin,all,8,10800,456,456,7,4.15741,0.15149
+logistic,trained,8,10800,12,12,3,0.08333,0.04243
+logistic,all,8,10800,40,40,7,0.30556,0.04376
+direction,trained,8,10800,25,25,3,0.2037,0.0531
+direction,all,8,10800,1154,1151,4,10.62037,0.29734
+distance,trained,7,10800,11,11,3,0.07407,0.03024
+distance,all,7,10800,129,129,7,1.12963,0.08025
