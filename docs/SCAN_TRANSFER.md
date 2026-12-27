@@ -1,5 +1,7 @@
 # Can one detector handle both ordinary timing and a shared queue?
 
+The [timing-based switching study](RECEIPT_SWITCH.md) tests a way to choose between the two at each possible camera response.
+
 **No single screen won both comparisons.** On ordinary synthetic 1 Hz data the existing camera check produced 957 strict hits against the learned blend's 511. With a shared delay the counts reversed to 255 versus 397. The blend also reduced unshifted responses in the shared delay case from 326 to 22.
 
 We froze the thresholds and coefficients from the [first scan study](SPLIT_SCAN.md) before generating these timing draws. The [transfer evaluation](../airwatch/scan_transfer_results.py) checks the model hash. This tests a change in the timing distribution on the same ten synthetic aircraft clips. It is not a real-world validation.
