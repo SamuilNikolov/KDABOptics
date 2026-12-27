@@ -1,5 +1,7 @@
 # Can a short delay help when the timestamp is missing?
 
+[Follow-up on 360 fresh draws with common decision deadlines](CLOCK_YIELD.md)
+
 **Yes, in these synthetic outage tests, with an important cost in decision time.** In a broadside view with both ordinary timing paths delayed and extra state age beginning three seconds before displacement, waiting up to 3.5 s for another timestamp and interpolating increased paired successes from 19 to 89 out of 360. Only 42 estimates were within 5 m. This still missed most displacements.
 
 [Timing and error table](metrics/pulse/clock_wait.csv) · [Replay](../airwatch/clock_wait.py) · [Immediate baseline](CLOCK_GAPS.md)
