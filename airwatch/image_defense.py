@@ -48,15 +48,15 @@ def examples(ds,models):
     return data[:,:-1],data[:,-1]
 
 
-def fit(x,y):
-    if (x.shape!=(len(y),len(FEATURES)) or not np.isfinite(x).all()
+def fit(x,y,*,width=len(FEATURES)):
+    if (x.shape!=(len(y),width) or width<=0 or not np.isfinite(x).all()
             or not np.array_equal(np.unique(y),[0.,1.])):
         raise ValueError('bad direction training data')
     w = dict(mean=x.mean(0).tolist(),sd=np.maximum(x.std(0),.05).tolist(),
              count=len(y),negative=int((y==0.).sum()))
     z = band.weight.normalized(x,w)
     beta = np.zeros(z.shape[1])
-    ridge = np.diag([1.e-6]+[24.]*len(FEATURES))
+    ridge = np.diag([1.e-6]+[24.]*width)
     for _ in range(30):
         p = band.weight.sigmoid(z@beta)
         h = z.T@(z*(p*(1.-p))[:,None])+ridge

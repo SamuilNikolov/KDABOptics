@@ -15,14 +15,14 @@ SCREENS = {'original':('fixed','original','default'),
            'wide':('external','learned','wide')}
 
 
-def simulate(ds,name):
+def simulate(ds,name,*,salt=SALT):
     """Create the fixture. The estimator only sees delivered tags and an optional quality flag."""
     if name not in CHANNELS:
         raise ValueError('unknown timestamp substitution')
     _,counts,_,r = ds
-    tags = defense.band.sparse.channel(ds,'half',salt=SALT)
+    tags = defense.band.sparse.channel(ds,'half',salt=salt)
     idx = np.repeat(np.arange(len(counts)),counts)
-    rng = np.random.default_rng(SALT+1)
+    rng = np.random.default_rng(salt+1)
     u = rng.random(len(r))
     begin = rng.uniform(2.,10.,len(counts))[idx]
     if name=='clean':
@@ -37,7 +37,7 @@ def simulate(ds,name):
     endpoint = r[:,1] if name=='api05' else r[:,8]
     altered = r.copy()
     altered[:,9] += factor*(endpoint-r[:,9])
-    noisy = defense.band.sparse.channel((ds[0],counts,ds[2],altered),'half',salt=SALT)
+    noisy = defense.band.sparse.channel((ds[0],counts,ds[2],altered),'half',salt=salt)
     if not np.array_equal(np.isfinite(noisy),np.isfinite(tags)):
         raise ValueError('tag mask changed')
     flag = factor>0.

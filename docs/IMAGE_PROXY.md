@@ -4,6 +4,8 @@
 
 [Results](metrics/pulse/image_proxy.csv) · [Paired changes](metrics/pulse/image_proxy_pairs.csv) · [Frozen detector](IMAGE_DEFENSE.md)
 
+When no source flag is available, the [mixed timing study](IMAGE_TIMING.md) tests whether the report history can identify misleading timestamps.
+
 ## Try the source check
 
 ```powershell
