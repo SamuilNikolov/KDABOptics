@@ -34,9 +34,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-328 | P0 | Done | Separate first-candidate failures from screening losses | [Disjoint outcomes](COHERENCE_LOSSES.md). Under shared delay, 7,050 forward and 5,149 backward shifts out of 9,000 had no candidate. |
 | KD-329 | P0 | Done | Trace the first camera gate | [Instrumented subset](COHERENCE_LOSSES.md#which-check-failed-first). Verified 21,600 histories at both horizons. Shared forward shifts usually failed before the path check. |
 | KD-330 | P1 | Done | Compare a generic pretrained aircraft detector | [SSDLite experiment](COCO_AIR.md). Whole-frame RGB located 40/76 with four unmatched boxes and two on negative frames. A single CPU thread was too slow for 30 fps. |
-| KD-331 | P0 | Ready | Check earlier motion gates at comparable false-control rates | Freeze the original study. Separately replay weaker motion gates on unreserved timing draws, calibrate cutoffs on separate data and count gains and losses in both directions. |
-| KD-332 | P1 | Ready | Measure CPU acceleration of the generic model | Compare PyTorch to a locally exported inference backend on identical frames. Verify score and box agreement before claiming speed gains. |
-| KD-333 | P1 | Ready | Recover the small targets missed by the generic network | Compare a causal motion fallback against whole-frame localization across all clips, counting additional unmatched proposals and negatives. |
+| KD-331 | P0 | Active | Check earlier motion gates at comparable false-control rates | Freeze the original study. Separately replay weaker motion gates on unreserved timing draws, calibrate cutoffs on separate data and count gains and losses in both directions. |
+| KD-332 | P1 | Done | Measure CPU acceleration of the generic model | [CPU comparison](COCO_CPU.md). One-thread float RGB means fell from 162 to 52 ms. Two-thread packed RGB averaged 25.9 ms, p95 37.0 ms. |
+| KD-333 | P1 | Done | Recover the small targets missed by the generic network | [Motion fallback](COCO_CPU.md#small-aircraft-and-motion-fallback). Supported recovered four C172 anchors and introduced three more unmatched boxes. |
+| KD-334 | P1 | Active | Time the full hybrid pipeline | Process all seven videos at stride three with both branches live. Include decode time, queue delay estimates, anchor counts and verification of fallback consistency. |
 
 ## How to use this board
 

@@ -1,5 +1,7 @@
 # Generic airplane detector on real video
 
+[CPU acceleration and motion fallback results](COCO_CPU.md)
+
 A pretrained [TorchVision SSDLite320 MobileNetV3 Large](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.detection.ssdlite320_mobilenet_v3_large.html) localized **40 of 76** reviewed aircraft at a 0.50 score cutoff, including **15 of 24 taxiing C182s**. The earlier [supported motion and outline rule](FOOTAGE.md#support-from-earlier-frames) localized 14 of the same 76 targets and none of the taxi samples. The generic network also produced two proposals on 12 reviewed negative frames, where the supported rule produced none. It missed every small Levec target.
 
 This is a single-frame localization study on repeated views of six aircraft and a separate negative clip. No local training or aircraft subtype signal enters the detector. A hit means that a generic airplane box has IoU ≥0.50 with a manually estimated visible extent. It gives no subtype, calibrated distance or ADS-B verification. All seven clips are development material. Their source authors, licenses, hashes and sampling notes are in the [source ledger](FOOTAGE.md#media-and-attribution) and [Canberra entry](FOOTAGE.md#new-airport-check-at-canberra).
