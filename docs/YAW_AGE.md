@@ -1,5 +1,7 @@
 # What remains measurable when the camera and state clock both change?
 
+The [measurement comparison](MEASUREMENT_AIDS.md) isolates a hypothetical position timestamp and a separate set of static camera references.
+
 **Adding a directional allowance to the previous regression supported 255 of 21,600 shifted histories, up from 197 with recalibration alone.** That is a paired gain of 0.27 percentage points (SE 0.06). Neither flagged any of 10,800 unshifted controls above 10 m. Two shifted histories contained excessive claims with the combined allowance, compared with one after recalibration alone. The very low support rate matters more than the zero observed control count.
 
 An exploratory model trained on the largest errors within each group **after** subtracting a physical allowance supported 476 histories (2.20%). It improved on recalibration by 1.29 points (SE 0.20) but flagged two controls, both from the same underlying clip and timing draw. The largest false limit was 11.16 m. **None of the 6,048 shifts below 25 m qualified under that model.** This test gives no basis to rely on it for small shifts.
