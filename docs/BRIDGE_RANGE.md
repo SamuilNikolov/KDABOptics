@@ -1,5 +1,7 @@
 # When the aircraft is farther behind than the training examples
 
+The [follow-up delay study](BRIDGE_DELAY.md) measures how many false confirmations can be avoided when a report may be older than expected.
+
 **Pooling small and large shifts improved the displacement estimate, with a cost on small shifts.** On a new 10–210 m synthetic test, the error at 4,575 first backward candidates fell from 41.58 to 27.31 m. The number of supported backward estimates within 5 m rose from 370 to 621 across **10,800** backward histories. The same estimator produced only 13 such results among 2,700 shifts in the 10–60 m band.
 
 The [earlier study](BRIDGE_SIZE.md) found that learned estimates compressed large changes. This study keeps the same 1 Hz report processing, optical links, 2.8 s physical test and first candidate. It compares 25 amount estimators. No live alert or tower default changed. A mismatch cannot establish its cause.
