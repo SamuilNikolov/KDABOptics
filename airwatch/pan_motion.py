@@ -71,10 +71,12 @@ class PanMotion:
         self.last = None
 
     def step(self,meta,image):
+        return self.gray_step(meta,cv2.cvtColor(image,cv2.COLOR_BGR2GRAY))
+
+    def gray_step(self,meta,gray):
         t = meta['time_s']
         if not math.isfinite(t):
             raise ValueError('invalid presentation time')
-        gray = cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
         scale = min(1.,800/max(gray.shape))
         if scale<1:
             gray = cv2.resize(gray,None,fx=scale,fy=scale,interpolation=cv2.INTER_AREA)

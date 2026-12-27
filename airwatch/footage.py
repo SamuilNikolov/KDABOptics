@@ -14,6 +14,7 @@ from optics import axes
 from .tower import Recognition
 from .sky_proposal import Sky
 from .pan_motion import PanMotion
+from .primary_proposal import Primary
 
 
 def timestamps(video):
@@ -54,8 +55,10 @@ def replay(video,output,profile='auto',stride=3,fov=12.,factory=Recognition):
         for chunk in iter(lambda:src.read(1024**2),b''):
             digest.update(chunk)
     pts = timestamps(video)
-    uncalibrated = profile in ('sky','clear','treeline','pan')
-    if profile=='pan':
+    uncalibrated = profile in ('sky','clear','treeline','pan','primary')
+    if profile=='primary':
+        reader = Primary()
+    elif profile=='pan':
         reader = PanMotion()
     else:
         reader = Sky(profile) if uncalibrated else factory(profile)
@@ -104,7 +107,7 @@ if __name__=='__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('video',type=Path)
     p.add_argument('output',type=Path)
-    p.add_argument('--model',choices=['auto','bundled','guarded','sky','clear','treeline','pan'],default='auto')
+    p.add_argument('--model',choices=['auto','bundled','guarded','sky','clear','treeline','pan','primary'],default='auto')
     p.add_argument('--stride',type=int,default=3)
     p.add_argument('--fov',type=float,default=12.)
     a = p.parse_args()

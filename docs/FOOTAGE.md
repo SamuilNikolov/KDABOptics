@@ -158,3 +158,37 @@ These development results use the same 21 known and 35 unknown views. The table 
 | Robust811 | Area, no motion | 0 | 8 | 0 / 1 | 12 |
 
 The 10 bundled successes without motion were all from the same A320neo flight. All 11 known C172 frames remained unresolved. Every A330 sample and 16 of 24 C182 samples received an incorrect known label. Requiring a 0.90 class score left a single correct release and no incorrect ones for this variant. The three-width rule produced the same result. All other variants abstained on every sample under either strict rule. The original-input counts reproduced the earlier crop audit. Removing motion is unsafe as a blanket solution to a moving background, and the 10/10 result on one aircraft does not establish livery independence.
+
+## One primary subject per frame
+
+The [primary option](../airwatch/primary_proposal.py) uses one grayscale image and one common edge map for the two static rules. It chooses the largest qualifying outline by area from Clear (at least 4.5% of frame width) and Treeline (at least 12%). When neither qualifies, it takes the strongest pan-compensated motion proposal. It always advances the motion history, even when the static branch returns a box. There is no type, aircraft count, camera calibration or location input. This rule can return only one subject, so it is unsuitable for separating multiple aircraft.
+
+[Per-clip results](metrics/pulse/primary_footage.csv) for **61 target samples and 12 negative samples**. IoU ≥ 0.50. The one-box versions of earlier methods simply retain the first proposal of each stored replay to control for the new limit.
+
+| Rule | Located | Missed | Unmatched on target frames | Boxes on negatives | Negative frames with boxes | Processing seconds |
+|---|---:|---:|---:|---:|---:|---:|
+| Sky, up to three | 9 | 52 | 97 | 35 | 12 | 51.6 |
+| Sky, first | 9 | 52 | 38 | 12 | 12 | 51.6 |
+| Treeline, up to three | 11 | 50 | 8 | 5 | 4 | 54.8 |
+| Treeline, first | 11 | 50 | 7 | 4 | 4 | 54.8 |
+| Pan, up to three | 5 | 56 | 42 | 3 | 1 | 108.8 |
+| Pan, first | 5 | 56 | 21 | 1 | 1 | 108.8 |
+| Primary | 16 | 45 | 21 | 3 | 3 | 139.0 |
+
+The combined rule localized 5/11 Levec, 7/15 A320neo and 4/11 A330 frames. **Both C182 taxi clips still failed on all 24 targets.** Relative to Treeline with one box, gaining five matches cost 14 additional unmatched boxes. The same six clips informed this experiment. These results are exploratory and do not establish generalization, aircraft classification or the quality of an ADS-B comparison.
+
+The measured 2,455 sampled frames took 139 s combined, about 17.7 processed samples/s, with clip rates of 12.8–25.0. Prior rule timings are from the original runs. Limiting stored proposals does not reduce their recorded runtime. Concurrent load varied. This rate includes decoding skipped frames and writing rows and excludes timestamp extraction and hashing. It does not establish live 30 fps.
+
+To repeat, use the original files from the source ledger in a local directory under the six aliases, with fresh output names. The [scorer](../airwatch/primary_score.py) checks frame indices, digests across replays, sample count, proposal totals, dimensions and presentation times before comparing the anchors.
+
+```powershell
+$d = 'Results/footage'
+foreach ($clip in 'levec','pdx','delta','cve','eko','accra') {
+    foreach ($model in 'sky','treeline','pan','primary') {
+        python -B -m airwatch.footage "$d/$clip.webm" "$d/$clip-$model.jsonl" --model $model |
+            Set-Content -Encoding utf8 "$d/$clip-$model-stats.json"
+    }
+}
+python -B -m airwatch.primary_score "$d"
+python -B -m unittest airwatch.test_primary_proposal airwatch.test_footage airwatch.test_pan_motion
+```

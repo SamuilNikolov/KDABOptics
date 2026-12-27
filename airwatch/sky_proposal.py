@@ -4,17 +4,24 @@ import numpy as np
 
 
 def propose(image,strict=False,treeline=False):
-    h,w = image.shape[:2]
-    scale = min(1.,960/w)
     gray = cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
+    return from_edges(*components(gray),strict,treeline)
+
+
+def components(gray):
+    scale = min(1.,960/gray.shape[1])
     if scale<1:
         gray = cv2.resize(gray,None,fx=scale,fy=scale,interpolation=cv2.INTER_AREA)
     gray = cv2.GaussianBlur(gray,(3,3),.65)
     edges = cv2.Canny(gray,18,46,L2gradient=True)
-    H,W = gray.shape
     mask = cv2.dilate(edges,np.ones((5,9),np.uint8))
     _,_,stats,_ = cv2.connectedComponentsWithStats(mask,connectivity=8)
     sums = cv2.integral(edges)
+    return edges,stats,sums,scale
+
+
+def from_edges(edges,stats,sums,scale,strict=False,treeline=False):
+    H,W = edges.shape
     def total(x,y,r,b):
         return (int(sums[b,r])+int(sums[y,x])-int(sums[b,x])-int(sums[y,r]))/255
     boxes = []
