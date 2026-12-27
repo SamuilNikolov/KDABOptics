@@ -74,3 +74,35 @@ python -B -m airwatch.footage "$d/cbr.webm" "$d/cbr-auto.jsonl" --model auto |
 python -B -m airwatch.optical_demo "$d" "$d/cpu88.onnx"
 python -B -m unittest airwatch.test_optical_demo
 ```
+
+## Where real-video type labels disappear
+
+The [sparse transfer check](../airwatch/transfer_check.py) follows the same 76 positive checks before and after the type join. The [six recording totals](metrics/pulse/type_handoff.csv) exclude the portrait negative. A box must overlap the target at IoU 0.50 to count as located. A second, independent comparison requires a Guarded box overlapping the hybrid box at IoU 0.50. For this analysis, an empty type on a paired box counts as an abstention. The original demonstration never fed the generic detection directly to the silhouette classifier.
+
+| Outcome | Checks |
+|---|---:|
+| No qualifying hybrid localization | 32 |
+| Located, no matching Guarded box | 41 |
+| Located, paired but no type | 2 |
+| Located and type returned | 1 |
+
+The 44 hits comprise 40 generic and four motion boxes. Of those hits, 39 human reference boxes are wider than the largest native first-pass search scale of 324 pixels and four are narrower than the 60-pixel type gate. These are approximate reference widths. A search scale is not a hard maximum box width and width alone cannot explain failure. The existing tracker depends on temporal differences. Panning moves the background, and tracking shots can keep the aircraft nearly stationary. The simulated camera is fixed. The web test samples every third frame, unlike the 30 Hz [synthetic test](WEATHER_RESEARCH.md#sealed-weather-comparison).
+
+In the [reserved light-weather simulation](metrics/reserve_811/group.csv), Guarded returned the correct model on 5,213 of 5,383 primary exposures (96.8%) and 578 of 2,240 secondary exposures (25.8%). These are repeated views of familiar meshes and routes. The real clips have different subjects, selection, cadence and scoring. The C182 and A330 account for 24 of the 44 real hits and neither is a trained class. The Canberra reference identifies a 737 family aircraft without verifying the B739 variant. Levec supports C172 family only.
+
+### Direct crop diagnostic
+
+A separate diagnostic sends a crop directly to the same pair of silhouette networks. It samples the short-motion input at the existing stride. Where a silhouette survives it records the highest score without tracking, temporal voting, width checks, confidence requirements or release logic. Two arms use the current located proposal and the hand-marked reference. The latter is only for error analysis. The counts do not describe production predictions.
+
+- On the 15 Portland A320neo checks, direct proposals gave seven A320neo, four B739, two other types and two empty silhouettes. The manual crops gave six A320neo, eight other types and one empty silhouette. Better box placement alone cannot solve this case.
+- For the four located Levec checks, one direct crop gave the C172 family, one a Diamond and two no silhouette. With 11 manual crops, six yielded a C172-family score winner.
+- Of the 24 located A330 and C182 examples, 19 forced an in-vocabulary prediction and five had no usable silhouette. Allowing an unknown result remains essential.
+
+A single score winner from a small crop is a diagnostic, not an acceptable fallback label. Test a common tracked crop stream with explicit rejection and validate on separate aircraft and recordings before using type for report association.
+
+Run this after the supported and auto passes above. The six landscape recordings require the local Guarded weights. No manual coordinates enter the proposal path.
+
+```powershell
+python -B -m airwatch.transfer_check "$d" "$d/cpu88.onnx"
+python -B -m unittest airwatch.test_transfer_check airwatch.test_optical_demo
+```

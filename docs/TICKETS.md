@@ -43,6 +43,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-337 | P1 | Done | Defer expensive motion analysis | [Deferred replay](HYBRID_REPLAY.md#deferred-motion-check). Sparse results agreed, but 604 samples exceeded 250 ms simulated lag despite lower total processing time. |
 | KD-338 | P0 | Ready | Prepare a synchronized fixed-camera field check | Verify the camera center, lens model, orientation and frame times. Project archived positions onto calibrated images, compare angular offsets and mark ambiguous or missing timestamps. No live feed. |
 | KD-339 | P1 | Done | Show actual real-video classifications alongside source labels | [Optical replay](HYBRID_REPLAY.md#real-video-type-check). Joined 2,844 samples, including one labeled type match on 44 located checks and a visible type error outside the checks. Kept footage, overlays and per-frame outputs local. |
+| KD-340 | P0 | Done | Separate missing type matches from classification errors | [Handoff and crop study](HYBRID_REPLAY.md#where-real-video-type-labels-disappear). Only three of 44 located checks had a paired box. Direct crops returned A320neo on seven of 15 Portland checks, with six wrong guesses. |
+| KD-341 | P1 | Ready | Evaluate causal silhouette voting on the same boxes as the generic detector | Compare single images and track votes at matched checks, retaining empty masks, unknown types and false releases. Do not use type to resolve report identity. |
 
 ## How to use this board
 
