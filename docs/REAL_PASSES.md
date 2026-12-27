@@ -1,5 +1,7 @@
 # Four new real aircraft passes
 
+The [weather transfer follow-up](WEATHER_TRANSFER.md) compares a larger classifier, location-held-out training and silhouette agreement on this same footage, plus three poor-visibility photographs.
+
 We sampled 2,598 frames across four full recordings. On 55 manually marked frames the [unchanged hybrid](HYBRID_REPLAY.md) located 45 targets, 42 with the airplane detector and three with motion fallback. On 35 of those 45 frames the type tracker had no overlapping proposal. The original join returned no types on the 45 hits.
 
 | Input to the silhouette classifier | Agreement | Wrong family | Withheld | Typed on another box |
