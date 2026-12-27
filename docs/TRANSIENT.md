@@ -1,5 +1,7 @@
 # When clearing a delay looks like a forward jump
 
+The [next experiment](BACKWARD.md) tests backward shifts against matched 1.8 s and 2.8 s age limits and quantifies the ambiguity on straight tracks.
+
 **A short lag that clears caused most of the false alarms in a transfer test.** In 1,200 unchanged tracks with a 2.5 s burst of extra lag, the [earlier camera and API screen](API_HIDDEN.md) flagged 317. Giving it the exact emission time on the same reports produced 320 flags. Training on a wider mix of timing conditions and calibrating on the hardest development panel reduced those counts to **3 and 2**. Knowing when a report went out still leaves the age of the position inside it unknown.
 
 These are synthetic first alerts. A discrepant position alone cannot identify spoofing, jamming or the reason a report is stale. Camera misalignment can still look like a displacement. No live default changed.
