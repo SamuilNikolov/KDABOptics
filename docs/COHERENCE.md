@@ -23,3 +23,29 @@ python -B -m airwatch.coherence_run Results/Recognition/weather/Cadence836 Resul
 ```
 
 Add `--limit 1` for a smoke test. Resume with the same deadline and unchanged source. Place a file called `STOP` in the output directory or its parent to end before the next case. A writer lock, atomic checkpoints, 480 MiB batch storage threshold and 12 GiB free-space floor bound local work. Checkpoints contain aggregate event summaries used for analysis. They remain local. No live detector behavior changes.
+
+## Prespecified comparisons
+
+[Screening code](../airwatch/coherence.py) · [Paired report](../airwatch/coherence_report.py)
+
+All five methods start from the same camera-supported candidate. The report-only score tests the incremental value of the camera features after this gate. It is not a camera-free detector. First and revised decisions are separate evaluations. A later abstention cannot undo an alert that has already been sent.
+
+| Rule | Reason for retaining a response |
+|---|---|
+| original | Any original response |
+| bound | Magnitude exceeds speed × 0.65 s |
+| seconds | Absolute displacement divided by speed exceeds an empirical threshold |
+| report | Logistic ranking with absolute step, equivalent seconds, estimated uncertainty, gap and delivery age changes, speed changes and cadence noise |
+| fusion | Same ranking with optical residuals on both sides, their agreement with the step, transverse geometry, coverage and camera-derived speed evidence |
+
+The two linear models use balanced class weights and a fixed L2 penalty of 0.005. Positive examples are correctly signed, verified shifted candidates after onset. Negative examples are active controls. Timing and optical features are sign-symmetric under reversal of the residuals. The scores are rankings, not probabilities. For each of the three empirical rules, choose the most conservative cutoff across the original 13 profiles, allowing at most floor(0.01 × number of controls) releases per calibration profile. Score ties abstain. This budget is a calibration choice, not an assurance on unseen scenarios.
+
+Each cell is conditional on the specified case and direction, with a denominator of ten views per timing batch. The false column counts released controls, retained counts correctly signed and linked shifts after onset independent of their control, paired additionally requires control silence, and within5 additionally requires at most 5 m absolute error. Paired differences use the original response as baseline. Standard errors use differences of complete 18-batch block means, conditional on the fixed cameras and fitted rules. These are not confidence intervals for other sites or aircraft.
+
+```powershell
+python -B -m airwatch.coherence_report Results/Recognition/weather/screen Results/explore.csv --end 360
+```
+
+The exclusive end must be a completed 18-batch boundary. The default report starts at batch 180 and cannot read beyond 1079. Use a fresh destination. Confirmation requires the separate `--blind` flag and starts at 1080.
+
+Primary confirmation uses every complete reserved block before the deadline. Compare fusion with the original rule on shared-delay controls and retention of forward and backward shifts under a new API delay, at first response. Report all five methods, both horizons and all stress profiles even if confirmation fails. If no reserved block completes, label the findings exploratory. No re-selection of the primary score on exploratory results.
