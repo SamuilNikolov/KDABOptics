@@ -1,5 +1,7 @@
 # Timing correction before the first camera response
 
+[Follow-up with independent onset times and a three-second clock outage](CLOCK_OFFSETS.md) · [Offline provenance audit](WITNESS_AUDIT.md)
+
 ## The cancellation test
 
 A state that is 0.5 s old at 60 m/s trails the aircraft by 30 m. A simultaneous forward offset of 30 m then puts the reported point back on the expected path. The [late correction study](CLOCK_WITNESS.md) found no initial response in 180 such side views. A timing check that waits for an initial position alarm cannot recover those cases. This follow-up asks whether the same hypothetical timestamp can help if it is used earlier.
