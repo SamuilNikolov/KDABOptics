@@ -11,9 +11,11 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-305 | P1 | Done | Improve transfer to moving cameras | [Grayscale comparison and additional clips](FOOTAGE.md#independent-checks). Background clutter remains a failure. |
 | KD-306 | P0 | Ready | Close the sprint | Verify reproducibility, regression tests, worker shutdown, publication and an honest report of limitations. |
 | KD-307 | P1 | Done | Recover aircraft near trees and suppress background boxes | [Development recheck](FOOTAGE.md#tree-line-follow-up). Recovered 4/9 A330 approach views. Five false proposals remained on 12 negative checks. |
-| KD-308 | P1 | Ready | Verify open-set behavior | Test a rejection rule for aircraft outside the five supported types. Measure lost valid labels alongside remaining incorrect releases. |
+| KD-308 | P1 | Done | Verify open-set behavior | [Image support audit](FOOTAGE.md#suppressing-unsupported-type-labels). Rejected 20 unsupported labels, lost 4/38 plausible labels. Unknown-type rejection on a full aircraft remains unproven. |
 | KD-309 | P1 | Ready | Preserve small targets during a pan | Measure detection at Levec alongside false proposals and the size of the smallest matched targets. Check an unseen small-aircraft clip if a reusable source is available. |
 | KD-310 | P0 | Active | Check whether camera evidence improves screening | [Paired camera audit](COHERENCE.md#supplemental-paired-camera-comparison). Compare fusion against the report score, counting abstentions, uncertainty by timing block and cases with little transverse motion. |
+| KD-311 | P1 | Ready | Separate poor localization from unfamiliar aircraft | Evaluate unknown types with complete boxes. Count confidently wrong releases and lost known-aircraft labels separately. |
+| KD-312 | P0 | Ready | Quantify hidden-age ambiguity | Measure how a wider permissible age range changes false alerts and detection of 10–60 m shifts. Use exploratory timing blocks only. |
 
 ## How to use this board
 

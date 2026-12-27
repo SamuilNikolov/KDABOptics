@@ -68,3 +68,25 @@ The first rules rejected aircraft if the region below them contained branches. T
 | Accra negative checks | 4/12 frames with a false proposal | 5 |
 
 The four recovered A330 frames were 276, 384, 492 and 600, with IoU from 0.91 to 0.97. Full-clip proposal totals were 341 at Portland for the A320neo, 158 for the A330, 55 at Levec and 80 at Accra. The new rule lost the one Levec match that Clear found. Use `python -B -m airwatch.footage_score accra Results/accra-treeline.jsonl` for the 12 negative frames. No field-ready alert or aircraft identification follows from these proposals.
+
+## Suppressing unsupported type labels
+
+The [label support check](../airwatch/label_support.py) retains an existing label only if a grayscale proposal covers the same region at IoU ≥ 0.50. Match boxes one to one, highest overlap first. Require a current match and optionally one or two additional agreements on the same track and type in the previous two sampled frames. Reset history after a gap above 450 ms. The filter can abstain but never add a type. Both detectors use the same pixels and can make correlated mistakes. Use output from the same source video, stride and decode for both inputs.
+
+```powershell
+python -B -m airwatch.label_support Results/pdx-guarded.jsonl Results/pdx-treeline.jsonl
+python -B -m unittest airwatch.test_label_support
+```
+
+Development replay with all 58 original typed rows visually reviewed. Counts below are typed rows retained. The three proposal variants Sky, Clear and Treeline gave identical counts on these rows.
+
+| Source and tower | Original | Current overlap | At least 2 of 3 | All 3 |
+|---|---:|---:|---:|---:|
+| A320neo approach, Guarded, visually consistent A320neo | 38 | 34 | 30 | 22 |
+| A320neo close-up, Bundled, DA62 on a fragment | 1 | 0 | 0 | 0 |
+| Levec, Guarded, DA62 on scenery | 12 | 0 | 0 | 0 |
+| A330 rollout, Guarded, C172P on a fragment | 7 | 0 | 0 | 0 |
+
+The single-frame rule suppressed all 20 unsupported releases at a cost of four apparently correct releases. Additional persistence cost more without removing any further reviewed errors. These are four clips/profile combinations with repeated frames from just five typed tracks, not 58 independent flights. This review checked where the boxes lay and whether labels were consistent with the visible aircraft. It did not independently measure exact IoU on every typed frame. The original sparse localization scores above still apply.
+
+**Open-set limitation.** The A330 was outside the training classes. The C172P boxes covered small parts of it. No full A330 detection was given a known type in the reviewed sample. Rejecting fragment boxes therefore does not demonstrate recognition of an unknown aircraft with a correctly sized box. A full-size box with the wrong label can pass this gate. Test that case separately before enabling this on live imagery.
