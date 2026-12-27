@@ -4,6 +4,8 @@
 
 [2,040 comparisons](metrics/pulse/relative_clock.csv) · [Frozen logistic model and cutoffs](metrics/pulse/relative_clock.json)
 
+[Second counter, common failures and runnable replay](COUNTER_CLOCK.md)
+
 This is a synthetic **instrumentation requirement**. We added a simulated measurement channel to archived observations. Its availability on the intended research feed remains unverified. The [untimed result](AGE_CANCEL.md) still applies without it. No operational defaults change.
 
 ## Comparing the six estimators
