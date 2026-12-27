@@ -1,5 +1,7 @@
 # Can an independent timestamp resolve hidden age?
 
+[Follow-up with correction before camera gating](CLOCK_PRECHECK.md)
+
 **A second time source helped only when it carried information about the age of the position.** In a controlled simulation, a timestamp that repeated the feed clock left all 118 broadside false responses intact. A hypothetical position timestamp with 100 ms independent noise reduced that to two. This is a requirement study. It is not evidence that a deployed service or aircraft provides such a timestamp.
 
 [Aggregate results](metrics/pulse/clock_witness.csv) · [Matched geometry experiment](GEOMETRY_CONTROL.md) · [Simulation and rule](../airwatch/clock_witness.py)

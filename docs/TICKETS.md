@@ -21,7 +21,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-315 | P0 | Done | Check sensitivity outside the training angles | [Feature removal and fallback](GEOMETRY_CONTROL.md#follow-up-after-seeing-the-failure). The switch reduced broadside shared-delay false responses from 84 to 4 but lost 107 backward successes under API delay. |
 | KD-316 | P0 | Done | Test independent timing evidence | [Clock comparison](CLOCK_WITNESS.md). At 100 ms noise, broadside stale false responses fell from 118 to 2. Echoing the report clock retained all 118. A hypothetical input only. |
 | KD-317 | P1 | Done | Compare controlled motion changes | [Motion controls](MOTION_SEPARATION.md). At eight opportunities, the side-view slowdown reached 70.5% correct across balanced shift and age cases. Straight flight was at chance. |
-| KD-318 | P0 | Active | Correct age before candidate generation | Compare early and late correction under cancellation, clock jumps, missing evidence and shared delay. Track losses when timestamps are unreliable. |
+| KD-318 | P0 | Done | Correct age before candidate generation | [Early correction](CLOCK_PRECHECK.md). At 100 ms clock noise, recovered 85/180 cancelled shifts at a cost of 70 fewer successes across 360 shifts without extra state age. |
+| KD-319 | P0 | Ready | Audit clock provenance before a rooftop trial | Extend the offline episode workflow with an optional comparison of declared and independent state times. Report missing, late, copied and jumping clocks without publishing identifiers or automatically trusting either source. |
+| KD-320 | P1 | Ready | Compare pan and static detection in a single pass | Evaluate a causal proposal combination against the existing visual baselines on all 61 primary-aircraft samples and the 12 negative controls. Track missed targets, false proposals and elapsed time. |
+| KD-321 | P0 | Ready | Test timing correction with asynchronous changes | Separate the onset of stale state from the displacement. Compare early and late timing correction on fresh seeds, matched clean controls and recorded-style clock gaps. |
 
 ## How to use this board
 
