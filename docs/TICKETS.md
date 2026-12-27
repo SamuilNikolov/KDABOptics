@@ -46,7 +46,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-340 | P0 | Done | Separate missing type matches from classification errors | [Handoff and crop study](HYBRID_REPLAY.md#where-real-video-type-labels-disappear). Only three of 44 located checks had a paired box. Direct crops returned A320neo on seven of 15 Portland checks, with six wrong guesses. |
 | KD-341 | P1 | Done | Evaluate causal silhouette voting on the same boxes as the generic detector | [Four new passes](REAL_PASSES.md). Five agreements and 40 withheld on 45 located checks with three crop sizes. Unknown aircraft still require separate evaluation. |
 | KD-342 | P0 | Active | Control vertically separated cloud layers and low-angle lighting from the tower | Verify packet handling, geometry, rendered differences and a repeatable local experiment without streaming. |
-| KD-343 | P1 | Ready | Measure releases on unknown aircraft | Use the previous C182 and A330 recordings to check false type releases at the same operating points as KD-341. |
+| KD-343 | P1 | Done | Measure releases on unknown aircraft | [Unknown aircraft check](REAL_PASSES.md#unknown-aircraft-check). The three-size vote falsely typed 4/24 matched checks on the A330 and C182. |
 
 ## How to use this board
 

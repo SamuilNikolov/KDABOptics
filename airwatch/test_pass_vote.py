@@ -2,7 +2,7 @@ import unittest
 import numpy as np
 
 from .pass_vote import Vote,winner
-from .pass_trial import score
+from .pass_trial import score,source
 from .pass_checks import AIRPORTS,bounds
 
 
@@ -12,6 +12,13 @@ TWIN = np.array([.01,.90,.01,.06,.02])
 
 
 class TestPassVote(unittest.TestCase):
+    def test_unsupported(self):
+        row = dict(frame=3,box=BOX,source='airplane',pair=True,
+                   labels=dict(vote=None,single='C172P'))
+        a,b = list(score('cve',[row],{3:BOX},source('cve')[4]))
+        self.assertEqual((a['scope'],a['agree'],a['unresolved']),('unsupported',0,1))
+        self.assertEqual((b['disagree'],b['agree'],b['unresolved']),(1,0,0))
+
     def test_motion_break(self):
         for t,b in ((.7,BOX),(.4,[80,10,160,40]),(.4,None)):
             v = Vote()

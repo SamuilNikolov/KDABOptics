@@ -48,3 +48,20 @@ python -B -m unittest airwatch.test_pass_vote
 ```
 
 For a future fixed-camera study, [Patrikar et al., Scientific Data (2025)](https://doi.org/10.1038/s41597-025-04775-6) provide [TartanAviation](https://theairlab.org/tartanaviation/) under [CC BY 4.0](https://github.com/castacks/TartanAviation#license). The source archive timed out here. Its annotated preview was excluded. Verify aircraft bounds independently before comparing against the same reports used to produce labels.
+
+## Unknown aircraft check
+
+Using the same six operating points on [three earlier recordings](FOOTAGE.md), the detector localized 9/11 A330 checks and 15/24 C182 checks. Neither aircraft belongs to the five trained classes. Each label on a matched box is therefore a false type release. The three-size vote made four such mistakes in 24 opportunities, two on the A330 and one on each C182 pass. Its five agreements on the new recordings cannot be interpreted as high precision on open traffic.
+
+| Method | Wrong on 24 matched boxes | Withheld | Typed elsewhere on 11 misses |
+|---|---:|---:|---:|
+| Original join | 0 | 24 | 0 |
+| Forced when available | 19 | 5 | 1 |
+| Single frame | 10 | 14 | 1 |
+| Recent votes | 2 | 22 | 0 |
+| Without motion | 3 | 21 | 0 |
+| Three crop sizes | 4 | 20 | 0 |
+
+The original join had zero paired boxes on these 24 checks, so silence is no evidence that it recognized an unfamiliar aircraft. These are sparse, correlated development samples. They cannot estimate errors per hour. The videos also contain incorrect predictions outside the annotated frames. Keep proposal localization separate from type decisions and do not use the latter as identity evidence.
+
+[Per-pass counts](metrics/pulse/unsupported_passes.csv). To reproduce, use the earlier Guarded 811 replays under the `auto` alias, plus `supported` replays. Run the command above with `--clip delta cve eko`. The source, presentation times and profiles are checked before scoring.
