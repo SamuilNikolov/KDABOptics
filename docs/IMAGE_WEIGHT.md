@@ -4,6 +4,8 @@
 
 [All estimates and paired changes](metrics/pulse/image_weight.csv) · [Fitted coefficients](metrics/pulse/image_weight.json) · [Reader and timestamp assumptions](IMAGE_SPARSE.md)
 
+The [interval follow-up](IMAGE_BAND.md) tests whether a range around the same estimate still covers the displacement when the clock jumps.
+
 ## How to try it
 
 ```powershell
