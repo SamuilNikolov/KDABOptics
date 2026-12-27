@@ -1,5 +1,7 @@
 # How far can one camera get without a position clock?
 
+The [signed interval study](BLIND_BAND.md) evaluates a neural correction at the same decisions and tests broader hidden age changes.
+
 **The smallest shifts still evade measurement.** Across nine timing patterns, the learned two-fix rule supported only 14 of 2,844 shifts below 25 m. None of those 14 first estimates came within 5 m of the true displacement. The same rule supported 4,985 of 10,800 shifts of 65–120 m. This is a synthetic single-target result under hidden age changes and simulated optical calibration.
 
 **More supported decisions did not ensure better distance estimates.** The learned pair rule raised support from 4,114 to 5,953 of 21,600 shifts versus the calibrated motion step, a paired gain of 8.51 percentage points (SE 0.38). Yet on the 3,836 shifts both supported, its mean absolute error increased by 10.19 m (SE 0.39). A separate learned correction to the pair estimate supported 5,317, with a 3.53 m error reduction (SE 0.88) on the 3,708 histories it shared with the step rule.
