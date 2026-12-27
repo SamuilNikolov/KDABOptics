@@ -215,3 +215,30 @@ python -B -m airwatch.primary_support Results/footage
 python -B -m airwatch.footage Results/footage/levec.webm Results/footage/levec-supported.jsonl --model supported
 python -B -m unittest airwatch.test_primary_support airwatch.test_primary_proposal airwatch.test_footage
 ```
+
+## New airport check at Canberra
+
+A previously unused [Virgin Australia 737 landing at Canberra](https://commons.wikimedia.org/wiki/File:Boeing_737_operated_by_Virgin_Australia_lands_at_Canberra_Airport.webm) by Shkuru Afshar, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), was tested after fixing the four proposal rules. The original WebM has SHA-256 `b3dfb376dffe26d5f930042d0804bf4aef525022f146b81e657603c38f1aaf5c`. Save locally as `cbr.webm`. The 1,280 × 720 video contains 1,165 frames from 0.003 to 38.842 s. The landing aircraft, a parked airliner and foreground aircraft are different objects. Only the arriving 737 family aircraft is the target.
+
+Before running inference, one reviewer estimated [native-pixel boxes](../airwatch/canberra.py) on unmarked contact sheets and cropped strips every 60 frames starting at frame 30. Four substantially obscured frames (270, 870, 1050, 1110) were excluded. The 15 retained targets include three distant sky views, seven against terrain and five on the ground. The first target spans about 31 pixels horizontally. Treat the airframe bounds as approximate, especially where the tail blends into terrain. Media and cropped previews remain local.
+
+**All four rules missed every target**, even at IoU 0.25. Prior-frame support reduced full-clip proposals from 143 to 62 and unmatched boxes at the labeled anchors from four to three. It did not recover an aircraft. Other visible aircraft can count as unmatched. The clip cannot establish absence of false positives or validate an aircraft position.
+
+| Frozen rule | Localized / 15 | Unmatched at anchors | Processing time for 389 samples |
+|---|---:|---:|---:|
+| Primary | 0 | 4 | 27.18 s |
+| Supported | 0 | 3 | 23.37 s |
+| Pan | 0 | 6 | 19.95 s |
+| Treeline | 0 | 0 | 10.06 s |
+
+[Aggregate results](metrics/pulse/canberra.csv). Both support implementations matched on all 389 samples. Timing under concurrent load varied, so the difference between Primary and Supported does not imply acceleration. This clip is now development material for subsequent methods.
+
+```powershell
+$d = 'Results/footage'
+foreach ($model in 'primary','supported','pan','treeline') {
+    python -B -m airwatch.footage "$d/cbr.webm" "$d/cbr-$model.jsonl" --model $model |
+        Set-Content -Encoding utf8 "$d/cbr-$model-stats.json"
+}
+python -B -m airwatch.canberra "$d"
+python -B -m unittest airwatch.test_canberra
+```

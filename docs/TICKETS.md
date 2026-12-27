@@ -28,10 +28,12 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-322 | P0 | Done | Avoid interpreting a missing timestamp as zero age | [Gap policies](CLOCK_GAPS.md). Holding the last age estimate helped under shared delay until the actual age changed. Dropping unstamped reports recovered only 11/2,880 shifted histories. |
 | KD-323 | P1 | Done | Distinguish motion from image clutter | [Temporal support](FOOTAGE.md#support-from-earlier-frames). Removed 15 unmatched boxes, lost a small C172 and an A330. Verified 2,455 replayed samples. |
 | KD-324 | P0 | Done | Measure the cost of waiting for the second clock | [Bounded waiting](CLOCK_WAIT.md). Linear interpolation gained 70/360 successes for early age changes under shared delay. Later age changes pushed median successful delays over six seconds. |
-| KD-325 | P0 | Ready | Estimate alert yield at a common latency budget | Count correctly signed paired responses by 3, 5 and 8 s, with false controls, for immediate and delayed correction on new timing draws. |
-| KD-326 | P1 | Ready | Test the support rule on another recording | Use a new licensed recording with independent manual primary-aircraft annotations, compare original and filtered localization, keep the underlying video private. |
+| KD-325 | P0 | Active | Estimate alert yield at a common latency budget | Count correctly signed paired responses by 3, 5 and 8 s, with false controls, for immediate and delayed correction on new timing draws. |
+| KD-326 | P1 | Done | Test the support rule on another recording | [Canberra landing](FOOTAGE.md#new-airport-check-at-canberra). All four frozen methods missed 15/15 targets. Unsupported and supported proposals matched their replay contracts. |
 | KD-327 | P0 | Done | Verify the full exploratory aggregates before confirmation | [50 timing blocks](COHERENCE_EXPLORE.md). Counts agree across both tables, all size and angle strata and the corresponding physical allowance rules. |
-| KD-328 | P0 | Ready | Separate first-candidate failures from screening losses | Diagnose absence and abstention by direction, displacement and geometry on exploration data, with no threshold selection or access to confirmation rows. |
+| KD-328 | P0 | Active | Separate first-candidate failures from screening losses | Diagnose absence and abstention by direction, displacement and geometry on exploration data, with no threshold selection or access to confirmation rows. |
+| KD-329 | P0 | Active | Trace the first camera gate | Instrument a fixed exploratory subset, separate weak report steps from missing optical paths and compare every replay to its original frozen outcome. |
+| KD-330 | P1 | Active | Compare a generic pretrained aircraft detector | Compare whole frames and overlapping tiles in color and grayscale on all 88 checks. Include additional unmatched boxes and CPU time. |
 
 ## How to use this board
 
