@@ -1,5 +1,7 @@
 # Projecting a position through a suspected shared queue
 
+The [target timing follow-up](QUEUE_SUPPORT.md) weighs evidence for sharing a queue and tests receiver blackouts that mimic an interruption.
+
 The [background timing study](STATION_GAP.md) switched optical screens when a group of anonymous receiver streams went quiet. This study asks whether estimating and removing the delay before camera association improves the measured displacement. A common receiver path is a simulation assumption. A dropout can produce the same timing pattern, so this is an offline experiment.
 
 ## Results
