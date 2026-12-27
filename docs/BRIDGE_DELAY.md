@@ -1,5 +1,7 @@
 # How often does an old report look like a backward displacement?
 
+The [follow-up experiment](BRIDGE_REVIEW.md) compares later optical and reported-motion evidence at three deadlines.
+
 **A conservative screen prevented most false confirmations by withholding many real shifts.** With synthetic extra delays up to 4.8 s, the motion network reduced backward confirmations on 10,800 unshifted controls from 1,403 to 2. Supported detections fell from 2,420 to 666. Delays beyond training still caused 245 false confirmations. These results do not establish the cause of any discrepancy.
 
 [All decisions](metrics/pulse/bridge_delay.csv) · [Paired changes from earlier rule](metrics/pulse/bridge_delay_pairs.csv) · [Extreme versus matched timing](metrics/pulse/bridge_delay_transfer.csv) · [Amount estimates](metrics/pulse/bridge_delay_amounts.csv) · [Weights](metrics/pulse/bridge_delay.json)
