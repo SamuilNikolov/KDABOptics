@@ -18,10 +18,11 @@ SPARSE = 'sparse887000x160'
 WEIGHT = 'weight888000x160'
 BAND = 'band889000x160'
 GUARD = 'guard890000x160'
+DEFENSE = 'defense891000x160'
 SPLITS = {REPEAT:DESIGN,CACHE:('test',884000,200),CONTEXT:('test',885000,120),
           LOCAL:('test',886000,160),SPARSE:('test',887000,160),
           WEIGHT:('test',888000,160),BAND:('test',889000,160),
-          GUARD:('test',890000,160)}
+          GUARD:('test',890000,160),DEFENSE:('test',891000,160)}
 
 
 @contextmanager

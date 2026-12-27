@@ -4,6 +4,8 @@
 
 [Counts and errors](metrics/pulse/image_guard.csv) · [Paired differences](metrics/pulse/image_guard_pairs.csv) · [Underlying interval model](IMAGE_BAND.md)
 
+The [control calibration study](IMAGE_DEFENSE.md) compares these fixed margins with six fitted thresholds under the same clock faults.
+
 ## Try the clock failure locally
 
 ```powershell

@@ -39,25 +39,30 @@ def verify(ds,models,band,source,policy):
     expected = []
     for arm in calls:
         expected.extend(model.clearance(arm,band)[policy])
+    return check_margins(data,tags,calls,expected,Reader,(models,band,policy),
+                         'margin_m','max_margin_error_m')
+
+
+def check_margins(data,tags,calls,expected,reader,args,field,output):
     sequence = iter(expected)
     errors = []
     retained = []
-    class CheckedReader(Reader):
+    class CheckedReader(reader):
         def __init__(self):
             self.expected_margin = next(sequence)
-            super().__init__(models,band,policy)
+            super().__init__(*args)
 
         def report(self,*args):
             result = super().report(*args)
             if result is not None:
-                errors.append(abs(result['margin_m']-self.expected_margin))
+                errors.append(abs(result[field]-self.expected_margin))
                 accepted = result['status']=='discrepancy'
                 if accepted!=(self.expected_margin>0.) or not errors[-1]<=1.e-6:
                     raise AssertionError('clock guard mismatch')
                 retained.append(accepted)
             return result
     stats = check.verify_decisions(data,tags,calls,CheckedReader)
-    stats['max_margin_error_m'] = float(max(errors,default=0.))
+    stats[output] = float(max(errors,default=0.))
     stats['accepted'] = sum(retained)
     return stats
 

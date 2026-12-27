@@ -10,6 +10,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
+For a 1 Hz feed with intermittent position measurement times, try `python -m airwatch.image_defense_stream --demo -100`. The [clock error comparison](docs/IMAGE_DEFENSE.md) shows when to withhold an alert and why the distance can still be wrong. See also [timing versus camera resolution](docs/IMAGE_BEARING.md), [missing timestamps](docs/IMAGE_SPARSE.md), [distance estimates](docs/IMAGE_WEIGHT.md) and [uncertainty intervals](docs/IMAGE_BAND.md). These offline studies use synthetic inputs.
+
 For a [first discrepancy estimate without a position sampling timestamp](docs/BLIND_FIRST.md), run `python -m airwatch.blind_stream --demo -65` and compare with `--demo 65`. The synthetic tests show why the direction matters. The [timestamped replay](docs/TAG_STREAM.md) examines a different case where the original measurement time is available.
 
 The [small-shift study](docs/FIRST_CALIBRATION.md) measures first-alert accuracy. The [matched latency experiment](docs/AGE_CANCEL.md) shows when a real displacement can be invisible to the detector and [tests velocity as additional evidence](docs/CANCEL_VELOCITY.md).
