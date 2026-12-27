@@ -6,6 +6,8 @@ No model was retrained. The local calibration uses different timing draws on the
 
 [Results](metrics/pulse/image_local.csv) · [Paired changes](metrics/pulse/image_local_pairs.csv) · [Thresholds](metrics/pulse/image_local.json) · [Frozen models](IMAGE_CONTEXT.md)
 
+The [camera and timing comparison](IMAGE_BEARING.md) uses this same panel to separate angular precision from uncertainty in the position timestamp.
+
 ## Replay
 
 ```powershell
