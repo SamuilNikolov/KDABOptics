@@ -1,5 +1,7 @@
 # Can the camera check tolerate mixed timestamp sources?
 
+Follow-up study · [Recheck the same displacement at the next report](IMAGE_CONFIRM.md)
+
 **The learned timing screen rejected most false alerts, but it missed most backward shifts too.** When 5% of available position times were replaced with later pulse times, false calls fell from 1,113 to 1 in 14,400 controls. The screen supported 1,991 forward and 568 backward shifts, down from 2,471 and 2,446 in 14,400 trials per direction.
 
 This is a stress test of a feed with unknown timestamp sources. Use [explicit source labels](IMAGE_PROXY.md) where they are reliable. This experiment changes no tower or ingest defaults.
