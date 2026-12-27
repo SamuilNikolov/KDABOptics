@@ -1,5 +1,7 @@
 # Can a busy receiver expose a common delay?
 
+The [projection follow-up](STATION_REPAIR.md) tests correcting the position using the gap duration, including cases where that correction creates false discrepancies.
+
 A half-second delay looks like one missing emission on a nominal 2 Hz stream. If many independent streams pass through a common queue before timestamping, a new delay can briefly interrupt the entire flow. We test whether that interruption can tell a camera detector when to use its conservative screen.
 
 [Paired results](metrics/pulse/station.csv) · [Development cutoffs](metrics/pulse/station.json) · [Single-stream comparison](PHASE.md)
