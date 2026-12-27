@@ -1,5 +1,7 @@
 # When camera pointing and hidden state age change together
 
+The [static reference follow-up](LANDMARKS.md) tests whether separate measurements of the camera direction can recover the stable-camera result.
+
 **A quarter-degree pointing change broke the original rule.** It flagged 141 of 1,200 unshifted histories above 10 m (11.75%). Another 450 ms of state age alone produced 76/1,200 (6.33%). With ordinary timing the count was 0/1,200. A camera can agree with a mistaken displacement if its own reference has changed. Treat the [streaming output](ANCHOR_STREAM.md) as an experimental diagnostic. Do not interpret a limit as evidence of a specific cause.
 
 [Results](metrics/pulse/fault.csv) · [Frozen regression and calibration](metrics/pulse/optical_guard.json)
