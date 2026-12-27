@@ -64,6 +64,9 @@ class Reader(base.Reader):
         super().frame(arrival,t,objects)
         return self.expire(arrival)
 
+    def choose(self):
+        return report.select(self.frozen,self.early,self.late,self.budget,self.policy)
+
     def report(self,release,api,sample,point,velocity):
         self.usable_time = sample is not None and sample<=release
         found = super().report(release,api,sample,point,velocity)
@@ -71,14 +74,14 @@ class Reader(base.Reader):
         if timeout is not None:
             return timeout
         if found is not None:
-            now,_ = report.select(self.frozen,self.early,self.late,self.budget,self.policy)
+            now,_ = self.choose()
             if now[0]:
                 return self.decide(release,'discrepancy')
             if self.policy=='direct':
                 return self.decide(release,'indeterminate')
             self.pending = True
         elif self.pending and self.usable_time:
-            _,later = report.select(self.frozen,self.early,self.late,self.budget,self.policy)
+            _,later = self.choose()
             return self.decide(release,'discrepancy' if later[0] else 'indeterminate')
         return None
 
@@ -92,12 +95,16 @@ def verify(ds,models,early,late,source,policy,budget):
     tags = model.timing.sample(ds,source,model.SALT)
     calls = model.collect(ds,tags,models)
     _,arms = report.outcome(calls,early,late,budget,policy)
+    return check_calls(ds,tags,calls,arms,lambda:Reader(models,early,late,policy,budget))
+
+
+def check_calls(ds,tags,calls,arms,factory):
     results = []
     last = []
     def create():
         if last:
             results.append(last.pop().finish())
-        reader = Reader(models,early,late,policy,budget)
+        reader = factory()
         last.append(reader)
         return reader
     stats = check.verify_decisions(ds,tags,calls,create)

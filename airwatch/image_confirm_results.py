@@ -34,9 +34,12 @@ def select(a,early,late,budget,policy):
 
 
 def outcome(calls,early,late,budget,policy):
+    return grade(calls,(select(a,early,late,budget,policy) for a in calls))
+
+
+def grade(calls,decisions):
     arms = []
-    for a in calls:
-        now,wait = select(a,early,late,budget,policy)
+    for a,(now,wait) in zip(calls,decisions,strict=True):
         keep = now|wait
         verified = a['verified']&(now|(wait&a['next_verified']))
         arms.append(dict(a,issued=keep,verified=verified,delayed=wait))

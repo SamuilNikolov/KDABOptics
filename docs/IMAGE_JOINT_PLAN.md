@@ -1,5 +1,7 @@
 # Equal-budget follow-up plan
 
+[Evaluation results](IMAGE_JOINT.md) · The original plan was recorded in commit `e876f5f`.
+
 The [first follow-up study](IMAGE_CONFIRM.md) gave the delayed model a second opportunity to raise an alert. This comparison uses one empirical limit on **either stage firing in any calibration condition for the same history**. Record the plan before generating seeds 895000–895119. Use the frozen early and late direction networks and the same 8,064 calibration histories as before. Do not refit the networks.
 
 ## Primary comparison

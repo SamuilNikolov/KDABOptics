@@ -1,5 +1,7 @@
 # Can another 1 Hz report recover a missed displacement?
 
+Next study · [Give both decision stages one false-alarm budget](IMAGE_JOINT.md)
+
 **One more check recovered 66 backward shifts in 7,200 simulations with occasional timestamp substitutions.** It also recovered 56 forward shifts. Neither version flagged a matched unshifted control in this scenario. Persistent timing errors were harder. After a permanent source switch the extra check raised false calls from 2 to 11.
 
 [Per-condition counts](metrics/pulse/image_confirm.csv) · [Paired comparisons](metrics/pulse/image_confirm_pairs.csv) · [Frozen weights](metrics/pulse/image_confirm.json)
