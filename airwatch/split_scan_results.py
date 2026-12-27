@@ -59,9 +59,11 @@ def slices(split):
                 yield 'all',m,dt,(size==m)&(offset==dt)
 
 
-def summary(records,thresholds,split,compare_parent=False):
-    blocks = SETS[split][2]//(12 if split=='test' else 1)
-    for case,size,offset,mask in slices(split):
+def summary(records,thresholds,split,compare_parent=False,*,layout=None):
+    if layout is None:
+        layout = SETS[split][2]//(12 if split=='test' else 1),slices(split)
+    blocks,subsets = layout
+    for case,size,offset,mask in subsets:
         values = {key:{k:v[mask].reshape(blocks,-1).sum(axis=1) for k,v in data.items()}
                   for key,data in records.items()}
         for (method,alpha),totals in values.items():
