@@ -28,7 +28,11 @@ class Reader(base.Reader):
                                             model.weight.geometry.SIGMA,floor=model.weight.geometry.FLOOR)
             x = model.features(a,b,point)[-1:]
             self.radius = next(float(r[0]) for k,p,r in model.bands(x,self.band) if (k,p)==self.choice)
+            self.observe(a,b,point)
         return a,screen
+
+    def observe(self,a,b,point):
+        """Hook for additional evidence at the first alert, before any later reports."""
 
     def report(self,*args,**kwargs):
         result = super().report(*args,**kwargs)

@@ -15,14 +15,14 @@ CHANNELS = (*model.SOURCES,'quarter','burst','large','yaw','reset')
 ARMS = ('control','forward','backward')
 
 
-def sample(ds,name):
+def sample(ds,name,*,salt=SALT):
     lengths,ns,c,r = ds
     if name=='large':
         r = r.copy()
         r[:,15:19] *= 1.5
     if name=='yaw':
         c = c.copy()
-        offsets = np.random.default_rng(SALT).choice([-1.,1.],len(lengths))*np.deg2rad(.05)
+        offsets = np.random.default_rng(salt).choice([-1.,1.],len(lengths))*np.deg2rad(.05)
         angles = np.repeat(offsets,lengths)
         for i in range(model.sparse.epoch.study.SLOTS):
             slot = c[:,2+5*i:5+5*i]
@@ -31,7 +31,7 @@ def sample(ds,name):
         r = r.copy()
         r[:,13] *= 2.
     source = dict(large='half',yaw='half',reset='jump').get(name,name)
-    return (lengths,ns,c,r),model.sparse.channel((lengths,ns,c,r),source,salt=SALT)
+    return (lengths,ns,c,r),model.sparse.channel((lengths,ns,c,r),source,salt=salt)
 
 
 def summarize(calls,radii,mask,nominal):

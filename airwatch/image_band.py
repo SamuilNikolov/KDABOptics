@@ -33,7 +33,7 @@ def features(a,b,point):
                             np.log1p(abs(prior)),np.log(a['step_scale'])))
 
 
-def first(ds,tags,models):
+def first(ds,tags,models,*,additional=None):
     """One record per episode per arm. Never feed label or time into the interval fit."""
     spec,detector = models
     n = len(ds[1])
@@ -48,6 +48,9 @@ def first(ds,tags,models):
         np.minimum.at(chosen,idx[hit],hit)
         x = features(a,b,point)
         result['x'] = np.vstack((x,np.zeros(len(FEATURES))))[chosen]
+        if additional is not None:
+            info = additional(a,b,point)
+            result['evidence'] = np.vstack((info,np.zeros(info.shape[1])))[chosen]
         arms.append(result)
     return arms
 

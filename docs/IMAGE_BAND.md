@@ -6,6 +6,8 @@ The paired gain was 37.87 ± 0.71 percentage points (one standard error), coveri
 
 [Interval results](metrics/pulse/image_band.csv) · [Calibration](metrics/pulse/image_band.json) · [Point estimates](IMAGE_WEIGHT.md)
 
+The [clock jump experiment](IMAGE_GUARD.md) evaluates when to withhold the first call after a possible timing error.
+
 ## Example
 
 ```powershell
