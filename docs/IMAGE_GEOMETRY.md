@@ -8,6 +8,8 @@ The result depends on a simulated **position measurement time** with 50 ms noise
 
 ## Local example
 
+For a test that omits the position measurement timestamps entirely, see the [three-fix cache experiment](IMAGE_TRIPLE.md).
+
 ```powershell
 python -m airwatch.image_geometry_stream --demo -70 --method g15
 python -m airwatch.image_geometry_stream --demo -70 --method strict
