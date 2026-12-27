@@ -19,8 +19,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-313 | P1 | Done | Check crop aliasing and scale | [Sampling comparison](FOOTAGE.md#crop-filtering-and-the-motion-channel). Zeroing motion gained seven correct labels but introduced 27 errors on unsupported aircraft for the bundled model. |
 | KD-314 | P0 | Done | Separate geometry from speed | [Controlled viewing experiment](GEOMETRY_CONTROL.md). All 720 matched cases had identical evidence for 30 m backward shifts and 0.5 s of extra age. |
 | KD-315 | P0 | Done | Check sensitivity outside the training angles | [Feature removal and fallback](GEOMETRY_CONTROL.md#follow-up-after-seeing-the-failure). The switch reduced broadside shared-delay false responses from 84 to 4 but lost 107 backward successes under API delay. |
-| KD-316 | P0 | Ready | Test independent timing evidence | Vary timestamp uncertainty, dropout and clock bias. Measure whether an independent state timestamp can break the constant-speed ambiguity. Include an untrusted shared-clock comparison. |
+| KD-316 | P0 | Done | Test independent timing evidence | [Clock comparison](CLOCK_WITNESS.md). At 100 ms noise, broadside stale false responses fell from 118 to 2. Echoing the report clock retained all 118. A hypothetical input only. |
 | KD-317 | P1 | Ready | Compare controlled motion changes | Test turns and acceleration under physically delayed positions versus along-track offsets. Quantify the limits of camera support. |
+| KD-318 | P0 | Ready | Correct age before candidate generation | Compare early and late correction under cancellation, clock jumps, missing evidence and shared delay. Track losses when timestamps are unreliable. |
 
 ## How to use this board
 
