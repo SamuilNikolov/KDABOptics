@@ -4,6 +4,8 @@ When a 600 ms timestamp jump coincided with 100 ms jitter, a learned screen lowe
 
 [Measurements](metrics/pulse/image_defense.csv) · [Paired changes from the fixed 600 ms guard](metrics/pulse/image_defense_pairs.csv) · [Coefficients and thresholds](metrics/pulse/image_defense.json)
 
+The [timestamp source study](IMAGE_PROXY.md) tests what happens if a provider occasionally substitutes pulse or API time.
+
 ## Local example
 
 ```powershell
