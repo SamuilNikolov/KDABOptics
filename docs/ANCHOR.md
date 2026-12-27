@@ -1,5 +1,7 @@
 # Can the latest camera ray tell us whether the error is still present?
 
+**Limit on interpretation.** In a [follow-up test](OPTICAL_FAULTS.md), a 0.25° pointing change caused the same rule to flag 141 of 1,200 unshifted histories above 10 m. The estimates below assume a more stable camera and narrower state age range.
+
 [Run the incremental replay](ANCHOR_STREAM.md) on the bundled Diamond and Airbus clips or a short local keyed trace.
 
 **The joint rule supported a current displacement above 10 m on 2,078 of 21,600 shifted histories (9.62%), up from 314 (1.45%) for the recalibrated step detector.** The paired improvement was 8.17 percentage points (SE 0.44). Four of 1,200 held groups contained an overstatement above 10 m, compared with none for the step rule. The joint rule made no claims above 10 m on 10,800 unshifted controls, but five shifted histories contained an excessive claim. It supported 1,009 histories within six seconds.

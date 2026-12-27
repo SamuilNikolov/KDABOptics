@@ -1,5 +1,7 @@
 # Review the latest payload at 1 Hz
 
+**Check camera pointing and report age first.** [Stress tests](OPTICAL_FAULTS.md) found false claims above 10 m on 141 of 1,200 controls with a 0.25° camera error. This diagnostic uses the original rule.
+
 Use this local diagnostic to ask whether a particular released position supports a discrepancy larger than 10 m. It keeps the [usual keyed review](TRACK_REVIEW.md) and adds one `payload_limit` line for each released report. The [quantile model](ANCHOR.md) uses delivered camera observations, the reported velocity and up to twelve contiguous fixes. No new training or network connection is required.
 
 ## See the result
