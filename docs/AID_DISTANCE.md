@@ -1,5 +1,7 @@
 # Measuring displacement after a camera-supported decision
 
+The [range transfer test](AID_RANGE.md) tracks when optical association and magnitude estimation fail as the imposed displacement increases to 120 m.
+
 **The first distance estimate was often far too large without an independent position clock.** On 241 supported shifts, a joint motion and optical correction reduced mean absolute error from 35.26 to 10.06 m. The paired reduction was 25.20 m (SE 0.94). It raised the count within 5 m from 10 to 69. That is still only 69 of the original 2,400 shifted histories. The correction does nothing for missed shifts, false flags or incorrect direction.
 
 **The same fitting strategy traded small errors for fewer large errors with both aids.** On 1,108 supported histories, mean absolute error fell from 7.39 to 5.80 m (paired reduction 1.60 m, SE 0.23). The 90th percentile fell from 24.14 to 13.16 m. But 33 fewer estimates fell within 5 m. The most useful estimate depends on whether the target is low average error or precision inside a narrow tolerance.
