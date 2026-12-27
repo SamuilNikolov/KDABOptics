@@ -1,5 +1,7 @@
 # Counting every opportunity for a false confirmation
 
+The [training comparison](CLOCK_TRANSFER.md) tests whether the same reported position can produce a consistent displacement estimate despite changes in velocity timing.
+
 **The sampling time of the velocity field mattered even when every reported position was identical.** In a paired synthetic 1 Hz test, accepting any of four looks produced 30 false backward confirmations with velocity sampled alongside position and 228 when velocity was fresher. Requiring two looks with new evidence and calibrating across the whole episode reduced that to 0 and 14. This also lost about half the supported detections.
 
 [Episode outcomes](metrics/pulse/review_watch.csv) · [Paired rule comparisons](metrics/pulse/review_watch_pairs.csv) · [Paired clock changes](metrics/pulse/review_watch_clocks.csv) · [Calibration](metrics/pulse/review_watch.json)
