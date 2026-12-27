@@ -1,5 +1,7 @@
 # Does camera motion help correct an erroneous reported speed?
 
+The [directional lower-limit study](DIRECTION_FLOOR.md) asks how much displacement can still be claimed after allowing for hidden age and velocity error.
+
 A speed error can accumulate into an apparent position error while we wait for more 1 Hz updates. The [first revision study](REVISION.md) found that simply extending the fit made the estimate worse under a persistent speed error. This experiment tests whether the independently observed image trajectory helps separate the two.
 
 [Variable displacement results](metrics/velocity/test.csv) · [Fixed sizes](metrics/velocity/fixed.csv)
