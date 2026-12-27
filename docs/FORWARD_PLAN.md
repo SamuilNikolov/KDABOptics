@@ -1,5 +1,7 @@
 # Final velocity comparison plan
 
+[Final results and confirmation subset](FORWARD_FINAL.md) · The comparison was fixed in commit `ed6ad45` before the confirmation batches.
+
 Recorded at 07:39 UTC on 27 December 2026. The last completed batch observed before recording this plan was 22,305. The experiment is bounded by 08:36:41 UTC.
 
 Use all complete blocks of 18 batches for an exploratory summary. Separately evaluate batches from index **23,040 inclusive** through the last complete block. If fewer than two such blocks finish, omit the replication. The new timings reuse the same ten synthetic camera views. They do not test transfer to new footage.

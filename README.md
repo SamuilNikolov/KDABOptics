@@ -10,6 +10,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
+**[Read the 1 Hz results and chart](docs/FORWARD_FINAL.md)**. Camera correction helped when reported speed was wrong. Shared delays still triggered responses in 22.48% of unshifted confirmation histories. Run `python airwatch/forward_check.py` to verify the public tables without Unreal.
+
 **[Audit one camera track against 1 Hz reports](docs/IMAGE_SESSION.md)** with `python -m airwatch.image_session --demo -70`. The local replay shows where observations were lost and when four frozen rules disagree. Start with [the clock stress test](docs/IMAGE_BROAD.md), [threshold sensitivity](docs/IMAGE_STABILITY.md) and [the rooftop checklist](docs/PHONE_PILOT.md). These are synthetic experiments. A mismatch alone cannot identify spoofing or jamming.
 
 For a 1 Hz feed with intermittent position measurement times, try `python -m airwatch.image_defense_stream --demo -100`. The [clock error comparison](docs/IMAGE_DEFENSE.md) shows when to withhold an alert and why the distance can still be wrong. See also [timing versus camera resolution](docs/IMAGE_BEARING.md), [missing timestamps](docs/IMAGE_SPARSE.md), [distance estimates](docs/IMAGE_WEIGHT.md) and [uncertainty intervals](docs/IMAGE_BAND.md). These offline studies use synthetic inputs.
