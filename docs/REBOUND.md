@@ -1,5 +1,7 @@
 # When the state becomes fresh again
 
+The [continuous-shift test](RETURN.md) revisits ordinary sensitivity and tests multiple short interruptions on a new timing split.
+
 **Without a position measurement timestamp, allowing for a temporary age change reduced false indications but delayed some correct decisions.** With the same short calibration design, the timing model increased strict hits from 269 to 296 of 2,400 shifts (+1.13 percentage points, paired SE 0.72) versus the plain model. Responses on 1,200 unshifted controls fell from 26 to 13 (−1.08 points, SE 0.39). Hits within six seconds fell from 255 to 231 (−1.00 points, SE 0.63). The modest hit gain remains uncertain.
 
 [Results by condition, size and offset](metrics/pulse/rebound.csv) · [Frozen calibration](metrics/pulse/rebound.json) · [Separate measurement clock comparison](FINE.md)
