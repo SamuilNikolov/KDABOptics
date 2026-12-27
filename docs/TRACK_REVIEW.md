@@ -1,5 +1,7 @@
 # Review one camera track against a 1 Hz feed
 
+The [current-payload diagnostic](ANCHOR_STREAM.md) checks each new position separately, including after a change clears or reverses.
+
 Use the [timing screen comparison](RETURN.md#try-the-local-comparison) to inspect experimental alternatives alongside the original review.
 
 Start here to see a position change disappear behind an older report, compare two ways of timestamping it, and check what the camera can support. These are local simulations. A discrepancy has many possible causes. This tool cannot establish GPS spoofing, jamming or aircraft identity.
