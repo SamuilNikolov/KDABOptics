@@ -1,5 +1,7 @@
 # Where the first-response comparison lost shifts
 
+[Follow-up on weaker motion gates and repeated checks](MOTION_SCREEN.md)
+
 **Most missing shared-delay detections never reached the final screen.** An absent response does not mean the aircraft was invisible. A position history can fail the step checks before a camera path is tested.
 
 ## Full exploratory split
