@@ -8,6 +8,8 @@ Giving the most confusing unshifted examples extra weight during training improv
 
 ## Local example
 
+The [same-view calibration study](IMAGE_LOCAL.md) holds these weights fixed and varies the set of unshifted histories used to choose thresholds.
+
 ```powershell
 python -m airwatch.image_context_stream --demo 100 --method five
 python -m airwatch.image_context_stream --demo 100 --method hard

@@ -13,7 +13,9 @@ REPEAT = 'geometry883000x200'
 DESIGN = ('test',883000,200)
 CACHE = 'cache884000x200'
 CONTEXT = 'context885000x120'
-SPLITS = {REPEAT:DESIGN,CACHE:('test',884000,200),CONTEXT:('test',885000,120)}
+LOCAL = 'local886000x160'
+SPLITS = {REPEAT:DESIGN,CACHE:('test',884000,200),CONTEXT:('test',885000,120),
+          LOCAL:('test',886000,160)}
 
 
 @contextmanager

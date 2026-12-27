@@ -15,7 +15,7 @@ BROAD = CASES[:8]
 NETWORKS = ('history','narrow','broad','auxiliary')
 METHODS = (*NETWORKS,'quiet4','quiet8','consensus')
 POLICIES = ('original','one','several')
-SEEDS = dict(fit=880000,cal=881000,test=884000,context=885000)
+SEEDS = dict(fit=880000,cal=881000,test=884000,context=885000,local=886000)
 
 
 def settings(n,split):
