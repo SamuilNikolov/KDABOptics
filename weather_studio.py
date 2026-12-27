@@ -301,7 +301,8 @@ def run(args,campaign=None):
         job=subprocess.Popen(cmd,env=env,stdout=f,stderr=subprocess.STDOUT,creationflags=subprocess.CREATE_NO_WINDOW)
         threading.Thread(target=server.serve_forever,daemon=True).start()
         try:
-            end=time.monotonic()+100
+            # A cold lens shader rebuild can exceed 100 s on the laptop.
+            end=time.monotonic()+(300 if campaign is not None else 100)
             while ('Optics stream pid=%d '%job.pid).encode() not in log.read_bytes():
                 if job.poll() is not None or time.monotonic()>end:raise RuntimeError('See '+str(log))
                 time.sleep(.25)

@@ -40,6 +40,10 @@ SKIES = {
     'low-only':_sky([LOW]),
     'two-decks':_sky([LOW,HIGH]),
     'three-decks':_sky([LOW,MID,HIGH]),
+    'sea-breeze':_sky([dict(deck(840,970,.40,.95,1050,.94),wind_east_mps=-4,wind_north_mps=1),
+                       dict(deck(2850,1150,.39,.61,2250,.61),wind_east_mps=6,wind_north_mps=4),
+                       dict(deck(7400,460,.41,.22,3650,.14),wind_east_mps=21,wind_north_mps=6)],
+                      1190,kelvin=5250,fog=.0014),
     'coastal':_sky([deck(930,740,.36,.92,920,.88),deck(2950,950,.40,.48,1750,.57),
                     deck(7350,420,.43,.17,3150,.14)],1165,kelvin=5400,fog=.0019),
     'backlight':_sky([deck(1000,1300,.16,.65,2300,.72)],1346,'2026-10-30',
@@ -107,7 +111,8 @@ def acknowledged(data,meta,stamps):
         return False
     if abs(weather.get('sun_kelvin',0)-data['sun_kelvin'])>.1:
         return False
-    return all(all(math.isclose(v,read.get(k,-1),abs_tol=1e-5) for k,v in sent.items())
+    return all(sent.keys()==read.keys() and
+               all(math.isclose(v,read[k],abs_tol=1e-5) for k,v in sent.items())
                for sent,read in zip(data['layers'],actual,strict=True))
 
 
@@ -121,6 +126,7 @@ _LIGHT = [('minute','UTC',0,1439,1),('sun_kelvin','Sun / K',1700,12000,50),
           ('blue_gain','Blue gain',.65,1.35,.01)]
 _PRECIP = [('rain','Rain',0,1,.01),('snow','Snow',0,1,.01),
            ('east_mps','East / m/s',-30,30,.5),('north_mps','North / m/s',-30,30,.5)]
+_WIND = [('wind_east_mps','Deck east',-60,60,.5),('wind_north_mps','Deck north',-60,60,.5)]
 
 
 class Panel:
@@ -141,12 +147,18 @@ class Panel:
         self.message = ''
 
     def key(self,k):
+        if k in map(ord,'123+=-'):
+            self.sliding = None
         if ord('1')<=k<=ord('3'):
             self.focus = min(k-ord('1'),len(self.data['layers'])-1)
         elif k==ord('p'):
             self.select(self.index+1)
         elif k==ord('t'):
             self.precip = not self.precip
+            self.sliding = None
+        elif k==ord('u') and self.precip:
+            for key,*_ in _WIND:
+                self.data['layers'][self.focus].pop(key,None)
             self.sliding = None
         elif k in (ord('+'),ord('=')):
             layers = self.data['layers']
@@ -177,6 +189,9 @@ class Panel:
             yield 222+j*32,self.data['layers'][self.focus],spec
         for j,spec in enumerate(_PRECIP if self.precip else _LIGHT):
             yield 457+j*32,self.data,spec
+        if self.precip:
+            for j,spec in enumerate(_WIND):
+                yield 585+j*32,self.data['layers'][self.focus],spec
 
     def mouse(self,event,x,y,flags):
         if event==cv2.EVENT_LBUTTONUP:
@@ -197,6 +212,8 @@ class Panel:
         if self.sliding is None:
             return
         _,row,(key,_,lo,hi,step) = list(self.rows())[self.sliding]
+        if key.startswith('wind_') and key not in row:
+            row.update(wind_east_mps=self.data['east_mps'],wind_north_mps=self.data['north_mps'])
         value = lo+round((x-172)/187*(hi-lo)/step)*step
         layers = self.data['layers']
         if key in ('base_m','thickness_m'):
@@ -229,10 +246,10 @@ class Panel:
         label(46,428,self.data['day'],mint)
         label(190,428,'T   Light and colour' if self.precip else 'T   Precipitation and wind',mint)
         if self.precip:
-            label(46,607,'Wind moves the clouds and precipitation.',fog)
-            label(46,635,'Rain and snow are relative strengths.',fog)
+            linked = 'wind_east_mps' not in self.data['layers'][self.focus]
+            label(46,657,'Deck follows surface wind' if linked else 'U   Restore surface wind for this deck',fog)
         for y,row,(key,name,lo,hi,step) in self.rows():
-            v = row[key]
+            v = row[key] if key in row else self.data[key.removeprefix('wind_')]
             label(46,y+5,name)
             cv2.line(view,(172,y),(359,y),(88,76,62),3)
             end = round(172+187*(v-lo)/(hi-lo))

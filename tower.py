@@ -12,7 +12,7 @@ import cv2
 import numpy as np
 
 import bridge
-from airwatch.tower import Recognition,compose,display
+from airwatch.tower import PairedFrames,Recognition,compose,display
 from optics import lens_from_record
 from preview_credits import Footer
 import studio_profile
@@ -287,12 +287,13 @@ class Tower:
         rates = []
         saved = False
         clip = self.clip = Clip(args.clip) if args.clip else None
+        pipeline = PairedFrames(self.tracker,args.pipeline)
         moved = False
         print('MicaPlex tower  |  '+self.tracker.name+'  |  loading local scene',flush=True)
         try:
             while time.monotonic()-start<args.seconds+(args.warmup if args.hybrid else 0):
                 try:
-                    frame = sub.read(.35)
+                    frame = sub.read(.35,top_pair_only=True)
                 except TimeoutError:
                     if not args.check and (cv2.waitKey(1)&255 in (27,ord('q')) or
                                            cv2.getWindowProperty(WINDOW,cv2.WND_PROP_VISIBLE)<1):
@@ -302,10 +303,10 @@ class Tower:
                 if m.get('rejected'):
                     raise RuntimeError('Unreal rejected a tower control packet.')
                 if d.environment_epoch!=previous_epoch:
-                    self.tracker.reset()
+                    pipeline.reset()
                     previous_epoch = d.environment_epoch
                 if not d.resume_if_ready(m):
-                    self.tracker.reset()
+                    pipeline.reset()
                     if args.check:
                         if total==0 and time.monotonic()-start>15:
                             raise RuntimeError('View not ready. Check renderer and camera settings.')
@@ -314,6 +315,11 @@ class Tower:
                     cv2.putText(view,'Loading runway view ...',(450,395),cv2.FONT_HERSHEY_SIMPLEX,
                                 .85,(230,237,242),1,cv2.LINE_AA)
                 else:
+                    primary,panorama = (sky.apply_response(eye,d.lut) for eye in tower_eyes(frame))
+                    ready = pipeline.push(m,primary,panorama)
+                    if ready is None:
+                        continue
+                    m,primary,panorama,rows,cost = ready
                     now = time.monotonic()
                     if total and now>last:
                         fps = .92*fps+.08/(now-last) if fps else 1/(now-last)
@@ -329,14 +335,12 @@ class Tower:
                     if args.check and d.index==0:
                         actual = math.degrees(math.atan2(*wide.R[0,:2]))-d.rig['heading_deg']
                         moved = moved or abs(wrap(actual-d.shot['heading']))>1.
-                    primary,panorama = (sky.apply_response(studio.image_gate(frame,i),d.lut) for i in (1,2))
-                    rows = self.tracker.step(m,primary)
                     combined = compose(primary,panorama,detail,wide,rows,d.detail,d.labels)
                     view = display(combined,detail if d.detail else wide,d.shot['phase'],
                                    d.shot['runway'],self.tracker.name,d.rate,fps,d.auto,d.detail,d.labels)
                     counts.update(r['model'] for r in rows if r['model'])
                     total += 1
-                    rates.append((now,self.tracker.cost))
+                    rates.append((now,cost))
                     if args.check:
                         if clip:
                             clip.add(self.footer.apply(view,m),max(0.,elapsed)+16*d.index)
@@ -367,6 +371,7 @@ class Tower:
                 if not d.key(key,m) or cv2.getWindowProperty(WINDOW,cv2.WND_PROP_VISIBLE)<1:
                     break
         finally:
+            pipeline.close()
             if not args.check:
                 cv2.destroyAllWindows()
             print(json.dumps(dict(frames=total,epochs=self.tracker.epochs,types=counts,
@@ -376,10 +381,24 @@ class Tower:
             raise RuntimeError('Check the rendered frame count, camera pan, replay and classifications.')
 
 
+def tower_eyes(frame):
+    """Read centered apertures from just the two copied square tiles."""
+    edge = frame.meta['edge']
+    if frame.bgr.shape!=(edge,2*edge,3):
+        raise ValueError('tower requires two adjacent sensor tiles')
+    for i in range(2):
+        height = frame.meta['cameras'][f'cam{i}'].get('height',edge)
+        if not 0<height<=edge:
+            raise ValueError('invalid sensor height')
+        y = (edge-height)//2
+        yield frame.bgr[y:y+height,i*edge:(i+1)*edge]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--hybrid',action='store_true',help='Use Cesium ion quota for the surrounding city')
     p.add_argument('--manual',action='store_true',help='Run the continuous fleet without automatic cuts')
+    p.add_argument('--pipeline',action='store_true',help='Overlap inference with display. Adds one frame of preview delay.')
     p.add_argument('--model',choices=('auto','bundled','guarded'),default='auto')
     p.add_argument('--preset',choices=studio.presets,default='scattered')
     group = p.add_mutually_exclusive_group()

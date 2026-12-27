@@ -49,6 +49,17 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-343 | P1 | Done | Measure releases on unknown aircraft | [Unknown aircraft check](REAL_PASSES.md#unknown-aircraft-check). The three-size vote falsely typed 4/24 matched checks on the A330 and C182. |
 | KD-344 | P1 | Ready | Validate the layered sky on site | Collect matched rooftop footage and irradiance or exposure records. Compare horizon contrast, glare, sky texture and aircraft visibility. Test independent winds and terrain shadows. |
 
+## Follow-up on real imagery and cloud rendering
+
+| Ticket | Priority | State | Work | Acceptance and evidence |
+|---|---|---|---|---|
+| KD-345 | P1 | Done | Move layers independently and project cloud shading | [Sky controls](TOWER_SKIES.md). Verify per-layer wind, restored inheritance, matched images, exposure under rain and live updates. |
+| KD-346 | P1 | Done | Test a larger open classifier in poor visibility | [Frozen comparison](WEATHER_TRANSFER.md). Evaluate RGB, grayscale, bounded contrast and a smaller input over the same boxes. |
+| KD-347 | P0 | Done | Compare cross-airport fitting and recent agreement | [Cross-airport results](WEATHER_TRANSFER.md). Keep Portland together, measure errors on other aircraft and report silence. |
+| KD-348 | P0 | Done | Require a confirming shape estimate | [Silhouette check](WEATHER_TRANSFER.md#check-the-gradient-result-against-the-silhouette). Ten correct, one wrong and 50 withheld in 61 located target-family checks. |
+| KD-349 | P0 | Ready | Validate on new rainy and low-sun video | Hold out locations and liveries, report per-pass label accuracy, coverage, delay and other-aircraft false calls. No production replacement before confirmation. |
+| KD-350 | P1 | Ready | Sustain 30 updates/s | Measure multiple full replays with frame gaps and end-to-end latency, including six-camera load separately. |
+
 ## How to use this board
 
 Assign the next unused KD number and give each ticket a measurable acceptance check. Move **Ready** work to **Active** when implementation starts. Use **Blocked** for a specific dependency and **Done** only with linked evidence. A negative experiment can close a research ticket when the measurement and its limitations are reproducible. Keep the original question and preserve completed entries when adding follow-ups.

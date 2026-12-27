@@ -12,13 +12,23 @@ bool AOpticsFeed::ApplyDecks(const TSharedPtr<FJsonObject>& Inputs,double Stamp)
     const TCHAR* Keys[]={TEXT("base_m"),TEXT("thickness_m"),TEXT("coverage"),TEXT("density"),TEXT("scale_m"),TEXT("billow")};
     const double Min[]={150.,100.,0.,.01,200.,0.};
     const double Max[]={10000.,7500.,1.,3.,16000.,1.};
-    double Values[3][6]={};
+    double Values[3][8]={};
     double Base=18000.,Top=0.,Previous=0.,Clear=1.,Peak=0.;
     for(int32 I=0;I<DeckRows->Num();++I) {
         const auto& Item=(*DeckRows)[I];
         if(!Item.IsValid() || Item->Type!=EJson::Object) return false;
         const auto Layer=Item->AsObject();
-        if(!Layer.IsValid() || Layer->Values.Num()!=6) return false;
+        if(!Layer.IsValid() || (Layer->Values.Num()!=6 && Layer->Values.Num()!=8)) return false;
+        // Missing layer wind inherits the live surface wind at render time.
+        Values[I][6]=1000.;
+        if(Layer->Values.Num()==8) {
+            for(int32 J=6;J<8;++J) {
+                const TCHAR* Key=J==6?TEXT("wind_east_mps"):TEXT("wind_north_mps");
+                double& V=Values[I][J];
+                if(!Layer->HasTypedField<EJson::Number>(Key) || !Layer->TryGetNumberField(Key,V) ||
+                    !FMath::IsFinite(V) || FMath::Abs(V)>60.) return false;
+            }
+        }
         for(int32 J=0;J<6;++J) {
             auto& V=Values[I][J];
             if(!Layer->HasTypedField<EJson::Number>(Keys[J]) || !Layer->TryGetNumberField(Keys[J],V)
@@ -40,7 +50,7 @@ bool AOpticsFeed::ApplyDecks(const TSharedPtr<FJsonObject>& Inputs,double Stamp)
     for(int32 I=0;I<3;++I) {
         const auto& V=Values[I];
         CloudBands[I]=FVector4f(V[0],V[1],V[2],V[3]);
-        CloudForms[I]=FVector4f(V[4],V[5],0.f,0.f);
+        CloudForms[I]=FVector4f(V[4],V[5],V[6],-V[7]);
     }
     if(Top<=0.) {
         Base=Values[0][0];

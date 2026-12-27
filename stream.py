@@ -97,7 +97,7 @@ class Subscriber:
         live,sent,lost,asked=struct.unpack_from('<IQQQ',self.buf,28)
         return dict(active=bool(live),published=sent,gpu_skips=lost,requested=asked,
                     reader_skips=self.skipped,retries=self.retries)
-    def _sample(self,first_eye_only=False):
+    def _sample(self,first_eye_only=False,top_pair_only=False):
         if self.buf is None:raise ValueError('reader closed')
         live,newest=struct.unpack_from('<IQ',self.buf,28)
         if newest<=self.last:
@@ -114,6 +114,8 @@ class Subscriber:
         bgra=np.frombuffer(self.buf,np.uint8,count=self.width*self.height*4,offset=slot+OFFSET).reshape(self.height,self.width,4)
         if first_eye_only and not self.single_eye:
             bgra=bgra[:self.edge,:self.edge]
+        if top_pair_only:
+            bgra=bgra[:self.edge,:2*self.edge]
         bgr=cv2.cvtColor(bgra,cv2.COLOR_BGRA2BGR)
         if struct.unpack_from('<Q',self.buf,slot)[0]!=seq:
             self.retries+=1
@@ -131,12 +133,14 @@ class Subscriber:
         self.previous_clock=stamp
         self.previous_frame=frame
         return Frame(n,gap,stamp,pub,now,meta,bgr,(self.edge-self.height)//2 if self.window else 0)
-    def read(self,timeout=1.,*,first_eye_only=False):
-        """Copy the atlas or first eye. A windowed frame starts at row_offset in the square."""
+    def read(self,timeout=1.,*,first_eye_only=False,top_pair_only=False):
+        """Copy the atlas, first eye or top two tiles. Windowed frames start at row_offset."""
+        if top_pair_only and (first_eye_only or self.single_eye):
+            raise ValueError('a pair requires an atlas and both eyes')
         if not 0<=timeout<=120:raise ValueError('timeout must be in [0,120]')
         deadline=time.monotonic()+timeout
         while True:
-            f=self._sample(first_eye_only)
+            f=self._sample(first_eye_only,top_pair_only)
             if f is not None:return f
             if time.monotonic()>=deadline:raise TimeoutError('no new frame')
             time.sleep(.001)

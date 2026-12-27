@@ -36,6 +36,37 @@ class TowerWeatherTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             bridge.validate('clouds','site',dict(t=1.,layers=[sky.LOW],coverage=.4))
 
+    def test_wind_pair_and_inheritance(self):
+        p = sky.Panel(sky.recipe('three-decks'))
+        p.key(ord('t'))
+        p.key(ord('2'))
+        p.mouse(cv2.EVENT_LBUTTONDOWN,359,585,0)
+        layer = p.data['layers'][1]
+        self.assertEqual(layer['wind_east_mps'],60)
+        self.assertEqual(layer['wind_north_mps'],p.data['north_mps'])
+        p.key(ord('1'))
+        p.mouse(cv2.EVENT_MOUSEMOVE,171,585,cv2.EVENT_FLAG_LBUTTON)
+        self.assertNotIn('wind_east_mps',p.data['layers'][0])
+        p.key(ord('2'))
+        sky.packets(p.data)
+        p.data['layers'][1]['wind_east_mps'] = -1
+        weather,clouds,rain,*_ = sky.packets(p.data)
+        meta = dict(weather=dict(weather[2],t=1,clouds=dict(clouds[2],t=2)),
+                    precipitation=dict(rain[2],t=3))
+        self.assertTrue(sky.acknowledged(p.data,meta,(1,2,3)))
+        from copy import deepcopy
+        invalid = deepcopy(meta)
+        del invalid['weather']['clouds']['layers'][1]['wind_east_mps']
+        self.assertFalse(sky.acknowledged(p.data,invalid,(1,2,3)))
+        p.key(ord('u'))
+        self.assertNotIn('wind_east_mps',layer)
+        self.assertNotIn('wind_north_mps',layer)
+        sky.packets(p.data)
+        for bad in [dict(wind_north_mps=1),dict(wind_east_mps=-61,wind_north_mps=0),
+                    dict(wind_east_mps=0,wind_north_mps=float('nan'))]:
+            with self.assertRaises(ValueError):
+                bridge.validate_decks([dict(layer,**bad)])
+
     def test_gain_lut(self):
         original = np.tile(np.arange(256,dtype='uint8')[None,:,None],(2,1,3))
         copy = original.copy()
@@ -83,7 +114,7 @@ class TowerWeatherTest(unittest.TestCase):
     def test_switch_and_reset(self):
         p = sky.Panel(sky.recipe('three-decks'))
         p.key(ord('p'))
-        self.assertEqual(p.data,sky.recipe('coastal'))
+        self.assertEqual(p.data,sky.recipe('sea-breeze'))
         p.key(ord('+'))
         self.assertEqual(len(p.data['layers']),3)
         p.key(ord('3'))

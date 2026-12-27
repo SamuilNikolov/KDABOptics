@@ -6,7 +6,7 @@ import numpy as np
 import bridge
 from optics import axes,lens_from_record
 from tower import Director,passes,HEADER
-from .tower import Recognition,compose,project
+from .tower import PairedFrames,Recognition,compose,project
 
 
 def sensor(fov=8.,az=250.):
@@ -34,6 +34,34 @@ class SilentHub:
 
 
 class TowerTests(unittest.TestCase):
+    def test_no_stale_overlays(self):
+        class Recognizer:
+            center = [0,0]
+            def step(self,meta,image):
+                self.cost = meta['time_s']
+                self.center[0] = image[0]
+                return [dict(center_px=self.center,width_px=5,height_px=3,model='C172P',track=3)]
+
+            def reset(self):
+                self.center[0] = -1
+
+        for threaded in (True,False):
+            viewer = PairedFrames(Recognizer(),threaded)
+            try:
+                first = viewer.push(metadata(),[1],[11])
+                second = viewer.push(dict(metadata(),time_s=2.),[2],[22])
+                if threaded:
+                    self.assertIsNone(first)
+                    first = second
+                    self.assertIsNone(viewer.push(dict(metadata(),seek_stamp=9.),[3],[33]))
+                viewer.reset()
+                m,primary,wide,rows,cost = first
+                self.assertEqual((m['time_s'],primary,wide,rows[0]['center_px'],cost),
+                                 (1.,[1],[11],(1,0),1.))
+                self.assertIsNone(viewer.drain())
+            finally:
+                viewer.close()
+
     def test_program(self):
         shots = passes()
         self.assertEqual(len(shots),10)

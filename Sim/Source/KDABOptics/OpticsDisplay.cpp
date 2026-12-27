@@ -603,6 +603,10 @@ void AOpticsFeed::UpdateImaging(double Now) {
                 for(int32 K=0;K<ActiveDecks.Num();++K) {
                     ViewData.Bands[K]=CloudBands[K];
                     ViewData.Forms[K]=CloudForms[K];
+                    if(CloudForms[K].Z>60.f) {
+                        ViewData.Forms[K].Z=Precip.Z;
+                        ViewData.Forms[K].W=Precip.W;
+                    }
                 }
             }
             if(DirectView(J)) {

@@ -87,6 +87,22 @@ class LocalReadback(unittest.TestCase):
         self.assertTrue(np.all(f.bgr==[7,3,8]))
         self.put(2)
         self.assertEqual(self.reader.read(0).bgr.shape,(512,768,3))
+    def test_pair_preserves_apertures(self):
+        from tower import tower_eyes
+        slot=self.put(1)
+        data=np.frombuffer(self.buf,np.uint8,count=768*512*4,offset=slot+OFFSET).reshape(512,768,4)
+        data[:256,:256,:3]=[7,3,8]
+        data[56:200,256:512,:3]=[33,22,11]
+        with self.assertRaises(ValueError):
+            self.reader.read(0,first_eye_only=True,top_pair_only=True)
+        f=self.reader.read(0,top_pair_only=True)
+        data[:]=0
+        self.assertEqual(f.bgr.shape,(256,512,3))
+        f.meta['cameras']={'cam0':{'height':256},'cam1':{'height':144}}
+        left,right=tower_eyes(f)
+        self.assertTrue(np.all(left==[7,3,8]))
+        self.assertEqual(right.shape,(144,256,3))
+        self.assertTrue(np.all(right==[33,22,11]))
     def test_active_window_rows(self):
         from rooftop_trials import get_eye
         self.reader.width=self.reader.edge=256

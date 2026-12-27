@@ -4,6 +4,8 @@ On the [configured Windows workstation](SETUP.md), double-click `Tower.cmd` at t
 
 The automatic program alternates takeoffs and landings on 07L and 07R. It plays ten 18-second windows across five aircraft, then repeats. Each cut seeks all five simulated circuit tracks to the same scene time. Switch off Auto to let the whole fleet continue taxiing, flying patterns and landing without cuts.
 
+Use `.\Tower.cmd --sky sea-breeze --pipeline` to run the [layered weather](TOWER_SKIES.md) with overlapping display and recognition. The optional worker starts recognition on the next frame while the main thread draws the previous one. The previous frame keeps its own timestamps, both images and label coordinates. There is at most one outstanding job. This adds one frame of preview latency. Leave off `--pipeline` for synchronous preview. Both modes copy just the first two sensor tiles, with the same resolution and optical settings. The live tower uses its existing classifier. The [cross-airport experiments](WEATHER_TRANSFER.md) are offline only.
+
 | Control | Effect |
 |---|---|
 | Drag with the left mouse button | Look around from the rooftop. Manual steering turns Auto off. |

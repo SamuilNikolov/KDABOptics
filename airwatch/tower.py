@@ -1,5 +1,6 @@
 """Stationary image-only tracker and synchronized projection into a movable view."""
 from time import perf_counter
+from concurrent.futures import ThreadPoolExecutor
 
 import cv2
 import numpy as np
@@ -50,6 +51,45 @@ class Recognition:
             self.cost = 1000.*(perf_counter()-start)
             self.last = t
         return self.rows
+
+
+class PairedFrames:
+    """At most one in-flight inference. Keep labels and both images together."""
+    def __init__(self,tracker,pipeline):
+        self.tracker = tracker
+        self.worker = ThreadPoolExecutor(1) if pipeline else None
+        self.pending = None
+
+    def process(self,meta,primary,panorama):
+        rows = self.tracker.step(meta,primary)
+        # The next call can update mutable tracker state during annotation.
+        frozen = [dict(center_px=tuple(r['center_px']),width_px=r['width_px'],
+                       height_px=r['height_px'],model=r['model'],track=r['track']) for r in rows]
+        return meta,primary,panorama,frozen,self.tracker.cost
+
+    def push(self,meta,primary,panorama):
+        if self.worker is None:
+            return self.process(meta,primary,panorama)
+        previous = self.drain()
+        if previous is not None and (previous[0]['seek_stamp']!=meta['seek_stamp'] or
+                                     previous[0]['time_s']>meta['time_s']):
+            self.tracker.reset()
+            previous = None
+        self.pending = self.worker.submit(self.process,meta,primary,panorama)
+        return previous
+
+    def drain(self):
+        pending,self.pending = self.pending,None
+        return pending.result() if pending is not None else None
+
+    def reset(self):
+        self.drain()
+        self.tracker.reset()
+
+    def close(self):
+        if self.worker is not None:
+            self.worker.shutdown(wait=True)
+        self.drain()
 
 
 def project(detail,wide,points):

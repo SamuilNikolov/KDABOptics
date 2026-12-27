@@ -27,12 +27,14 @@ limits.update(calibration.ranges)
 limits.update(coverage=(0,1),density=(.01,3),base_m=(150,10000),thickness_m=(100,7500))
 cloud_keys=['t','coverage','density','base_m','thickness_m']
 limits.update(scale_m=(200,16000),billow=(0,1),sun_kelvin=(1700,12000))
+limits.update(wind_east_mps=(-60,60),wind_north_mps=(-60,60))
 def validate_decks(layers):
     if not isinstance(layers,list) or not 1<=len(layers)<=3:
         raise ValueError('expected one to three cloud layers')
     top=0.
     for row in layers:
-        if not isinstance(row,dict) or set(row)!=set(cloud_keys[1:]+['scale_m','billow']):
+        required=set(cloud_keys[1:]+['scale_m','billow'])
+        if not isinstance(row,dict) or set(row) not in (required,required|{'wind_east_mps','wind_north_mps'}):
             raise ValueError('incomplete cloud layer')
         for name,value in row.items():
             lo,hi=limits[name]
