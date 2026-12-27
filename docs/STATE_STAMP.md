@@ -1,5 +1,7 @@
 # Which timestamp would reduce along-track error?
 
+The [missing timestamp comparison](TAG_GAPS.md) measures the effects of waiting for the next tag or dropping untagged positions.
+
 When the simulated state became older, a hypothetical position timestamp with 50 ms noise raised strict first-decision hits from **157 to 946 out of 2,400 shifts**. The exact transmission time gave only 158. The [one- and two-boundary comparison](SPLIT_SCAN.md) uses the same timing conditions without any extra measurement timestamp.
 
 **The time a receiver saw a message and the time the position was measured are different quantities.** In a simulation we can vary the precision of a hypothetical timestamp attached to the actual position. This establishes what additional timing information might buy. It does not establish that a real provider supplies it, that the timestamp is trustworthy or that it is synchronized to the camera.
