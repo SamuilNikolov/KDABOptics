@@ -10,6 +10,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
+**[Review a 1 Hz camera and position trace](docs/TRACK_REVIEW.md)** in the [Airwatch environment](docs/RECOGNITION.md). Run `python -m airwatch.track_review --timing reported`, then `python -m airwatch.track_review`. The bundled Diamond example shows how an older position can hide a 25 m change and why the camera may still leave the direction uncertain.
+
 Run `python -m airwatch.gateway_demo` for [a 1 Hz timing ambiguity demonstration](docs/GATEWAY_ASYNC.md). It shows when the camera and report stream can look identical under two different causes.
 
 [Single-target timing diagnostics](docs/KINEMATIC_CLOCK.md) compare turns, acceleration, angular tracks and hidden latency without requiring other aircraft or a second receiver.
@@ -18,7 +20,7 @@ Run `python -m airwatch.gateway_demo` for [a 1 Hz timing ambiguity demonstration
 
 [Camera evidence](docs/IMAGE_SUPPORT.md) tests whether changing only the bearings changes the decision. [Shared clock experiments](docs/PEER_CLOCK.md) quantify when other aircraft can help estimate a gateway delay.
 
-**Latest 1 Hz receiver experiment.** Run `python -m airwatch.epoch_demo` in the [Airwatch environment](docs/RECOGNITION.md) to compare a real shift in the simulator with an unreported cache delay on the same camera track. [See the measured gains, false alerts and rooftop recording checklist](docs/EPOCH_RESULTS.md).
+Run `python -m airwatch.epoch_demo` in the [Airwatch environment](docs/RECOGNITION.md) to compare a position shift in the simulator with an unreported cache delay on the same camera track. [See the measured gains, false alerts and rooftop recording checklist](docs/EPOCH_RESULTS.md).
 
 Run `python -m airwatch.sparse_demo` in the Airwatch environment to see when a 25 m backward shift and a stale report look identical. [Review the 1 Hz displacement results](docs/SPARSE_RESULTS.md) for the timing requirements, camera evidence and streaming commands.
 
