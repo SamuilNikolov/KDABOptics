@@ -1,5 +1,7 @@
 # Can later camera observations clarify an earlier discrepancy?
 
+The [sequential study](REVIEW_WATCH.md) measures false confirmations over all four looks and tests what changes when velocity and position have different sampling times.
+
 **Waiting six seconds helped detect some large backward shifts.** Under balanced synthetic delays up to 4.8 s, the fused review increased supported detections from 666 to 962 per 10,800 backward histories. False backward confirmations increased from 2 to 7 per 10,800 controls. Under extreme delays, they increased from 245 to 409. A second look can amplify an error as well as correct one.
 
 [Decisions](metrics/pulse/bridge_review.csv) · [Paired changes](metrics/pulse/bridge_review_pairs.csv) · [Amount estimates](metrics/pulse/bridge_review_amounts.csv) · [Available evidence](metrics/pulse/bridge_review_availability.csv) · [Model](metrics/pulse/bridge_review.json)

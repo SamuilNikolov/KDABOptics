@@ -28,6 +28,8 @@ To see a stale report produce a false estimate and then get withheld, run `pytho
 
 Run `python -m airwatch.bridge_review_stream --demo -160 --delay 2.8` to [review the same fix with later observations](docs/BRIDGE_REVIEW.md). The replay separates the original decision from reviews at 1.5, 3.5 and 6 seconds.
 
+For [one decision across all four looks](docs/REVIEW_WATCH.md), run `python -m airwatch.review_watch_stream --demo -210 --delay 2.8`. This experiment checks whether the velocity field is fresher than the position field.
+
 For an instrumented simulation, try `python -m airwatch.relative_stream --demo 44` and `python -m airwatch.relative_stream --demo 0 --fault both`. The [counter experiment](docs/COUNTER_CLOCK.md) shows how shared timing errors can create a false alert even with a camera.
 
 For a [signed displacement check on each new position](docs/ANCHOR_STREAM.md), run `python -m airwatch.anchor_stream --demo diamond --along-m 60`. The model can leave the direction unresolved. [Camera pointing and timing tests](docs/OPTICAL_FAULTS.md) show how the same model can flag an unshifted aircraft. These are synthetic replays.
