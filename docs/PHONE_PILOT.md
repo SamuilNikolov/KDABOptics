@@ -1,5 +1,7 @@
 # MicaPlex phone pilot · field checklist
 
+After extracting calibrated bearings, use the [offline timing audit](IMAGE_SESSION.md) to check which reported measurements can be paired with camera exposures. Keep separate logs for exposure, measurement, publication and delivery.
+
 Research plan, 22 December 2026. The existing results are synthetic. The first field visit should answer whether the equipment resolves useful outlines, maintains alignment and preserves time. A phone can collect useful images before it qualifies as a calibrated instrument.
 
 ## 1 · Test the optics before buying a rig
