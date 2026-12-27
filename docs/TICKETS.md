@@ -31,9 +31,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-325 | P0 | Active | Estimate alert yield at a common latency budget | Count correctly signed paired responses by 3, 5 and 8 s, with false controls, for immediate and delayed correction on new timing draws. |
 | KD-326 | P1 | Done | Test the support rule on another recording | [Canberra landing](FOOTAGE.md#new-airport-check-at-canberra). All four frozen methods missed 15/15 targets. Unsupported and supported proposals matched their replay contracts. |
 | KD-327 | P0 | Done | Verify the full exploratory aggregates before confirmation | [50 timing blocks](COHERENCE_EXPLORE.md). Counts agree across both tables, all size and angle strata and the corresponding physical allowance rules. |
-| KD-328 | P0 | Active | Separate first-candidate failures from screening losses | Diagnose absence and abstention by direction, displacement and geometry on exploration data, with no threshold selection or access to confirmation rows. |
-| KD-329 | P0 | Active | Trace the first camera gate | Instrument a fixed exploratory subset, separate weak report steps from missing optical paths and compare every replay to its original frozen outcome. |
+| KD-328 | P0 | Done | Separate first-candidate failures from screening losses | [Disjoint outcomes](COHERENCE_LOSSES.md). Under shared delay, 7,050 forward and 5,149 backward shifts out of 9,000 had no candidate. |
+| KD-329 | P0 | Done | Trace the first camera gate | [Instrumented subset](COHERENCE_LOSSES.md#which-check-failed-first). Verified 21,600 histories at both horizons. Shared forward shifts usually failed before the path check. |
 | KD-330 | P1 | Active | Compare a generic pretrained aircraft detector | Compare whole frames and overlapping tiles in color and grayscale on all 88 checks. Include additional unmatched boxes and CPU time. |
+| KD-331 | P0 | Ready | Check earlier motion gates at comparable false-control rates | Freeze the original study. Separately replay weaker motion gates on unreserved timing draws, calibrate cutoffs on separate data and count gains and losses in both directions. |
 
 ## How to use this board
 

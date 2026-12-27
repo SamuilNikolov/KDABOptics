@@ -1,5 +1,7 @@
 # What the camera added at 1 Hz
 
+[Where the missing candidates went](COHERENCE_LOSSES.md)
+
 The full exploratory split comprises 900 simulated timing draws on ten reused optical views, or 9,000 histories per arm and scenario. It includes the earlier [pilot](COHERENCE_PILOT.md). This is a stress test of along-track displacement estimates, with no live feed or independent aircraft position measurement. The [study plan](COHERENCE.md) specifies a separate confirmation period.
 
 **The camera features improved some displacement decisions, but also produced more false responses under shared delay.** Of 9,000 shared-delay controls, 2,068 triggered without additional screening. The calibrated report score released 61 and the score with camera features released 90. On the two shifted arms together, adding camera features raised correctly signed paired responses from 3,171 to 3,312 out of 18,000. Only 870 of the latter were within 5 m of the injected displacement.
