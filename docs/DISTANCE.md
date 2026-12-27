@@ -1,5 +1,7 @@
 # Learning how far to adjust the first optical discrepancy
 
+The [matched follow-up](DISTANCE_FIXED.md) isolates corrections to the distance on an unchanged set of blend decisions.
+
 Can a model improve the distance estimate when the age of a position changes before transmission? Receipt timing cannot expose that change directly. We trained small networks to score possible corrections to a camera-supported change and compared them against [frozen physical and logistic screens](SPLIT_SCAN.md).
 
 [Aggregate results](metrics/pulse/distance.csv) · [Portable model](metrics/pulse/distance.json)
