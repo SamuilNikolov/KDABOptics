@@ -1,5 +1,7 @@
 # How much displacement can the camera comparison support?
 
+The [whole-episode follow-up](HISTORY_FLOOR.md) checks all releases against changing, disappearing and reversing spatial errors.
+
 Instead of treating a 40 m apparent jump as a 40 m displacement, subtract an allowance for time and measurement error. If 12 m remain, the claim is that the true along-track shift exceeded 10 m in the indicated direction. The experiment checks both the decision to claim more than 10 m and whether even that 12 m lower limit overstated the true change.
 
 [Full aggregate table](metrics/velocity/direction_floor.csv) · [Optical velocity comparison](VELOCITY_BIAS.md)
