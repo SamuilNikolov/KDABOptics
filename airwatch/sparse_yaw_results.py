@@ -23,9 +23,9 @@ def availability(active,ns):
                 control_fixes=per[:,0],control_active=(per[:,0]>0).astype(int))
 
 
-def summarize(r,method,alpha,threshold):
-    cases = study.CASES
-    blocks = study.N//12
+def summarize(r,method,alpha,threshold,panel=study,comparisons=('baseline','yaw','frame','pooled','gated')):
+    cases = panel.CASES
+    blocks = panel.N//12
     counts = {k:v.reshape(blocks,-1,len(cases)).sum(axis=1) for k,v in r.items()}
     for j,case in enumerate(cases):
         row = dict(case=case,method=method,target=alpha,threshold_m=threshold,blocks=blocks)
@@ -36,28 +36,28 @@ def summarize(r,method,alpha,threshold):
             if name=='active_histories':
                 denom = 3*denom
             row[name+'_pct'],row[name+'_se'] = ratio(v[:,j],denom)
-            for label in ('baseline','yaw','frame','pooled','gated'):
+            for label in comparisons:
                 row[name+'_'+label+'_pp'],row[name+'_'+label+'_se'] = ratio(
                     v[:,j]-v[:,cases.index(label)],denom)
         yield row
 
 
-def results(folder):
+def results(folder,panel=study,comparisons=('baseline','yaw','frame','pooled','gated')):
     spec = json.loads(MODEL.read_text())
     old = validate(spec)
-    meta,rows,x,ns = study.data(folder)
+    meta,rows,x,ns = panel.data(folder)
     packed = inputs(rows,x,ns)
     labels = targets(meta)
     coverage = availability(packed[0]['active'],ns)
-    size = np.repeat([study.design(i,name)[0] for i in range(study.FIRST,study.FIRST+study.N)
-                      for name in study.clips('test')],len(study.CASES))
+    size = np.repeat([panel.design(i,name)[0] for i in range(panel.FIRST,panel.FIRST+panel.N)
+                      for name in panel.clips('test')],len(panel.CASES))
     for j,alpha in enumerate(LEVELS):
         for key,d in limits(packed,old,spec,j).items():
             if key not in ('original','retrained','orthogonal'):
                 continue
             for threshold in THRESHOLDS:
                 r = outcomes(d,ns,labels,size,threshold)
-                yield from summarize(dict(r,**coverage),key,alpha,threshold)
+                yield from summarize(dict(r,**coverage),key,alpha,threshold,panel,comparisons)
 
 
 if __name__=='__main__':

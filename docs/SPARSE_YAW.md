@@ -1,5 +1,7 @@
 # Pointing correction when seven in ten matches are missing
 
+The [buffered camera study](YAW_BUFFER.md) tests longer retention and processing time while keeping the 1 Hz report deadlines unchanged.
+
 **Pooling delivered reference readings over a short window helped.** In a second simulation with independent timing draws the per-frame median flagged 361 of 1,200 unshifted histories. Requiring agreement across several landmarks and times and falling back to the original view reduced this to **44**. That is a 26.42 percentage point reduction (paired SE 1.22) versus the per-frame median and 6.92 points (SE 0.94) versus leaving yaw uncorrected. The stable camera still gave only two flags.
 
 **Blanking frames without agreement cost most of the useful detections.** It reduced 44 control flags to 13 but supported only 85 of 2,400 shifts, down from 422. Every history had at least one usable fix. Counting histories alone would miss the loss of continuity.
