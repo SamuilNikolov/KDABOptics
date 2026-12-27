@@ -1,5 +1,7 @@
 # Choosing the optical check from receiver timing
 
+The [irregular-clock follow-up](PHASE.md) tests whether accumulated jitter explains apparent phase changes. The [background timing study](STATION_GAP.md) tests shared queues using other streams without seeing their positions.
+
 **Under a shared queue, switching reduced unshifted responses from 272 to 64 and increased strict hits from 214 to 267.** On ordinary timing it retained 773 strict hits against 779 from the reference. It did not resolve a stale state that was already old before transmission.
 
 The [frozen transfer comparison](SCAN_TRANSFER.md) found a tradeoff. The ordinary camera detector kept more accurate responses when timing was stable. A more conservative physical screen suppressed many false responses when the receiver shared a new delay with the API. Here we ask whether a change in the arrival pattern tells us when to switch between them. The detector has no independent measurement timestamp.
