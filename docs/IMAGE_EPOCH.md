@@ -10,6 +10,8 @@ There was a major cost. The rule missed almost every A320neo displacement in the
 
 The [geometry follow-up](IMAGE_GEOMETRY.md) tests whether stronger motion evidence can recover the missed jet approaches under the same timing conditions.
 
+For feeds with only intermittent measurement timestamps, see the [missing timestamp comparison and replay reader](IMAGE_SPARSE.md).
+
 ```powershell
 python -m airwatch.image_epoch_stream --demo 0 --lag 2.8
 python -m airwatch.image_epoch_stream --demo -55 --lag 2.8

@@ -18,7 +18,17 @@ def check(ds,spec,source,method,budget):
 
 
 def verify(ds,source,method,cut,batches,reader_factory):
+    sample = model.measurement(ds[3],source)[0]
+    expected = (results.first(len(ds[1]),idx,screens[method],labels,y,method,cut,ds[3][:,0])
+                for idx,_,screens,labels,y in batches)
+    return verify_decisions(ds,sample,expected,reader_factory)
+
+
+def verify_decisions(ds,sample,decisions,reader_factory):
+    """Replay all arrivals, even if a batch policy skipped untagged reports."""
     lengths,ns,c,r = ds
+    if sample.shape!=(len(r),):
+        raise ValueError('expected one timestamp field per release')
     frames = []
     for group in np.split(c,np.cumsum(lengths)[:-1]):
         tape = []
@@ -26,12 +36,10 @@ def verify(ds,source,method,cut,batches,reader_factory):
             objects = [obj[:4].tolist() for obj in row[2:].reshape(-1,5) if obj[3]>0.]
             tape.append((row[1],row[0],objects))
         frames.append(tape)
-    sample = model.measurement(r,source)[0]
     calls = []
     issued = []
     worst = 0.
-    for sign,(idx,_,screens,labels,y) in zip(model.SIGNS,batches,strict=True):
-        expected = results.first(len(ns),idx,screens[method],labels,y,method,cut,r[:,0])
+    for sign,expected in zip(model.SIGNS,decisions,strict=True):
         offset = 0
         for i,n in enumerate(ns.tolist()):
             reader = reader_factory()
