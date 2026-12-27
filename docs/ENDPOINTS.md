@@ -1,5 +1,7 @@
 # Measuring the first reported shift at 1 Hz
 
+The [timestamp sensitivity study](TAG_PRECISION.md) tests this fit across 20–500 ms of simulated timing noise and repeated confirmations.
+
 **The previous estimator could miss a shift that arrived on the newest report.** Allowing the change to occur on either end of the available motion history reduced mean absolute error from 40.22 to 4.62 m on the same 1,613 supported large shifts. This required a simulated position measurement clock with 50 ms jitter and a camera corrected using eight static references. Without those aids the change gave no clear benefit.
 
 [Paired results](metrics/pulse/endpoint.csv) · [Original range study](AID_RANGE.md) · [Timing and camera assumptions](MEASUREMENT_AIDS.md)
