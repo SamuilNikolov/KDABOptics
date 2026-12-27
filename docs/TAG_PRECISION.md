@@ -1,5 +1,7 @@
 # How accurate must the measurement timestamp be?
 
+The [unknown quality study](TAG_ADAPT.md) tests causal methods for changing clock noise and includes a [streaming demonstration](TAG_STREAM.md).
+
 **A variable timing error was more damaging than a constant offset.** With a simulated 50 ms position clock and surveyed camera bearings the verified 1 Hz check flagged zero of 1,200 unshifted controls. Adding a constant ±150 ms still gave zero. Raising random jitter to 200 ms flagged 114 controls. Giving just 10% of the 50 ms timestamps an extra 450 ms flagged 27. A low average delay alone is an inadequate test of the clock.
 
 [All clock settings](metrics/pulse/tag_precision.csv) · [Repeated decisions](metrics/pulse/tag_votes.csv) · [Point estimate](ENDPOINTS.md) · [Sensor assumptions](MEASUREMENT_AIDS.md)
