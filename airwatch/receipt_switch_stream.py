@@ -70,9 +70,13 @@ class Switched(PathMonitor):
 
 
 def replay(events,target,spec,rule='joint',mode='both',clock='original'):
+    return keyed(events,target,Switched(spec,rule,mode,clock))
+
+
+def keyed(events,target,agent):
     """First response only. Run exact pending deadlines before later input."""
     reader = EpochStream(target)
-    agent = reader.monitor = Switched(spec,rule,mode,clock)
+    reader.monitor = agent
     adapter = Adapter(target,'key_carry')
     emitted = {}
     for event in events:
@@ -90,7 +94,7 @@ def replay(events,target,spec,rule='joint',mode='both',clock='original'):
         if own and event['kind'] in ('position_receipt','report') and token is None:
             raise ValueError('opaque position token required')
         joined = list(adapter.run([event]))
-        if own and event['kind']=='position_receipt':
+        if own and event['kind']=='position_receipt' and hasattr(agent,'receipts'):
             agent.receipts.append((now,seconds(payload['capture_s'])))
         for item in joined:
             if item['kind']=='report':

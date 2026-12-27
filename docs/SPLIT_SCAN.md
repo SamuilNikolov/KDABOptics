@@ -1,5 +1,7 @@
 # Looking for a second change at 1 Hz
 
+The [distance experiment](DISTANCE.md) trains a small network to score metre adjustments and measures how much the adjustment itself helps on identical first responses.
+
 The [frozen transfer test](SCAN_TRANSFER.md) checks the same screens under ordinary timing, shared delay, changing speed error and irregular emissions.
 
 A position discrepancy and an unreported change in state age may occur seconds apart. A one-step fit can merge them or miss the second. This experiment tests whether allowing two changes helps **without a measurement timestamp**. Equal and opposite shifts that cancel at the same update still cannot be recovered from positions alone.
