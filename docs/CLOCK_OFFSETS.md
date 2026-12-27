@@ -1,5 +1,7 @@
 # When report age changes separately from position
 
+[Follow-up comparing three ways to handle a missing timestamp](CLOCK_GAPS.md)
+
 A three-second gap in the second clock changed the result substantially. In the broadside test with a half-second age change three seconds before displacement, early correction recovered 173 of 360 signed shifts with complete timing. With the gap, it recovered only 25. False responses rose from 1 to 9 on the same 180 controls. The gap was imposed in simulation. No service delay distribution was inferred from footage.
 
 [All 144 aggregate rows](metrics/pulse/clock_offsets.csv) · [Replay](../airwatch/clock_offsets.py) · [Prior correction rules](CLOCK_PRECHECK.md) · [Offline clock audit](WITNESS_AUDIT.md)
