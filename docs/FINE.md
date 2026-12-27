@@ -1,5 +1,7 @@
 # Measuring small along-track shifts at 1 Hz
 
+The [temporary age experiment](REBOUND.md) tests a separate approach when the measurement clock is unavailable.
+
 **With a simulated independent position clock at 50 ms precision, the new camera-supported scan measured 273 of 600 shifts of 15 m within 5 m, up from 21.** That is 45.5% versus 3.5%, a paired gain of 42.00 percentage points (SE 1.89). One of 300 matched unshifted histories triggered versus zero before. Of the 273 hits, 264 arrived within six seconds. Among 318 verified post-onset responses the new scan gave the wrong sign once.
 
 **The clock assumption dominates.** Without a separate measurement timestamp, the same screen responded on 780 of 1,200 unshifted histories. A 300 ms clock step alone also broke calibration. This experiment leaves the default detector unchanged. Neither receipt time nor the age of an API snapshot establishes the measurement time of a position.
