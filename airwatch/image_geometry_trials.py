@@ -1,0 +1,42 @@
+"""Independent timing seeds for a predeclared repeat on the same camera clips."""
+import argparse
+from contextlib import contextmanager
+from datetime import datetime
+from pathlib import Path
+import time
+
+from . import image_epoch_trials as study
+
+
+# Include the seed range in the archive name and the manifest's image_split.
+REPEAT = 'geometry883000x200'
+DESIGN = ('test',883000,200)
+
+
+@contextmanager
+def registered():
+    """Expose the extra split only for the duration of a single CLI operation."""
+    if REPEAT in study.SETS:
+        raise RuntimeError('repeat already registered')
+    study.SETS[REPEAT] = DESIGN
+    try:
+        yield REPEAT
+    finally:
+        del study.SETS[REPEAT]
+
+
+def data(root,count=None):
+    with registered() as split:
+        return study.data(root,split,count=count)
+
+
+if __name__=='__main__':
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('cache',type=Path)
+    p.add_argument('root',type=Path)
+    p.add_argument('--until',type=datetime.fromisoformat,required=True)
+    a = p.parse_args()
+    if a.until.tzinfo is None or not 0<a.until.timestamp()-time.time()<=36000.:
+        p.error('use a deadline within ten hours')
+    with registered() as key:
+        study.run(a.root,a.cache,key,a.until.timestamp())

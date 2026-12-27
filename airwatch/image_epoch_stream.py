@@ -18,6 +18,9 @@ class Reader:
         self.cut = model.validate(spec)['cuts'][profile][method][budget]
         self.sigma = model.measurement(np.empty((0,19)),profile)[1]
         self.method = method
+        self.reset()
+
+    def reset(self):
         self.now = -np.inf
         self.frames = {}
         self.previous = None
@@ -42,6 +45,10 @@ class Reader:
         self.frames[t] = x
         self.now = arrival
 
+    def score(self,arrays):
+        link,screens = model.compare(*arrays,np.zeros(len(arrays[0]),int),self.sigma)
+        return link,screens[self.method]
+
     def report(self,release,api,sample,point,velocity):
         row = np.array([release,api,*point,*velocity],float)
         if (len(point)!=3 or len(velocity)!=3 or not np.isfinite(row).all()
@@ -65,10 +72,9 @@ class Reader:
         # Freeze the previous match at the instant it was released.
         window = [current] if self.previous is None else [self.previous,current]
         arrays = [np.stack(x) for x in zip(*window,strict=True)]
-        link,screens = model.compare(*arrays,np.zeros(len(window),int),self.sigma)
+        link,(eligible,score,value) = self.score(arrays)
         self.previous = current
         self.now = release
-        eligible,score,value = screens[self.method]
         if self.first is None and eligible[-1] and abs(score[-1])>self.cut:
             self.first = dict(release_s=float(release),exposure_s=float(closest),
                               displacement_m=float(value[-1]),score=float(score[-1]),

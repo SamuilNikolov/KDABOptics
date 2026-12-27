@@ -12,6 +12,12 @@ from .image_epoch_stream import Reader
 
 
 def check(ds,spec,source,method,budget):
+    cut = spec['cuts'][source][method][budget]
+    return verify(ds,source,method,cut,model.batch(ds,source),
+                  lambda:Reader(spec,source,method,budget))
+
+
+def verify(ds,source,method,cut,batches,reader_factory):
     lengths,ns,c,r = ds
     frames = []
     for group in np.split(c,np.cumsum(lengths)[:-1]):
@@ -24,12 +30,11 @@ def check(ds,spec,source,method,budget):
     calls = []
     issued = []
     worst = 0.
-    for sign,(idx,_,screens,labels,y) in zip(model.SIGNS,model.batch(ds,source),strict=True):
-        cut = spec['cuts'][source][method][budget]
+    for sign,(idx,_,screens,labels,y) in zip(model.SIGNS,batches,strict=True):
         expected = results.first(len(ns),idx,screens[method],labels,y,method,cut,r[:,0])
         offset = 0
         for i,n in enumerate(ns.tolist()):
-            reader = Reader(spec,source,method,budget)
+            reader = reader_factory()
             camera = frames[i//len(model.study.CASES)]
             k = 0
             for j in range(offset,offset+n):

@@ -13,12 +13,12 @@ BUDGET = model.BUDGETS[0]
 REFERENCE = 'agreement'
 
 
-def masks():
-    role,start,n = model.study.SETS['test']
+def masks(split='test'):
+    role,start,n = model.study.SETS[split]
     names = model.study.base.clips(role)
     i = np.arange(n*len(names)*9)
     yield 'all',i>=0
-    extra = np.repeat([model.study.design('test',j,name)[2]
+    extra = np.repeat([model.study.design(split,j,name)[2]
                        for j in range(start,start+n) for name in names],9)
     for a,b in model.previous.study.AGES:
         yield f'age_{a}_{b}',(extra>=a)&(extra<b)

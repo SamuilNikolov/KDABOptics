@@ -77,8 +77,10 @@ def norm(x):
     return np.linalg.norm(x,axis=-1)
 
 
-def link(point,velocity,sample,exposure,objects,available,uncertainty):
+def link(point,velocity,sample,exposure,objects,available,uncertainty,*,floor=.15):
     """Rank candidate bearings by transverse distance. Track keys only check continuity."""
+    if not .02<=floor<=1.:
+        raise ValueError('invalid minimum projected fraction')
     speed = norm(velocity)
     dt = np.where(available,exposure-sample,0.)
     location = point+dt[:,None]*velocity
@@ -94,18 +96,18 @@ def link(point,velocity,sample,exposure,objects,available,uncertainty):
     projected = unit-dot(unit,ray)[:,None]*ray
     lever = norm(projected)
     ok = (available&(speed>=8.)&(speed<=90.)&(span[:,0]<200.)
-          &(span[:,0]+8.<span[:,1])&(lever>=.15))
-    delta = dot(location,projected)/np.maximum(lever**2,.15**2)
-    noise = np.hypot(3.,.00035*norm(location))/np.maximum(lever,.15)
+          &(span[:,0]+8.<span[:,1])&(lever>=floor))
+    delta = dot(location,projected)/np.maximum(lever**2,floor**2)
+    noise = np.hypot(3.,.00035*norm(location))/np.maximum(lever,floor)
     scale = np.hypot(noise,speed*uncertainty)
     return dict(valid=ok,ray=delta,scale=scale,lever=lever,slot=j,
                 track=objects[a,j,3],speed=speed,unit=unit)
 
 
-def compare(row,sample,exposure,objects,available,index,uncertainty):
+def compare(row,sample,exposure,objects,available,index,uncertainty,*,floor=.15):
     """No sample truth, identities, true ages or position labels enter this routine."""
     p,v = row[:,2:5],row[:,5:8]
-    a = link(p,v,sample,exposure,objects,available,uncertainty)
+    a = link(p,v,sample,exposure,objects,available,uncertainty,floor=floor)
     prev = np.maximum(0,np.arange(len(row))-1)
     dt = np.where(available,sample,0.)
     gap = dt-dt[prev]
@@ -118,6 +120,7 @@ def compare(row,sample,exposure,objects,available,index,uncertainty):
               &(abs(gap)<=6.)&(dot(a['unit'],a['unit'][prev])>.94))
     s1 = a['scale']
     s2 = np.hypot(np.hypot(4.25,1.8*gap),np.sqrt(2.)*norm(mean)*uncertainty)
+    a['step_scale'] = s2
     ray = a['ray']
     ray_score = np.sign(ray)*np.maximum(0.,np.abs(ray)-10.)/s1
     motion_score = np.sign(step)*np.maximum(0.,np.abs(step)-10.)/s2
@@ -134,7 +137,7 @@ def compare(row,sample,exposure,objects,available,index,uncertainty):
     return a,screens
 
 
-def batch(ds,source,arms=SIGNS,*,assumed=None):
+def batch(ds,source,arms=SIGNS,*,assumed=None,floor=.15):
     lengths,ns,frames,r = ds
     index = np.repeat(np.arange(len(ns)),ns)
     clip = index//len(study.CASES)
@@ -147,14 +150,14 @@ def batch(ds,source,arms=SIGNS,*,assumed=None):
     for sign in arms:
         row = r[:,:8].copy()
         row[:,2:5] += sign*r[:,16:19]
-        a,screens = compare(row,sample,exposure,objects[:,:,:4],available,index,uncertainty)
+        a,screens = compare(row,sample,exposure,objects[:,:,:4],available,index,uncertainty,floor=floor)
         verified = objects[np.arange(len(r)),a['slot'],4]>0.
         yield index,a,screens,verified,sign*r[:,15]
 
 
-def calibrate(ds,source):
+def calibrate(ds,source,*,floor=.15):
     _,ns,_,_ = ds
-    index,_,screens,_,_ = next(batch(ds,source,(0.,)))
+    index,_,screens,_,_ = next(batch(ds,source,(0.,),floor=floor))
     cuts = {}
     for name,(ok,z,_) in screens.items():
         v = np.zeros(len(ns))
