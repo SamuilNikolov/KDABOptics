@@ -1,5 +1,7 @@
 # Which timestamp would reduce along-track error?
 
+The [one- and two-boundary comparison](SPLIT_SCAN.md) uses the same timing conditions without any extra measurement timestamp.
+
 **The time a receiver saw a message and the time the position was measured are different quantities.** In a simulation we can vary the precision of a hypothetical timestamp attached to the actual position. This establishes what additional timing information might buy. It does not establish that a real provider supplies it, that the timestamp is trustworthy or that it is synchronized to the camera.
 
 A useful field checklist is to record original position-specific times, local receipt times and frame exposure times separately. Document each clock, precision, time base, reset behavior and any extrapolation or caching upstream. Do not convert receiver or snapshot time into measurement time simply by changing a field name.
