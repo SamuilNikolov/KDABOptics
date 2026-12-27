@@ -1,5 +1,7 @@
 # Offline real-video checks
 
+[Pretrained generic detector on all 88 checks](COCO_AIR.md)
+
 A pan or zoom can move the entire background through the fixed tower tracker. These tests measure transfer to that situation. The figures are sparse checks on individual clips, not estimates of airport-wide accuracy. There is no synchronized ADS-B, surveyed camera pose or independent position truth for these videos. Do not derive metres, speed, identity or spoofing performance from them.
 
 ## Media and attribution
