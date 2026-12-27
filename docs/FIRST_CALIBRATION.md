@@ -4,6 +4,8 @@
 
 [All 240 comparisons](metrics/pulse/first_calibration.csv) · [Fitted parameters](metrics/pulse/first_calibration.json)
 
+[What happens when latency cancels the shift?](AGE_CANCEL.md)
+
 ## What the error describes
 
 Every estimate is evaluated on the **first** original two-fix bound exceeding 10 m in absolute value. These are 3,154 of the 32,400 histories on the new panel, including controls, incorrect triggers and links that cannot be verified. The rest have no first estimate. The target is signed displacement at that release. A correct directional claim requires the whole interval to clear ±10 m on the correct side, a true shift over 10 m and a verified association. An interval on an unverified link must include both zero and the displacement to count as covered.
