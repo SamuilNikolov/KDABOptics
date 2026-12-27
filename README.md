@@ -10,6 +10,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
+For a [signed displacement check on each new position](docs/ANCHOR_STREAM.md), run `python -m airwatch.anchor_stream --demo diamond --along-m 60`. The model can leave the direction unresolved. [Camera pointing and timing tests](docs/OPTICAL_FAULTS.md) show how the same model can flag an unshifted aircraft. These are synthetic replays.
+
 **[Review a 1 Hz camera and position trace](docs/TRACK_REVIEW.md)** in the [Airwatch environment](docs/RECOGNITION.md). Run `python -m airwatch.track_review --timing reported`, then `python -m airwatch.track_review`. The bundled Diamond example shows how an older position can hide a 25 m change and why the camera may still leave the direction uncertain.
 
 Run `python -m airwatch.gateway_demo` for [a 1 Hz timing ambiguity demonstration](docs/GATEWAY_ASYNC.md). It shows when the camera and report stream can look identical under two different causes.

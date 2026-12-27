@@ -1,5 +1,7 @@
 # When camera pointing and hidden state age change together
 
+The [combined age and yaw study](YAW_AGE.md) independently varies the onset of each error and evaluates signed allowances by displacement size.
+
 The [static reference follow-up](LANDMARKS.md) tests whether separate measurements of the camera direction can recover the stable-camera result.
 
 **A quarter-degree pointing change broke the original rule.** It flagged 141 of 1,200 unshifted histories above 10 m (11.75%). Another 450 ms of state age alone produced 76/1,200 (6.33%). With ordinary timing the count was 0/1,200. A camera can agree with a mistaken displacement if its own reference has changed. Treat the [streaming output](ANCHOR_STREAM.md) as an experimental diagnostic. Do not interpret a limit as evidence of a specific cause.
