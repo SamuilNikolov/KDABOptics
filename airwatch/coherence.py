@@ -54,7 +54,10 @@ class Linear:
 
     def score(self,obs):
         x = design(obs,self.camera)
-        return np.clip((x-self.mean)/self.scale,-6.,6.)@self.coef
+        # A matrix product can reorder floating-point additions with batch shape.
+        # A tied control must stay tied when replayed alongside its shifted arms.
+        scaled = np.clip((x-self.mean)/self.scale,-6.,6.)
+        return np.sum(scaled*self.coef,axis=-1)
 
 
 def learn(rows,camera=True):

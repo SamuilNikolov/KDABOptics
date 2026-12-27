@@ -49,3 +49,30 @@ python -B -m airwatch.coherence_report Results/Recognition/weather/screen Result
 The exclusive end must be a completed 18-batch boundary. The default report starts at batch 180 and cannot read beyond 1079. Use a fresh destination. Confirmation requires the separate `--blind` flag and starts at 1080.
 
 Primary confirmation uses every complete reserved block before the deadline. Compare fusion with the original rule on shared-delay controls and retention of forward and backward shifts under a new API delay, at first response. Report all five methods, both horizons and all stress profiles even if confirmation fails. If no reserved block completes, label the findings exploratory. No re-selection of the primary score on exploratory results.
+
+## Supplemental paired camera comparison
+
+[Incremental evidence audit](../airwatch/coherence_camera.py) uses the frozen `report` and `fusion` screens. Each uses the same 1% calibration target with its own fitted cutoff. For an active candidate, release and abstention are mutually exclusive. A history with no camera-supported response is counted as absent, separately from abstention. These three counts sum to all histories. Control releases are undesirable. Correct paired shifts are desirable. A change to one does not guarantee improvement in the other.
+
+The output counts histories selected only by fusion and only by the report score for each metric. Their difference gives the paired effect. Divide it by the full number of histories in the stratum, including misses. Uncertainty uses the sample standard deviation across complete 18-batch paired differences divided by the square root of the block count. Leave it blank for a single block. The six size rows and three geometry rows each partition the same histories. Do not sum the two partitions together.
+
+Geometry groups use nominal synthetic velocity projected perpendicular to the viewing direction, divided by speed. Compute the median fraction over seconds 4 through 9.75 of each view at 0.25 s intervals. Use this only for analysis so that even missed detections receive an assignment. The ten test views span unusually little transverse motion.
+
+| Median transverse fraction | Views | Approximate speed |
+|---|---|---:|
+| Below 10% | 2 A320neo landings | 69 m/s |
+| 10% to below 15% | 2 A320neo departures | 65 m/s |
+| 15% or more | 6 DA62 departures and landings | 33–37 m/s |
+
+There are no broadside controls in these recordings. Direction, aircraft, phase and speed vary alongside geometry, so a contrast between groups does not isolate a causal effect of camera angle.
+
+```powershell
+python -B -m airwatch.coherence_camera Results/Recognition/weather/screen Results/Recognition/weather/Cadence836 Results/camera.csv --end 360
+python -B -m unittest airwatch.test_coherence_camera
+```
+
+Use the same exclusive end and split as the main report. For confirmation append `--blind` and use a completed boundary above 1080.
+
+### Calibration reproducibility
+
+Before examining exploratory outcomes, we found that batched dot products could change a tied score by about 10⁻¹⁶ when the control was evaluated alongside its two shifted copies. That released 16 rather than 15 controls in the worst calibration case for first-response fusion and revised report scoring. Explicit per-row summation restored bitwise equality between isolated and paired scoring. The worst profile now releases 15/1,512 controls for all three calibrated rules at both horizons. The features, candidate gate, loss, target and decision rule are unchanged.

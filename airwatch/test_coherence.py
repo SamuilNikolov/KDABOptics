@@ -17,6 +17,15 @@ def fixture(n=110):
 
 
 class ScreenTests(unittest.TestCase):
+    def test_calibration_ties_survive_batch_shape(self):
+        a = fixture(240)
+        cal = a[110:]
+        for name,(score,cut) in m.train(a[:110],cal).items():
+            solo = score(m.inputs(cal[:,:,0]))
+            joint = score(m.inputs(cal))[:,:,0]
+            np.testing.assert_array_equal(solo,joint,err_msg=name)
+            self.assertTrue(((joint>cut).sum(axis=0)<=1).all())
+
     def test_budget(self):
         x = np.arange(300,dtype=float).reshape(100,3)
         active = np.ones_like(x,bool)
