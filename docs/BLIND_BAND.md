@@ -1,5 +1,7 @@
 # Estimating signed displacement without a sample clock
 
+The [directional follow-up](BLIND_DIRECTION.md) examines what happens when a displacement clears, reverses or is confounded by an unexpectedly long delay.
+
 **On 5,968 supported shifts, the small neural model cut mean absolute error from 32.43 m to 16.19 m.** The paired reduction was 16.24 m (SE 0.78 m). It measured only 15 more shifts within 5 m, a gain of 0.07 percentage points across all 21,600 shifted histories (SE 0.33). Most of the improvement came from reducing large errors. The results give little evidence of improved precision at the 5 m tolerance.
 
 The test uses one camera and a synthetic 1 Hz position feed with no independent position measurement timestamp. The earlier [untimed detector](UNTIMED.md) determines when to issue a result. The point comparison holds its direction, lower estimate and first qualifying release fixed. The separate interval experiment asks how much uncertainty remains if the interval must cover every eligible release.
