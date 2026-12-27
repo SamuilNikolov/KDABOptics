@@ -1,10 +1,35 @@
 # Which timestamp would reduce along-track error?
 
-The [one- and two-boundary comparison](SPLIT_SCAN.md) uses the same timing conditions without any extra measurement timestamp.
+When the simulated state became older, a hypothetical position timestamp with 50 ms noise raised strict first-decision hits from **157 to 946 out of 2,400 shifts**. The exact transmission time gave only 158. The [one- and two-boundary comparison](SPLIT_SCAN.md) uses the same timing conditions without any extra measurement timestamp.
 
 **The time a receiver saw a message and the time the position was measured are different quantities.** In a simulation we can vary the precision of a hypothetical timestamp attached to the actual position. This establishes what additional timing information might buy. It does not establish that a real provider supplies it, that the timestamp is trustworthy or that it is synchronized to the camera.
 
 A useful field checklist is to record original position-specific times, local receipt times and frame exposure times separately. Document each clock, precision, time base, reset behavior and any extrapolation or caching upstream. Do not convert receiver or snapshot time into measurement time simply by changing a field name.
+
+## Held results
+
+The primary improvement was **32.88 percentage points** (paired SE 0.80) on hidden age onset. Responses on 1,200 matched zero-shift controls fell from 381 to zero (−31.75 points, SE 1.85). Zero observed in this specific sample does not establish a zero field rate. Of the 946 strict hits, 893 arrived within six seconds of the spatial intervention. The +3.5 s revision retained 905 strict hits overall. Delaying the distance estimate did not improve the total.
+
+| Timing source on age onset | Control responses | Verified post-onset | Strict hits | Conditional MAE |
+|---|---:|---:|---:|---:|
+| Raw | 381 | 776 | 157 | 17.42 m |
+| Exact transmission time | 399 | 826 | 158 | 17.49 m |
+| Exact position time | 0 | 1,118 | 964 | 2.59 m |
+| 20 ms noise | 0 | 1,127 | 981 | 2.60 m |
+| 50 ms noise | 0 | 1,127 | 946 | 2.96 m |
+| 100 ms noise | 0 | 1,090 | 767 | 4.00 m |
+| 200 ms noise | 16 | 422 | 206 | 6.45 m |
+| 50 ms plus constant bias | 0 | 1,118 | 916 | 2.95 m |
+| 50 ms plus clock jump | 50 | 1,015 | 289 | 9.97 m |
+| 50 ms with missing tags | 147 | 406 | 144 | 14.65 m |
+| Hold a filtered lag on missing tags | 82 | 644 | 281 | 9.29 m |
+| Filtered 100 ms noise | 0 | 1,109 | 771 | 4.08 m |
+
+Each row reuses the same 2,400 shifted histories and 1,200 controls. Input correction changes which histories get a response. On the **579 shifted histories** with verified post-onset responses from both raw and 50 ms, mean absolute error decreased by 11.04 m (SE 0.39). The small hit advantage for 20 ms over the exact timestamp does not imply that adding noise helps. This detector has fixed decision thresholds and conditional coverage changes.
+
+The 50 ms intervention was least effective for **15 m shifts**, with 30 strict hits out of 600, versus 5 raw. At 25, 40 and 60 m it achieved 240, 336 and 340 hits respectively, against 36, 58 and 58. The 50 ms improvement persisted in other conditions, including speed drift (168 → 738), a receiver outage (126 → 726) and age recovery (178 → 880), each out of 2,400. Missing position tags and a clock jump are separate stress tests and substantially degraded the result.
+
+[Complete results by size, horizon and condition](metrics/pulse/state_stamp.csv). Generating development and test checkpoints took 21 minutes of wall time with concurrent workloads. The 302,400 test arms replay short synthetic observations under different interventions. They do not represent 302,400 independent flights.
 
 ## Intervention
 
