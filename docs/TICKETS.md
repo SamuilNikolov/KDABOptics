@@ -99,6 +99,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-383 | P0 | Done | Re-evaluate identity as displacement increases | [Replay on 20 simultaneous pairs](REPORT_ASSOCIATION.md) found 1,239 wrong matches with a +120 m shift using nearest. Optical speed withheld every wrong score in these views. Two fast targets defeated that check in projection. |
 | KD-384 | P0 | Done | Continue through a simultaneous ID swap without trusting shifted radio coordinates | [Two motion rules](REPORT_ASSOCIATION.md#following-the-optical-path) recovered all 699 swapped matches on projected points. Both reduced coverage in rendered rain. |
 | KD-385 | P0 | Ready | Separate depth noise from motion discontinuities | Compare angular and depth innovations against the two continuation rules on new simulated paths with depth changes, turns and short losses. Include 1 Hz controls, close substitutions and the original rain regression. |
+| KD-386 | P0 | Done | Display position age as a projected range in the video | [Age display](CAMERA_GEOMETRY_REPLAY.md#what-the-blue-interval-means-in-the-demo) covered all 258 large stale gaps but left only 79 of 451 backward 40 m shifts outside the band. |
+| KD-387 | P0 | Done | Quantify calibration sensitivity with the same pixels | [49-pair replay](CAMERA_GEOMETRY_REPLAY.md) varied heading, pitch, focal length, spacing and origin independently. The short rooftop pair was highly sensitive to differential yaw. |
+| KD-388 | P0 | Ready | Check calibration independently before reporting discrepancies | Fit camera pose and focal length using static landmarks only. Verify held-out landmark errors and residual aircraft errors under pose and zoom changes. Count withheld data and compare with uncorrected KD-387. |
 
 ## How to use this board
 

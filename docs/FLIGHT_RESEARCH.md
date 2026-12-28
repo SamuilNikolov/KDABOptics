@@ -4,6 +4,8 @@
 
 ## What the camera can support
 
+The [calibration replay](CAMERA_GEOMETRY_REPLAY.md) isolates how small pose and focal errors change position and speed on fixed simulated tracks. The real panning clip lacks that independent calibration.
+
 A panning telephoto recording shows a head-on approach, a close pass and tire smoke. We used a known aircraft type, its gear dimensions, a published runway axis, a nominal aiming block and hand-picked wheel positions. No archived positions or speeds went into the image scale or motion fit. Flight data entered the time alignment. The fit is retrospective and requires calibration.
 
 - During a 0.818 s ground-reference window, 14 hand-marked frames gave **138.5 kt** using [nominal FAA paint dimensions, section 2.6](https://www.faa.gov/documentLibrary/media/Advisory_Circular/150_5340_1l.pdf) and [Airbus wheel geometry](https://www.airbus.com/sites/default/files/2023-05/Airbus-techdata-AC-A320_0523.pdf#page=46). Weak perspective gave 138.9 kt. The internal scatter of 0.45 m excludes systematic errors in the physical references.
