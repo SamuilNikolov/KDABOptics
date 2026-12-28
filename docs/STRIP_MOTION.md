@@ -58,6 +58,8 @@ Each history has a control and two ±40 m steps along the runway. A response req
 
 **Decision** Keep this method separate from tower alerts. An independent lateral observation and a reliable measurement timestamp matter more than stricter quality filtering. A useful next test is a genuinely separate viewpoint with its own calibration and clock errors. Multiple lenses on the same mast offer very little depth separation.
 
+The [two-view follow-up](PAIR_MOTION.md) compares perpendicular and parallel separations with an independent simulated second camera. It also tests the effect of switching targets in one view.
+
 ## Reproduce
 
 [Evaluation optics](metrics/strip_motion/evaluation_camera.csv) · [Evaluation comparisons](metrics/strip_motion/evaluation_comparison.csv) · [Development optics](metrics/strip_motion/development_camera.csv) · [Development comparisons](metrics/strip_motion/development_comparison.csv)

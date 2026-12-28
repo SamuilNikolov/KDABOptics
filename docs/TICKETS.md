@@ -70,8 +70,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-354 | P0 | Done | Separate geometry and bad timing | [Per-view geometry replay](STRIP_MOTION.md). Stricter angle and support gates lost many true shifts. Hidden age and slow lateral drift both produced frequent false responses. |
 | KD-355 | P0 | Active | Validate an optical height measurement | [Conditional plane fit](STRIP_MOTION.md) measures local up when orientation is known. Recover pitch from independent visual references and recheck against synthetic truth. Withhold unsupported sky altitude on real passes. |
 | KD-356 | P1 | Ready | Verify transfer to new footage | Seek independently timed reusable footage and a denser flight record, separate fitting from evaluation, and record negative findings. |
-| KD-357 | P0 | Ready | Remove dependence on a fixed lateral position | Test independent viewpoints with pointing and timing noise against the same lateral drift controls. Account for optical identity, abstentions and station error at each baseline. Compare against the [analytical bounds](PAIRED_BEARINGS.md). |
+| KD-357 | P0 | Done | Remove dependence on a fixed lateral position | [Two-camera motion replay](PAIR_MOTION.md). A simulated second view 250 m across recovered 86.6% of shifts during slow lateral drift. The same setup recovered just 12.0% with extra hidden report age. |
 | KD-358 | P1 | Done | Check wheel-spacing stability under brightness changes | [631 frames from one real pass](FLIGHT_RESEARCH.md#can-brightness-changes-break-the-wheel-measurement). Check hand-labeled centers, shifted regions, exposure sensitivity and abstention. Independent weather validation remains open under KD-349. |
+| KD-359 | P0 | Ready | Confirm two-camera geometry using independently processed imagery | Collect a paired synthetic clip without relying on an ideal second detector. Check clock offset, lens calibration, mismatches, errors and timing on common targets under weather stress. |
 
 ## How to use this board
 

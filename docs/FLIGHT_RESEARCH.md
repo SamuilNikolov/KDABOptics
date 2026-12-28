@@ -70,6 +70,8 @@ A new hidden age of 0.15–0.80 s makes the initial-fit method asymmetric. Among
 
 In a [separate camera replay](STRIP_MOTION.md) the known runway plane provided a conditional position, velocity and height fit. On centered trajectories 87.5% of ±40 m shifts met the full accuracy and identity check. A gradual sideways movement of 5 m over 14 seconds reduced that fraction to 7.8%. The real panning video still lacks the calibrated orientation needed for this measurement.
 
+In the [two-camera replay](PAIR_MOTION.md), adding a simulated second view 250 m across raised recovery during gradual lateral movement from 7.8% to 86.6%. Both approaches recovered only about 12% when the reported state became stale. This result assumes a second bearing from a model and has not been validated on paired imagery.
+
 ## Reproduce and continue
 
 Run from the repository root with the existing research dependencies.

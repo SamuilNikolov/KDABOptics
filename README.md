@@ -12,6 +12,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
+**[Test two camera placements against lateral movement](docs/PAIR_MOTION.md)**. A simulated second viewpoint improved position estimates when the aircraft moved off the runway centerline. Hidden report age remained a major source of false alerts.
+
 **[Compare one recorded landing with archived ADS-B](docs/FLIGHT_RESEARCH.md)**. A 1.44 s clock adjustment could explain an apparent 99 m position gap. The accompanying simulations test how changing zoom biases speed and how fitting the clock can conceal an injected displacement.
 
 **[Read the 1 Hz results and chart](docs/FORWARD_FINAL.md)**. Camera correction helped when reported speed was wrong. Shared delays still triggered responses in 22.48% of unshifted confirmation histories. Run `python airwatch/forward_check.py` to verify the public tables without Unreal.
