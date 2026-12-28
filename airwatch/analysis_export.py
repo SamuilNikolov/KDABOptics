@@ -81,7 +81,7 @@ def outcomes(take,draw,actor):
         yield from serialize((onset,shift,'withhold'),guard,shift)
 
 
-def capture(db,take,path,axis):
+def capture(db,take,path,axis,*,pair_name=None):
     if not (path/'complete').is_file():
         raise ValueError('incomplete recording')
     live=(path/'live.json').is_file()
@@ -92,7 +92,7 @@ def capture(db,take,path,axis):
     m=raw['summary']
     mode='simultaneous' if live else 'registered'
     shot=m['shot']
-    if (not live and m['mode']!='registered') or shot!=path.name.split('_')[0]:
+    if (not live and m['mode']!='registered') or shot!=(pair_name or path.name).split('_')[0]:
         raise ValueError('wrong capture')
     fleet,start,actor,point,_=px.reference(shot)
     def pos(t):
@@ -118,6 +118,17 @@ def field(db,manifest):
     insert(db,'metadata',[('field_manifest_sha256',encode(sha256(manifest.read_bytes()).hexdigest()))])
 
 
+def metadata(axis):
+    here=Path(__file__).parent
+    names=('analysis_store','analysis_export','absolute_clock','absolute_gap','moving_audit',
+           'persistent_trials','age_provenance','age_provenance_trials','live_group','live_group_audit')
+    hashes={k:sha256((here/(k+'.py')).read_bytes()).hexdigest() for k in names}
+    return dict(study='nominal_absolute_1hz_v1',python=platform.python_version(),numpy=np.__version__,
+                sqlite=sqlite3.sqlite_version,runway_axis_enu=axis.tolist(),methods=METHODS,faults=FAULTS,
+                age_seed=374,clock_seed=40251,loss_probability=.15,age_limit_s=.8,band_m=20.,
+                model_weight_hash='not recorded in source logs',implementation_sha256=hashes)
+
+
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('output',type=Path)
@@ -134,15 +145,7 @@ def main():
                 or (a.until is not None and datetime.now(timezone.utc)>=a.until)):
             raise InterruptedError('stopped')
     axis=px.pair.basis()[0]
-    here=Path(__file__).parent
-    names=('analysis_store','analysis_export','absolute_clock','absolute_gap','moving_audit',
-           'persistent_trials','age_provenance','age_provenance_trials','live_group','live_group_audit')
-    hashes={k:sha256((here/(k+'.py')).read_bytes()).hexdigest() for k in names}
-    info=dict(study='nominal_absolute_1hz_v1',python=platform.python_version(),numpy=np.__version__,
-              sqlite=sqlite3.sqlite_version,runway_axis_enu=axis.tolist(),methods=METHODS,faults=FAULTS,
-              age_seed=374,clock_seed=40251,loss_probability=.15,age_limit_s=.8,band_m=20.,
-              model_weight_hash='not recorded in source logs',implementation_sha256=hashes)
-    with create(a.output,info) as db:
+    with create(a.output,metadata(axis)) as db:
         for i,path in enumerate(a.takes,1):
             stop()
             capture(db,i,path,axis)
