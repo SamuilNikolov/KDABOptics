@@ -106,8 +106,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-390 | P0 | Done | Test moving zoom across other camera compositions | [Changing camera replay](RESECTION.md#4-recovering-pan-roll-and-zoom-through-a-sequence) found skyline-only coverage dropped to 155/268 baseline estimates. |
 | KD-391 | P0 | Done | Test background tracking and check real approach observability | [Pyramidal flow](RESECTION.md) recovered 221/268 positions with rate prediction. No early real approach pair met the static reference screen. |
 | KD-392 | P0 | Done | Select between skyline and image flow from the template | [Automatic 10 Hz calibration](metrics/auto_dynamic.csv) returned 253/268 estimates with six beyond 20 m. The experiment kept original detections. |
-| KD-393 | P0 | Ready | Test the complete moving-camera chain on previously unseen motion | Redetect and associate after changing zoom and pan. Score 1 Hz position, velocity, withheld samples, control alerts and displacement sensitivity with processing deadlines. Compare against fixed detections. |
+| KD-393 | P0 | Done | Test the complete moving-camera chain on previously unseen motion | [Full image replay](MOVING_REPLAY.md) returned 224/348 estimates within a modeled 100 ms budget. Allowing uncertain position age cut false directions from 2,099 to two, leaving 2,762 controls unresolved. |
 | KD-394 | P0 | Ready | Reject plausible template mismatches and shared survey bias | Test small center translations, offset principal point, neighboring reference views and independently surveyed checks. Count accepted camera errors that exceed 20 m on the aircraft. |
+| KD-395 | P0 | Active | Compare position error and discrepancy detection under uncertain initial calibration | Rerun stereo association and 1 Hz checks with perturbed focal length, baseline and pose. Compare relative changes against absolute errors, including losses and incorrect alarms. |
+| KD-396 | P1 | Ready | Separate field-of-view loss from moving image artifacts | Compare fixed crops, full images and stabilized detections. Check coverage on departures, resets and backlit tracks, then measure the cost of any recovery. |
 
 ## How to use this board
 
