@@ -6,6 +6,8 @@
 
 The [analysis dataset](ANALYSIS_DATA.md) preserves simulated optical states, report histories and per-method decisions. Real measurements stay separate and retain clip-relative times. The [ground stripe study](STRIPE_REFERENCE.md) found no usable approach confirmation for a third ground reference.
 
+The [matched model experiment](PAIRED_MODELS.md) documents which position gains hold on exactly the same exposures. The [label persistence check](VOTE_PERSISTENCE.md) compares two testbed configurations and the single field recording. More consecutive votes did not reliably prevent a prolonged type error.
+
 The [calibration replay](CAMERA_GEOMETRY_REPLAY.md) isolates how small pose and focal errors change position and speed on fixed simulated tracks. The real panning clip lacks that independent calibration.
 
 A [two-camera simulation](PERSISTENT_GAP.md) now separates a discrepancy already present at first sight from one starting partway through the recording. The [clock tests](ABSOLUTE_CLOCK.md) show what can go wrong when treating a receipt time as a position time. These experiments do not supply missing timing or geometry for the real landing.

@@ -119,9 +119,11 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-403 | P0 | Done | Stress the timing assumptions of the absolute test | [Clock checks](ABSOLUTE_CLOCK.md) withheld a conflicting age ceiling and removed 449 false directions under zero fills. A hidden −600 ms frame error still yielded 1,222 false directions. |
 | KD-404 | P0 | Ready | Check frame timing independently of the report clock | Test exposure witnesses with dropped pulses, buffered frames and shared clock faults. Compare absolute gap coverage and false directions on fresh draws. |
 | KD-405 | P0 | Done | Preserve reusable observations for statistical analysis | [Versioned dataset](ANALYSIS_DATA.md) covers 49 takes, 125,440 packet opportunities and 614,656 paired decisions. The 1,092 real measurements stay separate. All 98 nominal method and intervention rows reconciled. |
-| KD-406 | P0 | Active | Compare recognition models on identical moving-camera frames | [Matched replay protocol](PAIRED_MODELS.md) pins inputs and model files. Compare abstentions, type errors, timing, position and signed discrepancy results. |
+| KD-406 | P0 | Done | Compare recognition models on identical moving-camera frames | [29 matched pairs](PAIRED_MODELS.md) yielded 222 versus 101 positions. On 99 shared estimates, station MAE fell from 6.93 to 4.05 m. One Guarded run accumulated 239 late deliveries. |
 | KD-407 | P1 | Active | Expand the missing weather and path combinations | The [acquisition plan](WEATHER_LAYOUT.md) identified 26 missing cells and two disconnected weather groups. Verify matched exposures in new offscreen captures. |
-| KD-408 | P1 | Active | Test how long a recognition label can be carried forward | Compare raw labels with a fixed rolling agreement rule on both simulated profiles and the single real clip. Measure extra correct, wrong, held and missing labels by evidence age. |
+| KD-408 | P1 | Done | Test how long a recognition label can be carried forward | [Timed release policies](VOTE_PERSISTENCE.md) show a 1.5 s hold increased field errors from five to 49. Four matching votes helped that clip but worsened Guarded testbed totals. |
+| KD-409 | P0 | Ready | Limit the effect of processing queues on position comparisons | Replay measured service costs. Quantify when a FIFO queue, skipping work or delaying the comparison changes optical coverage, freshness and 1 Hz decisions. Separate scheduling approximations from actual re-tracking. |
+| KD-410 | P1 | Ready | Separate persistent type confusion from occasional noise | Evaluate evidence from both viewpoints and changing aspects. Focus on the DA42 and DA62. Score missed and wrong labels separately across paired passes. |
 
 ## How to use this board
 
