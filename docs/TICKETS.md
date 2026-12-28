@@ -79,7 +79,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-363 | P1 | Ready | Test capture and tracking together | Measure end-to-end timing with both 720p views arriving together under live rendering load. Count dropped, held and stale frames and keep transport timestamps separate from simulation time. |
 | KD-364 | P0 | Done | Distinguish silence from evidence about timing | [Age bounds](AGE_INTERVAL.md#timing-sensitivity) eliminated false alerts by leaving all 245 daylight controls unresolved. Independent age measurements remain hypothetical. |
 | KD-365 | P1 | Done | Challenge the real footage zoom assumption | [Three wheel groups](FLIGHT_RESEARCH.md#can-wheel-geometry-remove-zoom-error) changed the sign of the trial difference. A small yaw bias quickly dominates the benefit of cancelling focal length. |
-| KD-366 | P1 | Ready | Validate the upper size veto on independent traffic | [Exploratory veto](AGE_INTERVAL.md#can-geometry-veto-a-wrong-type) reduced 758 wrong labels to 398 while losing 25 correct labels. Test a fresh DA42, DA62 and Boeing path with measured behavior under occlusion. |
+| KD-366 | P1 | Done | Validate the upper size veto on independent traffic | [Nine paired passes](TWIN_TRANSFER.md) removed 638 wrong Boeing labels, with little gain within the Diamond family. Stronger confirmation reduced type errors at a large coverage cost. |
+| KD-367 | P1 | Done | Test joint motion, focal scale and aspect on a real pass | [Wheel sequence fits](FLIGHT_RESEARCH.md#does-a-better-pixel-fit-mean-better-range) show a lower pixel residual can conceal much larger depth errors. Keep focal calibration independent. |
+| KD-368 | P0 | Ready | Validate two-camera track selection on new traffic | Freeze the two-second joint rule. Test new paths, delayed first visibility, crossing tracks and independent camera gaps. Measure failure to acquire, silent substitutions and 1 Hz comparison coverage. |
+| KD-369 | P1 | Ready | Validate wing confirmation on unseen lighting | Freeze conflict-only and positive confirmation. Test overcast, low-angle reflections and a new livery on each twin. Count errors, identity switches and abstentions separately. |
 
 ## How to use this board
 

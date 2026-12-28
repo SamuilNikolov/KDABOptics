@@ -72,6 +72,37 @@ In a [separate controlled study](metrics/gear_trials.csv), 2,048 simulated head-
 
 For a field capture, lock zoom or record calibrated focal length in pixels including any crop or stabilization changes. The simulated exact log is optimistic. Reproduce with `python -B -m airwatch.gear_trials Results/gear.csv` and `python -B -m unittest airwatch.test_gear_aspect`.
 
+## Does a better pixel fit mean better range?
+
+**The model that fit the pixels best gave the worst synthetic range.** The [three-wheel sequence fit](../airwatch/wheel_bundle.py) uses the same 21 real frames as the aspect test. Each frame has its own unknown horizontal translation. Subtract the mean horizontal coordinate across the three groups, project them from one constant-speed straight path and fit the remaining position differences by least squares. This removes the pan translation. It assumes local centering, known lateral offset and level gear. A constant fitted aspect term can absorb several calibration errors. It cannot establish the aircraft's true yaw.
+
+| Lens treatment on the real pass | Fitted aspect | Centered RMS | Speed | Camera minus archive at trial time |
+|---|---:|---:|---:|---:|
+| Fixed focal, aligned | 0° | 1.866 px | 135.6 kt | +74 m |
+| Fixed focal, fit aspect | −0.89° | 0.484 px | 134.2 kt | +93 m |
+| Linear zoom, fixed midpoint focal | −0.92° | 0.466 px | 134.8 kt | +93 m |
+| Linear zoom, fit midpoint focal | −0.72° | 0.454 px | 138.0 kt | +65 m |
+| Separate scale each frame | +0.08° | 0.362 px | 156.4 kt | −75 m |
+
+These are in-sample fits. The fixed scale comes from the later paint pass. The last model has one scale per frame so it can absorb errors in pose and wheel clicks. The original constant-speed projection for time alignment is unchanged. No report entered the spatial fit. The gap can still change sign without any change to the report or trial time.
+
+### Controlled validation
+
+[Matched numerical results](metrics/wheel_bundle.csv) use a separate 3D landmark projector with 128 passes per scenario, a known aircraft model and independent 1 px Gaussian noise on each horizontal coordinate. Measure range at the middle of the 20 s interval. Every treatment sees the same random draws. Nominal lateral offsets span 180–320 m, speed 60–75 m/s and aspect ±1°. The combined stress adds linear focal changes up to ±5% about the middle, aspect drift up to ±0.5° about the middle and an offset error up to ±10 m. The logged treatment receives the exact focal length for each exposure. Real footage lacks that log.
+
+| Combined stress | Median range error | 95th percentile | Median speed error | Within 10 m |
+|---|---:|---:|---:|---:|
+| Fixed focal, aligned | 10.28 m | 26.65 m | 5.90 kt | 61 / 128 |
+| Fixed focal, fit aspect | 3.72 m | 11.83 m | 5.72 kt | 116 / 128 |
+| Linear zoom, fixed midpoint focal | 3.87 m | 11.53 m | 2.72 kt | 115 / 128 |
+| Linear zoom, fit midpoint focal | 97.36 m | 291.37 m | 9.13 kt | 6 / 128 |
+| Separate scale each frame | 252.48 m | 675.85 m | 28.61 kt | 2 / 128 |
+| Exact focal log, fit aspect | 3.20 m | 9.87 m | 1.02 kt | 123 / 128 |
+
+All 128 passes solved in each cell. Estimates at solver bounds remain in the results, including 23 free-scale fits in the combined case. Offset error is the difference between the assumed and simulated lateral position. With known midpoint focal length, a linear zoom term reduced median speed error under zoom alone from 5.86 to 1.47 kt. A rooftop test should log effective focal length and any digital crop per frame, or lock both. Estimating the scale purely by minimizing pixel error is unreliable in this geometry. This controlled test uses the same basic camera assumptions and straight paths. It gives no validated real-world range or altitude precision.
+
+Run `python -B -m airwatch.wheel_bundle_trials Results/wheel.csv` and `python -B -m unittest airwatch.test_transfer_fit` for the synthetic validation and numerical tests.
+
 ## Controlled camera sensitivity
 
 [Six matched conditions](metrics/axle_sensitivity.csv) use 2,048 analytic 3D passes per condition. The forward model projects both axle endpoints independently into a tracking pinhole camera. The inverse assumes horizontal flight geometry and the correct far branch. It fits a line to 81 observations over eight seconds. For separation from the real recording, these synthetic trials start from known camera offset and nominal focal length. They do not test pixel segmentation, weather, detection or the uncertainty of calibrating focal length from the same video.
@@ -127,6 +158,8 @@ In the [two-camera replay](PAIR_MOTION.md), adding a simulated second view 250 m
 The [independently rendered camera test](PIXEL_PAIR.md) now measures eight pairs at KDAB, including the cost of occlusion, cold-front weather and backlighting. Those flights use a fixed circuit. The earlier lateral-drift experiment still needs independent imagery of drifting targets.
 
 The [additional-age experiment](AGE_INTERVAL.md) tests six new jet departure pairs and separates unresolved timing from a clear control. It also checks how often a width constraint suppresses a wrong aircraft type.
+
+The [new Diamond and Boeing replay](TWIN_TRANSFER.md) tests two-camera association, metric wing edges and a causal position estimate. Report age still causes false alarms even on correctly associated aircraft.
 
 ## Reproduce and continue
 
