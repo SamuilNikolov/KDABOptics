@@ -23,6 +23,9 @@ SHOTS = {
     'climb': (183.90, ((233.35,-.85,9.),(246.85,-.85,6.))),
     'departure': (933.18, ((252.85,-.15,7.),(259.35,-.15,10.))),
     'elevated': (933.18, ((252.85,-.15,7.),(259.35,-1.95,10.))),
+    'twin42': (55.65, ((235.7,-.65,7.),(246.5,-.65,5.))),
+    'twin62': (468.35, ((235.7,-.65,7.),(246.5,-.65,5.))),
+    'jet739': (454.55, ((253.2,-.45,7.),(260.,-2.05,11.))),
 }
 SKIES = ('high-noon','cold-front','backlight')
 STORE = ROOT/'Results/PixelPair'
@@ -33,7 +36,7 @@ N=480
 def stations(shot='arrival'):
     start=np.array([1416.29117115,413.61331189,17.80937818])
     x,y=runways['07L'][1][:2]
-    height={'raised':45.,'elevated':60.}.get(shot,0.)
+    height={'raised':45.,'elevated':60.,'jet739':60.}.get(shot,0.)
     return [start,start+np.array([250.*y,-250.*x,height])]
 
 

@@ -14,6 +14,9 @@ from .pixel_tracks import select
 from .pixel_fit import synchronized
 
 CASES=('anchor','center','late100','late250','yaw020','yaw080','other')
+ACTORS={'arrival':'A320neo','raised':'A320neo','climb':'DA62',
+        'departure':'A320neo','elevated':'A320neo','twin42':'DA42',
+        'twin62':'DA62','jet739':'B739'}
 
 
 def read(base,profile='auto'):
@@ -125,7 +128,7 @@ def audit(track,truth,start,actor):
 def reference(shot):
     fleet=Fleet()
     start=SHOTS[shot][0]
-    actor='DA62' if shot=='climb' else 'A320neo'
+    actor=ACTORS[shot]
     def pos(t):
         return fleet.at(t)[actor][:,:3]
     q=start+pair.replay.QUERIES
