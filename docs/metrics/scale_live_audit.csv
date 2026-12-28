@@ -1,0 +1,4 @@
+frames,missing,serial_gaps,duration_s,output_hz,render_p95_ms,read_p95_ms,work_p95_ms,total_p95_ms,late_33,late_100,max_ms,shot,sky,profile,setup_ms,group,edge,cube,lock_slot,matched,solved,labels,gpu_skips,take,unobserved_queries,late_solutions,near,correct,queries,wrong_queries,sum_along_m,sum_side_m,sum_up_m,sum_speed_mps
+469,11,11,16.038,29.27,39.57,29.92,36.79,100.32,469,28,112.29,trainer,sunset,Guarded 811,36.67,True,960,1024,60,85,29,0,0,3,4,1,0,0,131,29,11617.13602,2018.11058,54.12058,947.64173
+393,87,86,16.0406,24.52,40.52,34.71,44.31,114.07,393,148,129.36,trainer,sunset,Guarded 811,29.19,True,1280,1024,60,71,27,0,0,4,16,14,0,0,131,27,10775.04362,1881.93956,44.65306,868.49544
+305,175,174,16.0586,19.0,41.22,37.42,54.77,126.93,305,222,138.08,trainer,sunset,Guarded 811,42.63,True,1536,1024,60,55,20,0,0,5,53,16,0,0,131,20,7953.44623,1396.79388,31.7808,642.9328

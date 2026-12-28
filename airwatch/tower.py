@@ -31,20 +31,28 @@ class Recognition:
         self.rows = []
         self.cost = 0.
 
-    def step(self,meta,image):
+    def prepare(self,meta):
+        """Load a calibrated analyzer before playback without ingesting pixels."""
         if 'aircraft' in meta or 'poses' in meta:
             raise ValueError('The tower requires a stream without ground truth.')
         if not meta['settled'] or not meta.get('hybrid_ready',True):
             self.reset()
-            return []
+            return False
         # Only changes to the recognition lens invalidate its image history.
         key = calibration_key(dict(meta,cameras={'cam0':meta['cameras']['cam0']}))
         t = float(meta['time_s'])
-        if self.key!=key or self.last is None or t<self.last or t-self.last>.45:
+        if self.key!=key or self.engine is None or (self.last is not None and
+                                                  (t<self.last or t-self.last>.45)):
             self.reset()
             self.engine = Analyzer({0:lens_from_record(meta,0,True)},self.net,**self.settings)
             self.key = key
             self.epochs += 1
+        return True
+
+    def step(self,meta,image):
+        if not self.prepare(meta):
+            return []
+        t = float(meta['time_s'])
         if t!=self.last:
             start = perf_counter()
             self.rows = self.engine.step({0:image},t)

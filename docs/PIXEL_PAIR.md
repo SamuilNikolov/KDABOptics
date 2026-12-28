@@ -70,6 +70,8 @@ The causal fit selects camera A's most frequent track during the first 1.5 s, th
 
 The input was two 1280 × 720 images per slot. Measured per-pair service times include reading cached files, decoding, inference, pairing and fitting. Throughput is the reciprocal of mean service time. Sensor transport, model initialization, Unreal rendering, display, waiting for camera synchronization and evaluation are excluded. A simulated FIFO using these same service times delivered 2,389 of 2,400 pairs within one 33.33 ms period at 30 Hz. It retained all frames, including late ones. The slowest 95th percentile queue latency was 27.69 ms. This is a single run per scene. Short processing times can coincide with low match coverage. Live dual-camera performance remains open.
 
+The [live tower follow-up](LIVE_PAIR.md) measures simultaneous delivery, processing, label quality and motion under Unreal rendering load on a shorter simulated baseline.
+
 ## Reproduce
 
 Use the existing project dependencies and built local Unreal player. Run each capture serially. Replace the scene and sky with the rows in the table using `arrival`, `raised`, `climb` and `high-noon`, `cold-front`, `backlight`. The missing low jet backlight combination was not run. Use a fresh take number for a retry. Guarded weights are local. The bundled classifier can exercise the pipeline with different predictions. Use the same profile at extraction and audit.

@@ -1,0 +1,10 @@
+shot,sky,take,online,locks,rank,subject,intended,opening,near_opening,matched,near,other,labels,correct,solved,unsupported
+trainer,sunset,3,1,3,1,C172P,1,30,30,409,409,0,131,99,118,0
+trainer,sunset,3,1,3,2,DA42,0,50,50,85,85,0,0,0,29,0
+trainer,sunset,3,1,3,3,unknown,0,30,0,269,0,0,0,0,90,90
+trainer,sunset,4,1,3,1,DA42,0,49,49,71,71,0,0,0,27,0
+trainer,sunset,4,1,3,2,unknown,0,30,0,308,0,0,0,0,110,110
+trainer,sunset,4,1,3,3,C172P,1,40,40,324,324,0,151,0,106,0
+trainer,sunset,5,1,3,1,DA42,0,36,36,55,55,0,0,0,20,0
+trainer,sunset,5,1,3,2,C172P,1,30,30,250,250,0,145,66,73,0
+trainer,sunset,5,1,3,3,unknown,0,35,0,39,0,0,0,0,17,17
