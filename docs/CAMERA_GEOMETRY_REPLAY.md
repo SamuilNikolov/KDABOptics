@@ -6,6 +6,8 @@
 
 ## Same pixels, different calibration
 
+The [recovery study](RESECTION.md) tests whether surveyed landmarks and a calibrated background image can correct these errors. It also checks a continuously changing lens.
+
 The [geometry replay](../airwatch/camera_geometry_replay.py) keeps the original stereo correspondences and initial fast-track selection. It repeats triangulation and the trailing two-second fit for each calibration change. Positions are compared to simulator truth at the image epoch. Truth enters only the audit. Samples are one second apart from 3 through 14 s, with overlapping support. The 20 simultaneous takes are repeated views of two trajectories. Of 240 opportunities, 180 have a supported baseline fit at the exact epoch. The table gives medians of absolute errors on retained fits. Dropped fits can change the population.
 
 | Change to assumed calibration | Retained | Along position error | Along speed error | Vertical error | Along position change from nominal |

@@ -50,7 +50,8 @@ def reconstruct(a,b,uv):
     return sol.midpoint,sol.valid&left&right
 
 
-def trial(base):
+def prepare(base):
+    """Freeze correspondences and scoring epochs before any perturbation."""
     if not (base/'complete').is_file():
         raise ValueError('incomplete capture')
     shot=base.name.split('_')[0]
@@ -70,26 +71,43 @@ def trial(base):
     good=np.ones(len(times),bool)
     for i,lens in enumerate(group.lenses):
         good&=px.proximity((lens,[(r[0]/30.,r[1+i]) for r in matches],{}),fleet,start,actor)
+    epochs=[]
+    for j in range(3,15):
+        original=traces[key].get(j*30,{}).get('prediction')
+        mask=(j-times>=0.)&(j-times<=2.)
+        if j*30<end or original is None or not good[mask].all():
+            continue
+        center,before,after=pos(start+j+np.array([0.,-.05,.05]))
+        epochs.append((j,mask,original,center,(after-before)/.1))
+    return mode,group.lenses,axis,(times,uv,epochs)
+
+
+def score(a,b,axis,observations,*,verify=False):
+    times,uv,epochs=observations
+    p,ok=reconstruct(a,b,uv)
+    for j,mask,original,center,velocity in epochs:
+        use=mask&ok
+        fit=causal(times[use],p[use],float(j))
+        if verify:
+            np.testing.assert_allclose(fit,original,atol=1.e-5)
+        errors=None
+        if fit is not None:
+            delta=fit[0]-center
+            dv=fit[1]-velocity
+            errors=(delta@axis,np.linalg.norm(delta[:2]),delta[2],dv@axis,
+                    (fit[0]-original[0])@axis)
+        yield errors
+
+
+def trial(base):
+    data=prepare(base)
+    if data is None:
+        return
+    mode,lenses,axis,observations=data
     for case,levels in LEVELS.items():
         for value in levels:
-            a,b=perturb(*group.lenses,axis,case,value)
-            p,ok=reconstruct(a,b,uv)
-            for j in range(3,15):
-                original=traces[key].get(j*30,{}).get('prediction')
-                mask=(j-times>=0.)&(j-times<=2.)
-                if j*30<end or original is None or not good[mask].all():
-                    continue
-                use=mask&ok
-                fit=causal(times[use],p[use],float(j))
-                if case=='nominal':
-                    np.testing.assert_allclose(fit,original,atol=1.e-5)
-                errors=None
-                if fit is not None:
-                    center,before,after=pos(start+j+np.array([0.,-.05,.05]))
-                    delta=fit[0]-center
-                    dv=fit[1]-(after-before)/.1
-                    errors=(delta@axis,np.linalg.norm(delta[:2]),delta[2],dv@axis,
-                            (fit[0]-original[0])@axis)
+            a,b=perturb(*lenses,axis,case,value)
+            for errors in score(a,b,axis,observations,verify=case=='nominal'):
                 yield (mode,case,value),errors
 
 
