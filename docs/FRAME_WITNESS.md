@@ -8,6 +8,8 @@ This is a hypothetical clock instrument test. The image processing times are mea
 
 ## An unreliable timestamp under load
 
+The [irregular output follow-up](IRREGULAR_CLOCKS.md) tests dropped frame counts, a separate elapsed timer, reference drift and clock resets.
+
 Use all exact exposures, without a processing deadline. Hold the track, 1 Hz draw, measurement noise and delivered packets fixed. Supply the time processing finished as the erroneous camera reading. Compare five online rules. The two-window 20 m comparison needs at least three usable measurements in each window.
 
 | Clock rule | Usable / 3,072 | False direction at zero | Correct −40 m | Correct +40 m |

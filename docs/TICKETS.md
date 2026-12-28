@@ -131,7 +131,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-415 | P0 | Done | Quantify uncertainty across passages | [Omitting each of nine passages](WEATHER_RESULTS.md#how-much-does-one-passage-change-the-comparison) left a 35.63–43.33 percentage point position coverage gain. The speed difference changed sign. |
 | KD-416 | P1 | Ready | Test a second real recording independently | Locate an existing clip with repeated measurable features. Apply frozen optical rules, report gaps and reject missing calibration or ambiguous timing for absolute comparisons. |
 | KD-417 | P0 | Active | Isolate what changes in the second optical view | [Camera controls](FIXED_CONTROLS.md) compare full fixed images, fixed center crops and moving registered crops. Check the unchanged first camera and count unusable pairs, Diamond confusions and changes to the 1 Hz comparison. |
-| KD-418 | P0 | Ready | Evaluate timing transfer under nonuniform acquisition | Test irregular exposure cadence, lost source counts, pulse drift and timestamp resets on new timing draws. Separate invalid clock bounds from unsupported or incorrect directions. |
+| KD-418 | P0 | Done | Evaluate timing transfer under nonuniform acquisition | [Irregular output timing](IRREGULAR_CLOCKS.md) gave 23 false directions with a renumbered frame counter and zero with an independent elapsed timer on 1,028 shared blackout histories. Shared clock failures still defeated voting. |
+| KD-419 | P0 | Ready | Explain the directional imbalance near the displacement threshold | Compare signed errors and both shift directions at 20–40 m across whole passages. Separate optics, report noise and timing effects. Test bias corrections on held-out passages and retain a zero-displacement control. |
 
 ## How to use this board
 
