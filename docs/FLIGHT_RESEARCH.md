@@ -206,6 +206,21 @@ The [additional-age experiment](AGE_INTERVAL.md) tests six new jet departure pai
 
 The [new Diamond and Boeing replay](TWIN_TRANSFER.md) tests two-camera association, metric wing edges and a causal position estimate. Report age still causes false alarms even on correctly associated aircraft.
 
+### Does early angular motion explain clock errors?
+
+At 2,000 complete blocks we split the ten evaluation views by the angular motion of the tracked image. In each view we fitted a line to the unit sight vectors between 1.3 s inclusive and 6.7 s exclusive. The norm of the slope approximates angular speed in radians per second. We converted to degrees per second and grouped to the nearest 0.01. Type is a simulation reference for the breakdown only. No grouping selected a correction or threshold.
+
+| Camera motion | Views | Early observations per view | Fresh false controls | New hidden age false controls | +40 m signed detection with new age | −40 m signed detection with new age |
+|---|---:|---:|---:|---:|---:|---:|
+| A320neo, 0.12°/s | 2 | 161–162 | 50.8% | 69.4% | 36.2% | 94.4% |
+| A320neo, 0.15°/s | 2 | 159–162 | 49.9% | 72.9% | 32.0% | 95.0% |
+| DA62, 0.21°/s | 3 | 161–162 | 36.2% | 54.8% | 48.8% | 96.3% |
+| DA62, 0.23°/s | 3 | 161–163 | 24.2% | 41.7% | 61.7% | 96.7% |
+
+The initial-window estimate improved on the faster-moving DA62 views. The A320neo results did not follow that pattern. Camera support was nearly constant, and the types occupied disjoint angular ranges. A single angular cutoff would also select aircraft type in this set. We need additional camera positions with overlapping angular rates before attributing performance to geometry. Fitting the full pass gave just 3.7% false controls on the 0.21°/s DA62 group with new age, with only 3.8% detection of +40 m shifts.
+
+The table uses scored arms at the 40 m magnitude only, including wrong selections. The [full breakdown](metrics/clock_angles_2000.csv) counts each sign separately and sums wrong selections over the three arms. Its 2,000 draws per view are repeated report perturbations. Reproduce with `python -B -m airwatch.clock_angles Results/Recognition/weather/Cadence836 Results/clock Results/angles.csv --blocks 2000`. The [sunset camera tests](LIVE_EXPOSURE.md) use a separate set of optical signals.
+
 ## Reproduce and continue
 
 Run from the repository root with the existing research dependencies.

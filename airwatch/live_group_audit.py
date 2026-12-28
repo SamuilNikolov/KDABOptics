@@ -41,6 +41,11 @@ def evaluate(base):
     data=json.loads((base/'live.json').read_text())
     shot,sky,take=base.name.split('_')
     group,traces=replay(data)
+    yield from score(shot,sky,take,data,group,traces)
+
+
+def score(shot,sky,take,data,group,traces):
+    """Attach reference subjects after all optical decisions have been made."""
     fleet,start,actor=px.reference(shot)[:3]
     info=dict(shot=shot,sky=sky,take=take,online=int(data['summary'].get('group',False)),
               locks=len(group.tracks))

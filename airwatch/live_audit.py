@@ -20,6 +20,7 @@ def verify(base):
     report=data['summary']
     report.setdefault('setup_ms',0.)
     report.setdefault('group',False)
+    report.setdefault('ev_shift',0.)
     if (report['shot'],report['sky'])!=(shot,sky):
         raise ValueError('scene mismatch')
     if any(report[k]!=v for k,v in assess(data['timing']).items()):

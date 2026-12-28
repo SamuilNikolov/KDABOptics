@@ -14,6 +14,7 @@ from optics import lens_from_record
 from sitegeo import ROOT, llh
 from .live_pair import BufferTracker, HZ, SLOTS, assess
 from .live_group import GroupTracker
+from .stage_timer import StageTimer
 from .pixel_capture import SHOTS, SKIES, STORE, Trial, stations, stopping
 from .pixel_tracks import Recognition, FIELDS
 from .wing_trials import vote
@@ -79,11 +80,14 @@ class Live(Trial):
         opts=super().flags(args)[2:]
         return ['-OpticsActive=2','-OpticsPlates=2','-OpticsCropTransfer',*opts]
 
-    def configure(self,sub):
+    def configure(self,sub,ev_shift=0.):
         import tower_weather as weather
         import studio_profile
         profile=weather.recipe(self.weather)
         packets=weather.packets(profile)
+        requested_ev=packets[3][2]['ev']+ev_shift
+        if not 0.<=requested_ev<=24.:
+            raise ValueError('invalid exposure offset')
         stamps=[self.send(k,n,**data) for k,n,data in packets[:3]]
         start=SHOTS[self.shot][0]
         poses=layout(self.shot)
@@ -97,7 +101,7 @@ class Live(Trial):
             arm=10.*(2*i-1)
             self.send('camera',name,forward=arm,right=arm,up=0.,
                       heading=yaw-rig_heading,pitch=pitch,roll=0.)
-            self.send('lens',name,ev=packets[3][2]['ev'],fov=fov)
+            self.send('lens',name,ev=requested_ev,fov=fov)
             self.send('format',name,projection=1,fit=1,aspect=16./9.,fov=fov)
             self.send('response',name,**studio_profile.camera_response(True))
         until=perf_counter()+35.
@@ -112,6 +116,8 @@ class Live(Trial):
                     print(key,c['enu'],c['forward'],c['height'],c['fov'])
                 raise TimeoutError('cameras did not settle')
             good=(ready(m,poses) and m['seek_stamp']==pause
+                  and all(abs(m['cameras'][name]['ev']-requested_ev)<1.e-5
+                          for name in ('cam0','cam1'))
                   and weather.acknowledged(profile,m,stamps))
             count=count+1 if good else 0
         return m,poses,profile,stamps
@@ -119,7 +125,13 @@ class Live(Trial):
     def capture(self,sub,args):
         import tower_weather as weather
         trackers=[Recognition(args.profile) for _ in range(2)]
-        m,poses,profile,stamps=self.configure(sub)
+        if args.primary_only:
+            for tracker in trackers:
+                if not tracker.guarded:
+                    raise ValueError('primary-only comparison requires guarded weights')
+                tracker.settings.update(demand_fallback=False,guard_demand=False)
+                tracker.name='Primary 811'
+        m,poses,profile,stamps=self.configure(sub,args.ev_shift)
         print('Two cameras ready',self.shot,self.weather,trackers[0].name,flush=True)
         lut=weather.response(profile)
         lenses=[lens_from_record(m,i,True) for i in range(2)]
@@ -136,6 +148,7 @@ class Live(Trial):
                 tracker.prepare(dict(edge=m['edge'],settled=True,time_s=0.,
                                      cameras={'cam0':m['cameras']['cam'+str(i)]}))
             setup_ms=round(1000.*(perf_counter()-tic),2)
+        timers=[StageTimer(t) for t in trackers] if args.stages else []
         stats=sub.stats()
         with ThreadPoolExecutor(max_workers=2) as pool:
             until=perf_counter()+85.
@@ -147,7 +160,9 @@ class Live(Trial):
                 meta=frame.meta
                 if meta['seek_stamp']!=seek:
                     continue
-                if not ready(meta,poses) or not weather.acknowledged(profile,meta,stamps):
+                if (not ready(meta,poses) or not weather.acknowledged(profile,meta,stamps)
+                        or not all(abs(meta['cameras'][k]['ev']-m['cameras'][k]['ev'])<1.e-5
+                                   for k in ('cam0','cam1'))):
                     raise ValueError('live control changed')
                 f=(meta['time_s']-start)*HZ
                 slot=round(f)
@@ -159,6 +174,7 @@ class Live(Trial):
                 tasks=[pool.submit(rows,trackers[i],meta['cameras']['cam'+str(i)],
                                    meta['edge'],slot,image) for i,image in enumerate(images)]
                 views=[task.result() for task in tasks]
+                costs=[timer.finish(trackers[i]) for i,timer in enumerate(timers)]
                 prediction=track.step(slot,*views)
                 label=None
                 if track.matches and track.matches[-1][0]==slot:
@@ -168,7 +184,7 @@ class Live(Trial):
                 timing.append((slot,frame.serial,frame.captured,frame.published,
                                frame.received,finished))
                 samples.append(dict(slot=slot,views=views,prediction=prediction,label=label,
-                                    group=extra))
+                                    group=extra,stages=costs))
                 if len(snaps)<3 and slot>=90+len(snaps)*135:
                     snaps.append((slot,images))
                 if slot==SLOTS-1:
@@ -176,7 +192,7 @@ class Live(Trial):
         end_stats=sub.stats()
         summary=assess(timing)
         summary.update(shot=self.shot,sky=self.weather,profile=trackers[0].name,
-                       setup_ms=setup_ms,group=args.group,
+                       setup_ms=setup_ms,group=args.group,ev_shift=args.ev_shift,
                        edge=m['edge'],cube=m['cube'],lock_slot=track.lock_slot,
                        matched=sum(s>=(track.lock_slot or SLOTS) for s,_,_ in track.matches),
                        solved=sum(r['prediction'] is not None for r in samples),
@@ -205,7 +221,12 @@ def main():
     p.add_argument('--edge',type=int,choices=(960,1280,1536),default=1280)
     p.add_argument('--cold',action='store_true',help='defer analyzer initialization to frame zero')
     p.add_argument('--group',action='store_true',help='also evaluate exclusive multi-target tracks')
+    p.add_argument('--ev-shift',type=float,default=0.,help='add stops to camera EV, negative brightens')
+    p.add_argument('--stages',action='store_true',help='collect per-eye analyzer stage timings')
+    p.add_argument('--primary-only',action='store_true',help='disable the second motion classifier and its guard')
     args=p.parse_args()
+    if args.cold and args.stages:
+        p.error('stage timings require prepared trackers')
     if stopping(args.root) or shutil.disk_usage(ROOT).free<15*1024**3:
         raise InterruptedError('stop requested or insufficient free space')
     cv2.setNumThreads(1)
@@ -217,7 +238,8 @@ def main():
     opts=SimpleNamespace(mode='view',edge=args.edge,cube=args.cube,grid=2,hz=HZ,cap=HZ,field=8.,
                          low_lag=True,detail=True,subject=None,active=2,light_check=False,
                          hybrid=False,seconds=165,start=SHOTS[args.shot][0],profile=args.profile,
-                         cold=args.cold,group=args.group)
+                         cold=args.cold,group=args.group,stages=args.stages,ev_shift=args.ev_shift,
+                         primary_only=args.primary_only)
     studio.run(opts,trial)
     (path/'complete').touch(exist_ok=False)
 
