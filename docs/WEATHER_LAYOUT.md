@@ -40,3 +40,21 @@ python -B -m airwatch.coverage_grid Results/PixelPair/pair --collect Results/New
 ```
 
 A file called `STOP` in the new results root prevents further acquisition. Existing complete pairs are checked and skipped on a repeat invocation with the same plan. An incomplete directory stops the run so the failure can be inspected. Never mix failed attempts into the scored cohort.
+
+## Matched comparison protocol
+
+Use the new acquisition as its own cohort. Re-run the same two profiles in alternating order on its 26 inputs. Match each acquisition cohort against the plan and reject unlisted, repeated or misplaced cells. Before measuring a difference, compare hashes of the registered camera geometry and sensor configuration, the full position and velocity truth series and the input perturbations for all 256 draws. Allow automatic exposure to change. Require the same analyses, inference software and model hashes in both cohorts. The ordered input list differs between cohorts by construction. Check the image digest within each paired model run.
+
+Report all 12 whole seconds from 3 to 14 per recording, including missing positions and withheld type calls. For each of ten pairs of weather recipes, compare only measurements of the same aircraft configuration at the same time. Compare position, vertical and speed errors on the common supported set. Count lost and newly acquired positions separately. Count a correct type only with optical support. Compare 1 Hz decisions by matched draw, including unavailable cases. Repeat the calculation by original or new acquisition and by camera configuration. Report both simple rates and a separate mean giving each of the five aircraft types equal weight. The latter gives each configuration within a type equal weight.
+
+A sky comparison can also cross an acquisition boundary. The contrast summary records how many camera configurations changed acquisition cohort. For example, a comparison of a previously unconnected pair of weather groups necessarily uses some different acquisition runs. The protocol cannot remove all content drift or identify the independent effect of a single weather variable.
+
+```powershell
+$pairs = Get-ChildItem Results/NewWeather/pair -Directory | Sort-Object Name | Select-Object -ExpandProperty FullName
+python -B -m airwatch.paired_models Results/WeatherModels @pairs
+python -B -m airwatch.paired_store Results/WeatherModels Results/weather.sqlite
+python -B -m airwatch.sky_crossover Results/paired.sqlite Results/weather.sqlite Results/grid.sqlite Results/weather_grid
+python -B -m unittest airwatch.test_sky_crossover
+```
+
+The [comparison program](../airwatch/sky_crossover.py) stores the local dataset as version 1. The combination of `cohort` and `take_id` always identifies a source take. Use the `optical` view for the full 131 query times with status, signed errors and classification. Use the `radio` view for the 256 timing histories per take, including unsupported outcomes. Pair within a model by configuration and tick or draw. Pair across models by configuration, weather and tick or draw. Source metadata retains each database digest and model provenance. Keep images, private identifiers, per-take measurements and databases local.
