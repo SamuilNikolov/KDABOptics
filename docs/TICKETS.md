@@ -67,9 +67,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-351 | P0 | Done | Compare a real landing with sparse archived reports | [Optical measurement and clock sensitivity](FLIGHT_RESEARCH.md). Separate calibration from comparison, report unsupported height and preserve the original timestamps. |
 | KD-352 | P0 | Done | Measure zoom and yaw sensitivity | [Matched analytic passes](FLIGHT_RESEARCH.md#controlled-camera-sensitivity). Compare a fixed lens assumption with a recorded focal length and show vertical model error. |
 | KD-353 | P0 | Active | Identify when clock fitting erases a real displacement | [First 100 blocks](FLIGHT_RESEARCH.md). Continue the bounded study, report verification, yield, both signs, wrong tracks and final block count. |
-| KD-354 | P0 | Ready | Separate geometry and bad timing | Measure the cost of rejecting near-radial rays and weak camera support on disjoint synthetic draws. Report missed shifts and false alarms per view. |
-| KD-355 | P0 | Ready | Validate an optical height measurement | Recover pitch and range against synthetic truth. Withhold sky altitude on real passes unless a horizon or independent orientation reference supports it. |
+| KD-354 | P0 | Done | Separate geometry and bad timing | [Per-view geometry replay](STRIP_MOTION.md). Stricter angle and support gates lost many true shifts. Hidden age and slow lateral drift both produced frequent false responses. |
+| KD-355 | P0 | Active | Validate an optical height measurement | [Conditional plane fit](STRIP_MOTION.md) measures local up when orientation is known. Recover pitch from independent visual references and recheck against synthetic truth. Withhold unsupported sky altitude on real passes. |
 | KD-356 | P1 | Ready | Verify transfer to new footage | Seek independently timed reusable footage and a denser flight record, separate fitting from evaluation, and record negative findings. |
+| KD-357 | P0 | Ready | Remove dependence on a fixed lateral position | Test independent viewpoints with pointing and timing noise against the same lateral drift controls. Account for optical identity, abstentions and station error at each baseline. Compare against the [analytical bounds](PAIRED_BEARINGS.md). |
 
 ## How to use this board
 

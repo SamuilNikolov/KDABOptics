@@ -49,6 +49,10 @@ A response is an absolute estimate of at least 20 m. Controls pool all four magn
 
 A new hidden age of 0.15–0.80 s makes the initial-fit method asymmetric. Among scored shifts it catches 46.8% at +40 m and 95.5% at −40 m. A global fit can hide a real change. Fitting early can also introduce large errors when motion is close to radial or the image centroid is biased. The next check should stratify by angular motion and camera support before setting thresholds. These exploratory methods are separate from the existing [1 Hz monitor](FORWARD_FINAL.md).
 
+## How much does the runway help?
+
+In a [separate camera replay](STRIP_MOTION.md) the known runway plane provided a conditional position, velocity and height fit. On centered trajectories 87.5% of ±40 m shifts met the full accuracy and identity check. A gradual sideways movement of 5 m over 14 seconds reduced that fraction to 7.8%. The real panning video still lacks the calibrated orientation needed for this measurement.
+
 ## Reproduce and continue
 
 Run from the repository root with the existing research dependencies.
