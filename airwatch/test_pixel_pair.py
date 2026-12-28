@@ -35,6 +35,8 @@ class PixelTests(unittest.TestCase):
         a,b=capture.stations()
         self.assertAlmostEqual(np.linalg.norm(a-b),250.,places=4)
         np.testing.assert_allclose(capture.stations('raised')[1]-b,[0.,0.,45.])
+        np.testing.assert_allclose(capture.stations('elevated')[1]-b,[0.,0.,60.])
+        self.assertEqual(capture.SHOTS['elevated'][0],capture.SHOTS['departure'][0])
 
     def test_no_oracle(self):
         c=dict(enu=[1.,2.,3.],projection=1,fov=7.)

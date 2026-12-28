@@ -47,6 +47,31 @@ On the same real approach we replayed 631 frames using identical aircraft boxes 
 
 The initial fixed-threshold demonstration is unchanged. These are deterministic image intensity transformations on one real flight. The sky rule was added after seeing the gradient failure. Neither independent flights, actual rain, low-angle sun, motion blur nor detector sensitivity to the transformations were tested here. Stability does not establish speed accuracy. To repeat on a local clip, pass a chronological sequence of grayscale crops, detector boxes, source seconds and optional hand labels to [the comparison routine](../airwatch/axle_contrast.py). Include at least 22% of box width above the lower box edge and 6% below it. Only fits spanning at least ten seconds and 30 usable measurements are reported.
 
+## Can wheel geometry remove zoom error?
+
+The sign of the apparent position gap changed on the same real landing and at the same trial time. The earlier fixed-focal estimate put the camera 99 m ahead of the report. Using the three wheel groups put it **44 m behind**. Neither is independently validated.
+
+We marked the nose-gear center in 21 source frames near integer seconds 4–24, alongside the earlier two main-wheel centers. The ratio of nose displacement from the main-gear midpoint to main-gear width cancels a common focal length and crop translation. The [pinhole inversion](../airwatch/gear_aspect.py) uses the existing 12.64 m wheelbase, 7.59 m track and 242.32 m camera offset from the later paint fit. It assumes horizontal, centered panning and a supplied aircraft aspect bias. Range is limited to one through forty times the lateral offset. A straight-line fit gives speed and station. Only the later clock comparison uses the archive.
+
+| Assumption | Speed | Station at the trial time | Camera minus archive |
+|---|---:|---:|---:|
+| Main gear only, fixed focal length | 133.7 kt | −1,310 m | +99 m |
+| Three groups, aligned | 148.2 kt | −1,453 m | −44 m |
+| Three groups, −0.5° bias | 134.4 kt | −1,357 m | +52 m |
+| Three groups, +0.5° bias | 164.4 kt | −1,562 m | −153 m |
+
+The three-group fit has 37.3 m RMS scatter. Moving every nose mark one native pixel left or right changes its aligned speed to 138.9 or 158.4 kt. Some marks overlap a strut. The main-gear-only comparison uses many more samples and different time coverage. These methods share a camera calibration, a flight and a trial clock. Agreement after choosing a bias would be circular. Neither approach independently measures sky altitude.
+
+In a [separate controlled study](metrics/gear_trials.csv), 2,048 simulated head-on passes share identical parameters across methods. A 3D projector follows the main axle. Each pass uses 21 observations over 20 s at 60–75 m/s, with 240 m lateral offset. Vary focal length linearly up to ±5% from its midpoint. With clean landmarks and aligned heading the three-group fit removed nearly all zoom error. Adding independent 1 px Gaussian errors and up to ±1° constant yaw changed the result.
+
+| Combined stress | Median absolute range error at midpoint | Median absolute speed error | 95th percentile speed error |
+|---|---:|---:|---:|
+| Three groups, no focal input | 107.70 m | 15.42 kt | 39.64 kt |
+| Main gear, fixed focal length | 6.50 m | 8.28 kt | 16.60 kt |
+| Main gear, exact focal log | 4.21 m | 1.16 kt | 3.45 kt |
+
+For a field capture, lock zoom or record calibrated focal length in pixels including any crop or stabilization changes. The simulated exact log is optimistic. Reproduce with `python -B -m airwatch.gear_trials Results/gear.csv` and `python -B -m unittest airwatch.test_gear_aspect`.
+
 ## Controlled camera sensitivity
 
 [Six matched conditions](metrics/axle_sensitivity.csv) use 2,048 analytic 3D passes per condition. The forward model projects both axle endpoints independently into a tracking pinhole camera. The inverse assumes horizontal flight geometry and the correct far branch. It fits a line to 81 observations over eight seconds. For separation from the real recording, these synthetic trials start from known camera offset and nominal focal length. They do not test pixel segmentation, weather, detection or the uncertainty of calibrating focal length from the same video.
@@ -100,6 +125,8 @@ In a [separate camera replay](STRIP_MOTION.md) the known runway plane provided a
 In the [two-camera replay](PAIR_MOTION.md), adding a simulated second view 250 m across raised recovery during gradual lateral movement from 7.8% to 86.6%. Both approaches recovered only about 12% when the reported state became stale. This result assumes a second bearing from a model and has not been validated on paired imagery.
 
 The [independently rendered camera test](PIXEL_PAIR.md) now measures eight pairs at KDAB, including the cost of occlusion, cold-front weather and backlighting. Those flights use a fixed circuit. The earlier lateral-drift experiment still needs independent imagery of drifting targets.
+
+The [additional-age experiment](AGE_INTERVAL.md) tests six new jet departure pairs and separates unresolved timing from a clear control. It also checks how often a width constraint suppresses a wrong aircraft type.
 
 ## Reproduce and continue
 
