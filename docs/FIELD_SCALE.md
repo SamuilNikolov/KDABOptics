@@ -23,6 +23,8 @@ The error percentage is 100 times the difference between the estimated and obser
 
 ## Limits and reuse
 
+A [second real pass](INTAKE_SPACING.md) tests these same six rules against engine separation, including a visual review of false matches after a gap.
+
 The detector and wheel measurements share the same imagery. The wheel extraction also uses an aircraft region. Optical changes, aspect and occlusion can influence both. The reference is a second image feature with its own errors. The percentages above cannot be read as range, speed or ADS-B errors. No UTC alignment or flight reports enter this calculation. Repeating six rules on one approach yields a development comparison on one passage. No live defaults changed.
 
 ```powershell
