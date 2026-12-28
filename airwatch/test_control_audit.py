@@ -7,6 +7,29 @@ from .control_audit import paths,identifier,digest
 
 
 class AuditTests(unittest.TestCase):
+    def test_release(self):
+        from .check_camera_controls import check
+        self.assertEqual(check(),234)
+
+    def test_change_distinguishes_correction_silence_and_lost_position(self):
+        from collections import Counter
+        from .camera_effects import optical
+        a=dict(status='supported',vote='DA62',aircraft='DA42',a_vote=None,b_vote='DA62')
+        c=Counter()
+        for b in (dict(a,vote='DA42',b_vote='DA42'),dict(a,vote=None,b_vote=None),dict(a,status='missing')):
+            optical(c,a,b)
+        self.assertEqual((c['swap_lost'],c['swap_to_right'],c['swap_to_silent'],c['position_lost']),(3,1,1,1))
+        self.assertEqual((c['both'],c['vote_changed'],c['a_vote_changed']),(2,2,0))
+
+    def test_changes_exclude_dropped_packets(self):
+        from collections import Counter
+        from .camera_effects import radio
+        original=dict(control='missing',minus40='missing',plus40='missing')
+        new=dict(control='inside',minus40='behind',plus40='unresolved')
+        c=Counter()
+        radio(c,original,new)
+        self.assertEqual((c['usable_gained'],c['minus40_gained'],c['plus40_gained']),(1,1,0))
+
     def test_shared_intersection(self):
         from .control_report import align,MODES
         groups={m:{1:dict(status='supported'),2:dict(status='supported')} for m in MODES}

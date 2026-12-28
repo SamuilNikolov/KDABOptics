@@ -14,6 +14,36 @@ The trim pass uses the same rectification path and visibility check as registrat
 
 The [controller](../airwatch/fixed_controls.py) checks original inputs, model and implementation fingerprints, camera descriptions, exposure slots and output digests. It records how many per-frame detection lists from camera A differ from their archived counterparts. Inspect any differences before attributing changes to B. Preserve missing estimates when aggregating supported positions, type votes and paired 1 Hz decisions. Pair by the original input digest and tick or draw. Acquisition dates, processing times and alternative treatments never count as extra independent passages.
 
+## All 55 paired recordings
+
+**With the fixed central crop in B, Guarded supplied 532 positions at 660 scheduled checks. The moving, registered stream supplied 438.** All 438 were retained at those times. At the denser 10 Hz schedule the fixed crop added 922 positions and lost eight relative to the registered stream.
+
+[Availability and matched errors](metrics/camera_controls.csv) · [Paired gains and losses](metrics/camera_effects.csv)
+
+| Camera B | Positions / 660 | Correct labels | Wrong labels | Shared position MAE along runway | Height MAE | Speed MAE |
+|---|---:|---:|---:|---:|---:|---:|
+| Registered | 438 | 271 | 27 | 3.63 m | 0.335 m | 1.65 m/s |
+| Trim | 532 | 351 | 21 | 3.41 m | 0.307 m | 1.60 m/s |
+| Fixed | 505 | 334 | 25 | 3.27 m | 0.314 m | 1.68 m/s |
+
+Position counts and label counts use each condition's own support. The three error columns use the same 425 supported checks. The full fixed view had the lowest along-runway error on this subset, while the cropped view returned more positions. There are nine simulated passages. This comparison uses the existing development imagery.
+
+All 110 new replays preserved every raw detection list from camera A. Of 26,247 synchronized exposures, B supplied 24,834 registered images and all 26,247 images in each fixed treatment. A's **selected** vote changed on 23 of the 4,534 shared 10 Hz positions between registered and trim. A current pair and its identity are chosen jointly, even with unchanged raw detections.
+
+### What happened to the Diamond mistakes?
+
+Across the four backlit Diamond recordings, all conditions shared 488 supported positions at 10 Hz. The registered stream had 148 swaps. Both fixed conditions had 69. Of the 79 swaps removed, **nine became correct labels and 70 became abstentions**. Neither fixed treatment introduced new swaps on this subset. The two fixed variants gave identical combined decisions here. On the separate primary schedule swaps fell from 15 to seven. This supports testing a fixed view for type recognition, while leaving a substantial unresolved DA62 problem.
+
+### Does it improve 1 Hz comparisons?
+
+| Camera B | Usable / 14,080 | False at zero | Correct −40 m | Correct +40 m |
+|---|---:|---:|---:|---:|
+| Registered | 7,812 | 0 | 7,750 | 7,812 |
+| Trim | 8,941 | 0 | 8,613 | 8,941 |
+| Fixed | 8,938 | 0 | 8,610 | 8,938 |
+
+Trim added 1,162 usable histories and lost 33. It returned more correct backward calls overall. Its unresolved backward cases rose from 62 to 328. Higher coverage can expose additional difficult views. The [directional study](DIRECTIONAL_ERROR.md) diagnoses the bias on the registered baseline. Each column reuses 256 histories per recording and assumes the earlier bounded camera and report timing model. No deployment default changed.
+
 ## Exploratory backlight pilot
 
 The [first two recordings](metrics/camera_pilot.csv) each supplied 124 of 131 scheduled positions on exactly the same ticks in all three conditions. Camera A's detection lists were identical across the four new runs. Here are the combined label decisions on those 124 positions per recording at 10 Hz. Fixed and trim yielded identical counts.
@@ -42,7 +72,14 @@ python -B -m airwatch.control_report Results/camera-pilot.sqlite Results/camera_
 python -B -m unittest airwatch.test_control_audit
 ```
 
-For the full comparison omit `--pilot` and choose new database and CSV names after all 110 jobs finish. The audit recomputes the original registered estimates and 1 Hz decisions against the archived weather grid before accepting the controls. Local SQLite views `optical` and `radio` pair treatments by source digest and tick or draw respectively. Retain missing and unsupported outcomes. Timestamps are in seconds, aspects in degrees, position errors in meters and projected speed errors in m/s.
+For the full grid, score the full database using the same audit and report commands with the pilot flag removed. Also run the paired comparisons and validate the public results.
+
+```powershell
+python -B -m airwatch.camera_effects Results/camera-controls.sqlite Results/camera_effects.csv
+python -B -m airwatch.check_camera_controls
+```
+
+Choose new database and CSV names after all 110 jobs finish. The audit recomputes the original registered estimates and 1 Hz decisions against the archived weather grid before accepting the controls. Local SQLite views `optical` and `radio` pair treatments by source digest and tick or draw respectively. Retain missing and unsupported outcomes. Timestamps are in seconds, aspects in degrees, position errors in meters and projected speed errors in m/s.
 
 In the report, `own` scores each condition on its supported positions. `matched` takes the three-way intersection within each recording. The primary schedule samples whole seconds 3 through 14. The all schedule uses 10 Hz from 1.5 through 14.5 seconds. Omitted votes count as abstentions on supported positions. Frame and 1 Hz decision counts repeat across both schedules. Groupings overlap, so never sum the entire file.
 
