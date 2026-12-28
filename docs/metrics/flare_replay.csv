@@ -1,0 +1,11 @@
+condition,method,frames,ground_frames,ground_pairs,raw_heights,common,median_change_m,accepted,descent_mps,zero_minus_smoke_ms,rms_m
+source,fixed,32,7,6,21,21,0.0,1,1.1537,-52.6,0.0289
+source,adaptive,32,7,5,11,11,0.1104,1,1.3087,-26.2,0.0218
+dim,fixed,32,7,0,0,0,,0,,,
+dim,adaptive,32,7,6,7,7,0.094,0,,,
+haze,fixed,32,7,0,0,0,,0,,,
+haze,adaptive,32,7,6,12,12,0.115,0,,,
+warm_ramp,fixed,32,7,0,0,0,,0,,,
+warm_ramp,adaptive,32,7,6,5,5,0.0801,0,,,
+streaks,fixed,32,7,0,0,0,,0,,,
+streaks,adaptive,32,7,5,16,16,0.1209,1,1.2801,-2.4,0.0256

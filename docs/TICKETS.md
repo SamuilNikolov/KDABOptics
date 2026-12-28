@@ -93,6 +93,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-377 | P0 | Done | Stratify 1 Hz clock errors by early angular rate | [2,000-block analysis](FLIGHT_RESEARCH.md#does-early-angular-motion-explain-clock-errors) shows type and geometry are confounded. All four groups had high false rates with hidden age. |
 | KD-378 | P1 | Ready | Release temporarily suppressed fragments | Compare persistent and temporary withholding after separation, ID restarts and occlusion. Check held and resumed trajectories and count delayed or lost real targets on a new simulated route. |
 | KD-379 | P0 | Ready | Separate target speed from view geometry | Collect repeated passes with overlapping angular rates for different aircraft and camera positions. Recheck the 1 Hz clock breakdown with shifted and unshifted controls on the same observed pixels. |
+| KD-380 | P0 | Done | Estimate near-ground vertical motion independently of the smoke mark | [Real touchdown study](FLARE_RULER.md) uses a later ground reference and two tire groups. The 21-frame fit reached zero 53 ms before smoke. Changed background, dark frames and glare still break the method. |
+| KD-381 | P0 | Ready | Verify the same ground reference across an intersection | Test multiple parallel edges, disappearing paint and ambiguous rollout references. Detect or abstain on wrong reference changes before emitting clearance. Test against synthetic truth and the real late taxiway transition. |
 
 ## How to use this board
 
