@@ -54,6 +54,22 @@ Each scene uses 256 seeded report histories shared across methods and across wea
 
 A 0.6 s lag near 67 m/s moves a report about 40 m behind the aircraft. Accurate optical geometry alone cannot identify the cause. The local demonstration isolates this ambiguity with two ideal 1 Hz series and a change at 8 s. It omits packet noise, loss and clock correction. Displayed camera estimates use the baseline fit. Missing video slots are explicitly marked when held. Experiment counts come from the noisy study above.
 
+## Two concurrent image streams
+
+An [offline throughput test](../airwatch/stereo_stream.py) processed five complete pairs on the Windows research laptop with the longer alignment study still running. One thread per eye decodes JPEG and updates that eye's tracker. The main thread waits for both, then checks stereo compatibility and fits motion. Each thread processes one frame at a time. The test never carries a type label forward independently of the tracker. A count of any label in an image can include background aircraft.
+
+The causal fit selects camera A's most frequent track during the first 1.5 s, then starts collecting simultaneous pairs. At 10 Hz it fits a straight line to at most two seconds of past 3D samples. It needs 24 observations spanning back at least one second, with the latest within 100 ms. It rejects large residuals and extreme speeds. The 131 checkpoints include startup. Even a perfect pass has only 121 possible outputs. No future detections or simulator truth enter the fit.
+
+| Replay | Pairs/s | p95 work | Late / 480 | Solved / 131 | Along MAE | Up MAE | Speed MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Raised jet, daylight | 49.83 | 22.69 ms | 0 | 121 | 3.82 m | 0.54 m | 3.00 m/s |
+| Raised jet, cold front | 56.97 | 20.09 ms | 11 | 76 | 11.69 m | 0.85 m | 11.00 m/s |
+| Raised jet, backlight | 62.12 | 19.80 ms | 0 | 45 | 4.35 m | 1.72 m | 4.36 m/s |
+| DA62, cold front | 53.48 | 23.87 ms | 0 | 121 | 1.08 m | 0.29 m | 1.53 m/s |
+| DA62, backlight | 46.22 | 27.69 ms | 0 | 121 | 2.46 m | 0.29 m | 1.40 m/s |
+
+The input was two 1280 × 720 images per slot. Measured per-pair service times include reading cached files, decoding, inference, pairing and fitting. Throughput is the reciprocal of mean service time. Sensor transport, model initialization, Unreal rendering, display, waiting for camera synchronization and evaluation are excluded. A simulated FIFO using these same service times delivered 2,389 of 2,400 pairs within one 33.33 ms period at 30 Hz. It retained all frames, including late ones. The slowest 95th percentile queue latency was 27.69 ms. This is a single run per scene. Short processing times can coincide with low match coverage. Live dual-camera performance remains open.
+
 ## Reproduce
 
 Use the existing project dependencies and built local Unreal player. Run each capture serially. Replace the scene and sky with the rows in the table using `arrival`, `raised`, `climb` and `high-noon`, `cold-front`, `backlight`. The missing low jet backlight combination was not run. Use a fresh take number for a retry. Guarded weights are local. The bundled classifier can exercise the pipeline with different predictions. Use the same profile at extraction and audit.
@@ -62,7 +78,8 @@ Use the existing project dependencies and built local Unreal player. Run each ca
 python -B -m airwatch.pixel_capture raised high-noon 1
 python -B -m airwatch.pixel_tracks Results/PixelPair/pair/raised_high-noon_1
 python -B -m airwatch.pixel_audit Results/pixel.csv Results/PixelPair/pair/raised_high-noon_1
-python -B -m unittest airwatch.test_pixel_pair airwatch.test_report_timing
+python -B -m airwatch.stereo_stream Results/PixelPair/pair/raised_high-noon_1
+python -B -m unittest airwatch.test_pixel_pair airwatch.test_report_timing airwatch.test_stereo_stream
 ```
 
 The audit accepts additional take directories. Empty denominators mean unavailable. Divide summed motion errors by solved counts. Per-camera mean processing milliseconds exclude rendering and decoding. Capture delivery, detection timing and two-camera live throughput are different measurements. This is one development circuit per aircraft, with shared simulation assets and repeated weather. A fresh path, independently timed footage and surveyed cameras are still needed.

@@ -81,6 +81,18 @@ A response is an absolute estimate of at least 20 m. Controls pool all four magn
 
 A new hidden age of 0.15–0.80 s makes the initial-fit method asymmetric. Among scored shifts it catches 46.8% at +40 m and 95.5% at −40 m. A global fit can hide a real change. Fitting early can also introduce large errors when motion is close to radial or the image centroid is biased. The next check should stratify by angular motion and camera support before setting thresholds. These exploratory methods are separate from the existing [1 Hz monitor](FORWARD_FINAL.md).
 
+### Interim clock check at 650 blocks
+
+The first 650 blocks include the earlier 100. Recompute with `--blocks 650`. Here we restrict both controls and shifts to the 40 m magnitude cell in the evaluation partition, which has 6,500 scheduled trials per sign and method. Rates below use scored trials. These are repeated report sequences on the same ten views.
+
+| Fresh stream | Scored controls | False controls | +40 m signed detection | −40 m signed detection |
+|---|---:|---:|---:|---:|
+| Raw | 6,377 | 32.1% | 86.7% | 81.2% |
+| Initial window | 6,278 | 38.5% | 81.2% | 80.3% |
+| Whole window | 6,377 | 7.4% | 32.0% | 30.8% |
+
+With newly hidden age the initial-window rule produced 57.9% false controls, 46.6% positive detections and 95.6% negative detections. Fitting the entire pass lowered the false response rate to 15.3% but left only 13.5% positive detections. A low false rate alone favors procedures that explain an actual displacement as a clock offset. These results concern the original single-track experiment. See the [separate paired camera replay](PIXEL_PAIR.md) for the two-view trials.
+
 ## How much does the runway help?
 
 In a [separate camera replay](STRIP_MOTION.md) the known runway plane provided a conditional position, velocity and height fit. On centered trajectories 87.5% of ±40 m shifts met the full accuracy and identity check. A gradual sideways movement of 5 m over 14 seconds reduced that fraction to 7.8%. The real panning video still lacks the calibrated orientation needed for this measurement.

@@ -75,7 +75,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-359 | P0 | Done | Confirm two-camera geometry using independently processed imagery | [Eight paired renders](PIXEL_PAIR.md) with independent optical tracks, weather, clock and pointing stress. Raising B cleared an occlusion in daylight. Guarding against mismatches lost much of the rain coverage. |
 | KD-360 | P0 | Done | Check internal archive timing before scoring the camera | [Interval consistency](FLIGHT_RESEARCH.md#can-a-shared-clock-shift-reconcile-the-archive) shows a 6.95 s minimum bound under a 100–200 kt scenario. A common clock adjustment cannot fix the internal disagreement. |
 | KD-361 | P0 | Ready | Improve paired motion on unseen paths | Freeze pairing before testing new departures, lateral offsets and precipitation. Count ambiguous assignments and abstentions. Compare motion coverage at a fixed false-control budget. |
-| KD-362 | P1 | Ready | Measure concurrent optical throughput | Check concurrent two-view detection and fit times, dropped samples and estimate latency on the same frames. Include held labels and a causal baseline. |
+| KD-362 | P1 | Done | Measure concurrent optical throughput | [Causal paired replay](PIXEL_PAIR.md#two-concurrent-image-streams) reached 46–62 pairs/s from disk. 11 late pairs in a simulated 30 Hz queue. No label carry between frames in the benchmark wrapper. |
+| KD-363 | P1 | Ready | Test capture and tracking together | Measure end-to-end timing with both 720p views arriving together under live rendering load. Count dropped, held and stale frames and keep transport timestamps separate from simulation time. |
 
 ## How to use this board
 
