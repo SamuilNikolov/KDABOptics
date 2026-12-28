@@ -49,6 +49,8 @@ The simulator adds an independently projected dark band on the ground to the [ex
 
 The old fit already rejected the 44 m edge change through its time rule, but only after producing 320 raw gaps with errors above 20 cm. The extra feature vetoed the edge change first. The new check also removed every fit in clips with no usable secondary band, including otherwise good flights. For a 7 m shift, the thresholds 0.05, 0.075, 0.10 and 0.15 m let 0, 1, 11 and 16 sequences pass. Tightening that limit could not expose the smaller **joint** change. All 16 still passed at 0.05 m. An independent surveyed anchor is needed to distinguish that case.
 
+The [third-feature experiment](STRIPE_REFERENCE.md) caught all 12 small joint shifts on a new set of synthetic passes when the stripe stayed fixed. It withheld all real estimates because it could not establish the same feature on approach and rollout.
+
 ## Reproduction
 
 ```powershell

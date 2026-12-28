@@ -1,0 +1,9 @@
+mode,window,approach,rollout,before,baseline_heights,stripe,stripe_approach,stripe_rollout,combined,released
+fixed,early,32,7,accepted,19,sparse,0,6,0,0
+fixed,later,32,7,accepted,19,sparse,0,7,0,0
+fixed,changed,32,13,switch,0,sparse,0,0,0,0
+fixed,mixed,32,7,switch,0,sparse,0,3,0,0
+adaptive,early,32,7,accepted,9,sparse,0,3,0,0
+adaptive,later,32,7,fit,0,sparse,0,4,0,0
+adaptive,changed,32,13,sparse,0,sparse,0,0,0,0
+adaptive,mixed,32,7,sparse,0,sparse,0,2,0,0
