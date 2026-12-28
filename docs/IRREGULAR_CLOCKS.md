@@ -29,6 +29,8 @@ The extra ordinal coverage is misleading. Losing frames shortens the inferred el
 
 ## Matched experiment
 
+The [signed-error study](DIRECTIONAL_ERROR.md) follows the 25 m imbalance across the full five-sky grid and tests calibration on separate aircraft.
+
 Retain the [paced study](PACED_CLOCKS.md) exact images, association, motion estimates, 1 Hz delivery and original camera and report-age noise. Each worker has four views, three processing repeats and 256 histories per view and repeat. Two views supported full comparisons. The workers share timing scenarios. This measures how timing metadata affects existing comparisons. It does **not** re-render, retrack dropped images or measure a physical variable-rate camera. There is no service deadline here.
 
 - Keep every queried exposure on its original 30 Hz source grid. Between queries independently omit each intervening slot from the delivered count with probability 0.20. The resulting ordinal mimics a stream that renumbers retained frames. Use the original slot for the regular control. Keep the same 10 opportunities even when optical or radio data are missing.
