@@ -4,6 +4,8 @@
 
 [All 54 timing groups](metrics/paced_clocks.csv) · [Paced replay design and costs](PACED_DISPATCH.md) · [Timing experiment](../airwatch/paced_clocks.py)
 
+A [follow-up with simulated independent marks](FRAME_WITNESS.md) tests whether missing exposure timestamps can be recovered from nearby timing observations and what happens if the reference shares a clock error.
+
 ## Mechanism
 
 For each fixed image and report pair, take reported station minus optical station, then add optical forward speed times the estimated interval from report position time to image exposure. All positions use the same signed runway axis. A frame tagged 600 ms too late on a 60 m/s pass adds a spurious 36 m in this linear correction. That exceeds the 20 m direction threshold even if the original positions agreed.
