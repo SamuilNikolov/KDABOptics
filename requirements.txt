@@ -11,3 +11,4 @@ lazrs==0.9.0
 mapbox-earcut==2.1.0
 pyproj==3.8.0
 shapely==2.2.0
+psutil==6.1.1

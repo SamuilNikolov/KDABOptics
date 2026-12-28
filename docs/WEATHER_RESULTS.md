@@ -20,6 +20,8 @@ One recording per combination of 11 camera configurations and five weather recip
 
 **The hardest recognition failures were systematic.** In backlight, 15 of 20 wrong Guarded labels swapped DA42 and DA62. Four Cessna samples and one Boeing sample also became Diamonds. All seven sunset errors came from one B739 crossing. Three became A320neo and four DA62. These are repeated observations of few aircraft. Perfect label precision among the 68 calls in rain still leaves 64 scheduled checks without a correct label. Scoring all 10 Hz ticks would change these counts.
 
+The [per-eye analysis](VIEW_VOTES.md) shows how the two views contributed to Diamond errors and measures the cost of requiring both classifiers to agree.
+
 ## 1 Hz position discrepancies
 
 Use the same pre-associated [paired timing comparison](PERSISTENT_GAP.md) on 256 matched timing histories per recording. The inputs include simulated packet losses, camera error bounded at 20 ms and a position-age reading bounded at 50 ms. The schedule, image capture and processing cost are separate. These results assume the optical solution can be used at its intended epoch without a delivery deadline.
