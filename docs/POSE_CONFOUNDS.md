@@ -27,6 +27,8 @@ There were 240 scheduled positions and 5,120 scheduled histories per row. A long
 
 We use the [measured-time simulation](AGE_PROVENANCE.md) with ages from 0–800 ms, shared tag bias up to ±300 ms, ±50 ms tag noise, ±0.5 s of shared camera clock offset, 15% loss, 3 m correlated coordinate noise and 1 Hz snapshots. The comparison uses reports in seconds 2–6 and 10–14. Forward speed must be at least 8 m/s for three or more samples per window. The answer is a **change** in report minus camera position along the runway. A constant translation can vanish entirely at constant speed. The timing input is hypothetical. Each age and loss history is reused for the same aircraft across scenarios. The two-window test is conditional on a fixed target choice independent of the radio.
 
+The [full-pass comparison](PERSISTENT_GAP.md) measures that cancellation directly and evaluates an absolute alternative with independently bounded time. The [time reliability study](ABSOLUTE_CLOCK.md) intentionally breaks those bounds.
+
 ## Require agreement across camera hypotheses
 
 The new rule requires the same optical track pair and a usable timing interval under every candidate calibration. It takes the minimum lower endpoint and maximum upper endpoint across those candidates. A direction is returned only if this whole range reaches or exceeds +20 m on the positive side or −20 m on the negative side. A fully interior range is clear. A range touching both sides of a threshold is unresolved. A missing fit or changed track withholds the entire comparison.

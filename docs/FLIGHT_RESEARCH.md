@@ -6,6 +6,8 @@
 
 The [calibration replay](CAMERA_GEOMETRY_REPLAY.md) isolates how small pose and focal errors change position and speed on fixed simulated tracks. The real panning clip lacks that independent calibration.
 
+A [two-camera simulation](PERSISTENT_GAP.md) now separates a discrepancy already present at first sight from one starting partway through the recording. The [clock tests](ABSOLUTE_CLOCK.md) show what can go wrong when treating a receipt time as a position time. These experiments do not supply missing timing or geometry for the real landing.
+
 The [zoom ambiguity test](FOCAL_AMBIGUITY.md) found two paths 80 m apart at the comparison instant with identical predicted wheel spacing in all 629 real frames. Each used less than 3% focal variation. A third landmark helped, but changing its marks by one pixel changed the preferred path.
 
 An [image-based reference check](RESECTION.md#3-what-the-online-landing-actually-supports) found no usable skyline in 21 early approach samples. No adjacent one-second pair met the minimum feature count either. A later view of the runway cannot establish the earlier camera orientation and zoom.
