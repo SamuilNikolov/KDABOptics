@@ -6,6 +6,8 @@
 
 The [calibration replay](CAMERA_GEOMETRY_REPLAY.md) isolates how small pose and focal errors change position and speed on fixed simulated tracks. The real panning clip lacks that independent calibration.
 
+The [zoom ambiguity test](FOCAL_AMBIGUITY.md) found two paths 80 m apart at the comparison instant with identical predicted wheel spacing in all 629 real frames. Each used less than 3% focal variation. A third landmark helped, but changing its marks by one pixel changed the preferred path.
+
 An [image-based reference check](RESECTION.md#3-what-the-online-landing-actually-supports) found no usable skyline in 21 early approach samples. No adjacent one-second pair met the minimum feature count either. A later view of the runway cannot establish the earlier camera orientation and zoom.
 
 A panning telephoto recording shows a head-on approach, a close pass and tire smoke. We used a known aircraft type, its gear dimensions, a published runway axis, a nominal aiming block and hand-picked wheel positions. No archived positions or speeds went into the image scale or motion fit. Flight data entered the time alignment. The fit is retrospective and requires calibration.

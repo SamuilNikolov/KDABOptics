@@ -39,6 +39,17 @@ class Geometry(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.rec('origin_m',9.)
 
+    def test_error_fraction(self):
+        for bad in (0.,-1.,1.1,float('nan')):
+            with self.assertRaises(ValueError):
+                perturb(self.a,self.b,self.axis,'yaw_deg',.02,factor=bad)
+        a,b=perturb(self.a,self.b,self.axis,'spacing_m',-1.,factor=.1)
+        self.assertAlmostEqual(np.linalg.norm(a.eye-b.eye),29.9)
+        _,b=perturb(self.a,self.b,self.axis,'zoom_pct',1.,factor=.25)
+        self.assertAlmostEqual(b.f/self.b.f,1.0025)
+        _,b=perturb(self.a,self.b,self.axis,'yaw_deg',.02,factor=.25)
+        self.assertAlmostEqual(np.rad2deg(np.arccos(((b.R@self.b.R.T).trace()-1.)/2.)),.005,6)
+
     def test_intrinsic(self):
         f=self.b.f
         self.assertGreater(abs(self.rec('zoom_pct',5.)[0,1]-1100.),10.)

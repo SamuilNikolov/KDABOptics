@@ -16,10 +16,11 @@ LEVELS=dict(nominal=(0.,),yaw_deg=(-.1,-.02,.02,.1),pitch_deg=(-.1,.1),
             zoom_pct=(-5.,-1.,1.,5.),spacing_m=(-1.,1.),origin_m=(-5.,5.))
 
 
-def perturb(a,b,axis,case,value):
+def perturb(a,b,axis,case,value,*,factor=1.):
     """Keep the recorded pixels. Change the assumed calibration only."""
-    if case not in LEVELS or value not in LEVELS[case]:
+    if case not in LEVELS or value not in LEVELS[case] or not 0.<factor<=1.:
         raise ValueError('unknown perturbation')
+    value*=factor
     a,b=copy(a),copy(b)
     if case in ('yaw_deg','pitch_deg'):
         u=np.deg2rad(value)
