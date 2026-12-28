@@ -44,6 +44,8 @@ The table counts raw heights even on rejected sequences. The 7 m change moved th
 
 The adaptive method normalizes local color contrast, estimates a horizontal brightness profile from image percentiles and closes small holes in the wheel mask. It was developed after seeing failures on simpler targets. **The gains did not transfer cleanly.** On the [same real recording](metrics/flare_replay.csv) the adaptive detector gave only 11 of 32 usable source heights. The median absolute change on common frames was 11 cm compared with the fixed method. It fit 1.31 m/s with a zero 26 ms before smoke. Artificial streaks on the real frames gave 16 heights and 1.28 m/s, with the zero 2 ms before smoke. The other three transformed versions failed the sequence requirements. The fixed method failed on all four transformations. These are intensity and streak edits of the same observations, without independent truth or actual rainy footage.
 
+The [two-feature check](SURFACE_REFERENCE.md) found a half-meter change in projected separation at the suspect late reference. It vetoed that interval before calculating heights. A simultaneous change in both references can still pass.
+
 ## Reproduction
 
 ```powershell

@@ -12,7 +12,7 @@ CASES=('clear','zoom','rain_streaks','glare','blocked','small_switch','switched_
 TIMES=np.r_[np.linspace(-.67,-.03,20),np.linspace(.81,1.09,9)]
 
 
-def render(seed,index,case):
+def render(seed,index,case,*,surface=None):
     """Project two pairs of tire disks and a parallel verge through a panning lens."""
     rng=np.random.default_rng(seed)
     t=TIMES[index]
@@ -51,6 +51,8 @@ def render(seed,index,case):
     line=np.column_stack((u,ends[0,1]+m*(u-ends[0,0])))
     poly=np.rint(np.vstack((line,[961,-200],[-1,-200]))).astype(np.int32)
     cv2.fillConvexPoly(im,poly,(83,119,104),lineType=cv2.LINE_AA)
+    if surface is not None:
+        surface(im,uv,s,distance,z,t)
     for y in (-3.795,3.795):
         # Deliberately simplified silhouettes. Each disk is 1.20 m across.
         p=target+[0,y,.60]
