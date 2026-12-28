@@ -62,6 +62,8 @@ We applied the [age bounds](AGE_INTERVAL.md#timing-sensitivity) to exactly the s
 
 The two hypothetical sensors measure the extra delay once per trial with a bounded uniform error. Neither channel is present in the real recording. These are conditional sensitivity results, not field detection rates. Varying delays within each trial, incorrect age bounds and two fast targets remain open tests.
 
+The [packet-level follow-up](TIMING_HINTS.md) tests changing age, partial metadata loss, systematic bias and reset fields on all 29 pairs.
+
 ## Reproduction
 
 Follow [paired capture](PIXEL_PAIR.md#reproduce) using shots `trainer`, `roll42` and `crossing` with skies `three-decks` and `sunset`. Run extraction before replay. The two generators accept the six directories as arguments after the output path. The standalone check uses only the standard library and the public CSV files.

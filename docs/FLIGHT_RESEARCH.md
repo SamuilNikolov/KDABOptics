@@ -117,6 +117,35 @@ All 128 passes solved in each cell. Estimates at solver bounds remain in the res
 
 Run `python -B -m airwatch.wheel_bundle_trials Results/wheel.csv` and `python -B -m unittest airwatch.test_transfer_fit` for the synthetic validation and numerical tests.
 
+### Which scale assumption predicts later wheel spacing?
+
+In a new retrospective replay of the same 21 annotated samples, the fixed-scale fit predicted the last seven samples with 1.36 px RMS error. Letting the model fit both the initial scale and a zoom rate lowered the training error but increased later error to 3.43 px.
+
+The [forecast experiment](../airwatch/wheel_holdout.py) fits samples near seconds 4–17. It predicts the relative horizontal positions of three wheel groups at seconds 18–24 without those seven sets of marks. We subtract the mean of each triplet to remove pan translation. The earlier paint calibration, measured near 35.7 s in the same recording, supplies the nominal focal value and lateral offset. This uses a **later calibration** and previously inspected images. It is a test of relative geometry, not a live forecast or an independent flight. The aircraft report never enters the fit.
+
+| Treatment on real footage | Fitted speed | Early RMS | Later RMS |
+|---|---:|---:|---:|
+| Fixed focal, fit aspect | 132.7 kt | 0.47 px | 1.36 px |
+| Linear zoom, nominal at early midpoint | 128.6 kt | 0.44 px | 3.79 px |
+| Linear zoom, nominal at later paint pass | 167.0 kt | 0.43 px | 6.58 px |
+| Fit both scale and zoom | 162.4 kt | 0.38 px | 3.43 px |
+
+Moving all early nose marks one pixel to either side changed the fixed-scale speed to 132.2–133.2 kt. It changed the paint-anchored linear zoom estimate to 159.6–176.0 kt. We kept the exact same seven validation samples. No claim about true speed follows from the smallest validation error.
+
+[Independent simulated projections](metrics/wheel_holdout.csv) use 128 histories per case, each sampled at 21 one-second epochs, with 1 px independent landmark noise. Compare the first 14 samples against the last seven. The lateral separation ranges from 180 to 320 m and speed from 60 to 75 m/s. A later calibration occurs 12 s beyond the last image. Linear zoom changes focal length by up to 5% per ten seconds relative to the midpoint. The stop case freezes the scale after the last image. The step case changes the calibration scale only after the last image. The mixed case includes continuing linear zoom, ±0.5° aspect drift about the midpoint and up to 10 m lateral calibration error. Logged receives exact focal values for each exposure. All other methods use one later value. The default drift slope allows ±10% from the opening midpoint. The later anchor allows up to 25% deviation from its reference over the fitting samples.
+
+| Mixed stress | Median later RMS | Median final range error | Median speed error | Fits at bounds / 128 |
+|---|---:|---:|---:|---:|
+| Fixed focal | 1.65 px | 14.28 m | 15.08 kt | 0 |
+| Linear zoom, nominal at early midpoint | 2.40 px | 66.91 m | 13.96 kt | 0 |
+| Linear zoom, nominal at later calibration | 2.51 px | 16.96 m | 24.97 kt | 35 |
+| Fit both scale and zoom | 2.54 px | 81.69 m | 24.91 kt | 53 |
+| Exact focal values | 1.39 px | 14.69 m | 2.22 kt | 0 |
+
+All fits, including boundary solutions, count. In the mixed case exact focal values helped speed considerably, while only 47 of 128 final ranges landed within 10 m. Even a small pixel error can hide substantial depth error. The field priority is to lock the optical setup or record its effective scale for every exposure, and validate range against independent measurements.
+
+Run `python -B -m airwatch.wheel_holdout Results/holdout.csv` and `python -B -m unittest airwatch.test_wheel_holdout` to reproduce the numerical test.
+
 ## Controlled camera sensitivity
 
 [Six matched conditions](metrics/axle_sensitivity.csv) use 2,048 analytic 3D passes per condition. The forward model projects both axle endpoints independently into a tracking pinhole camera. The inverse assumes horizontal flight geometry and the correct far branch. It fits a line to 81 observations over eight seconds. For separation from the real recording, these synthetic trials start from known camera offset and nominal focal length. They do not test pixel segmentation, weather, detection or the uncertainty of calibrating focal length from the same video.

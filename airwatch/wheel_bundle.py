@@ -32,12 +32,15 @@ def centered(uv):
     return uv-np.mean(uv,axis=0)
 
 
-def fit(times,measurements,offset,nominal,mode,*,track=7.59,wheelbase=12.64):
+def fit(times,measurements,offset,nominal,mode,*,track=7.59,wheelbase=12.64,
+        focal_time=None):
     """Ordered left main, right main and nose coordinates as a 3 by N array.
 
     Nominal focal length is a scalar for all modes except logged, which
     requires the focal length at every exposure. Free mode profiles out a
     separate scale at every time. It uses nominal only for initialization.
+    In drift mode, focal_time can place the known focal value at a distinct
+    calibration epoch instead of the middle of the observation window.
     """
     t=np.asarray(times,float)
     uv=np.asarray(measurements,float)
@@ -49,6 +52,12 @@ def fit(times,measurements,offset,nominal,mode,*,track=7.59,wheelbase=12.64):
             or min(track,wheelbase)<=0. or offset<10.*max(track,wheelbase)):
         raise ValueError('need a time-ordered approach and usable calibration')
     dt=t[-1]-t
+    ramp=1.-2.*dt/dt[0]
+    if focal_time is not None:
+        if (mode!='drift' or np.ndim(focal_time)!=0 or not np.isfinite(focal_time)
+                or np.max(np.abs(t-focal_time))<=0.):
+            raise ValueError('need a finite reference time in drift mode')
+        ramp=(t-focal_time)/np.max(np.abs(t-focal_time))
     obs=centered(uv)
     # The end depth and forward speed constrain all other frames.
     seed=np.broadcast_to(f,t.shape)*track/(uv[1]-uv[0])
@@ -63,8 +72,9 @@ def fit(times,measurements,offset,nominal,mode,*,track=7.59,wheelbase=12.64):
         upper.append(3.)
     if mode in ('drift','self'):
         init.append(0.)
-        lower.append(-.1)
-        upper.append(.1)
+        limit=.1 if focal_time is None else .25
+        lower.append(-limit)
+        upper.append(limit)
     if mode=='self':
         init.append(1.)
         lower.append(.8)
@@ -77,7 +87,7 @@ def fit(times,measurements,offset,nominal,mode,*,track=7.59,wheelbase=12.64):
         if mode=='free':
             scale=(obs*unit).sum(0)/(unit*unit).sum(0)
         elif mode in ('drift','self'):
-            scale=f*((params[4] if mode=='self' else 1.)+params[3]*(1.-2.*dt/dt[0]))
+            scale=f*((params[4] if mode=='self' else 1.)+params[3]*ramp)
         else:
             scale=np.broadcast_to(f,t.shape)
         if return_scale:

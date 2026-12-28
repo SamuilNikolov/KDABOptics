@@ -84,8 +84,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-368 | P0 | Done | Validate two-camera track selection on new traffic | [Six paired replays](ACQUISITION.md) acquired five intact pairs with the frozen rule. Retrying with buffered rays restored 917 comparisons after a two-second late start. The motion gate is exploratory. |
 | KD-369 | P1 | Ready | Validate wing confirmation on unseen lighting | Freeze conflict-only and positive confirmation. Test overcast, low-angle reflections and a new livery on each twin. Count errors, identity switches and abstentions separately. |
 | KD-370 | P0 | Done | Test combined timestamp and station tolerance on the archive | [Joint bounds](FLIGHT_RESEARCH.md#how-much-station-uncertainty-would-make-the-reports-consistent) still need at least 332 m somewhere in the three-point excerpt with ±0.5 s time tolerance under a 100–200 kt assumption. No repair applied. |
-| KD-371 | P0 | Ready | Stress imperfect age measurements | Use frozen acquisitions. Compare intermittent delays, jitter, telemetry bias and missing timing metadata. Count control alerts, unresolved comparisons and missed shifts in both directions. |
+| KD-371 | P0 | Done | Stress imperfect age measurements | [29 paired replays](TIMING_HINTS.md) exposed the failure of a zero-age fallback. The conservative guard prevented reset alerts by losing most negative-shift detections on fresh feeds. |
 | KD-372 | P1 | Ready | Test acquisition when both subjects are fast | Hold the 15 m/s exploratory rule fixed. Include parallel and crossing directions, identity restarts and slow targets. Measure simultaneous association, substitutions and time to resume. |
+| KD-373 | P1 | Done | Test wheel fits on withheld marks | [Seven later samples](FLIGHT_RESEARCH.md#which-scale-assumption-predicts-later-wheel-spacing) favored fixed scale on one real approach. Logging focal length sharply improved simulated speed accuracy under zoom. |
+| KD-374 | P0 | Ready | Separate fresh timestamps from zero-filled fields | Preserve validity, provenance and sample identity independently of age. Replay mixed resets, uncertain receiver calibration and missing fields. Score false clears and control coverage. |
 
 ## How to use this board
 
