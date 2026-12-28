@@ -9,6 +9,7 @@ def tire_centres(gray, box, threshold=85):
 
     Pixel boxes are x0, y0, x1, y1. Intended for a head-on twin-main-gear
     pass with sky behind the tires. Reject ambiguous candidate pairs.
+    Set threshold=None for the experimental local contrast rule.
     """
     if gray.ndim!=2:
         raise ValueError('provide a grayscale frame')
@@ -17,7 +18,18 @@ def tire_centres(gray, box, threshold=85):
     if w < 50 or y1 <= y0 or y1-int(.08*w)<0 or x1<=0:
         return None
     top = y1-int(.08*w)
-    mask = gray[top:y1+int(.06*w),max(0,x0):x1]<threshold
+    roi = gray[top:y1+int(.06*w),max(0,x0):x1]
+    if not roi.size:
+        return None
+    if threshold is None:
+        if roi.dtype!=np.uint8:
+            raise ValueError('local contrast requires 8-bit grayscale')
+        hist = np.bincount(roi.ravel(),minlength=256).cumsum()
+        low,sky = np.searchsorted(hist,np.array([.01,.65])*roi.size)
+        if sky-low<20:
+            return None
+        threshold = .5*(low+sky)
+    mask = roi<threshold
     bottom = np.where(mask.sum(1)>.022*w)[0]
     if not len(bottom):
         return None

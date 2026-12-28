@@ -6,6 +6,7 @@ from . import alignment_run as study
 from .alignment_report import rows
 from .axle_range import far_station, tire_centres
 from .axle_trials import experiment
+from .axle_contrast import sky_centres, variants
 from .paint_fit import (clock_from_station, fit_paint, glide_height,
                         relative_clearance, timing_residual)
 
@@ -77,6 +78,24 @@ class RunwayTest(unittest.TestCase):
         self.assertEqual(study['ideal']['used'],32)
         self.assertLess(study['mixed_zoom_log']['median_abs_speed_kt'],
                         study['mixed']['median_abs_speed_kt'])
+
+    def test_brightness_compensation(self):
+        img=np.full((240,1000),160,np.uint8)
+        for x in [400,600]:
+            img[120:150,x-16:x+17]=30
+        for name,frame in variants(img):
+            hit=sky_centres(frame,[0,0,1000,150])
+            if name=='flat':
+                self.assertIsNone(hit)
+            else:
+                self.assertEqual(hit,(400.,600.,149))
+        img[190:211,550:700]=20
+        self.assertIsNone(sky_centres(img,[0,0,1000,150]))
+        self.assertIsNone(sky_centres(img[:180],[0,0,1000,150]))
+
+    def test_contrast_requires_bytes(self):
+        with self.assertRaises(ValueError):
+            tire_centres(np.ones((120,300)),[0,0,300,70],threshold=None)
 
 
 class ClockTest(unittest.TestCase):

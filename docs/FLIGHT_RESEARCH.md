@@ -15,6 +15,23 @@ The [archive](https://www.adsbexchange.com/data-products/sample-data/) is sparse
 
 The recording, attribution, case identifiers, flight archive and local demonstration are outside this repository. This is an exploratory development case. It does not establish the prevalence of discrepancies or operational detection performance.
 
+## Can brightness changes break the wheel measurement?
+
+On the same real approach we replayed 631 frames using identical aircraft boxes and camera calibration. The baseline finds two dark wheel groups using a threshold of 85 on an eight-bit image. A local variant uses the midpoint of the first and 65th brightness percentiles in the wheel region. A third fits a linear horizontal brightness ramp to a narrow band below the aircraft and normalizes the crop before applying the local rule. It abstains on a cluttered reference strip, a cropped reference or less than 20 levels of contrast after normalization. Use this only for unobstructed sky under the wheels.
+
+| Condition | Fixed pairs | Local pairs | Sky-normalized pairs | Speed from sky-normalized fit |
+|---|---:|---:|---:|---:|
+| Original video | 629 | 631 | 631 | 133.89 kt |
+| 42% brightness | 0 | 631 | 631 | 133.90 kt |
+| Gamma 0.55 | 68 | 631 | 631 | 133.90 kt |
+| 52% brightness plus 106 levels | 0 | 631 | 631 | 133.88 kt |
+| 8% brightness plus 145 levels | 0 | 0 | 0 | Withheld |
+| Horizontal gain from 0.30 to 1.00 | 0 | 0 | 631 | 133.90 kt |
+
+[Full brightness comparison](metrics/axle_contrast.csv). The table counts candidate pairs. Only twelve frames have approximate hand-marked wheel centers. On the original footage, both centers were within three horizontal pixels on 11 of 12 checks with the fixed rule and 12 of 12 with the other two. Moving the detector region up by 14% of box width tests spurious pairs on other parts of the same airplane. On original frames the three methods produced 9, 4 and 0 pairs there, respectively. Under gamma lift the local rule produced 25 such pairs and the sky-normalized rule produced none. The upper regions are a stress check, not independently labeled negative scenes.
+
+The initial fixed-threshold demonstration is unchanged. These are deterministic image intensity transformations on one real flight. The sky rule was added after seeing the gradient failure. Neither independent flights, actual rain, low-angle sun, motion blur nor detector sensitivity to the transformations were tested here. Stability does not establish speed accuracy. To repeat on a local clip, pass a chronological sequence of grayscale crops, detector boxes, source seconds and optional hand labels to [the comparison routine](../airwatch/axle_contrast.py). Include at least 22% of box width above the lower box edge and 6% below it. Only fits spanning at least ten seconds and 30 usable measurements are reported.
+
 ## Controlled camera sensitivity
 
 [Six matched conditions](metrics/axle_sensitivity.csv) use 2,048 analytic 3D passes per condition. The forward model projects both axle endpoints independently into a tracking pinhole camera. The inverse assumes horizontal flight geometry and the correct far branch. It fits a line to 81 observations over eight seconds. For separation from the real recording, these synthetic trials start from known camera offset and nominal focal length. They do not test pixel segmentation, weather, detection or the uncertainty of calibrating focal length from the same video.
