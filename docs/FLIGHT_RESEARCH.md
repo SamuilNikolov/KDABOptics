@@ -17,6 +17,8 @@ The recording, attribution, case identifiers, flight archive and local demonstra
 
 The [follow-up tire clearance study](FLARE_RULER.md) uses later rollout frames to set ground level. It measured 1.15 m/s of tire descent during the last 0.68 s of visible approach. The fitted crossing preceded the smoke mark by 53 ms. That relative event comparison cannot establish UTC or sky altitude.
 
+The [position timing audit](AGE_PROVENANCE.md) found a zero update age on the archived snapshot, without an independent clock for the position measurement. Synthetic 1 Hz replays show the cost of trusting an invalid zero and the effect of shared clock offsets on detection.
+
 ## Can a shared clock shift reconcile the archive?
 
 No shared shift changes the time intervals between reports. We tested a different question with the [timing consistency check](../airwatch/report_timing.py). If positions are exact and motion stays inside a chosen forward speed range, how much would individual report times need to move? For each segment of distance D, duration must lie between D divided by maximum speed and D divided by minimum speed. Over every contiguous chain, the two endpoint corrections can absorb at most twice the allowed per-report time change. The largest violation divided by two gives the minimum common correction bound. The tool leaves the source unchanged.

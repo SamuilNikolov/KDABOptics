@@ -1,5 +1,7 @@
 # When timing metadata is incomplete
 
+The [follow-up clock tests](AGE_PROVENANCE.md) extend this experiment to delays during calibration, invalid zeros, resets and disagreement between two timestamps. The new offline examples accept an explicit position key and clock generation.
+
 ## KD-371 protocol
 
 Freeze the moving-target selector from [the acquisition study](ACQUISITION.md), compare all six original pairs, then replay the 23 earlier pairs separately. All are existing development recordings. Each scene contributes 256 scheduled histories per sign. Use the original report draws for the same subject, identical across treatments. Keep the original clock fit, 1 Hz epochs, 15% independent loss, 20 m alert threshold, 40 m displacement starting after calibration and 10 m accuracy target. Measurements have the same sign as in the acquisition study, positive when the report is ahead of the camera.

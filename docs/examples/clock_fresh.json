@@ -1,0 +1,98 @@
+{
+  "start": 0,
+  "max_age": 0.8,
+  "calibrations": [
+    {
+      "clock": "demo",
+      "generation": 0,
+      "jitter": 0.05,
+      "bias": 0.3
+    }
+  ],
+  "observations": [
+    {
+      "sample": "step-2",
+      "snapshot": 2,
+      "report_minus_camera_m": 0,
+      "camera_speed_mps": 70,
+      "tag": {
+        "sample": "step-2",
+        "clock": "demo",
+        "generation": 0,
+        "source": "position_epoch",
+        "valid": true,
+        "epoch": 2
+      }
+    },
+    {
+      "sample": "step-3",
+      "snapshot": 3,
+      "report_minus_camera_m": 0,
+      "camera_speed_mps": 70,
+      "tag": {
+        "sample": "step-3",
+        "clock": "demo",
+        "generation": 0,
+        "source": "position_epoch",
+        "valid": true,
+        "epoch": 3
+      }
+    },
+    {
+      "sample": "step-4",
+      "snapshot": 4,
+      "report_minus_camera_m": 0,
+      "camera_speed_mps": 70,
+      "tag": {
+        "sample": "step-4",
+        "clock": "demo",
+        "generation": 0,
+        "source": "position_epoch",
+        "valid": true,
+        "epoch": 4
+      }
+    },
+    {
+      "sample": "step-10",
+      "snapshot": 10,
+      "report_minus_camera_m": -42,
+      "camera_speed_mps": 70,
+      "tag": {
+        "sample": "step-10",
+        "clock": "demo",
+        "generation": 0,
+        "source": "position_epoch",
+        "valid": true,
+        "epoch": 10
+      }
+    },
+    {
+      "sample": "step-11",
+      "snapshot": 11,
+      "report_minus_camera_m": -42,
+      "camera_speed_mps": 70,
+      "tag": {
+        "sample": "step-11",
+        "clock": "demo",
+        "generation": 0,
+        "source": "position_epoch",
+        "valid": true,
+        "epoch": 11
+      }
+    },
+    {
+      "sample": "step-12",
+      "snapshot": 12,
+      "report_minus_camera_m": -42,
+      "camera_speed_mps": 70,
+      "tag": {
+        "sample": "step-12",
+        "clock": "demo",
+        "generation": 0,
+        "source": "position_epoch",
+        "valid": true,
+        "epoch": 12
+      }
+    }
+  ]
+}
