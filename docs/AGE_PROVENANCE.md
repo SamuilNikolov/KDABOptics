@@ -4,6 +4,8 @@ A position reported 42 m behind an aircraft moving at 70 m/s could be 600 ms old
 
 We replayed 29 simulated two-camera recordings with 1 Hz reports. On the 23 earlier recordings, a stable, explicitly identified clock with ±50 ms measurement noise detected both signs of a 40 m shift on **3,230 of 3,517 eligible histories**. Counting all 5,888 scheduled histories lowers that result from **91.8% to 54.9%**. This assumes a measurement channel we do not have for the real landing. It also assumes the selected optical track is fixed before adding the shift.
 
+The [assignment study](REPORT_ASSOCIATION.md) relaxes the fixed-track assumption on simultaneous two-camera captures and projected two-target cases.
+
 ## What the real archive gives us
 
 The middle report in the [real landing comparison](FLIGHT_RESEARCH.md) also appears in an [archival snapshot](https://adsbexchange.com/data-products/sample-data/). Its snapshot epoch matches the trace epoch and its `seen_pos` is zero. The three trace rows lack a separate time tag identifying the underlying position measurement. The two files come from the same provider.
