@@ -10,6 +10,10 @@ The [matched model experiment](PAIRED_MODELS.md) documents which position gains 
 
 The [completed weather grid](WEATHER_RESULTS.md) covers five skies at each camera configuration. With one simulated passage removed at a time, Guarded consistently improved along-runway error and increased vertical error. The speed difference changed sign.
 
+The [matched camera controls](FIXED_CONTROLS.md) recovered more positions with a fixed crop and exposed the difference between correcting a type error and withholding a label. The [signed-error study](DIRECTIONAL_ERROR.md) separates position, clock, motion and report contributions to the 1 Hz comparison.
+
+A [second real recording](INTAKE_SPACING.md) tests six size measures against engine separation. The [range experiment](SIZE_TRANSFER.md) evaluates those measures on simulated passages with known distance. [Irregular output timing](IRREGULAR_CLOCKS.md) shows why a count of delivered frames can lose time across missing images.
+
 The [deadline replay](QUEUE_DEADLINES.md) shows why a frame selection that fits the original processing budget can fail when the detector runs again. On the real approach, [automatic box growth](FIELD_SCALE.md) also diverged from measured wheel spacing after a short calibration.
 
 In the [paced camera experiment](PACED_DISPATCH.md) even the best fixed schedule missed most exact comparisons at 100 ms. A [timestamp substitution test](PACED_CLOCKS.md) showed that using processing completion as the exposure time can generate a false position discrepancy under load.
