@@ -8,6 +8,8 @@ The [analysis dataset](ANALYSIS_DATA.md) preserves simulated optical states, rep
 
 The [matched model experiment](PAIRED_MODELS.md) documents which position gains hold on exactly the same exposures. The [label persistence check](VOTE_PERSISTENCE.md) compares two testbed configurations and the single field recording. More consecutive votes did not reliably prevent a prolonged type error.
 
+The [completed weather grid](WEATHER_RESULTS.md) covers five skies at each camera configuration. With one simulated passage removed at a time, Guarded consistently improved along-runway error and increased vertical error. The speed difference changed sign.
+
 The [deadline replay](QUEUE_DEADLINES.md) shows why a frame selection that fits the original processing budget can fail when the detector runs again. On the real approach, [automatic box growth](FIELD_SCALE.md) also diverged from measured wheel spacing after a short calibration.
 
 The [calibration replay](CAMERA_GEOMETRY_REPLAY.md) isolates how small pose and focal errors change position and speed on fixed simulated tracks. The real panning clip lacks that independent calibration.

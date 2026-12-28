@@ -1,5 +1,7 @@
 # Balancing the KDAB weather recordings
 
+The [complete grid results](WEATHER_RESULTS.md) now cover all 55 cells. The original plan and the separate acquisition cohorts are preserved below.
+
 The original 29 long-baseline recordings include **29 of 55** view and weather combinations. The treatment groups split into two disconnected sets. None of the three views with sunset or layered clouds had a matching clear noon, backlit or rainy pass. Consequently, a pooled difference between the two sets can be caused entirely by the change in aircraft, path or optics.
 
 [Original coverage and planned acquisition order](metrics/weather_layout.csv) · [Capture controller](../airwatch/coverage_grid.py) · [Matched model protocol](PAIRED_MODELS.md)
