@@ -12,6 +12,8 @@ The [completed weather grid](WEATHER_RESULTS.md) covers five skies at each camer
 
 The [deadline replay](QUEUE_DEADLINES.md) shows why a frame selection that fits the original processing budget can fail when the detector runs again. On the real approach, [automatic box growth](FIELD_SCALE.md) also diverged from measured wheel spacing after a short calibration.
 
+In the [paced camera experiment](PACED_DISPATCH.md) even the best fixed schedule missed most exact comparisons at 100 ms. A [timestamp substitution test](PACED_CLOCKS.md) showed that using processing completion as the exposure time can generate a false position discrepancy under load.
+
 The [calibration replay](CAMERA_GEOMETRY_REPLAY.md) isolates how small pose and focal errors change position and speed on fixed simulated tracks. The real panning clip lacks that independent calibration.
 
 A [two-camera simulation](PERSISTENT_GAP.md) now separates a discrepancy already present at first sight from one starting partway through the recording. The [clock tests](ABSOLUTE_CLOCK.md) show what can go wrong when treating a receipt time as a position time. These experiments do not supply missing timing or geometry for the real landing.
