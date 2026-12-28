@@ -256,4 +256,4 @@ python -B -m airwatch.alignment_report Results/clock Results/clock.csv --blocks 
 
 Replace the timestamp with a future UTC deadline within 12 hours. The second study requires the original hashed Cadence836 optical cache. The public tables can be inspected without those recordings. The alignment worker checks for STOP in the output directory or either of its first two parents. A matching run can resume at the last complete block. Set numerical library thread counts to one for background work.
 
-The active study has a deadline of 2026-12-29 01:19:48 UTC. The first 100 blocks above are frozen. Later estimates should be saved separately and compared with that snapshot. Further priorities are [listed on the board](TICKETS.md).
+The first timing study ends at 2026-12-29 01:19:48 UTC. The first 100 blocks above are frozen. Later estimates should be saved separately and compared with that snapshot. Further [experiments on the board](TICKETS.md) continue through 2026-12-29 10:47:28 UTC.
