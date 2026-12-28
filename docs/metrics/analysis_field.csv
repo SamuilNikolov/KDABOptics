@@ -1,0 +1,5 @@
+method,frames,correct,wrong,withheld,other,shared_calls,both_correct,improved,lost,both_wrong
+gradient_choice,449,252,197,0,93,449,252,0,0,197
+silhouette_jet_family,449,125,88,236,0,213,109,16,68,20
+raw_family_vote,449,109,5,335,0,114,109,0,0,5
+display_family,449,237,16,196,0,253,237,0,0,16

@@ -118,6 +118,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-402 | P0 | Done | Expose a constant displacement already present at acquisition | [Absolute timing comparison](PERSISTENT_GAP.md) recovered 2,259 of 2,262 usable full-pass +40 m directions with simulated clock evidence. Only 2,262 of 5,120 histories were usable. |
 | KD-403 | P0 | Done | Stress the timing assumptions of the absolute test | [Clock checks](ABSOLUTE_CLOCK.md) withheld a conflicting age ceiling and removed 449 false directions under zero fills. A hidden −600 ms frame error still yielded 1,222 false directions. |
 | KD-404 | P0 | Ready | Check frame timing independently of the report clock | Test exposure witnesses with dropped pulses, buffered frames and shared clock faults. Compare absolute gap coverage and false directions on fresh draws. |
+| KD-405 | P0 | Done | Preserve reusable observations for statistical analysis | [Versioned dataset](ANALYSIS_DATA.md) covers 49 takes, 125,440 packet opportunities and 614,656 paired decisions. The 1,092 real measurements stay separate. All 98 nominal method and intervention rows reconciled. |
+| KD-406 | P0 | Ready | Compare recognition models on identical moving-camera frames | Match input images, weather, geometry, exposure slots and random draws. Compare abstentions, type errors, timing, position and signed discrepancy results. Preserve per-take model provenance. |
+| KD-407 | P1 | Ready | Expand the missing weather and path combinations | Identify testbed cells where aircraft type or pose is confounded with light. Plan balanced paths, weather, optics and replication before inferring model differences. |
 
 ## How to use this board
 

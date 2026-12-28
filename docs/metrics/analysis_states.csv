@@ -1,0 +1,12 @@
+capture,weather,detector,takes,paths,scheduled,supported,missing,unsupported,voted,correct,outside20,along_mae_m,height_mae_m,speed_mae_mps
+registered,backlight,Guarded 811,7,7,84,38,46,0,35,23,0,1.5575,0.29901,0.97106
+registered,cold-front,Guarded 811,8,8,96,49,47,0,37,37,0,2.65225,0.22023,1.51669
+registered,high-noon,Guarded 811,8,8,96,64,32,0,62,62,0,4.74553,0.55067,1.96714
+registered,sunset,Guarded 811,3,3,36,36,0,0,13,6,2,6.49077,0.37704,1.71106
+registered,three-decks,Guarded 811,3,3,36,35,1,0,19,19,0,2.77638,0.20955,1.51165
+simultaneous,backlight,Guarded 811,3,1,36,6,30,0,0,0,0,7.45933,0.16934,5.99608
+simultaneous,backlight,Primary 811,1,1,12,6,6,0,0,0,0,7.48061,0.1698,6.03241
+simultaneous,cold-front,Guarded 811,2,1,24,21,3,0,21,21,0,6.16354,0.32351,5.83031
+simultaneous,high-noon,Guarded 811,2,1,24,23,1,0,23,23,0,5.5006,0.1028,3.96548
+simultaneous,sunset,Guarded 811,9,1,108,89,19,0,42,21,0,4.59943,0.27572,2.72182
+simultaneous,sunset,Primary 811,3,1,36,35,1,0,18,13,0,4.88289,0.28775,2.96257
