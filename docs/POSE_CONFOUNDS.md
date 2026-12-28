@@ -6,6 +6,8 @@ These are repeated perturbations of two trajectories in 20 Unreal captures. A hi
 
 [Position and speed](metrics/pose_optics.csv) · [Timing and displacement](metrics/pose_radio.csv) · [Calibration sweep](metrics/pose_limits.csv) · [Source](../airwatch/pose_confounds.py)
 
+The [independent landmark experiment](SURVEY_GATE.md) puts the true camera outside the proposed neighborhood. A [second test](TEMPLATE_CHALLENGE.md) changes both the background image and aircraft pixels, including a wrong-camera template and a shared coordinate error.
+
 ## Separate position accuracy from change detection
 
 The short pair uses [simultaneous cameras](LIVE_PAIR.md) 28.28 m apart. We also tested the [registered second view](MOVING_REPLAY.md) from 29 separate two-pass recordings. Both use exact observed exposures. No timing hold or processing deadline applies in this experiment. We keep the image detections and rerun the camera-to-camera association, target choice, triangulation and velocity fit under each calibration. The [earlier calibration test](CAMERA_GEOMETRY_REPLAY.md) froze the correspondences. The changed eligibility here can alter both the numerator and denominator.

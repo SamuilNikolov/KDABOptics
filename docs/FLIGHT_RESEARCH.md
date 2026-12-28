@@ -23,6 +23,8 @@ The recording, attribution, case identifiers, flight archive and local demonstra
 
 The [follow-up tire clearance study](FLARE_RULER.md) uses later rollout frames to set ground level. It measured 1.15 m/s of tire descent during the last 0.68 s of visible approach. The fitted crossing preceded the smoke mark by 53 ms. That relative event comparison cannot establish UTC or sky altitude.
 
+The [second runway feature](SURFACE_REFERENCE.md) retained 19 heights and rejected the late reference after a change in the apparent ground edge. The [independent camera checks](SURVEY_GATE.md) address a separate issue in simulation. If an image template and its landmark coordinates share a position error, both can agree while the aircraft is reconstructed in the wrong place.
+
 The [position timing audit](AGE_PROVENANCE.md) found a zero update age on the archived snapshot, without an independent clock for the position measurement. Synthetic 1 Hz replays show the cost of trusting an invalid zero and the effect of shared clock offsets on detection.
 
 The [assignment replay](REPORT_ASSOCIATION.md) tests what happens when that shifted position also selects the optical track. A fast neighboring target can hide a discrepancy, while a tracker ID swap can create one. The archive lacks independent time and identity observations for validating these scenarios.
