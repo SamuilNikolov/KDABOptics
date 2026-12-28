@@ -30,6 +30,20 @@ These ranges are hypothetical. The check permits arbitrary speed changes within 
 
 Replaying the first-anchor extrapolation with different assumed mean speeds over the long gap changed the final camera-minus-report residual from **−96 m at 135 kt to +177 m at 140 kt**. Both comparison times fall in the measured wheel-spacing interval. This sensitivity rules out using the earlier +99 m example as a validated discrepancy. The tower has no automatic time repair. Run `python -B -m unittest airwatch.test_report_timing` for synthetic examples.
 
+### How much station uncertainty would make the reports consistent?
+
+Allowing each report to move independently by half a second still requires an along-track tolerance of at least **332 m** somewhere in this three-report sequence under a 100–200 kt speed envelope. This exceeds the magnitude of the single trial camera comparison. It does not locate an error in the last report. The sequence can fail for reasons unrelated to the camera, including our assumed motion envelope.
+
+The [joint consistency check](../airwatch/report_frontier.py) minimizes the largest absolute station correction across the entire approach, subject to a limit on each individual timestamp correction. Corrected times must remain ordered. For every consecutive pair, corrected station difference lies between the segment's lower and upper speeds multiplied by corrected elapsed time. The middle sample has one shared correction for both legs. A uniform change to camera UTC cannot alter any of these constraints.
+
+| Segment speed assumption | Exact times | ±0.5 s | ±1 s | ±2 s | ±5 s | Time tolerance for zero station correction |
+|---|---:|---:|---:|---:|---:|---:|
+| 100–200 kt | 357 m | 332 m | 306 m | 255 m | 100 m | 6.95 s |
+| 120–170 kt | 618 m | 587 m | 557 m | 495 m | 310 m | 10.02 s |
+| Endpoint speed range expanded by 10 kt per side | 657 m | 626 m | 594 m | 531 m | 341 m | 10.39 s |
+
+The third scenario uses the two reported ground speeds on each leg as a hypothetical envelope for along-track speed. It is only a sensitivity check. The values are minimum required tolerances, not observed navigation errors, confidence intervals or estimates of ADS-B latency. They describe this archive excerpt only. The public tests compare the linear program with an exact constant-speed result and the independent time-only calculation. Run `python -B -m unittest airwatch.test_report_frontier` with NumPy and SciPy. The archive remains local.
+
 ## Can brightness changes break the wheel measurement?
 
 On the same real approach we replayed 631 frames using identical aircraft boxes and camera calibration. The baseline finds two dark wheel groups using a threshold of 85 on an eight-bit image. A local variant uses the midpoint of the first and 65th brightness percentiles in the wheel region. A third fits a linear horizontal brightness ramp to a narrow band below the aircraft and normalizes the crop before applying the local rule. It abstains on a cluttered reference strip, a cropped reference or less than 20 levels of contrast after normalization. Use this only for unobstructed sky under the wheels.
@@ -148,6 +162,8 @@ The first 650 blocks include the earlier 100. Recompute with `--blocks 650`. Her
 | Whole window | 6,377 | 7.4% | 32.0% | 30.8% |
 
 With newly hidden age the initial-window rule produced 57.9% false controls, 46.6% positive detections and 95.6% negative detections. Fitting the entire pass lowered the false response rate to 15.3% but left only 13.5% positive detections. A low false rate alone favors procedures that explain an actual displacement as a clock offset. These results concern the original single-track experiment. See the [separate paired camera replay](PIXEL_PAIR.md) for the two-view trials.
+
+Doubling the same evaluation to 1,300 blocks (`--blocks 1300`) left the principal tradeoff intact. The initial-window method scored 12,483 of 13,000 trials with newly hidden age. False controls were 57.8% and signed detections were 46.6% ahead and 95.6% behind. The whole-window method scored 12,737, with 15.6% false controls and 13.6% ahead detection. These are nested simulations. For a different camera geometry and an explicit age measurement assumption, see [two-camera timing sensitivity](ACQUISITION.md#timing-sensitivity).
 
 ## How much does the runway help?
 

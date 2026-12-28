@@ -16,7 +16,8 @@ from .pixel_fit import synchronized
 CASES=('anchor','center','late100','late250','yaw020','yaw080','other')
 ACTORS={'arrival':'A320neo','raised':'A320neo','climb':'DA62',
         'departure':'A320neo','elevated':'A320neo','twin42':'DA42',
-        'twin62':'DA62','jet739':'B739'}
+        'twin62':'DA62','jet739':'B739','trainer':'C172P','roll42':'DA42',
+        'crossing':'B739'}
 
 
 def read(base,profile='auto'):

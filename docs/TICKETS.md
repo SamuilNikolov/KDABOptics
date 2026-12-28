@@ -81,8 +81,11 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-365 | P1 | Done | Challenge the real footage zoom assumption | [Three wheel groups](FLIGHT_RESEARCH.md#can-wheel-geometry-remove-zoom-error) changed the sign of the trial difference. A small yaw bias quickly dominates the benefit of cancelling focal length. |
 | KD-366 | P1 | Done | Validate the upper size veto on independent traffic | [Nine paired passes](TWIN_TRANSFER.md) removed 638 wrong Boeing labels, with little gain within the Diamond family. Stronger confirmation reduced type errors at a large coverage cost. |
 | KD-367 | P1 | Done | Test joint motion, focal scale and aspect on a real pass | [Wheel sequence fits](FLIGHT_RESEARCH.md#does-a-better-pixel-fit-mean-better-range) show a lower pixel residual can conceal much larger depth errors. Keep focal calibration independent. |
-| KD-368 | P0 | Ready | Validate two-camera track selection on new traffic | Freeze the two-second joint rule. Test new paths, delayed first visibility, crossing tracks and independent camera gaps. Measure failure to acquire, silent substitutions and 1 Hz comparison coverage. |
+| KD-368 | P0 | Done | Validate two-camera track selection on new traffic | [Six paired replays](ACQUISITION.md) acquired five intact pairs with the frozen rule. Retrying with buffered rays restored 917 comparisons after a two-second late start. The motion gate is exploratory. |
 | KD-369 | P1 | Ready | Validate wing confirmation on unseen lighting | Freeze conflict-only and positive confirmation. Test overcast, low-angle reflections and a new livery on each twin. Count errors, identity switches and abstentions separately. |
+| KD-370 | P0 | Done | Test combined timestamp and station tolerance on the archive | [Joint bounds](FLIGHT_RESEARCH.md#how-much-station-uncertainty-would-make-the-reports-consistent) still need at least 332 m somewhere in the three-point excerpt with ±0.5 s time tolerance under a 100–200 kt assumption. No repair applied. |
+| KD-371 | P0 | Ready | Stress imperfect age measurements | Use frozen acquisitions. Compare intermittent delays, jitter, telemetry bias and missing timing metadata. Count control alerts, unresolved comparisons and missed shifts in both directions. |
+| KD-372 | P1 | Ready | Test acquisition when both subjects are fast | Hold the 15 m/s exploratory rule fixed. Include parallel and crossing directions, identity restarts and slow targets. Measure simultaneous association, substitutions and time to resume. |
 
 ## How to use this board
 
