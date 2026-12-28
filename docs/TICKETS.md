@@ -60,6 +60,17 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-349 | P0 | Ready | Validate on new rainy and low-sun video | Hold out locations and liveries, report per-pass label accuracy, coverage, delay and other-aircraft false calls. No production replacement before confirmation. |
 | KD-350 | P1 | Ready | Sustain 30 updates/s | Measure multiple full replays with frame gaps and end-to-end latency, including six-camera load separately. |
 
+## Camera and clock study, 28–29 December 2026
+
+| Ticket | Priority | State | Work | Acceptance and evidence |
+|---|---|---|---|---|
+| KD-351 | P0 | Done | Compare a real landing with sparse archived reports | [Optical measurement and clock sensitivity](FLIGHT_RESEARCH.md). Separate calibration from comparison, report unsupported height and preserve the original timestamps. |
+| KD-352 | P0 | Done | Measure zoom and yaw sensitivity | [Matched analytic passes](FLIGHT_RESEARCH.md#controlled-camera-sensitivity). Compare a fixed lens assumption with a recorded focal length and show vertical model error. |
+| KD-353 | P0 | Active | Identify when clock fitting erases a real displacement | [First 100 blocks](FLIGHT_RESEARCH.md). Continue the bounded study, report verification, yield, both signs, wrong tracks and final block count. |
+| KD-354 | P0 | Ready | Separate geometry and bad timing | Measure the cost of rejecting near-radial rays and weak camera support on disjoint synthetic draws. Report missed shifts and false alarms per view. |
+| KD-355 | P0 | Ready | Validate an optical height measurement | Recover pitch and range against synthetic truth. Withhold sky altitude on real passes unless a horizon or independent orientation reference supports it. |
+| KD-356 | P1 | Ready | Verify transfer to new footage | Seek independently timed reusable footage and a denser flight record, separate fitting from evaluation, and record negative findings. |
+
 ## How to use this board
 
 Assign the next unused KD number and give each ticket a measurable acceptance check. Move **Ready** work to **Active** when implementation starts. Use **Blocked** for a specific dependency and **Done** only with linked evidence. A negative experiment can close a research ticket when the measurement and its limitations are reproducible. Keep the original question and preserve completed entries when adding follow-ups.

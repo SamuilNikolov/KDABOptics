@@ -1,0 +1,65 @@
+# Fitting one camera to a sparse flight archive
+
+**One real landing yielded one comparison under a trial clock.** The fitted airplane was 99 m ahead of the reported station. Moving the trial touchdown time later by 1.44 s would erase the gap. The archive and camera do not establish a navigation error. No detection rule has changed in the tower.
+
+## What the camera can support
+
+A panning telephoto recording shows a head-on approach, a close pass and tire smoke. We used a known aircraft type, its gear dimensions, a published runway axis, a nominal aiming block and hand-picked wheel positions. No archived positions or speeds went into the image scale or motion fit. Flight data entered the time alignment. The fit is retrospective and requires calibration.
+
+- During a 0.818 s ground-reference window, 14 hand-marked frames gave **138.5 kt** using [nominal FAA paint dimensions, section 2.6](https://www.faa.gov/documentLibrary/media/Advisory_Circular/150_5340_1l.pdf) and [Airbus wheel geometry](https://www.airbus.com/sites/default/files/2023-05/Airbus-techdata-AC-A320_0523.pdf#page=46). Weak perspective gave 138.9 kt. The internal scatter of 0.45 m excludes systematic errors in the physical references.
+- Two dark tire groups were located in 629 earlier frames. The far-branch range fit gives **133.7 kt** averaged over 21.5 s. This uses a fixed effective focal length inferred from the terminal pass. The optical station residual about the fitted line has 4.2 m RMS scatter. All frames share the same assumptions. Changing focal scale by ±5% produces speeds from 127.8 to 139.8 kt. A comparison to a snapshot of 133 kt does not prove sub-knot accuracy.
+- The camera measures a relative tire gap only near the ground, about 0.56 m at 0.58 s before smoke with zero set at smoke. With the airplane against a blank sky there is no measured pitch or horizon reference. A 3° glide scenario with a four-second flare predicts a height 13 ft below an approximate pressure-corrected estimate at the comparison frame. Allowing 2.5°–3.5° changes the scenario by about ±44 ft. No vertical error has been validated.
+- Between the two optical windows the display uses a cubic interpolant matching both endpoint velocities. It carries no additional independent information. No extra radio samples were manufactured.
+
+The [archive](https://www.adsbexchange.com/data-products/sample-data/) is sparse. Inter-report displacements and times imply 236 and 73 kt on successive segments. The three speed fields are 157, 136 and 133 kt. To test a clock, we advanced the earliest approach point to optical contact at the paint-crossing speed. That extrapolates roughly 108 s beyond what the short paint fit can justify. Using the middle point instead moves the clock by 23.6 s. The last point is the single comparison under the first clock. Using the last point itself for calibration forces agreement. The matching airline record supplies a minute only. A separate, validated clock is essential.
+
+The recording, attribution, case identifiers, flight archive and local demonstration are outside this repository. This is an exploratory development case. It does not establish the prevalence of discrepancies or operational detection performance.
+
+## Controlled camera sensitivity
+
+[Six matched conditions](metrics/axle_sensitivity.csv) use 2,048 analytic 3D passes per condition. The forward model projects both axle endpoints independently into a tracking pinhole camera. The inverse assumes horizontal flight geometry and the correct far branch. It fits a line to 81 observations over eight seconds. For separation from the real recording, these synthetic trials start from known camera offset and nominal focal length. They do not test pixel segmentation, weather, detection or the uncertainty of calibrating focal length from the same video.
+
+| Projection condition | Median absolute range error | Median absolute speed error | 95th percentile speed error |
+|---|---:|---:|---:|
+| Ideal projection with simplified inverse | 1.53 m | 0.17 kt | 0.24 kt |
+| 1 px standard deviation in measured spacing | 1.72 m | 0.95 kt | 3.26 kt |
+| Spacing noise and up to 4° yaw | 8.87 m | 0.98 kt | 3.32 kt |
+| Spacing noise and varying zoom | 2.46 m | 21.12 kt | 43.96 kt |
+| Spacing noise, yaw and varying zoom | 9.07 m | 21.01 kt | 44.04 kt |
+| Same mixed cases with exact per-frame focal length | 8.86 m | 0.98 kt | 3.35 kt |
+
+The end-to-end focal change is uniformly distributed between −10% and +10% of the nominal value over eight seconds. Accurate per-frame calibration is a best-case control. Even the ideal projection has a median absolute altitude scenario error of 21.6 ft because the simulated slope and intercept vary. A rooftop trial should lock the lens and stabilization crop or log effective focal length per frame. Calibrate the horizon and confirm against surveyed reference features.
+
+## Does fitting the clock absorb a real shift?
+
+[Initial 100 complete blocks](metrics/flight_clock_100.csv) reuse 24 saved KDAB optical tracks across light, heavy and squall scenes. Each block contains 480 randomized combinations of scene, timing condition and shift magnitude. Each combination reuses identical evidence for zero, positive and negative arms. These are **48,000 draws from fixed recordings**, not independent flights. Fourteen views are development cases. The ten evaluation views contain A320neo and DA62 passes. These views have been used in earlier studies.
+
+A source timestamp is sampled at 1 Hz with 15% independent loss, correlated position noise, a random initial camera offset within ±0.5 s and an injected station step after 8 s. The search uses ±1.2 s in 10 ms increments. Position shifts enter the signed tangent residual in metres. The residual is **report minus vision** in this study, opposite the local video convention. Offsets are fit to the first window (1.3 to 6.7 s), both windows, or held at zero. The scoring window is 9.3 to 14.7 s. The fourth method removes the median initial residual after fitting the initial clock. The whole-window approach sees the event during calibration and serves as a diagnostic only.
+
+| Evaluation condition and method | Control coverage | False response on scored controls | Correct sign and threshold at ±40 m, scored | Mean absolute error at ±40 m |
+|---|---:|---:|---:|---:|
+| Fresh timestamps, zero correction | 98.0% | 32.6% | 83.5% | 16.83 m |
+| Fresh, initial window fit | 96.8% | 39.9% | 80.3% | 19.36 m |
+| Fresh, whole window fit | 98.0% | 7.7% | 31.7% | 25.75 m |
+| New hidden age, zero correction | 97.9% | 53.5% | 73.6% | 25.62 m |
+| New hidden age, initial window fit | 96.3% | 57.5% | 71.2% | 28.79 m |
+| Arrival times, initial window fit | 95.1% | 42.1% | 78.3% | 20.92 m |
+
+A response is an absolute estimate of at least 20 m. Controls pool all four magnitudes with different simulation seeds. Both signs are pooled only for the shifted rows. Wrong-track estimates stay in the counts. The CSV also reports wrong-track counts and signed hits divided by all trials. A wrong-track count cannot be subtracted from hits to reconstruct a joint metric. Missing outputs are excluded from the scored columns. The unit of repeated evidence is the recorded view.
+
+A new hidden age of 0.15–0.80 s makes the initial-fit method asymmetric. Among scored shifts it catches 46.8% at +40 m and 95.5% at −40 m. A global fit can hide a real change. Fitting early can also introduce large errors when motion is close to radial or the image centroid is biased. The next check should stratify by angular motion and camera support before setting thresholds. These exploratory methods are separate from the existing [1 Hz monitor](FORWARD_FINAL.md).
+
+## Reproduce and continue
+
+Run from the repository root with the existing research dependencies.
+
+```
+python -B -m unittest airwatch.test_flight_alignment
+python -B -m airwatch.axle_trials Results/axle.csv
+python -B -m airwatch.alignment_run Results/Recognition/weather/Cadence836 Results/clock --until YYYY-MM-DDTHH:MM:SS+00:00 --limit 100
+python -B -m airwatch.alignment_report Results/clock Results/clock.csv --blocks 100
+```
+
+Replace the timestamp with a future UTC deadline within 12 hours. The second study requires the original hashed Cadence836 optical cache. The public tables can be inspected without those recordings. The alignment worker checks for STOP in the output directory or either of its first two parents. A matching run can resume at the last complete block. Set numerical library thread counts to one for background work.
+
+The active study has a deadline of 2026-12-29 01:19:48 UTC. The first 100 blocks above are frozen. Later estimates should be saved separately and compared with that snapshot. Further priorities are [listed on the board](TICKETS.md).

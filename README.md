@@ -12,6 +12,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
+**[Compare one recorded landing with archived ADS-B](docs/FLIGHT_RESEARCH.md)**. A 1.44 s clock adjustment could explain an apparent 99 m position gap. The accompanying simulations test how changing zoom biases speed and how fitting the clock can conceal an injected displacement.
+
 **[Read the 1 Hz results and chart](docs/FORWARD_FINAL.md)**. Camera correction helped when reported speed was wrong. Shared delays still triggered responses in 22.48% of unshifted confirmation histories. Run `python airwatch/forward_check.py` to verify the public tables without Unreal.
 
 **[Audit one camera track against 1 Hz reports](docs/IMAGE_SESSION.md)** with `python -m airwatch.image_session --demo -70`. The local replay shows where observations were lost and when four frozen rules disagree. Start with [the clock stress test](docs/IMAGE_BROAD.md), [threshold sensitivity](docs/IMAGE_STABILITY.md) and [the rooftop checklist](docs/PHONE_PILOT.md). These are synthetic experiments. A mismatch alone cannot identify spoofing or jamming.
