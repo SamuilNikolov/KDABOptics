@@ -72,7 +72,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-356 | P1 | Ready | Verify transfer to new footage | Seek independently timed reusable footage and a denser flight record, separate fitting from evaluation, and record negative findings. |
 | KD-357 | P0 | Done | Remove dependence on a fixed lateral position | [Two-camera motion replay](PAIR_MOTION.md). A simulated second view 250 m across recovered 86.6% of shifts during slow lateral drift. The same setup recovered just 12.0% with extra hidden report age. |
 | KD-358 | P1 | Done | Check wheel-spacing stability under brightness changes | [631 frames from one real pass](FLIGHT_RESEARCH.md#can-brightness-changes-break-the-wheel-measurement). Check hand-labeled centers, shifted regions, exposure sensitivity and abstention. Independent weather validation remains open under KD-349. |
-| KD-359 | P0 | Ready | Confirm two-camera geometry using independently processed imagery | Collect a paired synthetic clip without relying on an ideal second detector. Check clock offset, lens calibration, mismatches, errors and timing on common targets under weather stress. |
+| KD-359 | P0 | Done | Confirm two-camera geometry using independently processed imagery | [Eight paired renders](PIXEL_PAIR.md) with independent optical tracks, weather, clock and pointing stress. Raising B cleared an occlusion in daylight. Guarding against mismatches lost much of the rain coverage. |
+| KD-360 | P0 | Done | Check internal archive timing before scoring the camera | [Interval consistency](FLIGHT_RESEARCH.md#can-a-shared-clock-shift-reconcile-the-archive) shows a 6.95 s minimum bound under a 100–200 kt scenario. A common clock adjustment cannot fix the internal disagreement. |
+| KD-361 | P0 | Ready | Improve paired motion on unseen paths | Freeze pairing before testing new departures, lateral offsets and precipitation. Count ambiguous assignments and abstentions. Compare motion coverage at a fixed false-control budget. |
+| KD-362 | P1 | Ready | Measure concurrent optical throughput | Check concurrent two-view detection and fit times, dropped samples and estimate latency on the same frames. Include held labels and a causal baseline. |
 
 ## How to use this board
 

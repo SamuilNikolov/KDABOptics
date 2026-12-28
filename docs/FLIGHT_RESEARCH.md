@@ -15,6 +15,21 @@ The [archive](https://www.adsbexchange.com/data-products/sample-data/) is sparse
 
 The recording, attribution, case identifiers, flight archive and local demonstration are outside this repository. This is an exploratory development case. It does not establish the prevalence of discrepancies or operational detection performance.
 
+## Can a shared clock shift reconcile the archive?
+
+No shared shift changes the time intervals between reports. We tested a different question with the [timing consistency check](../airwatch/report_timing.py). If positions are exact and motion stays inside a chosen forward speed range, how much would individual report times need to move? For each segment of distance D, duration must lie between D divided by maximum speed and D divided by minimum speed. Over every contiguous chain, the two endpoint corrections can absorb at most twice the allowed per-report time change. The largest violation divided by two gives the minimum common correction bound. The tool leaves the source unchanged.
+
+| Assumed speed range throughout final | Minimum bound per timestamp | Middle correction if the two outer times are exact |
+|---|---:|---:|
+| 120–170 kt | 10.02 s | +20.03 to +29.05 s |
+| 100–200 kt | 6.95 s | +13.90 to +32.30 s |
+| 80–230 kt | 2.35 s | +4.70 to +34.70 s |
+| 70–240 kt | 0 s | No change required |
+
+These ranges are hypothetical. The check permits arbitrary speed changes within each band. It cannot identify a faulty timestamp, a position error or a cause. Under the 100–200 kt assumption, holding the reported intervals fixed instead would leave the first displacement at least 622 m too long and the next at least 715 m too short. The two errors partly cancel across the full leg. Checking only the endpoints loses that warning.
+
+Replaying the first-anchor extrapolation with different assumed mean speeds over the long gap changed the final camera-minus-report residual from **−96 m at 135 kt to +177 m at 140 kt**. Both comparison times fall in the measured wheel-spacing interval. This sensitivity rules out using the earlier +99 m example as a validated discrepancy. The tower has no automatic time repair. Run `python -B -m unittest airwatch.test_report_timing` for synthetic examples.
+
 ## Can brightness changes break the wheel measurement?
 
 On the same real approach we replayed 631 frames using identical aircraft boxes and camera calibration. The baseline finds two dark wheel groups using a threshold of 85 on an eight-bit image. A local variant uses the midpoint of the first and 65th brightness percentiles in the wheel region. A third fits a linear horizontal brightness ramp to a narrow band below the aircraft and normalizes the crop before applying the local rule. It abstains on a cluttered reference strip, a cropped reference or less than 20 levels of contrast after normalization. Use this only for unobstructed sky under the wheels.
@@ -71,6 +86,8 @@ A new hidden age of 0.15–0.80 s makes the initial-fit method asymmetric. Among
 In a [separate camera replay](STRIP_MOTION.md) the known runway plane provided a conditional position, velocity and height fit. On centered trajectories 87.5% of ±40 m shifts met the full accuracy and identity check. A gradual sideways movement of 5 m over 14 seconds reduced that fraction to 7.8%. The real panning video still lacks the calibrated orientation needed for this measurement.
 
 In the [two-camera replay](PAIR_MOTION.md), adding a simulated second view 250 m across raised recovery during gradual lateral movement from 7.8% to 86.6%. Both approaches recovered only about 12% when the reported state became stale. This result assumes a second bearing from a model and has not been validated on paired imagery.
+
+The [independently rendered camera test](PIXEL_PAIR.md) now measures eight pairs at KDAB, including the cost of occlusion, cold-front weather and backlighting. Those flights use a fixed circuit. The earlier lateral-drift experiment still needs independent imagery of drifting targets.
 
 ## Reproduce and continue
 
