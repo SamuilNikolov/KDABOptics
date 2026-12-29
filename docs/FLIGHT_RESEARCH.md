@@ -6,6 +6,8 @@
 
 ### Rendered camera measurements and real footage
 
+The [A320neo replay](OFFSET_DEMO.md) follows a simulated arrival through three four-report tests. An injected 25 m forward shift measured 18.9 m and missed the 20 m threshold. A later backward shift measured 32.1 m and triggered an alert. In rain the first test lacked enough pairs to decide.
+
 The [rendered KDAB comparison](PIXEL_CLOCK.md) applied timing estimated from separate simulated turns to measured stereo tracks. False warnings fell from 1,773 to 11 on 3,676 matched windows. [Screening unreliable comparisons](REPORT_SCREEN.md) left most errors unresolved. The [signed error analysis](ERROR_TERMS.md) traced an unusually strong directional imbalance to a 10.96 m optical lag on one sunset crossing.
 
 Replaying [recorded processing times](OPTICAL_CUTOFF.md) revealed a strong dependence on [when 1 Hz reports arrive between camera fits](PACKET_PHASE.md). Projecting a completed optical state for up to 200 ms preserved most of the comparisons. The [timing memory](AGE_MEMORY.md) and [confirmation tests](VECTOR_CONFIRM.md) examine missing or late packets separately.

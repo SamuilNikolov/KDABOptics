@@ -228,6 +228,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-512 | P1 | Active | Evaluate the speed benefit of a short candidate search | Compare causal scale narrowing against the full 17-scale engine search, with periodic fallback and timing. Preserve loss of candidate coverage on the real recordings. |
 | KD-513 | P1 | Ready | Identify lighting without a sky label | Select mixtures from visual evidence in the fixed first camera. Use no target-flight frames to fit the lighting model. Report errors from wrong lighting choices and end-to-end displacement changes. |
 | KD-514 | P1 | Done | Publish a reproducible statistical consistency check | [Public aggregate checks](FLIGHT_RESEARCH.md#verify-the-published-tables) passed five new tests and three timing tests without dependencies or private archives. |
+| KD-515 | P1 | Done | Compare a missed shift, a detected shift and a tracking gap in one replay | The [24-second A320neo replay](OFFSET_DEMO.md) shows a 4.5 m control, an 18.9 m miss, a 32.1 m alert and a withheld rain result. |
 
 ## How to use this board
 
