@@ -1,4 +1,4 @@
-"""Replay identical daytime inputs with fixed pre-detection stereo admission schedules."""
+"""Replay recorded stereo inputs with fixed pre-detection admission schedules."""
 import argparse
 from datetime import datetime,timedelta,timezone
 import json
@@ -33,14 +33,29 @@ def order(cells):
                 yield block,cells[i],hz
 
 
-def manifest(parent):
+def weather_order(cells):
+    by_sky={sky:list(order([r for r in cells if r['sky']==sky]))
+            for sky in ('cold-front','sunset')}
+    configs=sorted({c['config'] for c in cells if c['sky'] in by_sky})
+    if len(configs)!=5:
+        raise ValueError('five paired passages required')
+    for front,sun in zip(*by_sky.values(),strict=True):
+        if front[1]['config']!=sun[1]['config'] or front[2]!=sun[2]:
+            raise ValueError('weather pairing changed')
+        # Alternate skies at the same rate. Reverse their order on the repeat.
+        reverse=(configs.index(front[1]['config'])+front[0])%2
+        yield from ((sun,front) if reverse else (front,sun))
+
+
+def manifest(parent,weather=False):
     from .reserve_protocol import digest
     original=midday(parent)['original']
-    cells=[cell for cell,cap in original['plan'] if cap==1 and cell['sky']=='high-noon']
-    return dict(study='admit_stereo_v1',parent=digest(parent),original=original,
+    cells=[cell for cell,cap in original['plan'] if cap==1 and (weather or cell['sky']=='high-noon')]
+    return dict(study='weather_admission_v1' if weather else 'admit_stereo_v1',
+               parent=digest(parent),original=original,
                code={k:digest(Path(__file__).with_name(k+'.py')) for k in
                      ('admit_stereo','repeat_midday','pixel_tracks','stereo_stream','fixed_controls')},
-               capacity=1,plan=list(order(cells)))
+               capacity=1,plan=list(weather_order(cells) if weather else order(cells)))
 
 
 def replay(base,hz,ref,stop):
@@ -89,7 +104,7 @@ def replay(base,hz,ref,stop):
     group=GroupTracker(a.lens,b.lens)
     rows=run_stream(images(),(left,right),group,1,stop)
     expected=[r for r in ref['samples'] if admit(r['slot'],hz)]
-    if (sorted(dropped+[r['slot'] for r in rows])!=list(range(480)) or
+    if (sorted(dropped+[r['slot'] for r in rows])!=[r['slot'] for r in ref['samples']] or
             [r['slot'] for r in rows]!=[r['slot'] for r in expected]):
         raise ValueError('different recording grid')
     changes=[sum(x['views'][j]!=y['views'][j] for x,y in zip(rows,expected,strict=True))
@@ -104,6 +119,7 @@ def main():
     for key in ('parent','traces','original','new','output'):
         p.add_argument(key,type=Path)
     p.add_argument('--until',type=datetime.fromisoformat,required=True)
+    p.add_argument('--weather',action='store_true',help='alternate cold-front and sunset traces')
     p.add_argument('--stop-dir',action='append',type=Path,default=[])
     a=p.parse_args()
     if a.until.tzinfo is None:
@@ -124,7 +140,7 @@ def main():
     from .paired_models import fingerprint,image_signature
     from .reserve_protocol import digest,identifier,write_once
     cv2.setNumThreads(1)
-    spec=manifest(a.parent)
+    spec=manifest(a.parent,a.weather)
     if spec['original']['settings']!=fingerprint():
         raise ValueError('detector or runtime changed')
     tag=identifier(spec)
@@ -150,6 +166,10 @@ def main():
                 raise ValueError('source changed')
         verify()
         ref=json.loads(trace.read_bytes())
+        slots=[row['slot'] for row in ref['samples']]
+        if (slots!=sorted(set(slots)) or not slots or slots[0]!=0 or slots[-1]>=480 or
+                (not a.weather and len(slots)!=480)):
+            raise ValueError('invalid recording grid')
         retry=[]
         while True:
             wait_for_memory(768,halted)

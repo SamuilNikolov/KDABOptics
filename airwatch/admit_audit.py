@@ -26,14 +26,23 @@ CREATE TABLE acquisition(id INTEGER PRIMARY KEY REFERENCES runs,block INTEGER,ra
 """
 
 
-def check_schedule(data,ref,rate):
+def check_schedule(data,ref,rate,weather=False):
     rows=data['samples']
-    if ([r['slot'] for r in ref['samples']]!=list(range(480)) or
-        [r['slot'] for r in rows]!=[s for s in range(480) if admit(s,rate)] or
-        data['dropped']!=[s for s in range(480) if not admit(s,rate)]):
+    slots=[r['slot'] for r in ref['samples']]
+    if (not slots or slots[0]!=0 or slots[-1]>=480 or slots!=sorted(set(slots)) or
+        not weather and len(slots)!=480 or
+        [r['slot'] for r in rows]!=[s for s in slots if admit(s,rate)] or
+        data['dropped']!=[s for s in slots if not admit(s,rate)]):
         raise ValueError('invalid admission schedule')
     if data['summary']['rate']!=rate or data['summary']['capacity']!=1:
         raise ValueError('wrong admission settings')
+    return {r['slot']:r for r in ref['samples']}
+
+
+def decisions(available,rate):
+    for s in range(480):
+        reason='no_image' if s not in available else 'kept' if admit(s,rate) else 'rate'
+        yield s,int(reason=='kept'),reason
 
 
 def trial(a,db,source,j,tag,block,cell,rate):
@@ -47,7 +56,11 @@ def trial(a,db,source,j,tag,block,cell,rate):
         raise ValueError('changed trace')
     data=json.loads(trace.read_bytes())
     ref=json.loads(src.read_bytes())
-    check_schedule(data,ref,rate)
+    available=check_schedule(data,ref,rate,a.weather)
+    observed=[s for s, in source.execute("""SELECT slot FROM slots WHERE sha=?
+              AND mode='similarity' AND reason!='no_image' ORDER BY slot""",(key,))]
+    if observed!=list(available):
+        raise ValueError('source availability mismatch')
     info=data['summary']
     if (not info['group'] or data['cameras']!=ref['cameras']
             or any(info[k]!=ref['summary'][k] for k in ('mode','profile','sky','shot','edge'))):
@@ -57,7 +70,7 @@ def trial(a,db,source,j,tag,block,cell,rate):
     db.execute('INSERT INTO runs VALUES (?,?,?,?,?)',(idx,j,1,stamp['start_utc'],
                                                   json.dumps(stamp['incomplete_for_memory'])))
     db.executemany('INSERT INTO admission VALUES (?,?,?,?)',
-                   ((idx,s,int(admit(s,rate)),'kept' if admit(s,rate) else 'rate') for s in range(480)))
+                   ((idx,*row) for row in decisions(available,rate)))
     done={}
     changes=[0,0]
     rows=data['samples']
@@ -65,7 +78,7 @@ def trial(a,db,source,j,tag,block,cell,rate):
         s=r['slot']
         if not r['available'] and r['views'][1]:
             raise ValueError('detection from missing view')
-        diff=[int(x!=y) for x,y in zip(r['views'],ref['samples'][s]['views'],strict=True)]
+        diff=[int(x!=y) for x,y in zip(r['views'],available[s]['views'],strict=True)]
         for eye in (0,1):
             changes[eye]+=diff[eye]
         done[s]=times[-1]
@@ -79,7 +92,7 @@ def trial(a,db,source,j,tag,block,cell,rate):
     lock=None if track is None else track.lock_slot
     matches=0 if track is None else len(track.matches)
     db.execute('INSERT INTO acquisition VALUES (?,?,?,?,?,?,?,?,?)',
-               (idx,block,rate,1+(j-1)%3,'similarity',len(group.tracks),lock,
+               (idx,block,rate,1+(j-1)%(6 if a.weather else 3),'similarity',len(group.tracks),lock,
                 None if chosen is None else int(first),matches))
     fleet,start,actor,point,_=px.reference(cell['config'])
     if actor!=cell['aircraft'] or start!=cell['start_s']:
@@ -110,7 +123,7 @@ def trial(a,db,source,j,tag,block,cell,rate):
 
 def run(a,db,stop):
     db.executescript(audit.base.DDL+audit.EXTRA+DDL)
-    spec=manifest(a.prior)
+    spec=manifest(a.prior,a.weather)
     tag=identifier(spec)
     if (identifier(json.loads((a.campaign/'manifest.json').read_bytes()))!=tag or
             spec['original']['parent']!=digest(a.source)):
@@ -118,15 +131,21 @@ def run(a,db,stop):
     db.executemany('INSERT INTO meta VALUES (?,?)',[('plan',json.dumps(spec)),
                    ('policies',json.dumps(dict(delivery=RULES,limits=audit.base.POLICIES)))])
     with read(a.source) as source:
+        sources={cell['sha'] for _,cell,_ in spec['plan']}
         db.executemany('INSERT INTO sources VALUES (?,?,?,?,?,?,?,?)',
-                        source.execute("SELECT * FROM sources WHERE sky='high-noon'"))
+                       (r for r in source.execute("SELECT * FROM sources") if r[0] in sources))
         for j,args in enumerate(spec['plan'],1):
             stop()
             trial(a,db,source,j,tag,*args)
             db.commit()
-            print('Verified',j,'of 30',flush=True)
-    for table,n in [('admission',14400),('frames',12000),('wall',12000),
-                    ('optical',3930),('draws',69120),('queries',35370)]:
+            print('Verified',j,'of',len(spec['plan']),flush=True)
+    jobs=60 if a.weather else 30
+    kept,missing=db.execute("SELECT sum(kept),sum(reason='no_image') FROM admission").fetchone()
+    if missing!=(186 if a.weather else 0) or (not a.weather and kept!=12000):
+        raise ValueError('wrong number of input images')
+    for table,n in [('admission',jobs*480),('frames',kept),('wall',kept),
+                    ('optical',jobs*131),('draws',jobs*256*len(RULES)),
+                    ('queries',jobs*131*len(RULES))]:
         if db.execute('SELECT count(*) FROM '+table).fetchone()[0]!=n:
             raise ValueError('incomplete '+table)
 
@@ -136,6 +155,7 @@ def main():
     for k in ('source','prior','traces','campaign','output'):
         p.add_argument(k,type=Path)
     p.add_argument('--until',type=datetime.fromisoformat)
+    p.add_argument('--weather',action='store_true')
     p.add_argument('--stop-dir',action='append',type=Path,default=[])
     a=p.parse_args()
     names=('admit_audit','admit_stereo','midday_audit','repeat_midday','paced_stereo',
@@ -145,7 +165,8 @@ def main():
     files={k:Path(__file__).with_name(k+'.py') for k in names}
     files.update(source=a.source,prior=a.prior,manifest=a.campaign/'manifest.json',
                  flight=Path(__file__).resolve().parents[1]/'flight.py')
-    create(a,'admit_audit_v1',files,lambda db,stop:run(a,db,stop))
+    study='weather_admission_audit_v1' if a.weather else 'admit_audit_v1'
+    create(a,study,files,lambda db,stop:run(a,db,stop))
 
 
 if __name__=='__main__':

@@ -5,7 +5,7 @@ from datetime import datetime,timezone
 import json
 from pathlib import Path
 
-from .admit_stereo import RATES
+from .admit_stereo import RATES,admit
 from .field_scale import digest
 from .midday_audit import read
 from .projective_budget import queries,changes
@@ -43,16 +43,27 @@ def timing(frames,ref):
 def collect(db):
     import sqlite3
     db.row_factory=sqlite3.Row
-    if json.loads(db.execute("SELECT value FROM meta WHERE key='study'").fetchone()[0])!='admit_audit_v1':
+    study=json.loads(db.execute("SELECT value FROM meta WHERE key='study'").fetchone()[0])
+    if study not in ('admit_audit_v1','weather_admission_audit_v1'):
         raise ValueError('different protocol')
-    configs={r['sha']:r['config'] for r in db.execute('SELECT * FROM sources')}
+    weather=study=='weather_admission_audit_v1'
+    for sky in ('cold-front','sunset') if weather else ('high-noon',):
+        yield from collect_sky(db,sky,weather)
+
+
+def collect_sky(db,sky,weather):
+    configs={r['sha']:r['config'] for r in db.execute('SELECT * FROM sources WHERE sky=?',(sky,))}
+    if len(configs)!=5 or len(set(configs.values()))!=5:
+        raise ValueError('five distinct recording configurations required')
     for block in (0,1):
         frames,points,histories={},{},{}
         for hz in RATES:
-            args=('block'+str(block),'hz'+str(hz))
+            args=('block'+str(block),'hz'+str(hz),sky)
             def rows(view):
-                return db.execute('SELECT * FROM '+view+' WHERE mode=? AND queue=?',args)
+                return db.execute('SELECT * FROM '+view+' WHERE mode=? AND queue=? AND sky=?',args)
             frames[hz]={(r['sha'],r['slot']):r for r in rows('measured')}
+            if set(frames[hz])!={k for k in frames[30] if admit(k[1],hz)}:
+                raise ValueError('exposures disagree with input rate')
             for view,field,dest,count in [('positions','tick',points,131),('evidence','draw',histories,256)]:
                 for policy in RULES:
                     dest[hz,policy]={}
@@ -69,7 +80,10 @@ def collect(db):
                 return {k:r for k,r in x.items() if k[0] in labels}
             for hz in RATES:
                 clock=timing(pick(frames[hz]),pick(frames[30]))
-                if clock['query_count']!=131*len(labels) or clock['admitted']!=16*hz*len(labels):
+                if weather:
+                    clock.update(sky=sky,no_image=480*len(labels)-clock['exposures'],
+                                 no_query_image=131*len(labels)-clock['query_count'])
+                elif clock['query_count']!=131*len(labels) or clock['admitted']!=16*hz*len(labels):
                     raise ValueError('invalid grid')
                 for policy in RULES:
                     a=pick(points[hz,policy])

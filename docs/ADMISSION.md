@@ -39,3 +39,28 @@ python -B -m unittest airwatch.test_admit_stereo
 ```
 
 The local version 1 archive preserves 14,400 admission decisions, 12,000 measured timings, 3,930 offline states, 35,370 policy queries and 69,120 radio outcomes. Match on source, block and slot, tick or draw. Times use seconds unless labeled ms. Errors are metres and metres per second. All relative counts use the matching 30 Hz policy in the same block. Worst gaps include initial acquisition. Table subsets overlap and the second block repeats the inputs. The trial used the original optical anchor and paired timing model. No live rate changed.
+
+## Rain and sunset
+
+**At sunset, 20 Hz reduced late queries in both blocks. In cold-front rain, 30 Hz had the fewest or tied for fewest in both.** At 20 Hz fewer simulated 1 Hz histories met both evidence requirements in all four comparisons. The midday timing gain is insufficient reason for a blanket rate change.
+
+[Weather timing, optical errors and radio outcomes](metrics/weather_admit.csv)
+
+Each cell offers 655 queries and 1,280 report histories. At each rate and block, three rain queries and five sunset queries lack source images. They count toward missing coverage and never enter deadline timing. Each table entry gives first block / reversed block. Direct fits must be ready within 50 ms. The last column permits the same failure-aware projection as above.
+
+| Weather | Hz | Query p95 (ms) | Over 50 ms | Direct positions | Direct histories | With projection |
+|---|---:|---:|---:|---:|---:|---:|
+| Rain | 30 | 31.7 / 28.1 | 1 / 0 | 499 / 500 | 880 / 890 | 911 / 911 |
+| Rain | 25 | 34.2 / 34.1 | 1 / 4 | 502 / 500 | 889 / 884 | 911 / 911 |
+| Rain | 20 | 43.2 / 36.8 | 9 / 4 | 487 / 492 | 834 / 862 | 895 / 895 |
+| Sunset | 30 | 32.9 / 30.7 | 5 / 3 | 493 / 492 | 900 / 887 | 909 / 909 |
+| Sunset | 25 | 35.5 / 38.7 | 2 / 7 | 493 / 491 | 906 / 900 | 909 / 909 |
+| Sunset | 20 | 37.7 / 36.9 | 1 / 1 | 485 / 485 | 874 / 875 | 881 / 881 |
+
+At 20 Hz three of ten recordings per block first locked at slot 75 instead of 60, half a second later. All admitted pairs registered. The full-rate runs reproduced the archived detections. The lower rates changed tracking history. The longest direct gaps reached 11.5 s in rain and 12.0 s at sunset, including acquisition.
+
+Among matched direct histories, rain displacement MAE worsened from 2.72 to 2.80 m and 2.74 to 2.82 m at 20 Hz versus 30 Hz. At sunset it changed from 4.82 to 4.84 m and 4.62 to 4.63 m. Direct and projected 50 ms policies produced zero false directions in these repeats. At 30 Hz there were still eight rain and 28 sunset direct optical along-axis errors of at least 20 m across the two blocks. Report decisions require a history of usable samples.
+
+The scheduler paired skies within a passage and rate and reversed their order in the repeat. Memory pressure delayed some starts. Background work included brief activity during jobs 4 and 7 and a numerical analysis overlapping job 47. All three were 25 Hz sunset runs with one, zero and zero late queries respectively. Load was uncontrolled. These are 60 timed replays of ten recordings.
+
+Use the commands above with fresh destinations and add `--weather` to both the runner and audit. The reporter recognizes the archive automatically. Use revision `ab20b81` to verify the older midday manifest with its original code hashes. The weather archive records 28,800 decisions split into 186 source gaps, 4,768 intentional skips and 23,846 timings, plus 7,860 offline states, 70,740 policy queries and 138,240 radio outcomes. Match by source and block before comparing rates. The 256 radio histories per recording reuse that recording's optical observations.
