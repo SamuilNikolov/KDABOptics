@@ -158,9 +158,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-442 | P0 | Done | Test stereo recovery with physical camera rotations and changing focal length | [Stereo replay](PROJECTIVE_REPLAY.md) recovered 1,601 of 1,965 positions from images, with a 0.432 px worst registration error. Scale alone recovered zero positions. All 79 type errors came from one sunset crossing. |
 | KD-443 | P1 | Done | Separate geometric approximation error from image registration error | [Ideal transforms](SCALE_CHALLENGE.md#can-a-similarity-approximate-a-rotating-camera) gave worst errors of 0.024 px for similarity and 10.43 px for scale alone. No detector results inferred. |
 | KD-444 | P1 | Done | Isolate the cost of changing restart history | [Filtering after tracking](PAIR_CONTEXT.md#keep-the-tracking-history) recovered 29 confirmed sunset releases while still withholding 16 wrong ones. Two uncertain dusk releases remained. |
-| KD-445 | P0 | Active | Measure processing delay through the stereo comparison | Under compound rotation and zoom compare the full history with causal wait and projection budgets, accounting for late frames and missed 1 Hz calls. |
-| KD-446 | P0 | Ready | Separate expensive stages across camera frames | Compare ordered, overlapped and bounded-work schedules on the frozen service traces. Preserve all input frames, verify causal completion and measure how much of the 8 ms stress loss is recoverable. |
+| KD-445 | P0 | Done | Measure processing delay through the stereo comparison | [Timing simulation](STEREO_BUDGET.md) retained 2,830 of 2,908 comparisons with parallel eyes and one frame to wait. Extrapolating through an explicit failure caused a 55.86 m miss. |
+| KD-446 | P0 | Active | Separate expensive stages across camera frames | Compare ordered, overlapped and bounded-work schedules on the frozen service traces. Preserve all input frames, verify causal completion and measure how much of the 8 ms stress loss is recoverable. |
 | KD-447 | P0 | Ready | Compensate reference-point error with a rotating second camera | Test prior optical corrections under compound camera motion. Match states and radio comparisons by passage and history, check both shift directions, false calls, errors by sky and performance on the raised arrival. |
+| KD-448 | P0 | Active | Stop extrapolating after a completed tracking failure | Distinguish pending and absent images from failed estimates. Compare recovered radio histories with large position errors under each service schedule. |
 
 ## How to use this board
 

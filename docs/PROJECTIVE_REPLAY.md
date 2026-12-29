@@ -48,6 +48,8 @@ The zero-shift runs produced no directional calls. Among the usable histories, 2
 
 ## Cost and reproduction
 
+The [delivery replay](STEREO_BUDGET.md) adds first-eye and grouping costs and tests finite deadlines. Extrapolation recovered timing coverage but also filled explicit track failures with large errors.
+
 Similarity registration took 7.87 ms at the median and 9.21 ms at the 95th percentile. The second eye, including registration, rectification and detection, took 21.01 and 29.64 ms. At 30 Hz, 54 exposures took longer than one frame and 83 exceeded a frame including any backlog. This excludes rendering, simulation of the perturbation, decoding, the first eye, grouping and delivery. Results are from local, offscreen replays with one numerical thread and OpenCV seed 442.
 
 Use the [KD-431 archive](DIGITAL_ZOOM.md), fixed controls, raw camera inputs and a future UTC deadline. The first command resumes completed jobs only after validating the input plan. Use fresh outputs for the second and third commands.
