@@ -29,6 +29,8 @@ No method crossed the threshold on an unshifted control in this particular spars
 
 ## Reproduce and analyze
 
+The [onset and recovery study](TRANSITION_CLOCK.md) tests how long estimates remain misleading after a shift begins or ends.
+
 For every missing tag the reserve spans an extra 0–1 s on that packet. Take medians of the lower and upper bounds separately. The preference rules instead take medians over only tagged reports once enough are present. For exactly two tags, agreement takes the smaller lower and larger upper endpoint. For three or more it uses the tagged median. The one-bad-tag rule widens the three-tag result to include every single deletion. Below three tags it substitutes the full age reserve for each suspect reading in turn.
 
 The other age profiles are nominal, 1 s hidden throughout, 500 ms starting at the third late position and a 1 s pulse on positions two and three. The report includes paired gains and losses against the three-tag preference for each pattern, failure mode and tag count. The all row overlaps the subsets. The two original sparse controls are checked against the parent for every eligible history to within 0.0000001 m.
