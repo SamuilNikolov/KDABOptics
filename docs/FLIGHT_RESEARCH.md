@@ -4,6 +4,14 @@
 
 ## What the camera can support
 
+### Rendered camera measurements and real footage
+
+The [rendered KDAB comparison](PIXEL_CLOCK.md) applied timing estimated from separate simulated turns to measured stereo tracks. False warnings fell from 1,773 to 11 on 3,676 matched windows. [Screening unreliable comparisons](REPORT_SCREEN.md) left most errors unresolved. The [signed error analysis](ERROR_TERMS.md) traced an unusually strong directional imbalance to a 10.96 m optical lag on one sunset crossing.
+
+Replaying [recorded processing times](OPTICAL_CUTOFF.md) revealed a strong dependence on [when 1 Hz reports arrive between camera fits](PACKET_PHASE.md). Projecting a completed optical state for up to 200 ms preserved most of the comparisons. The [timing memory](AGE_MEMORY.md) and [confirmation tests](VECTOR_CONFIRM.md) examine missing or late packets separately.
+
+On two real recordings, [refining visible engine centers](EXIT_REFINEMENT.md) improved strict image localization. Incorrect landmark selection and missing independent calibration still limit real-world range estimates.
+
 ### Clock calibration and position age
 
 In a [controlled KDAB turn experiment](LAG_MOTION.md), fitting a clock to the target could absorb a displacement that followed its course. [Calibrating on other aircraft](LAG_POOL.md) raised correctly signed +25 m warnings from nine to 503 on the same 642 simulated sequences. This assumes the same clock error on all aircraft. These are analytical stereo sightlines with known associations.

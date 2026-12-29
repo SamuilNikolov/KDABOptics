@@ -215,8 +215,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-499 | P0 | Done | Investigate crossing errors and missed approaches by passage | [Report screening](REPORT_SCREEN.md) found 374 of 462 missed backward shifts on one crossing. The forecast screen dropped six false warnings and created three. No original false warning changed on retained windows. |
 | KD-500 | P1 | Done | Quantify measured latency sensitivity to packet phase | [Release phase](PACKET_PHASE.md) reduced immediate availability to 495 at worst, versus 3,551 with projection at 50 ms. Rechecked all 793,589 predictions against trajectory truth. |
 | KD-501 | P1 | Ready | Select a better engine pair before refining it | Compare additional top-ranked pairs using image contrast or independent spacing evidence. Count improved and damaged localizations at fixed review support and measure added latency. |
-| KD-502 | P0 | Active | Explain signed crossing errors in the rendered moving camera | Decompose along-track and lateral residuals into optical, clock and simulated report errors per matched window. Audit ablations on the same support, including the B739 sunset asymmetry. |
-| KD-503 | P1 | Ready | Assess missing moving-airliner imagery | For the A320neo rain and sunset passes, distinguish no visible target, rejected candidate, sparse stereo and unsupported fit. Compare fixed and moving evidence. |
+| KD-502 | P0 | Done | Explain signed crossing errors in the rendered moving camera | [Error decomposition](ERROR_TERMS.md) found a 10.96 m mean optical lag at sunset on the crossing. Removing the image error in scoring recovered 178 backward hits but cost 71 forward hits. |
+| KD-503 | P1 | Active | Assess missing moving-airliner imagery | For the A320neo rain and sunset passes, distinguish no visible target, rejected candidate, sparse stereo and unsupported fit. Compare fixed and moving evidence. |
+| KD-504 | P0 | Ready | Reduce optical bias on receding and crossing airliners | Compare alternative image anchors on frozen stereo detections. Include directional detection changes, false warnings and availability for all other aircraft and skies. Keep the sunset crossing as a diagnostic case, never as independent validation. |
 
 ## How to use this board
 
