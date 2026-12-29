@@ -197,8 +197,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-481 | P1 | Done | Evaluate real clip decisions after accounting for detector deadlines | [Replay at video cadence](PEAK_CADENCE.md) yielded 32 versus 66 timely correct confirmations in 114 repeated sunset reviews on one versus two workers. |
 | KD-482 | P0 | Done | Calibrate stereo anomaly thresholds on held-out rendered approaches | [Held-out calibration](HELDOUT_WARNINGS.md) reduced false alarms but lost sensitivity on the 13 eligible moving anchor tracks. No deployment. |
 | KD-483 | P0 | Done | Protect confirmations when untagged reports can be arbitrarily stale | [Independent votes](FRESHNESS_CASES.md#keep-stale-coordinates-out-of-the-vote) eliminated 305 false directions under 1.5 s omitted age at zero shift, with remaining errors near the boundary. |
-| KD-484 | P0 | Active | Test incorrect and correlated auxiliary ages | Challenge independent-vote assumptions with age errors, gaps and shared biases. Preserve paired severe outcomes and availability for each affected passage. |
-| KD-485 | P1 | Ready | Quantify uncertainty by underlying passage | Compare equal-passage and equal-draw summaries. Preserve paired differences, leave-one-passage-out ranges and uncertainty from repeated timing noise separately. |
+| KD-484 | P0 | Done | Test incorrect and correlated auxiliary ages | [Shared age faults](AGE_FAULTS.md) reversed +25 m in 2,173 histories under 1.5 s fully shared delay. Partial sharing hid forward shifts without a single zero-shift warning. |
+| KD-485 | P1 | Active | Quantify uncertainty by underlying passage | Compare equal-passage and equal-draw summaries. Preserve paired differences, leave-one-passage-out ranges and uncertainty from repeated timing noise separately. |
+| KD-486 | P0 | Ready | Bound residual age errors in the auxiliary vote | Compare symmetric and one-sided age bounds under partial and complete common delays. Count lost confirmations and direction reversals. |
+| KD-487 | P1 | Ready | Test real-video landmark reliability across recordings | Compare selection rules fixed on the other clip under measured service times. Preserve review eligibility, wrong matches and missed deadlines separately. |
 
 ## How to use this board
 
