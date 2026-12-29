@@ -1,5 +1,7 @@
 # When one camera zooms during a pass
 
+The [recovery experiment](ZOOM_RECOVERY.md) separates registration from second-eye ID loss and tests a fixed-axis image estimator.
+
 **During a 1.25× hold the estimator recovered 504 of 600 positions with exact zoom metadata. Image registration recovered one.** Even after the lens returned to the original scale, neither image registration nor an unchanged focal setting produced a supported position. The result applies to a specific detector, stereo tracker and digital resampling experiment. The next check needs to separate camera calibration errors from failure to reacquire a lost track.
 
 [Position and type](metrics/zoom_optical.csv) · [1 Hz comparisons](metrics/zoom_radio.csv) · [Processing times](metrics/zoom_service.csv) · [Fixed-camera controls](FIXED_CONTROLS.md) · [Next viewing angles](ASPECT_SURVEY.md)

@@ -1,5 +1,7 @@
 # Checking the engine pair before the tracker loses lock
 
+The [next arrival](SUNSET_TRANSFER.md) tests the frozen score and scale criteria on a different recording. Both cost 34 confirmed releases there.
+
 **Checking the apparent spacing at every measurement withheld 49 of 50 wrong full-frame pairs without losing any of the 72 confirmed pairs.** A score threshold of 0.80 withheld all 50 wrong pairs but also lost one confirmed pair. The thresholds were chosen after inspecting failures on this clip. Neither setting has been validated on new recordings.
 
 [Complete comparison](metrics/continuous_pair.csv) · [Original review and source](RELOCK_TRANSFER.md) · [Decision code](../airwatch/continuous_pair.py)

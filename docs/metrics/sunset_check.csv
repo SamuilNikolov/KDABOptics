@@ -1,0 +1,4 @@
+policy,reviewed,scheduled,issued,both,wrong,uncertain,restarts,new_both,new_wrong,new_uncertain,lost_both,lost_wrong,lost_uncertain,absent,weak,ambiguous,pending,scale_rejected,weak_score,jump
+restart_only,132,335,63,47,16,0,1,0,0,0,0,0,0,1,5,197,66,3,0,0
+scale,132,335,18,13,5,0,1,0,5,0,34,16,0,1,5,197,80,26,0,8
+score80,132,335,13,13,0,0,0,0,0,0,34,16,0,1,5,197,13,26,80,0
