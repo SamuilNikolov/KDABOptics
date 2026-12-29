@@ -1,3 +1,5 @@
+import csv
+from pathlib import Path
 import unittest
 
 from .paced_stereo import run_stream,order
@@ -63,3 +65,38 @@ class PacedStereoTests(unittest.TestCase):
         self.assertEqual(report['missed_by_model100'],1)
         with self.assertRaises(ValueError):
             exposure(obs,base,{},1)
+
+    def test_aggregate_pairing(self):
+        root=Path(__file__).resolve().parents[1]/'docs/metrics'
+        with (root/'paced_stereo_frames.csv').open() as f:
+            frames={(r['queue'],r['sky']):r for r in csv.DictReader(f)}
+        with (root/'paced_stereo_outcomes.csv').open() as f:
+            outcomes={(r['queue'],r['sky'],r['rule']):r for r in csv.DictReader(f)}
+        self.assertEqual(len(frames),8)
+        self.assertEqual(len(outcomes),72)
+        for (queue,sky),r in frames.items():
+            def n(k):
+                return int(r[k])
+            self.assertEqual(n('absent')+n('processed'),n('planned'))
+            self.assertLessEqual(n('registered'),n('processed'))
+            self.assertTrue(n('late100')<=n('late50')<=n('late33')<=n('processed'))
+            self.assertEqual(n('wrong')+n('correct')+n('abstained'),
+                             int(outcomes[queue,sky,'offline']['positions']))
+            for level in ('33','50','100'):
+                self.assertEqual(n('late'+level),int(frames['one',sky]['late'+level])+
+                                 n('new_late'+level)-n('saved'+level))
+                self.assertLessEqual(n('missed_by_model'+level),n('late'+level))
+        for (queue,sky,rule),r in outcomes.items():
+            def n(k):
+                return int(r[k])
+            one=outcomes['one',sky,rule]
+            self.assertEqual(n('positions'),n('vs_one_shared_ticks')+n('vs_one_new_ticks'))
+            self.assertEqual(int(one['positions']),n('vs_one_shared_ticks')+n('vs_one_lost_ticks'))
+            self.assertEqual(n('available'),n('vs_one_paired')+n('vs_one_gained'))
+            self.assertEqual(int(one['available']),n('vs_one_paired')+n('vs_one_lost'))
+            for key in ('false','minus25','plus25'):
+                self.assertEqual(n(key),int(one[key])+n('vs_one_added_'+key)-n('vs_one_lost_'+key))
+            if sky=='all':
+                for field in ('ticks','positions','far','available','false','minus25','plus25','scheduled'):
+                    self.assertEqual(n(field),sum(int(row[field]) for (q,s,p),row in outcomes.items()
+                                                 if q==queue and p==rule and s!='all'))

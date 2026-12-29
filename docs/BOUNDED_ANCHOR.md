@@ -28,6 +28,8 @@ Optical scores use 4,542 shared 10 Hz checks of 7,205 scheduled. Speed is the co
 - Silhouette had 2,355 shared optical estimates and 3,842 shared radio histories. Full correction gave 3.35 m MAE against 3.50 m with the 4 m cap and 5.25 m originally.
 - Each detector saw 55 recordings from nine simulated passages. The groups reuse geometry and weather. Thousands of timing draws do not represent thousands of flights. This retrospective comparison cannot establish field performance or the cause of a discrepancy.
 
+The [rotating-camera replay](ROTATING_ANCHOR.md) applies these same trained offsets and caps after the second eye rotates and zooms.
+
 ## Reproduction and joins
 
 Use the local [frozen and reference-point archives](IMAGE_REFERENCE.md#local-data-and-verification), fresh destinations and one numerical worker thread. Public table checks run without these archives.

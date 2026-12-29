@@ -1,8 +1,29 @@
 # Measuring wall time with two moving-camera streams
 
-**Protocol in progress.** The [queue experiment](STEREO_STAGES.md) combined service times from separate runs and assumed the two processors could work independently. The next test runs both eye detectors, image-based second-eye registration and grouping at the same time. No results from partial recordings enter the aggregate.
+**Allowing two stereo pairs in flight missed more deadlines in the measured replay.** The [cost-only estimate](STEREO_STAGES.md) predicted about 30 ms at the 95th percentile for either capacity. Measured completion age was 41 ms with one pair and 65 ms with two. A single midday crossing accounts for 325 of the 335 extra misses at 50 ms. Repeat timing is needed before selecting a production queue.
+
+[Frame costs](metrics/paced_stereo_frames.csv) · [Matched states and radio outcomes](metrics/paced_stereo_outcomes.csv)
 
 [Runner](../airwatch/paced_stereo.py) · [Audit](../airwatch/paced_stereo_audit.py) · [Matched report](../airwatch/paced_stereo_report.py)
+
+## What finished by the deadline?
+
+| Pairs in flight | Available stereo pairs | Median age | 95th percentile | Worst | Over 33.33 ms | Over 50 ms | Over 100 ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| One | 7,169 | 24.45 ms | 40.93 ms | 177.58 ms | 622 | 241 | 56 |
+| Two | 7,169 | 24.67 ms | 64.99 ms | 148.92 ms | 834 | 576 | 94 |
+
+All 30 timed runs finished. The two schedules reproduced all reference detections and the same 1,601 supported states per schedule before deadlines. The 31 missing stereo exposures remained absent in both. More capacity let 292 frames meet the one-frame deadline that previously missed, but another 504 went in the other direction. One midday 737 recording missed 50 ms on 138 of 480 frames with one pair and 463 with two. Across the other 6,689 frames, misses were 103 and 113 respectively. This is one run per configuration on a shared laptop, with variable memory availability and background activity. It cannot isolate the effect of thread contention or weather.
+
+| Delivery | Supported positions | Projected | Large position errors | Eligible 1 Hz histories | −25 m / +25 m | Displacement MAE |
+|---|---:|---:|---:|---:|---:|---:|
+| No deadlines | 1,601 | 0 | 24 | 2,908 | 1,562 / 2,761 | 3.89 m |
+| One, wait 50 ms | 1,558 | 0 | 24 | 2,703 | 1,555 / 2,551 | 3.51 m |
+| Two, wait 50 ms | 1,471 | 0 | 18 | 2,673 | 1,537 / 2,528 | 3.26 m |
+| One, 50 ms with failure check | 1,609 | 51 | 24 | 2,937 | 1,564 / 2,791 | 3.90 m |
+| Two, 50 ms with failure check | 1,608 | 137 | 24 | 2,934 | 1,564 / 2,787 | 3.90 m |
+
+The failure check permits at most 200 ms of velocity projection and withholds after a completed failed estimate. It can recover some originally missing queries as well as late ones. Waiting 50 ms without projection retained 2,614 identical histories in the two queues, with 89 unique to one pair and 59 unique to two. Losing difficult cases can lower the reported error. A large position error is at least 20 m along the runway. The 3,840 scheduled histories repeat five passages over three skies. All five rows yielded zero directional calls at zero shift. All still showed the directional imbalance investigated in the [optical correction study](ROTATING_ANCHOR.md).
 
 ## Freeze the comparison
 
