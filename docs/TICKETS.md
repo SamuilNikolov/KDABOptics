@@ -211,9 +211,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-495 | P0 | Done | Require repeated evidence after common clock calibration | [Sequential warning replay](VECTOR_CONFIRM.md) suppressed all 194 transient or sustained warnings from one late packet. Persistent delay still gave 114 false final warnings. |
 | KD-496 | P0 | Done | Transfer turn calibration to detector-derived testbed tracks | [Image-track timing](PIXEL_CLOCK.md) reduced 1,773 false warnings to 11 on 3,676 common windows. All 11 came from one crossing. Donors remain analytical. |
 | KD-497 | P0 | Done | Recheck disparity against measured processing deadlines | [Completion-aware replay](OPTICAL_CUTOFF.md) recovered 1,731 net windows at 50 ms delivery by projecting the last completed state. Verified source times for over 2.14 million comparisons. |
-| KD-498 | P1 | Active | Quantify sensitivity to indirect real camera evidence | Measure the spread and bias of scale from reviewed engine landmarks, including missing reviews and outliers. Keep absolute position claims separate. |
-| KD-499 | P0 | Ready | Investigate crossing errors and missed approaches by passage | Check whether a small number of image or timing failures drive the aggregate. Compare optical consistency, height and speed diagnostics without using target truth for filtering. |
+| KD-498 | P1 | Done | Quantify sensitivity to indirect real camera evidence | [Engine-center refinement](EXIT_REFINEMENT.md) increased strict successes from 11 to 17 and seven to 12, with no correction of wrong pair choices. |
+| KD-499 | P0 | Active | Investigate crossing errors and missed approaches by passage | Check whether a small number of image or timing failures drive the aggregate. Compare optical consistency, height and speed diagnostics without using target truth for filtering. |
 | KD-500 | P1 | Ready | Quantify measured latency sensitivity to packet phase | Vary source release phase relative to the 10 Hz camera fit grid. Retain matched conditions, deadline misses and projection errors. |
+| KD-501 | P1 | Ready | Select a better engine pair before refining it | Compare additional top-ranked pairs using image contrast or independent spacing evidence. Count improved and damaged localizations at fixed review support and measure added latency. |
 
 ## How to use this board
 
