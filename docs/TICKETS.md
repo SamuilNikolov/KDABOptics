@@ -205,7 +205,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-489 | P0 | Done | Separate camera time offset from displacement on turning trajectories | [Motion timing study](LAG_MOTION.md) cut 29.31 m to 7.52 m on 642 analytical tests. Only nine rotating +25 m shifts with corresponding speed changes survived on the correct side. |
 | KD-490 | P1 | Ready | Test relative confidence in real footage | Compare strictly past score baselines to absolute thresholds on the two recordings. Measure additional missed and wrong localizations by clip. |
 | KD-491 | P0 | Ready | Evaluate timing stability across short receipt windows | Pool externally bounded age evidence only while it agrees. Test abrupt changes, outages and missed transitions, and quantify any overconfidence. |
-| KD-492 | P0 | Active | Calibrate time on separate turn passages | Exclude all observations of the target aircraft when fitting a common lag. Challenge mismatched clocks and biased calibration trajectories. |
+| KD-492 | P0 | Done | Calibrate time on separate turn passages | [Separate calibration](LAG_POOL.md) recovered 503 versus nine of 642 rotating +25 m discrepancies with a shared 500 ms offset. A 100 ms mismatch still cost many detections. |
+| KD-493 | P0 | Active | Separate a shared receiver clock from hidden aircraft-specific age | Use matched but unequal donor and target offsets and intermittent target-only latency. Retain missed opportunities and signed errors. |
+| KD-494 | P1 | Ready | Check whether shortening the calibration segment is useful | Measure time to first usable common offset, coverage and errors with shorter donor histories. Compare the effect of choosing different aircraft groups. |
 
 ## How to use this board
 
