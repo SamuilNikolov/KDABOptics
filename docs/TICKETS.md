@@ -214,7 +214,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-498 | P1 | Done | Quantify sensitivity to indirect real camera evidence | [Engine-center refinement](EXIT_REFINEMENT.md) increased strict successes from 11 to 17 and seven to 12, with no correction of wrong pair choices. |
 | KD-499 | P0 | Done | Investigate crossing errors and missed approaches by passage | [Report screening](REPORT_SCREEN.md) found 374 of 462 missed backward shifts on one crossing. The forecast screen dropped six false warnings and created three. No original false warning changed on retained windows. |
 | KD-500 | P1 | Done | Quantify measured latency sensitivity to packet phase | [Release phase](PACKET_PHASE.md) reduced immediate availability to 495 at worst, versus 3,551 with projection at 50 ms. Rechecked all 793,589 predictions against trajectory truth. |
-| KD-501 | P1 | Active | Select a better engine pair before refining it | Compare additional top-ranked pairs using image contrast or independent spacing evidence. Count improved and damaged localizations at fixed review support and measure added latency. |
+| KD-501 | P1 | Done | Select a better engine pair before refining it | [Appearance ranking](REAR_SYMMETRY.md) recovered one Bucharest pair at fixed exposure support. The improvement disappeared after temporal confirmation. |
 | KD-502 | P0 | Done | Explain signed crossing errors in the rendered moving camera | [Error decomposition](ERROR_TERMS.md) found a 10.96 m mean optical lag at sunset on the crossing. Removing the image error in scoring recovered 178 backward hits but cost 71 forward hits. |
 | KD-503 | P1 | Done | Assess missing moving-airliner imagery | [Stereo acquisition audit](ACQUISITION_GAPS.md) found 296 unused compatible observations under a new track in rain. At sunset 320 of 414 exposures lacked a nearby second-eye candidate. |
 | KD-504 | P0 | Done | Reduce optical bias on receding and crossing airliners | [Held-out depth calibration](ANCHOR_DEPTH.md) reduced paired error from 3.02 to 2.55 m with known sky, but increased moving A320neo error and false warnings with added delay. |
@@ -224,6 +224,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-508 | P1 | Ready | Estimate the value of an independent camera for validating depth after a gap | Compare extra calibrated bearings across baseline and angular uncertainty. Separate simulated geometry from measured detectors and include missing observations and synchronization error. |
 | KD-509 | P1 | Ready | Measure dependence on known lighting | Evaluate all lighting calibrations per take, include wrong choices and a pooled fallback, and preserve common support. Seek a replacement that does not need a simulator sky label. |
 | KD-510 | P1 | Ready | Measure uncertainty in the depth comparison across individual passages | Derive paired per-passage changes and deletion sensitivity for supported states and radio comparisons. Weight passages equally and keep draws, weather and repeated views clustered. |
+| KD-511 | P1 | Active | Learn an appearance ranker on one recording and test it on the other | Compare simple regularized pairwise ranking against the original and contrast rules using all 12 candidates, without manual coordinates in the test selector. Audit timing and grouping. |
 
 ## How to use this board
 
