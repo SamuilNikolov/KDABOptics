@@ -187,9 +187,11 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-471 | P0 | Done | Test optical course on trajectories that turn | [Analytical stereo geometry](TURN_GEOMETRY.md) reduced matched course MAE from 4.66° to 0.98° with a longer quadratic fit. A 20 ms exposure skew still caused large position errors. |
 | KD-472 | P1 | Done | Preserve alternative spatial peaks in the real rear-view detector | [Dense tracking](REAR_PEAKS.md) reduced wrong sunset outputs from seven to two with winner confirmation. Twelve candidates covered 17/19 but selection did not recover the additional pairs. |
 | KD-473 | P0 | Done | Quantify when camera synchronization can be recovered from a turn | [Stereo synchronization](TURN_SYNC.md) cut matched position error from 16.74 to 1.08 m with shared simulated calibration. One turn alone left timing and yaw strongly coupled. |
-| KD-474 | P0 | Ready | Audit two-second optical windows at exact tick boundaries | Replay the optical fit using integer exposure slots. Account for every changed estimate, outcome and coverage change against the original floating-point selection. |
+| KD-474 | P0 | Active | Audit two-second optical windows at exact tick boundaries | Replay the optical fit using integer exposure slots. Account for every changed estimate, outcome and coverage change against the original floating-point selection. |
 | KD-475 | P0 | Ready | Test the impact of optical screening on radio comparisons | Carry optical vetoes through the existing 1 Hz replay with identical report histories. Count lost support, rejected false directions and retained signed confirmations. |
-| KD-476 | P0 | Active | Challenge calibration transfer when the cameras change | Reuse independent earlier calibration on held-out passages with different offsets, direction errors or an abrupt timing change. Measure gains and harm from refreshing the timing estimate. |
+| KD-476 | P0 | Done | Challenge calibration transfer when the cameras change | [Timing refresh](REFRESH_TURN.md) recovered from changes between passes but the first two seconds after a sudden reset still had large errors. |
+| KD-477 | P0 | Ready | Test clock-change warnings against stable and interrupted optical observations | Measure false warnings and lost support on unchanged calibration and timing steps at different points in each turn. Score pre-warning harm and recovery time. |
+| KD-478 | P1 | Ready | Accelerate multi-candidate real-video search | Compare bounded parallel scale searches at identical winner and candidate coordinates. Report p95 time, missed source deadlines and classification changes separately. |
 
 ## How to use this board
 
