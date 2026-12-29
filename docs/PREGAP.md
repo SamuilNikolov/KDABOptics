@@ -1,5 +1,7 @@
 # Compare intake spacing before and after a tracking gap
 
+The [independent arrival replay](RELOCK_TRANSFER.md) tests this gate on a different contributor's recording and reviews every proposal.
+
 A restart rule based only on three mutually consistent pairs followed the wrong features in [one real approach](RELOCK_TRIAL.md). Checking the previous scale retained all nine correct extra measurements and rejected the four bad ones on that same approach. **The choice was made after seeing the failure.** No automatic restart is enabled in the tower.
 
 [Aggregate comparisons](metrics/pregap.csv) · [Guard implementation](../airwatch/pregap.py) · [Departure source and earlier review](INTAKE_SPACING.md)

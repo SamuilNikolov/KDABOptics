@@ -1,0 +1,17 @@
+region,scene,method,scheduled,emitted,both,wrong,uncertain,restarted,start_both,start_wrong,start_uncertain,absent,ambiguous,weak,masked,lost_lock,pending,scale_rejected
+central,masked,direct,387,128,54,70,4,0,0,0,0,1,242,4,12,0,0,0
+central,masked,ratio125,387,56,50,4,2,1,1,0,0,1,242,4,12,0,69,3
+central,masked,restart,387,62,50,10,2,2,1,1,0,1,242,4,12,0,66,0
+central,masked,timeout,387,17,17,0,0,0,0,0,0,1,242,4,12,111,0,0
+central,natural,direct,387,140,66,70,4,0,0,0,0,1,242,4,0,0,0,0
+central,natural,ratio125,387,70,64,4,2,0,0,0,0,1,242,4,0,0,67,3
+central,natural,restart,387,76,64,10,2,1,0,1,0,1,242,4,0,0,64,0
+central,natural,timeout,387,70,64,4,2,0,0,0,0,1,242,4,0,70,0,0
+entire,masked,direct,387,177,67,106,4,0,0,0,0,9,189,0,12,0,0,0
+entire,masked,ratio125,387,110,58,50,2,1,1,0,0,9,189,0,12,0,67,0
+entire,masked,restart,387,110,58,50,2,1,1,0,0,9,189,0,12,0,67,0
+entire,masked,timeout,387,17,17,0,0,0,0,0,0,9,189,0,12,160,0,0
+entire,natural,direct,387,189,79,106,4,0,0,0,0,9,189,0,0,0,0,0
+entire,natural,ratio125,387,124,72,50,2,0,0,0,0,9,189,0,0,0,65,0
+entire,natural,restart,387,124,72,50,2,0,0,0,0,9,189,0,0,0,65,0
+entire,natural,timeout,387,124,72,50,2,0,0,0,0,9,189,0,0,65,0,0

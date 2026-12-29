@@ -140,9 +140,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-424 | P0 | Done | Test sensitivity to repeated draws and recording mix | [Balanced replay](BALANCED_ANCHOR.md) matched 3,729 histories across twelve arms. Equal seed weighting favored the 4 m cap on Guarded, with 0.26–1.02 m improvement under single omissions within the detector. |
 | KD-425 | P1 | Done | Check pre-gap geometry before accepting new features | [Scale continuity](PREGAP.md) kept nine valid pairs and withheld four wrong pairs on the arrival used to select it. Both masked controls reacquired. No independent bad restart tested. |
 | KD-426 | P0 | Done | Separate optical gains from assumptions about report freshness | [Hidden-age replay](FRESHNESS_ANCHOR.md) found 2,092 false backward calls on 7,812 shared histories at 500 ms. A one-second reserve withheld every nominal zero-shift decision. |
-| KD-427 | P1 | Ready | Freeze the 1.25 restart guard before another source | Use a different source with no reference marks supplied to the gate. Review all natural restarts and include abstentions and tracking failures. |
+| KD-427 | P1 | Done | Freeze the 1.25 restart guard before another source | [Dusk approach](RELOCK_TRANSFER.md) rejected the wrong natural restart. Full-frame tracking still issued 50 wrong pairs between gaps. Reviewed all 246 distinct proposals. |
 | KD-428 | P0 | Done | Test independent source-age evidence against hidden delay | [Independent timing](EPOCH_WITNESS.md) recovered 6,238 forward 25 m shifts at 500 ms age. Sharing the stale epoch recovered zero. Extrapolating a constant delay through a gap caused 798 false calls. |
 | KD-429 | P0 | Active | Bound a change in position age during a timing outage | Test signed aging, recovery and transient faults against explicit missing data. Retain original intervals and compare false alarms and lost shifts with direct and conservative controls. |
+| KD-430 | P1 | Ready | Test continuous feature checks while a track is active | Compare geometry checks on each proposed match with score cutoffs and the frozen restart gate. Retain the manual reviews and distinguish an abstention from a corrected pair. |
 
 ## How to use this board
 
