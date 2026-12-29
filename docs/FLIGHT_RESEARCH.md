@@ -12,6 +12,28 @@ Replaying [recorded processing times](OPTICAL_CUTOFF.md) revealed a strong depen
 
 On two real recordings, [refining visible engine centers](EXIT_REFINEMENT.md) improved strict image localization. Incorrect landmark selection and missing independent calibration still limit real-world range estimates.
 
+### What changed after checking the difficult passages
+
+The [stereo acquisition audit](ACQUISITION_GAPS.md) found that a changed tracker identifier hid 296 compatible second-camera detections in rain. At sunset the same camera frequently lacked a nearby detection. [Checking earlier images](WITNESS_GATE.md) recovered 47 position estimates and 91 four-report windows in rain. Only 26 recognized a forward 25 m shift. A [five-pixel replacement error](SUBSTITUTION.md) caused 71 false warnings on those 91 windows. Keep replacement tracking experimental.
+
+The [optical depth comparison](ANCHOR_DEPTH.md) trained models on other simulated aircraft. Choosing a robust model for each known sky reduced pooled matched moving-camera position error from 3.02 to 2.55 m. Three checks limit the conclusion.
+
+* [Giving each flight path equal weight](DEPTH_GROUPS.md) reduced the gain to 0.24 m. An apparent backward detection improvement reversed from +1.01 to −0.45 percentage points.
+* [Selecting the wrong sky model](SKY_TRANSFER.md) could raise false warnings from four to 80. Actual field lighting is unknown.
+* [Applying the models after a rainy track change](RESTORED_DEPTH.md) worsened position error for every tested correction.
+
+On real footage, [contrast and symmetry](REAR_SYMMETRY.md) and [training across recordings](REAR_RANK.md) each recovered one more single-frame Bucharest localization. Neither improved the confirmed tracker there.
+
+### Verify the published tables
+
+From the repository root, run the following with standard Python alone.
+
+```powershell
+python -B -S -m unittest airwatch.test_optical_tables airwatch.test_clock_tables
+```
+
+The [optical table tests](../airwatch/test_optical_tables.py) reconcile acquisition and restoration counts, zero-offset controls, preset matches, paired denominators, equal-passage effects, omission ranges and real-video choices. The [timing checks](../airwatch/test_clock_tables.py) cross-check earlier timing and review tables. These tests validate published arithmetic and consistency. Replaying the measurements requires the original local inputs listed in the linked studies.
+
 ### Clock calibration and position age
 
 In a [controlled KDAB turn experiment](LAG_MOTION.md), fitting a clock to the target could absorb a displacement that followed its course. [Calibrating on other aircraft](LAG_POOL.md) raised correctly signed +25 m warnings from nine to 503 on the same 642 simulated sequences. This assumes the same clock error on all aircraft. These are analytical stereo sightlines with known associations.

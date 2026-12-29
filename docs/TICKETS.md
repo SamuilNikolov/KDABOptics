@@ -225,9 +225,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-509 | P1 | Done | Measure dependence on known lighting | [Lighting transfer](SKY_TRANSFER.md) found four false warnings with correct robust calibration, nine pooled, and 80 when always using backlight. No preset-free variant consistently matched the known sky. |
 | KD-510 | P1 | Done | Measure uncertainty in the depth comparison across individual passages | [Passage weighting](DEPTH_GROUPS.md) reversed a backward detection gain from +1.01 to −0.45 percentage points. The simpler sky mean lowered 3D error on all five moving paths. |
 | KD-511 | P1 | Done | Learn an appearance ranker on one recording and test it on the other | [Transfer ranking](REAR_RANK.md) matched the simpler contrast rule on Bucharest with 13/19. Temporal confirmation fell from 11 to nine correct. |
-| KD-512 | P1 | Ready | Evaluate the speed benefit of a short candidate search | Compare causal scale narrowing against the full 17-scale engine search, with periodic fallback and timing. Preserve loss of candidate coverage on the real recordings. |
+| KD-512 | P1 | Active | Evaluate the speed benefit of a short candidate search | Compare causal scale narrowing against the full 17-scale engine search, with periodic fallback and timing. Preserve loss of candidate coverage on the real recordings. |
 | KD-513 | P1 | Ready | Identify lighting without a sky label | Select mixtures from visual evidence in the fixed first camera. Use no target-flight frames to fit the lighting model. Report errors from wrong lighting choices and end-to-end displacement changes. |
-| KD-514 | P1 | Active | Publish a reproducible statistical consistency check | Run regression checks on public calibration, grouping and real-clip tables without private inputs. Include support and denominator invariants and negative controls. |
+| KD-514 | P1 | Done | Publish a reproducible statistical consistency check | [Public aggregate checks](FLIGHT_RESEARCH.md#verify-the-published-tables) passed five new tests and three timing tests without dependencies or private archives. |
 
 ## How to use this board
 
