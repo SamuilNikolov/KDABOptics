@@ -203,11 +203,12 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-487 | P1 | Done | Test real-video landmark reliability across recordings | [Cross-recording selection](CLIP_CHOICE.md) found a 0.60 score floor gave zero wrong pairs but retained only four correct sunset views out of 19. |
 | KD-488 | P0 | Done | Recover forward shifts when both clocks are partially delayed | [Fraction ranges](SHARE_RANGE.md) recovered 1,023 extra +25 m shifts given exact 50% sharing. Applying the same assumption to independent times created 665 false directions. |
 | KD-489 | P0 | Done | Separate camera time offset from displacement on turning trajectories | [Motion timing study](LAG_MOTION.md) cut 29.31 m to 7.52 m on 642 analytical tests. Only nine rotating +25 m shifts with corresponding speed changes survived on the correct side. |
-| KD-490 | P1 | Ready | Test relative confidence in real footage | Compare strictly past score baselines to absolute thresholds on the two recordings. Measure additional missed and wrong localizations by clip. |
+| KD-490 | P1 | Active | Test relative confidence in real footage | Compare strictly past score baselines to absolute thresholds on the two recordings. Measure additional missed and wrong localizations by clip. |
 | KD-491 | P0 | Ready | Evaluate timing stability across short receipt windows | Pool externally bounded age evidence only while it agrees. Test abrupt changes, outages and missed transitions, and quantify any overconfidence. |
 | KD-492 | P0 | Done | Calibrate time on separate turn passages | [Separate calibration](LAG_POOL.md) recovered 503 versus nine of 642 rotating +25 m discrepancies with a shared 500 ms offset. A 100 ms mismatch still cost many detections. |
-| KD-493 | P0 | Active | Separate a shared receiver clock from hidden aircraft-specific age | Use matched but unequal donor and target offsets and intermittent target-only latency. Retain missed opportunities and signed errors. |
+| KD-493 | P0 | Done | Separate a shared receiver clock from hidden aircraft-specific age | [Additional target age](TARGET_AGE.md) cut forward 25 m warnings from 617 to 323 with 100 ms target-only delay. Requiring noisy age readings recovered 587 with 66 fewer supported cases. |
 | KD-494 | P1 | Ready | Check whether shortening the calibration segment is useful | Measure time to first usable common offset, coverage and errors with shorter donor histories. Compare the effect of choosing different aircraft groups. |
+| KD-495 | P0 | Ready | Require repeated evidence after common clock calibration | Compare one or multiple fresh report residuals at the same optical support. Count changes to reversals, false warnings and missed tracks. |
 
 ## How to use this board
 
