@@ -201,6 +201,8 @@ The end-to-end focal change is uniformly distributed between −10% and +10% of 
 
 ## Does fitting the clock absorb a real shift?
 
+The [completed timing study](CLOCK_CONCLUSION.md) verified all 6,069 blocks and measured the displacement lost to clock fitting on equal evidence. The historical snapshots below are retained for comparison.
+
 [Initial 100 complete blocks](metrics/flight_clock_100.csv) reuse 24 saved KDAB optical tracks across light, heavy and squall scenes. Each block contains 480 randomized combinations of scene, timing condition and shift magnitude. Each combination reuses identical evidence for zero, positive and negative arms. These are **48,000 draws from fixed recordings**, not independent flights. Fourteen views are development cases. The ten evaluation views contain A320neo and DA62 passes. These views have been used in earlier studies.
 
 A source timestamp is sampled at 1 Hz with 15% independent loss, correlated position noise, a random initial camera offset within ±0.5 s and an injected station step after 8 s. The search uses ±1.2 s in 10 ms increments. Position shifts enter the signed tangent residual in metres. The residual is **report minus vision** in this study, opposite the local video convention. Offsets are fit to the first window (1.3 to 6.7 s), both windows, or held at zero. The scoring window is 9.3 to 14.7 s. The fourth method removes the median initial residual after fitting the initial clock. The whole-window approach sees the event during calibration and serves as a diagnostic only.
@@ -272,4 +274,4 @@ python -B -m airwatch.alignment_report Results/clock Results/clock.csv --blocks 
 
 Replace the timestamp with a future UTC deadline within 12 hours. The second study requires the original hashed Cadence836 optical cache. The public tables can be inspected without those recordings. The alignment worker checks for STOP in the output directory or either of its first two parents. A matching run can resume at the last complete block. Set numerical library thread counts to one for background work.
 
-The first timing study ends at 2026-12-29 01:19:48 UTC. The first 100 blocks above are frozen. Later estimates should be saved separately and compared with that snapshot. Further [experiments on the board](TICKETS.md) continue through 2026-12-29 10:47:28 UTC.
+The first timing study stopped at 2026-12-29 01:19:48 UTC. The first 100 blocks remain frozen. The [final verification](CLOCK_CONCLUSION.md) reproduced the snapshot before comparing cumulative estimates. Further [experiments on the board](TICKETS.md) continue through 2026-12-29 10:47:28 UTC.

@@ -1,5 +1,7 @@
 # Recovering stereo measurements during a zoom
 
+The [off-center challenge](SCALE_CHALLENGE.md) shows where this assumption fails and compares a four-parameter fit on different camera views.
+
 **A scale estimate from the background recovered 504 of 600 positions during the 1.25× zoom hold, matching the exact metadata count.** The previous image registration supplied one. Guarding a new second-camera track brought the number of usable 1 Hz histories to 2,878 of 3,840, compared with 2,888 without zoom. This is an offline result on five simulated passages in three skies. It assumes the camera rotates neither during nor between exposures and that magnification changes about the known principal point.
 
 [Positions](metrics/refresh_positions.csv) · [1 Hz evidence](metrics/refresh_radio.csv) · [Scale and service time](metrics/refresh_scale.csv) · [Overlapping tracker windows](metrics/refresh_windows.csv) · [Type releases](metrics/scale_votes.csv)

@@ -66,7 +66,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 |---|---|---|---|---|
 | KD-351 | P0 | Done | Compare a real landing with sparse archived reports | [Optical measurement and clock sensitivity](FLIGHT_RESEARCH.md). Separate calibration from comparison, report unsupported height and preserve the original timestamps. |
 | KD-352 | P0 | Done | Measure zoom and yaw sensitivity | [Matched analytic passes](FLIGHT_RESEARCH.md#controlled-camera-sensitivity). Compare a fixed lens assumption with a recorded focal length and show vertical model error. |
-| KD-353 | P0 | Active | Identify when clock fitting erases a real displacement | [First 100 blocks](FLIGHT_RESEARCH.md). Continue the bounded study, report verification, yield, both signs, wrong tracks and final block count. |
+| KD-353 | P0 | Done | Identify when clock fitting erases a real displacement | [Final 6,069 blocks](CLOCK_CONCLUSION.md) reproduced the first 100. New hidden age gave 57.7% false controls and 46.5% positive versus 95.8% negative hits at 40 m using the initial fit. |
 | KD-354 | P0 | Done | Separate geometry and bad timing | [Per-view geometry replay](STRIP_MOTION.md). Stricter angle and support gates lost many true shifts. Hidden age and slow lateral drift both produced frequent false responses. |
 | KD-355 | P0 | Active | Validate an optical height measurement | [Conditional plane fit](STRIP_MOTION.md) measures local up when orientation is known. Recover pitch from independent visual references and recheck against synthetic truth. Withhold unsupported sky altitude on real passes. |
 | KD-356 | P1 | Ready | Verify transfer to new footage | Seek independently timed reusable footage and a denser flight record, separate fitting from evaluation, and record negative findings. |
@@ -151,9 +151,11 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-435 | P0 | Done | Diagnose failed recovery during and after digital zoom | [Centered registration](ZOOM_RECOVERY.md) recovered 504 of 600 positions in the hold and 2,660 usable 1 Hz histories before replacement. Fixed axis assumed. |
 | KD-436 | P1 | Done | Diagnose the sunset jet type reversal | [Per-eye replay](ZOOM_RECOVERY.md#why-the-jet-became-a-twin) found 49 DA62 errors from B. Rejecting implausible widths removed them. A still voted for the wrong jet. |
 | KD-437 | P0 | Done | Test causal stereo reacquisition after the second camera loses its track | [Guarded replacement](ZOOM_RECOVERY.md#two-ways-to-recover) added 218 histories in one sunset C172 pass. Replacing without motion checks added 94 large errors under stale calibration. |
-| KD-438 | P0 | Active | Compare timing fits on identical histories with both signs | Check every timing block, reproduce the first 100 and compare how much injected motion each fit retains after removing the shared offset. Check sensitivity to leaving out an entire passage. |
-| KD-439 | P0 | Ready | Challenge centered registration on unseen camera motion | Compare held-out magnification schedules, off-center motion and rotation on different recordings, counting poor transforms as well as rejected frames. |
+| KD-438 | P0 | Done | Compare timing fits on identical histories with both signs | [Matched response](CLOCK_CONCLUSION.md#how-much-displacement-survives-the-fit) was 41.6% with both windows at 40 m on fresh timestamps. Passage omissions gave 33.7–48.5%. |
+| KD-439 | P0 | Done | Challenge centered registration on unseen camera motion | [Image shift challenge](SCALE_CHALLENGE.md) found a 2 by 1 px shift yielded zero accurate centered transforms and 325 errors above 3 px. |
 | KD-440 | P1 | Ready | Check an independent appearance cue before accepting a feature restart | Compare frozen whole-frame restarts with a second visual cue on both reviewed arrivals. Retain newly introduced errors and long outages. |
+| KD-441 | P0 | Done | Estimate image translation and roll as well as magnification | [Similarity fit](SCALE_CHALLENGE.md#four-parameter-fit) stayed under 1 px on all 1,860 exact-model variants. Costs about 10 ms at p95. Designed on these challenges. |
+| KD-442 | P0 | Active | Test stereo recovery with physical camera rotations and changing focal length | Warp pixels by calibrated pan, tilt, roll and zoom before detection. Compare exact geometry, scale only and four-parameter registration, with matched 1 Hz evidence and processing times. |
 
 ## How to use this board
 
