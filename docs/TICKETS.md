@@ -222,10 +222,12 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-506 | P1 | Done | Challenge recovery with incorrect tracks | [Constructed second-view offsets](SUBSTITUTION.md) produced 71 false warnings from 91 windows at +5 pixels. A second historical check still accepted this case. Do not promote the recovery rule. |
 | KD-507 | P0 | Done | Recover metric quality after track replacement | [Recovery calibration](RESTORED_DEPTH.md) worsened the rainy replacement for all ten alternatives. The 4 m cap reduced forward detections from 26 to six and created six false warnings. |
 | KD-508 | P1 | Ready | Estimate the value of an independent camera for validating depth after a gap | Compare extra calibrated bearings across baseline and angular uncertainty. Separate simulated geometry from measured detectors and include missing observations and synchronization error. |
-| KD-509 | P1 | Active | Measure dependence on known lighting | Evaluate all lighting calibrations per take, include wrong choices and a pooled fallback, and preserve common support. Seek a replacement that does not need a simulator sky label. |
+| KD-509 | P1 | Done | Measure dependence on known lighting | [Lighting transfer](SKY_TRANSFER.md) found four false warnings with correct robust calibration, nine pooled, and 80 when always using backlight. No preset-free variant consistently matched the known sky. |
 | KD-510 | P1 | Done | Measure uncertainty in the depth comparison across individual passages | [Passage weighting](DEPTH_GROUPS.md) reversed a backward detection gain from +1.01 to −0.45 percentage points. The simpler sky mean lowered 3D error on all five moving paths. |
 | KD-511 | P1 | Done | Learn an appearance ranker on one recording and test it on the other | [Transfer ranking](REAR_RANK.md) matched the simpler contrast rule on Bucharest with 13/19. Temporal confirmation fell from 11 to nine correct. |
 | KD-512 | P1 | Ready | Evaluate the speed benefit of a short candidate search | Compare causal scale narrowing against the full 17-scale engine search, with periodic fallback and timing. Preserve loss of candidate coverage on the real recordings. |
+| KD-513 | P1 | Ready | Identify lighting without a sky label | Select mixtures from visual evidence in the fixed first camera. Use no target-flight frames to fit the lighting model. Report errors from wrong lighting choices and end-to-end displacement changes. |
+| KD-514 | P1 | Active | Publish a reproducible statistical consistency check | Run regression checks on public calibration, grouping and real-clip tables without private inputs. Include support and denominator invariants and negative controls. |
 
 ## How to use this board
 
