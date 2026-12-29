@@ -30,6 +30,14 @@ The maximum observed error was 0.321 px. The 95th percentile solver cost varied 
 
 The generated transforms lie exactly within the similarity model. Native lens changes, projective camera rotation, rolling shutter, physical camera movement and moving foregrounds may invalidate that assumption. The next experiment applies the full pinhole transform for pan, tilt, roll and changing focal length before running the detector again. The tower still uses its existing defaults.
 
+## Can a similarity approximate a rotating camera?
+
+Before rerunning the detector, compute the ideal mapping for the planned projective replay. Rotate the optical axes of the second camera while applying the earlier digital zoom profile. The largest roll is 0.37°. The two remaining angular amplitudes are 3.5 and 6 divided by nominal focal length in pixels, in radians. The mapping uses a pinhole with a stationary camera center.
+
+Fit by least squares on nine exact pixel correspondences and check 196 different points in the central crop. Over 7,200 planned exposures, including repeats across skies and any absent frames, the [ideal similarity](metrics/projective_bound.csv) kept its largest check error at 0.024 px. A centered scale fit reached 10.43 px and passed the one-pixel check at just 45 slots. Both use exact geometric correspondences. They quantify the approximation under these small rotations and narrow lenses. They give no guarantee of finding the correct matches in an image.
+
+Run `python -B -m airwatch.projective_bound Results/zoom.sqlite Results/fixed Results/ideal.sqlite Results/projective_bound.csv` with the KD-431 database. The local store retains the fitted matrices, input references and scheduled slots. Geometry contains no measured aircraft locations or timing decisions.
+
 ## Reproduction
 
 Use the verified [fixed-control grid](FIXED_CONTROLS.md), fresh local paths and one numerical thread. The challenge stores the exact matrices, and the second pass checks that the original images and runtime still match before scoring. Both support a UTC deadline through `--until` and additional `--stop-dir` locations.

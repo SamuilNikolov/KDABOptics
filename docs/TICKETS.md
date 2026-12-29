@@ -156,6 +156,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-440 | P1 | Ready | Check an independent appearance cue before accepting a feature restart | Compare frozen whole-frame restarts with a second visual cue on both reviewed arrivals. Retain newly introduced errors and long outages. |
 | KD-441 | P0 | Done | Estimate image translation and roll as well as magnification | [Similarity fit](SCALE_CHALLENGE.md#four-parameter-fit) stayed under 1 px on all 1,860 exact-model variants. Costs about 10 ms at p95. Designed on these challenges. |
 | KD-442 | P0 | Active | Test stereo recovery with physical camera rotations and changing focal length | Warp pixels by calibrated pan, tilt, roll and zoom before detection. Compare exact geometry, scale only and four-parameter registration, with matched 1 Hz evidence and processing times. |
+| KD-443 | P1 | Done | Separate geometric approximation error from image registration error | [Ideal transforms](SCALE_CHALLENGE.md#can-a-similarity-approximate-a-rotating-camera) gave worst errors of 0.024 px for similarity and 10.43 px for scale alone. No detector results inferred. |
 
 ## How to use this board
 

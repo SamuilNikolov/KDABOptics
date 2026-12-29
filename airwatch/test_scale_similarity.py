@@ -12,6 +12,18 @@ from .scale_similarity import Similarity,least_squares,residual
 
 
 class SimilarityGeometry(unittest.TestCase):
+    def test_disjoint_ideal_control(self):
+        from .projective_bound import grids,fit
+        lens=SimpleNamespace(center=np.array([639.5,359.5]),w=1280,h=720,f=9000.)
+        x,q=grids(lens)
+        self.assertEqual((len(x),len(q)),(9,196))
+        self.assertFalse(set(map(tuple,x))&set(map(tuple,q)))
+        self.assertTrue(all(row[3]<1.e-8 for row in fit(lens,0,x,q)))
+        errors={r[0]:r[3] for r in fit(lens,260,x,q)}
+        self.assertGreater(errors['scale'],1.)
+        self.assertLess(errors['similarity'],.1)
+        self.assertEqual(errors['exact'],0.)
+
     def test_recover_yaw_in_image_plane(self):
         src=np.array([[3.,4.],[100.,-50.],[40.,230.],[50.,60.]])
         h=np.vstack([cv2.getRotationMatrix2D((30.,42.),4.,1.235),[0.,0.,1.]])
