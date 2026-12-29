@@ -4,6 +4,8 @@
 
 ## What the camera can support
 
+The [continuous replay](ROLLING_EVIDENCE.md) compares 1 Hz response delays and false directions under hidden age. The [position epoch test](EPOCH_PATH.md) compares optical interpolation with projecting the latest camera state backward. The [stereo timing study](ADMISSION.md) measures dropping pairs before processing. The separate [rear-view experiment](REAR_PAIRS.md) uses two actual recordings and reports image errors only.
+
 The [zoom replay](DIGITAL_ZOOM.md) tests the case where only one camera changes magnification. The [downwind survey](ASPECT_SURVEY.md) checks which simulated stereo layouts can support receding and broadside traffic before acquiring more pixels.
 
 An [independent position timestamp](EPOCH_WITNESS.md) helped recover simulated along-track shifts. The [outage experiment](AGE_BREAK.md) found that a change in source age can be invisible between two trustworthy timestamps.

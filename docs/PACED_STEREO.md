@@ -55,6 +55,8 @@ The last column uses a 50 ms deadline from exposure with no projection. With two
 
 ## Local reproduction
 
+The [admission experiment](ADMISSION.md) repeats the detectors on a reduced set of image pairs while retaining the complete 10 Hz query schedule.
+
 The [receiver-side study](RECEIPT_CLOCK.md) applies the measured completion times to deadlines triggered by incoming 1 Hz reports.
 
 Use the outputs of the rotation and stage studies and their original input directories. Set numerical libraries to a single thread. The runner requires an offset on the deadline and checks for stop files. It waits for available memory before starting a recording. A recording interrupted for memory is retried from its first frame and the interrupted start time is retained on eventual success. A completed job is reused only under the same manifest and trace digest. Avoid running other benchmarks concurrently.

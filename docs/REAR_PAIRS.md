@@ -27,12 +27,22 @@ At a 0.65 combined cutoff the Birmingham detector kept just two correct pairs, n
 
 Birmingham is a within-clip check, including frames before the chosen seed. Bucharest is a different recording with a different aircraft and illumination, already familiar from previous experiments. This is an exploratory transfer check with two videos, no surveyed camera and no independent metric truth. It does not validate a live classifier, absolute range, speed or interference detection.
 
+## Suppress straight lines
+
+The [contrast follow-up](metrics/rear_contrast.csv) recovered **12 of 19** scorable pairs in Bucharest, up from five, with the same template and image scales. It gained seven and lost none. Birmingham improved from 16 to 17, adding two matches and losing one. The search still returned seven wrong pairs in Bucharest and two in Birmingham, plus results on all nine uncertain frames. The same frames informed this change, so the improvement needs a separate validation recording.
+
+For each candidate center, measure how much darker it is than both neighbors four pixels away on the working grid. Require contrast both vertically and horizontally. A long horizontal wire should then score poorly in the horizontal test. Give this cue 60% weight and the original appearance score 40%. Test the two centers horizontally and with one pixel of opposite vertical offset each. Use the best tilt for the reported endpoints. The [matching implementation](../airwatch/rear_contrast.py) also tests diagonal checks and more permissive alternatives.
+
+At a strict 5% endpoint tolerance the axial test gave 11 correct Birmingham pairs and seven Bucharest pairs. A 0.65 score cutoff removed all Bucharest candidates and left only four correct Birmingham pairs. The median elapsed time for all six alternative searches together was 76 ms in Birmingham and 101 ms in Bucharest. This exhaustive comparison is offline. The original combined method reproduced its stored scores and coordinates to within 0.000001.
+
 ## Reproduce with local review
 
 ```powershell
 python -B -m airwatch.rear_review Results/context.sqlite Results/bhx.webm Results/bbu.ogv Results/review --until YYYY-MM-DDTHH:MM:SS+00:00
 python -B -m airwatch.rear_study Results/context.sqlite Results/bhx.webm Results/bbu.ogv Results/review/labels.csv Results/rear.sqlite Results/rear_pairs.csv
 python -B -m unittest airwatch.test_rear_match
+python -B -m airwatch.rear_contrast_study Results/rear.sqlite Results/bhx.webm Results/bbu.ogv Results/contrast.sqlite Results/rear_contrast.csv
+python -B -m unittest airwatch.test_rear_contrast
 ```
 
 Use a future deadline. Read the labeled frame number on each panel and record `source,frame,status,x1,y1,x2,y2`. Coordinates start at the upper-left of the image inside its border. The first engine is left of the second. Use `seed` at Birmingham frame 702 and `both` for confident pairs. Leave the last four fields blank for `blur`, `smoke`, `post`, `fence`, `occluded` or `unknown`. A new review may differ. The private version 1 archive preserves file digests, presentation times, manual coordinates and the raw proposals. Match by source, frame and method. The seed has no predictions. Retain the same label digest for paired comparisons. Only aggregate tables are public.

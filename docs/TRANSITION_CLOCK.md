@@ -37,6 +37,8 @@ For a display, keep a historical estimate separate from an indication about the 
 
 ## Reproduction and statistical use
 
+The [continuous 1 Hz replay](ROLLING_EVIDENCE.md) measures the first and second consecutive correct responses, including histories that never reached confirmation.
+
 ```powershell
 python -B -m airwatch.transition_study Results/receipt.sqlite Results/sparse.sqlite Results/transitions.sqlite
 python -B -m airwatch.transition_clock_report Results/transitions.sqlite Results/transition_clock.csv
