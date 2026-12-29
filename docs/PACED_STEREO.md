@@ -39,6 +39,20 @@ Rerun the original grouping logic after playback. Verify the per-frame predictio
 
 Use the same simulated 1 Hz timing draws on both runs. The cost model's optical guard gave identical positions to the original lock in the rotation study. Compare matched missing and supported histories, ±25 m and ±40 m responses, false directions, height, along-axis speed and position errors. Track whether poor timing changed the output beyond any change in detection. An observed deadline miss can result from the producer, queue, inference or grouping. No inference about field accuracy or an independent sample size of thousands is intended.
 
+## Does the midday slowdown repeat?
+
+Yes for the crossing, with large variation between runs. We repeated every midday recording in both orders. The second block reversed the capacity order within each recording and rotated the starting recording by two places. All 9,600 additional stereo inputs reproduced both eyes' detections. Numbers below give one pair in flight followed by two.
+
+| Block | All five, p95 age in ms | Over 50 ms / 2,400 | Crossing over 50 ms / 480 | Other four over 50 ms / 1,920 | Crossing histories ready / 256 |
+|---|---:|---:|---:|---:|---:|
+| Initial | 83.72 / 87.00 | 232 / 521 | 138 / 463 | 94 / 58 | 44 / 0 |
+| First repeat | 41.00 / 283.80 | 36 / 415 | 18 / 394 | 18 / 21 | 190 / 0 |
+| Second repeat | 48.05 / 61.76 | 111 / 212 | 96 / 212 | 15 / 0 | 72 / 0 |
+
+The last column uses a 50 ms deadline from exposure with no projection. With two pairs in flight the crossing never supplied enough timely comparisons for any of the 256 repeated histories in any block. Projecting from a recent state until a known failure recovered 194, zero and 190 histories respectively. The other four recordings showed no consistent advantage. These are repeats on the same laptop and input slots. System load, order and passage content can all affect the measurements. There is no basis here for a general throughput guarantee.
+
+[Matched timing and policy changes](metrics/midday_repeat.csv) · [Order and runner](../airwatch/repeat_midday.py) · [Audit](../airwatch/midday_audit.py)
+
 ## Local reproduction
 
 The [receiver-side study](RECEIPT_CLOCK.md) applies the measured completion times to deadlines triggered by incoming 1 Hz reports.
@@ -50,6 +64,9 @@ python -B -m airwatch.paced_stereo Results/rotation.sqlite Results/rotation Resu
 python -B -m airwatch.paced_stereo_audit Results/rotation.sqlite Results/rotation Results/paced Results/paced.sqlite
 python -B -m airwatch.paced_stereo_report Results/rotation.sqlite Results/stages.sqlite Results/paced.sqlite Results/paced-summary
 python -B -m unittest airwatch.test_paced_stereo
+python -B -m airwatch.repeat_midday Results/paced.sqlite Results/rotation Results/Original/pair Results/NewWeather/pair Results/noon --until YYYY-MM-DDTHH:MM:SS+00:00
+python -B -m airwatch.midday_audit Results/rotation.sqlite Results/paced.sqlite Results/rotation Results/noon Results/noon.sqlite Results/midday_repeat.csv
+python -B -m unittest airwatch.test_midday_audit
 ```
 
 Keep archived camera inputs, job stamps, frame logs, manifests, SQLite databases and provenance sidecars local. Match observations by recording digest, capacity and slot or query tick. Match radio evidence by recording digest, capacity, policy and draw. The service table uses milliseconds. The local clock columns use seconds. Distances are metres and speeds metres per second. Output columns with `vs_one` compare to capacity one on the same slot, tick or draw. Lost and gained counts without that prefix compare against each run's own offline output.

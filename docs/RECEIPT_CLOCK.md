@@ -40,6 +40,8 @@ For missing independent tags, permit 0–1 s of additional age on each missing p
 
 ## Failure cases and uncertainty
 
+The [sparse timestamp experiment](SPARSE_EPOCHS.md) compares two-tag agreement to averaging, including outages, one faulty reading and an incorrect shared clock.
+
 * At 500 ms hidden age, the raised A320neo arrival produced a false backward call in all 224 eligible histories under primary timing. The crossing contributed 270 of 632. Even with independent timing the crossing had 7.10 m midpoint error and detected only 81 of 632 backward shifts, versus 598 forward.
 * With one full second of unreported age, primary timing produced 2,803 false directions. When 500 ms appeared on the third late report, it produced 291. When the second and third late reports alone were one second older, it produced 389. Independent simulated readings on every report produced zero in each of those three tests. This cannot establish a field false alarm rate.
 * There were 2,766 histories eligible in all 12 combinations of position method, queue and deadline. With independent timing and 500 ms hidden age, the 4 m correction gave 3.15 m midpoint MAE immediately and 3.14 m at 100 ms with one pair. Timing evidence mattered more than waiting for another frame in this comparison.
