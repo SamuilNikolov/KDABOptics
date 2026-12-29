@@ -48,6 +48,18 @@ Run only the two-axis contrast and appearance matcher on the same 47 frames, exc
 
 All 188 nine-scale timing samples finished within 33.33 ms for this stage. The search lost four correct Birmingham and three Bucharest pairs while gaining one on each. At full resolution in scale, five of 92 Birmingham and all 96 Bucharest searches exceeded that budget. All four repeats returned the same coordinates. Two sets of repeated scores varied by at most 0.00000006, so the verification checks coordinates separately from floating point score tolerance. The 752 timings represent 47 images from two recordings. No whole-system frame rate follows from them.
 
+## Parallel search at all 17 spacings
+
+KD-464 split each image by candidate spacing across a fixed pool. All 1,692 searches gave the original coordinates. The largest absolute score change was below 0.00000006. This retains 17/19 and 12/19 correct pairs on the same development clips. [Paired timings](metrics/parallel_axial.csv) include the nine uncertain images as workload but exclude the template seed.
+
+| Workers | Birmingham p95 ms | Bucharest p95 ms | Above 33.33 ms across both |
+|---:|---:|---:|---:|
+| 1 | 32.84 | 45.21 | 294 / 564 |
+| 2 | 18.48 | 25.80 | 2 / 564 |
+| 3 | 14.40 | 18.98 | 0 / 564 |
+
+The three-worker maximum was 25.88 ms. The measurement covers one loaded grayscale image through proposal selection, including task dispatch. It excludes decoding, converting the frame, starting the pool, one warmup per worker count per block, other recognition tasks and rendering. OpenCV used one internal thread. No second image ran concurrently. Repeating all six worker orders twice and reversing frame order on alternating blocks gave 12 timings per image and worker count. Pair by source, frame and block. The private SQLite table preserves order, coordinates, score changes and elapsed seconds. These 47 images from two recordings cannot establish live tower throughput or accuracy on new flights.
+
 ## Reproduce with local review
 
 ```powershell
@@ -58,6 +70,8 @@ python -B -m airwatch.rear_contrast_study Results/rear.sqlite Results/bhx.webm R
 python -B -m unittest airwatch.test_rear_contrast
 python -B -m airwatch.axial_study Results/contrast.sqlite Results/bhx.webm Results/bbu.ogv Results/axial.sqlite Results/axial.csv
 python -B -m unittest airwatch.test_axial_search
+python -B -m airwatch.parallel_axial Results/axial.sqlite Results/bhx.webm Results/bbu.ogv Results/parallel-axial.sqlite Results/parallel_axial.csv --until YYYY-MM-DDTHH:MM:SS+00:00
+python -B -m unittest airwatch.test_parallel_axial
 ```
 
 Use a future deadline. Read the labeled frame number on each panel and record `source,frame,status,x1,y1,x2,y2`. Coordinates start at the upper-left of the image inside its border. The first engine is left of the second. Use `seed` at Birmingham frame 702 and `both` for confident pairs. Leave the last four fields blank for `blur`, `smoke`, `post`, `fence`, `occluded` or `unknown`. A new review may differ. The private version 1 archive preserves file digests, presentation times, manual coordinates and the raw proposals. Match by source, frame and method. The seed has no predictions. Retain the same label digest for paired comparisons. Only aggregate tables are public.

@@ -177,7 +177,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-461 | P0 | Ready | Use the recorded camera path when the current comparison fails | Test historical fallback, plus a combined estimate with disagreement handling. Preserve missingness, single-report and sustained false directions across timing profiles. |
 | KD-462 | P1 | Done | Measure one fast rear-view method | [Nine spacing levels](REAR_PAIRS.md#what-does-the-axial-search-alone-cost) stayed inside 33.33 ms for 188 repeated searches but lost three net matches in Birmingham and two in Bucharest. |
 | KD-463 | P0 | Done | Confirm transitions with distinct evidence when a packet drops | [Two votes in three opportunities](DISTINCT_REPORTS.md) confirmed 2,142 forward shifts versus 1,696 on consecutive votes. False directions at +15 m increased from 203 to 247. |
-| KD-464 | P1 | Active | Keep all rear-view scales on a bounded parallel search | Compare one, two and three CPU workers at the same 17 spacings. Check every coordinate and count deadline misses with repeated timings. |
+| KD-464 | P1 | Done | Keep all rear-view scales on a bounded parallel search | [Three workers](REAR_PAIRS.md#parallel-search-at-all-17-spacings) preserved every coordinate. Searches exceeding 33.33 ms fell from 294 to zero in 564 paired timings. |
 | KD-465 | P0 | Ready | Challenge 1 Hz confirmations on a gradual change | Vary onset, drift rate, hidden age and packet loss bursts. Measure response after crossing 20 m, early alarms and ambiguity on near-threshold plateaus. |
 
 ## How to use this board
