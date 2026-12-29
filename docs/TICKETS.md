@@ -157,7 +157,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-441 | P0 | Done | Estimate image translation and roll as well as magnification | [Similarity fit](SCALE_CHALLENGE.md#four-parameter-fit) stayed under 1 px on all 1,860 exact-model variants. Costs about 10 ms at p95. Designed on these challenges. |
 | KD-442 | P0 | Active | Test stereo recovery with physical camera rotations and changing focal length | Warp pixels by calibrated pan, tilt, roll and zoom before detection. Compare exact geometry, scale only and four-parameter registration, with matched 1 Hz evidence and processing times. |
 | KD-443 | P1 | Done | Separate geometric approximation error from image registration error | [Ideal transforms](SCALE_CHALLENGE.md#can-a-similarity-approximate-a-rotating-camera) gave worst errors of 0.024 px for similarity and 10.43 px for scale alone. No detector results inferred. |
-| KD-444 | P1 | Active | Isolate the cost of changing restart history | Compare filtering before and after a tracking decision under the same natural and artificial outages. Preserve all changed outputs per recording. |
+| KD-444 | P1 | Done | Isolate the cost of changing restart history | [Filtering after tracking](PAIR_CONTEXT.md#keep-the-tracking-history) recovered 29 confirmed sunset releases while still withholding 16 wrong ones. Two uncertain dusk releases remained. |
+| KD-445 | P0 | Active | Measure processing delay through the stereo comparison | Under compound rotation and zoom compare the full history with causal wait and projection budgets, accounting for late frames and missed 1 Hz calls. |
 
 ## How to use this board
 

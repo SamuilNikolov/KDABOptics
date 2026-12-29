@@ -25,6 +25,26 @@ Screen every proposal before updating the tracker. Only score the resulting deci
 
 Each Birmingham screen has 387 scheduled opportunities. Each Bucharest screen has 335. Gaps use presentation time from the seed or most recent confirmed release to the next confirmation or the final sampled frame. The archive separates absent, weak and ambiguous proposals from rejected pairs, pending restarts, missing context and failed appearance checks. One reviewer evaluated proposals. Neither clip supplies a calibrated range or time-aligned ADS-B reference. No field accuracy, livery independence or reliability estimate follows from two sequences.
 
+## Keep the tracking history
+
+The [follow-up](metrics/context_order.csv) holds the cutoff at 0.40 and changes only where it acts. **Filtering the output after tracking retained 42 of 47 confirmed pairs at sunset, up from 13.** The original tracker still maintains its internal history, even when the appearance check suppresses a published result. That history allows a real pair to reappear without waiting to satisfy the restart rule again. It can also propagate a wrong association internally.
+
+| Natural sequence | Original confirmed / wrong / uncertain | Before, intensity | After, intensity | After, edges |
+|---|---:|---:|---:|---:|
+| Birmingham | 72 / 50 / 2 | 72 / 0 / 2 | 72 / 0 / 2 | 72 / 0 / 2 |
+| Bucharest | 47 / 16 / 0 | 13 / 0 / 0 | 42 / 0 / 0 | 25 / 0 / 0 |
+
+In a stress test, withhold half a second or 1.5 seconds of observations starting at every whole second after the seed where the entire gap fits. Keep the start and exclude the end from the masked interval. Replay all methods from the beginning. Each method sees the same remaining proposals.
+
+| Source and outage | Schedules hitting a proposal / planned | Original mean confirmed | Before, intensity | After, intensity | After with any wrong |
+|---|---:|---:|---:|---:|---:|
+| Birmingham 0.5 s | 37 / 51 | 71.31 | 71.31 | 71.31 | 0 / 51 |
+| Birmingham 1.5 s | 46 / 50 | 69.58 | 69.58 | 69.58 | 0 / 50 |
+| Bucharest 0.5 s | 31 / 39 | 46.44 | 12.90 | 41.51 | 0 / 39 |
+| Bucharest 1.5 s | 38 / 38 | 44.58 | 13.11 | 39.92 | 0 / 38 |
+
+The means include every schedule, including masks with no proposals. At least one uncertain Birmingham release remained in 100 of 101 artificial outages. These are correlated, deterministic perturbations of **two recordings** already used to choose the check. They provide no new independent validation. A weak background match could still coincide with a wrong pair, especially after a camera pan or change in scale. No live deployment changed.
+
 ## Reproduction
 
 Use the review and provenance files from the studies linked above. The local version 1 database stores source and code hashes, frame numbers, times, the original proposal, context fractions, both scores, processing milliseconds, release decisions, review and failure reason. Join on source and frame. Count distinct recordings separately from repeated frames or settings. Keep the database, media and labels local.
@@ -32,4 +52,8 @@ Use the review and provenance files from the studies linked above. The local ver
 ```powershell
 python -B -m airwatch.pair_context Results/bhx.webm Results/transfer.sqlite Results/bhx-labels.csv Results/relock_transfer.local.json Results/bbu.ogv Results/sunset.sqlite Results/bbu-labels.csv Results/sunset_check.local.json Results/context.sqlite Results/pair_context.csv
 python -B -m unittest airwatch.test_pair_context
+python -B -m airwatch.context_order Results/context.sqlite Results/order.sqlite Results/context_order.csv
+python -B -m unittest airwatch.test_context_order
 ```
+
+For the follow-up, join by source, outage start offset, duration, frame and method through the local `joined` view. The seed stays in `observations` only. The public counts of gained and lost releases use the original rule with the same mask. The columns beginning with `only_` compare before and after processing of the same cue. They apply only on the after rows.
