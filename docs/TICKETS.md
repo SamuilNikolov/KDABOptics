@@ -153,10 +153,11 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-437 | P0 | Done | Test causal stereo reacquisition after the second camera loses its track | [Guarded replacement](ZOOM_RECOVERY.md#two-ways-to-recover) added 218 histories in one sunset C172 pass. Replacing without motion checks added 94 large errors under stale calibration. |
 | KD-438 | P0 | Done | Compare timing fits on identical histories with both signs | [Matched response](CLOCK_CONCLUSION.md#how-much-displacement-survives-the-fit) was 41.6% with both windows at 40 m on fresh timestamps. Passage omissions gave 33.7–48.5%. |
 | KD-439 | P0 | Done | Challenge centered registration on unseen camera motion | [Image shift challenge](SCALE_CHALLENGE.md) found a 2 by 1 px shift yielded zero accurate centered transforms and 325 errors above 3 px. |
-| KD-440 | P1 | Ready | Check an independent appearance cue before accepting a feature restart | Compare frozen whole-frame restarts with a second visual cue on both reviewed arrivals. Retain newly introduced errors and long outages. |
+| KD-440 | P1 | Done | Check an independent appearance cue before accepting a feature restart | [Masked surroundings](PAIR_CONTEXT.md) suppressed 50 wrong releases in dusk and 16 at sunset. At a 0.40 cut the sunset tracker also lost 34 confirmed pairs. |
 | KD-441 | P0 | Done | Estimate image translation and roll as well as magnification | [Similarity fit](SCALE_CHALLENGE.md#four-parameter-fit) stayed under 1 px on all 1,860 exact-model variants. Costs about 10 ms at p95. Designed on these challenges. |
 | KD-442 | P0 | Active | Test stereo recovery with physical camera rotations and changing focal length | Warp pixels by calibrated pan, tilt, roll and zoom before detection. Compare exact geometry, scale only and four-parameter registration, with matched 1 Hz evidence and processing times. |
 | KD-443 | P1 | Done | Separate geometric approximation error from image registration error | [Ideal transforms](SCALE_CHALLENGE.md#can-a-similarity-approximate-a-rotating-camera) gave worst errors of 0.024 px for similarity and 10.43 px for scale alone. No detector results inferred. |
+| KD-444 | P1 | Active | Isolate the cost of changing restart history | Compare filtering before and after a tracking decision under the same natural and artificial outages. Preserve all changed outputs per recording. |
 
 ## How to use this board
 

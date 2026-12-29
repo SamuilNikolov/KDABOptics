@@ -18,6 +18,8 @@ Keep the original matching scales, ambiguity limits and full-frame search at 480
 
 The baseline restarted correctly at 26.88 s. Rejection changes the last accepted scale, so the continuous check can later accept a different sequence. Its restart at 40.80 s was wrong and yielded four more errors through 42.36 s. On the rear view, one mark often followed the fuselage. The score threshold never restarted. This is one compressed clip with changing apparent size, angle and obstructions. It supplies no calibrated metric distance or synchronized radio comparison. The next experiment should use a separate appearance check before accepting a new pair.
 
+The [surrounding appearance check](PAIR_CONTEXT.md) compares the area outside both engine discs with the initial seed.
+
 ## Reproduction
 
 Use a fresh output path and the verified local source. The first command saves a versioned archive with source and code hashes, coordinates, scores, presentation times, thresholds and all three decision streams. Review the numbered local crops in order and record one verdict for each in a CSV with columns `item,verdict` and values `both`, `wrong` or `uncertain`. The second command checks completeness and writes a local provenance file alongside the aggregate. Keep recordings, labels and per-frame decisions private.
