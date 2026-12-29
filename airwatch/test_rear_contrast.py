@@ -33,5 +33,9 @@ class RearContrastTests(unittest.TestCase):
         ref=template(image,incoming)
         a=search(image,ref,[24])
         b=propose(image,ref,[24])
-        self.assertEqual(a['combined'],b['combined'])
+        # OpenCV's float32 template response can differ by a few ULPs across allocations.
+        first,second=a['combined'],b['combined']
+        self.assertEqual(first.coords(),second.coords())
+        self.assertEqual(first.spacing,second.spacing)
+        self.assertAlmostEqual(first.score,second.score,delta=1.e-6)
         np.testing.assert_allclose(a['axial'].coords(),incoming,atol=1.)
