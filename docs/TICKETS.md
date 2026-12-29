@@ -209,9 +209,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-493 | P0 | Done | Separate a shared receiver clock from hidden aircraft-specific age | [Additional target age](TARGET_AGE.md) cut forward 25 m warnings from 617 to 323 with 100 ms target-only delay. Requiring noisy age readings recovered 587 with 66 fewer supported cases. |
 | KD-494 | P1 | Ready | Check whether shortening the calibration segment is useful | Measure time to first usable common offset, coverage and errors with shorter donor histories. Compare the effect of choosing different aircraft groups. |
 | KD-495 | P0 | Done | Require repeated evidence after common clock calibration | [Sequential warning replay](VECTOR_CONFIRM.md) suppressed all 194 transient or sustained warnings from one late packet. Persistent delay still gave 114 false final warnings. |
-| KD-496 | P0 | Active | Transfer turn calibration to detector-derived testbed tracks | Hold out each aircraft and compare common time, extra age and no alignment on fixed and moving detector controls across weather. Include joint support and signed vector checks. |
-| KD-497 | P0 | Ready | Recheck disparity against measured processing deadlines | Use actual stereo service times with asynchronous packet and camera availability, keep a causal data cutoff and measure missed and false warnings. |
+| KD-496 | P0 | Done | Transfer turn calibration to detector-derived testbed tracks | [Image-track timing](PIXEL_CLOCK.md) reduced 1,773 false warnings to 11 on 3,676 common windows. All 11 came from one crossing. Donors remain analytical. |
+| KD-497 | P0 | Active | Recheck disparity against measured processing deadlines | Use actual stereo service times with asynchronous packet and camera availability, keep a causal data cutoff and measure missed and false warnings. |
 | KD-498 | P1 | Ready | Quantify sensitivity to indirect real camera evidence | Measure the spread and bias of scale from reviewed engine landmarks, including missing reviews and outliers. Keep absolute position claims separate. |
+| KD-499 | P0 | Ready | Investigate crossing errors and missed approaches by passage | Check whether a small number of image or timing failures drive the aggregate. Compare optical consistency, height and speed diagnostics without using target truth for filtering. |
 
 ## How to use this board
 
