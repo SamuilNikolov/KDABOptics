@@ -34,6 +34,8 @@ Under the parallel one-frame budget, the fallback generated 15 estimates at epoc
 
 The 30 additional eligible 1 Hz histories came from other passages, 29 on the crossing and one on the DA62. They are repeated timing draws, not 30 new flights. The absence of a zero-shift directional alert in this replay does not make unconditional extrapolation safe. The next comparison should distinguish an unfinished exposure from an explicit track failure.
 
+The [pipeline replay](STEREO_STAGES.md) compares overlapping processing with the original schedule and tests how to use a completed failure to stop extrapolation.
+
 ## Reproduction
 
 Use the version 1 rotation archive and fixed control traces with one numerical thread. Each offline state stream is read from the parent. Recompute all 256 histories per recording and verify original support, decisions and both bounds before comparing deadlines.

@@ -159,9 +159,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-443 | P1 | Done | Separate geometric approximation error from image registration error | [Ideal transforms](SCALE_CHALLENGE.md#can-a-similarity-approximate-a-rotating-camera) gave worst errors of 0.024 px for similarity and 10.43 px for scale alone. No detector results inferred. |
 | KD-444 | P1 | Done | Isolate the cost of changing restart history | [Filtering after tracking](PAIR_CONTEXT.md#keep-the-tracking-history) recovered 29 confirmed sunset releases while still withholding 16 wrong ones. Two uncertain dusk releases remained. |
 | KD-445 | P0 | Done | Measure processing delay through the stereo comparison | [Timing simulation](STEREO_BUDGET.md) retained 2,830 of 2,908 comparisons with parallel eyes and one frame to wait. Extrapolating through an explicit failure caused a 55.86 m miss. |
-| KD-446 | P0 | Active | Separate expensive stages across camera frames | Compare ordered, overlapped and bounded-work schedules on the frozen service traces. Preserve all input frames, verify causal completion and measure how much of the 8 ms stress loss is recoverable. |
+| KD-446 | P0 | Done | Separate expensive stages across camera frames | [Two pairs in flight](STEREO_STAGES.md) cut simulated p95 completion age under 8 ms extra work from 632 to 38 ms. Tests preserve all 7,169 available exposure pairs. |
 | KD-447 | P0 | Ready | Compensate reference-point error with a rotating second camera | Test prior optical corrections under compound camera motion. Match states and radio comparisons by passage and history, check both shift directions, false calls, errors by sky and performance on the raised arrival. |
-| KD-448 | P0 | Active | Stop extrapolating after a completed tracking failure | Distinguish pending and absent images from failed estimates. Compare recovered radio histories with large position errors under each service schedule. |
+| KD-448 | P0 | Done | Stop extrapolating after a completed tracking failure | [Failure-aware projection](STEREO_STAGES.md#use-a-completed-failure-to-stop-extrapolation) removed five large fill errors, with one extra crossing on a shared tick and 24 large errors still present offline. |
+| KD-449 | P0 | Active | Measure actual paced stereo inference with moving optics | Run both detectors, image-only registration and grouping at 30 Hz. Compare one and two in-flight stereo pairs under real processing contention. Retain late frames, image changes and missed radio calls. |
 
 ## How to use this board
 
