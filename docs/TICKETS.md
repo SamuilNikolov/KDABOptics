@@ -218,8 +218,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-502 | P0 | Done | Explain signed crossing errors in the rendered moving camera | [Error decomposition](ERROR_TERMS.md) found a 10.96 m mean optical lag at sunset on the crossing. Removing the image error in scoring recovered 178 backward hits but cost 71 forward hits. |
 | KD-503 | P1 | Done | Assess missing moving-airliner imagery | [Stereo acquisition audit](ACQUISITION_GAPS.md) found 296 unused compatible observations under a new track in rain. At sunset 320 of 414 exposures lacked a nearby second-eye candidate. |
 | KD-504 | P0 | Ready | Reduce optical bias on receding and crossing airliners | Compare alternative image anchors on frozen stereo detections. Include directional detection changes, false warnings and availability for all other aircraft and skies. Keep the sunset crossing as a diagnostic case, never as independent validation. |
-| KD-505 | P0 | Active | Recover lost second-eye tracks without trusting a bad velocity estimate | Compare recent motion and first-eye image evidence with unconditional and guarded reacquisition. Count newly recovered fits, position and velocity errors, and false displacement calls on matched airborne image records. |
-| KD-506 | P1 | Ready | Challenge recovery with incorrect tracks | Test whether plausible competing replacements can be rejected. Keep constructed mismatches separate from actual optical detections and quantify the failure region. |
+| KD-505 | P0 | Done | Recover lost second-eye tracks without trusting a bad velocity estimate | [Earlier camera bearings](WITNESS_GATE.md) restored 47 fits and 91 windows on the rainy approach. Only 26 of the 91 recognized a forward 25 m displacement. |
+| KD-506 | P1 | Active | Challenge recovery with incorrect tracks | Test whether plausible competing replacements can be rejected. Keep constructed mismatches separate from actual optical detections and quantify the failure region. |
+| KD-507 | P0 | Ready | Recover metric quality after track replacement | Compare earlier and recovered optical states using held-out anchor models. Measure whether reducing apparent depth bias restores forward discrepancy sensitivity on rainy approaches. |
 
 ## How to use this board
 
