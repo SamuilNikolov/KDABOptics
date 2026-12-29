@@ -32,6 +32,8 @@ No live settings changed. Picking a training fold by seed is an evaluation proce
 
 ## Reproduce
 
+The [receiver-time replay](RECEIPT_CLOCK.md) compares these optical adjustments after accounting for actual stereo completion times and unreported position age.
+
 Use the version 1 rotation archive, the [earlier training archive](BOUNDED_ANCHOR.md) and original rotation detector traces. Keep all three local. The results database preserves recording digest, seed, passage, take, fitted parameters, lens, matched points, support, missing reasons, query times and interval bounds. Join within each take by method plus tick or draw. Distances use metres, speed uses metres per second and image coordinates use pixels. Only the aggregate CSV is public.
 
 ```powershell
