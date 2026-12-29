@@ -200,9 +200,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-484 | P0 | Done | Test incorrect and correlated auxiliary ages | [Shared age faults](AGE_FAULTS.md) reversed +25 m in 2,173 histories under 1.5 s fully shared delay. Partial sharing hid forward shifts without a single zero-shift warning. |
 | KD-485 | P1 | Done | Quantify uncertainty by underlying passage | [Paired passage and noise results](TIMING_GROUPS.md) confirmed 100 ms sensitivity loss across all five trajectories. All 22 false directions at 250 ms came from just one. |
 | KD-486 | P0 | Done | Bound residual age errors in the auxiliary vote | [Clock difference bound](AGE_ENVELOPE.md) retained 959 backward detections lost by a fixed 750 ms allowance under 50% sharing. A wrong ceiling still reversed 1,949 forward shifts. |
-| KD-487 | P1 | Active | Test real-video landmark reliability across recordings | Compare selection rules fixed on the other clip under measured service times. Preserve review eligibility, wrong matches and missed deadlines separately. |
-| KD-488 | P0 | Ready | Recover forward shifts when both clocks are partially delayed | Test lower and upper bounds on the shared fraction using only clock readings. Challenge the result with wrong bounds and hidden-age transitions. |
+| KD-487 | P1 | Done | Test real-video landmark reliability across recordings | [Cross-recording selection](CLIP_CHOICE.md) found a 0.60 score floor gave zero wrong pairs but retained only four correct sunset views out of 19. |
+| KD-488 | P0 | Active | Recover forward shifts when both clocks are partially delayed | Test lower and upper bounds on the shared fraction using only clock readings. Challenge the result with wrong bounds and hidden-age transitions. |
 | KD-489 | P0 | Ready | Separate camera time offset from displacement on turning trajectories | Use changes in optical velocity to constrain a common lag without fitting to the displacement. Preserve errors and identifiability for straight and turning controls. |
+| KD-490 | P1 | Ready | Test relative confidence in real footage | Compare strictly past score baselines to absolute thresholds on the two recordings. Measure additional missed and wrong localizations by clip. |
 
 ## How to use this board
 
