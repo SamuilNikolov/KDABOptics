@@ -137,8 +137,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-421 | P1 | Done | Test the feature timeout on separate footage | [A330 feature review](RELOCK_TRIAL.md) found one good and one bad natural restart. Four wrong pairs escaped the regular checks. The fixed timeout withheld all 13 extra releases. |
 | KD-422 | P1 | Ready | Expand blind geometry and focal coverage | Acquire broadside and retreating testbed passes. Vary true zoom before detection, retain unrecovered images and test reported versus unreported focal length under rain and low sun. |
 | KD-423 | P0 | Done | Limit reference-point corrections in physical space | [Capped 3D corrections](BOUNDED_ANCHOR.md) lowered Guarded MAE to 2.58 m with a 4 m limit. The raised arrival and forward sensitivity remain risks. |
-| KD-424 | P0 | Active | Test sensitivity to repeated draws and recording mix | Give equal weight to supported passages and aircraft seeds. Drop one seed at a time, preserve matching and report direction risk, missed coverage and signed tradeoffs by method. |
-| KD-425 | P1 | Ready | Check pre-gap geometry before accepting new features | Replay every candidate with a scale-continuity guard. Separate withheld valid pairs and missed bad pairs, include the masked control and keep post hoc tuning explicit. |
+| KD-424 | P0 | Done | Test sensitivity to repeated draws and recording mix | [Balanced replay](BALANCED_ANCHOR.md) matched 3,729 histories across twelve arms. Equal seed weighting favored the 4 m cap on Guarded, with 0.26–1.02 m improvement under single omissions within the detector. |
+| KD-425 | P1 | Done | Check pre-gap geometry before accepting new features | [Scale continuity](PREGAP.md) kept nine valid pairs and withheld four wrong pairs on the arrival used to select it. Both masked controls reacquired. No independent bad restart tested. |
+| KD-426 | P0 | Ready | Separate optical gains from assumptions about report freshness | Reuse matched poses with uncertain camera time, packet age or both. Test hidden report delays and compare false directions, unresolved intervals, support and signed recovery at 1 Hz. |
+| KD-427 | P1 | Ready | Freeze the 1.25 restart guard before another source | Use a different source with no reference marks supplied to the gate. Review all natural restarts and include abstentions and tracking failures. |
 
 ## How to use this board
 

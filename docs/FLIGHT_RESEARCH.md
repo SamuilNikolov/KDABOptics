@@ -4,6 +4,8 @@
 
 ## What the camera can support
 
+The [bounded position experiment](BOUNDED_ANCHOR.md) and [balanced replay](BALANCED_ANCHOR.md) test how optical reference points affect the 1 Hz comparison. A [real arrival review](RELOCK_TRIAL.md) found a false feature restart between scoring frames. The [scale check](PREGAP.md) is a retrospective diagnostic.
+
 The [analysis dataset](ANALYSIS_DATA.md) preserves simulated optical states, report histories and per-method decisions. Real measurements stay separate and retain clip-relative times. The [ground stripe study](STRIPE_REFERENCE.md) found no usable approach confirmation for a third ground reference.
 
 The [matched model experiment](PAIRED_MODELS.md) documents which position gains hold on exactly the same exposures. The [label persistence check](VOTE_PERSISTENCE.md) compares two testbed configurations and the single field recording. More consecutive votes did not reliably prevent a prolonged type error.
