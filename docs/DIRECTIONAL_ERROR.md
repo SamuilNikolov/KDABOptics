@@ -26,6 +26,8 @@ A tighter interval can make decisions worse inside the band. A +15 m displacemen
 
 ## Which observations matter?
 
+The [stereo reference-point experiment](IMAGE_REFERENCE.md) changes the two camera measurements before triangulation and checks the resulting displacement against the same histories.
+
 The two simulated B739 passages contributed 1,217 usable Guarded histories. The signed bias was +7.66 m, and only 37 supported a −25 m call. Removing the optical position term moved the signed bias to +0.68 m and the backward count to 635. The smaller aircraft had weaker biases. This study cannot disentangle camera composition, aspect, path and airframe. The original Silhouette profile had 3,842 usable histories with +4.86 m bias and 5.25 m MAE. The two profiles have different coverage.
 
 The learned correction uses other simulated zero-shift recordings. Hold out an entire aircraft seed, including all passages, weather variants and camera placements, and the evaluation half of the 256 draw indices across all training sources. Within each profile, take medians by recording, then passage, then aircraft seed, then across the four remaining seeds. Subtract the resulting scalar from both endpoints. This requires external clean calibration data. The test flight supplies no fitted offset. There are 20 folds across profiles, seeds and draw halves. Held-out and training draws still come from the same simulation design.
