@@ -1,5 +1,7 @@
 # Why the tracker can drift without a restart
 
+The [continuous screening replay](CONTINUOUS_PAIR.md) tests how much drift can be prevented during active tracking.
+
 **A one-second timeout did not stop the matcher from measuring empty sky.** On a different real arrival, the frozen 1.25 scale gate rejected a wrong restart in the central window. But the full-frame search returned 50 wrong pairs without ever triggering a restart. Frequent false matches kept resetting the timer.
 
 [All releases and failures](metrics/relock_transfer.csv) · [Original guard](PREGAP.md) · [Source and attribution](REAL_PASSES.md#media) · [Review tool](../airwatch/relock_inspect.py)

@@ -143,8 +143,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-427 | P1 | Done | Freeze the 1.25 restart guard before another source | [Dusk approach](RELOCK_TRANSFER.md) rejected the wrong natural restart. Full-frame tracking still issued 50 wrong pairs between gaps. Reviewed all 246 distinct proposals. |
 | KD-428 | P0 | Done | Test independent source-age evidence against hidden delay | [Independent timing](EPOCH_WITNESS.md) recovered 6,238 forward 25 m shifts at 500 ms age. Sharing the stale epoch recovered zero. Extrapolating a constant delay through a gap caused 798 false calls. |
 | KD-429 | P0 | Done | Bound a change in position age during a timing outage | [Change and recovery](AGE_BREAK.md) found 3,348 false directions when a hidden delay appeared and cleared between two tags. A per-packet reserve avoided these at a cost of 6,741 unresolved histories. |
-| KD-430 | P1 | Ready | Test continuous feature checks while a track is active | Compare geometry checks on each proposed match with score cutoffs and the frozen restart gate. Retain the manual reviews and distinguish an abstention from a corrected pair. |
+| KD-430 | P1 | Done | Test continuous feature checks while a track is active | [Continuous screening](CONTINUOUS_PAIR.md) withheld 49 of 50 wrong full-frame pairs without losing confirmed pairs. Post hoc score gating withheld all 50 and lost one correct pair. |
 | KD-431 | P0 | Active | Isolate a changing digital zoom before detection | Test an image crop and resampling ramp on the original Unreal pixels. Compare measured focal length, image registration and missing metadata, using an identical first eye and fixed-crop control. Keep true lens and broadside acquisition in KD-422 separate. |
+| KD-432 | P1 | Ready | Transfer continuous checks to an unused feature sequence | Freeze factor 1.25 and score 0.80. Compare releases and review every candidate on a separate take. Keep unusable clips and track loss in the report. |
 
 ## How to use this board
 
