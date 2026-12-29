@@ -60,6 +60,8 @@ KD-464 split each image by candidate spacing across a fixed pool. All 1,692 sear
 
 The three-worker maximum was 25.88 ms. The measurement covers one loaded grayscale image through proposal selection, including task dispatch. It excludes decoding, converting the frame, starting the pool, one warmup per worker count per block, other recognition tasks and rendering. OpenCV used one internal thread. No second image ran concurrently. Repeating all six worker orders twice and reversing frame order on alternating blocks gave 12 timings per image and worker count. Pair by source, frame and block. The private SQLite table preserves order, coordinates, score changes and elapsed seconds. These 47 images from two recordings cannot establish live tower throughput or accuracy on new flights.
 
+The [sparse continuity check](REAR_SEQUENCE.md) tests whether recent pairs can filter the remaining wrong locations.
+
 ## Reproduce with local review
 
 ```powershell

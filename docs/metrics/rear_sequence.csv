@@ -1,0 +1,17 @@
+source,method,scorable,possible,correct,within05,wrong,abstain,weak,unconfirmed,added,lost,uncertain,uncertain_accepted
+bhx,full,19,18,17,11,2,0,0,0,0,0,4,4
+bhx,score50,19,18,16,10,2,1,1,0,0,1,4,2
+bhx,scale,19,18,16,11,2,1,0,1,0,1,4,4
+bhx,motion,19,18,15,11,2,2,0,2,0,2,4,3
+bhx,motion50,19,18,14,10,2,3,1,2,0,3,4,1
+bhx,pool,19,18,15,11,2,2,0,2,0,2,4,3
+bhx,pool50,19,18,14,10,2,3,1,2,0,3,4,1
+bhx,pool55,19,18,12,8,1,6,2,4,0,5,4,0
+bbu,full,19,13,12,7,7,0,0,0,0,0,5,5
+bbu,score50,19,13,9,7,6,4,4,0,0,3,5,4
+bbu,scale,19,13,10,7,5,4,0,4,0,2,5,4
+bbu,motion,19,13,10,7,4,5,0,5,0,2,5,4
+bbu,motion50,19,13,6,5,3,10,4,6,0,6,5,4
+bbu,pool,19,13,10,7,8,1,0,1,0,2,5,4
+bbu,pool50,19,13,6,5,3,10,4,6,0,6,5,4
+bbu,pool55,19,13,4,4,1,14,13,1,0,8,5,1

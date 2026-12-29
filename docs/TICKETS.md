@@ -181,10 +181,11 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-465 | P0 | Done | Challenge 1 Hz confirmations on a gradual change | [Ramping to +25 m](STEREO_DRIFT.md) gave 1,855 confirmations with sparse independent time, 1,668 with clustered losses and one with shared stale time. |
 | KD-466 | P0 | Active | Repeat pre-detection admission in the other two weather conditions | Measure timing and stereo fits at 30, 25 and 20 Hz in cold-front and sunset recordings. Separate missing source images from scheduled omissions and late completion. |
 | KD-467 | P0 | Done | Determine when timing ambiguity makes a direction unidentifiable | [A 500 ms limit](DELAY_LIMITS.md) at 500 ms actual delay added 798 backward ramp hits with sparse independent time, with 19 more false directions at −15 m. It added no forward hits. |
-| KD-468 | P1 | Ready | Test real rear-view localization across a sequence without manual reinitialization | Check scale continuity and confidence-based rejection against the sparse manual pairs. Separate wrong tracks, missing matches and uncertain labels by recording. |
+| KD-468 | P1 | Done | Test real rear-view localization across a sequence without manual reinitialization | [Sparse continuity](REAR_SEQUENCE.md) reduced wrong Bucharest pairs from seven to four while losing two correct pairs. The four-grid pool increased errors. |
 | KD-469 | P0 | Done | Check full optical motion errors for moving and fixed camera estimates | [XYZ and motion scores](MOTION_VECTORS.md) put 1,346 of 1,965 scheduled checks within 5 m. A constant runway direction beat optical course on these straight segments. |
 | KD-470 | P0 | Ready | Screen the large rainy approach errors without using aircraft truth | Test causal optical fit consistency and depth stability across all passages. Count retained accurate estimates, missed large errors and per-passage outages. |
 | KD-471 | P0 | Ready | Test optical course on trajectories that turn | Use calibrated camera geometry and time-varying course, keeping analytical rays separate from image-based evidence. Include tracking lag, velocity direction and a constant-course control. |
+| KD-472 | P1 | Ready | Preserve alternative spatial peaks in the real rear-view detector | Compare per-frame coverage of the top distinct candidate pairs with a causal selection across intervening video frames, including the nine uncertain reviews. |
 
 ## How to use this board
 
