@@ -182,7 +182,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-466 | P0 | Active | Repeat pre-detection admission in the other two weather conditions | Measure timing and stereo fits at 30, 25 and 20 Hz in cold-front and sunset recordings. Separate missing source images from scheduled omissions and late completion. |
 | KD-467 | P0 | Done | Determine when timing ambiguity makes a direction unidentifiable | [A 500 ms limit](DELAY_LIMITS.md) at 500 ms actual delay added 798 backward ramp hits with sparse independent time, with 19 more false directions at −15 m. It added no forward hits. |
 | KD-468 | P1 | Ready | Test real rear-view localization across a sequence without manual reinitialization | Check scale continuity and confidence-based rejection against the sparse manual pairs. Separate wrong tracks, missing matches and uncertain labels by recording. |
-| KD-469 | P0 | Ready | Check full optical motion errors for moving and fixed camera estimates | Compare speed magnitude, track direction, vertical motion and local height alongside 3D position at matched query times. Break down errors and missing support by passage and sky. |
+| KD-469 | P0 | Done | Check full optical motion errors for moving and fixed camera estimates | [XYZ and motion scores](MOTION_VECTORS.md) put 1,346 of 1,965 scheduled checks within 5 m. A constant runway direction beat optical course on these straight segments. |
+| KD-470 | P0 | Ready | Screen the large rainy approach errors without using aircraft truth | Test causal optical fit consistency and depth stability across all passages. Count retained accurate estimates, missed large errors and per-passage outages. |
+| KD-471 | P0 | Ready | Test optical course on trajectories that turn | Use calibrated camera geometry and time-varying course, keeping analytical rays separate from image-based evidence. Include tracking lag, velocity direction and a constant-course control. |
 
 ## How to use this board
 
