@@ -178,7 +178,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-462 | P1 | Done | Measure one fast rear-view method | [Nine spacing levels](REAR_PAIRS.md#what-does-the-axial-search-alone-cost) stayed inside 33.33 ms for 188 repeated searches but lost three net matches in Birmingham and two in Bucharest. |
 | KD-463 | P0 | Done | Confirm transitions with distinct evidence when a packet drops | [Two votes in three opportunities](DISTINCT_REPORTS.md) confirmed 2,142 forward shifts versus 1,696 on consecutive votes. False directions at +15 m increased from 203 to 247. |
 | KD-464 | P1 | Done | Keep all rear-view scales on a bounded parallel search | [Three workers](REAR_PAIRS.md#parallel-search-at-all-17-spacings) preserved every coordinate. Searches exceeding 33.33 ms fell from 294 to zero in 564 paired timings. |
-| KD-465 | P0 | Ready | Challenge 1 Hz confirmations on a gradual change | Vary onset, drift rate, hidden age and packet loss bursts. Measure response after crossing 20 m, early alarms and ambiguity on near-threshold plateaus. |
+| KD-465 | P0 | Done | Challenge 1 Hz confirmations on a gradual change | [Ramping to +25 m](STEREO_DRIFT.md) gave 1,855 confirmations with sparse independent time, 1,668 with clustered losses and one with shared stale time. |
+| KD-466 | P0 | Ready | Repeat pre-detection admission in the other two weather conditions | Measure timing and stereo fits at 30, 25 and 20 Hz in cold-front and sunset recordings. Separate missing source images from scheduled omissions and late completion. |
+| KD-467 | P0 | Ready | Determine when timing ambiguity makes a direction unidentifiable | Compare feasible delay intervals with a known external age bound under gradual and step shifts. Keep unresolved outcomes and compare them with wrong confirmations. |
+| KD-468 | P1 | Ready | Test real rear-view localization across a sequence without manual reinitialization | Check scale continuity and confidence-based rejection against the sparse manual pairs. Separate wrong tracks, missing matches and uncertain labels by recording. |
 
 ## How to use this board
 
