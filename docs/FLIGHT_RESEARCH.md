@@ -4,6 +4,16 @@
 
 ## What the camera can support
 
+### Clock calibration and position age
+
+In a [controlled KDAB turn experiment](LAG_MOTION.md), fitting a clock to the target could absorb a displacement that followed its course. [Calibrating on other aircraft](LAG_POOL.md) raised correctly signed +25 m warnings from nine to 503 on the same 642 simulated sequences. This assumes the same clock error on all aircraft. These are analytical stereo sightlines with known associations.
+
+[Adding 100 ms to the target's position age alone](TARGET_AGE.md) cut correct warnings from 617 to 323 on the larger set of 768 usable sequences. A separate packet age measurement helped under the simulation assumptions. [Errors shared by two timing sources](AGE_FAULTS.md) can defeat that protection. The [clock bounds](AGE_ENVELOPE.md) and [shared fraction tests](SHARE_RANGE.md) quantify what prior knowledge would be needed. The [passage sensitivity analysis](TIMING_GROUPS.md) separates the effect of removing one simulated trajectory from the effect of resampling packet noise.
+
+On real footage, the [cross-recording evaluation](CLIP_CHOICE.md) and [trailing confidence tests](RELATIVE_PEAK.md) measure engine landmark localization. Those clips lack the independent timing and position references needed to validate the simulated displacement measurements.
+
+### Additional experiments
+
 The [continuous replay](ROLLING_EVIDENCE.md) compares 1 Hz response delays and false directions under hidden age. The [position epoch test](EPOCH_PATH.md) compares optical interpolation with projecting the latest camera state backward. The [stereo timing study](ADMISSION.md) measures dropping pairs before processing. The separate [rear-view experiment](REAR_PAIRS.md) uses two actual recordings and reports image errors only.
 
 The [zoom replay](DIGITAL_ZOOM.md) tests the case where only one camera changes magnification. The [downwind survey](ASPECT_SURVEY.md) checks which simulated stereo layouts can support receding and broadside traffic before acquiring more pixels.
