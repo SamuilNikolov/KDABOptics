@@ -10,7 +10,7 @@ TAGS=('fine','coarse','sparse','cut','absent','shared','biased')
 RULES=('tagged','reserve','one','two')
 
 
-def load(path):
+def load(path,extra_means=()):
     data={}
     with path.open(newline='') as f:
         for r in csv.DictReader(f,strict=True):
@@ -19,7 +19,7 @@ def load(path):
                 raise ValueError('duplicate or malformed group')
             row={}
             for k,v in r.items():
-                x=((float(v) if v else None) if k in MEANS else int(v))
+                x=((float(v) if v else None) if k in MEANS+extra_means else int(v))
                 if x is not None and (not isfinite(x) or x<0 and k!='bias_m'):
                     raise ValueError('invalid estimate')
                 row[k]=x

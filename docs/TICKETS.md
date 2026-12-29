@@ -142,8 +142,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-426 | P0 | Done | Separate optical gains from assumptions about report freshness | [Hidden-age replay](FRESHNESS_ANCHOR.md) found 2,092 false backward calls on 7,812 shared histories at 500 ms. A one-second reserve withheld every nominal zero-shift decision. |
 | KD-427 | P1 | Done | Freeze the 1.25 restart guard before another source | [Dusk approach](RELOCK_TRANSFER.md) rejected the wrong natural restart. Full-frame tracking still issued 50 wrong pairs between gaps. Reviewed all 246 distinct proposals. |
 | KD-428 | P0 | Done | Test independent source-age evidence against hidden delay | [Independent timing](EPOCH_WITNESS.md) recovered 6,238 forward 25 m shifts at 500 ms age. Sharing the stale epoch recovered zero. Extrapolating a constant delay through a gap caused 798 false calls. |
-| KD-429 | P0 | Active | Bound a change in position age during a timing outage | Test signed aging, recovery and transient faults against explicit missing data. Retain original intervals and compare false alarms and lost shifts with direct and conservative controls. |
+| KD-429 | P0 | Done | Bound a change in position age during a timing outage | [Change and recovery](AGE_BREAK.md) found 3,348 false directions when a hidden delay appeared and cleared between two tags. A per-packet reserve avoided these at a cost of 6,741 unresolved histories. |
 | KD-430 | P1 | Ready | Test continuous feature checks while a track is active | Compare geometry checks on each proposed match with score cutoffs and the frozen restart gate. Retain the manual reviews and distinguish an abstention from a corrected pair. |
+| KD-431 | P0 | Active | Isolate a changing digital zoom before detection | Test an image crop and resampling ramp on the original Unreal pixels. Compare measured focal length, image registration and missing metadata, using an identical first eye and fixed-crop control. Keep true lens and broadside acquisition in KD-422 separate. |
 
 ## How to use this board
 

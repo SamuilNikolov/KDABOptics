@@ -1,5 +1,7 @@
 # How much does an independent position timestamp help?
 
+The [follow-up on changing age](AGE_BREAK.md) tests hidden delays which appear or disappear between independent readings.
+
 **In the KDAB simulation a second timestamp tied to the actual source position recovered 6,238 forward 25 m shifts out of 7,812 comparisons, even with half a second of hidden delay.** An equally precise timestamp tied to the same stale source recovered zero. It produced 2,100 false backward calls on unshifted histories. This is a test of hypothetical metadata quality. The real clips do not supply this independent timing channel.
 
 [Matched results](metrics/epoch_witness.csv) · [Previous hidden-age test](FRESHNESS_ANCHOR.md) · [Interval estimator](../airwatch/source_window.py)
