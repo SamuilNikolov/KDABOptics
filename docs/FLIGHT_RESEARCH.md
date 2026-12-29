@@ -4,6 +4,10 @@
 
 ## What the camera can support
 
+The [zoom replay](DIGITAL_ZOOM.md) tests the case where only one camera changes magnification. The [downwind survey](ASPECT_SURVEY.md) checks which simulated stereo layouts can support receding and broadside traffic before acquiring more pixels.
+
+An [independent position timestamp](EPOCH_WITNESS.md) helped recover simulated along-track shifts. The [outage experiment](AGE_BREAK.md) found that a change in source age can be invisible between two trustworthy timestamps.
+
 The [hidden-age stress test](FRESHNESS_ANCHOR.md) shows how a 500 ms change in the unreported age of the source position can erase a forward 25 m shift despite improved camera accuracy.
 
 The [bounded position experiment](BOUNDED_ANCHOR.md) and [balanced replay](BALANCED_ANCHOR.md) test how optical reference points affect the 1 Hz comparison. A [real arrival review](RELOCK_TRIAL.md) found a false feature restart between scoring frames. The [scale check](PREGAP.md) is a retrospective diagnostic.
