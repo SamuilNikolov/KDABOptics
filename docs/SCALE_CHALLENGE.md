@@ -38,6 +38,8 @@ Fit by least squares on nine exact pixel correspondences and check 196 different
 
 Run `python -B -m airwatch.projective_bound Results/zoom.sqlite Results/fixed Results/ideal.sqlite Results/projective_bound.csv` with the KD-431 database. The local store retains the fitted matrices, input references and scheduled slots. Geometry contains no measured aircraft locations or timing decisions.
 
+The [full stereo replay](PROJECTIVE_REPLAY.md) measures the difference between exact correspondences and the actual image estimates, including the effects on detection and 1 Hz decisions.
+
 ## Reproduction
 
 Use the verified [fixed-control grid](FIXED_CONTROLS.md), fresh local paths and one numerical thread. The challenge stores the exact matrices, and the second pass checks that the original images and runtime still match before scoring. Both support a UTC deadline through `--until` and additional `--stop-dir` locations.
