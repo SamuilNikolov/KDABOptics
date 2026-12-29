@@ -35,6 +35,8 @@ With one frame to wait the new rule withheld eight projections. It removed all f
 
 Under the extra work, two pairs with the 50 ms stop rule preserved all 2,908 offline radio comparisons and added 22, using 12 projected states. There were 24 large position errors, the same cases as offline. Of 2,930 eligible histories, 1,563 and 2,784 detected the −25 and +25 m shifts respectively. There were no false directions at zero shift. These are conditional results on synthetic tracks with independent timing readings. Repeat draws share underlying passages and do not measure field reliability.
 
+The [paced stereo test](PACED_STEREO.md) runs both eye detectors and the grouping worker together to measure the gap between simulated and actual completion times.
+
 ## Reproduction
 
 ```powershell
