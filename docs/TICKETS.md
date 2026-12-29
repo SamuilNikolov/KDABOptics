@@ -223,8 +223,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-507 | P0 | Done | Recover metric quality after track replacement | [Recovery calibration](RESTORED_DEPTH.md) worsened the rainy replacement for all ten alternatives. The 4 m cap reduced forward detections from 26 to six and created six false warnings. |
 | KD-508 | P1 | Ready | Estimate the value of an independent camera for validating depth after a gap | Compare extra calibrated bearings across baseline and angular uncertainty. Separate simulated geometry from measured detectors and include missing observations and synchronization error. |
 | KD-509 | P1 | Ready | Measure dependence on known lighting | Evaluate all lighting calibrations per take, include wrong choices and a pooled fallback, and preserve common support. Seek a replacement that does not need a simulator sky label. |
-| KD-510 | P1 | Ready | Measure uncertainty in the depth comparison across individual passages | Derive paired per-passage changes and deletion sensitivity for supported states and radio comparisons. Weight passages equally and keep draws, weather and repeated views clustered. |
-| KD-511 | P1 | Active | Learn an appearance ranker on one recording and test it on the other | Compare simple regularized pairwise ranking against the original and contrast rules using all 12 candidates, without manual coordinates in the test selector. Audit timing and grouping. |
+| KD-510 | P1 | Active | Measure uncertainty in the depth comparison across individual passages | Derive paired per-passage changes and deletion sensitivity for supported states and radio comparisons. Weight passages equally and keep draws, weather and repeated views clustered. |
+| KD-511 | P1 | Done | Learn an appearance ranker on one recording and test it on the other | [Transfer ranking](REAR_RANK.md) matched the simpler contrast rule on Bucharest with 13/19. Temporal confirmation fell from 11 to nine correct. |
+| KD-512 | P1 | Ready | Evaluate the speed benefit of a short candidate search | Compare causal scale narrowing against the full 17-scale engine search, with periodic fallback and timing. Preserve loss of candidate coverage on the real recordings. |
 
 ## How to use this board
 
