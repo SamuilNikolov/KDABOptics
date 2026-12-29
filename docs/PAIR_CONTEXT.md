@@ -64,6 +64,8 @@ Requiring two linked edge matches removed the observed wrong release. It left 68
 
 ## Reproduction
 
+The [rear-view test](REAR_PAIRS.md) uses different proposals and a separate sparse review of the same recordings.
+
 Use the review and provenance files from the studies linked above. The local version 1 database stores source and code hashes, frame numbers, times, the original proposal, context fractions, both scores, processing milliseconds, release decisions, review and failure reason. Join on source and frame. Count distinct recordings separately from repeated frames or settings. Keep the database, media and labels local.
 
 ```powershell
