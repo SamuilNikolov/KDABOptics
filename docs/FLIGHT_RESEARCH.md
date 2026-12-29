@@ -22,9 +22,12 @@ The [optical depth comparison](ANCHOR_DEPTH.md) trained models on other simulate
 
 * [Giving each flight path equal weight](DEPTH_GROUPS.md) reduced the gain to 0.24 m. An apparent backward detection improvement reversed from +1.01 to −0.45 percentage points.
 * [Selecting the wrong sky model](SKY_TRANSFER.md) could raise false warnings from four to 80. Actual field lighting is unknown.
+  [Selecting from camera color](SKY_CHOICE.md) matched all 15 original sky labels, but a warmer color balance produced 86 false warnings with normalized RGB.
 * [Applying the models after a rainy track change](RESTORED_DEPTH.md) worsened position error for every tested correction.
 
 On real footage, [contrast and symmetry](REAR_SYMMETRY.md) and [training across recordings](REAR_RANK.md) each recovered one more single-frame Bucharest localization. Neither improved the confirmed tracker there.
+
+[Narrowing the scale search](SCALE_WINDOW.md) brought the median single-worker cost down to 3.9 ms in Bucharest. It lost four usable candidates on the 19 reviewed frames and still exceeded the frame budget during full refreshes.
 
 ### Verify the published tables
 
