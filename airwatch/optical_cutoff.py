@@ -20,25 +20,26 @@ class Available:
     required_s: np.ndarray
 
 
-def match(state,finish,age,kept,transport_ms,mode):
+def match(state,finish,age,kept,transport_ms,mode,*,phase_ms=0):
     """A forecast may use the last completed state, never a late interpolation endpoint.
 
     The absolute query time is fixed. Transport changes only the packet
     release time relative to the independently recorded camera pipeline.
+    An optional sub-tick phase shifts both the query and the release.
     """
     if (state.shape!=(len(GRID),6) or finish.shape!=GRID.shape or np.isinf(finish).any()
             or np.isinf(state).any() or np.any(np.isfinite(state).all(1)&~np.isfinite(finish))
             or np.any(np.isfinite(state).any(1)!=np.isfinite(state).all(1))
             or np.any(finish<GRID-1.e-9) or age.ndim!=2 or age.shape[1]!=len(RECEIPTS)
             or age.shape!=kept.shape or kept.dtype.kind!='b' or np.isinf(age).any()
-            or transport_ms not in DELIVERY):
+            or transport_ms not in DELIVERY or not 0 <= phase_ms < 100):
         raise ValueError('invalid timing data')
     known=np.flatnonzero(np.isfinite(finish))
     if (np.diff(finish[known])<0.).any():
         raise ValueError('out-of-order stereo results')
     wait,span=MODES[mode]
-    deadline=RECEIPTS-.5+transport_ms/1000.+wait
-    t=RECEIPTS-age
+    deadline=RECEIPTS-.5+(transport_ms+phase_ms)/1000.+wait
+    t=RECEIPTS-(age-phase_ms/1000.)
     inside,i,j,f=samples(t)
     required=np.maximum(finish[i],finish[j])
     ready=required<=deadline

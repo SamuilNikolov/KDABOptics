@@ -41,6 +41,20 @@ class CutoffTests(unittest.TestCase):
         self.k[0,0]=False
         self.assertEqual(self.run_policy('project').code[0,0],1)
 
+    def test_phase_adjusts_release_and_query(self):
+        self.age[:]=.5
+        a=match(self.x,self.finish,self.age,self.k,50,'instant',phase_ms=10)
+        b=match(self.x,self.finish,self.age,self.k,50,'instant',phase_ms=90)
+        self.assertTrue((a.code==5).all())
+        self.assertTrue((b.code==0).all())
+        self.assertAlmostEqual(b.value[0,0,0],40.*2.59)
+        c=match(self.x,self.finish,self.age,self.k,50,'project',phase_ms=10)
+        self.assertEqual(c.code[0,0],6)
+        self.assertAlmostEqual(c.value[0,0,0],40.*2.51)
+        for phase in (-1,100,np.nan):
+            with self.assertRaises(ValueError):
+                match(self.x,self.finish,self.age,self.k,50,'instant',phase_ms=phase)
+
     def test_limits(self):
         self.age[0,0]=.1
         self.age[0,1]=np.nan
