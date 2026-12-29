@@ -141,7 +141,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-425 | P1 | Done | Check pre-gap geometry before accepting new features | [Scale continuity](PREGAP.md) kept nine valid pairs and withheld four wrong pairs on the arrival used to select it. Both masked controls reacquired. No independent bad restart tested. |
 | KD-426 | P0 | Done | Separate optical gains from assumptions about report freshness | [Hidden-age replay](FRESHNESS_ANCHOR.md) found 2,092 false backward calls on 7,812 shared histories at 500 ms. A one-second reserve withheld every nominal zero-shift decision. |
 | KD-427 | P1 | Ready | Freeze the 1.25 restart guard before another source | Use a different source with no reference marks supplied to the gate. Review all natural restarts and include abstentions and tracking failures. |
-| KD-428 | P0 | Ready | Test independent source-age evidence against hidden delay | Compare missing, independently bounded and shared-failure age witnesses under the same timing perturbations. Preserve paired nominal controls, report signed failures and coverage, and distinguish simulated evidence from real metadata. |
+| KD-428 | P0 | Done | Test independent source-age evidence against hidden delay | [Independent timing](EPOCH_WITNESS.md) recovered 6,238 forward 25 m shifts at 500 ms age. Sharing the stale epoch recovered zero. Extrapolating a constant delay through a gap caused 798 false calls. |
+| KD-429 | P0 | Active | Bound a change in position age during a timing outage | Test signed aging, recovery and transient faults against explicit missing data. Retain original intervals and compare false alarms and lost shifts with direct and conservative controls. |
 
 ## How to use this board
 

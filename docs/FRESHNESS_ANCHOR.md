@@ -1,5 +1,7 @@
 # When time uncertainty dominates optical accuracy
 
+The [independent timestamp experiment](EPOCH_WITNESS.md) measures how additional timing evidence changes these results when tags are sparse, stale or biased.
+
 **Half a second of hidden position age caused 2,092 false backward calls in 7,812 usable simulations with no position shift.** On exactly the same timing histories, the corrected camera estimate recovered zero of 7,812 forward 25 m shifts under that delay. At nominal timing it recovered 6,238. These are deliberate stress tests on nine simulated passages. They give no estimate of how often such delays occur in service.
 
 [480 comparisons](metrics/freshness_anchor.csv) · [Matched positions](BOUNDED_ANCHOR.md) · [Source grouping](BALANCED_ANCHOR.md) · [Experiment](../airwatch/freshness_anchor.py)
