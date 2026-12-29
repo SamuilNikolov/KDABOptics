@@ -42,3 +42,5 @@ python -B -m unittest airwatch.test_intake_spacing airwatch.test_field_scale
 ```
 
 The two version 1 databases keep source and implementation digests. Link by source database digest and frame. The first retains proposed center coordinates, score, rejection status and box size. The second checks all original comparisons before reporting both policies. Null values preserve missing measurements and unavailable growth intervals. Use method, frame and policy as the comparison key. The 12 rows summarize the same sequence and are not independent samples.
+
+The [A330 transfer check](RELOCK_TRIAL.md) examines a different approach and reviews what happens when the tracker restarts after a gap.

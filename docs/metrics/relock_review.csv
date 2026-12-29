@@ -1,0 +1,6 @@
+subset,reviewed,both,wrong,uncertain
+extra,13,9,4,0
+extra_sampled,1,1,0,0
+natural_starts,2,1,1,0
+mask_only_starts,1,1,0,0
+direct_flagged,1,0,1,0

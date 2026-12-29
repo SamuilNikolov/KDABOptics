@@ -1,5 +1,7 @@
 # Where to put the optical reference point
 
+Follow-up experiment on [limiting each position correction in metres](BOUNDED_ANCHOR.md).
+
 **A small change in the reference point on the aircraft reduced the 1 Hz displacement MAE from 3.34 to 2.68 m on 7,812 shared Guarded histories.** The worst direction at 25 m improved from 3,955 to 5,600 correct calls. The opposite direction fell from 7,257 to 6,083. A more flexible regression caused 53 false directions at zero shift. No live settings changed.
 
 [Matched decisions and position errors](metrics/anchor_comparison.csv) · [Image errors by camera](metrics/anchor_pixels.csv) · [Signed-error diagnosis](DIRECTIONAL_ERROR.md) · [Image-only corrections](../airwatch/anchor_offsets.py)
