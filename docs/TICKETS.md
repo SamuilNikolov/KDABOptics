@@ -193,9 +193,12 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-477 | P0 | Done | Test clock-change warnings against stable and interrupted optical observations | [Timing warnings](SYNC_WARNINGS.md) detected 52 of 60 simulated resets at two seconds and also fired on 51 of 60 yaw resets. |
 | KD-478 | P1 | Done | Accelerate multi-candidate real-video search | [Two-worker replay](PEAK_WORKERS.md) met the 40 ms search budget on all 3,318 sunset measurements. Unreviewed coordinates varied. Reviewed outcomes stayed identical. |
 | KD-479 | P0 | Done | Transfer the timing diagnostic to actual detector bearings in the KDAB renders | [Rendered tracks](PIXEL_WARNINGS.md) triggered 13/13 evaluable synchronized moving sequences. A one-frame offset increased matched position MAE from 3.20 to 4.37 m. |
-| KD-480 | P0 | Active | Test realistic error in the timing of 1 Hz reports across weather | Compare several hidden delay magnitudes, including zero, with occasional and sustained freshness errors using identical camera estimates and matched seeds. |
-| KD-481 | P1 | Ready | Evaluate real clip decisions after accounting for detector deadlines | Replay measured service distributions at nominal cadence. Keep delays, missing detections and uncertain manual reviews separate from incorrect landmarks. |
-| KD-482 | P0 | Ready | Calibrate stereo anomaly thresholds on held-out rendered approaches | Hold out entire trajectory groups, match synchronized and delayed tracks, compare temporal change tests against raw angular alarms and report undetectable cases. |
+| KD-480 | P0 | Done | Test realistic error in the timing of 1 Hz reports across weather | [Matched age stresses](FRESHNESS_CASES.md) found that even 100 ms of omitted age reduced +25 m confirmations from 2,982 to 1,868 without a zero-shift false direction. |
+| KD-481 | P1 | Done | Evaluate real clip decisions after accounting for detector deadlines | [Replay at video cadence](PEAK_CADENCE.md) yielded 32 versus 66 timely correct confirmations in 114 repeated sunset reviews on one versus two workers. |
+| KD-482 | P0 | Active | Calibrate stereo anomaly thresholds on held-out rendered approaches | Hold out entire trajectory groups, match synchronized and delayed tracks, compare temporal change tests against raw angular alarms and report undetectable cases. |
+| KD-483 | P0 | Done | Protect confirmations when untagged reports can be arbitrarily stale | [Independent votes](FRESHNESS_CASES.md#keep-stale-coordinates-out-of-the-vote) eliminated 305 false directions under 1.5 s omitted age at zero shift, with remaining errors near the boundary. |
+| KD-484 | P0 | Ready | Test incorrect and correlated auxiliary ages | Challenge independent-vote assumptions with age errors, gaps and shared biases. Preserve paired severe outcomes and availability for each affected passage. |
+| KD-485 | P1 | Ready | Quantify uncertainty by underlying passage | Compare equal-passage and equal-draw summaries. Preserve paired differences, leave-one-passage-out ranges and uncertainty from repeated timing noise separately. |
 
 ## How to use this board
 
