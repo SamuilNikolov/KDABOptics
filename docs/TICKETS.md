@@ -175,8 +175,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-459 | P0 | Done | Align each report to the optical trajectory at the claimed position epoch | [Historical interpolation](EPOCH_PATH.md) recovered 269 missing comparisons and lost 113 with independent timing. Backward projection gave smaller position, height and speed errors overall. |
 | KD-460 | P1 | Done | Stop wire and runway edges from winning rear-view searches | [Axial contrast](REAR_PAIRS.md#suppress-straight-lines) improved rear-view localization at Bucharest from five to 12 of 19. Seven wrong pairs remained. |
 | KD-461 | P0 | Ready | Use the recorded camera path when the current comparison fails | Test historical fallback, plus a combined estimate with disagreement handling. Preserve missingness, single-report and sustained false directions across timing profiles. |
-| KD-462 | P1 | Ready | Measure one fast rear-view method | Run only the axial cue with appearance checks. Compare reduced scale grids against exhaustive search on the same frame keys, including the frame time distribution. |
-| KD-463 | P0 | Ready | Confirm transitions with distinct evidence when a packet drops | Compare nonconsecutive support with the original rolling tests. Count independent usable packets behind repeated calls, spurious confirmations and time to response. |
+| KD-462 | P1 | Done | Measure one fast rear-view method | [Nine spacing levels](REAR_PAIRS.md#what-does-the-axial-search-alone-cost) stayed inside 33.33 ms for 188 repeated searches but lost three net matches in Birmingham and two in Bucharest. |
+| KD-463 | P0 | Done | Confirm transitions with distinct evidence when a packet drops | [Two votes in three opportunities](DISTINCT_REPORTS.md) confirmed 2,142 forward shifts versus 1,696 on consecutive votes. False directions at +15 m increased from 203 to 247. |
+| KD-464 | P1 | Active | Keep all rear-view scales on a bounded parallel search | Compare one, two and three CPU workers at the same 17 spacings. Check every coordinate and count deadline misses with repeated timings. |
+| KD-465 | P0 | Ready | Challenge 1 Hz confirmations on a gradual change | Vary onset, drift rate, hidden age and packet loss bursts. Measure response after crossing 20 m, early alarms and ambiguity on near-threshold plateaus. |
 
 ## How to use this board
 

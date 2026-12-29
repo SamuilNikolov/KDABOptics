@@ -39,6 +39,8 @@ These trials establish a tradeoff between response time, stale decisions and wit
 
 ## Reproduce and analyze
 
+The [distinct report study](DISTINCT_REPORTS.md) compares two separate packet votes with repeated windows, including gaps and displacements just inside the threshold.
+
 ```powershell
 python -B -m airwatch.rolling_study Results/rotating.sqlite Results/paced.sqlite Results/rolling.sqlite
 python -B -m airwatch.rolling_report Results/rolling.sqlite Results/rolling.csv

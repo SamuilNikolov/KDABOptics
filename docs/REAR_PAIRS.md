@@ -35,6 +35,19 @@ For each candidate center, measure how much darker it is than both neighbors fou
 
 At a strict 5% endpoint tolerance the axial test gave 11 correct Birmingham pairs and seven Bucharest pairs. A 0.65 score cutoff removed all Bucharest candidates and left only four correct Birmingham pairs. The median elapsed time for all six alternative searches together was 76 ms in Birmingham and 101 ms in Bucharest. This exhaustive comparison is offline. The original combined method reproduced its stored scores and coordinates to within 0.000001.
 
+## What does the axial search alone cost?
+
+Run only the two-axis contrast and appearance matcher on the same 47 frames, excluding the seed. Time each frame four times on one CPU thread, rotating the order of methods between repeats and reversing frame order. Keep the source images in memory. The clock excludes video decoding, resizing to 480 pixels wide, grayscale conversion, tracking and display. Each cell below gives Birmingham then Bucharest. [Matched changes and timing distributions](metrics/axial.csv) · [Implementation](../airwatch/axial_search.py)
+
+| Spacing grid | Correct / 19 | Median time (ms) | p95 time (ms) |
+|---|---:|---:|---:|
+| All 17 | 17 / 12 | 31.52 / 42.80 | 33.76 / 45.32 |
+| Every second, nine | 14 / 10 | 18.42 / 24.85 | 20.44 / 27.12 |
+| Every fourth, five | 5 / 3 | 12.15 / 15.90 | 13.34 / 17.95 |
+| Five plus neighbors of the best | 13 / 4 | 15.49 / 21.79 | 23.33 / 32.25 |
+
+All 188 nine-scale timing samples finished within 33.33 ms for this stage. The search lost four correct Birmingham and three Bucharest pairs while gaining one on each. At full resolution in scale, five of 92 Birmingham and all 96 Bucharest searches exceeded that budget. All four repeats returned the same coordinates. Two sets of repeated scores varied by at most 0.00000006, so the verification checks coordinates separately from floating point score tolerance. The 752 timings represent 47 images from two recordings. No whole-system frame rate follows from them.
+
 ## Reproduce with local review
 
 ```powershell
@@ -43,6 +56,8 @@ python -B -m airwatch.rear_study Results/context.sqlite Results/bhx.webm Results
 python -B -m unittest airwatch.test_rear_match
 python -B -m airwatch.rear_contrast_study Results/rear.sqlite Results/bhx.webm Results/bbu.ogv Results/contrast.sqlite Results/rear_contrast.csv
 python -B -m unittest airwatch.test_rear_contrast
+python -B -m airwatch.axial_study Results/contrast.sqlite Results/bhx.webm Results/bbu.ogv Results/axial.sqlite Results/axial.csv
+python -B -m unittest airwatch.test_axial_search
 ```
 
 Use a future deadline. Read the labeled frame number on each panel and record `source,frame,status,x1,y1,x2,y2`. Coordinates start at the upper-left of the image inside its border. The first engine is left of the second. Use `seed` at Birmingham frame 702 and `both` for confident pairs. Leave the last four fields blank for `blur`, `smoke`, `post`, `fence`, `occluded` or `unknown`. A new review may differ. The private version 1 archive preserves file digests, presentation times, manual coordinates and the raw proposals. Match by source, frame and method. The seed has no predictions. Retain the same label digest for paired comparisons. Only aggregate tables are public.
