@@ -36,6 +36,8 @@ The mean squared norms of the anchor, motion and report terms were 10.227, 0.065
 
 These terms do not partition an unknown physical cause. Even a small net cross term can conceal both reinforcement and cancellation on individual windows. With receipt time alone, 499 of 1,189 original warnings had no single term at threshold. That timing assumption also changed the selected exposures and yielded 11,112 usable windows. A comparison of the two totals alone would mix timing with changed support.
 
+The [axis comparison](PROJECTION_AXES.md) separates horizontal and vertical image responses. With the projected report term alone, 415 of 537 norm warnings met the vertical cutoff and 27 met the horizontal cutoff, including seven that met both.
+
 ## Reproduction and data definitions
 
 The first command verifies the public summaries. Replaying requires the private archives, compatible source versions, new outputs and a future UTC deadline.

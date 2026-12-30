@@ -268,7 +268,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-552 | P0 | Done | Does subtracting the initial signed residual improve first warnings? | [Paired change comparison](PROJECTION_CHANGE.md). Both rules gave 268 forward responses by four seconds but shared only 112. By eight seconds there were 264 additional control warnings and 53 additional forward responses. |
 | KD-553 | P0 | Done | Does confirmation remove control warnings at an acceptable cost in delay and coverage? | [Two-warning analysis](PROJECTION_CONFIRM.md). Adjacent decisions reduced control responses from 427 to 214 at eight seconds. Forward responses fell from 636 to 410 and rightward responses from 3,439 to 3,399. |
 | KD-554 | P0 | Done | What explains the unshifted residual after removing measured anchor error? | [Signed decomposition](PROJECTION_TERMS.md). Of 523 common warnings, 507 reached threshold with projected report noise alone. The other 16 required motion and noise together at the reference point. |
-| KD-555 | P0 | Active | What is lost by using just one image coordinate? | [Image axis comparison](PROJECTION_AXES_PLAN.md). Hold the threshold and exposure selection fixed. Distinguish changes in displaced responses from gains due to quieter controls. |
+| KD-555 | P0 | Done | What is lost by using just one image coordinate? | [Image axis comparison](PROJECTION_AXES.md). Horizontal scoring reduced control warnings from 756 to 216. All 540 additional new rightward warnings came from quieter controls. Forward responses fell from 920 to 614. |
+| KD-556 | P0 | Active | Can one score separate displaced and unshifted histories better without selecting a threshold? | [Paired ranking](PROJECTION_RANK_PLAN.md). Match time block and packet masks across distinct schedules, verify the symmetric control comparison and report flight-level sensitivity. |
 
 ## How to use this board
 
