@@ -24,7 +24,7 @@ The primary result uses the shared delay estimate, the fixed five-unit threshold
 | 25 m left | 69.9% | 99.7% | 10,346 | 28 |
 | 25 m right | 70.1% | 100.0% | 10,346 | 0 |
 
-An unchanged report is still subject to simulated measurement errors, packet loss and uncertainty in measurement time. The projected point may differ from the lower anchor physically tracked on an airframe. A warning indicates a geometric inconsistency under the chosen rule. Its cause is unidentified. A shift along a viewing ray can leave the projection unchanged. Along-track is not necessarily along the viewing ray, and these results depend on the sampled approach and departure geometries.
+An unchanged report is still subject to simulated measurement errors, packet loss and uncertainty in measurement time. The [optical anchor](OPTICAL_PROVENANCE.md) estimates the projection of the simulator position. A real antenna may have a different reference point. A warning indicates a geometric inconsistency under the chosen rule. Its cause is unidentified. A shift along a viewing ray can leave the projection unchanged. Along-track is not necessarily along the viewing ray, and these results depend on the sampled approach and departure geometries.
 
 The 55 recording pairs cover 11 camera configurations, five skies and nine underlying passages of five simulated aircraft seeds. The 96 simulated packet histories per recording repeat these passages. Window counts describe **coverage over these recordings** and cannot be treated as independent field trials.
 

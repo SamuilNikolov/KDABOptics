@@ -8,7 +8,7 @@
 
 In the opening two seconds, the track in question moved just 2.20 px between representative observations 1.17 s apart. Its median detected width was 110.79 px. The exploratory rule required a displacement of at least 11.08 px in this case. It withheld this one weak-motion track. It also withheld two tracks with less than 0.5 s between representative times. All 15 unresolved Guarded ties stayed unresolved. This left 37 of the 55 recordings with an accepted track.
 
-The rule uses only the opening lower anchors, image widths and exposure times. The evaluator later checks proximity to the simulated target. Being outside a tolerance can reflect a different track, an anchor offset or a registration problem. Neither identity nor the physical cause is established.
+The rule uses only the opening [optical anchors](OPTICAL_PROVENANCE.md), image widths and exposure times. The evaluator later checks proximity to the simulated target. Being outside a tolerance can reflect a different track, an anchor offset or a registration problem. Neither identity nor the physical cause is established.
 
 ## Cost of abstaining
 

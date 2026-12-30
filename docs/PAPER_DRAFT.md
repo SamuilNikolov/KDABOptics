@@ -18,7 +18,9 @@ Prior work provides useful precedents for optical and ADS-B association. Patrika
 
 We used a virtual rooftop viewpoint at the MicaPlex research park near KDAB. Eleven camera configurations crossed with five weather and illumination recipes yielded 55 paired recordings. Each recording covered 16 s at a nominal 30 frames/s. The rendered experiment used local scenery, 1,280 × 720 images and horizontal fields of view from 5° to 9°. We analyzed only camera A. The paired acquisition process can still affect which exposures exist. The original 29 recordings and 26 additional recordings differ in their mixture of conditions [3].
 
-The [paired replay](../airwatch/paired_models.py) ran the Guarded 811 and Silhouette recognition profiles on identical recorded inputs. Our comparison used the tracked lower image anchor. A type prediction did not establish identity. During the first two seconds we counted appearances of each optical track on distinct camera A frames. We accepted the most frequent track only when it had at least 15 detections and a strict lead over the next candidate. The selected track remained fixed. Neither radio coordinates nor simulator labels resolved ties or gaps. The framing targeted one subject per recording, so this test does not establish association accuracy in dense traffic.
+The [paired replay](../airwatch/paired_models.py) ran the Guarded 811 and Silhouette recognition profiles on identical recorded inputs. Both profiles used grayscale intensity and temporal change to propose and track aircraft. The detector regressed the projected aircraft position separately from the box center. A reweighted linear fit over the preceding 220 ms, including the current exposure, gave the [optical anchor](OPTICAL_PROVENANCE.md). The detector learned this target from simulated geometry. Inference used image history, camera calibration and exposure time.
+
+A type prediction did not establish identity. During the first two seconds we counted appearances of each optical track on distinct camera A frames. We accepted the most frequent track only when it had at least 15 detections and a strict lead over the next candidate. The selected track remained fixed. Neither radio coordinates nor simulator labels resolved ties or gaps. The framing targeted one subject per recording, so this test does not establish association accuracy in dense traffic.
 
 ### B. Report timing and paired displacement
 
@@ -38,7 +40,7 @@ S=\frac{1000}{f}\left\lVert\frac{1}{|I|}
 \qquad |I|\ge 2.
 $$
 
-We issued a warning for $S\ge5$. The score is a scaled tangent-plane difference, approximately milliradians near the principal point. Averaging the vectors allows oppositely signed errors to cancel. The projected reference point and the lower optical anchor need not coincide even with an accurate report. We retained unsupported windows separately.
+We issued a warning for $S\ge5$. The score is a scaled tangent-plane difference, approximately milliradians near the principal point. Averaging the vectors allows oppositely signed errors to cancel. Even an accurate report can differ from the estimated optical anchor because of image localization error or a difference in the physical reference point. We retained unsupported windows separately.
 
 ### D. Estimands and replication
 
