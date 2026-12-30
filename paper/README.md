@@ -22,6 +22,8 @@ The [signed discrepancy study](../docs/PROJECTION_DISPLAY_REFERENCE.md) holds th
 
 The [common threshold bound](../docs/PROJECTION_COMMON_THRESHOLD.md) in Section VI uses the same controls to set and assess a boundary. The [transfer calculation](../docs/PROJECTION_COMMON_TRANSFER.md) uses other simulated reports on the same recordings. The [weighting comparison](../docs/PROJECTION_COMMON_WEIGHT.md) explains the distinction between pooling windows and averaging the nine passage rates.
 
+The [warning unit comparison](../docs/PROJECTION_COMMON_ENCOUNTER.md) uses the same complete encounters for both rates in Section VI. The [encounter calibration](../docs/PROJECTION_PEAK.md) and [recording mix](../docs/PROJECTION_PEAK_MIX.md) are secondary analyses. They do not change the primary image warning threshold.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.

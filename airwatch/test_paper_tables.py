@@ -183,6 +183,22 @@ class Tables(unittest.TestCase):
             for value in (pooled, w['passage_mean_pct']):
                 self.assertIn(f"{float(value['average']):.2f}"+r'\%', doc)
 
+    def test_warning_unit(self):
+        main = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        with (ROOT/'docs/metrics/projection_common_encounter.csv').open(encoding='utf8') as f:
+            data = {r['measure']: r for r in csv.DictReader(f) if
+                    (r['clock'], r['rule'], r['axis']) == ('shared', 'original', 'control')}
+        for field, unit in [('complete_window_pct', 'window'), ('encounter_pct', 'encounter')]:
+            value = float(data[field]['average'])
+            for doc in (main, outline):
+                self.assertIn(f'{value:.2f}'+r'\% per '+unit, doc)
+        n = data['complete_window_ok']['panels_true']
+        self.assertEqual(n, data['complete']['repeats'])
+        self.assertEqual(n, data['lost_at_encounter']['panels_true'])
+        self.assertEqual(data['encounter_ok']['panels_true'], '0')
+        self.assertIn(f'All {n} repeats met the limit per window and none per encounter', main)
+
     def test_selected_distance_limits(self):
         main = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
