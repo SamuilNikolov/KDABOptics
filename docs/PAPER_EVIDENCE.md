@@ -4,6 +4,8 @@ The [LaTeX manuscript and outline](../paper/README.md) develop the geometry and 
 
 The [signed distance analysis](PROJECTION_BEARING.md) provides the metric discrepancy estimates for Section V. Its separate regression tests verify the original window counts and sign errors against the published summaries. Fitting a [constant horizontal vector](PROJECTION_VECTOR.md) across each complete encounter gave a median error of 72.65 m. The [reference calculation](PROJECTION_VECTOR_LIMITS.md) retained a median error of 71.59 m with exact bearings at the true measurement epochs. The single signed distance and the vector estimate have different targets.
 
+The [calibration transfer](PROJECTION_CORRELATION_TRANSFER.md) holds the evaluation reports fixed while changing which temporal error model supplies the training controls. The original 95th percentile norm calibration warned on 577 windows, compared with 1,328 when calibrated on independent errors.
+
 The [correlation replay](PROJECTION_CORRELATION.md) varies the simulated position errors at the original fixed threshold. With the same marginal standard deviations, unshifted warnings ranged from 303 to 1,155 on the same 11,102 usable windows.
 
 The [covariance study](PROJECTION_VECTOR_COVARIANCE.md) traces the uncertainty ellipse in Section V to the simulated position error process. The [manuscript checks](../airwatch/test_paper_tables.py) reconcile the fitted displacement errors, ellipse exceedances and omission ranges in the text with the original aggregate rows.

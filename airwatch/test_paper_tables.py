@@ -99,6 +99,23 @@ class Tables(unittest.TestCase):
                     low, high = (float(r['passage_'+s+'_outside_pct']) for s in ('min', 'max'))
                     self.assertIn(f'{low:.2f}--{high:.2f}'+r'\%', body)
 
+    def test_correlation_transfer_text(self):
+        src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        para, = [p for p in src.split('\n\n') if p.startswith('At the fixed norm threshold')]
+        fixed = [record('projection_correlation', axis='control', rho=r) for r in (0.0, 0.9)]
+        self.assertEqual(fixed[0]['usable'], fixed[1]['usable'])
+        low, high = (int(r['warnings']) for r in fixed)
+        self.assertIn(f"from {low:,} to {high:,} of {int(fixed[0]['usable']):,}", para)
+        key = dict(train_rho=0.0, eval_rho=0.59049)
+        control = record('projection_correlation_transfer', axis='control', **key)
+        self.assertIn(f"from {int(control['previous']):,} to {int(control['event']):,}", para)
+        ahead = record('projection_correlation_transfer', axis='along', shift_m=25, **key)
+        self.assertIn(f"{int(ahead['both_quiet']):,} controls", para)
+        a = int(ahead['previous']) - int(ahead['loss_eligibility'])
+        b = int(ahead['event']) - int(ahead['gain_eligibility'])
+        self.assertEqual(b-a, int(ahead['gain_both'])-int(ahead['loss_both']))
+        self.assertIn(f"from {a:,} to {b:,}", para)
+
     def test_calibrated_persistence(self):
         for axis, counts in [('along', (24, 239, 510)), ('up', (7654, 6458, 0))]:
             for rule, n in zip(('norm', 'weighted', 'horizontal'), counts, strict=True):

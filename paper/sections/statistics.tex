@@ -7,11 +7,11 @@ Let $\mathbf{a}_i$ denote the selected anchor. For the set $I$ of valid report a
 \end{equation}
 We required at least two pairs. Opposing errors can cancel in the vector average. Near the principal point, $S$ approximates the magnitude of the mean angular residual in milliradians. We used $S\geq5$ as an experimental warning threshold.
 
-Each of the 55 recordings was paired with 96 report histories. Three disjoint windows per history gave 15,840 scheduled comparisons. We counted warnings without an injected displacement as false alarms in simulation. The control reports retained position and timing errors.
+Three disjoint windows for each of 96 histories and 55 recordings gave 15,840 comparisons. Unshifted controls retained position and timing errors. We counted control warnings as false alarms in simulation.
 
-A \emph{new warning} required a quiet control with exactly the same contributing reports. We also counted each recording and history pair once as an encounter replay. A single warning in any usable window sufficed. For a new encounter warning we required three matched windows and a quiet control throughout. Only the experiment provides this control.
+A \emph{new warning} required a quiet control with the same contributing reports. Each recording and history defined one encounter replay. Any usable window could trigger an encounter warning. A new one required three matched windows and a quiet control throughout. Only the experiment provides this control.
 
-Let $x$ and $y$ denote the horizontal and vertical components of the mean residual after scaling by $1000/f$. In an exploratory comparison we evaluated $|x|$ and $\sqrt{x^2+(0.6y)^2}$ alongside $S$. We chose 0.6 from the ratio of the simulated horizontal and vertical error standard deviations. This approximation neglects the effects of perspective, timing and optical errors on the two components.
+For horizontal and vertical components $x,y$ of the scaled mean residual, we also tested $|x|$ and $\sqrt{x^2+(0.6y)^2}$. The weight 0.6 is the ratio of simulated horizontal to vertical error standard deviations. It neglects perspective, timing and optical errors.
 
 For each aircraft model, the 95th percentile of usable unshifted scores from the other four models set the cutoff. We also tested $S$ at the 99th percentile. We used rank $1+\lceil q(n-1)\rceil$ for $n$ sorted scores and quantile $q$. We recomputed image membership after shifts of $\pm25$~m in height.
 
@@ -33,7 +33,7 @@ where $H$ denotes the east and north components. We averaged $z_i$ over the same
 Let $\alpha_i$ be the clockwise horizontal angle from the bearing, reversed for approaching motion, to the course. With the same pairs and sign convention, an injected forward component $d_F$ and rightward component $d_R$ change the oriented distance by $d_F\sin\alpha_i+d_R\cos\alpha_i$ per pair. We compared the window estimate with $d_R$.
 
 \subsection{Horizontal displacement over an encounter}
-We also asked whether the change in bearing during a complete encounter sufficed to estimate both horizontal components of a constant displacement $\mathbf d$. Let $A$ have rows $\mathbf n_i=(b_{N,i},-b_{E,i})$ and let $\mathbf z$ contain the distances in~(\ref{eq:bearing}) before sign reversal. We used the ordinary least-squares estimate $\hat{\mathbf d}=G\mathbf z$, where $G=(A^\mathsf{T}A)^{-1}A^\mathsf{T}$ for a rank-two design. We repeated the fit using exact bearings at the simulated measurement times on the same reports.
+To estimate a constant horizontal displacement $\mathbf d$ over a complete encounter, we formed $A$ with rows $\mathbf n_i=(b_{N,i},-b_{E,i})$ and stacked the distances in~(\ref{eq:bearing}) before sign reversal in $\mathbf z$. For rank two, the least-squares estimate is $\hat{\mathbf d}=G\mathbf z$, where $G=(A^\mathsf{T}A)^{-1}A^\mathsf{T}$. We repeated the fit on the same reports with exact bearings at measurement time.
 
 With the bearings fixed, horizontal report errors contribute covariance $K$ to $\mathbf z$ and $C$ to $\hat{\mathbf d}$, where
 \begin{equation}
