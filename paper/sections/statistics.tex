@@ -7,7 +7,7 @@ Let $\mathbf{a}_i$ denote the selected anchor. For the set $I$ of valid report a
 \end{equation}
 We required at least two pairs. Opposing errors can cancel in the vector average. Near the principal point, $S$ approximates the magnitude of the mean angular residual in milliradians. We used $S\geq5$ as an experimental warning threshold.
 
-Three disjoint windows per history gave $55\times96\times3=15{,}840$ scheduled comparisons per condition. We report coverage and warning fractions per scheduled and per usable window. A warning without an injection counts as a false warning even though the report retains measurement and timing errors.
+Three disjoint windows per history gave $55\times96\times3=15{,}840$ scheduled comparisons per condition. We report coverage and warning fractions per scheduled and per usable window. We counted unshifted warnings as false alarms in simulation. The original reports retained position and timing errors.
 
 A \emph{new warning} required a quiet control with exactly the same contributing reports. Only the experiment provides this paired control. A field system would see the received stream alone.
 
@@ -38,7 +38,9 @@ We replaced each measured anchor in~(\ref{eq:score}) with the projection of the 
 
 We varied each requested exposure time by $\pm25$~ms. At 30~Hz with age estimates in 25~ms increments, all ties and eligibility limits fall on a $1/120$~s grid. We sampled each boundary and midpoint to enumerate frame choices, first for a common offset and then independently for each report.
 
-For the additional 100~ms of report age we required identical frame choices and at least two common reports across both ages and both displacement conditions. For each window we subtracted the original new-warning indicator from that at the greater age. Summing the minima and maxima over windows gave bounds on the net change.
+To examine alignment sensitivity, we translated both mean residuals by a common vector of length at most $f/1000$ pixels (8.13--14.66 pixels across lenses). We kept report membership fixed. A new warning persists for every such translation exactly when the control score is below four and the displaced score is at least six. We checked both inequalities for each exposure choice.
+
+We also compared two report ages 100~ms apart, requiring identical frames and report membership across ages and displacements. For each window we subtracted the original new-warning indicator from that at the greater age. Summing the minima and maxima gave bounds on the net change.
 
 In a separate experiment the displacement began at 6~s as a step or a 6~s linear ramp. After the first four reports we advanced one receipt at a time, requiring a valid newest pair. A first warning required a quiet, usable baseline, identical report membership at the decision, and no earlier or simultaneous control warning. We retained all 5,280 histories.
 

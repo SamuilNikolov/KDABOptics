@@ -3,12 +3,12 @@ An oblique view makes forward motion and timing error more apparent. It also mak
 
 Even with exact image points, the reports retain position and timing errors. The 523 control warnings common to both calculations cannot be attributed to image localization alone.
 
-The choice of denominator also affected the comparison between trackers. Silhouette warned in 1,762 of 11,195 usable control windows and Guarded in 756 of 11,102. On the 7,971 windows with identical report membership, the ordering reversed. Guarded alone warned in 195 and Silhouette alone in 135. The trackers could still select different objects.
+Silhouette warned in 1,762 of 11,195 usable controls and Guarded in 756 of 11,102. On 7,971 windows with identical reports the ordering reversed. Guarded alone warned in 195 and Silhouette alone in 135. The trackers could still select different objects.
 
 \subsection{Limits on a detectable displacement}
 After inspecting the fixed-threshold results, we considered three illustrative criteria. We required at least two-thirds coverage, warnings in at least 90\% of usable displaced windows, and warnings in at most 5\% of usable controls. No tested displacement satisfied all three at that level and every larger level in the same direction through 100~m.
 
 \subsection{Proposed rooftop measurements}
-We plan to record continuously during scheduled observation periods so that an absent report cannot prevent image collection. We will check the camera model against surveyed landmarks withheld from calibration and log exposure and receipt times separately. Reviewers will mark visible aircraft and ambiguous tracks before seeing the reports. We will reserve entire recording sessions for evaluation.
+We plan to record continuously, including periods with missing reports. We will check the camera against surveyed landmarks withheld from calibration and log exposure and receipt times separately. Residuals at those landmarks cannot guarantee the same alignment accuracy across the image. Reviewers will mark visible aircraft and ambiguous tracks before seeing reports. Entire sessions will be reserved for evaluation.
 
 Replaying a displaced copy of the reports against the field imagery would measure the response to a known change. Estimating absolute position error would require a separate, time-referenced trajectory of known accuracy. All results reported here are simulated.

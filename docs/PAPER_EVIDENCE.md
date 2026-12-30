@@ -4,6 +4,8 @@ The [LaTeX manuscript and outline](../paper/README.md) develop the geometry and 
 
 The [signed distance analysis](PROJECTION_BEARING.md) provides the metric discrepancy estimates for Section V. Its separate regression tests verify the original window counts and sign errors against the published summaries.
 
+The [alignment study](PROJECTION_ALIGNMENT.md) tests the proposed geometric tolerance together with the exposure interval. It distinguishes persistence of an individual decision from the effect of one shift across a recording.
+
 ## Verify the public evidence
 
 From the repository root, run the [public arithmetic audit](../airwatch/paper_audit.py) with Python 3.11 or later. It needs no installed packages, graphics hardware, network, model weights or raw recordings.

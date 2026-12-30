@@ -27,6 +27,8 @@ Use an approved observation location, passive reception and offline processing. 
 2. Recover the exposure midpoint at the chosen reference row. Correct for actual sensor row after orientation and crop, or bound the timing variation. Measure the camera clock drift with the [independent exposure audit](EXPOSURE_CLOCK.md). Set the jitter allowance from the device checks before inspecting aircraft tracks.
 3. For the proposed precision pilot use a 25 ms camera-side absolute uncertainty budget including any remaining row error. Require all check events to pass. At 60 m/s, 25 ms corresponds to 1.5 m of travel before projection. This budget does not cover report age. Retain the full uncertainty interval and record failures. Split clock discontinuities into separate segments.
 
+The [joint sensitivity analysis](PROJECTION_ALIGNMENT.md) applied both proposed allowances to the simulated comparisons. A 25 m forward displacement introduced 920 new warnings. Of these, 826 persisted across the timing interval and 172 persisted under both timing and alignment changes. Save the actual signed residuals at the rooftop, even if a segment passes both checks.
+
 ## 3. Preserve the time represented by each report
 
 The U.S. ADS-B Out requirement specifies **at least** one position and velocity transmission per second in flight or moving on the surface. Its total measurement-to-transmission limit is 2.0 s, with compensation required for latency above 0.6 s. Those limits do not establish receiver or API delivery time. The simulated 1 Hz cadence, 500 ms common age, jitter and loss are experiment settings. [14 CFR § 91.227(e)](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-C/section-91.227#p-91.227(e))
