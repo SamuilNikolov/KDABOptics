@@ -1,14 +1,20 @@
 \subsection{What a warning establishes}
 An oblique view makes forward motion and timing error more apparent. It also makes an along-track discrepancy harder to distinguish from a lateral one. The distance in~(\ref{eq:bearing}) constrains only one horizontal component.
 
-The response to an unchanged report depends on the assumed position errors. The simulation specifies those errors. A field recording ordinarily supplies only the sum in~(\ref{eq:terms}).
+For a camera with a horizontal optical axis and no roll, a change in reported height affects neither $X_i$ nor $Z_i$ in~(\ref{eq:projection}). The horizontal score then cannot register the change except through the image boundary. Our cameras pointed slightly downward. The additional sensitivity to forward displacement in Table~\ref{tab:scores} came at the expense of nearly all sensitivity to height.
+
+A field recording ordinarily supplies only the sum in~(\ref{eq:terms}). The simulation specifies each error separately. Its unshifted warning fraction therefore depends on the assumed distribution of position errors.
 
 Silhouette warned in 1,762 of 11,195 usable controls and Guarded in 756 of 11,102. On 7,971 windows with identical reports the ordering reversed. Guarded alone warned in 195 and Silhouette alone in 135. The trackers could still select different objects.
 
 \subsection{Limits on a detectable displacement}
-After inspecting the fixed-threshold results, we considered three illustrative criteria. We required at least two-thirds coverage, warnings in at least 90\% of usable displaced windows, and warnings in at most 5\% of usable controls. No tested displacement satisfied all three at that level and every larger level in the same direction through 100~m.
+After inspecting the fixed-threshold results, we considered three illustrative criteria. We required at least two-thirds coverage, warnings in at least 90\% of usable displaced windows, and warnings in at most 5\% of usable controls. For the two norm thresholds in Fig.~\ref{fig:response}, no horizontal displacement satisfied all three at that level and every larger tested level in the same direction through 100~m.
+
+Repeating the report simulation samples timing, packet loss and position error on the same recorded motion. It supplies no additional flights. The omission ranges describe sensitivity to the particular passages and calibration histories. They do not measure uncertainty for a new airport or camera.
 
 \subsection{Proposed rooftop measurements}
-We plan to record continuously, including periods with missing reports. We will check the camera against surveyed landmarks withheld from calibration and log exposure and receipt times separately. Residuals at those landmarks cannot guarantee the same alignment accuracy across the image. Reviewers will mark visible aircraft and ambiguous tracks before seeing reports. Entire sessions will be reserved for evaluation.
+We plan to record continuously, including periods with missing reports. We will check the fixed camera against surveyed landmarks withheld from calibration and time the exposures against independently recorded events. We will retain the represented position time, where known, separately from receipt time. If the position time is uncertain, we will report whether the decision changes over the admissible interval.
+
+Reviewers will mark visible aircraft and ambiguous tracks before seeing reports. Entire sessions will be reserved for evaluation. We will count encounters with no reliable association separately and retain missing comparisons within each linked encounter.
 
 Replaying a displaced copy of the reports against the field imagery would measure the response to a known change. Estimating absolute position error would require a separate, time-referenced trajectory of known accuracy. All results reported here are simulated.

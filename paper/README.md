@@ -12,6 +12,8 @@ python -B paper/build.py Results/PlansReview
 
 Open `outline.pdf` and `main.pdf` in the output directory. The accompanying `PLANS-LaTeX.zip` contains both LaTeX entry points, section files, references and two generated vector figures. It can be opened as an independent LaTeX project. Select `main.tex` for the paper. To build just the portable package, add `--source-only`. To compile offline after caching TeX resources, use `--cached`.
 
+To verify all three numerical tables directly against the public summaries, run `python -B -S -m unittest airwatch.test_paper_tables`. Table III restricts displaced cases to windows with a common quiet control under both rules. See the [score calibration](../docs/PROJECTION_AXIS_CUTOFF.md) and [reported height experiment](../docs/PROJECTION_HEIGHT.md) for the corresponding totals on each rule’s own support.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.

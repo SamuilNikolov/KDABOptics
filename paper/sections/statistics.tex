@@ -11,10 +11,12 @@ Three disjoint windows per history gave $55\times96\times3=15{,}840$ scheduled c
 
 A \emph{new warning} required a quiet control with exactly the same contributing reports. Only the experiment provides this paired control. A field system would see the received stream alone.
 
+In an exploratory comparison we replaced the norm in~(\ref{eq:score}) with the absolute horizontal component of the mean residual, retaining the scale factor. For each aircraft model we set separate thresholds at the 95th and 99th percentiles of usable unshifted scores from the other four models. For $n$ sorted scores and quantile $q$ we used rank $1+\lceil q(n-1)\rceil$. To test sensitivity to reported height we changed the up coordinate by $\pm10$ and $\pm25$~m and recomputed image membership. For combined shifts we compared each forward displacement with a control at the same height.
+
 \begin{figure*}[t]
 \centering
 \includegraphics[width=.96\textwidth]{figures/response.pdf}
-\caption{Response to signed displacements of the simulated reports. Positive values indicate forward or rightward displacement. Panels A and B count warnings among usable windows. Panel C gives the fraction of all scheduled windows that could be evaluated. Each curve uses the same recorded images.}
+\caption{Response to signed displacements of the simulated reports. Positive values indicate forward or rightward displacement. Panels A and B give the fraction of usable windows warned by the norm at five and at the calibrated 99th percentile, respectively. Panel C gives the fraction of all scheduled windows that could be evaluated. Each curve uses the same recorded images.}
 \label{fig:response}
 \end{figure*}
 

@@ -12,6 +12,8 @@ The [signed decomposition](PROJECTION_TERMS.md) verifies the three terms of the 
 
 The [directional threshold comparison](PROJECTION_AXIS_CUTOFF.md) separates the effect of using the horizontal coordinate from that of changing the calibration. Within 10,183 windows where both controls were quiet, a 25 m forward change triggered 1,872 warnings with the horizontal score and 592 with the norm.
 
+The [height comparison](PROJECTION_HEIGHT.md) supplies the vertical offsets in Table III. Raising the reported position 25 m produced 9,588 warnings with the calibrated norm and one with the horizontal component on the same 10,183 quiet controls. The [table checks](../airwatch/test_paper_tables.py) verify all numerical rows of the three LaTeX tables against four public inputs.
+
 ## Verify the public evidence
 
 From the repository root, run the [public arithmetic audit](../airwatch/paper_audit.py) with Python 3.11 or later. It needs no installed packages, graphics hardware, network, model weights or raw recordings.
