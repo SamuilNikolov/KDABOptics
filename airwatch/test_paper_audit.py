@@ -1,0 +1,63 @@
+import csv
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+from .paper_audit import METRICS, audit
+
+
+class PaperAudit(unittest.TestCase):
+    def test_denominators_are_distinct(self):
+        rows = audit()
+        self.assertEqual(rows['Fixed right 100 m | usable']['percent'], 100.)
+        self.assertEqual(rows['New right 100 m | same reports']['denominator'], 6287)
+        self.assertEqual(rows['New right 100 m | usable control']['denominator'], 11102)
+        self.assertEqual(rows['New right 100 m | all scheduled']['denominator'], 15840)
+        self.assertEqual(rows['New right 100 m | all scheduled']['count'], 5973)
+        self.assertEqual(rows['Incremental at 4 s | step right 25 m']['count'], 3375)
+        self.assertEqual(rows['Control by 8 s | quiet start']['denominator'], 3523)
+        self.assertEqual(rows['Valid training omissions | motion']['count'], 292)
+        self.assertEqual(rows['Qualifying signed series | pooled']['count'], 0)
+        self.assertEqual(rows['Qualifying signed series | balanced']['denominator'], 64)
+
+    def test_corrupted_public_rows(self):
+        cases = [('report_projection', 'matched_control', '9999'),
+                 ('projection_support', 'changed_mask', '1'),
+                 ('projection_thresholds', 'own_only_warning', '312'),
+                 ('projection_thresholds', 'omit_low_coverage', '0.99999'),
+                 ('projection_thresholds', 'balanced_min_m', '25'),
+                 ('projection_thresholds', 'pooled_min_m', '100'),
+                 ('projection_motion', 'original_flagged', '0'),
+                 ('projection_refit', 'valid_omissions', '0'),
+                 ('projection_refit', 'balanced_yield', 'nan'),
+                 ('projection_onset', 'warning_median_s', '7.5'),
+                 ('projection_onset', 'incremental_3s', '10000')]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in {name for name, _, _ in cases}:
+                shutil.copyfile(METRICS/(name+'.csv'), root/(name+'.csv'))
+            for name, field, value in cases:
+                with self.subTest(table=name, field=field):
+                    path = root/(name+'.csv')
+                    with path.open(newline='') as f:
+                        rows = list(csv.DictReader(f))
+                    target = rows[1] if field == 'pooled_min_m' else rows[0]
+                    self.assertNotEqual(target[field], value)
+                    target[field] = value
+                    with path.open('w', newline='') as f:
+                        writer = csv.DictWriter(f, fieldnames=rows[0])
+                        writer.writeheader()
+                        writer.writerows(rows)
+                    with self.assertRaises(ValueError):
+                        audit(root)
+                    shutil.copyfile(METRICS/path.name, path)
+
+    def test_incomplete_or_duplicate_grid(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/'report_projection.csv'
+            lines = (METRICS/path.name).read_text().splitlines()
+            for malformed in [lines[:-1], lines+[lines[-1]], [lines[0]+',axis', *lines[1:]]]:
+                path.write_text('\n'.join(malformed))
+                with self.assertRaises(ValueError):
+                    audit(path.parent)

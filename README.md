@@ -12,7 +12,9 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
-[Paper evidence and reproducible figure](docs/PAPER_EVIDENCE.md) · [Threshold and coverage tradeoffs](docs/PROJECTION_THRESHOLDS.md)
+[Paper evidence and three reproducible figures](docs/PAPER_EVIDENCE.md) · [Threshold and coverage tradeoffs](docs/PROJECTION_THRESHOLDS.md) · [Rooftop validation plan](docs/ROOFTOP_VALIDATION.md)
+
+Run `python -B -S -m airwatch.paper_audit` from the repository root to [verify the published counts](docs/PAPER_EVIDENCE.md#verify-the-public-evidence) with standard Python and no simulator.
 
 **[Compare a 1 Hz report directly with a calibrated image](docs/REPORT_PROJECTION.md)**. The single-camera experiment separates lateral and along-track errors, timing uncertainty and missed observations. It includes a [frozen protocol](docs/PROJECTION_PLAN.md) and paired aggregate data for two recognition profiles.
 

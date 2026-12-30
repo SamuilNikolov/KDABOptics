@@ -2,6 +2,29 @@
 
 Working results for the KDAB optical integrity paper. The primary evidence is simulated. The following claims apply to the tested camera geometry and observation schedule.
 
+## Verify the public evidence
+
+From the repository root, run the [public arithmetic audit](../airwatch/paper_audit.py) with Python 3.11 or later. It needs no installed packages, graphics hardware, network, model weights or raw recordings.
+
+```powershell
+python -B -S -m airwatch.paper_audit
+```
+
+Add `--json` for the 33 counts, denominators and percentages in machine-readable form. The command checks 2,912 rows across six tables and validates the input series for all three figures. An inconsistency returns a nonzero exit status. To repeat the regression checks, run `python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_figure airwatch.test_projection_onset_figure airwatch.test_projection_support_figure`.
+
+| Published input | Rows | Checks |
+|---|---:|---|
+| [Projected reports](metrics/report_projection.csv) | 264 | Treatment grid, scheduled and matched counts, warning gains and losses |
+| [Thresholds](metrics/projection_thresholds.csv) | 528 | Equal-passage fractions, omission bounds, model pairing and operational criteria at every signed level |
+| [Motion screening](metrics/projection_motion.csv) | 528 | Recording attrition and consistency with unscreened counts |
+| [Training and test choices](metrics/projection_refit.csv) | 1,056 | Training deletion totals, frozen fold summaries, coverage and paired changes |
+| [Time to alert](metrics/projection_onset.csv) | 272 | Cumulative counts, first-warning medians and mutually exclusive outcomes |
+| [Comparison availability](metrics/projection_support.csv) | 264 | Missing report and window partitions, changes of support and packet inclusion |
+
+For example, the same 5,973 new warnings at 100 m rightward represent 95.0% of windows with identical reports, 53.8% of usable controls or 37.7% of all scheduled windows. The denominator determines which question each fraction answers.
+
+This audit checks arithmetic and consistency across public summaries. It cannot recover track assignments, refit omitted training records or verify sensor data from aggregates. Replaying those operations requires the versioned private inputs listed in each linked study. Matplotlib is optional for generating the figures.
+
 ## Candidate results paragraph
 
 We compared independent, image-derived aircraft tracks with the projected positions of simulated 1 Hz ADS-B reports in 55 KDAB recordings. The recordings represent nine simulated passages under multiple camera and weather configurations. At a fixed threshold the Guarded profile supported 11,102 of 15,840 scheduled four-report comparisons. Of these, 6.8% triggered warnings without an injected offset, 14.6% with a 25 m forward offset and 100% with a 25 m rightward offset. Calibrating the threshold on the other aircraft seeds reduced the unshifted warning fraction to 1.7% but also reduced the rightward response to 26.6%. At 100 m rightward displacement, only 49.8% of scheduled comparisons remained usable. These results identify a tradeoff between directional sensitivity, false warnings and the availability of optical evidence. A detectable shift cannot be characterized by distance alone.
