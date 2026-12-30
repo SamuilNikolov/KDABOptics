@@ -18,6 +18,8 @@ The [signed distance analysis](PROJECTION_BEARING.md) provides the metric discre
 
 The [signed distances on warning windows](PROJECTION_DISPLAY.md) reveal a large error in a single recording. The 90th percentile absolute lateral estimate without displacement was 4.22 m across usable windows and 74.21 m among warnings. On the same 756 warning windows, [substitution of the projected aircraft origin](PROJECTION_DISPLAY_REFERENCE.md) reduced the latter value to 5.08 m. All 188 estimates of at least 25 m came from one recording and fell below 25 m after substitution.
 
+The [report covariance calculation](PROJECTION_DISPLAY_UNCERTAINTY.md) uses the same unshifted reports. With exact bearings at measurement time, 4.60% of the usable estimates fell outside nominal 95% limits. Among the original warning windows the fraction was 10.85%.
+
 The [comparison of rendered settings](PROJECTION_SKY.md) pairs each sky with noon. Of 264 new forward warnings at noon, 252 had no usable sunset counterpart. Matching reports and exposure times on quiet controls gave 9 warnings at noon and 17 at sunset. Exposure values also changed.
 
 The [acquisition analysis](PROJECTION_ACQUISITION.md) projects exact image points on the planned schedule before imposing the recorded track selection. At sunset this step retained 45.3% of the usable analytical windows and 2.4% of the new 25 m forward warnings. These are diagnostic projections only.

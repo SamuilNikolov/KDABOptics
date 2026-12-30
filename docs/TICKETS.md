@@ -303,7 +303,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-587 | P0 | Done | What lateral discrepancy would the test display on a warning? | [Display estimates](PROJECTION_DISPLAY.md). On unshifted reports 188 of 756 warned windows showed at least 25 m of apparent lateral displacement. All came from one recording. |
 | KD-588 | P0 | Done | Does replacing the image point remove the large apparent lateral discrepancies? | [Reference substitution](PROJECTION_DISPLAY_REFERENCE.md). The same 188 unshifted windows fell below 25 m and ceased to warn. The median absolute distance fell from 57.76 to 1.48 m on this subset. |
 | KD-589 | P0 | Done | What should the paper say about signed distances when the camera warns? | [Manuscript](../paper/sections/results.tex) and [overlap audit](PROJECTION_DISPLAY_REFERENCE.md#how-often-did-the-same-images-recur). The 188 windows used 73 distinct exposures. On the fixed set of 756 warnings the 90th percentile fell from 74.21 to 5.08 m. |
-| KD-590 | P0 | Active | Can the simulated report uncertainty explain the apparent lateral distances? | [Uncertainty plan](PROJECTION_DISPLAY_UNCERTAINTY_PLAN.md). Compare measured, exposure and measurement-time bearings on matched unshifted reports. Retain the original warning selection. |
+| KD-590 | P0 | Done | Can the simulated report uncertainty explain the apparent lateral distances? | [Report-only limits](PROJECTION_DISPLAY_UNCERTAINTY.md). With exact measurement bearings 511 of 11,102 estimates fell outside the limits, including 82 of the 756 original warnings. |
+| KD-591 | P0 | Active | How much does reusing noisy reports matter after a warning? | [Independent noise comparison](PROJECTION_DISPLAY_REDRAW_PLAN.md). Hold membership and warnings fixed and calculate the expected exceedance under a fresh draw of the horizontal report errors. |
 
 ## How to use this board
 
