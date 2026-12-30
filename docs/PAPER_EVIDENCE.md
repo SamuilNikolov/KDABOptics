@@ -10,6 +10,8 @@ The [timing information analysis](PROJECTION_TIME_INFORMATION.md) gives the idea
 
 The [encounter timing analysis](PROJECTION_INTERVAL.md) extends the common offset to −125 through +25 ms. Of 498 nominal new forward warnings, 408 persisted. Among the 90 losses, 52 involved a control warning, 37 lost the displaced response with a quiet control and one lost paired support.
 
+The [first-warning comparison](PROJECTION_ONSET_INTERVAL.md) checks the four-second deadline over the same offset interval. Of 268 forward and 3,375 rightward step responses, 197 and 3,318 persisted. Among these persistent events, 28 and 458 changed first receipt. The unchanged stream retained 171 of its 187 four-second warnings. These are counts among repeated histories of nine passages.
+
 The [signed distance analysis](PROJECTION_BEARING.md) provides the metric discrepancy estimates for Section V. Its separate regression tests verify the original window counts and sign errors against the published summaries. Fitting a [constant horizontal vector](PROJECTION_VECTOR.md) across each complete encounter gave a median error of 72.65 m. The [reference calculation](PROJECTION_VECTOR_LIMITS.md) retained a median error of 71.59 m with exact bearings at the true measurement epochs. The single signed distance and the vector estimate have different targets.
 
 The [comparison of rendered settings](PROJECTION_SKY.md) pairs each sky with noon. Of 264 new forward warnings at noon, 252 had no usable sunset counterpart. Matching reports and exposure times on quiet controls gave 9 warnings at noon and 17 at sunset. Exposure values also changed.
@@ -50,7 +52,7 @@ From the repository root, run the [public arithmetic audit](../airwatch/paper_au
 python -B -S -m airwatch.paper_audit
 ```
 
-Add `--json` for the 43 counts, denominators and percentages in machine-readable form. The command checks 3,657 rows across ten tables and validates the input series for all three figures. An inconsistency returns a nonzero exit status. To repeat the regression checks, run `python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_figure airwatch.test_projection_onset_figure airwatch.test_projection_support_figure`.
+Add `--json` for the 61 counts, denominators and percentages in machine-readable form. The command checks 4,081 rows across 13 tables and validates the input series for the three evidence figures below. The manuscript includes the response and analytical geometry figures. An inconsistency returns a nonzero exit status. To repeat the regression checks, run `python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_figure airwatch.test_projection_onset_figure airwatch.test_projection_support_figure`.
 
 | Published input | Rows | Checks |
 |---|---:|---|
@@ -59,6 +61,9 @@ Add `--json` for the 43 counts, denominators and percentages in machine-readable
 | [Motion screening](metrics/projection_motion.csv) | 528 | Recording attrition and consistency with unscreened counts |
 | [Training and test choices](metrics/projection_refit.csv) | 1,056 | Training deletion totals, frozen fold summaries, coverage and paired changes |
 | [Time to alert](metrics/projection_onset.csv) | 272 | Cumulative counts, first-warning medians and mutually exclusive outcomes |
+| [Complete encounters](metrics/projection_encounter.csv) | 264 | Reconstruction of scheduled encounters from usable blocks and warnings, with paired changes |
+| [Common timing intervals](metrics/projection_interval.csv) | 80 | Nominal window and encounter counts, nested intervals, lost events and scheduled fractions |
+| [First response across alignments](metrics/projection_onset_interval.csv) | 80 | Quiet baselines, cumulative responses by four and eight seconds, changes in first receipt and loss partitions |
 | [Comparison availability](metrics/projection_support.csv) | 264 | Missing report and window partitions, changes of support and packet inclusion |
 | [Geometry](metrics/projection_geometry.csv) | 720 | Marginal totals, angle and range limits, missing comparisons and sparse groups |
 | [Detector development](metrics/training_phase.csv) | 3 | Motion overlap and proximity accounting across nine passages |

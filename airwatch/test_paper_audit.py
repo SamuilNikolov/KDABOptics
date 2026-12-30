@@ -22,7 +22,15 @@ class PaperAudit(unittest.TestCase):
         self.assertEqual(rows['Qualifying signed series | balanced']['denominator'], 64)
         self.assertEqual(rows['Ideal shift below 5 | along 25 m']['count'], 160)
         self.assertEqual(rows['Ideal shift below 5 | right 25 m']['count'], 0)
-        self.assertEqual(len(rows), 43)
+        self.assertEqual(len(rows), 61)
+        for axis, held, n, steps, initial, changed in [('control', 436, 474, 171, 187, 15),
+                                                      ('along', 408, 498, 197, 268, 28),
+                                                      ('right', 2899, 2971, 3318, 3375, 458)]:
+            for label, top, bottom in [('Persistent encounter '+axis+' | nominal events', held, n),
+                                       ('Persistent by 4 s '+axis+' | nominal events', steps, initial),
+                                       ('Persistent by 4 s '+axis+' | scheduled', steps, 5280),
+                                       ('First time changed '+axis+' | persistent by 4 s', changed, steps)]:
+                self.assertEqual((rows[label]['count'], rows[label]['denominator']), (top, bottom))
         self.assertEqual(rows['Training proximity within 50 ms']['count'], 1090)
         self.assertEqual(rows['Training proximity within 100 ms']['denominator'], 1179)
         self.assertEqual(rows['Camera A replay | exact frame outputs']['count'], 52494)
@@ -47,11 +55,24 @@ class PaperAudit(unittest.TestCase):
                  ('projection_refit', 'valid_omissions', '0'),
                  ('projection_refit', 'balanced_yield', 'nan'),
                  ('projection_onset', 'warning_median_s', '7.5'),
-                 ('projection_onset', 'incremental_3s', '10000')]
+                 ('projection_onset', 'incremental_3s', '10000'),
+                 ('projection_encounter', 'seen3_warn1', '0'),
+                 ('projection_encounter', 'blocks_usable', '0'),
+                 ('projection_interval', 'nominal', '101'),
+                 ('projection_interval', 'persistent', '101'),
+                 ('projection_interval', 'possible', '4'),
+                 ('projection_interval', 'stable_pooled_pct', '0.5'),
+                 ('projection_onset_interval', 'event_zero', '1'),
+                 ('projection_onset_interval', 'lost_mask', '1'),
+                 ('projection_onset_interval', 'span_7s', '2'),
+                 ('projection_onset_interval', 'moved', '3'),
+                 ('projection_onset_interval', 'deadline_s', '7'),
+                 ('projection_onset_interval', 'start_ms', '-100')]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for name in {name for name, _, _ in cases}:
                 shutil.copyfile(METRICS/(name+'.csv'), root/(name+'.csv'))
+            self.assertEqual(audit(root), audit())
             for name, field, value in cases:
                 with self.subTest(table=name, field=field):
                     path = root/(name+'.csv')

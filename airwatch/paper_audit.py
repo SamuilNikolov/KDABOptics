@@ -221,7 +221,7 @@ def geometry(root, raw):
     return grid
 
 
-def supplemental(root, name, keys, expected):
+def supplemental(root, name, keys, expected, fields=None, *, rates=False):
     records = {}
     with (root/(name+'.csv')).open(newline='', encoding='utf-8') as f:
         reader = csv.DictReader(f)
@@ -231,9 +231,12 @@ def supplemental(root, name, keys, expected):
             check(None not in r and None not in r.values(), name, reader.line_num)
             key = tuple(r[k] for k in keys)
             check(key in expected and key not in records, name, key)
-            values = {k: number(v) for k, v in r.items() if k not in keys}
+            use = fields if fields is not None else (k for k in r if k not in keys)
+            values = {k: number(r[k]) for k in use}
             for k, v in values.items():
-                if k not in ('max_label_error_px', 'median_gap_s', 'max_gap_s', 'max_abs_px'):
+                if rates and k.endswith(('_pct', '_pp')):
+                    check(v is not None and 0 <= v <= 100, name, key, k)
+                elif k not in ('max_label_error_px', 'median_gap_s', 'max_gap_s', 'max_abs_px'):
                     check(type(v) is int, name, key, k)
             records[key] = values
     check(records.keys() == expected, name, 'incomplete grid')
@@ -310,6 +313,119 @@ def provenance(root, raw):
     return training, replay, schedule
 
 
+def encounters(root, raw):
+    """Reconstruct the encounter distribution independently of the interval comparison."""
+    keys = ('profile', 'clock', 'axis', 'shift_m')
+    expected = {(p, c, a, str(m)) for p, c, a, m in raw}
+    cells = {(i, j): f'seen{i}_warn{j}' for i in range(4) for j in range(i+1)}
+    blocks = dict(usable='usable', warned='warnings', matched='matched', matched_control='matched_control',
+                  matched_warned='matched_warnings', new='gained_alerts', cleared='lost_alerts')
+    fields = (*cells.values(), *('blocks_'+k for k in blocks), 'scheduled', 'unobserved', 'incomplete',
+              'complete', 'complete_warning', 'incomplete_warning', 'any_warning', 'matched_none',
+              'matched_partial', 'matched_full', 'full_new', 'full_quiet_control', 'full_quiet',
+              'full_cleared', 'full_both', 'any_new_block', 'new_with_control', 'matched_new',
+              'partial_new_no_control', 'new_with_unmatched_control')
+    table = supplemental(root, 'projection_encounter', keys, expected, fields)
+    for k, r in table.items():
+        z = raw[*k[:3], int(k[-1])]
+        check(all(r['blocks_'+x] == z[y] for x, y in blocks.items()), k, 'encounter windows')
+        counts = {(i, j): r[v] for (i, j), v in cells.items()}
+        check(sum(counts.values()) == HISTORIES == r['scheduled']
+              and sum(i*n for (i, j), n in counts.items()) == z['usable']
+              and sum(j*n for (i, j), n in counts.items()) == z['warnings'], k, 'count from blocks')
+        check(r['unobserved'] == counts[0, 0] and r['complete'] == sum(counts[3, j] for j in range(4))
+              and r['complete_warning'] == r['complete']-counts[3, 0]
+              and r['complete']+r['incomplete']+r['unobserved'] == HISTORIES
+              and r['any_warning'] == sum(n for (_, j), n in counts.items() if j)
+              and r['any_warning'] == r['complete_warning']+r['incomplete_warning'], k, 'encounter support')
+        check(r['matched_none']+r['matched_partial']+r['matched_full'] == HISTORIES
+              and r['full_quiet']+r['full_new'] == r['full_quiet_control']
+              and r['full_quiet_control']+r['full_both']+r['full_cleared'] == r['matched_full'] <= r['complete']
+              and r['full_both']+r['full_new'] <= r['complete_warning']
+              and r['any_new_block'] == r['new_with_control']+r['matched_new'] <= z['gained_alerts']
+              and r['matched_new'] == r['full_new']+r['partial_new_no_control']+r['new_with_unmatched_control'],
+              k, 'paired encounters')
+    return table
+
+
+def sensitivity_rates(r, stable, lost, key):
+    for name, count in (('stable', stable), ('lost', lost)):
+        def val(s):
+            return r[name+'_'+s]
+        check(val('pooled_pct') == round(100.*count/r['scheduled'], 6)
+              and val('passages') == 9 == val('higher')+val('tied') and val('lower') == 0,
+              key, name, 'scheduled rate')
+        for u in ('passage', 'seed'):
+            check(val('omit_'+u+'_low_pp') <= val('equal_pp') <= val('omit_'+u+'_high_pp'),
+                  key, name, u, 'omissions')
+
+
+def intervals(root, raw, timing):
+    """Check zero offset, nested timing intervals and deadlines on the same scheduled histories."""
+    base = encounters(root, raw)
+    clocks, starts, units = ('shared', 'late100'), ('-25', '-125'), ('window', 'encounter')
+    arms = [(a, str(m)) for a, m in ARMS if abs(m) in (0, 25)]
+    fixed_keys = {(*pc, *arm, u, s) for pc in product(PROFILES, clocks) for arm, u, s in product(arms, units, starts)}
+    fixed = supplemental(root, 'projection_interval', ('profile', 'clock', 'axis', 'shift_m', 'unit', 'start_ms'),
+                         fixed_keys, rates=True)
+    for k, r in fixed.items():
+        m, unit = k[3:5]
+        b = base[k[:4]]
+        window = unit == 'window'
+        n = N if unit == 'window' else HISTORIES
+        chk = b['blocks_matched'] if window else b['matched_full']
+        control = m == '0'
+        if window:
+            eligible = chk if control else chk-b['blocks_matched_control']
+            nominal = b['blocks_warned' if control else 'blocks_new']
+        else:
+            eligible = chk if control else b['full_quiet_control']
+            nominal = b['complete_warning' if control else 'full_new']
+        check(r['scheduled'] == n and r['end_ms'] == 25 and r['nominal_support'] == chk
+              and r['nominal_eligible'] == eligible and r['nominal'] == nominal, k, 'nominal offset')
+        ref = fixed[*k[:-1], '-25']
+        check(r['persistent'] <= ref['persistent'] <= nominal == ref['nominal'] <= ref['possible'] <= r['possible']
+              and r['possible'] <= r['supported_any'] <= n
+              and r['persistent'] <= r['eligible_all'] <= r['supported_all'] <= chk
+              and r['persistent'] == r['same_window']+r['moving_window']
+              and (not window or not r['moving_window']), k, 'interval bounds')
+        check(nominal == r['persistent']+r['lost_support']+r['lost_control']+r['lost_warning']
+              and r['possible'] == nominal+r['gained']
+              and r['three_all'] == r['persistent']+r['three_false'] <= nominal <= r['three_any']
+              and r['three_any']+r['three_missed'] == r['possible'], k, 'interval events')
+        sensitivity_rates(r, r['persistent'], nominal-r['persistent'], k)
+    arms = [(s, a, str(m)) for s, a, m in CHANGES if m in (0, 25)]
+    grid = {(*pc, *arm, s, h) for pc in product(PROFILES, clocks)
+            for arm, s, h in product(arms, starts, ('4', '8'))}
+    roll = supplemental(root, 'projection_onset_interval',
+                        ('profile', 'clock', 'shape', 'axis', 'shift_m', 'start_ms', 'deadline_s'), grid, rates=True)
+    for k, r in roll.items():
+        p, c, shape, axis, m, start, h = k
+        b = timing[p, c, 'fixed', shape, axis, int(m)]
+        term = 'warned' if m == '0' else 'incremental'
+        check(r['scheduled'] == HISTORIES and r['end_ms'] == 25 and r['quiet_zero'] == b['quiet']
+              and (h != '8' or r['follow_zero'] == b['followed'])
+              and r['raw_zero'] == b[f'warned_{h}s'] and r['event_zero'] == b[f'{term}_{h}s'], k, 'onset at zero')
+        ref, late = roll[*k[:5], '-25', h], roll[*k[:-1], '8']
+        fields = ('quiet', 'follow', 'raw', 'event')
+        for x in fields:
+            check(r[x+'_all'] <= ref[x+'_all'] <= ref[x+'_zero'] == r[x+'_zero'] <= ref[x+'_any'] <= r[x+'_any'],
+                  k, 'timing bounds', x)
+        for tag in ('_all', '_zero', '_any'):
+            q, f, w, e = (r[x+tag] for x in fields)
+            check(HISTORIES >= q >= f >= w >= e and (m != '0' or w == e)
+                  and all(r[x+tag] <= late[x+tag] for x in fields), k, 'deadline', tag)
+        reasons = ('baseline', 'already', 'update', 'warning', 'control', 'mask')
+        lost = sum(r['lost_'+x] for x in reasons)
+        spans = [r[f'span_{j}s'] for j in range(8)]
+        check(r['event_zero'] == lost+r['event_all'] and r['event_any'] == r['event_zero']+r['gained']
+              and r['three_false'] <= lost and r['three_missed'] <= r['gained']
+              and sum(spans) == r['event_all'] and sum(spans[1:]) == r['moved'] and not any(spans[int(h):]),
+              k, 'losses and first times')
+        sensitivity_rates(r, r['event_all'], lost, k)
+    return fixed, roll
+
+
 def audit(root=METRICS):
     rule = (('rule', RULES),)
     raw = load(root, 'report_projection')
@@ -334,10 +450,11 @@ def audit(root=METRICS):
         onset(r, timing[*key[:3], 'control', *CONTROL], key)
     for module in (projection_figure, projection_onset_figure, projection_support_figure):
         module.series(root/module.SOURCE.name)
-    return headlines(raw, availability, cutoff, screen, fits, timing, geometry(root, raw), provenance(root, raw))
+    return headlines(raw, availability, cutoff, screen, fits, timing, geometry(root, raw),
+                     provenance(root, raw), intervals(root, raw, timing))
 
 
-def headlines(raw, availability, cutoff, screen, fits, timing, geometry_grid, optical):
+def headlines(raw, availability, cutoff, screen, fits, timing, geometry_grid, optical, sensitivity):
     pc = ('guarded', 'shared')
     fixed = (*pc, 'fixed')
     c = raw[*pc, *CONTROL]
@@ -395,6 +512,17 @@ def headlines(raw, availability, cutoff, screen, fits, timing, geometry_grid, op
         x = timing[*fixed, shape, axis, 25]
         add(f'Incremental at 4 s | {shape} {axis} 25 m', x['incremental_4s'], x['scheduled'])
     add('Control by 8 s | quiet start', h['warned'], h['quiet'])
+    block, rolling = sensitivity
+    for axis, m in (CONTROL, ('along', 25), ('right', 25)):
+        r = block[*pc, axis, str(m), 'encounter', '-125']
+        shape = 'step' if m else 'control'
+        t = rolling[*pc, shape, axis, str(m), '-125', '4']
+        add(f'Persistent encounter {axis} | nominal events', r['persistent'], r['nominal'])
+        add(f'Possible encounter {axis} | scheduled', r['possible'], HISTORIES)
+        add(f'Persistent by 4 s {axis} | nominal events', t['event_all'], t['event_zero'])
+        add(f'Persistent by 4 s {axis} | scheduled', t['event_all'], HISTORIES)
+        add(f'Possible by 4 s {axis} | scheduled', t['event_any'], HISTORIES)
+        add(f'First time changed {axis} | persistent by 4 s', t['moved'], t['event_all'])
     for axis in AXES:
         groups = [v for k, v in geometry_grid.items() if k[:4] == ('guarded', axis, 25, 'ideal_scaled')]
         low = [v for k, v in geometry_grid.items() if k[:4] == ('guarded', axis, 25, 'ideal_scaled')
@@ -416,7 +544,7 @@ if __name__ == '__main__':
     if args.json:
         print(json.dumps(results, indent=2, allow_nan=False))
     else:
-        print('Checked 3,657 public rows and three figure inputs.')
+        print('Checked 4,081 public rows and three figure inputs.')
         print('Guarded with shared timing except for paired profiles, training omissions and qualifying series.')
         for name, row in results.items():
             print(f"{name:<53} {row['count']:>6,} / {row['denominator']:>6,}   {row['percent']:6.2f}%")

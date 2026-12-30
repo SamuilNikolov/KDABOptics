@@ -171,6 +171,33 @@ class Tables(unittest.TestCase):
         self.assertEqual(b-a, int(ahead['gain_both'])-int(ahead['loss_both']))
         self.assertIn(f"from {a:,} to {b:,}", para)
 
+    def test_timing_intervals(self):
+        src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        block = src.split(r'\subsection{Warnings per encounter}')[1].split(r'\subsection')[0]
+        onset = src.split(r'\subsection{Report age and onset}')[1].split(r'\subsection')[0]
+        common = dict(start_ms=-125, end_ms=25)
+        def pair(rel, name):
+            return ' and '.join(f"{int(r[name]):,}" for r in rel)
+        fixed = [record('projection_interval', unit='encounter', axis=x, shift_m=25, **common)
+                 for x in ('along', 'right')]
+        step = [record('projection_onset_interval', shape='step', axis=x, shift_m=25, deadline_s=4, **common)
+                for x in ('along', 'right')]
+        control = record('projection_onset_interval', shape='control', deadline_s=4, **common)
+        self.assertIn(pair(fixed, 'persistent')+' persisted', block)
+        self.assertIn(pair(step, 'event_all')+' rightward', onset.replace(' forward and', ' and'))
+        self.assertIn(pair(step, 'moved')+' of these histories', onset)
+        self.assertIn(f"{control['event_all']} of {control['event_zero']} warnings", onset)
+        for document in (onset, outline):
+            for r in step:
+                self.assertIn(f"{int(r['event_zero']):,}", document)
+                self.assertIn(f"{int(r['event_all']):,}", document)
+        self.assertIn(pair(step, 'event_all')+' met the deadline', outline)
+        for r in fixed:
+            self.assertIn(f"{int(r['nominal']):,}", block)
+        self.assertIn('$[-125,+25]$~ms', onset)
+        self.assertIn('$[-125,+25]$~ms', block)
+
     def test_calibrated_persistence(self):
         for axis, counts in [('along', (24, 239, 510)), ('up', (7654, 6458, 0))]:
             for rule, n in zip(('norm', 'weighted', 'horizontal'), counts, strict=True):

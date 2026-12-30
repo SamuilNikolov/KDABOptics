@@ -14,6 +14,8 @@ Open `outline.pdf` and `main.pdf` in the output directory. The accompanying `PLA
 
 To verify all three numerical tables directly against the public summaries, run `python -B -S -m unittest airwatch.test_paper_tables`. Table III restricts displaced cases to windows with a common quiet control under all three calibrated rules. The [weighting comparison](../docs/PROJECTION_WEIGHT.md) gives the totals on each rule’s own support. The [margin replay](../docs/PROJECTION_WEIGHT_MARGIN.md) applies the proposed timing and alignment allowances. The same test command checks the two-component error and [uncertainty ellipse](../docs/PROJECTION_VECTOR_COVARIANCE.md) results in Section V.
 
+The [common timing interval](../docs/PROJECTION_INTERVAL.md) and [first-response study](../docs/PROJECTION_ONSET_INTERVAL.md) support Sections IV and V. Run `python -B -S -m airwatch.paper_audit` for the [public consistency checks](../docs/PAPER_EVIDENCE.md#verify-the-public-evidence). The timing results use a common offset from −125 to +25 ms throughout a replay. The nominal response count, the number meeting a deadline at every offset, and the number retaining the same first receipt answer different questions.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.

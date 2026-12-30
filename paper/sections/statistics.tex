@@ -44,7 +44,7 @@ With the bearings fixed, horizontal report errors contribute covariance $K$ to $
 Here $\sigma=3$~m, $\rho=0.9^5$, and the indices retain gaps in the scheduled sequence. We counted unshifted estimates outside the nominal 95\% Gaussian ellipse, $\hat{\mathbf d}^\mathsf{T} C^{-1}\hat{\mathbf d}>-2\ln(0.05)$. The ellipse excludes optical and timing errors. We also computed it with $\rho=0$ without changing the estimates.
 
 \subsection{Repeated measurements}
-We pooled windows, then weighted passages equally by dividing mean warning yield per scheduled window by mean coverage. We repeated the calculation omitting each passage in turn.
+We pooled windows and also gave passages equal weight, dividing mean warning yield per scheduled window by mean coverage. We omitted each passage in turn.
 
 \subsection{Reference points and timing}
 Let $\mathbf q(t)$ denote the projected aircraft origin, obtained by interpolating the 10~Hz simulated trajectory before projection. For exposure time $t_e$ and measurement time $t_m$, the signed residual for an unshifted report is
@@ -57,20 +57,20 @@ Let $\mathbf q(t)$ denote the projected aircraft origin, obtained by interpolati
 \end{align}
 The terms represent anchor error, motion between the two times, and projected report error. We scored each term and their sums on the original pairs. Replacing the measured anchor with the reference point removes the first term.
 
-We varied exposure requests by $\pm25$~ms. At 30~Hz with 25~ms age increments, all ties and eligibility limits lie on a $1/120$~s grid. We tested boundaries and midpoints for a common offset and independent offsets per report.
+We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, all ties and eligibility limits lie on a $1/120$~s grid. We tested the grid and its midpoints.
 
-At fixed membership we translated both mean residuals by up to $f/1000$ pixels before weighting. For a new warning to persist, the control must lie more than one scaled unit inside its boundary and the displaced point at least one unit outside.
+We translated both residuals by up to one scaled unit before weighting. Persistence required a control more than one unit inside the boundary and a displaced point at least one unit outside. We checked each exposure choice against a circle, ellipse or pair of vertical lines, depending on the score.
 
-We checked these distances for each exposure choice using a circle, an ellipse and two vertical lines for the norm, weighted and horizontal scores, respectively.
+For 100~ms of added age we matched reports and frames and summed the minimum and maximum changes in new warnings per window.
 
-For 100~ms of extra age we matched reports and frames and summed the minimum and maximum changes in new warnings per window.
+After a step or 6~s ramp began at 6~s, we advanced one receipt at a time, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that receipt.
 
-We applied a step or a 6~s ramp at 6~s. After four receipts we advanced one receipt at a time, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that time.
+Allowing up to 100~ms of unreported delay extended the common request offset to $[-125,+25]$~ms. Negative offsets request earlier images. Holding reports fixed, we checked encounter warnings and the 4~s deadline for incremental warnings at every offset.
 
 \subsection{Distinguishing report age from displacement}
 We compared 100~ms of extra age with a shift obtained by subtracting $0.1\,\mathrm{s}$ times the instantaneous horizontal velocity from each original position. Height changed only with age.
 
-An ideal observer received one sequence of noisy positions from one of two equally likely models. It knew the trajectory, nominal epochs including jitter and error covariance $\Sigma$, but lacked independent timestamps. For mean difference $\boldsymbol\Delta$, whitening gives optimal success probability $\Phi(\sqrt{\boldsymbol\Delta^\mathsf{T}\Sigma^{-1}\boldsymbol\Delta}/2)$ with standard normal distribution function $\Phi$~\cite{forney}. We averaged over 864 schedules of twelve reports, retaining packet loss regardless of image coverage.
+An ideal observer knew the trajectory, nominal epochs including jitter and error covariance $\Sigma$. It received one position sequence without independent timestamps. For equal priors and mean difference $\boldsymbol\Delta$, the optimal probability of a correct decision is $\Phi(\sqrt{\boldsymbol\Delta^\mathsf{T}\Sigma^{-1}\boldsymbol\Delta}/2)$, where $\Phi$ is the standard normal distribution function~\cite{forney}. We averaged over 864 twelve-report schedules with loss, irrespective of image coverage.
 
 \subsection{Separate camera placement calculation}
 For ten other paths we projected exact points at two sites of equal height and midpoint range. The angle to the course axis was $5.4^\circ$--$13.6^\circ$ near the axis and $30.7^\circ$--$49.9^\circ$ obliquely. Both views used a $16.5^\circ$ horizontal field, 96 histories per path and a 500~ms age correction.
