@@ -19,6 +19,8 @@ Of the 5,280 Guarded histories with shared timing and the fixed threshold, 1,512
 
 Each final offset is +25 m relative to the instantaneous course. The raw counts include 80, 252, 181 and 330 cases respectively in which the matched control warned first or at the same time. No first warnings in these four groups were excluded for different packet masks. The 18.78 m describes the injected shift at the triggering measurement. The score does not estimate range or recover displacement in metres. Medians exclude histories without an incremental warning. For example, the forward step reached only 12.0% of scheduled histories after eight seconds, so the median time across all scheduled histories was never reached.
 
+A [common timing offset](PROJECTION_ONSET_INTERVAL.md) changed which histories met the four-second deadline. Of the 268 incremental forward step responses, 197 persisted throughout −125 to +25 ms. Of those 197, 28 changed their first warning time.
+
 The [analytical onset comparison](VIEW_ONSET.md) repeats this timing rule on ten other paths with exact image points. It separates the effect of viewpoint from optical track acquisition.
 
 The [change from the opening window](PROJECTION_CHANGE.md) produced the same four-second forward count of 268 with only 112 histories in common. Unchanged reports generated 691 warnings by eight seconds with that rule.
