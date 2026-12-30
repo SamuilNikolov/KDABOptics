@@ -5,15 +5,15 @@ Let $\mathbf{a}_i$ denote the selected anchor. For the set $I$ of valid report a
  \sum_{i\in I}\left[\pi(\mathbf{p}_i)-\mathbf{a}_i\right]\right\|_2.
  \label{eq:score}
 \end{equation}
-We required at least two pairs. Opposing errors can cancel in the vector average. Near the principal point, $S$ approximates the magnitude of the mean angular residual in milliradians. We used $S\geq5$ as an experimental warning threshold.
+We required at least two pairs. Opposing errors can cancel. Near the principal point, $S$ approximates the mean residual's angular magnitude in milliradians. We fixed the threshold at $S\geq5$ before replay.
 
-We scheduled three disjoint windows for each of 96 histories on each of 55 recordings. Unshifted controls retained position and timing errors. We counted control warnings as false alarms in simulation.
+We scored three disjoint windows per history, reporting coverage and warnings per scheduled and usable window. Insufficient evidence left the decision undefined. Unshifted controls retained timing and position errors. Their warnings were false alarms in simulation.
 
-A \emph{new warning} required a quiet control with matching report membership. Each recording and history defined one encounter. Any usable window could trigger a warning. A new encounter warning required three matched windows and a quiet control throughout. Only the experiment provides this control.
+A \emph{new warning} required a quiet control with identical contributing reports. Each recording and history defined an encounter. Any usable window could trigger a warning. A new encounter warning required three matched windows and a quiet control throughout. Only the experiment supplies this control.
 
-For horizontal and vertical components $x,y$ of the scaled mean residual, we also tested $|x|$ and $\sqrt{x^2+(0.6y)^2}$. The weight 0.6 is the ratio of simulated horizontal to vertical error standard deviations. It neglects perspective, timing and optical errors.
+Exploratory scores used the horizontal and vertical components $x,y$ of the scaled mean residual. We tested $|x|$ and $\sqrt{x^2+(0.6y)^2}$. The weight 0.6 is the ratio of horizontal to vertical report error standard deviations. It neglects perspective and optical and timing errors.
 
-For each aircraft model we set thresholds at the 95th percentile of usable controls from the other four models. We also tested $S$ at the 99th percentile. We used rank $1+\lceil q(n-1)\rceil$ for $n$ scores and quantile $q$. We recomputed image membership after shifts of $\pm25$~m in height.
+For each aircraft model we set thresholds at the 95th percentile of usable controls from the other four models. We also tested $S$ at the 99th percentile. We used rank $1+\lceil q(n-1)\rceil$ at quantile $q$ for $n$ scores. We rechecked visibility after height shifts of $\pm25$~m.
 
 \begin{figure*}[t]
 \centering
@@ -44,7 +44,7 @@ With the bearings fixed, horizontal report errors contribute covariance $K$ to $
 Here $\sigma=3$~m and $\rho=0.9^5$. Indices retain gaps in the schedule. We tested the nominal 95\% ellipse, $\hat{\mathbf d}^\mathsf{T}C^{-1}\hat{\mathbf d}\leq-2\ln(0.05)$, and repeated the test with $\rho=0$. Both omit optical and timing errors.
 
 \subsection{Repeated measurements}
-We pooled windows and also weighted passages equally, omitting each passage in turn. We drew 64 further sets of errors, losses and jitter, pairing the two positive 25~m shifts within sets. Images and age estimates remained fixed.
+We pooled windows and also averaged the nine passage rates with equal weights. We omitted each passage in turn. We drew 64 further sets of errors, losses and jitter, pairing the forward and rightward 25~m shifts. Variation across repeats is conditional on the same images and age estimates.
 
 For unshifted reports we used exact bearings at measurement time to compare $|\bar z|$ with $1.96s$, where $s^2=|I|^{-2}\sum_{i,j\in I}K_{ij}$. We retained the original image measurements for the warning and compared exceedance rates in warned and quiet windows.
 
@@ -59,15 +59,15 @@ We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain
 \end{align}
 The terms represent anchor error, motion and projected report error. We scored each term and their sums. Substituting $\mathbf q(t_e)$ removes the first term. We also recomputed~(\ref{eq:bearing}) on the original warning windows.
 
-We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, all exposure ties and eligibility limits lie on a $1/120$~s grid. We tested the grid and its midpoints and separately reversed the tie rule.
+We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested the grid and its midpoints and separately reversed the tie rule.
 
-We allowed a common image translation of up to one scaled unit before weighting. For persistence, the control had to lie more than one unit inside the boundary and the shifted point at least one unit outside, for every exposure choice.
+We translated both residuals by the same vector of length at most one scaled unit before weighting. Persistence required a new warning at every permitted translation and exposure choice.
 
-For 100~ms of added age we matched reports and frames and summed the minimum and maximum changes in new warnings per window.
+To assess 100~ms of added age we matched reports and frames and summed the minimum and maximum changes in new warnings per window.
 
-After a step or 6~s ramp began at 6~s, we advanced one receipt at a time, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that receipt.
+For a step or 6~s ramp starting at 6~s we advanced the window at each receipt, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that receipt.
 
-We kept reports fixed and varied the common image request offset over $[-125,+25]$~ms to allow for 100~ms of extra age. We checked encounter warnings and the 4~s deadline at every offset.
+With reports fixed we varied the image request time by a common offset in $[-125,+25]$~ms. This extends the timing test to 100~ms of extra age. We checked encounter warnings and the 4~s deadline at every offset.
 
 \subsection{Distinguishing report age from displacement}
 To approximate 100~ms of additional age, we subtracted $0.1\,\mathrm{s}$ times the instantaneous horizontal velocity from each position. Only the actual delay changed height.

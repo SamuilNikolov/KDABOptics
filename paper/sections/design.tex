@@ -1,18 +1,18 @@
 \subsection{Camera recordings}
-We modeled a camera on the MicaPlex roof overlooking Daytona Beach International Airport (KDAB). In Unreal Engine we recorded nine passages of five aircraft models. We tested eleven camera configurations ($5^\circ$--$9^\circ$ horizontal fields of view) at noon, in backlight, in rain, near sunset and under layered clouds. Exposure varied with lighting. Each recording lasted 16~s at $1280\times720$ pixels and a nominal 30 frames/s.
+In Unreal Engine we modeled a camera on the MicaPlex roof overlooking Daytona Beach International Airport (KDAB). We recorded nine passages of five aircraft models under eleven camera configurations ($5^\circ$--$9^\circ$ horizontal fields of view). Each configuration included noon, backlight, rain, sunset and layered clouds. Exposure varied by scene. Recordings lasted 16~s at $1280\times720$ pixels and a nominal 30 frames/s.
 
-Processing one camera alone reproduced both trackers' outputs for that view on all 26,247 exposures common to the single and paired replays. Detector development included all nine passages.
+We used the first camera of a recorded pair. Processing its images alone reproduced the original track outputs on all 26,247 common exposures. The nine passages overlapped the motion used in detector development.
 
 \subsection{Aircraft selection and image measurement}
-From grayscale intensity and temporal change the detector estimated a bounding box and the projected aircraft origin. This \emph{anchor} need not coincide with a visible feature. A reweighted linear fit to each coordinate over 220~ms gave the anchor position at the current exposure.
+From grayscale intensity and temporal change the detector estimated a bounding box and the image coordinates of the aircraft model origin. This \emph{anchor} need not coincide with a visible feature. A reweighted linear fit over the preceding 220~ms estimated each coordinate at the current exposure.
 
-We retained the most frequently observed track in the first 60 exposure slots if it appeared at least 15 times and had a strict lead. Selection used neither reported positions nor aircraft type. The camera favored one subject, leaving dense-traffic association untested.
+At 2~s we retained the most frequent track in the first 60 exposure slots, requiring 15 or more appearances and a strict lead. Selection used neither reports nor aircraft type. The camera framed one intended subject.
 
-Guarded, the primary configuration, used foreground proposals and rechecked unmatched tracks. Silhouette used the basic search and one set of mask and outline models. Their comparison includes differences in tracking and classification.
+The primary tracker (Guarded) used foreground proposals and rechecked unmatched tracks. We retained the original track identifier through any gaps.
 
 \subsection{Simulated reports}
-We reused 96 report histories per passage across views and conditions. Twelve receipts at 1~Hz began at 3~s with independent 15\% loss and a report age of 500~ms plus uniform $\pm50$~ms jitter. Gaussian errors east, north and up had standard deviations of 3, 3 and 5~m and lag-one correlation $0.9^5$. We also tested correlations of zero and 0.9 with the same initial errors, standardized innovations and marginal variances.
+Each passage supplied 96 simulated report histories shared across recordings. We scheduled 12 receipts at 1~Hz from 3~s with independent 15\% loss. We sampled positions 500~ms before receipt with uniform $\pm50$~ms jitter. Gaussian errors east, north and up had standard deviations of 3, 3 and 5~m and lag-one correlation $\rho=0.9^5$. We also tested $\rho=0$ and 0.9 with the same initial errors and standardized innovations.
 
-The median delay estimated from analytical stereo observations of other simulated aircraft on separate turns supplied the age correction. We also added 100~ms of unreported age to the target alone.
+The median delay estimated from analytical stereo observations of other aircraft on separate turns supplied the age correction. We also sampled the target position 100~ms earlier without changing this correction.
 
-We shifted reports by 5, 10, 15, 20, 25, 40, 60 and 100~m along and across the true horizontal course. Forward and rightward shifts were positive.
+We shifted only the reports by 5, 10, 15, 20, 25, 40, 60 and 100~m along and across the true horizontal course. The primary comparison used $\pm25$~m, positive forward and to the right.

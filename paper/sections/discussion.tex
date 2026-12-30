@@ -1,26 +1,24 @@
 \subsection{What a warning establishes}
-In level flight at constant velocity, a delay and its equivalent rearward displacement give identical positions. An oblique view increased sensitivity to both but cannot distinguish them in this case.
+At constant velocity in level flight, a delay and its equivalent rearward displacement give identical positions. An oblique view can increase sensitivity to both while leaving their causes indistinguishable.
 
-The distance in~(\ref{eq:bearing}) cannot independently confirm a warning because both use the same image point and report.
+The distance in~(\ref{eq:bearing}) uses the same image and report as the warning and cannot confirm it independently. The 188 large estimates in one recording illustrate how a recurring image error can affect both quantities.
 
-Subtracting paired fits masks the uncertainty along the viewing ray. On identical reports a constant offset $\mathbf h$ changes $\mathbf z$ by $A\mathbf h$. Since $GA=I$, the fitted difference recovers $\mathbf h$ regardless of the initial error.
+Differencing paired fits conceals uncertainty along the viewing ray. Adding a constant $\mathbf h$ on identical reports changes $\mathbf z$ by $A\mathbf h$. Since $GA=I$, the fitted difference recovers $\mathbf h$ regardless of initial error.
 
-With a level camera and zero roll, $X_i$ and $Z_i$ in~(\ref{eq:projection}) are independent of height. Even with slight tilt the horizontal score missed nearly all height errors. Weighting preserved most height responses (Table~\ref{tab:scores}) at a different control rate.
-
-Silhouette warned in 1,762 of 11,195 usable controls. On 7,971 windows with identical reports, Guarded alone warned in 195 and Silhouette alone in 135.
+At zero pitch and roll, $X_i$ and $Z_i$ in~(\ref{eq:projection}) are independent of height. Even with slight tilt the horizontal score missed nearly all height errors. This loss matters when the direction of the discrepancy is unknown.
 
 \subsection{Limits on a detectable displacement}
-After inspecting Fig.~\ref{fig:response}, we required two-thirds coverage, warnings on at least 90\% of usable displaced windows and at most 5\% of usable controls. At 100~m rightward, coverage alone failed this test.
+After inspecting the response curves, we required two-thirds coverage, warnings on at least 90\% of usable displaced windows and at most 5\% of usable controls. At 100~m rightward, coverage fell below this limit at any threshold.
 
-The 5\% limit permits 555 warnings in 11,102 controls. A common threshold on $S$ must therefore exclude the 556th largest control score and all smaller scores. At 25~m this bounds the count at 1,196 forward (10.77\%) and 11,102 rightward. These counts include existing warnings.
+The 5\% limit permits 555 warnings in 11,102 controls. A common threshold on $S$ must exclude the 556th largest control score and all smaller scores. At 25~m this bounds the count at 1,196 forward (10.77\%) and 11,102 rightward. These counts include existing warnings.
 
-At this boundary, 57 of 64 repeats met the pooled 5\% limit. The mean rate was 4.65\% pooled and 9.67\% by passage.
+With this boundary fixed, 57 of 64 repeats met the pooled 5\% limit. The mean rate was 4.65\% pooled and 9.67\% by passage. A passage with few usable windows contributes little to the pooled rate.
 
 On complete encounters the rates averaged 3.09\% per window and 8.25\% per encounter. All 64 repeats met the limit per window and none per encounter.
 
 \subsection{Proposed rooftop measurements}
-We plan continuous rooftop video and ADS-B logging at MicaPlex. We will check pose on withheld landmarks and exposure times against independent events. Report receipt time alone cannot establish measurement time.
+We plan continuous rooftop video and ADS-B logging at MicaPlex. We will verify pose on withheld landmarks and exposure times against independent events. Receipt time alone cannot establish measurement time.
 
-Reviewers will mark tracks before seeing reports. We will hold out entire sessions and retain partial, empty and ambiguous encounters in coverage counts.
+Reviewers will label tracks before seeing reports. We will hold out entire sessions and retain partial, empty and ambiguous encounters in coverage counts. Testing associations in dense traffic will require independent aircraft identities.
 
-Shifting copies of reports tests sensitivity on real images. Absolute error requires an independent, timed reference trajectory of known accuracy. All results here are simulated.
+Shifting copies of reports tests sensitivity on real images. Absolute error requires an independently timed reference trajectory of known accuracy.

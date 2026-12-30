@@ -160,7 +160,10 @@ class Tables(unittest.TestCase):
         for label, (axis, m) in LABELS.items():
             r = record('report_projection', axis=axis, shift_m=m)
             n, w, new = (int(r[k]) for k in ('usable', 'warnings', 'gained_alerts'))
-            expected[label] = (f'{n:,}', f'{w:,}', f'{100*w/n:.1f}', f'{new:,}' if m else '---')
+            scheduled = int(r['windows'])
+            self.assertEqual(scheduled, 55*96*3)
+            expected[label] = (f'{n:,}', f'{w:,}', f'{100*w/scheduled:.1f}', f'{100*w/n:.1f}',
+                               f'{new:,}' if m else '---')
         self.assertEqual(actual, expected)
 
     def test_control_bound_and_transfer(self):
@@ -210,6 +213,14 @@ class Tables(unittest.TestCase):
         self.assertEqual(n, sum(int(control[key]) for key in ('gap_one', 'gap_two', 'gap_three')))
         self.assertIn(f"{int(control['matched_slots']):,} matched requests, {n:,} fell midway", body)
         self.assertIn(f"{n:,} exact ties", outline)
+        with (ROOT/'docs/metrics/projection_midpoint.csv').open(encoding='utf8') as f:
+            repeated = list(csv.DictReader(f))
+        self.assertEqual(len(repeated), 9)
+        for r in repeated:
+            self.assertEqual(int(r['slots']), n)
+            self.assertEqual(int(r['pairs']), int(r['once'])+int(r['reused']))
+            for doc in (body, outline):
+                self.assertIn(f"{int(r['pairs']):,} distinct exposure pairs", doc)
         for m, label in ((25, 'forward'), (-25, 'behind')):
             result = data['along', m]
             old = record('report_projection', axis='along', shift_m=m)

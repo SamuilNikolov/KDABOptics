@@ -12,19 +12,19 @@
 \vspace{8pt}
 {\LARGE Vision-Based Integrity Monitoring of ADS-B\\Position Reports Under GNSS Spoofing\par}
 \vspace{4pt}
-\textbf{Research question.} When can a fixed camera distinguish a displaced report from ordinary reporting errors?
+\textbf{Research question.} How does viewing geometry affect a camera's sensitivity to errors in reported aircraft position?
 
 \parthead{I}{Introduction}
-Explain why an aircraft approaching the camera can move appreciably while its image barely shifts. Select tracks independently of the reports. Leave the cause of any discrepancy open.
+Select tracks independently of reports. Explain why viewing direction matters.
 
 \parthead{II}{Observation model}
-Project the reported position into the image. Motion along a viewing ray preserves the projection. At 70~m/s, an age error of 100~ms corresponds to 7~m of travel.
+Projection preserves bearing along a ray. At 70~m/s, 100~ms of unreported delay corresponds to 7~m.
 
 \parthead{III}{Simulation and paired comparisons}
-Describe the virtual MicaPlex camera, aircraft and simulated reports. Pair displacements on identical observations. Separate the nine passages used in development from ten analytical paths.
+Replay 96 simulated report histories per passage. Separate nine development passages from ten analytical paths.
 
 \parthead{IV}{Statistical analysis}
-Pair warnings by window and encounter. Check the choice of exposure on 13,613 exact ties. Compare signed distances with vector estimates. Redraw reports on the same images.
+Compare warnings per scheduled and per usable window. Check 13,613 exact ties involving 1,491 distinct exposure pairs. Redraw reports on the same recordings. Assess sensitivity to omitting each passage.
 
 \parthead{V}{Results}
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r r@{}}
@@ -55,10 +55,10 @@ With exact bearings, median absolute errors were 71.58~m along the mean bearing 
 With a common threshold allowing 5\% control warnings, at most 1,196 windows warned for 25~m forward. Across repeats the control rate averaged 4.65\% pooled and 9.67\% by passage. On complete encounters the rates were 3.09\% per window and 8.25\% per encounter. Plan continuous rooftop recording, independent calibration and blinded review.
 
 \parthead{VII}{Conclusion}
-Limit conclusions to the simulated passages. A discrepancy alone cannot establish spoofing.
+The camera was more sensitive to lateral displacement on these paths. A discrepancy alone cannot establish spoofing.
 
 \vfill
 \hrule
 \vspace{4pt}
-\textbf{Evidence still needed.} A detector evaluation on new flight paths, independent identity labels in multi-aircraft scenes, and a synchronized field recording with a characterized reference trajectory.
+\textbf{Evidence still needed.} New trajectories, independent identity labels and synchronized reference measurements.
 \end{document}

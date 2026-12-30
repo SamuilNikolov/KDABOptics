@@ -1,9 +1,9 @@
 \subsection{Projection of the reported position}
-Let $\mathbf{p}_i$ be the reported position in a local east, north, and up frame, and let $\mathbf{c}$ denote the camera center. The calibrated rotation $R$ gives the camera coordinates
+For reported position $\mathbf{p}_i$ and camera center $\mathbf{c}$ in local east, north and up coordinates, the calibrated rotation $R$ gives
 \begin{equation}
   (X_i,Y_i,Z_i)^\mathsf{T}=R(\mathbf{p}_i-\mathbf{c}),
 \end{equation}
-where $Z_i$ is depth and the positive image axes point right and down. For the rectilinear cameras used in this experiment, the predicted image point is
+where $Z_i$ is depth and the positive image axes point right and down. The rectilinear camera projects the report to
 \begin{equation}
  \pi(\mathbf{p}_i)=
  \begin{bmatrix} u_0+fX_i/Z_i \\ v_0+fY_i/Z_i \end{bmatrix}.
@@ -11,14 +11,14 @@ where $Z_i$ is depth and the positive image axes point right and down. For the r
 \end{equation}
 The principal point $(u_0,v_0)$ and focal length $f$ are expressed in pixels. We excluded projections behind the camera or outside the active image.
 
-Moving a point along its viewing ray scales all three coordinates by the same positive factor, leaving~(\ref{eq:projection}) unchanged. For a displacement $d$ small relative to slant range $r$, the angular change is approximately $|d|\sin\theta/r$ radians, where $\theta$ is the angle between the displacement and the viewing ray. Forward displacements are therefore difficult to observe on a nearly radial course.
+Motion along the viewing ray leaves~(\ref{eq:projection}) unchanged. For a displacement $d$ small relative to slant range $r$, the angular change is approximately $|d|\sin\theta/r$ radians, where $\theta$ is the angle between the displacement and the ray. A forward error on a nearly radial course therefore produces little image motion.
 
 \subsection{Time of observation}
-The time at which a report arrives can differ from the time represented by its coordinates. For receipt time $t_i$ and estimated report age $\hat{\tau}_i$, we used the closest available exposure to $t_i-\hat{\tau}_i$ within 50~ms. We resolved ties in favor of the earlier image and excluded exposures acquired after receipt.
+For a report received at $t_i$ with estimated age $\hat{\tau}_i$, we used the exposure nearest $t_i-\hat{\tau}_i$ within 50~ms. We chose the earlier exposure on a tie and excluded images taken after receipt.
 
-If the actual age exceeds the assumed age by $\delta t$, the aircraft in the selected image has traveled farther than the reported state would indicate. For a locally straight segment at horizontal speed $v$, the apparent along-track difference is approximately
+Suppose the actual report age exceeds the estimate by $\delta t$. Neglecting the difference between requested and selected exposure times, the apparent displacement along a straight segment at constant horizontal speed $v$ is
 \begin{equation}
  d_{\mathrm{app}} \simeq d-v\delta t,
  \label{eq:age}
 \end{equation}
-with $d$ positive forward. At 70~m/s, 100~ms of unreported delay corresponds to 7~m. This can mask a forward discrepancy or enlarge a rearward one. We retained changes in altitude and course in the simulations.
+where $d$ is positive forward. At 70~m/s, 100~ms of unreported delay can mask 7~m of forward displacement. We retained changes in altitude and course in the simulations.

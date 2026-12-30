@@ -1,11 +1,11 @@
-In Automatic Dependent Surveillance--Broadcast (ADS-B), each aircraft reports its own position. If spoofing corrupts the onboard Global Navigation Satellite System (GNSS) solution, a correctly decoded report can still place the aircraft at the wrong location~\cite{faa}.
+A ground station can correctly decode an erroneous Automatic Dependent Surveillance--Broadcast (ADS-B) position if spoofing has corrupted the aircraft's Global Navigation Satellite System (GNSS) solution~\cite{faa}.
 
-A calibrated ground camera provides an independent measurement of the direction to the aircraft. Its sensitivity to a position error depends on the viewing geometry. On final approach, an aircraft can travel hundreds of meters while its image barely moves.
+A calibrated camera measures the aircraft bearing independently. A large change in reported position can produce little change in bearing when the aircraft approaches the camera.
 
 Liu et al.\ used ADS-B data to detect and locate suspected spoofing events~\cite{liu}. Baege et al.\ examined the consistency of aircraft trajectories with reception times at distributed ground stations~\cite{baege}.
 
 In TartanAviation, nearby ADS-B reports triggered the cameras. Patrikar et al.\ projected the reports into the images to screen candidate detections before manual review~\cite{patrikar}. Domine et al.\ used projected aircraft positions to evaluate detections in infrared imagery~\cite{domine}. Here the reported position is itself under examination. Selecting the detection nearest its projection could favor an incorrect match and conceal the discrepancy.
 
-We selected the track before examining reports. Shifting only the reported coordinates let us count warnings introduced or cleared and comparisons lost outside the image.
+We selected an optical track before examining the reports. For each recorded passage, we compared equal displacements along and across the flight path. We also asked when a timing error could explain the discrepancy.
 
-Here \emph{integrity monitoring} denotes a consistency check. We applied position errors directly to the reports without modeling the radio signal or receiver. The test provides no navigation error bound.
+Here \emph{integrity monitoring} denotes a consistency check without a navigation error bound. We simulated errors in reported position without modeling GNSS signals or receivers.
