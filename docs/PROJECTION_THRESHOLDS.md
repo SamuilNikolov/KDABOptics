@@ -20,6 +20,8 @@ A proximity concern means at least one participating camera observation was beyo
 
 ## Denominators change the interpretation
 
+The [motion audit](PROJECTION_MOTION.md) traced 188 of the 189 calibrated Guarded false warnings to **one recording**. An opening image-only motion requirement withheld three tracks, including that recording. This left 10,350 usable windows and only one new warning for a 25 m forward displacement under the unchanged calibrated cutoffs.
+
 * **Same packet support.** In unshifted conditions at the fixed threshold, Guarded produced 756 warnings compared with 1,762 from Silhouette on their respective supports. Restrict both to the same 7,971 windows with identical usable report masks. Guarded alone warned 195 times and Silhouette alone warned 135 times. The direction of the raw difference reversed. The profiles may select different tracks even with identical packet masks.
 * **Equal passage weight.** Weighting nine simulated passages equally reduced Guarded coverage from 70.1% to 63.9%. The fixed false-warning fraction among usable windows rose from 6.8% to 8.7%. Omitting one passage at a time gave 6.7–10.4%. For +25 m forward the response rose from 14.6% to 19.0%, with an omission range of 16.1–22.8%. These are descriptive sensitivities. The nine motions share five aircraft seeds.
 * **Large offsets.** The 100 m rightward change left just 7,894 usable Guarded windows of 15,840. A projected report outside the active sensor has no spatial comparison under this rule. Increasing the shift can remove the evidence. A separate loss-of-visibility rule would need independent validation.
