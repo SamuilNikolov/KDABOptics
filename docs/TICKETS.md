@@ -304,7 +304,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-588 | P0 | Done | Does replacing the image point remove the large apparent lateral discrepancies? | [Reference substitution](PROJECTION_DISPLAY_REFERENCE.md). The same 188 unshifted windows fell below 25 m and ceased to warn. The median absolute distance fell from 57.76 to 1.48 m on this subset. |
 | KD-589 | P0 | Done | What should the paper say about signed distances when the camera warns? | [Manuscript](../paper/sections/results.tex) and [overlap audit](PROJECTION_DISPLAY_REFERENCE.md#how-often-did-the-same-images-recur). The 188 windows used 73 distinct exposures. On the fixed set of 756 warnings the 90th percentile fell from 74.21 to 5.08 m. |
 | KD-590 | P0 | Done | Can the simulated report uncertainty explain the apparent lateral distances? | [Report-only limits](PROJECTION_DISPLAY_UNCERTAINTY.md). With exact measurement bearings 511 of 11,102 estimates fell outside the limits, including 82 of the 756 original warnings. |
-| KD-591 | P0 | Active | How much does reusing noisy reports matter after a warning? | [Independent noise comparison](PROJECTION_DISPLAY_REDRAW_PLAN.md). Hold membership and warnings fixed and calculate the expected exceedance under a fresh draw of the horizontal report errors. |
+| KD-591 | P0 | Done | How much does reusing noisy reports matter after a warning? | [Independent noise comparison](PROJECTION_DISPLAY_REDRAW.md). On 756 original warnings the measured fraction outside was 36.24% against 29.18% expected with fresh errors. At exact epochs the comparison was 10.85% against 5%. |
+| KD-592 | P0 | Active | Does the excess on warning windows recur across simulated reports? | [Conditional repeats](PROJECTION_DISPLAY_REPEATS_PLAN.md). Check exact measurement bearings against recalculated warnings on the 64 previously generated panels. |
 
 ## How to use this board
 
