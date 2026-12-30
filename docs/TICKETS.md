@@ -313,7 +313,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-597 | P0 | Done | What limits the 25 m response under the exploratory control criterion? | [Manuscript](../paper/sections/discussion.tex). The common threshold permits at most 1,196 forward warnings. A frozen boundary gave 4.65% pooled controls and a 9.67% mean across passages in the repeats. |
 | KD-598 | P0 | Done | Does limiting warnings per window also limit warnings per encounter? | [Encounter rates](PROJECTION_COMMON_ENCOUNTER.md). At the common boundary, 3.09% of windows in complete controls warned versus 8.25% of these encounters. All 64 panels met 5% by window and none by encounter. |
 | KD-599 | P0 | Done | What changes if the control target is set per encounter? | [Encounter maxima](PROJECTION_PEAK.md). Fitting on complete controls gave repeat means of 4.84% on complete encounters and 29.45% on partial encounters. A nonempty fit met its 5% criterion in 33 of 64 repeats. |
-| KD-600 | P0 | Active | Do incomplete controls warn more often within the same recording? | [Partial encounter plan](PROJECTION_PEAK_MIX_PLAN.md). Match the recording distribution and measure sensitivity to one recording without refitting. |
+| KD-600 | P0 | Done | Do incomplete controls warn more often within the same recording? | [Recording mix](PROJECTION_PEAK_MIX.md). One recording supplied 95.28% of partial warnings on average. Using identical recording weights gave a difference of −0.68 percentage points. The pooled difference was +24.60. |
+| KD-601 | P0 | Active | Which warning rate should accompany the control target? | [Paper plan](PAPER_ENCOUNTER_RATE_PLAN.md). Distinguish windows and encounters on the identical complete sample. |
 
 ## How to use this board
 

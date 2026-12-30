@@ -36,7 +36,7 @@ The [common threshold calculation](PROJECTION_COMMON_THRESHOLD.md) bounds raw wa
 
 The [transfer test](PROJECTION_COMMON_TRANSFER.md) applies the original boundary without recalibration. Of 64 panels with different target reports, 57 met the pooled 5% criterion. None met the criterion on every passage. The [denominator comparison](PROJECTION_COMMON_WEIGHT.md) gave a pooled mean of 4.65% and an arithmetic mean of passage rates of 9.67%.
 
-On [complete encounters](PROJECTION_COMMON_ENCOUNTER.md) at the common boundary the mean rate was 3.09% per window and 8.25% per encounter. Every repeat met the 5% criterion per window on that subset. None met it per encounter. [Calibration on complete encounter maxima](PROJECTION_PEAK.md) gave mean rates of 4.84% among complete encounters and 29.45% among partial ones.
+On [complete encounters](PROJECTION_COMMON_ENCOUNTER.md) at the common boundary the mean rate was 3.09% per window and 8.25% per encounter. Every repeat met the 5% criterion per window on that subset. None met it per encounter. [Calibration on complete encounter maxima](PROJECTION_PEAK.md) gave mean rates of 4.84% among complete encounters and 29.45% among partial ones. [One recording](PROJECTION_PEAK_MIX.md) accounted for a mean of 95.28% of partial warnings under the latter calibration.
 
 The [calibration transfer](PROJECTION_CORRELATION_TRANSFER.md) holds the evaluation reports fixed while changing which temporal error model supplies the training controls. The original 95th percentile norm calibration warned on 577 windows, compared with 1,328 when calibrated on independent errors.
 
