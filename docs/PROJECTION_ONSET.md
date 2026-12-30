@@ -21,6 +21,8 @@ Each final offset is +25 m relative to the instantaneous course. The raw counts 
 
 The [analytical onset comparison](VIEW_ONSET.md) repeats this timing rule on ten other paths with exact image points. It separates the effect of viewpoint from optical track acquisition.
 
+The [change from the opening window](PROJECTION_CHANGE.md) produced the same four-second forward count of 268 with only 112 histories in common. Unchanged reports generated 691 warnings by eight seconds with that rule.
+
 ## What changes the result?
 
 * Giving the nine passages equal weight reduced the rightward step response at eight seconds from 65.1% to 58.1% and increased the forward response from 12.0% to 14.0%. Five simulated aircraft seeds underlie the nine passages. The 96 schedules per recording measure variation in report delivery and error. They do not provide independent flights.
