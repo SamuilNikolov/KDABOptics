@@ -276,7 +276,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-560 | P0 | Done | Do these calibrated contrasts persist under the proposed camera tolerances? | [Joint exposure and translation changes](PROJECTION_WEIGHT_MARGIN.md). On 9,058 common quiet controls 239 weighted and 24 norm responses persisted forward. Height responses were 6,458 and 7,654. |
 | KD-561 | P0 | Done | How do four-report warnings change when counted once per encounter? | [Encounter results](PROJECTION_ENCOUNTER.md). Of 3,445 complete control replays, 474 warned. The 920 new forward block warnings spanned 701 histories and produced 498 new warnings on complete matched encounters. |
 | KD-562 | P0 | Done | Why did a larger proportion of partially observed control encounters warn? | [Recording composition](PROJECTION_COMPLETENESS.md). One recording accounted for 94 of 128 partial warnings. The pooled difference of +18.73 points became −0.97 with equal weight on the 39 recordings contributing both groups. |
-| KD-563 | P0 | Active | Can changing bearings resolve a two-component horizontal displacement? | [Analysis plan](PROJECTION_VECTOR_PLAN.md). Compare fits on disjoint windows and full replays. Measure conditioning, absolute and paired errors, and sensitivity to omitting passages and aircraft seeds. |
+| KD-563 | P0 | Done | Can changing bearings resolve a two-component horizontal displacement? | [Constant-vector fit](PROJECTION_VECTOR.md). With no shift, the median error fell from 276.84 m on individual blocks to 72.65 m on 3,445 complete histories. Subtracting the paired control concealed this error. |
+| KD-564 | P0 | Active | How much horizontal vector error persists with exact bearings and known time? | [Diagnostic plan](PROJECTION_VECTOR_LIMITS_PLAN.md). Repeat the fit on identical measured support using reference bearings at exposure and measurement. Check both components, paired changes and rank loss. |
 
 ## How to use this board
 
