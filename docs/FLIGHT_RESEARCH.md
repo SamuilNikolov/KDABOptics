@@ -10,6 +10,8 @@ The [paper evidence summary](PAPER_EVIDENCE.md) links the three reproducible fig
 
 The [single-camera projection test](REPORT_PROJECTION.md) compared a projected 1 Hz report with the independently selected visual track. In this geometry a 25 m rightward shift triggered 11,102 warnings and a forward shift just 1,625 over the same usable windows. Without a shift there were 756 warnings. Another 4,738 scheduled windows lacked usable evidence.
 
+The [paired age analysis](PROJECTION_AGE_PAIRS.md) retained 11,092 windows across all permitted image timing choices. Adding 100 ms of unreported age reduced the number of new warnings for a 25 m forward discrepancy by 79 to 373 and increased the count for the same distance behind by 37 to 349. The replay varied the requested image time by up to 25 ms per report.
+
 A [matched geometry test](VIEW_GEOMETRY.md) assumed exact image positions on ten new simulated motions. A 25 m forward displacement triggered 163 new warnings near the flight axis and 2,214 from a more oblique view, each over 2,880 scheduled windows. An extra 100 ms of hidden delay cut the oblique count to 1,622. The detector has yet to be evaluated on these paths.
 
 The [A320neo replay](OFFSET_DEMO.md) follows a simulated arrival through three four-report tests. An injected 25 m forward shift measured 18.9 m and missed the 20 m threshold. A later backward shift measured 32.1 m and triggered an alert. In rain the first test lacked enough pairs to decide.

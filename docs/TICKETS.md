@@ -257,7 +257,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-541 | P1 | Done | Examine reuse of simulated timing draws | [Omission ranges](PROJECTION_ANCHORS.md#statistical-interpretation) for new forward warnings were 5.51–6.05% after omitting a calibration image index and 5.70–5.94% after omitting a report index. |
 | KD-542 | P0 | Done | Test the proposed rooftop time budget against recorded optical decisions | [Common offset results](PROJECTION_RETIMING.md). Of 920 forward changes that introduced a warning, 828 persisted over ±25 ms. All 4,118,400 scheduled score entries checked. |
 | KD-543 | P0 | Done | How does varying the timing of each report affect the result? | [Per-report analysis](PROJECTION_JITTER.md). Of 828 persistent forward warnings, 826 remained. Independently checked 1,340,438 distinct selections in five conditions. |
-| KD-544 | P0 | Active | Does the paired effect of 100 ms of hidden age persist under timing uncertainty? | [Paired contrast plan](PROJECTION_AGE_PAIRS_PLAN.md). Hold report membership constant within each comparison, bound the net change and disclose coverage by flight. |
+| KD-544 | P0 | Done | Does the paired effect of 100 ms of hidden age persist under timing uncertainty? | [Paired age comparison](PROJECTION_AGE_PAIRS.md). For Guarded, 25 m forward responses fell by 79 to 373 and rearward responses rose by 37 to 349 over 11,092 matched windows. Verified all 670,219 paired selections. |
 
 ## How to use this board
 
