@@ -247,7 +247,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-531 | P0 | Done | Quantify the effect of using all camera A frames | [Restoring 64 exposures](SINGLE_SCHEDULE.md) added nine usable Guarded windows and seven net Silhouette windows. Checked all 316,800 scheduled decisions across five conditions, both profiles and both schedules. |
 | KD-532 | P0 | Done | Check evaluation motion against the recorded detector training recipe | [All nine passages shared simulated motion with the Guarded proposal recipe](TRAINING_PHASE.md). Verified cached labels and independently recomputed 1,179 nearest-time matches. |
 | KD-533 | P0 | Done | Find a defensible evaluation split beyond repeated detector motion | [Inventory of 1,077 trials](TRAJECTORY_SPLIT.md) found 28 additional compatible timelines. None establishes a separate trajectory, and all 28 overlap training motion under the default replay. |
-| KD-534 | P0 | Ready | Design a genuinely new trajectory evaluation | Verify a local offscreen path for isolated simulated motion, freeze separate pilot and evaluation paths before inference, test camera coverage and preserve realized state and exposure times outside the recognizer. |
+| KD-534 | P0 | Active | Design a genuinely new trajectory evaluation | [Isolated engineering pilot completed](NEW_FLIGHT_PILOT.md). Freeze separate evaluation paths before inference, test camera coverage and preserve realized state and exposure times outside the recognizer. |
+| KD-535 | P1 | Ready | Explain the incorrect but persistent type calls | Audit pilot image scale, projected envelopes and profile outputs. Keep optical localization independent of predicted type. Preserve the existing profiles for the separate trajectory evaluation. |
 
 ## How to use this board
 

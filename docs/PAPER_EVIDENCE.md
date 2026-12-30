@@ -75,6 +75,7 @@ python -B -m airwatch.projection_support_figure Results/Projection-Fig3.png
 |---|---|---|
 | Can a single image stream reveal displacement? | [Projection results](REPORT_PROJECTION.md) and [protocol](PROJECTION_PLAN.md) | Camera A only, one intended subject, fixed geometry, no field calibration. |
 | Did camera B affect the comparison? | [Standalone replay](SINGLE_SCHEDULE.md) | All 52,494 frame outputs reproduced with A alone. Pairing omitted 64 available exposures. Restoring them added nine usable Guarded windows. |
+| Does successful tracking establish type? | [Separate engineering pilot](NEW_FLIGHT_PILOT.md) | Guarded retained all 420 post-selection observations but called the simulated A320neo a DA42 throughout. This pilot is excluded from independent evaluation. |
 | Does the panel test unseen trajectories? | [Motion overlap](TRAINING_PHASE.md) and [local archive inventory](TRAJECTORY_SPLIT.md) | All nine simulated passages repeat development motion. None of the screened trials establishes an independent flight path. |
 | Why was forward response low? | [Midpoint geometry](PROJECTION_GEOMETRY.md) | The viewing line lay within 12.39° of the course axis. The forward +25 m shift projected below the cutoff in 160/165 reference windows. No side-on course was tested. |
 | How quickly does a growing displacement trigger a warning? | [Onset replay](PROJECTION_ONSET.md) and [prespecified endpoints](PROJECTION_ONSET_PLAN.md) | Only 3,523 of 5,280 histories had a supported quiet baseline. Timings exclude processing latency. |

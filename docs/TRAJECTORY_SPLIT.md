@@ -25,7 +25,7 @@ The trial records contain aircraft names and scene times. They cannot establish 
 
 ## Next evaluation
 
-Keep the existing panel for paired perturbation experiments. For a test on unseen motion, reserve entire new trajectories before rendering. Start with fixed-camera airborne passes where new paths can be specified and checked independently of ground contact. Include substantially different viewing angles and lateral and vertical motion. Freeze the model files, thresholds, simulated reports and inclusion rules. Save realized pose and exposure timing separately from recognition inputs. Retain missing frames and withheld detections in the availability accounting. Report any engineering pilot separately and keep the final trajectories out of tuning.
+A [separate engineering pilot](NEW_FLIGHT_PILOT.md) has since verified the new acquisition path. Keep the existing panel for paired perturbation experiments. For a test on unseen motion, reserve entire new trajectories before rendering. Start with fixed-camera airborne passes where new paths can be specified and checked independently of ground contact. Include substantially different viewing angles and lateral and vertical motion. Freeze the model files, thresholds, simulated reports and inclusion rules. Save realized pose and exposure timing separately from recognition inputs. Retain missing frames and withheld detections in the availability accounting. Report any engineering pilot separately and keep the final trajectories out of tuning.
 
 ## Reproduction
 
