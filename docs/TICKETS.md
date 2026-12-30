@@ -298,7 +298,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-582 | P0 | Done | Does the paper state which surveillance measurements the experiment actually tested? | [Abstract](../paper/sections/abstract.tex) and [checks](../airwatch/test_paper_tables.py). Distinguish reported positions from optical tracks and field plans. Verify the scheduled, supported, quiet and newly warning counts against the published projection table. |
 | KD-583 | P0 | Done | How much do the primary results vary when target reports are simulated again? | [Conditional simulation](PROJECTION_REPEATS.md). The rightward minus forward advantage averaged 59.74 percentage points with a between-repeat SD of 0.36. Weighting each passage equally gave 51.40 points. |
 | KD-584 | P0 | Done | Which uncertainty belongs alongside the directional contrast? | [Manuscript](../paper/sections/results.tex) and [tests](../airwatch/test_paper_tables.py). The original difference was 59.51 percentage points of scheduled windows. The repeat means and sample deviations describe simulated reports on fixed images. |
-| KD-585 | P0 | Active | Why does equal passage weighting reduce the directional difference? | [Decomposition plan](PROJECTION_MIX_PLAN.md). Separate the availability of quiet controls from the conditional response and omit each whole passage. |
+| KD-585 | P0 | Done | Why does equal passage weighting reduce the directional difference? | [Paired decomposition](PROJECTION_MIX.md). Quiet controls accounted for 6.301 of the 8.335 percentage points in the mean weighting difference. Every passage favored the rightward shift throughout the 64 repeats. |
+| KD-586 | P0 | Active | Does the directional ordering depend on a single simulated passage? | [Passage sensitivity](PROJECTION_MIX.md). Report the paired direction by passage and the magnitude of the change after omitting all recordings of one passage in turn. |
 
 ## How to use this board
 
