@@ -59,6 +59,49 @@ class Tables(unittest.TestCase):
         self.assertGreater(quiet/int(ahead['gained_alerts']), 11.)
         self.assertIn('over eleven times as many warnings', conclusion)
 
+    def test_paired_repeat_contrasts(self):
+        src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        para = src.split(r'\subsection{Direction and magnitude of the displacement}')[1].split('\n\n')[0]
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        methods = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
+        with (ROOT/'docs/metrics/projection_repeats.csv').open(encoding='utf8') as f:
+            data = [r for r in csv.DictReader(f) if r['clock'] == 'shared' and r['endpoint'] == 'window_event']
+
+        def result(axis, scale):
+            r, = [v for v in data if v['axis'] == axis and v['scale'] == scale]
+            self.assertEqual(int(r['repeats']), 64)
+            self.assertEqual(int(r['scheduled']), n)
+            self.assertAlmostEqual(float(r['sd']), float(r['mcse'])*8, places=6)
+            return r
+
+        control = record('report_projection', axis='control', shift_m=0)
+        n = int(control['windows'])
+        self.assertEqual(int(control['warnings']), float(result('control', 'count')['original']))
+        for axis in ('right', 'along'):
+            old = record('report_projection', axis=axis, shift_m=25)
+            new = int(old['gained_alerts'])
+            self.assertEqual(int(old['matched']), int(control['usable']))
+            self.assertEqual(new, float(result(axis, 'count')['original']))
+            self.assertIn(f'introduced {new:,}', para)
+            if axis == 'along':
+                self.assertIn(f"cleared {old['lost_alerts']}", para)
+        count = result('right_minus_along', 'count')
+        pooled = result('right_minus_along', 'pooled_pp')
+        equal = result('right_minus_along', 'equal_pp')
+        for scale in ('count', 'pooled_pp', 'equal_pp'):
+            for field in ('original', 'average'):
+                diff = float(result('right', scale)[field])-float(result('along', scale)[field])
+                self.assertAlmostEqual(diff, float(result('right_minus_along', scale)[field]), places=6)
+        for field in ('original', 'average', 'sd', 'low', 'high', 'mcse'):
+            self.assertAlmostEqual(100*float(count[field])/n, float(pooled[field]), places=6)
+        self.assertIn(f"{pooled['repeats']} further sets", methods)
+        for body in (para, outline):
+            self.assertIn(f"{float(pooled['original']):.2f} percentage points of scheduled windows", body)
+            self.assertIn(f"{pooled['repeats']} repeats", body)
+            self.assertIn(f"{float(pooled['average']):.2f} points (standard deviation {float(pooled['sd']):.2f})", body)
+            self.assertIn(f"{float(equal['average']):.2f} points", body)
+        self.assertIn(f"standard deviation {float(equal['sd']):.2f}", para)
+
     def test_primary(self):
         actual = table('response')
         expected = {}

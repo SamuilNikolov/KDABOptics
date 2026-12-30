@@ -16,6 +16,8 @@ To verify all three numerical tables directly against the public summaries, run 
 
 The [common timing interval](../docs/PROJECTION_INTERVAL.md) and [first-response study](../docs/PROJECTION_ONSET_INTERVAL.md) support Sections IV and V. Run `python -B -S -m airwatch.paper_audit` for the [public consistency checks](../docs/PAPER_EVIDENCE.md#verify-the-public-evidence). The timing results use a common offset from −125 to +25 ms throughout a replay. The nominal response count, the number meeting a deadline at every offset, and the number retaining the same first receipt answer different questions.
 
+The [64 repeat simulations](../docs/PROJECTION_REPEATS.md) in Sections IV and V use the original nine passages. The table tests also check the rightward and forward counts, the difference per scheduled window and both sets of repeat statistics. The standard deviations quantify variability from drawing target reports again while retaining the same camera observations and estimated delays.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.

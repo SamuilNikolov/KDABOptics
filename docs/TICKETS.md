@@ -297,7 +297,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-581 | P0 | Done | Does the same camera timing error have to apply to every report? | [Report-specific timing](PROJECTION_ONSET_JITTER.md). Among four-second step responses, varying the offset per report within ±25 ms reduced persistent forward events from 229 to 228 and rightward events from 3,363 to 3,361. |
 | KD-582 | P0 | Done | Does the paper state which surveillance measurements the experiment actually tested? | [Abstract](../paper/sections/abstract.tex) and [checks](../airwatch/test_paper_tables.py). Distinguish reported positions from optical tracks and field plans. Verify the scheduled, supported, quiet and newly warning counts against the published projection table. |
 | KD-583 | P0 | Done | How much do the primary results vary when target reports are simulated again? | [Conditional simulation](PROJECTION_REPEATS.md). The rightward minus forward advantage averaged 59.74 percentage points with a between-repeat SD of 0.36. Weighting each passage equally gave 51.40 points. |
-| KD-584 | P0 | Active | Which uncertainty belongs alongside the directional contrast? | [Statistical synthesis](PAPER_REPEATS_PLAN.md). Reconcile original counts with the conditional variation over 64 repeated panels and the effect of passage weighting. |
+| KD-584 | P0 | Done | Which uncertainty belongs alongside the directional contrast? | [Manuscript](../paper/sections/results.tex) and [tests](../airwatch/test_paper_tables.py). The original difference was 59.51 percentage points of scheduled windows. The repeat means and sample deviations describe simulated reports on fixed images. |
+| KD-585 | P0 | Active | Why does equal passage weighting reduce the directional difference? | [Decomposition plan](PROJECTION_MIX_PLAN.md). Separate the availability of quiet controls from the conditional response and omit each whole passage. |
 
 ## How to use this board
 
