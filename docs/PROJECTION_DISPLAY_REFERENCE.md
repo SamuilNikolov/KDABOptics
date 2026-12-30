@@ -38,6 +38,19 @@ For a 25 m forward shift, none of the 920 [new warnings](PROJECTION_DISPLAY.md) 
 
 The other tracker, Silhouette, produced 646 unshifted warning windows with magnitudes of at least 25 m across four passages. Substitution reduced all 646 below 25 m, but 93 still warned. The angular image test uses two coordinates, whereas the signed distance measures one component in meters.
 
+## How often did the same images recur?
+
+In the primary comparison the 188 unshifted windows with an absolute estimate of at least 25 m came from two four-receipt blocks in one recording. All 96 delivery histories contributed. The 615 included report and image pairs used only 73 distinct exposures. The [overlap table](metrics/projection_display_overlap.csv) matches each unshifted estimate to its displaced counterpart by recording, reporting history, window and report mask. All 188 large estimates coincided with incorrect leftward signs. No additional leftward sign error occurred.
+
+This equality does not follow from the definitions. For Silhouette, 452 of 453 incorrect leftward signs coincided with a large control estimate. Only 194 of 195 incorrect rightward signs did. The same 646 large control estimates appear in each sign comparison, so the two rows should not be added.
+
+The [overlap check](../airwatch/projection_display_overlap.py) retains these window links privately. An independent comparison with the original report masks, frame indices and paired estimates verified all 6,669 selected records and 224 aggregate values. Exposure counts refer to distinct recording and frame pairs. A history is unique within a recording and the same underlying delivery history can recur across views.
+
+~~~powershell
+python -B -m unittest airwatch.test_projection_display_overlap airwatch.test_paper_tables
+python -B -m airwatch.projection_display_overlap Results/display-reference.sqlite Results/projection-anchors.sqlite Results/display-overlap.sqlite Results/projection_display_overlap.csv --until YYYY-MM-DDTHH:MM:SS+00:00
+~~~
+
 ## Reproduction
 
 ~~~powershell

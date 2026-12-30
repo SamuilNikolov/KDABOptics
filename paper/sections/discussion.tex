@@ -1,21 +1,21 @@
 \subsection{What a warning establishes}
-For level flight at constant velocity, the delayed and speed-dependent positions coincide. Even exact knowledge of the path then leaves the cause of the lag unresolved. An independent measurement of report age would change this comparison.
+In level flight at constant velocity, the delayed and speed-dependent positions coincide. The oblique view increased sensitivity to forward displacement and delay. Distinguishing them requires further information such as the report age.
 
-An oblique view accentuates both forward motion and timing error. The distance in~(\ref{eq:bearing}) constrains only one horizontal component, so a forward shift can resemble a lateral one.
+The warning and the distance in~(\ref{eq:bearing}) share the same image point. A misplaced anchor can therefore produce both a warning and a large apparent displacement. Proximity to the reference cannot establish identity.
 
-Little change in bearing left the along-ray component poorly constrained. Subtracting the paired fit can mask this error. On identical reports a constant offset $\mathbf h$ changes $\mathbf z$ by $A\mathbf h$. Since $GA=I$, the fitted difference recovers $\mathbf h$ regardless of the initial error.
+Subtracting paired fits masks the uncertainty along the viewing ray. On identical reports a constant offset $\mathbf h$ changes $\mathbf z$ by $A\mathbf h$. Since $GA=I$, the fitted difference recovers $\mathbf h$ regardless of the initial error.
 
-For a level camera with zero roll, $X_i$ and $Z_i$ in~(\ref{eq:projection}) are independent of height. Even with our slight downward tilt, the horizontal score missed nearly all height errors. Weighting preserved most height responses (Table~\ref{tab:scores}). The control rates differed.
+With a level camera and zero roll, $X_i$ and $Z_i$ in~(\ref{eq:projection}) are independent of height. Even with slight tilt the horizontal score missed nearly all height errors. Weighting preserved most height responses (Table~\ref{tab:scores}) at a different control rate.
 
 Silhouette warned in 1,762 of 11,195 usable controls. On 7,971 windows with identical reports, Guarded alone warned in 195 and Silhouette alone in 135.
 
 \subsection{Limits on a detectable displacement}
 After inspecting Fig.~\ref{fig:response}, we required two-thirds coverage, warnings on at least 90\% of usable displaced windows and at most 5\% of usable controls. Neither norm threshold met all three criteria from any tested displacement through 100~m in the same direction.
 
-Equation~(\ref{eq:cov}) quantifies uncertainty in the fitted displacement. The image test uses a separate threshold. The nine development passages cannot establish precision on new flights.
+The ellipse in~(\ref{eq:cov}) concerns the fitted displacement. The nine development passages cannot establish precision on new flights.
 
 \subsection{Proposed rooftop measurements}
-We plan to record aircraft continuously from the MicaPlex roof while logging ADS-B traffic near KDAB. We will check the camera calibration against surveyed landmarks withheld from the fit and time exposures against independent events. The log will distinguish receipt time from the time represented by each position. We will propagate a shared timing error through the entire encounter.
+We plan to record aircraft continuously from the MicaPlex roof while logging ADS-B traffic. We will verify calibration on withheld landmarks and exposure timing against independent events. The log will distinguish receipt time from the reported position epoch. We will propagate shared timing errors across each encounter.
 
 Reviewers will mark aircraft and ambiguous tracks before seeing reports. We will reserve entire sessions for evaluation and report unresolved associations and usable windows per encounter.
 

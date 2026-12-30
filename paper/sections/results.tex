@@ -30,13 +30,13 @@ We examined the ties separately. In 3,490 windows the leaders shared exposures f
 \subsection{Direction and magnitude of the displacement}
 At 25~m the rightward shift introduced 10,346 warnings. The forward shift introduced 920 and cleared 51 (Table~\ref{tab:response}). The pooled difference in new warnings was 59.51 percentage points of scheduled windows, ranging from 50.98 to 64.65 points on omitting one passage at a time.
 
-The rightward shift produced more new warnings on every passage in all 64 repeats. The difference averaged 59.74 points (standard deviation 0.36) across repeats and 51.40 points (standard deviation 0.39) with equal passage weights. Equal weighting also reduced the mean fraction of usable, initially quiet windows from 65.99\% to 58.90\%. The repeats varied reports on the same nine passages.
+The rightward shift produced more new warnings on every passage in all 64 repeats. On the same images the difference averaged 59.74 points (standard deviation 0.36), or 51.40 points (standard deviation 0.39) with equal passage weights. Equal weighting reduced the mean fraction of usable, initially quiet windows from 65.99\% to 58.90\%.
 
 At 4, 8 and 12~s, the acute angle between viewing ray and course ranged from $5.16^\circ$ to $12.39^\circ$. With exact positions a 25~m forward shift reached threshold at 5 of 165 instants and a rightward shift at all 165.
 
 At 100~m rightward, projections outside the image removed 3,208 usable windows and changed membership in 1,607 others. Coverage fell to 49.8\%. All usable windows warned but only 5,973 warnings were new (Fig.~\ref{fig:response}).
 
-A 25~m forward shift introduced 264 warnings at noon and 17 at sunset. Of the 264 noon cases, 252 lacked a usable sunset comparison. Matching the contributing reports and exposure times and requiring quiet controls in both settings left 1,283 windows. Of these, 9 warned at noon and 17 at sunset.
+A 25~m forward shift introduced 264 warnings at noon and 17 at sunset. Of the 264, 252 lacked a usable sunset comparison. Matching reports and exposure times on quiet controls left 1,283 windows. Of these, 9 warned at noon and 17 at sunset.
 
 \subsection{Contribution of the measured image point}
 Replacing the anchor with the simulated reference point removed 233 of 756 unshifted warnings and introduced 34, leaving 557 (Table~\ref{tab:anchors}). The reduction was 1.26 percentage points of scheduled windows, or 1.52 points with equal passage weights. Omitting one passage at a time gave reductions of 0.08 to 1.72 points.
@@ -60,11 +60,11 @@ Total & 10,545 & 557 & 11,102\\
 \end{tabular}
 \end{table}
 
-Of the 523 warnings common to both calculations, 507 crossed the threshold on the report error term alone in~(\ref{eq:terms}). The remaining 16 required the combined motion and report errors. Motion alone never reached the threshold with the shared age correction.
+Report error alone reached threshold in 507 of the 523 common warnings. The other 16 required both motion and report error in~(\ref{eq:terms}). With shared age correction, motion alone never reached threshold.
 
-One recording accounted for all 190 controls with an anchor at least half the box width or 8 pixels from the simulated origin, whichever was greater. These included 189 of the 233 removed warnings. Proximity cannot establish identity.
+One recording accounted for all 190 controls with an anchor at least 8 pixels or half a box width from the simulated origin, whichever was greater. These included 189 of 233 cleared warnings.
 
-Substitution retained 794 of 920 new forward warnings and introduced 34. Counts fell on all nine passages.
+Substitution retained 794 of 920 new forward warnings and added 34. Counts fell on all nine passages.
 
 New forward warnings occurred in 5.81\% of scheduled windows, or 6.95\% with equal passage weights (5.39--7.81\% on omitting one passage).
 
@@ -74,9 +74,11 @@ Of 5,280 unshifted replays, 3,445 were complete, 394 partial and 1,441 empty. Wa
 Of 701 replays with new forward warnings, 174 had control warnings elsewhere and 29 more were incomplete. Of 2,971 complete quiet controls, 498 warned for the forward shift and all 2,971 for the rightward shift. Of these, 408 and 2,899 persisted over $[-125,+25]$~ms, respectively.
 
 \subsection{Magnitude and sign of a lateral discrepancy}
-In all 11,102 usable Guarded windows the reported motion was toward the camera. For displacements of 25~m to the right and left, the median estimates from~(\ref{eq:bearing}) were $+24.55$ and $-24.99$~m. Median absolute errors were 1.68 and 1.69~m, respectively. All rightward estimates and 10,914 leftward estimates had the correct sign. All 188 exceptions occurred in a single recording.
+All 11,102 usable Guarded windows showed approaching motion. For 25~m shifts right and left, median estimates were $+24.55$ and $-24.99$~m. Median absolute errors were 1.68 and 1.69~m. All rightward and 10,914 leftward estimates had the correct sign.
 
-For the rightward displacement, mean absolute error was 2.89~m when pooled and 4.36~m with equal passage weights. Omitting one passage at a time gave 1.96--4.68~m with equal weights. Even without a displacement, the median absolute distance was 1.67~m. Moving the report 25~m forward changed the signed estimate by a median of $-2.48$~m on the same pairs.
+Without displacement the 90th percentile of absolute distance was 4.22~m overall and 74.21~m among the 756 warnings. Substitution reduced the latter to 5.08~m on the same windows. The 188 estimates of magnitude at least 25~m drew on a total of 73 distinct exposures from one recording. Substitution cleared all 188 warnings. These windows accounted for every leftward sign error.
+
+For the rightward shift, mean absolute error was 2.89~m pooled and 4.36~m with equal passage weights (1.96--4.68~m on single omissions). A 25~m forward shift changed the signed estimate by a median of $-2.48$~m.
 
 \begin{figure*}[t]
 \centering
@@ -120,7 +122,7 @@ Relative to the norm, weighting added 829 forward warnings and removed 15. For a
 
 With the 99th percentile calibration in Fig.~\ref{fig:response}B, the norm cutoffs ranged from 7.04 to 30.17. Control warnings fell to 189, including 188 on one recording. The 25~m forward shift introduced just one warning.
 
-At the fixed norm threshold, raising $\rho$ from zero to 0.9 increased control warnings from 303 to 1,155 of 11,102. We then held $\rho=0.9^5$ in evaluation. Assuming independence only in calibration raised control warnings at the 95th percentile from 577 to 1,328. Among 9,774 controls quiet under both calibrations, new forward warnings at 25~m rose from 387 to 1,431.
+At the fixed norm threshold, raising $\rho$ from zero to 0.9 increased control warnings from 303 to 1,155 of 11,102. With $\rho=0.9^5$ in evaluation, assuming independence in calibration raised control warnings from 577 to 1,328 at the 95th percentile. On 9,774 controls quiet under both calibrations, new forward warnings rose from 387 to 1,431.
 
 \subsection{Report age and onset}
 Of 920 new forward warnings, 828 persisted over a common $\pm25$~ms offset and 826 over independent offsets. Allowing image translation as well left 172 forward and 9,692 of 10,346 rightward warnings.
@@ -133,9 +135,9 @@ At fixed image times the delay and speed-dependent shift gave different decision
 
 The ideal observer distinguished the delay from the original reports with probability 91.14\%. Against the speed-dependent shift this fell to 50.56\% (50.49--50.62\% on omitting one passage). Against a fixed 7~m rearward shift it was 75.31\%.
 
-Of 5,280 onset histories, 1,512 lacked a usable baseline and 245 already warned. Of 3,523 quiet starts, 427 warned within 8~s without displacement. Within 4~s of a 25~m step, 268 histories warned before the control for a forward shift and 3,375 for a rightward shift. Ramp counts were 56 and 1,041.
+Of 5,280 histories, 1,512 lacked a baseline and 245 already warned. Of 3,523 quiet starts, 427 warned within 8~s without displacement. Within 4~s of a 25~m step, 268 forward and 3,375 rightward responses preceded the control. Ramp counts were 56 and 1,041.
 
-Over $[-125,+25]$~ms, 197 forward and 3,318 rightward step responses met the deadline at every offset. Even so, the first warning moved by at least one receipt in 28 and 458 of these histories, respectively. In the unchanged stream, 171 of 187 warnings persisted by 4~s. Times exclude camera delivery and processing.
+Over $[-125,+25]$~ms, 197 forward and 3,318 rightward step responses met the deadline at every offset. First warning times varied in 28 and 458 of these histories. In controls 171 of 187 warnings persisted by 4~s. Times exclude camera delivery and processing.
 
 \subsection{Effect of moving the camera}
 With exact image points, a 25~m forward shift introduced 163 warnings near the axis and 2,214 obliquely (Fig.~\ref{fig:ideal}). The difference was 71.2 percentage points over 2,880 scheduled windows, or 68.7--74.0 after omitting one path. Unshifted counts were 82 and 88.

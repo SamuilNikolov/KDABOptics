@@ -6,6 +6,6 @@ Liu et al.\ used ADS-B data to detect and locate suspected spoofing events~\cite
 
 In TartanAviation, nearby ADS-B reports triggered the cameras. Patrikar et al.\ projected the reports into the images to screen candidate detections before manual review~\cite{patrikar}. Domine et al.\ used projected aircraft positions to evaluate detections in infrared imagery~\cite{domine}. Here the reported position is itself under examination. Selecting the detection nearest its projection could favor an incorrect match and conceal the discrepancy.
 
-We selected the optical track before examining the reports. Displacing only the reported coordinates allowed us to count new warnings, cleared warnings and comparisons lost when the projection left the image.
+We selected the track before examining reports. Shifting only the reported coordinates let us count new and cleared warnings and comparisons lost outside the image.
 
-Here \emph{integrity monitoring} denotes a consistency check. We modeled position errors in the reports, without simulating interference signals or receiver behavior. The test provides no bound on navigation error.
+Here \emph{integrity monitoring} denotes a consistency check. We modeled report errors without simulating interference signals or receiver behavior. The test gives no navigation error bound.

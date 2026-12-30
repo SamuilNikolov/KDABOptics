@@ -120,6 +120,39 @@ class Tables(unittest.TestCase):
         quiet = [float(mix[key+'_quiet']['average']) for key in ('pooled', 'equal')]
         self.assertIn('from '+r'\% to '.join(f'{v:.2f}' for v in quiet)+r'\%', para)
 
+    def test_signed_distances_on_control_warnings(self):
+        src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        body = src.split(r'\subsection{Magnitude and sign of a lateral discrepancy}')[1].split(r'\begin{figure*}')[0]
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        abstract = (ROOT/'paper/sections/abstract.tex').read_text(encoding='utf8')
+        q = dict(axis='control', shift_m=0)
+        all_rows = record('projection_display_reference', subset='all', **q)
+        warned = record('projection_display_reference', subset='warned', **q)
+        large = record('projection_display_reference', subset='large_warned', **q)
+        overlap = record('projection_display_overlap', shift_m=-25)
+        left = record('projection_bearing_signs', shift_m=-25)
+        self.assertEqual(overlap['paired'], all_rows['paired'])
+        self.assertEqual(overlap['wrong'], left['wrong_sign'])
+        self.assertEqual(overlap['large_recordings'], left['affected_recordings'])
+        self.assertEqual(overlap['large_recordings'], '1')
+        self.assertEqual(overlap['large'], large['paired'])
+        self.assertEqual(large['paired'], all_rows['large_removed'])
+        self.assertEqual(large['reference'], '0')
+        for k in ('large_removed', 'wrong', 'wrong_corrected', 'both', 'large_warned'):
+            self.assertEqual(overlap[k], overlap['large'])
+        n = int(overlap['large'])
+        self.assertIn(f'One recording accounted for all {n} unshifted warnings', abstract)
+        self.assertIn(f'{n} estimates of magnitude at least 25~m', body)
+        self.assertIn(f"{overlap['large_distinct_exposures']} distinct exposures from one recording", body)
+        self.assertIn(f'cleared all {n} warnings', body)
+        self.assertIn(f"{float(all_rows['measured_p90_abs_m']):.2f}~m overall", body)
+        self.assertEqual(warned['paired'], all_rows['measured'])
+        self.assertEqual(warned['paired'], record('report_projection', **q)['warnings'])
+        for text in (body, outline):
+            self.assertIn(f"{warned['paired']} warnings", text)
+            for k in ('measured_p90_abs_m', 'reference_p90_abs_m'):
+                self.assertIn(f"{float(warned[k]):.2f}~m", text)
+
     def test_primary(self):
         actual = table('response')
         expected = {}

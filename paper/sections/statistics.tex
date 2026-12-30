@@ -55,7 +55,7 @@ We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain
  &\quad + [\pi(\mathbf p_i)-\mathbf q(t_m)].
  \label{eq:terms}
 \end{align}
-The terms represent anchor error, motion and projected report error. We scored each term and their sums on identical pairs. Substituting $\mathbf q(t_e)$ for the anchor removes the first term.
+The terms represent anchor error, motion and projected report error. We scored each term and their sums. Substituting $\mathbf q(t_e)$ removes the first term. We also recomputed~(\ref{eq:bearing}) on the original warning windows.
 
 We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, all ties and eligibility limits lie on a $1/120$~s grid. We tested the grid and its midpoints.
 
