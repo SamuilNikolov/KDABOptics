@@ -28,3 +28,4 @@ To verify all three numerical tables directly against the public summaries, run 
 * [Baege et al.](https://journals.open.tudelft.nl/joas/article/view/7205) describe timing-based verification using ground receivers.
 * [Patrikar et al.](https://doi.org/10.1038/s41597-025-04775-6) describe the paired airport imagery and ADS-B data.
 * [Domine et al.](https://www.mdpi.com/1424-8220/25/3/783) describe camera calibration and projection of ADS-B records in their detection evaluation.
+* [Forney, Section 5.2.1](https://ocw.mit.edu/courses/6-451-principles-of-digital-communication-ii-spring-2005/9c669af76ebf74ffe46645541f1ff6b3_chap_5.pdf#page=7) gives the Gaussian pairwise error probability. The [ideal observer comparison](../docs/PROJECTION_IDEAL.md) applies it to the two simulated position sequences after whitening.

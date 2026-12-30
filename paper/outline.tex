@@ -15,16 +15,16 @@
 \textbf{Research question.} When a reported position moves away from an aircraft's simulated trajectory, under what conditions can a fixed camera distinguish that change from variation in an unshifted report?
 
 \parthead{I}{Introduction}
-Open with an aircraft flying toward the observer. An error along the approach can leave the aircraft near the expected image location. Explain why the optical track must be selected independently of the position report under evaluation. Define the experiment at the output of the navigation system. The source of an observed discrepancy remains unknown.
+Explain why an aircraft approaching the camera can move appreciably while its image barely shifts. Select tracks independently of the reports. Leave the cause of any discrepancy open.
 
 \parthead{II}{Observation model}
-Project a local three-dimensional position into the image. Show why movement along a viewing ray leaves the projection unchanged. Introduce the time represented by a report separately from its receipt time. At 70~m/s, an age error of 100~ms corresponds to 7~m along the flight path.
+Project the reported position into the image. Motion along a viewing ray preserves the projection. At 70~m/s, an age error of 100~ms corresponds to 7~m of travel.
 
 \parthead{III}{Simulation and paired comparisons}
-Describe the virtual MicaPlex camera, aircraft passages, optical track selection, and report generator. Hold the image sequence and simulated report errors fixed while varying the displacement. Identify the development data reused in the experiment. Keep the ten additional analytical paths separate from the nine rendered passages.
+Describe the virtual MicaPlex camera, aircraft and simulated reports. Pair displacements on identical observations. Separate the nine passages used in development from ten analytical paths.
 
 \parthead{IV}{Statistical analysis}
-Count warnings per window and per encounter. Require a quiet control and the same reports for a new warning. Compare the signed distance from the bearing plane with a fit of both horizontal components. Propagate correlated position errors. Calibrate three image scores on the other four aircraft models. Group repeated measurements by passage.
+Count warnings per window and encounter. Match reports to quiet controls. Compare bearing distance and horizontal vector estimates. Propagate correlated errors. Calibrate on other aircraft and group by passage.
 
 \parthead{V}{Results}
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r r@{}}
@@ -41,10 +41,12 @@ New warnings at 25~m forward, ideal points only & 163 near axis & 2,214 oblique\
 \bottomrule
 \end{tabular*}
 
+An ideal observer given the trajectory and received positions distinguished 100~ms of added age from the original reports with probability 91.14\%. Against the corresponding speed-dependent horizontal shift, the probability was 50.56\%.
+
 With exact bearings at measurement time, the median absolute error of the fitted displacement was 71.58~m along the mean bearing and 1.09~m across it. Ignoring correlation between position errors placed 1,014 of 3,445 estimates outside a nominal 95\% ellipse. Accounting for it reduced the count to 157.
 
 \parthead{VI}{Interpretation and field validation}
-Show why a forward shift can resemble a lateral error. A 25~m forward shift changed the distance from the bearing plane by a median absolute 3.48~m near the axis and 15.74~m obliquely with exact image points. Plan continuous rooftop recording, independent calibration, blinded image review and separate evaluation sessions.
+Compare near-axis and oblique views. A 25~m forward shift changed bearing distance by a median absolute 3.48 and 15.74~m respectively. Plan continuous rooftop recording, independent calibration and blinded review.
 
 \parthead{VII}{Conclusion}
 State which position discrepancies were visible in the nine simulated passages. Withhold an operational detection limit, a field false-alarm rate, and any claim that a warning identifies spoofing.

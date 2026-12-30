@@ -4,6 +4,8 @@ The [LaTeX manuscript and outline](../paper/README.md) develop the geometry and 
 
 The [comparison of delay and displacement](PROJECTION_AGE_EQUIVALENCE.md) exchanges 100 ms of added age for a rearward displacement proportional to the instantaneous horizontal speed. Only five of 11,102 matched Guarded windows changed their warning decision. The continuous residuals differed.
 
+The [ideal observer analysis](PROJECTION_IDEAL.md) considers one received position sequence with a known trajectory and no independent timing evidence. The probability of distinguishing 100 ms of extra age from a speed-dependent rearward shift was 50.56% over twelve scheduled receipts. The probability against a fixed 7 m shift was 75.31%.
+
 The [signed distance analysis](PROJECTION_BEARING.md) provides the metric discrepancy estimates for Section V. Its separate regression tests verify the original window counts and sign errors against the published summaries. Fitting a [constant horizontal vector](PROJECTION_VECTOR.md) across each complete encounter gave a median error of 72.65 m. The [reference calculation](PROJECTION_VECTOR_LIMITS.md) retained a median error of 71.59 m with exact bearings at the true measurement epochs. The single signed distance and the vector estimate have different targets.
 
 The [comparison of rendered settings](PROJECTION_SKY.md) pairs each sky with noon. Of 264 new forward warnings at noon, 252 had no usable sunset counterpart. Matching reports and exposure times on quiet controls gave 9 warnings at noon and 17 at sunset. Exposure values also changed.

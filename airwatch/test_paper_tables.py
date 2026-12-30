@@ -122,6 +122,29 @@ class Tables(unittest.TestCase):
         for k in ('common_usable', 'control_warn', 'control_mixed', 'from_mixed'):
             self.assertIn(f"{int(r[k]):,}", para)
 
+    def test_age_and_displacement(self):
+        src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        para, = [p for p in src.split('\n\n') if p.startswith('At fixed image times')]
+        timing = record('projection_age_equivalence')
+        self.assertIn(f"{timing['changed']} of {int(timing['matched']):,}", para)
+        self.assertEqual(timing['older_new'], timing['rearward_new'])
+        self.assertIn(f"{timing['older_new']} warnings, {timing['shared_new']} in common", para)
+        self.assertIn(f"{float(timing['offset_m_median']):.2f}~m over {int(timing['contributing_pairs']):,}", para)
+        ideal, = [p for p in src.split('\n\n') if p.startswith('The ideal observer')]
+        with (ROOT/'docs/metrics/projection_ideal.csv').open() as f:
+            data = [v for v in csv.DictReader(f) if (v['coordinates'], v['schedule'], v['lag_ms'],
+                    v['receipts']) == ('xyz', 'received', '100', '12')]
+        for kind in ('original', 'velocity', 'at_70_mps'):
+            r, = [v for v in data if v['contrast'] == kind]
+            value = f"{float(r['correct_pct_mean']):.2f}" + r'\%'
+            self.assertIn(value, ideal)
+            if kind != 'at_70_mps':
+                self.assertIn(value, outline)
+            if kind == 'velocity':
+                low, high = [float(r['correct_pct_omit_passage_'+k]) for k in ('low', 'high')]
+                self.assertIn(f"{low:.2f}--{high:.2f}"+r'\%', ideal)
+
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('A 25~m forward shift introduced')]
