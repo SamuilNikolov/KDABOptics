@@ -281,7 +281,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-565 | P0 | Done | Does the report error model account for this directional uncertainty? | [Covariance results](PROJECTION_VECTOR_COVARIANCE.md). With measured bearings, 191 of 3,445 estimates lay outside the nominal 95% ellipse. Treating reports as independent placed 1,114 outside without changing the estimates. |
 | KD-566 | P0 | Done | How sensitive is the original image test to the simulated correlation of report errors? | [Matched simulations](PROJECTION_CORRELATION.md). Unshifted warnings ranged from 303 to 1,155 on 11,102 usable windows. At 25 m forward, 459 to 942 warned on the same 9,737 quiet controls. |
 | KD-567 | P0 | Done | Does a cutoff fitted at one report correlation transfer to another? | [Calibration transfer](PROJECTION_CORRELATION_TRANSFER.md). On the original 11,102 usable controls, assuming independent calibration errors raised warnings from 577 to 1,328. All 30 fold fits and 1,425,600 decisions verified. |
-| KD-568 | P0 | Active | How much of the difference across rendered conditions reflects availability of the visual track? | [Paired conditions](PROJECTION_SKY_PLAN.md). Match 11 camera configurations and report schedules across five settings. Separate loss of support from changes on the same reports. |
+| KD-568 | P0 | Done | How much of the difference across rendered conditions reflects availability of the visual track? | [Paired conditions](PROJECTION_SKY.md). Of 264 new forward warnings at noon, 252 had no usable sunset comparison. On 1,283 fully matched quiet controls, 9 warned at noon and 17 at sunset. |
+| KD-569 | P0 | Active | Do failed selections remove a disproportionate share of potential warnings? | [Acquisition and geometry](PROJECTION_ACQUISITION_PLAN.md). Compare ideal image points with successively restricted selection, membership, exposure times and measured anchors. |
 
 ## How to use this board
 

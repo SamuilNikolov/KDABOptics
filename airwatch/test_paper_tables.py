@@ -99,6 +99,15 @@ class Tables(unittest.TestCase):
                     low, high = (float(r['passage_'+s+'_outside_pct']) for s in ('min', 'max'))
                     self.assertIn(f'{low:.2f}--{high:.2f}'+r'\%', body)
 
+    def test_paired_sunset(self):
+        src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        para, = [p for p in src.split('\n\n') if p.startswith('A 25~m forward shift introduced')]
+        r = record('projection_sky', axis='along', shift_m=25, sky='sunset')
+        self.assertIn(f"{r['previous']} warnings at noon and {r['event']} at sunset", para)
+        self.assertIn(f"{r['unique_loss']} lacked a usable sunset comparison", para)
+        self.assertIn(f"{int(r['both_timed']):,} windows", para)
+        self.assertIn(f"{r['timed_reference']} warned at noon and {r['timed_current']} at sunset", para)
+
     def test_correlation_transfer_text(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('At the fixed norm threshold')]
