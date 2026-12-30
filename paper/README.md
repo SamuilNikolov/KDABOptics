@@ -1,5 +1,7 @@
 # IEEE/ION PLANS working manuscript
 
+[Manuscript PDF](manuscript.pdf) · [Outline PDF](outline.pdf) · [Portable LaTeX package](PLANS-LaTeX.zip) · [Research status](../docs/RESEARCH_STATUS.md)
+
 Start with the [one-page outline](outline.tex). The [paper](main.tex) uses the submitted title and separate LaTeX files for each section. The author block is provisional. The conference portal and personal information are outside this repository.
 
 ## Build

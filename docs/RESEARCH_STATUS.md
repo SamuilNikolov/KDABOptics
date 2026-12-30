@@ -1,0 +1,30 @@
+# Research status · 30 December 2026
+
+**Paused after KD-613.** The current paper is a simulation study. The additional track-selection analyses below are supplementary and have not been folded into the manuscript.
+
+[Six-page manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
+
+## What the camera comparison establishes
+
+A simulated fixed camera on the MicaPlex roof overlooks Daytona Beach International Airport. The optical tracker selects an aircraft without consulting the reports. The experiment projects simulated 1 Hz positions into the camera image and displaces copies of the reports while keeping the images, report noise and timing paired.
+
+* **Coverage and controls.** Of 15,840 scheduled four-report windows, 11,102 were usable. There were 756 warnings without displacement, or 6.81% of usable windows. Unavailable windows have no decision. [Primary comparison](REPORT_PROJECTION.md)
+* **Direction.** A 25 m rightward displacement triggered 10,346 new warnings, compared with 920 forward. This ordering held on all nine passages in 64 further simulations of report errors, losses and jitter. The camera viewed the aircraft nearly along their course. [Passage sensitivity](PROJECTION_MIX.md)
+* **Discrepancy magnitude.** The median absolute error for a 25 m rightward displacement was 1.68 m. All 188 unshifted warnings with an apparent discrepancy of at least 25 m came from one recording. [Bearing estimates](PROJECTION_BEARING.md) · [Error concentration](PROJECTION_DISPLAY_REFERENCE.md)
+* **Timing.** Exchanging 100 ms of added report age for a rearward shift proportional to speed changed only five of 11,102 decisions. For a 25 m step, 268 forward and 3,375 rightward responses preceded the control by the four-second deadline. These times omit camera delivery and processing. [Age comparison](PROJECTION_AGE_EQUIVALENCE.md) · [Onset](PROJECTION_ONSET.md)
+* **Ambiguous tracks.** The primary analysis withheld 15 recordings with tied optical candidates. Across 110,592 fixed assignments, the lowest unshifted warning rate was 8.07% using [common exposures](PROJECTION_SELECTION.md) and 8.55% using [each track's own exposures](PROJECTION_SELECTION_SUPPORT.md). No forced choice matched the original control rate.
+
+## Limits and remaining work
+
+The 55 recordings repeat nine simulated passages used during detector development. The [ten additional paths](VIEW_PANEL_STATUS.md) have analytical projections only. Storage constraints stopped the planned image acquisition before the first retained exposure. A [real landing](FLIGHT_RESEARCH.md) has uncertain timing and cannot validate absolute position error. The results do not identify spoofing or jamming as the cause of a discrepancy.
+
+The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Check camera geometry on withheld landmarks, bound exposure and report times independently, mark tracks before inspecting reports and retain missing outcomes. An independent reference trajectory is necessary for absolute position errors.
+
+## Verification
+
+The six manuscript pages and outline were inspected after compilation. The source package includes both plotted figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,081 aggregate rows and three figure inputs. The following focused checks cover the paper and the two supplementary analyses. Replaying individual observations requires the private archives.
+
+~~~powershell
+python -B -S -m airwatch.paper_audit
+python -B -m unittest airwatch.test_projection_selection_support airwatch.test_projection_selection airwatch.test_projection_set airwatch.test_paper_tables
+~~~

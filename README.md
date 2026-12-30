@@ -1,5 +1,7 @@
 # KDAB Optics
 
+**[Read the IEEE/ION PLANS paper](paper/manuscript.pdf)** · [Research status and limitations](docs/RESEARCH_STATUS.md) · [Outline](paper/outline.pdf) · [Editable LaTeX](paper/PLANS-LaTeX.zip)
+
 [Research tickets](docs/TICKETS.md) · [Real video checks](docs/FOOTAGE.md) · [1 Hz timing study](docs/COHERENCE.md)
 
 A real-time, visual simulation of Daytona Beach International Airport from the MicaPlex research park. Watch a departure through a fixed runway lens, switch to six independent rooftop views, or drive aircraft and cameras from a local application.
@@ -12,7 +14,7 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
-[Working manuscript](docs/PAPER_DRAFT.md) · [Evidence and three reproducible figures](docs/PAPER_EVIDENCE.md) · [Threshold and coverage tradeoffs](docs/PROJECTION_THRESHOLDS.md) · [Rooftop validation plan](docs/ROOFTOP_VALIDATION.md)
+[Manuscript sources and build instructions](paper/README.md) · [Evidence and three reproducible figures](docs/PAPER_EVIDENCE.md) · [Threshold and coverage tradeoffs](docs/PROJECTION_THRESHOLDS.md) · [Rooftop validation plan](docs/ROOFTOP_VALIDATION.md)
 
 Run `python -B -S -m airwatch.paper_audit` from the repository root to [verify the published counts](docs/PAPER_EVIDENCE.md#verify-the-public-evidence) with standard Python and no simulator.
 

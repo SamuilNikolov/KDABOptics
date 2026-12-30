@@ -35,6 +35,8 @@ The unshifted warning rate ranged from 8.07% to 29.08% of the 14,592 usable wind
 
 ## Reproduction and verification
 
+The [candidate-specific exposure comparison](PROJECTION_SELECTION_SUPPORT.md) allows observations available only on the chosen track and evaluates each control rate with its own usable count.
+
 ~~~powershell
 python -B -m unittest airwatch.test_projection_selection
 python -B -m airwatch.projection_selection_study Results/projection-set.sqlite Results/projection-selection.sqlite Results/projection_selection.csv --until YYYY-MM-DDTHH:MM:SS+00:00
