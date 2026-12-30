@@ -12,7 +12,7 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
-[Paper evidence and three reproducible figures](docs/PAPER_EVIDENCE.md) · [Threshold and coverage tradeoffs](docs/PROJECTION_THRESHOLDS.md) · [Rooftop validation plan](docs/ROOFTOP_VALIDATION.md)
+[Working manuscript](docs/PAPER_DRAFT.md) · [Evidence and three reproducible figures](docs/PAPER_EVIDENCE.md) · [Threshold and coverage tradeoffs](docs/PROJECTION_THRESHOLDS.md) · [Rooftop validation plan](docs/ROOFTOP_VALIDATION.md)
 
 Run `python -B -S -m airwatch.paper_audit` from the repository root to [verify the published counts](docs/PAPER_EVIDENCE.md#verify-the-public-evidence) with standard Python and no simulator.
 

@@ -1,6 +1,6 @@
 # When does a rooftop camera reveal a displaced ADS-B report?
 
-Working results for the KDAB optical integrity paper. The primary evidence is simulated. The following claims apply to the tested camera geometry and observation schedule.
+The [working manuscript](PAPER_DRAFT.md) develops the geometry and timing results below. The primary evidence is simulated. The following claims apply to the tested camera geometry and observation schedule.
 
 ## Verify the public evidence
 
