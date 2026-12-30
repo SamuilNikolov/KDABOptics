@@ -17,7 +17,7 @@ We applied the [frozen cutoffs](PROJECTION_PEAK.md) unchanged. A warning occurre
 | Complete encounter | 170 | 160 | 26 | 3,241 | 4.67–5.43% |
 | Complete encounter, other passages | 194 | 179 | 28 | 3,220 | 5.22–6.04% |
 
-The lower count includes only histories that warned throughout. Adding all histories with a changing decision gives the upper count. Each history can take a different alignment. These limits need not be attainable with a single camera clock across the sample. They are sensitivity bounds. No probability distribution was assigned to the offsets.
+The lower count includes only histories that warned throughout. Adding all histories with a changing decision gives the upper count. Each history can take a different alignment. The [shared clock calculation](PROJECTION_PEAK_CLOCK.md) narrows the 160–186 control range to 170–174 under a single common offset. They are sensitivity bounds. No probability distribution was assigned to the offsets.
 
 At the complete-encounter threshold, even the narrower ±25 ms interval gave 168 to 180 warnings among 3,439 controls (4.89–5.23%). The previously reported 172/3,445 used all histories complete at zero, including six outside this narrower comparison. The threshold was fitted on those nominal controls. Excluding a passage from calibration did not exclude it from detector development.
 

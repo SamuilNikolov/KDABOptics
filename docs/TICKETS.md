@@ -318,7 +318,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-602 | P0 | Done | Which encounters would a rooftop timing check leave available? | [Coverage inventory](ROOFTOP_COVERAGE.md). Reconciled all ten support transitions in generated cases and 126,720 simulated comparison masks. No field measurements. |
 | KD-603 | P0 | Done | Can an epoch outside the track interval still count toward timing coverage? | [Boundary correction](ROOFTOP_BOUNDARY.md). Removed 160 pre-lock discrepancies in 1,152 generated checks. Verified 8,640 uncertain pairs. The field inventory alone changed. |
 | KD-604 | P0 | Done | Does the encounter control criterion hold over a common timing interval? | [Frozen decision bounds](PROJECTION_PEAK_INTERVAL.md). For 3,427 complete controls the encounter boundary allowed 160–186 warnings under separate alignments. Holding out each target passage gave 179–207. |
-| KD-605 | P0 | Active | How much does sharing a clock narrow the range of warning counts? | [Shared offset plan](PROJECTION_PEAK_CLOCK_PLAN.md). Calculate exact extrema by panel, passage, recording and replay on identical encounters. |
+| KD-605 | P0 | Done | How much does sharing a clock narrow the range of warning counts? | [Shared clock](PROJECTION_PEAK_CLOCK.md). One shared offset allowed 170–174 warnings per 3,427 controls. Separate offsets allowed 160–186. The exploratory 5% limit permits 171. |
+| KD-606 | P0 | Active | Do nearest-exposure ties affect the directional comparison? | [Exposure tie plan](PROJECTION_FRAME_TIE_PLAN.md). Reproduce both choices on the same reports and measure how the signed response changes. |
 
 ## How to use this board
 
