@@ -58,6 +58,6 @@ python -B -m unittest airwatch.test_landmarks airwatch.test_align_exposures airw
 python -B -m airwatch.align_exposures --marks docs/examples/synthetic_marks.csv --exposures docs/examples/synthetic_exposures.csv --jitter-ms 1.5 --budget-ms 25
 ```
 
-The [private manifest check](ROOFTOP_MANIFEST.md) combines the proposed timing, geometry, coverage and split checks in one offline review. Its example uses generated data.
+The [private manifest check](ROOFTOP_MANIFEST.md) combines the proposed timing, geometry, coverage and split checks in one offline review. The [recorded-image sensitivity analysis](PROJECTION_RETIMING.md) tests a common alignment offset on simulated aircraft. Neither supplies field measurements.
 
-The example above is synthetic. The commands exercise geometry, exposure timing and session analysis separately. They do not automatically certify a field session or implement the proposed collection and review procedure.
+The example above is synthetic. The commands exercise geometry, exposure timing and session analysis separately. The collection procedure and independent review remain necessary.

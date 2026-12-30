@@ -255,7 +255,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-539 | P0 | Done | How often does optical anchor error change the primary image-plane decision? | [Reference substitution](PROJECTION_ANCHORS.md) reproduced 633,600 paired decisions. Of 756 unshifted warnings, 523 persisted, 233 disappeared and 34 others appeared. |
 | KD-540 | P0 | Done | Develop the LaTeX paper and evidence outline | [One-page outline and five-page manuscript](../paper/README.md) compiled with embedded fonts. Reviewed the two figures, two tables and five external references. Field results and author review remain pending. |
 | KD-541 | P1 | Done | Examine reuse of simulated timing draws | [Omission ranges](PROJECTION_ANCHORS.md#statistical-interpretation) for new forward warnings were 5.51–6.05% after omitting a calibration image index and 5.70–5.94% after omitting a report index. |
-| KD-542 | P0 | Active | Test the proposed rooftop time budget against recorded optical decisions | [Paired retiming plan](PROJECTION_RETIMING_PLAN.md). Cover every common association offset within ±25 ms, preserve failures and show persistence by passage. |
+| KD-542 | P0 | Done | Test the proposed rooftop time budget against recorded optical decisions | [Common offset results](PROJECTION_RETIMING.md). Of 920 forward changes that introduced a warning, 828 persisted over ±25 ms. All 4,118,400 scheduled score entries checked. |
+| KD-543 | P0 | Ready | How does varying the timing of each report affect the result? | [Plan](PROJECTION_JITTER_PLAN.md). Compare independent offset choices to a common offset, reproduce the common case and preserve the original comparison unit. |
 
 ## How to use this board
 

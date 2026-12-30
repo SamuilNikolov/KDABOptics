@@ -12,12 +12,14 @@ Each history supplied three disjoint windows, giving $55\times96\times3=15{,}840
 For each displacement we compared the warning decision with that of the unshifted report history. We counted a \emph{new warning} only if the unshifted comparison was quiet and exactly the same reports contributed to both scores. This paired endpoint is available in the experiment. A field system would observe only the warning on the received stream.
 
 \subsection{Repeated measurements}
-Changing the weather or drawing another set of report errors does not create another flight. We report pooled counts and repeat the calculation giving each of the nine passages equal weight. For the latter calculation we averaged the within-passage fractions of scheduled windows that warned and of scheduled windows that were usable. Their ratio gives the warning fraction conditional on availability. We omitted one passage at a time to examine sensitivity to the selection of trajectories. The resulting ranges describe this set of passages.
+We pooled all windows and repeated the calculation with equal weight for each of the nine passages. For the latter, we divided the mean within-passage warning fraction by the mean within-passage coverage to obtain the conditional warning fraction. We omitted one passage at a time to assess sensitivity to the choice of trajectories.
 
 The delay calibration paired six simulated optical realizations with sixteen report histories. Each optical realization thus contributed to several corrections. We repeated the pooled calculation after omitting each optical index and each report index in turn, retaining the same target histories in the measured and reference comparisons.
 
 \subsection{Reference points and timing}
-To examine the contribution of the image measurement, we repeated~(\ref{eq:score}) after replacing each selected anchor with the projection of the intended aircraft's simulated origin at the same exposure time. We interpolated the 10~Hz reference positions linearly. We preserved the original track selection, missed exposures, and report membership. This retrospective calculation cannot recover a missed track.
+We replaced each measured anchor in~(\ref{eq:score}) with the projection of the intended aircraft's simulated origin at the same exposure time. Linear interpolation of the 10~Hz trajectory supplied the reference position. Track selection and missing observations remained unchanged.
+
+Separately, we varied the time used to select exposures by a common offset of up to $\pm25$~ms. With 30~Hz image slots and age estimates in 25~ms increments, all ties and 50~ms eligibility limits occur at multiples of $1/120$~s. We checked each boundary and one point between successive boundaries, holding the track and reports fixed.
 
 We also introduced a displacement 6~s into each recording, either as a step or as a linear ramp lasting 6~s. After the four initial reports, we advanced the comparison by one scheduled receipt at a time. Each update required a valid newest pair. We credited a first warning only after a quiet, usable baseline, with identical report membership at the decision and no earlier or simultaneous warning in the control. We retained all 5,280 histories in the denominator.
 
