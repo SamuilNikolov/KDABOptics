@@ -270,7 +270,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-554 | P0 | Done | What explains the unshifted residual after removing measured anchor error? | [Signed decomposition](PROJECTION_TERMS.md). Of 523 common warnings, 507 reached threshold with projected report noise alone. The other 16 required motion and noise together at the reference point. |
 | KD-555 | P0 | Done | What is lost by using just one image coordinate? | [Image axis comparison](PROJECTION_AXES.md). Horizontal scoring reduced control warnings from 756 to 216. All 540 additional new rightward warnings came from quieter controls. Forward responses fell from 920 to 614. |
 | KD-556 | P0 | Done | Can one score separate displaced and unshifted histories better without selecting a threshold? | [Paired ranking](PROJECTION_RANK.md). Horizontal scores favored the forward displacement in 75.14% of matched pairs versus 66.18% for the norm. The ordering reversed under receipt time alone. |
-| KD-557 | P0 | Active | How do directional scores compare after calibrating on other aircraft? | [Fixed calibration percentiles](PROJECTION_AXIS_CUTOFF_PLAN.md). Fit separate 95th and 99th percentile cutoffs on unshifted reports from the other four aircraft seeds. Pair responses and report actual held-out control rates. |
+| KD-557 | P0 | Done | How do directional scores compare after calibrating on other aircraft? | [Fitted thresholds](PROJECTION_AXIS_CUTOFF.md). At the training 95th percentile, the horizontal score gave 2,052 new forward warnings against 773 with the norm. Controls warned 622 and 577 times. |
+| KD-558 | P0 | Active | What does the horizontal test miss when the reported height is wrong? | [Vertical offset plan](PROJECTION_HEIGHT_PLAN.md). Reproject height shifts of both signs, recover original zero-height decisions and separate incremental responses from changes in support. |
 
 ## How to use this board
 

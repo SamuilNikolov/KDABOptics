@@ -10,6 +10,8 @@ The [analytical onset comparison](VIEW_ONSET.md) provides the paired times for t
 
 The [signed decomposition](PROJECTION_TERMS.md) verifies the three terms of the unshifted residual in Section IV. The simulated position error alone reached threshold in 507 of the 523 control windows that warned with both measured and reference points.
 
+The [directional threshold comparison](PROJECTION_AXIS_CUTOFF.md) separates the effect of using the horizontal coordinate from that of changing the calibration. Within 10,183 windows where both controls were quiet, a 25 m forward change triggered 1,872 warnings with the horizontal score and 592 with the norm.
+
 ## Verify the public evidence
 
 From the repository root, run the [public arithmetic audit](../airwatch/paper_audit.py) with Python 3.11 or later. It needs no installed packages, graphics hardware, network, model weights or raw recordings.
