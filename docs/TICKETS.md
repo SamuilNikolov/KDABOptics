@@ -242,8 +242,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-526 | P0 | Done | Reproduce headline arithmetic from the public tables | The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 3,632 rows and three figure inputs and calculates 35 ratios. It ran from an isolated folder with only the seven tables and five Python files. |
 | KD-527 | P1 | Done | Quantify directional visibility by camera geometry | [Geometry audit](PROJECTION_GEOMETRY.md) found the course within 5.16–12.39° of the viewing line. At 25 m forward, 160/165 ideal midpoint shifts fell below the cutoff. All rightward shifts exceeded it. |
 | KD-528 | P0 | Ready | Design a matched change of viewpoint | Check for existing image recordings of the same motion and materially different bearings. If absent, keep a controlled geometric sensitivity analysis separate from a future rendered experiment. |
-| KD-529 | P0 | Ready | Verify what the optical profiles actually used | Trace the recorded camera A anchors, detector inputs, preprocessing, training overlap and version checks. Document dependence on paired capture and identify which independence claims are justified. |
+| KD-529 | P0 | Active | Verify what the optical profiles actually used | Trace the recorded camera A anchors, detector inputs, preprocessing, training overlap and version checks. Document dependence on paired capture and identify which independence claims are justified. |
 | KD-530 | P1 | Ready | Test transfer to a synchronized external dataset without circular labels | Check availability of a bounded raw TartanAviation sample, timestamp semantics, source license and calibration. Exclude burned-in overlays and radio-assisted labels from independent optical verification. |
+| KD-531 | P0 | Ready | Quantify the effect of using all camera A frames | Compare the primary common-slot schedule with a standalone camera, preserving independently selected locks, observation times, packet masks and paired warning transitions for both profiles. |
 
 ## How to use this board
 
