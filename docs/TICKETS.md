@@ -275,7 +275,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-559 | P0 | Done | Can unequal image weights recover some forward response while preserving height sensitivity? | [Fixed weight](PROJECTION_WEIGHT.md). On 10,176 common quiet controls, weighting increased new forward warnings from 589 to 1,403 relative to the calibrated norm. Height responses fell from 9,581 to 8,728. |
 | KD-560 | P0 | Done | Do these calibrated contrasts persist under the proposed camera tolerances? | [Joint exposure and translation changes](PROJECTION_WEIGHT_MARGIN.md). On 9,058 common quiet controls 239 weighted and 24 norm responses persisted forward. Height responses were 6,458 and 7,654. |
 | KD-561 | P0 | Done | How do four-report warnings change when counted once per encounter? | [Encounter results](PROJECTION_ENCOUNTER.md). Of 3,445 complete control replays, 474 warned. The 920 new forward block warnings spanned 701 histories and produced 498 new warnings on complete matched encounters. |
-| KD-562 | P0 | Active | Why did a larger proportion of partially observed control encounters warn? | [Comparison plan](PROJECTION_COMPLETENESS_PLAN.md). Compare missing evidence, matched image points and within-recording contrasts. Check omission sensitivity by recording, passage and aircraft seed. |
+| KD-562 | P0 | Done | Why did a larger proportion of partially observed control encounters warn? | [Recording composition](PROJECTION_COMPLETENESS.md). One recording accounted for 94 of 128 partial warnings. The pooled difference of +18.73 points became −0.97 with equal weight on the 39 recordings contributing both groups. |
+| KD-563 | P0 | Active | Can changing bearings resolve a two-component horizontal displacement? | [Analysis plan](PROJECTION_VECTOR_PLAN.md). Compare fits on disjoint windows and full replays. Measure conditioning, absolute and paired errors, and sensitivity to omitting passages and aircraft seeds. |
 
 ## How to use this board
 

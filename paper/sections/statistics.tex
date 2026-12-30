@@ -7,9 +7,9 @@ Let $\mathbf{a}_i$ denote the selected anchor. For the set $I$ of valid report a
 \end{equation}
 We required at least two pairs. Opposing errors can cancel in the vector average. Near the principal point, $S$ approximates the magnitude of the mean angular residual in milliradians. We used $S\geq5$ as an experimental warning threshold.
 
-Three disjoint windows per history gave $55\times96\times3=15{,}840$ scheduled comparisons per condition. We report coverage and warning fractions per scheduled and per usable window. We counted unshifted warnings as false alarms in simulation. The original reports retained position and timing errors.
+Each of the 55 recordings was paired with 96 report histories. Three disjoint windows per history gave 15,840 scheduled comparisons. We counted warnings without an injected displacement as false alarms in simulation. The control reports retained position and timing errors.
 
-A \emph{new warning} required a quiet control with exactly the same contributing reports. Only the experiment provides this paired control. A field system would see the received stream alone.
+A \emph{new warning} required a quiet control with exactly the same contributing reports. We also counted each recording and history pair once as an encounter replay. A single warning in any usable window sufficed. For a new encounter warning we required three matched windows and a quiet control throughout. Only the experiment provides this control.
 
 Let $x$ and $y$ denote the horizontal and vertical components of the mean residual after scaling by $1000/f$. In an exploratory comparison we evaluated $|x|$ and $\sqrt{x^2+(0.6y)^2}$ alongside $S$. We chose 0.6 from the ratio of the simulated horizontal and vertical error standard deviations. This approximation neglects the effects of perspective, timing and optical errors on the two components.
 

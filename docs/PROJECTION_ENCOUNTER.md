@@ -19,7 +19,7 @@ Guarded with shared timing gave the following distribution. A control contains s
 | 2 | 249 | 34 | 90 | — | 373 |
 | 3 | 2,971 | 412 | 60 | 2 | 3,445 |
 
-The 756 warnings among 11,102 usable blocks occurred in 602 distinct replays. In 394 partially observed replays, 128 warned (32.49%). This exceeded the 13.76% observed in complete replays, despite fewer opportunities to warn. Completeness selected a different group of observations. The counts alone do not identify the explanation.
+The 756 warnings among 11,102 usable blocks occurred in 602 distinct replays. In 394 partially observed replays, 128 warned (32.49%). This exceeded the 13.76% observed in complete replays, despite fewer opportunities to warn. Completeness selected a different group of observations. The [follow-up comparison](PROJECTION_COMPLETENESS.md) measured how one recording affected this difference.
 
 Only 2,971 replays had three verified quiet blocks. Among the others, 602 had a warning and 1,707 had no observed warning and at least one unavailable block. If the unavailable outcomes could be filled while retaining every observed outcome, between 602 and 2,309 of 5,280 replays could warn (11.40–43.73%). These are logical bounds. There is no assumption that a missed aircraft would have yielded a meaningful score or that missing blocks resemble observed ones.
 
