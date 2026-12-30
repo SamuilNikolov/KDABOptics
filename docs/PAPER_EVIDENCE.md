@@ -10,7 +10,7 @@ From the repository root, run the [public arithmetic audit](../airwatch/paper_au
 python -B -S -m airwatch.paper_audit
 ```
 
-Add `--json` for the 33 counts, denominators and percentages in machine-readable form. The command checks 2,912 rows across six tables and validates the input series for all three figures. An inconsistency returns a nonzero exit status. To repeat the regression checks, run `python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_figure airwatch.test_projection_onset_figure airwatch.test_projection_support_figure`.
+Add `--json` for the 35 counts, denominators and percentages in machine-readable form. The command checks 3,632 rows across seven tables and validates the input series for all three figures. An inconsistency returns a nonzero exit status. To repeat the regression checks, run `python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_figure airwatch.test_projection_onset_figure airwatch.test_projection_support_figure`.
 
 | Published input | Rows | Checks |
 |---|---:|---|
@@ -20,6 +20,7 @@ Add `--json` for the 33 counts, denominators and percentages in machine-readable
 | [Training and test choices](metrics/projection_refit.csv) | 1,056 | Training deletion totals, frozen fold summaries, coverage and paired changes |
 | [Time to alert](metrics/projection_onset.csv) | 272 | Cumulative counts, first-warning medians and mutually exclusive outcomes |
 | [Comparison availability](metrics/projection_support.csv) | 264 | Missing report and window partitions, changes of support and packet inclusion |
+| [Geometry](metrics/projection_geometry.csv) | 720 | Marginal totals, angle and range limits, missing comparisons and sparse groups |
 
 For example, the same 5,973 new warnings at 100 m rightward represent 95.0% of windows with identical reports, 53.8% of usable controls or 37.7% of all scheduled windows. The denominator determines which question each fraction answers.
 
@@ -70,6 +71,7 @@ python -B -m airwatch.projection_support_figure Results/Projection-Fig3.png
 | Question | Evidence | Constraint on interpretation |
 |---|---|---|
 | Can a single image stream reveal displacement? | [Projection results](REPORT_PROJECTION.md) and [protocol](PROJECTION_PLAN.md) | Camera A only, one intended subject, fixed geometry, no field calibration. |
+| Why was forward response low? | [Midpoint geometry](PROJECTION_GEOMETRY.md) | The viewing line lay within 12.39° of the course axis. The forward +25 m shift projected below the cutoff in 160/165 reference windows. No side-on course was tested. |
 | How quickly does a growing displacement trigger a warning? | [Onset replay](PROJECTION_ONSET.md) and [prespecified endpoints](PROJECTION_ONSET_PLAN.md) | Only 3,523 of 5,280 histories had a supported quiet baseline. Timings exclude processing latency. |
 | Why do comparisons disappear? | [Support audit](PROJECTION_SUPPORT.md) | Tied prefixes accounted for 91.2% of unsupported Guarded controls. A 100 m leftward shift removed all remaining support from three of nine passages. |
 | Is the result stable under a change of threshold or population weights? | [Threshold and omission analysis](PROJECTION_THRESHOLDS.md) | Equal passage weighting reduced coverage to 63.9%. No qualifying displacement under the declared criteria. |

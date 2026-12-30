@@ -239,8 +239,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-523 | P1 | Done | Account for every unsupported optical comparison | [Coverage audit](PROJECTION_SUPPORT.md) traced 4,320 of 4,738 unsupported Guarded controls to tied prefixes. At 100 m leftward, projected reports left the image and removed all support from three of nine passages. |
 | KD-524 | P0 | Done | Prepare an independent rooftop protocol | [Field protocol](ROOFTOP_VALIDATION.md) specifies camera and timing checks, independent association review, training splits and evidence limits. The existing software checks passed on generated examples. Field qualification remains open. |
 | KD-525 | P0 | Ready | Check a private field-session manifest before a pilot | Create a local validator with synthetic fixtures for independent geometry, exposure and report times, interval coverage, uncertainty and split leakage. Withhold precision claims on incomplete evidence. |
-| KD-526 | P0 | Done | Reproduce headline arithmetic from the public tables | The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 2,912 rows and three figure inputs and calculates 33 ratios. It ran from an isolated folder with only the six tables and five Python files. |
-| KD-527 | P1 | Active | Quantify directional visibility by camera geometry | Relate paired warning gains to range, viewing angle and calibrated pixel scale. Keep geometry tags retrospective and show unsupported, sparse and zero-response groups. |
+| KD-526 | P0 | Done | Reproduce headline arithmetic from the public tables | The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 3,632 rows and three figure inputs and calculates 35 ratios. It ran from an isolated folder with only the seven tables and five Python files. |
+| KD-527 | P1 | Done | Quantify directional visibility by camera geometry | [Geometry audit](PROJECTION_GEOMETRY.md) found the course within 5.16–12.39° of the viewing line. At 25 m forward, 160/165 ideal midpoint shifts fell below the cutoff. All rightward shifts exceeded it. |
+| KD-528 | P0 | Ready | Design a matched change of viewpoint | Check for existing image recordings of the same motion and materially different bearings. If absent, keep a controlled geometric sensitivity analysis separate from a future rendered experiment. |
 
 ## How to use this board
 

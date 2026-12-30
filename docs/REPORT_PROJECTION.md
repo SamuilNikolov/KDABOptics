@@ -6,6 +6,8 @@
 
 ## What the camera could judge
 
+The [retrospective geometry analysis](PROJECTION_GEOMETRY.md) found that every course axis was within 12.39° of the viewing line at the three reference times. A 25 m displacement along that axis usually projected below the fixed cutoff.
+
 The [step and ramp study](PROJECTION_ONSET.md) measures time to a first warning after an initially unshifted interval. The results below instead describe independent scoring of each four-report window, with a constant displacement throughout the replay.
 
 The [coverage audit](PROJECTION_SUPPORT.md) separates unavailable optical locks, packet loss, missing observations and projected reports outside the camera image. At 100 m rightward, 3,208 previously usable windows lost support and 1,607 more changed their included reports.

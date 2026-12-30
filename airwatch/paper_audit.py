@@ -174,6 +174,53 @@ def onset(r, base, key):
           key, 'triggering magnitude')
 
 
+def geometry(root, raw):
+    """Check all seven marginal tables against the same issued decisions."""
+    edges = dict(ideal_scaled=(2.5, 5, 10, 20), acute_deg=(5, 15, 30, 60),
+                 range_m=(1000, 2000, 3000), px_per_m=(5, 10, 15))
+    factors = dict(fov=('5', '6', '7', '8', '9'), cohort=('original', 'new'),
+                   sky=('high-noon', 'backlight', 'cold-front', 'three-decks', 'sunset'))
+    for field, breaks in edges.items():
+        factors[field] = tuple(f'[{a},{b})' for a, b in zip((0, *breaks), (*breaks, 'inf')))
+    levels = tuple((k, v) for k, labels in factors.items() for v in labels)
+    grid = {}
+    with (root/'projection_geometry.csv').open(newline='', encoding='utf-8') as stream:
+        for row in csv.DictReader(stream):
+            key = row['profile'], row['axis'], int(row['shift_m']), row['factor'], row['level']
+            check(key not in grid and None not in row and None not in row.values(), key, 'geometry row')
+            grid[key] = {k: number(v) for k, v in row.items() if k not in ('profile', 'axis', 'shift_m', 'factor', 'level')}
+    bounds = {}
+    for p, axis, m in product(PROFILES, AXES, (-100, -60, -25, 25, 60, 100)):
+        base = raw[p, 'shared', *CONTROL]
+        prior = raw[p, 'shared', axis, m]
+        targets = dict(scheduled=N, nominal=base['usable'], usable=prior['usable'],
+                       false_warnings=base['warnings'], warnings=prior['warnings'], paired=prior['matched'],
+                       gained=prior['gained_alerts'], cleared=prior['lost_alerts'],
+                       quiet_pairs=prior['matched']-prior['matched_control'])
+        for factor, labels in factors.items():
+            totals = dict.fromkeys(targets, 0)
+            for level in labels:
+                key = p, axis, m, factor, level
+                r = grid[key]
+                check(r['scheduled'] == r['reference_windows']*96
+                      and r['nominal'] == r['paired']+r['changed']+r['lost']
+                      and r['usable'] == r['paired']+r['changed']+r['recovered']
+                      and r['gained'] <= r['quiet_pairs'] <= r['paired']
+                      and r['paired_passages'] <= r['passages'] <= r['recordings']
+                      and r['sparse'] == (r['passages'] < 3)
+                      and r['paired_sparse'] == (r['paired_passages'] < 3), key, 'geometry support')
+                for k, target in [('new_per_scheduled', 'scheduled'), ('new_per_quiet_pair', 'quiet_pairs')]:
+                    check(r[k] == (r['gained']/r[target] if r[target] else None), key, k)
+                for k in ('range_m', 'acute_deg', 'ideal_scaled'):
+                    x = r['arm_min_'+k], r['arm_max_'+k]
+                    check(x[0] <= x[1] and bounds.setdefault((axis, m, k), x) == x, key, k)
+                for k in totals:
+                    totals[k] += r[k]
+            check(totals == targets, p, axis, m, factor, 'marginal totals')
+    check(len(grid) == 24*len(levels), 'geometry grid')
+    return grid
+
+
 def audit(root=METRICS):
     rule = (('rule', RULES),)
     raw = load(root, 'report_projection')
@@ -198,10 +245,10 @@ def audit(root=METRICS):
         onset(r, timing[*key[:3], 'control', *CONTROL], key)
     for module in (projection_figure, projection_onset_figure, projection_support_figure):
         module.series(root/module.SOURCE.name)
-    return headlines(raw, availability, cutoff, screen, fits, timing)
+    return headlines(raw, availability, cutoff, screen, fits, timing, geometry(root, raw))
 
 
-def headlines(raw, availability, cutoff, screen, fits, timing):
+def headlines(raw, availability, cutoff, screen, fits, timing, geometry_grid):
     pc = ('guarded', 'shared')
     fixed = (*pc, 'fixed')
     c = raw[*pc, *CONTROL]
@@ -248,6 +295,12 @@ def headlines(raw, availability, cutoff, screen, fits, timing):
         x = timing[*fixed, shape, axis, 25]
         add(f'Incremental at 4 s | {shape} {axis} 25 m', x['incremental_4s'], x['scheduled'])
     add('Control by 8 s | quiet start', h['warned'], h['quiet'])
+    for axis in AXES:
+        groups = [v for k, v in geometry_grid.items() if k[:4] == ('guarded', axis, 25, 'ideal_scaled')]
+        low = [v for k, v in geometry_grid.items() if k[:4] == ('guarded', axis, 25, 'ideal_scaled')
+               and k[-1] in ('[0,2.5)', '[2.5,5)')]
+        add(f'Ideal shift below 5 | {axis} 25 m', sum(v['reference_windows'] for v in low),
+            sum(v['reference_windows'] for v in groups))
     return rows
 
 
@@ -263,7 +316,7 @@ if __name__ == '__main__':
     if args.json:
         print(json.dumps(results, indent=2, allow_nan=False))
     else:
-        print('Checked 2,912 public rows and three figure inputs.')
+        print('Checked 3,632 public rows and three figure inputs.')
         print('Guarded with shared timing except for paired profiles, training omissions and qualifying series.')
         for name, row in results.items():
             print(f"{name:<53} {row['count']:>6,} / {row['denominator']:>6,}   {row['percent']:6.2f}%")

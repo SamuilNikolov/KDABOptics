@@ -20,9 +20,13 @@ class PaperAudit(unittest.TestCase):
         self.assertEqual(rows['Valid training omissions | motion']['count'], 292)
         self.assertEqual(rows['Qualifying signed series | pooled']['count'], 0)
         self.assertEqual(rows['Qualifying signed series | balanced']['denominator'], 64)
+        self.assertEqual(rows['Ideal shift below 5 | along 25 m']['count'], 160)
+        self.assertEqual(rows['Ideal shift below 5 | right 25 m']['count'], 0)
 
     def test_corrupted_public_rows(self):
-        cases = [('report_projection', 'matched_control', '9999'),
+        cases = [('projection_geometry', 'nominal', '1'),
+                 ('projection_geometry', 'arm_min_range_m', '0'),
+                 ('report_projection', 'matched_control', '9999'),
                  ('projection_support', 'changed_mask', '1'),
                  ('projection_thresholds', 'own_only_warning', '312'),
                  ('projection_thresholds', 'omit_low_coverage', '0.99999'),
