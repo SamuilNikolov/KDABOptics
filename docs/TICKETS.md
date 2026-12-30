@@ -250,7 +250,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-534 | P0 | Blocked | Design a genuinely new trajectory evaluation | [Twenty views planned](VIEW_PANEL_STATUS.md). A storage reserve stopped acquisition before the first exposure. Retain the incomplete attempt and resume the same [frozen design](VIEW_PANEL_PLAN.md) once resources permit. |
 | KD-535 | P1 | Ready | Explain the incorrect but persistent type calls | Audit pilot image scale, projected envelopes and profile outputs. Keep optical localization independent of predicted type. Preserve the existing profiles for the separate trajectory evaluation. |
 | KD-536 | P0 | Active | Compare two fixed single-camera viewpoints on ten new paths | [Paired counts and sensitivity checks](VIEW_PANEL_STATUS.md) pass hand-scored cases. Awaiting recorded views. Preserve all scheduled windows, distinguish changing support and report uncertainty by flight and type. |
-| KD-537 | P1 | Ready | Separate directional geometry from the cost of imperfect optical tracking | Compare the matched views using simulated exact image positions, observed support and measured anchors separately. Retain all missing outcomes and label analytical controls. |
+| KD-537 | P1 | Active | Separate directional geometry from the cost of imperfect optical tracking | Compare the matched views using simulated exact image positions, observed support and measured anchors separately. Retain all missing outcomes and label analytical controls. |
 
 ## How to use this board
 
