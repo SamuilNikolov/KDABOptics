@@ -12,6 +12,8 @@ The [extended observation interval](PROJECTION_WAIT.md) left all 15 Guarded ties
 
 The [optical candidate audit](PROJECTION_PREFIX.md) explains why waiting did not resolve Guarded ties. In all 15 recordings the leaders appeared on identical frames. Each of the 763 common frames contained a disjoint pair of boxes. Reference proximity is a retrospective diagnostic only.
 
+The [motion comparison](PROJECTION_TIE_MOTION.md) selected a track in every tie. The additional 3,772 Guarded windows yielded 533 new forward warnings and 941 control warnings. All 652 control warnings involving a distant anchor came from one passage.
+
 The [calibration transfer](PROJECTION_CORRELATION_TRANSFER.md) holds the evaluation reports fixed while changing which temporal error model supplies the training controls. The original 95th percentile norm calibration warned on 577 windows, compared with 1,328 when calibrated on independent errors.
 
 The [correlation replay](PROJECTION_CORRELATION.md) varies the simulated position errors at the original fixed threshold. With the same marginal standard deviations, unshifted warnings ranged from 303 to 1,155 on the same 11,102 usable windows.
