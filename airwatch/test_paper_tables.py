@@ -162,6 +162,27 @@ class Tables(unittest.TestCase):
             expected[label] = (f'{n:,}', f'{w:,}', f'{100*w/n:.1f}', f'{new:,}' if m else '---')
         self.assertEqual(actual, expected)
 
+    def test_control_bound_and_transfer(self):
+        discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        base = record('projection_common_threshold', axis='control', shift_m=0)
+        ahead, right = [record('projection_common_threshold', axis=s, shift_m=25) for s in ('along', 'right')]
+        budget = int(base['controls'])//20
+        self.assertIn(f"{budget} warnings in {int(base['controls']):,} controls", discussion)
+        self.assertIn(f"{budget+1}th largest", discussion)
+        self.assertIn(f"{int(ahead['warnings']):,} forward ({float(ahead['response_pct']):.2f}"+r'\%)', discussion)
+        self.assertIn(f"{int(right['warnings']):,} rightward", discussion)
+        self.assertEqual(record('projection_common_threshold', axis='right', shift_m=100)['coverage_ok'], '0')
+        with (ROOT/'docs/metrics/projection_common_weight.csv').open(encoding='utf8') as f:
+            w = {r['measure']: r for r in csv.DictReader(f) if (r['clock'], r['rule'], r['sample'])
+                 == ('shared', 'original', 'full')}
+        pooled = w['pooled_pct']
+        self.assertIn(f"{pooled['passed']} of {pooled['repeats']} repeats", discussion)
+        for doc in (discussion, outline):
+            self.assertIn(f"{int(ahead['warnings']):,}", doc)
+            for value in (pooled, w['passage_mean_pct']):
+                self.assertIn(f"{float(value['average']):.2f}"+r'\%', doc)
+
     def test_selected_distance_limits(self):
         main = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')

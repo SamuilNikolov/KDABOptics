@@ -310,7 +310,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-594 | P0 | Done | Does the false-warning criterion alone rule out sensitivity at 25 m? | [Common threshold](PROJECTION_COMMON_THRESHOLD.md). At most 1,196 of 11,102 windows could warn for a forward shift under a 5% control constraint on this sample. All 11,102 could warn rightward. |
 | KD-595 | P0 | Done | Does that control boundary transfer to different reports and omitted passages? | [Threshold transfer](PROJECTION_COMMON_TRANSFER.md). The pooled control rate met 5% in 57 of 64 repeats at the original boundary and in 48 with the target passage excluded from calibration. No repeat met 5% on all nine passages. |
 | KD-596 | P0 | Done | Why do pooled and passage-specific warning rates differ? | [Weighting analysis](PROJECTION_COMMON_WEIGHT.md). At the original boundary the three sampling conventions gave repeat means of 4.65%, 6.16% and 9.67%. The passage mean exceeded the pooled rate even after each single omission. |
-| KD-597 | P0 | Active | What limits the 25 m response under the exploratory control criterion? | [Paper plan](PAPER_COMMON_THRESHOLD_PLAN.md). Distinguish the raw response bound from threshold transfer and passage-specific warning rates. |
+| KD-597 | P0 | Done | What limits the 25 m response under the exploratory control criterion? | [Manuscript](../paper/sections/discussion.tex). The common threshold permits at most 1,196 forward warnings. A frozen boundary gave 4.65% pooled controls and a 9.67% mean across passages in the repeats. |
+| KD-598 | P0 | Active | Does limiting warnings per window also limit warnings per encounter? | [Paired encounter plan](PROJECTION_COMMON_ENCOUNTER_PLAN.md). Compare windows and encounters on the identical complete histories under the three frozen rules. |
 
 ## How to use this board
 

@@ -20,6 +20,8 @@ The [64 repeat simulations](../docs/PROJECTION_REPEATS.md) in Sections IV and V 
 
 The [signed discrepancy study](../docs/PROJECTION_DISPLAY_REFERENCE.md) holds the original 756 warning windows fixed for the reference comparison in Section V. The [exposure counts](../docs/metrics/projection_display_overlap.csv) distinguish repeated uses of one optical track from independent recordings. The paper tests check the aggregate intersection between large unshifted estimates and incorrect signs. The [conditional exceedance study](../docs/PROJECTION_DISPLAY_REPEATS.md) uses exact bearings for the distance only. Its warning decisions still use the recorded optical measurements.
 
+The [common threshold bound](../docs/PROJECTION_COMMON_THRESHOLD.md) in Section VI uses the same controls to set and assess a boundary. The [transfer calculation](../docs/PROJECTION_COMMON_TRANSFER.md) uses other simulated reports on the same recordings. The [weighting comparison](../docs/PROJECTION_COMMON_WEIGHT.md) explains the distinction between pooling windows and averaging the nine passage rates.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.
