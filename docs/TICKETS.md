@@ -277,7 +277,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-561 | P0 | Done | How do four-report warnings change when counted once per encounter? | [Encounter results](PROJECTION_ENCOUNTER.md). Of 3,445 complete control replays, 474 warned. The 920 new forward block warnings spanned 701 histories and produced 498 new warnings on complete matched encounters. |
 | KD-562 | P0 | Done | Why did a larger proportion of partially observed control encounters warn? | [Recording composition](PROJECTION_COMPLETENESS.md). One recording accounted for 94 of 128 partial warnings. The pooled difference of +18.73 points became −0.97 with equal weight on the 39 recordings contributing both groups. |
 | KD-563 | P0 | Done | Can changing bearings resolve a two-component horizontal displacement? | [Constant-vector fit](PROJECTION_VECTOR.md). With no shift, the median error fell from 276.84 m on individual blocks to 72.65 m on 3,445 complete histories. Subtracting the paired control concealed this error. |
-| KD-564 | P0 | Active | How much horizontal vector error persists with exact bearings and known time? | [Diagnostic plan](PROJECTION_VECTOR_LIMITS_PLAN.md). Repeat the fit on identical measured support using reference bearings at exposure and measurement. Check both components, paired changes and rank loss. |
+| KD-564 | P0 | Done | How much horizontal vector error persists with exact bearings and known time? | [Reference fits](PROJECTION_VECTOR_LIMITS.md). With exact bearings at measurement time, the median absolute component error was 71.58 m parallel to the mean bearing and 1.09 m perpendicular. |
+| KD-565 | P0 | Active | Does the report error model account for this directional uncertainty? | [Covariance analysis](PROJECTION_VECTOR_COVARIANCE_PLAN.md). Propagate the known position covariance, compare independence and weighted fits, and check ellipse exceedances and omission ranges. |
 
 ## How to use this board
 
