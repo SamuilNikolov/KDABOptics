@@ -14,6 +14,8 @@ The [directional threshold comparison](PROJECTION_AXIS_CUTOFF.md) separates the 
 
 The [height comparison](PROJECTION_HEIGHT.md) isolates the effect of a change in the up coordinate. Table III uses [three calibrated scores](PROJECTION_WEIGHT.md), so its common quiet set is seven windows smaller than in the two-score comparison. The [joint tolerance study](PROJECTION_WEIGHT_MARGIN.md) repeats the comparison over all proposed exposure choices and translations. The [table checks](../airwatch/test_paper_tables.py) verify the numerical rows of all three LaTeX tables against four public inputs.
 
+The [encounter analysis](PROJECTION_ENCOUNTER.md) groups the three disjoint blocks of a history. Of 3,445 unchanged Guarded replays with complete evidence, 474 warned at least once. These histories reuse the nine recorded passages.
+
 ## Verify the public evidence
 
 From the repository root, run the [public arithmetic audit](../airwatch/paper_audit.py) with Python 3.11 or later. It needs no installed packages, graphics hardware, network, model weights or raw recordings.
