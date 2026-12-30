@@ -25,6 +25,8 @@ The reference point removed 233 warnings and introduced 34, a net reduction of 1
 
 Within each choice of image point, a new warning requires an initially quiet control on the same reports. Both the unshifted and shifted decisions can change. For example, with 25 m rightward, every usable window warned under both choices of anchor. The difference in new warnings arises entirely from changes to the control.
 
+The [component analysis](PROJECTION_TERMS.md) separates the unshifted residual into anchor error, motion from the exposure to the measurement epoch and projected report error. The last term alone reached threshold in 507 of the 523 common warnings.
+
 ## Statistical interpretation
 
 The nine passages repeat across cameras and skies. The [calibration code](../airwatch/lag_study.py) crosses six analytical optical realizations with sixteen donor report histories. The [target packet generator](../airwatch/pixel_clock_study.py) produces 96 target histories per passage. These are repeated measurements. Omitting a calibration index also removes the corresponding target draws, so the resulting ranges cannot isolate a single variance component.

@@ -33,7 +33,7 @@ At 4, 8, and 12~s in each recording, the acute angle between viewing ray and hor
 Increasing the rightward displacement from 25 to 100~m decreased the number of new warnings from 10,346 to 5,973. At 100~m, projected reports left the image often enough to remove 3,208 previously usable windows. Another 1,607 retained sufficient pairs but used different reports. The conditional response remained 100\% as coverage fell to 49.8\% (Fig.~\ref{fig:response}).
 
 \subsection{Contribution of the measured image point}
-Of the 756 unshifted warnings, 523 persisted when the simulated reference point replaced the measured anchor. The substitution removed 233 warnings and introduced 34, leaving 557 (Table~\ref{tab:anchors}). The reduction amounted to 1.26 percentage points of scheduled windows, or 1.52 points with equal passage weights. Omitting one passage at a time gave reductions of 0.08 to 1.72 points.
+Replacing the anchor with the simulated reference point removed 233 of 756 unshifted warnings and introduced 34, leaving 557 (Table~\ref{tab:anchors}). The reduction was 1.26 percentage points of scheduled windows, or 1.52 points with equal passage weights. Omitting one passage at a time gave reductions of 0.08 to 1.72 points.
 
 \begin{table}[t]
 \caption{Decisions on the same 11,102 usable unshifted windows}
@@ -54,7 +54,9 @@ Total & 10,545 & 557 & 11,102\\
 \end{tabular}
 \end{table}
 
-In 190 control windows at least one anchor lay at least half the measured box width or 8 pixels from the simulated origin, whichever was greater. All 190 belonged to one passage and accounted for 189 of the 233 warnings removed. This diagnostic cannot establish aircraft identity.
+Of the 523 warnings common to both calculations, 507 crossed the threshold on the report error term alone in~(\ref{eq:terms}). The remaining 16 required the combined motion and report errors. Motion alone never reached the threshold with the shared age correction.
+
+In 190 control windows an anchor lay at least half the measured box width or 8 pixels from the simulated origin, whichever was greater. All 190 belonged to one passage and accounted for 189 of the 233 warnings removed. This diagnostic cannot establish aircraft identity.
 
 Of the 920 new forward warnings at 25~m, 794 remained new after substitution. Another 34 qualified only with the reference point. Substitution reduced the count on all nine passages.
 

@@ -34,7 +34,15 @@ We pooled windows and repeated the analysis with equal passage weights. For the 
 The delay calibration crossed six simulated optical realizations with sixteen report histories. We omitted each optical and report index in turn, retaining identical target histories for the measured and reference comparisons.
 
 \subsection{Reference points and timing}
-We replaced each measured anchor in~(\ref{eq:score}) with the projection of the intended aircraft's simulated origin at the same exposure time. Linear interpolation of the 10~Hz trajectory supplied the reference position. Track selection and missing observations remained unchanged.
+Let $\mathbf q(t)$ denote the projected aircraft origin, obtained by interpolating the 10~Hz simulated trajectory before projection. For exposure time $t_e$ and measurement time $t_m$, the signed residual for an unshifted report is
+\begin{align}
+ \pi(\mathbf p_i)-\mathbf a_i
+ &= [\mathbf q(t_e)-\mathbf a_i] \nonumber\\
+ &\quad + [\mathbf q(t_m)-\mathbf q(t_e)] \nonumber\\
+ &\quad + [\pi(\mathbf p_i)-\mathbf q(t_m)].
+ \label{eq:terms}
+\end{align}
+The terms represent anchor error, motion between the two times, and projected report error. We scored each term and their sums on the original pairs. Replacing the measured anchor with the reference point removes the first term.
 
 We varied each requested exposure time by $\pm25$~ms. At 30~Hz with age estimates in 25~ms increments, all ties and eligibility limits fall on a $1/120$~s grid. We sampled each boundary and midpoint to enumerate frame choices, first for a common offset and then independently for each report.
 
