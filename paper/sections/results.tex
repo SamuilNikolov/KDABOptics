@@ -1,0 +1,88 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{figures/response.pdf}
+\caption{Response to signed displacements of the simulated reports. Positive values indicate forward or rightward displacement. Panels A and B count warnings among usable windows. Panel C gives the fraction of all scheduled windows that could be evaluated. Each curve uses the same recorded images.}
+\label{fig:response}
+\end{figure*}
+
+\subsection{Availability of the visual comparison}
+Guarded selected a track in 40 of the 55 recordings. In the remaining 15, two or more tracks tied during the initial 2~s. Those ties accounted for 4,320 of the 4,738 unavailable control windows. The remaining 11,102 windows provided 70.1\% coverage. Giving each passage equal weight reduced coverage to 63.9\%.
+
+\begin{table}[t]
+\caption{Warnings on the recorded images with the fixed threshold. Each row has 15,840 scheduled windows.}
+\label{tab:response}
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Report offset & Usable & Warned & Warned (\%)$^{a}$ & New$^{b}$\\
+\midrule
+None       & 11,102 & 756    & 6.8   & ---\\
+25 m ahead & 11,102 & 1,625  & 14.6  & 920\\
+25 m behind& 11,102 & 1,512  & 13.6  & 809\\
+25 m right & 11,102 & 11,102 & 100.0 & 10,346\\
+25 m left  & 11,102 & 11,074 & 99.7  & 10,346\\
+100 m right& 7,894  & 7,894  & 100.0 & 5,973\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.97\columnwidth}\footnotesize
+$^{a}$Percentage of usable windows that warned.\\
+$^{b}$Previously quiet windows with unchanged report membership.
+\end{minipage}
+\end{table}
+
+\subsection{Direction and magnitude of the displacement}
+The 25~m rightward change produced a warning in every usable window (Table~\ref{tab:response}). Of these, 756 already had a warning in the unshifted replay. The remaining 10,346 warnings were new. The forward change introduced 920 warnings and cleared 51. Thus the increase from 756 to 1,625 understates the number of decisions that changed.
+
+The recorded passages covered a narrow range of viewing directions. At 4, 8, and 12~s in each recording, the acute angle between the viewing ray and the horizontal course axis ranged from $5.16^\circ$ to $12.39^\circ$. Projecting a noiseless 25~m forward shift at these 165 instants gave a displacement below the threshold at 160 of them. A rightward shift exceeded it at every sampled instant. These point projections describe the geometry at the window midpoints. The recorded decisions use the available pairs throughout each window.
+
+Increasing the rightward displacement from 25 to 100~m decreased the number of new warnings from 10,346 to 5,973. At 100~m, projected reports left the image often enough to remove 3,208 previously usable windows. Another 1,607 retained sufficient pairs but used different reports. The conditional response remained 100\% as coverage fell to 49.8\% (Fig.~\ref{fig:response}).
+
+\subsection{Contribution of the measured image point}
+Of the 756 unshifted warnings, 523 persisted when the simulated reference point replaced the measured anchor. The substitution removed 233 warnings and introduced 34, leaving 557 (Table~\ref{tab:anchors}). The reduction amounted to 1.26 percentage points of scheduled windows, or 1.52 points with equal passage weights. Omitting one passage at a time gave reductions of 0.08 to 1.72 points.
+
+\begin{table}[t]
+\caption{Decisions on the same 11,102 usable unshifted windows}
+\label{tab:anchors}
+\centering
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Simulated reference point} &\\
+\cmidrule(lr){2-3}
+Measured anchor & Quiet & Warned & Total\\
+\midrule
+Quiet  & 10,312 & 34  & 10,346\\
+Warned & 233    & 523 & 756\\
+\midrule
+Total & 10,545 & 557 & 11,102\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We examined windows in which at least one contributing anchor was separated from the simulated origin by at least half the measured aircraft width or 8 pixels, whichever was larger. All 190 such control windows belonged to one passage. They accounted for 189 of the 233 warnings removed by substitution. This check uses simulator information and cannot establish that the tracker selected the wrong aircraft.
+
+For the 25~m forward change, 794 of the 920 new warnings remained new after substitution. Another 34 qualified only with the reference point. Substitution reduced the count on all nine passages. The same change in image measurement that reduced unshifted warnings also reduced the observed response to forward displacement.
+
+For the measured anchors, the forward change introduced warnings in 5.81\% of all scheduled windows. Omitting one calibration image index at a time gave 5.51--6.05\%. Omitting one calibration report index at a time gave 5.70--5.94\%. With equal passage weights the fraction was 6.95\%, with a range of 5.39--7.81\% when one passage was omitted.
+
+\subsection{Threshold choice}
+As an exploratory comparison, we estimated the 99th percentile of usable control scores on the other four simulated aircraft models and applied that threshold to the excluded model. The cutoffs ranged from 7.04 to 30.17. Unshifted warnings fell from 756 to 189. Rightward 25~m warnings fell from 11,102 to 2,954. Of the 189 remaining unshifted warnings, 188 came from one recording.
+
+\subsection{Report age and onset}
+An additional 100~ms of unreported delay reduced the number of warnings for the forward 25~m displacement from 1,625 to 1,380. For the rearward change the count rose from 1,512 to 1,720. The direction of both changes agrees with~(\ref{eq:age}).
+
+In the onset experiment, 1,512 of 5,280 histories lacked a usable baseline and 245 already had a warning. Of the 3,523 quiet starts, 427 warned within the next 8~s without a displacement. Four seconds after a 25~m step, 3,375 histories had a new warning ahead of the control for a rightward change and 268 for a forward change. For the ramp, the corresponding counts were 1,041 and 56. These times refer to simulated receipt. They exclude camera delivery and processing time.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{figures/ideal.pdf}
+\caption{Analytical calculation on ten additional flight paths. Each bar uses 2,880 scheduled windows. Geometry alone retains packet loss. Known epoch adds position error but uses the true measurement time. Nominal age corrects for 500~ms while leaving jitter unresolved. The last two cases apply an extra delay or omit the correction. All image positions in this figure are exact.}
+\label{fig:ideal}
+\end{figure*}
+
+\subsection{Effect of moving the camera}
+In the separate analytical calculation, a 25~m forward displacement introduced 163 warnings near the flight axis and 2,214 in the oblique view (Fig.~\ref{fig:ideal}). The difference was 71.2 percentage points of the 2,880 scheduled windows per view. The oblique view yielded more new warnings on each of the ten paths. Omitting one path at a time gave differences of 68.7 to 74.0 points. Unshifted warnings numbered 82 and 88, respectively.
+
+When we added 100~ms of hidden delay, the oblique count fell from 2,214 to 1,622. Using receipt time directly produced 2,762 unshifted warnings in that view. In this last case, moving the reported position 25~m forward cleared 2,473 warnings and introduced only 26. The applied displacement partly compensated for the timing error.

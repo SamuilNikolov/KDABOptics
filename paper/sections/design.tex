@@ -1,0 +1,18 @@
+\subsection{Camera recordings}
+We placed a virtual camera at the MicaPlex research park overlooking Daytona Beach International Airport (KDAB). The Unreal Engine testbed replayed kinematic trajectories for five aircraft models. Eleven camera configurations covered nine distinct passages. We recorded each configuration at clear noon, in backlight, in rain, near sunset, and under layered clouds. The resulting 55 recordings were 16~s long. Each camera produced $1280\times720$ images at a nominal 30 frames/s with a horizontal field of view between $5^\circ$ and $9^\circ$.
+
+The original acquisition paired two cameras. This study used only the first camera's images and calibration on their common exposure schedule. Replaying that camera alone reproduced the outputs of both recognition pipelines on all 26,247 common exposures. The detector development data included motion from all nine passages. The comparisons therefore characterize changes in the reported state on a development dataset.
+
+\subsection{Aircraft selection and image measurement}
+The detector examined grayscale image patches and their changes over time. For each candidate, the network estimated the bounding box center and a separate image point trained to represent the projection of the simulated aircraft origin. We refer to the latter point as the \emph{anchor}. Its location need not coincide with a visible feature on the airframe. A reweighted linear fit to the preceding 220~ms of tracked anchors, including the current exposure, provided the image measurement.
+
+We used the first 60 exposure slots to select the track with the most detections. Selection required at least 15 detections and a strict lead over the next track. We retained that selection for the rest of the recording. Neither the reported coordinates nor an aircraft type prediction entered the selection rule. The camera framing favored one intended subject. This experiment provides no independent measure of identity assignment in dense traffic.
+
+The primary configuration, Guarded, used foreground proposals and additional checks for unmatched tracks. The comparison configuration, Silhouette, used the basic search and one set of mask and outline models. Their proposal and tracking stages differ, so a change in response cannot be attributed to the classifier alone.
+
+\subsection{Simulated reports}
+For each passage we generated 96 histories of twelve reports scheduled at 1~Hz, beginning 3~s after the start of the recording. We reused each history across the camera and weather configurations for that passage. The simulated age was 500~ms with uniform jitter of $\pm50$~ms. We independently dropped 15\% of reports in expectation. Gaussian position errors had standard deviations of 3, 3, and 5~m along the east, north, and up axes, respectively, and a lag-one correlation of $0.9^5$ per component. These values specify the simulation.
+
+For the primary comparison, separate simulated turns of the other aircraft provided estimates of the common delay. The calibration used analytical stereo observations and combined the estimates by taking the median across contributing aircraft. The target did not supply its own correction. This procedure assumes a delay common to the calibration and test traffic. We also examined the effect of an additional 100~ms of age on the target alone.
+
+We displaced each report along the instantaneous horizontal course or perpendicular to it. Positive values denote forward or rightward displacement relative to the aircraft. We tested both signs at 5, 10, 15, 20, 25, 40, 60, and 100~m. The simulator used the true course to define these directions. The visual tracker received no information about the applied displacement.

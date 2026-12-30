@@ -252,7 +252,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-536 | P0 | Active | Compare two fixed single-camera viewpoints on ten new paths | [Paired counts and sensitivity checks](VIEW_PANEL_STATUS.md) pass hand-scored cases. Awaiting recorded views. Preserve all scheduled windows, distinguish changing support and report uncertainty by flight and type. |
 | KD-537 | P1 | Blocked | Separate directional geometry from the cost of imperfect optical tracking | [Exact image positions](VIEW_GEOMETRY.md) independently verified across 144,000 decisions. Observed support and measured anchors require the pending recordings in KD-534. |
 | KD-538 | P1 | Done | Check whether the extra 100 ms changes both signs similarly across the analytical panel | [Paired delay changes](VIEW_GEOMETRY.md#why-an-extra-100-ms-matters). New forward warnings fell on all ten oblique paths. The net rise in rearward response came from four faster flights. Speed and range vary together. |
-| KD-539 | P0 | Active | How often does optical anchor error change the primary image-plane decision? | [Original-panel comparison plan](PROJECTION_ANCHORS_PLAN.md). Preserve packet masks and exposure times, substitute simulated image points after scoring and quantify disagreement by passage. |
+| KD-539 | P0 | Done | How often does optical anchor error change the primary image-plane decision? | [Reference substitution](PROJECTION_ANCHORS.md) reproduced 633,600 paired decisions. Of 756 unshifted warnings, 523 persisted, 233 disappeared and 34 others appeared. |
+| KD-540 | P0 | Done | Develop the LaTeX paper and evidence outline | [One-page outline and five-page manuscript](../paper/README.md) compiled with embedded fonts. Reviewed the two figures, two tables and five external references. Field results and author review remain pending. |
+| KD-541 | P1 | Done | Examine reuse of simulated timing draws | [Omission ranges](PROJECTION_ANCHORS.md#statistical-interpretation) for new forward warnings were 5.51–6.05% after omitting a calibration image index and 5.70–5.94% after omitting a report index. |
 
 ## How to use this board
 

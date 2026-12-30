@@ -1,6 +1,6 @@
 # Viewing geometry and report age limit single-camera checks of ADS-B position
 
-*Working manuscript for IEEE PLANS. The results describe a simulated development set. The [evidence index](PAPER_EVIDENCE.md) contains the figure captions, data and reproduction commands.*
+*Earlier working notes. The [current LaTeX draft](../paper/README.md) includes the anchor substitution and sensitivity to reuse of calibration draws. The results describe a simulated development set. The [evidence index](PAPER_EVIDENCE.md) contains the figure captions, data and reproduction commands.*
 
 ## Abstract
 

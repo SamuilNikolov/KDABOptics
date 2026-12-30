@@ -1,0 +1,28 @@
+# IEEE/ION PLANS working manuscript
+
+Start with the [one-page outline](outline.tex). The [paper](main.tex) uses the submitted title and separate LaTeX files for each section. The author block is provisional. The conference portal and personal information are outside this repository.
+
+## Build
+
+Run from the repository root with Python, Matplotlib, and Tectonic. Choose a new output directory each time. The first compilation may download public TeX dependencies.
+
+```powershell
+python -B paper/build.py Results/PlansReview
+```
+
+Open `outline.pdf` and `main.pdf` in the output directory. The accompanying `PLANS-LaTeX.zip` contains both LaTeX entry points, section files, references and two generated vector figures. It can be opened as an independent LaTeX project. Select `main.tex` for the paper. To build just the portable package, add `--source-only`. To compile offline after caching TeX resources, use `--cached`.
+
+## Review priorities
+
+1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.
+2. **Replication.** The [rendered recordings](../docs/REPORT_PROJECTION.md) share nine passages with the detector development recipe. The [ten additional paths](../docs/VIEW_GEOMETRY.md) have analytical results only. The [anchor substitution](../docs/PROJECTION_ANCHORS.md) preserves the measured schedule. Keep the three experiments distinct.
+3. **Comparisons.** The [evidence index](../docs/PAPER_EVIDENCE.md) documents the fixed threshold, control warnings, signed changes, detection delay, missing outcomes and operating-point sensitivity. [Field protocol](../docs/ROOFTOP_VALIDATION.md) describes the measurements still needed.
+4. **Submission.** Verify the final byline, affiliations, disclosure of assistance and references with the authors. The build uses a Times-compatible family. Check the [PLANS preparation instructions](https://www.ion.org/plans/author-resource-center-preparation.cfm), [IEEE guidance on AI-generated content](https://open.ieee.org/author-guidelines-for-artificial-intelligence-ai-generated-text/) and PDF compliance before submission. This is a draft.
+
+## References checked for this version
+
+* The [FAA interference guide](https://www.faa.gov/about/office_org/headquarters_offices/avs/offices/afx/afs/afs400/afs410/GNSS/GPS_GNSS_Interference_Resource_Guide.pdf#page=24) describes how erroneous navigation information can affect ADS-B Out.
+* [Liu et al.](https://www.ion.org/publications/abstract.cfm?articleID=19749) describe an ADS-B approach to spoofing detection and localization. The draft uses only the scope described in the proceedings abstract.
+* [Baege et al.](https://journals.open.tudelft.nl/joas/article/view/7205) describe timing-based verification using ground receivers.
+* [Patrikar et al.](https://doi.org/10.1038/s41597-025-04775-6) describe the paired airport imagery and ADS-B data.
+* [Domine et al.](https://www.mdpi.com/1424-8220/25/3/783) describe camera calibration and projection of ADS-B records in their detection evaluation.

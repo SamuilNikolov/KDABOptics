@@ -1,0 +1,24 @@
+\subsection{Projection of the reported position}
+Let $\mathbf{p}_i$ be the reported position in a local east, north, and up frame, and let $\mathbf{c}$ denote the camera center. The calibrated rotation $R$ gives the camera coordinates
+\begin{equation}
+  (X_i,Y_i,Z_i)^\mathsf{T}=R(\mathbf{p}_i-\mathbf{c}),
+\end{equation}
+where $Z_i$ is depth and the positive image axes point right and down. For the rectilinear cameras used in this experiment, the predicted image point is
+\begin{equation}
+ \pi(\mathbf{p}_i)=
+ \begin{bmatrix} u_0+fX_i/Z_i \\ v_0+fY_i/Z_i \end{bmatrix}.
+ \label{eq:projection}
+\end{equation}
+The principal point $(u_0,v_0)$ and focal length $f$ are expressed in pixels. We excluded projections behind the camera or outside the active image.
+
+Multiplying all three camera coordinates by the same positive factor leaves~(\ref{eq:projection}) unchanged. Thus a single image point places no constraint on distance along the viewing ray. For a displacement $d$ small compared with slant range $r$, the first-order angular change is approximately $|d|\sin\theta/r$ radians, where $\theta$ is the angle between the displacement and the viewing ray. A forward displacement becomes difficult to observe when the aircraft flies nearly toward or away from the camera.
+
+\subsection{Time of observation}
+The time at which a report arrives can differ from the time represented by its coordinates. For receipt time $t_i$ and estimated report age $\hat{\tau}_i$, we used the closest available exposure to $t_i-\hat{\tau}_i$ within 50~ms. We resolved ties in favor of the earlier image and excluded exposures acquired after receipt.
+
+If the actual age exceeds the assumed age by $\delta t$, the aircraft in the selected image has traveled farther than the reported state would indicate. For a locally straight segment at horizontal speed $v$, the apparent along-track difference is approximately
+\begin{equation}
+ d_{\mathrm{app}} \simeq d-v\delta t,
+ \label{eq:age}
+\end{equation}
+with positive $d$ in the direction of travel. At 70~m/s, an unaccounted 100~ms corresponds to 7~m. The delay can reduce a forward discrepancy and increase a rearward one. We used the simulated trajectory for the calculations below, including changes in altitude and heading.
