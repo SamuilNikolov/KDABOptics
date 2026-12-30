@@ -1,6 +1,6 @@
 # Does the same warning hold for every optical candidate?
 
-**In 3,074 of 3,490 comparable Guarded windows, the unshifted decision depended on which tied track represented the aircraft.** In the remaining 416 windows every candidate warned. None gave a quiet control on every candidate. A 25 m forward displacement brought 737 of the 3,074 disputed windows to unanimous warning. These transitions describe the set of possible comparisons. They do not identify the aircraft.
+**In 3,074 of 3,490 comparable Guarded windows, the unshifted decision depended on which tied track represented the aircraft.** In the remaining 416 windows every candidate warned. None gave a quiet control on every candidate. A 25 m forward displacement brought 737 of the 3,074 disputed windows to unanimous warning. These transitions describe the set of possible comparisons. They do not identify the aircraft. A [fixed choice for each recording](PROJECTION_SELECTION.md) gives bounds on warnings when the same candidate must represent the aircraft throughout.
 
 [Plan](PROJECTION_SET_PLAN.md) · [Aggregate data](metrics/projection_set.csv) · [Calculation](../airwatch/projection_set.py) · [Replay](../airwatch/projection_set_study.py) · [Tests](../airwatch/test_projection_set.py)
 
