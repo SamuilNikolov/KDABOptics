@@ -293,7 +293,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-577 | P0 | Done | Do endpoint checks capture sensitivity to a possible common delay? | [Timing interval](PROJECTION_INTERVAL.md). Of 498 new forward warnings, 408 persisted from −125 to +25 ms. Checking both endpoints and zero overstated persistence in two forward and eleven rightward encounters. |
 | KD-578 | P0 | Done | Does the first warning meet a deadline throughout the timing interval? | [First response](PROJECTION_ONSET_INTERVAL.md). Of 268 forward and 3,375 rightward step events at four seconds, 197 and 3,318 persisted over −125 to +25 ms. First warning times varied for 28 and 458 of those histories. |
 | KD-579 | P0 | Done | How should the paper report sensitivity to the timing interval? | [Manuscript](../paper/README.md) and [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence). The audit reconciles 4,081 rows across 13 summaries. Sections IV and V distinguish meeting a deadline from retaining the same first receipt. |
-| KD-580 | P0 | Active | How do we replay a common timing error on irregular exposures? | [Timestamp replay](ROOFTOP_INTERVAL_PLAN.md). Enumerate exact exposure changes, test fractional boundaries and check the same assignments against the archived 30 Hz experiment. |
+| KD-580 | P0 | Done | How do we replay a common timing error on irregular exposures? | [Exact timestamp replay](ROOFTOP_INTERVAL.md). The solver matched 9,377,280 archived assignments. The irregular example reveals a gap between successful timing checks. |
+| KD-581 | P0 | Active | Does the same camera timing error have to apply to every report? | [Report-specific timing](PROJECTION_ONSET_JITTER_PLAN.md). Check first-warning deadlines with consistent exposure choices across overlapping windows. |
 
 ## How to use this board
 
