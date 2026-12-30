@@ -1,0 +1,12 @@
+collection,inventory,exclusion,recordings,times_checked,conditional_phase_overlap
+trials,1077,missing_media,153,0,0
+trials,1077,training,50,0,0
+trials,1077,missing_request,16,0,0
+trials,1077,unknown_actor,0,0,0
+trials,1077,offline_unverified,744,0,0
+trials,1077,different_camera,36,0,0
+trials,1077,invalid_timeline,0,0,0
+trials,1077,off_grid,50,50,50
+trials,1077,too_few,0,0,0
+trials,1077,trajectory_unverified,28,28,28
+paired_grid,55,development,55,55,55

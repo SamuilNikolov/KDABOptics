@@ -26,7 +26,7 @@ The [aggregate table](metrics/training_phase.csv) includes the empty nonoverlap 
 
 The current proposal file matches the Guarded proposal fingerprint recorded in the paired runs. The training recipe and cached labels establish what development data were available. They cannot prove the precise training lineage of those weights. The bundled detector and auxiliary networks require separate provenance checks. Withholding aircraft seeds during threshold calibration does not remove shared motion from detector training.
 
-A stronger test would freeze the detector and analysis first, then acquire new trajectories with distinct path geometry, timing and appearance. Keep each complete trajectory and all of its camera and weather variants on one side of the split. Audit the split before decoding evaluation tracks. If only disjoint segments of existing circuits are available, report them separately as an internal sensitivity check.
+The [archive screen](TRAJECTORY_SPLIT.md) found no separate trajectory that qualifies for independent evaluation. A stronger test would freeze the detector and analysis first, then acquire new trajectories with distinct path geometry, timing and appearance. Keep each complete trajectory and all of its camera and weather variants on one side of the split. Audit the split before decoding evaluation tracks. If only disjoint segments of existing circuits are available, report them separately as an internal sensitivity check.
 
 ## Reproduction with local inputs
 

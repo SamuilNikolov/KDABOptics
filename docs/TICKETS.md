@@ -246,7 +246,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-530 | P1 | Ready | Test transfer to a synchronized external dataset without circular labels | Check availability of a bounded raw TartanAviation sample, timestamp semantics, source license and calibration. Exclude burned-in overlays and radio-assisted labels from independent optical verification. |
 | KD-531 | P0 | Active | Quantify the effect of using all camera A frames | Compare the primary common-slot schedule with a standalone camera, preserving independently selected locks, observation times, packet masks and paired warning transitions for both profiles. |
 | KD-532 | P0 | Done | Check evaluation motion against the recorded detector training recipe | [All nine passages shared simulated motion with the Guarded proposal recipe](TRAINING_PHASE.md). Verified cached labels and independently recomputed 1,179 nearest-time matches. |
-| KD-533 | P0 | Active | Find a defensible evaluation split beyond repeated detector motion | Inventory eligible recordings and known training sources by complete trajectory. Establish whether existing inputs permit a clean holdout. Document exclusions and propose a feasible new capture if necessary. |
+| KD-533 | P0 | Done | Find a defensible evaluation split beyond repeated detector motion | [Inventory of 1,077 trials](TRAJECTORY_SPLIT.md) found 28 additional compatible timelines. None establishes a separate trajectory, and all 28 overlap training motion under the default replay. |
+| KD-534 | P0 | Ready | Design a genuinely new trajectory evaluation | Verify a local offscreen path for isolated simulated motion, freeze separate pilot and evaluation paths before inference, test camera coverage and preserve realized state and exposure times outside the recognizer. |
 
 ## How to use this board
 
