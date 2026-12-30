@@ -18,7 +18,7 @@ The [common timing interval](../docs/PROJECTION_INTERVAL.md) and [first-response
 
 The [64 repeat simulations](../docs/PROJECTION_REPEATS.md) in Sections IV and V use the original nine passages. The table tests also check the rightward and forward counts, the difference per scheduled window and both sets of repeat statistics. The standard deviations quantify variability from drawing target reports again while retaining the same camera observations and estimated delays.
 
-The [signed discrepancy study](../docs/PROJECTION_DISPLAY_REFERENCE.md) holds the original 756 warning windows fixed for the reference comparison in Section V. The [exposure counts](../docs/metrics/projection_display_overlap.csv) distinguish repeated uses of one optical track from independent recordings. The paper tests check the aggregate intersection between large unshifted estimates and incorrect signs.
+The [signed discrepancy study](../docs/PROJECTION_DISPLAY_REFERENCE.md) holds the original 756 warning windows fixed for the reference comparison in Section V. The [exposure counts](../docs/metrics/projection_display_overlap.csv) distinguish repeated uses of one optical track from independent recordings. The paper tests check the aggregate intersection between large unshifted estimates and incorrect signs. The [conditional exceedance study](../docs/PROJECTION_DISPLAY_REPEATS.md) uses exact bearings for the distance only. Its warning decisions still use the recorded optical measurements.
 
 ## Review priorities
 

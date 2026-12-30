@@ -41,10 +41,12 @@ With the bearings fixed, horizontal report errors contribute covariance $K$ to $
  \qquad C=GKG^\mathsf{T}.
  \label{eq:cov}
 \end{equation}
-Here $\sigma=3$~m, $\rho=0.9^5$, and the indices retain gaps in the scheduled sequence. We counted unshifted estimates outside the nominal 95\% Gaussian ellipse, $\hat{\mathbf d}^\mathsf{T} C^{-1}\hat{\mathbf d}>-2\ln(0.05)$. The ellipse excludes optical and timing errors. We also computed it with $\rho=0$ without changing the estimates.
+Here $\sigma=3$~m and $\rho=0.9^5$. Indices retain gaps in the schedule. We tested the nominal 95\% ellipse, $\hat{\mathbf d}^\mathsf{T}C^{-1}\hat{\mathbf d}\leq-2\ln(0.05)$, and repeated the test with $\rho=0$. Both omit optical and timing errors.
 
 \subsection{Repeated measurements}
-We pooled scheduled windows and also averaged the fraction with new warnings across passages, weighting each equally. We omitted all recordings of each passage in turn. For the two positive 25~m shifts we drew 64 further sets of errors, losses and jitter, pairing directions within sets. Images and age estimates remained fixed.
+We pooled windows and also weighted passages equally, omitting each passage in turn. We drew 64 further sets of errors, losses and jitter, pairing the two positive 25~m shifts within sets. Images and age estimates remained fixed.
+
+For unshifted reports we used exact bearings at measurement time to compare $|\bar z|$ with $1.96s$, where $s^2=|I|^{-2}\sum_{i,j\in I}K_{ij}$. We retained the original image measurements for the warning and compared exceedance rates in warned and quiet windows.
 
 \subsection{Reference points and timing}
 We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain $\mathbf q(t)$. At exposure time $t_e$ and measurement time $t_m$, the unshifted residual is

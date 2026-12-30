@@ -162,6 +162,22 @@ class Tables(unittest.TestCase):
             expected[label] = (f'{n:,}', f'{w:,}', f'{100*w/n:.1f}', f'{new:,}' if m else '---')
         self.assertEqual(actual, expected)
 
+    def test_selected_distance_limits(self):
+        main = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        methods = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
+        self.assertIn(r's^2=|I|^{-2}\sum_{i,j\in I}K_{ij}', methods)
+        with (ROOT/'docs/metrics/projection_display_repeats.csv').open(encoding='utf8') as f:
+            repeats = {r['subset']: r for r in csv.DictReader(f) if r['clock'] == 'shared' and r['measure'] == 'pooled'}
+        for key in ('warned', 'quiet'):
+            r = record('projection_display_uncertainty', subset=key, stage='epoch', method='correlated', sample='full')
+            self.assertIn(f"{r['outside']} of {int(r['paired']):,}", main)
+            self.assertAlmostEqual(float(r['pooled_pct']), float(repeats[key]['original']), delta=6e-7)
+            for doc in (main, outline):
+                self.assertIn(f"{float(repeats[key]['average']):.2f}"+r'\%', doc)
+        diff = repeats['warned_minus_quiet']
+        self.assertIn(f"from {float(diff['low']):.2f} to {float(diff['high']):.2f} percentage points", main)
+
     def test_reference(self):
         r = record('projection_anchors', axis='control', shift_m=0, subset='all')
         nn, ny, yn, yy = [int(r[k]) for k in ('neither', 'reference_only', 'measured_only', 'both')]
