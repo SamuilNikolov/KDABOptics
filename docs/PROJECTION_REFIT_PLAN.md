@@ -1,0 +1,16 @@
+# Separating calibration from loss of test coverage
+
+The [motion audit](PROJECTION_MOTION.md) found a strong concentration of warnings on a single track. The original threshold calibration used all usable training tracks. We now ask whether the warning tradeoff after screening reflects excluding test windows, changing the reference distribution on other aircraft or both. This sensitivity analysis uses previously inspected development data. It does not create an independent validation set.
+
+## Frozen comparison
+
+1. Reuse the original two optical profiles, camera A track assignments, 55 recordings, nine underlying passages, score arrays, frame associations and packet masks. Keep the [opening motion requirement](PROJECTION_MOTION_PLAN.md) unchanged. Do not select any recording using its proximity audit, label, residual score or alarm history.
+2. Hold out each of the five aircraft seeds with all its recordings. Per profile, fit the higher empirical 99th percentile of usable unshifted scores from the four other seeds under shared timing. Repeat with only the training recordings that passed the optical requirement. Verify the first fit against the original archived cutoffs. Require usable training evidence from all four other seeds for a screened estimate. If a fold fails that requirement, disclose it and abstain for that fold. Never substitute a test-derived cutoff.
+3. For each training option independently evaluate both the original and the screened test selection, giving four conditions per profile. Apply the same fitted cutoffs at every shift and clock. Preserve identical support when comparing only the training choice, apart from explicitly unavailable cutoffs. Compare gains and losses of warnings on common support. Compare shifts to nominal on identical packet masks. The two original-training conditions must reproduce the published motion audit.
+4. For training sensitivity omit each contributing recording in turn, retaining all other eligible training records. Report how many omissions permit a fit and the largest absolute movement of the threshold within each training regime. Keep fold memberships, excluded recordings and deletion results private. Publish aggregate distributions across folds. Do not use any deletion result to set the evaluated thresholds.
+
+## Outcomes
+
+Primary comparisons use Guarded, shared alignment, unchanged reports, +25 m forward and +25 m rightward. Report usable / scheduled, warned / usable, warned / scheduled, newly triggered warning counts against matched controls, and paired changes due solely to calibration. Include the same measures for the other original signs, levels, clocks and profile as sensitivity tables. Give the nine passages equal weight in a second summary, including zero support. For conditional warning fractions divide mean warning yield by mean support. Preserve the earlier fixed-threshold results as the descriptive baseline.
+
+A lower cutoff may recover more responses to displacement while also increasing false warnings. A lower false-warning count with reduced support does not by itself establish improvement. Repeating packet schedules cannot turn one problematic track into independent evidence about field performance.
