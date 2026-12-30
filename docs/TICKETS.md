@@ -244,9 +244,9 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-528 | P0 | Ready | Design a matched change of viewpoint | Check for existing image recordings of the same motion and materially different bearings. If absent, keep a controlled geometric sensitivity analysis separate from a future rendered experiment. |
 | KD-529 | P0 | Active | Verify what the optical profiles actually used | Trace the recorded camera A anchors, detector inputs, preprocessing, training overlap and version checks. Document dependence on paired capture and identify which independence claims are justified. |
 | KD-530 | P1 | Ready | Test transfer to a synchronized external dataset without circular labels | Check availability of a bounded raw TartanAviation sample, timestamp semantics, source license and calibration. Exclude burned-in overlays and radio-assisted labels from independent optical verification. |
-| KD-531 | P0 | Ready | Quantify the effect of using all camera A frames | Compare the primary common-slot schedule with a standalone camera, preserving independently selected locks, observation times, packet masks and paired warning transitions for both profiles. |
+| KD-531 | P0 | Active | Quantify the effect of using all camera A frames | Compare the primary common-slot schedule with a standalone camera, preserving independently selected locks, observation times, packet masks and paired warning transitions for both profiles. |
 | KD-532 | P0 | Done | Check evaluation motion against the recorded detector training recipe | [All nine passages shared simulated motion with the Guarded proposal recipe](TRAINING_PHASE.md). Verified cached labels and independently recomputed 1,179 nearest-time matches. |
-| KD-533 | P0 | Ready | Find a defensible evaluation split beyond repeated detector motion | Inventory eligible recordings and known training sources by complete trajectory. Establish whether existing inputs permit a clean holdout. Document exclusions and propose a feasible new capture if necessary. |
+| KD-533 | P0 | Active | Find a defensible evaluation split beyond repeated detector motion | Inventory eligible recordings and known training sources by complete trajectory. Establish whether existing inputs permit a clean holdout. Document exclusions and propose a feasible new capture if necessary. |
 
 ## How to use this board
 

@@ -1,0 +1,12 @@
+# Which recordings can support an unseen trajectory test?
+
+The [phase audit](TRAINING_PHASE.md) rules out claiming that the 55 paired recordings tested the proposal detector on unseen motion. Search the local optical training and replay archives for a stronger evaluation cohort before collecting new data. This inventory uses metadata only. Exclude real recordings and analytical trajectories from this search for simulated test images.
+
+## Eligibility order
+
+1. Inventory the local trial archive produced by the [rooftop controller](../rooftop_trials.py) and [timestamp logger](../overnight.py). A candidate needs a recorded video, an exposure index, trial metadata and a film manifest. Keep absent files, undeclared actors and incompatible sensors as distinct exclusions. Count the paired MJPEG weather grid once at the recording level, separately from the trial archive. Derived timing copies of other videos cannot supply a new trajectory.
+2. Exclude any clip in the recorded proposal training recipe. For a compatible single-view comparison require the marked local offline mode, only camera zero, a rectilinear sensor at 1280 × 720, a field of view of at most 22 degrees and source serials that map to ordered scene times. The recorded aircraft must belong to the five-aircraft study. Retain the source time of held video frames and count each real exposure once.
+3. At the first recorded scene time, test the next 16 seconds on the same 30 Hz clock. Require at least 432 distinct exposures, a common starting frame and no frame farther than 0.001 of a slot from its index. Do not select later subintervals for a better result. Report which clips pass the temporal checks and which share a phase with the proposal cache on the default circuit. No image content or detector scores enter these decisions.
+4. To establish independent motion, require positive evidence of a separate simulation trajectory, with an independently identified source and archived state history. A new recording, a weather change, another part of a circuit or a retimed copy of a path is insufficient. Report the limits of the available records. A recording passing the timing and geometry checks alone remains ineligible for a claim of independent trajectory validation.
+
+Keep raw metadata, identity keys, candidate-level exclusions and any overlap matches private. A missing source record cannot be repaired by assigning a default path and assuming it is independent. A new trajectory study must fix its paths and acceptance criteria before measuring performance.
