@@ -2,6 +2,8 @@
 
 The [LaTeX manuscript and outline](../paper/README.md) develop the geometry and timing results below. The [anchor comparison](PROJECTION_ANCHORS.md) accounts for the change in warnings on exactly the same observations. The [timing check](PROJECTION_RETIMING.md) follows the same windows across a common ±25 ms change in exposure selection. The [per-report analysis](PROJECTION_JITTER.md) lets the choice vary within each window. The [paired age analysis](PROJECTION_AGE_PAIRS.md) compares the same images at two simulated report ages. The primary evidence is simulated. All nine passages [share motion with the recorded proposal training recipe](TRAINING_PHASE.md). The comparisons estimate the effects of altering reports on a development panel. The following claims apply to the tested camera geometry and observation schedule.
 
+The [signed distance analysis](PROJECTION_BEARING.md) provides the metric discrepancy estimates for Section V. Its separate regression tests verify the original window counts and sign errors against the published summaries.
+
 ## Verify the public evidence
 
 From the repository root, run the [public arithmetic audit](../airwatch/paper_audit.py) with Python 3.11 or later. It needs no installed packages, graphics hardware, network, model weights or raw recordings.

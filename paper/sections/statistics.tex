@@ -5,25 +5,42 @@ Let $\mathbf{a}_i$ denote the selected anchor. For the set $I$ of valid report a
  \sum_{i\in I}\left[\pi(\mathbf{p}_i)-\mathbf{a}_i\right]\right\|_2.
  \label{eq:score}
 \end{equation}
-At least two pairs were required. We averaged the signed vectors before taking the norm so that errors in opposite directions could cancel. The score is a scaled image-plane distance. Near the principal point, it approximates the magnitude of the mean angular residual in milliradians. We used $S\geq5$ as a fixed experimental warning threshold.
+We required at least two pairs. Opposing errors can cancel in the vector average. Near the principal point, $S$ approximates the magnitude of the mean angular residual in milliradians. We used $S\geq5$ as an experimental warning threshold.
 
-Each history supplied three disjoint windows, giving $55\times96\times3=15{,}840$ scheduled comparisons per condition. Coverage is the fraction with sufficient evidence. We report warnings both per scheduled window and per usable window. A warning without an injected displacement is a false warning with respect to the injection. The unshifted report still contains simulated measurement and timing errors.
+Three disjoint windows per history gave $55\times96\times3=15{,}840$ scheduled comparisons per condition. We report coverage and warning fractions per scheduled and per usable window. A warning without an injection counts as a false warning even though the report retains measurement and timing errors.
 
-For each displacement we compared the warning decision with that of the unshifted report history. We counted a \emph{new warning} only if the unshifted comparison was quiet and exactly the same reports contributed to both scores. This paired endpoint is available in the experiment. A field system would observe only the warning on the received stream.
+A \emph{new warning} required a quiet control with exactly the same contributing reports. Only the experiment provides this paired control. A field system would see the received stream alone.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.96\textwidth]{figures/response.pdf}
+\caption{Response to signed displacements of the simulated reports. Positive values indicate forward or rightward displacement. Panels A and B count warnings among usable windows. Panel C gives the fraction of all scheduled windows that could be evaluated. Each curve uses the same recorded images.}
+\label{fig:response}
+\end{figure*}
+
+\subsection{Signed distance from the observed bearing}
+Back-projecting the anchor gives a horizontal unit bearing $\mathbf b_i=(b_{E,i},b_{N,i})^\mathsf{T}$. The signed distance in meters from the reported position to the vertical plane through this bearing is
+\begin{equation}
+ z_i=(b_{N,i},-b_{E,i})(\mathbf p_{H,i}-\mathbf c_H),
+ \label{eq:bearing}
+\end{equation}
+where $H$ denotes the east and north components. We averaged $z_i$ over the same pairs used in~(\ref{eq:score}). We reversed the sign if the displacement from the first to the last included report had a negative projection on the mean bearing. A zero projection leaves the sign undefined.
+
+For nearly radial flight a rightward shift thus contributes positively. We compared the estimate with the injected cross-track component, which is zero for an along-track injection.
 
 \subsection{Repeated measurements}
-We pooled all windows and repeated the calculation with equal weight for each of the nine passages. For the latter, we divided the mean within-passage warning fraction by the mean within-passage coverage to obtain the conditional warning fraction. We omitted one passage at a time to assess sensitivity to the choice of trajectories.
+We pooled windows and repeated the analysis with equal passage weights. For the latter, the conditional warning fraction is the mean within-passage warning yield per scheduled window divided by mean coverage. We omitted each passage in turn.
 
-The delay calibration paired six simulated optical realizations with sixteen report histories. Each optical realization thus contributed to several corrections. We repeated the pooled calculation after omitting each optical index and each report index in turn, retaining the same target histories in the measured and reference comparisons.
+The delay calibration crossed six simulated optical realizations with sixteen report histories. We omitted each optical and report index in turn, retaining identical target histories for the measured and reference comparisons.
 
 \subsection{Reference points and timing}
 We replaced each measured anchor in~(\ref{eq:score}) with the projection of the intended aircraft's simulated origin at the same exposure time. Linear interpolation of the 10~Hz trajectory supplied the reference position. Track selection and missing observations remained unchanged.
 
-We varied the time used to select each exposure by up to 25~ms in either direction. With 30~Hz image slots and age estimates in 25~ms increments, all ties and eligibility limits occur at multiples of $1/120$~s. Sampling each boundary and one point between boundaries gave every possible frame choice. We tested a common offset and then all combinations of choices across the four reports.
+We varied each requested exposure time by $\pm25$~ms. At 30~Hz with age estimates in 25~ms increments, all ties and eligibility limits fall on a $1/120$~s grid. We sampled each boundary and midpoint to enumerate frame choices, first for a common offset and then independently for each report.
 
-To isolate the effect of 100~ms of additional report age, we used identical frame choices for both ages. For each timing choice, the same two or more reports had to contribute to all four scores (both ages, with and without displacement). For each window we subtracted the original new-warning indicator from that at the greater age. Summing the window minima and maxima separately gave bounds on the net change.
+For the additional 100~ms of report age we required identical frame choices and at least two common reports across both ages and both displacement conditions. For each window we subtracted the original new-warning indicator from that at the greater age. Summing the minima and maxima over windows gave bounds on the net change.
 
 In a separate experiment the displacement began at 6~s as a step or a 6~s linear ramp. After the first four reports we advanced one receipt at a time, requiring a valid newest pair. A first warning required a quiet, usable baseline, identical report membership at the decision, and no earlier or simultaneous control warning. We retained all 5,280 histories.
 
 \subsection{Separate camera placement calculation}
-We specified ten additional flight paths and computed ideal image positions from two fixed sites for each path. The two cameras had equal midpoint range, the same height, and a $16.5^\circ$ horizontal field of view. The acute angle between the viewing ray and the horizontal course axis ranged from $5.4^\circ$ to $13.6^\circ$ in one view and from $30.7^\circ$ to $49.9^\circ$ in the other. We scored each view separately using identical report histories and a fixed 500~ms age correction. This calculation assumes an exact image point at each required exposure.
+For ten additional paths we calculated exact image points from two fixed sites at equal height and midpoint range. Both cameras had a $16.5^\circ$ horizontal field of view. The acute angle between the viewing ray and horizontal course axis ranged from $5.4^\circ$ to $13.6^\circ$ in one view and $30.7^\circ$ to $49.9^\circ$ in the other. We scored each separately with identical reports and a 500~ms age correction.

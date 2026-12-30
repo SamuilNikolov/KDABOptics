@@ -6,6 +6,8 @@
 
 ## What the camera could judge
 
+A [signed bearing measurement](PROJECTION_BEARING.md) used the same comparisons to quantify the discrepancy in meters. Median estimates at 25 m right and left were +24.55 and −24.99 m. The viewing direction was close to the course axis throughout this sample.
+
 A [camera A replay](SINGLE_SCHEDULE.md) reproduced every recorded frame output on the original schedule. Using all available camera A exposures increased Guarded coverage by nine windows and left the main directional result intact.
 
 The [retrospective geometry analysis](PROJECTION_GEOMETRY.md) found that every course axis was within 12.39° of the viewing line at the three reference times. A 25 m displacement along that axis usually projected below the fixed cutoff.
