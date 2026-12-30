@@ -1,0 +1,12 @@
+# How do the crop center and width affect a type score?
+
+**KD-546, 30 December 2026.** This is a retrospective diagnostic on the [A320neo pilot](NEW_FLIGHT_PILOT.md). The released type errors and [projected widths](PILOT_ENVELOPE.md) are known. The contrast below was specified before measuring the altered crops. This flight cannot serve as a new evaluation sample.
+
+## Paired observations
+
+1. Reproduce the original optical stream for Guarded and Silhouette. Verify all 480 frame records per profile, including empty detections. Lock the track from the opening two seconds with the original rule. Record the current vote from the primary outline history before any calculation with reference geometry. Check whether a fallback supplied the released label. No ADS-B input.
+2. Keep all 420 exposures after lock. For each profile use its measured box center and width, replace just the width, replace just the center, then replace both. Replacements come from the projected envelope of the static jet at the simulator pose. These quantities are unavailable to a field observer. Keep the original grayscale and short motion images and the frozen mask and outline weights. Height is not a sampler input. Check measured-crop votes against the primary history for every slot.
+3. For each exposure retain the five scores or a missing value, segmentation area and cleaned mask dimensions for each head. Guarded gives the two available outline scores equal weight and uses the only available score when one fails. Silhouette uses one head. A missing descriptor stays missing. Keep both Guarded heads separately as a diagnostic.
+4. Compare the top-scoring type on each crop before history or release checks. Count DA42, A320neo, either jet, other classes and missing outcomes. The main contrast counts paired exits from, and entries into, a DA42 preference when changing width alone. Distinguish a switch to a jet from a missing result. Report center alone and both changes against the same starting crop. Check the paired difference in A320neo minus DA42 score on common support. Softmax scores have no demonstrated probability calibration here.
+
+The original 60 px minimum would exclude all projected-width crops. Do not apply a modified gate, change track output, or substitute geometry in the report comparison. Consecutive frames repeat a single aircraft and flight. Counts describe a mechanism in this recording. They cannot establish accuracy on another trajectory or identify all sources of the incorrect labels.
