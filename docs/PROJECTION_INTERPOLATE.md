@@ -37,7 +37,7 @@ To compare the directions without changing the controls, we required identical r
 
 Relative to the original rule the directional difference fell by 28 windows, or 0.18 percentage points of all scheduled windows. Giving each passage equal weight gave a reduction of 0.20 points (0.14–0.22 after omitting one passage). The difference decreased on eight of nine passages and was unchanged on one.
 
-In the separate stream with 100 ms of added report age, 10,036 windows met the same conditions. The corresponding differences were −280, −345 and −313. The rearward response exceeded the forward response under every rule. Interpolating the measured image point leaves the estimated time of the report unchanged. These comparisons do not establish which method locates the aircraft more accurately.
+In the separate stream with 100 ms of added report age, 10,036 windows met the same conditions. The corresponding differences were −280, −345 and −313. The rearward response exceeded the forward response under every rule. Interpolating the measured image point leaves the estimated time of the report unchanged. The [localization comparison](PROJECTION_INTERPOLATE_ERROR.md) measures error at the requested and actual measurement times separately.
 
 ## Reproduction and verification
 

@@ -1,0 +1,13 @@
+# Why can the later exposure be closer to the aircraft position?
+
+**KD-610.** In the [localization comparison](PROJECTION_INTERPOLATE_ERROR.md), selecting the later exposure on exact ties gave a smaller mean error at the requested time. With an additional 100 ms of report age the earlier convention had the smaller error at measurement time. Determine how much of this reversal follows from motion between the two times and how much the reuse of the same observations affects the result. This is a retrospective diagnostic on the same nine passages.
+
+1. Keep all 13,613 matched midpoint requests in each stream. Identify an exposure pair by recording and the two frame indices. Count distinct pairs and recordings, repeated uses, maximum uses and exact ties in distance. Verify that each reused pair has one midpoint time and identical image measurements. Require the same pair and query across the two report streams. Keep nonmatches and all other bracket types in the parent archive.
+2. Let $m$ be the average of the earlier and later optical points and $h$ half of the later minus earlier point in scaled image coordinates. For the projected simulator position $q$ at the requested time and $p$ at the time being scored, write the difference of earlier and later distances as
+$$
+D=\|p-m+h\|-\|p-m-h\|=\frac{4(q-m)\cdot h}{B}+\frac{4(p-q)\cdot h}{B},
+\qquad B=\|p-m+h\|+\|p-m-h\|.
+$$
+Use zero terms if $B=0$. Positive values favor the later exposure. Check both terms against the direct difference. The first term depends on the optical points, including any association error. The second follows from the change in reference position. Both terms share the denominator for that epoch. The first term can therefore change even with the same observations. Do not interpret it as a causal estimate of detector latency.
+3. For the query and both measurement epochs, report the mean difference and both contributions per request. Then average within each distinct exposure pair before averaging over pairs. Finally give each passage the same weight after averaging its pairs. Show single-passage omission ranges and sign counts by passage. Use a numerical tie tolerance of $10^{-9}$ for signs. Tabulate paired reversals between original and older reports, including ties. These are repeated observations and paired calculations, with no independent timing fit.
+4. Save the private mapping to exposure pairs and scored components with provenance. Independently validate the geometry from the saved coordinates and simulator trajectory, check aggregate summaries and test zero motion, zero denominator and unequal reuse. Do not change the primary decision or manuscript threshold.
