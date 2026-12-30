@@ -287,7 +287,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-571 | P0 | Done | Are the tied candidates spatially distinct and is there a plausible optical measurement among them? | [Prefix geometry](PROJECTION_PREFIX.md). All 15 Guarded ties had one candidate near the reference. On each of 763 common frames at least two boxes were disjoint. |
 | KD-572 | P0 | Done | Can optical motion distinguish tied candidates without consulting the report? | [Motion comparison](PROJECTION_TIE_MOTION.md). Guarded added 3,772 usable windows and 941 unshifted warnings. One passage accounted for all 652 warnings with distant anchors. |
 | KD-573 | P0 | Done | Does a warning persist across all tied tracks on the same exposures? | [Candidate sets](PROJECTION_SET.md). On 3,490 matched Guarded controls, all candidates warned in 416 and disagreed in 3,074. A 25 m forward shift made 737 disputed decisions unanimous warnings. |
-| KD-574 | P0 | Active | How closely does an extra 100 ms of age resemble a horizontal rearward offset? | [Age and displacement](PROJECTION_AGE_EQUIVALENCE_PLAN.md). Compare paired image vectors, changes in height and agreement among warnings on the same camera detections. |
+| KD-574 | P0 | Done | How closely does an extra 100 ms of age resemble a horizontal rearward offset? | [Age and displacement](PROJECTION_AGE_EQUIVALENCE.md). Only 5 of 11,102 matched Guarded windows differed. The older reports and the speed-dependent offsets each added 42 warnings, 40 in common. |
+| KD-575 | P0 | Active | Could a different statistic distinguish age and position when the warning agrees? | [Ideal observer](PROJECTION_IDEAL_PLAN.md). Calculate conditional forced-choice performance for two specified alternatives with the trajectory and report covariance known. |
 
 ## How to use this board
 
