@@ -284,7 +284,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-568 | P0 | Done | How much of the difference across rendered conditions reflects availability of the visual track? | [Paired conditions](PROJECTION_SKY.md). Of 264 new forward warnings at noon, 252 had no usable sunset comparison. On 1,283 fully matched quiet controls, 9 warned at noon and 17 at sunset. |
 | KD-569 | P0 | Done | Do failed selections remove a disproportionate share of potential warnings? | [Acquisition and geometry](PROJECTION_ACQUISITION.md). At sunset, initial selection retained 45.3% of usable analytical windows, 2.4% of new forward warnings and 48.2% of new rightward warnings. |
 | KD-570 | P0 | Done | Can a longer optical observation resolve tied track selections? | [Waiting four seconds](PROJECTION_WAIT.md) resolved 0 of 15 Guarded ties. Silhouette resolved two, adding 513 windows and 323 unshifted warnings. |
-| KD-571 | P0 | Active | Are the tied candidates spatially distinct and is there a plausible optical measurement among them? | [Prefix geometry](PROJECTION_PREFIX_PLAN.md). Keep all leaders, check shared appearances and box overlap, then measure proximity to the reference after selection. |
+| KD-571 | P0 | Done | Are the tied candidates spatially distinct and is there a plausible optical measurement among them? | [Prefix geometry](PROJECTION_PREFIX.md). All 15 Guarded ties had one candidate near the reference. On each of 763 common frames at least two boxes were disjoint. |
+| KD-572 | P0 | Active | Can optical motion distinguish tied candidates without consulting the report? | [Motion comparison](PROJECTION_TIE_MOTION_PLAN.md). Compare the change in median anchor across the first two seconds. Count coverage, unshifted warnings and later proximity on a fixed schedule. |
 
 ## How to use this board
 

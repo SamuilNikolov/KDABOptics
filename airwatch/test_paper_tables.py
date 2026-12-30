@@ -99,6 +99,20 @@ class Tables(unittest.TestCase):
                     low, high = (float(r['passage_'+s+'_outside_pct']) for s in ('min', 'max'))
                     self.assertIn(f'{low:.2f}--{high:.2f}'+r'\%', body)
 
+    def test_appearance_ties(self):
+        src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        para = src.split('\n\n')[0]
+        r = record('projection_prefix', category='tied', axis='control', shift_m=0)
+        wait = record('projection_wait', sky='all', axis='control', shift_m=0)
+        self.assertIn(f"{r['recordings']} ties", para)
+        for k in ('identical', 'persistent', 'retied'):
+            self.assertEqual(r[k], wait['ties'])
+        self.assertEqual(wait['recovered'], '0')
+        self.assertEqual(r['disjoint'], r['simultaneous'])
+        self.assertEqual(r['disjoint'], r['union'])
+        self.assertIn(f"all {r['disjoint']} such frames", para)
+        self.assertIn(f"{int(r['scheduled']):,}", para)
+
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('A 25~m forward shift introduced')]

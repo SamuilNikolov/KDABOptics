@@ -10,6 +10,8 @@ The [acquisition analysis](PROJECTION_ACQUISITION.md) projects exact image point
 
 The [extended observation interval](PROJECTION_WAIT.md) left all 15 Guarded ties unresolved. Two additional Silhouette selections added 513 usable windows. Of these, 323 warned without any shift and all 81 additional forward responses came from one recording.
 
+The [optical candidate audit](PROJECTION_PREFIX.md) explains why waiting did not resolve Guarded ties. In all 15 recordings the leaders appeared on identical frames. Each of the 763 common frames contained a disjoint pair of boxes. Reference proximity is a retrospective diagnostic only.
+
 The [calibration transfer](PROJECTION_CORRELATION_TRANSFER.md) holds the evaluation reports fixed while changing which temporal error model supplies the training controls. The original 95th percentile norm calibration warned on 577 windows, compared with 1,328 when calibrated on independent errors.
 
 The [correlation replay](PROJECTION_CORRELATION.md) varies the simulated position errors at the original fixed threshold. With the same marginal standard deviations, unshifted warnings ranged from 303 to 1,155 on the same 11,102 usable windows.
