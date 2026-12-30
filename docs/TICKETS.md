@@ -316,7 +316,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-600 | P0 | Done | Do incomplete controls warn more often within the same recording? | [Recording mix](PROJECTION_PEAK_MIX.md). One recording supplied 95.28% of partial warnings on average. Using identical recording weights gave a difference of −0.68 percentage points. The pooled difference was +24.60. |
 | KD-601 | P0 | Done | Which warning rate should accompany the control target? | [Discussion](../paper/sections/discussion.tex). On identical complete histories the frozen boundary met the 5% target in all 64 repeats by window and in none by encounter. |
 | KD-602 | P0 | Done | Which encounters would a rooftop timing check leave available? | [Coverage inventory](ROOFTOP_COVERAGE.md). Reconciled all ten support transitions in generated cases and 126,720 simulated comparison masks. No field measurements. |
-| KD-603 | P0 | Active | Can an epoch outside the track interval still count toward timing coverage? | [Boundary check](ROOFTOP_BOUNDARY_PLAN.md). Match exact epochs to the fixed-track solver and check uncertain intervals independently. |
+| KD-603 | P0 | Done | Can an epoch outside the track interval still count toward timing coverage? | [Boundary correction](ROOFTOP_BOUNDARY.md). Removed 160 pre-lock discrepancies in 1,152 generated checks. Verified 8,640 uncertain pairs. The field inventory alone changed. |
+| KD-604 | P0 | Active | Does the encounter control criterion hold over a common timing interval? | [Encounter timing plan](PROJECTION_PEAK_INTERVAL_PLAN.md). Compare frozen rules with the same controls and preserve indeterminate outcomes. |
 
 ## How to use this board
 

@@ -48,13 +48,15 @@ def pair(times, lock, p, frame_error, receipt_error, stable):
     if p.state is None:
         return 'unknown_epoch'
     lo, hi = p.state
-    if hi > p.receipt + receipt_error:
+    if hi > p.receipt + receipt_error or lo + hi > 2*p.receipt:
         return 'epoch_after_receipt'
     first = bisect_left(times, lock)
     end = bisect_right(times, p.receipt)
     if first >= end:
         return 'no_exposure'
     # Double integer times preserve half-microsecond midpoints and earlier ties.
+    if lo + hi < 2*lock:
+        return 'epoch_before_lock'
     j = bisect_left(times, (lo + hi + 1) // 2, first, end)
     t = min(times[max(first, j - 1):min(end, j + 1)],
             key=lambda x: (abs(2*x - lo - hi), x))
@@ -63,7 +65,7 @@ def pair(times, lock, p, frame_error, receipt_error, stable):
     if not stable:
         return 'receipt_sensitive'
     if (t - frame_error < lock or t + frame_error > p.receipt - receipt_error
-            or hi > p.receipt - receipt_error
+            or lo < lock or hi > p.receipt - receipt_error
             or max(abs(t - lo), abs(t - hi)) + frame_error > TOLERANCE):
         return 'pair_sensitive'
     return 'bounded_pair'
