@@ -282,7 +282,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-566 | P0 | Done | How sensitive is the original image test to the simulated correlation of report errors? | [Matched simulations](PROJECTION_CORRELATION.md). Unshifted warnings ranged from 303 to 1,155 on 11,102 usable windows. At 25 m forward, 459 to 942 warned on the same 9,737 quiet controls. |
 | KD-567 | P0 | Done | Does a cutoff fitted at one report correlation transfer to another? | [Calibration transfer](PROJECTION_CORRELATION_TRANSFER.md). On the original 11,102 usable controls, assuming independent calibration errors raised warnings from 577 to 1,328. All 30 fold fits and 1,425,600 decisions verified. |
 | KD-568 | P0 | Done | How much of the difference across rendered conditions reflects availability of the visual track? | [Paired conditions](PROJECTION_SKY.md). Of 264 new forward warnings at noon, 252 had no usable sunset comparison. On 1,283 fully matched quiet controls, 9 warned at noon and 17 at sunset. |
-| KD-569 | P0 | Active | Do failed selections remove a disproportionate share of potential warnings? | [Acquisition and geometry](PROJECTION_ACQUISITION_PLAN.md). Compare ideal image points with successively restricted selection, membership, exposure times and measured anchors. |
+| KD-569 | P0 | Done | Do failed selections remove a disproportionate share of potential warnings? | [Acquisition and geometry](PROJECTION_ACQUISITION.md). At sunset, initial selection retained 45.3% of usable analytical windows, 2.4% of new forward warnings and 48.2% of new rightward warnings. |
+| KD-570 | P0 | Active | Can a longer optical observation resolve tied track selections? | [One extension to four seconds](PROJECTION_WAIT_PLAN.md). Keep accepted tracks unchanged, prohibit retrospective credit and check new measurements against the independent reference after scoring. |
 
 ## How to use this board
 
