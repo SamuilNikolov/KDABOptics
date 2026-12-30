@@ -1,0 +1,5 @@
+# Which uncertainty belongs alongside the abstract's directional contrast?
+
+**KD-584.** Bring the [conditional repeats](PROJECTION_REPEATS.md) into the working manuscript. Directly reconcile the original 25 m comparison with the control, rightward and forward rows, using scheduled windows as the denominator for directional differences. Give the magnitude of the passage-weighting effect alongside the variation from target report generation. Keep the 64-repeat mean separate from the original point estimate. Explain why this spread cannot quantify generalization to new flights.
+
+Add a concise statement in the statistical analysis and results, with the original counts unchanged in the abstract. Preserve the user's requested language and the distinction between optical observation, simulated report error and causal attribution. Verify the prose against the aggregate table. Rebuild and inspect the LaTeX draft and outline and check the portable source package. The working manuscript remains separate from the submission.
