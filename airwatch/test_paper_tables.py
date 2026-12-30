@@ -61,7 +61,7 @@ class Tables(unittest.TestCase):
 
     def test_paired_repeat_contrasts(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        para = src.split(r'\subsection{Direction and magnitude of the displacement}')[1].split('\n\n')[0]
+        para = src.split(r'\subsection{Direction and magnitude of the displacement}')[1].split(r'\subsection')[0]
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         methods = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
         with (ROOT/'docs/metrics/projection_repeats.csv').open(encoding='utf8') as f:
@@ -101,6 +101,24 @@ class Tables(unittest.TestCase):
             self.assertIn(f"{float(pooled['average']):.2f} points (standard deviation {float(pooled['sd']):.2f})", body)
             self.assertIn(f"{float(equal['average']):.2f} points", body)
         self.assertIn(f"standard deviation {float(equal['sd']):.2f}", para)
+        with (ROOT/'docs/metrics/projection_mix.csv').open(encoding='utf8') as f:
+            mix = {r['measure']: r for r in csv.DictReader(f) if r['clock'] == 'shared'}
+        self.assertEqual(int(control['passages']), 9)
+        for k in ('original', 'low', 'high'):
+            self.assertEqual(float(mix['positive'][k]), 9.)
+            self.assertEqual(float(mix['no_quiet'][k]), 0.)
+        self.assertIn('every passage in all 64 repeats', para)
+        abstract = (ROOT/'paper/sections/abstract.tex').read_text(encoding='utf8')
+        self.assertIn('each of the nine nearly head-on passages', abstract)
+        self.assertIn('on all nine passages', outline)
+        for k in ('original', 'average', 'sd'):
+            self.assertEqual(mix['pooled_difference'][k], pooled[k])
+            self.assertEqual(mix['equal_difference'][k], equal[k])
+        low, high = (float(mix['pooled_difference_omit_'+k]['original']) for k in ('min', 'max'))
+        self.assertIn(f'from {low:.2f} to {high:.2f} points', para)
+        self.assertIn(f'{low:.2f}--{high:.2f} after single omissions', outline)
+        quiet = [float(mix[key+'_quiet']['average']) for key in ('pooled', 'equal')]
+        self.assertIn('from '+r'\% to '.join(f'{v:.2f}' for v in quiet)+r'\%', para)
 
     def test_primary(self):
         actual = table('response')

@@ -44,7 +44,7 @@ With the bearings fixed, horizontal report errors contribute covariance $K$ to $
 Here $\sigma=3$~m, $\rho=0.9^5$, and the indices retain gaps in the scheduled sequence. We counted unshifted estimates outside the nominal 95\% Gaussian ellipse, $\hat{\mathbf d}^\mathsf{T} C^{-1}\hat{\mathbf d}>-2\ln(0.05)$. The ellipse excludes optical and timing errors. We also computed it with $\rho=0$ without changing the estimates.
 
 \subsection{Repeated measurements}
-We compared the fractions of scheduled windows with new warnings, first pooling windows and then averaging passage fractions. We omitted each passage in turn. For the two positive 25~m shifts we drew 64 further sets of position errors, losses and jitter, pairing directions within each set. Images and age estimates remained fixed.
+We pooled scheduled windows and also averaged the fraction with new warnings across passages, weighting each equally. We omitted all recordings of each passage in turn. For the two positive 25~m shifts we drew 64 further sets of errors, losses and jitter, pairing directions within sets. Images and age estimates remained fixed.
 
 \subsection{Reference points and timing}
 We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain $\mathbf q(t)$. At exposure time $t_e$ and measurement time $t_m$, the unshifted residual is
@@ -65,10 +65,10 @@ For 100~ms of added age we matched reports and frames and summed the minimum and
 
 After a step or 6~s ramp began at 6~s, we advanced one receipt at a time, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that receipt.
 
-For up to 100~ms of additional delay, we checked encounter warnings and the 4~s deadline at every common request offset in $[-125,+25]$~ms. Negative offsets select earlier images.
+We kept reports fixed and varied the common image request offset over $[-125,+25]$~ms to allow for 100~ms of extra age. We checked encounter warnings and the 4~s deadline at every offset.
 
 \subsection{Distinguishing report age from displacement}
-We compared 100~ms of extra age with subtracting $0.1\,\mathrm{s}$ times the instantaneous horizontal velocity from each position. Height changed only with age.
+To approximate 100~ms of additional age, we subtracted $0.1\,\mathrm{s}$ times the instantaneous horizontal velocity from each position. Only the actual delay changed height.
 
 An ideal observer knew the trajectory, nominal epochs including jitter and error covariance $\Sigma$. It received one position sequence without independent timestamps. For equal priors and mean difference $\boldsymbol\Delta$, the optimal probability of a correct decision is $\Phi(\sqrt{\boldsymbol\Delta^\mathsf{T}\Sigma^{-1}\boldsymbol\Delta}/2)$, where $\Phi$ is the standard normal distribution function~\cite{forney}. We averaged over 864 twelve-report schedules with loss, irrespective of image coverage.
 
