@@ -30,6 +30,8 @@ To hold the controls fixed as well, we restricted the comparison to **10,341 win
 
 The 52-window reduction represented 0.33 percentage points of the 15,840 scheduled windows. The difference decreased on eight passages and remained unchanged on one. With equal passage weights, the reduction was 0.36 points, ranging from 0.27 to 0.41 after omitting one passage at a time. With an additional 100 ms of unreported age, the forward count was already below the rearward count. On the 10,326 common quiet windows the difference changed from −279 to −344.
 
+The [image interpolation comparison](PROJECTION_INTERPOLATE.md) estimates the anchor from observations bracketing the requested time. It preserves the original measurements on exact matches.
+
 ## A later exposure and a later request
 
 In the [timing archive](PROJECTION_INTERVAL.md) a one-tick increase of 1/240 s moved every tied request toward the later exposure. It also took one previously matched request outside the 50 ms tolerance. Under the original correction the later-exposure convention gave 752 control warnings. Moving the request by one tick gave 751. The distinction matters at a timing boundary even when the total number of affected observations is small.

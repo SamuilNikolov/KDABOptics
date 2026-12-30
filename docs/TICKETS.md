@@ -321,7 +321,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-605 | P0 | Done | How much does sharing a clock narrow the range of warning counts? | [Shared clock](PROJECTION_PEAK_CLOCK.md). One shared offset allowed 170–174 warnings per 3,427 controls. Separate offsets allowed 160–186. The exploratory 5% limit permits 171. |
 | KD-606 | P0 | Done | Do nearest-exposure ties affect the directional comparison? | [Exposure ties](PROJECTION_FRAME_TIE.md). 13,613 of 37,823 matches tied. On 10,341 common quiet windows choosing later reduced the forward-minus-behind count from 114 to 62. |
 | KD-607 | P0 | Done | Which timing details belong in the paper? | [Manuscript](../paper/README.md). Revised the abstract and documented the exposure choice. Later selection changed new forward and rearward warnings to 893 and 822. Both PDFs and the source bundle were checked. |
-| KD-608 | P0 | Active | Can interpolating measured image points reduce dependence on frame choice? | [Image interpolation plan](PROJECTION_INTERPOLATE_PLAN.md). Test strict brackets and nearest fallback on identical controls and shifted reports. |
+| KD-608 | P0 | Done | Can interpolating measured image points reduce dependence on frame choice? | [Image interpolation](PROJECTION_INTERPOLATE.md). Strict brackets lost 63 usable windows. Fallback retained all 11,102 and changed 11 control decisions. On common quiet controls the forward-minus-behind count was 84. |
+| KD-609 | P0 | Active | Does interpolating the optical point improve localization at the measurement epoch? | [Localization plan](PROJECTION_INTERPOLATE_ERROR_PLAN.md). Compare both epochs on the same recorded observations and preserve passage-level sensitivity. |
 
 ## How to use this board
 
