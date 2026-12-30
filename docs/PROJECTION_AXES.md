@@ -30,6 +30,8 @@ Giving each of the nine underlying passages equal weight, the horizontal score r
 
 These comparisons hold the threshold fixed. They give no evidence that one score would perform better at an equal false-warning rate. All nine simulated passages share motion with detector development. The primary two-coordinate rule is unchanged.
 
+The [paired ranking comparison](PROJECTION_RANK.md) removes the fixed cutoff. It asks how often a shifted score exceeds an unshifted one from another schedule in the same recording and time block.
+
 ## Reproduction
 
 The first command checks the public data. The replay requires compatible private archives and fresh outputs.

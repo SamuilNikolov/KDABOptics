@@ -269,7 +269,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-553 | P0 | Done | Does confirmation remove control warnings at an acceptable cost in delay and coverage? | [Two-warning analysis](PROJECTION_CONFIRM.md). Adjacent decisions reduced control responses from 427 to 214 at eight seconds. Forward responses fell from 636 to 410 and rightward responses from 3,439 to 3,399. |
 | KD-554 | P0 | Done | What explains the unshifted residual after removing measured anchor error? | [Signed decomposition](PROJECTION_TERMS.md). Of 523 common warnings, 507 reached threshold with projected report noise alone. The other 16 required motion and noise together at the reference point. |
 | KD-555 | P0 | Done | What is lost by using just one image coordinate? | [Image axis comparison](PROJECTION_AXES.md). Horizontal scoring reduced control warnings from 756 to 216. All 540 additional new rightward warnings came from quieter controls. Forward responses fell from 920 to 614. |
-| KD-556 | P0 | Active | Can one score separate displaced and unshifted histories better without selecting a threshold? | [Paired ranking](PROJECTION_RANK_PLAN.md). Match time block and packet masks across distinct schedules, verify the symmetric control comparison and report flight-level sensitivity. |
+| KD-556 | P0 | Done | Can one score separate displaced and unshifted histories better without selecting a threshold? | [Paired ranking](PROJECTION_RANK.md). Horizontal scores favored the forward displacement in 75.14% of matched pairs versus 66.18% for the norm. The ordering reversed under receipt time alone. |
+| KD-557 | P0 | Active | How do directional scores compare after calibrating on other aircraft? | [Fixed calibration percentiles](PROJECTION_AXIS_CUTOFF_PLAN.md). Fit separate 95th and 99th percentile cutoffs on unshifted reports from the other four aircraft seeds. Pair responses and report actual held-out control rates. |
 
 ## How to use this board
 
