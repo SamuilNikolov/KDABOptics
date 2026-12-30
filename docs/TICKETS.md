@@ -272,7 +272,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-556 | P0 | Done | Can one score separate displaced and unshifted histories better without selecting a threshold? | [Paired ranking](PROJECTION_RANK.md). Horizontal scores favored the forward displacement in 75.14% of matched pairs versus 66.18% for the norm. The ordering reversed under receipt time alone. |
 | KD-557 | P0 | Done | How do directional scores compare after calibrating on other aircraft? | [Fitted thresholds](PROJECTION_AXIS_CUTOFF.md). At the training 95th percentile, the horizontal score gave 2,052 new forward warnings against 773 with the norm. Controls warned 622 and 577 times. |
 | KD-558 | P0 | Done | What does the horizontal test miss when the reported height is wrong? | [Height sensitivity](PROJECTION_HEIGHT.md). A 25 m increase triggered one new horizontal warning compared with 9,588 for the calibrated norm on 10,183 common quiet windows. All three [LaTeX tables](../paper/README.md) checked against public data. |
-| KD-559 | P0 | Active | Can unequal image weights recover some forward response while preserving height sensitivity? | [Weighting plan](PROJECTION_WEIGHT_PLAN.md). Use the existing report-error ratio with no search. Compare controls, forward and height changes on common and scheduled support. |
+| KD-559 | P0 | Done | Can unequal image weights recover some forward response while preserving height sensitivity? | [Fixed weight](PROJECTION_WEIGHT.md). On 10,176 common quiet controls, weighting increased new forward warnings from 589 to 1,403 relative to the calibrated norm. Height responses fell from 9,581 to 8,728. |
+| KD-560 | P0 | Active | Do these calibrated contrasts persist under the proposed camera tolerances? | [Sensitivity plan](PROJECTION_WEIGHT_MARGIN_PLAN.md). Test the full image translation disk and per-report exposure intervals. Keep original calibration and matched controls. |
 
 ## How to use this board
 
