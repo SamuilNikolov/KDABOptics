@@ -35,6 +35,8 @@ The U.S. ADS-B Out requirement specifies **at least** one position and velocity 
 
 Prefer a local timestamped receiver log. Preserve every raw observation before making a 1 Hz subset. Separately record the represented position epoch or its bounds, transmission or receiver timestamp where available, source update, publication, local receipt and processing completion. Record the timestamp basis and precision for each. Preserve coordinate and altitude semantics, velocity, source type, integrity fields if available, duplication, gaps and association uncertainty. Do not populate unknown fields from a different clock.
 
+Record which errors could repeat across the session and which vary by message. Distinguish an independently measured position epoch from one inferred from the same reported coordinates. The [timing sensitivity calculation](PROJECTION_TIME_INFORMATION.md) shows why the error in a common clock offset does not average down with more packets. If an epoch is unknown, preserve that uncertainty even when the frame and arrival clocks are accurate.
+
 For OpenSky, keep `time_position` distinct from `last_contact` and the response timestamp. The position update can be missing. Retain `position_source`, `geo_altitude` and `baro_altitude` separately. A recent contact is insufficient to date a position or validate its height datum. Use a source with unknown represented time for a timing sensitivity analysis only. [OpenSky state-vector fields](https://openskynetwork.github.io/opensky-api/rest.html#response)
 
 ## 4. Freeze the comparison before evaluation
