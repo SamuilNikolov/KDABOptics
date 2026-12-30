@@ -113,6 +113,15 @@ class Tables(unittest.TestCase):
         self.assertIn(f"all {r['disjoint']} such frames", para)
         self.assertIn(f"{int(r['scheduled']):,}", para)
 
+    def test_common_candidates(self):
+        src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        para, = [p for p in src.split('\n\n') if p.startswith('We examined the ties separately.')]
+        r = record('projection_set', sky='all', axis='along', shift_m=25)
+        self.assertEqual(r['control_quiet'], '0')
+        self.assertEqual(r['set_event'], r['from_mixed'])
+        for k in ('common_usable', 'control_warn', 'control_mixed', 'from_mixed'):
+            self.assertIn(f"{int(r[k]):,}", para)
+
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('A 25~m forward shift introduced')]
