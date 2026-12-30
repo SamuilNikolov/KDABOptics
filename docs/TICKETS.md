@@ -245,6 +245,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-529 | P0 | Active | Verify what the optical profiles actually used | Trace the recorded camera A anchors, detector inputs, preprocessing, training overlap and version checks. Document dependence on paired capture and identify which independence claims are justified. |
 | KD-530 | P1 | Ready | Test transfer to a synchronized external dataset without circular labels | Check availability of a bounded raw TartanAviation sample, timestamp semantics, source license and calibration. Exclude burned-in overlays and radio-assisted labels from independent optical verification. |
 | KD-531 | P0 | Ready | Quantify the effect of using all camera A frames | Compare the primary common-slot schedule with a standalone camera, preserving independently selected locks, observation times, packet masks and paired warning transitions for both profiles. |
+| KD-532 | P0 | Active | Check evaluation motion against the recorded detector training recipe | Validate the Guarded proposal cache against frame times, circuit states and projected anchors. Measure phase overlap by passage, independently of any detector scores. |
 
 ## How to use this board
 
