@@ -49,7 +49,7 @@ python -B -m airwatch.pass_trial "$d" "$d/cpu88.onnx"
 python -B -m unittest airwatch.test_pass_vote
 ```
 
-For a future fixed-camera study, [Patrikar et al., Scientific Data (2025)](https://doi.org/10.1038/s41597-025-04775-6) provide [TartanAviation](https://theairlab.org/tartanaviation/) under [CC BY 4.0](https://github.com/castacks/TartanAviation#license). The source archive timed out here. Its annotated preview was excluded. Verify aircraft bounds independently before comparing against the same reports used to produce labels.
+For a future fixed-camera study, [Patrikar et al., Scientific Data (2025)](https://doi.org/10.1038/s41597-025-04775-6) provide [TartanAviation](https://theairlab.org/tartanaviation/) under [CC BY 4.0](https://github.com/castacks/TartanAviation#license). The [source and catalog audit](TARTAN_CATALOG.md) confirmed the access limitation and measured weather coverage by date. The annotated preview was excluded. Verify aircraft bounds independently before comparing against the same reports used to produce labels.
 
 ## Unknown aircraft check
 
