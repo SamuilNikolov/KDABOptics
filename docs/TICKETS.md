@@ -231,9 +231,10 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-515 | P1 | Done | Compare a missed shift, a detected shift and a tracking gap in one replay | The [24-second A320neo replay](OFFSET_DEMO.md) shows a 4.5 m control, an 18.9 m miss, a 32.1 m alert and a withheld rain result. |
 | KD-516 | P1 | Done | Withhold lighting-specific corrections on ambiguous images | [Two color checks](SKY_GUARD.md) limited false warnings to nine across eight new stresses but pooled 105/120 recording–color pairs. A mixture did better on delayed forward reports. |
 | KD-517 | P0 | Done | Test the primary single-camera projection claim | [Projection replay](REPORT_PROJECTION.md) compared 14,520 conditions on camera A. Guarded warned on 14.6% of usable forward 25 m windows, 100% rightward and 6.8% unshifted. |
-| KD-518 | P0 | Active | Estimate detection and false-alarm tradeoffs by passage | Fit thresholds only on other aircraft seeds, preserve missing windows and timing stresses, and show paired passage sensitivity and minimum tested displacement by direction. |
+| KD-518 | P0 | Done | Estimate detection and false-alarm tradeoffs by passage | [Operating points](PROJECTION_THRESHOLDS.md) cut Guarded false warnings from 756 to 189. No tested shift met all reporting criteria. 188 of 189 residual warnings involved a proximity concern. |
 | KD-519 | P0 | Ready | Produce a paper evidence package | Reproduce figures from verified aggregates, map manuscript claims to data and caveats, and separate field validation, independent calibration and development-only evidence. |
 | KD-520 | P1 | Ready | Test growing position discrepancies in image coordinates | Compare time to first supported alert for ramp and step changes with nominal and hidden timing, packet loss, pre-onset alarms and censoring. |
+| KD-521 | P0 | Ready | Diagnose the proximity failures without using truth to select a track | Measure where nominal false alerts originate. Compare a frozen image-only motion or continuity check against the primary baseline on identical report masks and retain exclusions. |
 
 ## How to use this board
 

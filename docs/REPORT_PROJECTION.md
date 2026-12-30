@@ -6,6 +6,8 @@
 
 ## What the camera could judge
 
+The [threshold and passage analysis](PROJECTION_THRESHOLDS.md) measures the cost of reducing the false-warning rate. No tested shift met all three coverage and warning criteria through the largest displacement.
+
 The primary result uses the shared delay estimate, the fixed five-unit threshold and 1 Hz reports. There are 15,840 scheduled windows per row. Every usable window at 25 m had the same packet mask as its corresponding unshifted control. Percentages use the exact count shown in their column header or label. Positive right is relative to the aircraft's course.
 
 | Guarded report change | Warnings / 15,840 scheduled | Warnings / 11,102 usable | Newly triggered | Cleared |
