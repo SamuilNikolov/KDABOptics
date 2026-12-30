@@ -58,4 +58,4 @@ python -B -m airwatch.projection_support_figure Results/Projection-Fig3.png
 
 ## Outstanding evidence
 
-A prospective rooftop trial needs independently surveyed calibration, exposure timestamps and synchronized report capture. Preserve the fixed-threshold baseline and report field results separately from simulation and online footage.
+The [prospective rooftop protocol](ROOFTOP_VALIDATION.md) specifies independent calibration, exposure timestamps, report capture and flight-level analysis. The initial visit is for feasibility. Preserve the fixed-threshold baseline and report field results separately from simulation and online footage. No independently qualified field session is included in the results above.

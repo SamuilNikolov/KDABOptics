@@ -1,6 +1,6 @@
 # Data, model provenance and sharing
 
-The repository is private. It includes project code, a ready-to-load local scene, source meshes, recorded measurements and selected reference images. Access to the repository does not grant a blanket license to its contents. No new open-source license has been selected for the project's original code.
+The repository includes project code, a ready-to-load local scene, source meshes, recorded measurements and selected reference images. The [paper evidence package](PAPER_EVIDENCE.md) uses aggregate tables for public reproduction of its figures. Raw session records and detector traces for those studies remain private. Access to the repository does not grant a blanket license to its contents. No new open-source license has been selected for the project's original code.
 
 ## Scene and location
 

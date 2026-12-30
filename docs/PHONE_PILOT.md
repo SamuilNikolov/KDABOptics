@@ -1,5 +1,7 @@
 # MicaPlex phone pilot · field checklist
 
+Use the [rooftop validation protocol](ROOFTOP_VALIDATION.md) to decide which measurements can support a field claim. The first visit is for equipment and timing checks. Reserve later, independent sessions for evaluation.
+
 ## Minimum recording for an initial overlay
 
 Use one rigidly mounted camera. Record the optical center's latitude, longitude and height with its vertical datum. Measure true heading, pitch and roll, then check the alignment against independent fixed landmarks distributed across the image. Record lens calibration, resolution, orientation, distortion, zoom and effective crop for that exact video mode. Keep the view fixed and avoid electronic stabilization that changes the image mapping. If the camera moves, record time-aligned poses instead.
