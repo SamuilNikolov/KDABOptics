@@ -311,7 +311,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-595 | P0 | Done | Does that control boundary transfer to different reports and omitted passages? | [Threshold transfer](PROJECTION_COMMON_TRANSFER.md). The pooled control rate met 5% in 57 of 64 repeats at the original boundary and in 48 with the target passage excluded from calibration. No repeat met 5% on all nine passages. |
 | KD-596 | P0 | Done | Why do pooled and passage-specific warning rates differ? | [Weighting analysis](PROJECTION_COMMON_WEIGHT.md). At the original boundary the three sampling conventions gave repeat means of 4.65%, 6.16% and 9.67%. The passage mean exceeded the pooled rate even after each single omission. |
 | KD-597 | P0 | Done | What limits the 25 m response under the exploratory control criterion? | [Manuscript](../paper/sections/discussion.tex). The common threshold permits at most 1,196 forward warnings. A frozen boundary gave 4.65% pooled controls and a 9.67% mean across passages in the repeats. |
-| KD-598 | P0 | Active | Does limiting warnings per window also limit warnings per encounter? | [Paired encounter plan](PROJECTION_COMMON_ENCOUNTER_PLAN.md). Compare windows and encounters on the identical complete histories under the three frozen rules. |
+| KD-598 | P0 | Done | Does limiting warnings per window also limit warnings per encounter? | [Encounter rates](PROJECTION_COMMON_ENCOUNTER.md). At the common boundary, 3.09% of windows in complete controls warned versus 8.25% of these encounters. All 64 panels met 5% by window and none by encounter. |
+| KD-599 | P0 | Active | What changes if the control target is set per encounter? | [Maximum score plan](PROJECTION_PEAK_PLAN.md). Fit on original controls, freeze thresholds and compare complete and partial encounters in the 64 repeat panels. |
 
 ## How to use this board
 
