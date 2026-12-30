@@ -26,6 +26,8 @@ With 100 ms of additional hidden target age, the forward count at the original a
 
 The [separate reference-point calculation](PROJECTION_ANCHORS.md) also produced a count of 828. There it is the total after replacing measured points with simulated positions, including 34 windows absent from the original 920. Here it is a subset of the original 920 with the measured points retained. The identical totals have different meanings.
 
+The [nearest-exposure comparison](PROJECTION_FRAME_TIE.md) changes the tie convention while keeping the requested times fixed. It separates exact ties from loss of a match at the timing boundary.
+
 ## Why thirteen checks suffice
 
 The [planned calculation](PROJECTION_RETIMING_PLAN.md#sampling-the-entire-interval) uses an integer timebase of 240 ticks/s. Receipts occur at integer seconds, fitted corrections are multiples of six ticks and exposures have indices separated by multiples of eight ticks. Nearest-exposure ties occur at even ticks. The 50 ms tolerance adds or subtracts twelve ticks. The entire requested interval spans six ticks on either side of zero. Checking every even tick, including the endpoints, covers all possible boundaries. Every odd tick samples the interior between neighboring boundaries. The selected frame cannot change elsewhere. The original implementation and the integer search agreed for every checked selection.

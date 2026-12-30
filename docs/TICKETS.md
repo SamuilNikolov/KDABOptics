@@ -319,7 +319,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-603 | P0 | Done | Can an epoch outside the track interval still count toward timing coverage? | [Boundary correction](ROOFTOP_BOUNDARY.md). Removed 160 pre-lock discrepancies in 1,152 generated checks. Verified 8,640 uncertain pairs. The field inventory alone changed. |
 | KD-604 | P0 | Done | Does the encounter control criterion hold over a common timing interval? | [Frozen decision bounds](PROJECTION_PEAK_INTERVAL.md). For 3,427 complete controls the encounter boundary allowed 160–186 warnings under separate alignments. Holding out each target passage gave 179–207. |
 | KD-605 | P0 | Done | How much does sharing a clock narrow the range of warning counts? | [Shared clock](PROJECTION_PEAK_CLOCK.md). One shared offset allowed 170–174 warnings per 3,427 controls. Separate offsets allowed 160–186. The exploratory 5% limit permits 171. |
-| KD-606 | P0 | Active | Do nearest-exposure ties affect the directional comparison? | [Exposure tie plan](PROJECTION_FRAME_TIE_PLAN.md). Reproduce both choices on the same reports and measure how the signed response changes. |
+| KD-606 | P0 | Done | Do nearest-exposure ties affect the directional comparison? | [Exposure ties](PROJECTION_FRAME_TIE.md). 13,613 of 37,823 matches tied. On 10,341 common quiet windows choosing later reduced the forward-minus-behind count from 114 to 62. |
+| KD-607 | P0 | Active | Which timing details belong in the paper? | [Manuscript plan](PAPER_FRAME_TIE_PLAN.md). Clarify the abstract, time selection and paired sensitivity. Verify counts, build and inspect the draft. |
 
 ## How to use this board
 
