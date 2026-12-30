@@ -50,6 +50,10 @@ Three disjoint windows per history yielded $55\times96\times3=15{,}840$ schedule
 
 The nine simulated passages share five aircraft seeds. Repeated error draws, alternative skies and nearby exposures are dependent. We report sensitivity to giving each passage equal weight and omitting one passage at a time. These ranges describe the panel and do not supply confidence intervals for field performance [7]. The imagery had already been used for development before the projection replay. All nine passages shared simulated motion with the [recorded Guarded proposal training recipe](TRAINING_PHASE.md). At 1,090 of 1,179 reference times, a cached example of the same aircraft lay within 50 ms on its circuit. Holding out seeds for threshold calibration does not test detector generalization to unseen trajectories. The threshold calibration, motion screen and geometry breakdown are secondary analyses.
 
+### E. Matched geometry control
+
+In a [separate analytical experiment](VIEW_GEOMETRY_PLAN.md), we specified ten new motions and two single-camera views of each. Both cameras had the same midpoint range and 16.5° horizontal field. The acute angle between the viewing ray and the horizontal course axis was 5.4–13.6° near the axis and 30.7–49.9° at the oblique site. We substituted exact image positions for optical detections, used identical report histories in each pair and corrected for 500 ms of age. This isolates geometric and timing effects under ideal image availability.
+
 ## III. Results
 
 ### A. Direction and availability
@@ -79,11 +83,17 @@ For the [transient replay](PROJECTION_ONSET_PLAN.md) we began with four unshifte
 
 Calibrating a 99th-percentile cutoff on the other four aircraft seeds reduced unshifted warnings to 189. One recording accounted for 188 of these, all involving a retrospective anchor proximity concern. An exploratory opening motion check excluded three tracks, leaving 10,350 usable test windows. On the same remaining observations, applying the check to the training set as well changed rightward 25 m warnings from 2,764 to 9,777 and unshifted warnings from one to 149. Forward warnings increased from two to 569. The [refitting experiment](PROJECTION_REFIT.md) shows that the choice of calibration recordings materially affects the apparent response.
 
+### D. Analytical sensitivity to camera placement
+
+On the ten new paths, a forward 25 m displacement produced a new warning in 163 of 2,880 scheduled windows near the axis and 2,214 of 2,880 in the oblique view. The oblique advantage was 71.2 percentage points and ranged from 68.7 to 74.0 after omitting one flight. Unshifted warnings numbered 82 and 88, respectively. An extra 100 ms of hidden delay reduced forward responses in the oblique view to 1,622, with declines on all ten flights. The [analytical comparison](VIEW_GEOMETRY.md) assumes exact points and does not measure optical performance on new trajectories.
+
 ## IV. Discussion and limitations
 
 At 100 m rightward displacement, 3,208 previously usable windows lost support as reports left the camera image. Another 1,607 changed their included reports. The 5,973 new warnings on unchanged reports therefore represent 53.8% of usable controls or 37.7% of all scheduled windows [Figure 3](PAPER_EVIDENCE.md#figure-3). An apparently perfect conditional response can coexist with substantial loss of evidence.
 
-A single direction measurement does not determine metric depth. Errors in pose, exposure time, report age, reference point and association can all produce residuals. The narrow range of course angles precludes a general estimate of performance for side-on motion. The repeated estimates on these simulations do not establish an operational false-warning rate, a minimum detectable displacement, or attribution to GNSS spoofing or jamming.
+The analytical comparison suggests a practical tradeoff for camera placement. More transverse motion exposes both a forward position error and any difference between image and report epochs. At horizontal speed $v$, an unmodeled age $\delta t$ changes the apparent forward offset $d$ to approximately $d-v\delta t$ over a locally straight segment. A more oblique view cannot distinguish these two contributions without additional timing evidence.
+
+A single direction measurement does not determine metric depth. Errors in pose, exposure time, report age, reference point and association can all produce residuals. The narrow range of course angles in the rendered recordings precludes a general estimate of detector performance for side-on motion. The repeated estimates on these simulations do not establish an operational false-warning rate, a minimum detectable displacement, or attribution to GNSS spoofing or jamming.
 
 The [prospective rooftop protocol](ROOFTOP_VALIDATION.md) reserves independent checks for camera alignment and time transfer, and separates feasibility sessions from subsequent evaluation. Unaltered field reports would support measurement of disagreement. Estimating absolute position error requires an independently timed and surveyed reference. No public recording or field observation enters Table I.
 

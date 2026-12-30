@@ -69,6 +69,18 @@ python -B -m airwatch.projection_support_figure Results/Projection-Fig3.pdf
 python -B -m airwatch.projection_support_figure Results/Projection-Fig3.png
 ```
 
+## Supplementary figure S1
+
+**Analytical response to a change in viewpoint and report age.** Each bar represents 2,880 scheduled four-receipt windows from ten newly specified trajectories. Panel A counts unshifted warnings. Panels B and C count warnings introduced by shifting the same included reports 25 m ahead or behind. The near-axis and oblique views have the same midpoint range. Image positions are exact. No detector contributes to this figure.
+
+The [analytical results](VIEW_GEOMETRY.md) are separate from the ten-table audit. NumPy alone can reconstruct all 82 rows from the specified relative geometry, motion and timing draws. The figure also requires Matplotlib.
+
+```powershell
+python -B -m airwatch.view_geometry
+python -B -m airwatch.view_geometry_lag
+python -B -m airwatch.view_geometry_figure Results/Ideal-views.pdf
+```
+
 ## Evidence and limits
 
 | Question | Evidence | Constraint on interpretation |
@@ -78,6 +90,7 @@ python -B -m airwatch.projection_support_figure Results/Projection-Fig3.png
 | Does successful tracking establish type? | [Separate engineering pilot](NEW_FLIGHT_PILOT.md) | Guarded retained all 420 post-selection observations but called the simulated A320neo a DA42 throughout. This pilot is excluded from independent evaluation. |
 | Does the panel test unseen trajectories? | [Motion overlap](TRAINING_PHASE.md) and [local archive inventory](TRAJECTORY_SPLIT.md) | All nine simulated passages repeat development motion. None of the screened trials establishes an independent flight path. |
 | Why was forward response low? | [Midpoint geometry](PROJECTION_GEOMETRY.md) | The viewing line lay within 12.39° of the course axis. The forward +25 m shift projected below the cutoff in 160/165 reference windows. No side-on course was tested. |
+| Would a different view reveal more forward motion? | [Matched analytical comparison](VIEW_GEOMETRY.md) | With exact image positions, oblique viewing added 71.2 percentage points of forward response. Detection and tracking on these motions remain unmeasured. |
 | How quickly does a growing displacement trigger a warning? | [Onset replay](PROJECTION_ONSET.md) and [prespecified endpoints](PROJECTION_ONSET_PLAN.md) | Only 3,523 of 5,280 histories had a supported quiet baseline. Timings exclude processing latency. |
 | Why do comparisons disappear? | [Support audit](PROJECTION_SUPPORT.md) | Tied prefixes accounted for 91.2% of unsupported Guarded controls. A 100 m leftward shift removed all remaining support from three of nine passages. |
 | Is the result stable under a change of threshold or population weights? | [Threshold and omission analysis](PROJECTION_THRESHOLDS.md) | Equal passage weighting reduced coverage to 63.9%. No qualifying displacement under the declared criteria. |

@@ -4,6 +4,8 @@ The [design](VIEW_PANEL_PLAN.md) and its implementation were committed before th
 
 **No rendered evaluation data yet.** The first offscreen launch stopped on the host's storage reserve before retaining an exposure. The incomplete attempt remains in the acquisition log. No path, setting, model or endpoint changed. Resume at the original first view with the permitted technical retry when the storage and memory margins permit. This resource interruption is not an optical failure. The [engineering pilot](NEW_FLIGHT_PILOT.md) is excluded.
 
+The [analytical control](VIEW_GEOMETRY.md) for all ten paths is complete. It assumes exact image positions at all required times. It gives no evidence about track acquisition or recognition on the pending recordings.
+
 ## How to read the paired comparison
 
 The [counting code](../airwatch/view_panel_stats.py) keeps the two cameras separate through the per-view warning decision. Each scheduled opportunity falls into exactly one of five groups.
