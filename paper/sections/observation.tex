@@ -11,7 +11,7 @@ where $Z_i$ is depth and the positive image axes point right and down. For the r
 \end{equation}
 The principal point $(u_0,v_0)$ and focal length $f$ are expressed in pixels. We excluded projections behind the camera or outside the active image.
 
-Multiplying all three camera coordinates by the same positive factor leaves~(\ref{eq:projection}) unchanged. Thus a single image point places no constraint on distance along the viewing ray. For a displacement $d$ small compared with slant range $r$, the first-order angular change is approximately $|d|\sin\theta/r$ radians, where $\theta$ is the angle between the displacement and the viewing ray. A forward displacement becomes difficult to observe when the aircraft flies nearly toward or away from the camera.
+Moving a point along its viewing ray scales all three coordinates by the same positive factor, leaving~(\ref{eq:projection}) unchanged. For a displacement $d$ small relative to slant range $r$, the angular change is approximately $|d|\sin\theta/r$ radians, where $\theta$ is the angle between the displacement and the viewing ray. Forward displacements are therefore difficult to observe on a nearly radial course.
 
 \subsection{Time of observation}
 The time at which a report arrives can differ from the time represented by its coordinates. For receipt time $t_i$ and estimated report age $\hat{\tau}_i$, we used the closest available exposure to $t_i-\hat{\tau}_i$ within 50~ms. We resolved ties in favor of the earlier image and excluded exposures acquired after receipt.
@@ -21,4 +21,4 @@ If the actual age exceeds the assumed age by $\delta t$, the aircraft in the sel
  d_{\mathrm{app}} \simeq d-v\delta t,
  \label{eq:age}
 \end{equation}
-with positive $d$ in the direction of travel. At 70~m/s, an unaccounted 100~ms corresponds to 7~m. The delay can reduce a forward discrepancy and increase a rearward one. We used the simulated trajectory for the calculations below, including changes in altitude and heading.
+with $d$ positive forward. At 70~m/s, 100~ms of unreported delay corresponds to 7~m. This can mask a forward discrepancy or enlarge a rearward one. We retained changes in altitude and course in the simulations.

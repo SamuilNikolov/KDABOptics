@@ -37,6 +37,28 @@ def table(stem):
 
 
 class Tables(unittest.TestCase):
+    def test_abstract(self):
+        src = (ROOT/'paper/sections/abstract.tex').read_text(encoding='utf8')
+        control = record('report_projection', axis='control', shift_m=0)
+        right = record('report_projection', axis='right', shift_m=25)
+        ahead = record('report_projection', axis='along', shift_m=25)
+        n = int(control['usable'])
+        unshifted = int(control['warnings'])
+        quiet = n-unshifted
+        self.assertIn(f"{control['recordings']} image sequences of nine simulated aircraft passages", src)
+        self.assertEqual(int(control['passages']), 9)
+        self.assertIn(f"{int(control['windows']):,} scheduled four-report windows", src)
+        self.assertIn(f"{n:,} supported a comparison and {unshifted:,} produced a warning", src)
+        for r in (right, ahead):
+            self.assertEqual(int(r['matched']), n)
+            self.assertEqual(int(r['matched_control']), unshifted)
+        self.assertEqual(int(right['gained_alerts']), quiet)
+        self.assertIn(f"all {quiet:,} previously quiet windows", src)
+        self.assertIn(f"forward displacement triggered warnings in {int(ahead['gained_alerts']):,}", src)
+        conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
+        self.assertGreater(quiet/int(ahead['gained_alerts']), 11.)
+        self.assertIn('over eleven times as many warnings', conclusion)
+
     def test_primary(self):
         actual = table('response')
         expected = {}

@@ -9,11 +9,11 @@ We required at least two pairs. Opposing errors can cancel in the vector average
 
 Three disjoint windows for each of 96 histories and 55 recordings gave 15,840 comparisons. Unshifted controls retained position and timing errors. We counted control warnings as false alarms in simulation.
 
-A \emph{new warning} required a quiet control with the same contributing reports. Each recording and history defined one encounter replay. Any usable window could trigger an encounter warning. A new one required three matched windows and a quiet control throughout. Only the experiment provides this control.
+A \emph{new warning} required a quiet control with matching report membership. Each recording and history defined one encounter. Any usable window could trigger a warning. A new encounter warning required three matched windows and a quiet control throughout. Only the experiment provides this control.
 
 For horizontal and vertical components $x,y$ of the scaled mean residual, we also tested $|x|$ and $\sqrt{x^2+(0.6y)^2}$. The weight 0.6 is the ratio of simulated horizontal to vertical error standard deviations. It neglects perspective, timing and optical errors.
 
-For each aircraft model, the 95th percentile of usable unshifted scores from the other four models set the cutoff. We also tested $S$ at the 99th percentile. We used rank $1+\lceil q(n-1)\rceil$ for $n$ sorted scores and quantile $q$. We recomputed image membership after shifts of $\pm25$~m in height.
+For each aircraft model we set thresholds at the 95th percentile of usable controls from the other four models. We also tested $S$ at the 99th percentile. We used rank $1+\lceil q(n-1)\rceil$ for $n$ scores and quantile $q$. We recomputed image membership after shifts of $\pm25$~m in height.
 
 \begin{figure*}[t]
 \centering

@@ -295,6 +295,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-579 | P0 | Done | How should the paper report sensitivity to the timing interval? | [Manuscript](../paper/README.md) and [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence). The audit reconciles 4,081 rows across 13 summaries. Sections IV and V distinguish meeting a deadline from retaining the same first receipt. |
 | KD-580 | P0 | Done | How do we replay a common timing error on irregular exposures? | [Exact timestamp replay](ROOFTOP_INTERVAL.md). The solver matched 9,377,280 archived assignments. The irregular example reveals a gap between successful timing checks. |
 | KD-581 | P0 | Active | Does the same camera timing error have to apply to every report? | [Report-specific timing](PROJECTION_ONSET_JITTER_PLAN.md). Check first-warning deadlines with consistent exposure choices across overlapping windows. |
+| KD-582 | P0 | Done | Does the paper state which surveillance measurements the experiment actually tested? | [Abstract](../paper/sections/abstract.tex) and [checks](../airwatch/test_paper_tables.py). Distinguish reported positions from optical tracks and field plans. Verify the scheduled, supported, quiet and newly warning counts against the published projection table. |
 
 ## How to use this board
 

@@ -1,18 +1,18 @@
 \subsection{Camera recordings}
-A virtual camera at the MicaPlex research park overlooked Daytona Beach International Airport (KDAB). In Unreal Engine we recorded nine passages of five aircraft models. We used eleven camera configurations ($5^\circ$--$9^\circ$ horizontal fields of view), each at clear noon, in backlight, in rain, near sunset and under layered clouds. Exposure varied with lighting. Each recording lasted 16~s at $1280\times720$ pixels and a nominal 30 frames/s.
+We modeled a camera on the MicaPlex roof overlooking Daytona Beach International Airport (KDAB). In Unreal Engine we recorded nine passages of five aircraft models. We tested eleven camera configurations ($5^\circ$--$9^\circ$ horizontal fields of view) at noon, in backlight, in rain, near sunset and under layered clouds. Exposure varied with lighting. Each recording lasted 16~s at $1280\times720$ pixels and a nominal 30 frames/s.
 
-Replaying the first camera alone reproduced both trackers' paired-camera outputs for that view on all 26,247 common exposures. Detector development included all nine passages.
+Processing one camera alone reproduced both trackers' outputs for that view on all 26,247 exposures common to the single and paired replays. Detector development included all nine passages.
 
 \subsection{Aircraft selection and image measurement}
-The detector used grayscale patches and temporal changes to estimate a box center and a separate point trained on the projected simulator origin. This \emph{anchor} need not correspond to a visible feature. A reweighted linear fit over 220~ms of tracked anchors through the current exposure gave the image measurement.
+From grayscale intensity and temporal change the detector estimated a bounding box and the projected aircraft origin. This \emph{anchor} need not coincide with a visible feature. A reweighted linear fit to each coordinate over 220~ms gave the anchor position at the current exposure.
 
 We retained the most frequently observed track in the first 60 exposure slots if it appeared at least 15 times and had a strict lead. Selection used neither reported positions nor aircraft type. The camera favored one subject, leaving dense-traffic association untested.
 
 Guarded, the primary configuration, used foreground proposals and rechecked unmatched tracks. Silhouette used the basic search and one set of mask and outline models. Their comparison includes differences in tracking and classification.
 
 \subsection{Simulated reports}
-Each passage used the same 96 histories across views and conditions. We scheduled twelve reports at 1~Hz starting at 3~s, with independent 15\% loss and a report age of 500~ms plus uniform $\pm50$~ms jitter. Gaussian errors east, north and up had standard deviations of 3, 3 and 5~m and lag-one correlation $0.9^5$. We also tested zero and 0.9 correlation with the same initial errors, standardized innovations and marginal variances.
+We reused 96 report histories per passage across views and conditions. Twelve receipts at 1~Hz began at 3~s with independent 15\% loss and a report age of 500~ms plus uniform $\pm50$~ms jitter. Gaussian errors east, north and up had standard deviations of 3, 3 and 5~m and lag-one correlation $0.9^5$. We also tested correlations of zero and 0.9 with the same initial errors, standardized innovations and marginal variances.
 
-We corrected for a common delay using the median of estimates from analytical stereo observations of other simulated aircraft on separate turns. The target supplied no calibration data. We also added 100~ms of unreported age to the target alone.
+The median delay estimated from analytical stereo observations of other simulated aircraft on separate turns supplied the age correction. We also added 100~ms of unreported age to the target alone.
 
-We shifted reports by 5, 10, 15, 20, 25, 40, 60 and 100~m in both directions along or perpendicular to the true horizontal course. Forward and rightward shifts were positive. The tracker received no displacement information.
+We shifted reports by 5, 10, 15, 20, 25, 40, 60 and 100~m along and across the true horizontal course. Forward and rightward shifts were positive.
