@@ -39,9 +39,10 @@ python -B -m airwatch.projection_onset_figure Results/Projection-Fig2.png
 | Is the result stable under a change of threshold or population weights? | [Threshold and omission analysis](PROJECTION_THRESHOLDS.md) | Equal passage weighting reduced coverage to 63.9%. No qualifying displacement under the declared criteria. |
 | Does apparent model superiority persist on paired observations? | [Matched warning counts](metrics/projection_thresholds.csv) | The nominal warning difference reversed on the subset with identical usable packets. Assignments may differ. |
 | Did 189 calibrated false warnings represent separate failures? | [Motion and concentration audit](PROJECTION_MOTION.md) | One recording contributed 188. Screening reduced coverage to 65.3% and left just one new 25 m forward warning. |
+| Does screening the calibration set change the result on the same test observations? | [Crossed calibration and test selection](PROJECTION_REFIT.md) | Rightward response rose from 26.7% to 94.5% but false warnings increased from one to 149. The fitted threshold remained unstable for Silhouette. |
 | Can extra cameras recover depth? | [Measured stereo replay](ANCHOR_DEPTH.md) and [third-bearing sensitivity](THIRD_BEARING.md) | Camera B is simulated at a separate location. Camera C supplies analytical rays. Neither establishes practical rooftop geometry. |
 | Can the method diagnose a navigation fault on a public video? | [Real footage and timing analysis](FLIGHT_RESEARCH.md) | One apparent 99 m gap can be explained by changing the assumed alignment by 1.44 s. No verified cause. |
 
 ## Outstanding evidence
 
-The next tests should separate the influence of a training recording on the cutoff from withholding observations at evaluation, and distinguish out-of-view reports from missed detections. Preserve the fixed-threshold baseline. A prospective rooftop trial needs independently surveyed calibration, exposure timestamps and synchronized report capture. Report its results separately from simulation and online footage.
+The next analysis should distinguish out-of-view reports from missed detections. Preserve the fixed-threshold baseline. A prospective rooftop trial needs independently surveyed calibration, exposure timestamps and synchronized report capture. Report its results separately from simulation and online footage.

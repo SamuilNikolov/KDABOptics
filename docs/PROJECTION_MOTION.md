@@ -27,7 +27,7 @@ Under Silhouette, all 166 calibrated false warnings involved proximity concerns 
 
 ## Interpretation for the paper
 
-The screening result is exploratory on previously inspected data. A static camera may see little motion during a real head-on approach. A slowly moving foreground object may still pass. The original fixed and held-out comparisons remain the primary baseline. A separate sensitivity analysis should fit the calibration thresholds on other aircraft **after** applying the same optical requirement there. This would test the influence of a single problematic recording on cutoffs applied to the other seeds.
+The screening result is exploratory on previously inspected data. A static camera may see little motion during a real head-on approach. A slowly moving foreground object may still pass. The original fixed and held-out comparisons remain the primary baseline. The [calibration sensitivity study](PROJECTION_REFIT.md) applied the same optical requirement to the other training aircraft. Leaving one recording out reduced the original Guarded cutoff by as much as 22.47 scaled image units.
 
 ## Reproduce
 
