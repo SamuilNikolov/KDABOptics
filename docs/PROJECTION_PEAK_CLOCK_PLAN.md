@@ -1,0 +1,7 @@
+# Which timing bounds can one shared offset attain?
+
+**KD-605.** The [encounter analysis](PROJECTION_PEAK_INTERVAL.md) allowed a separate offset for each encounter replay. That bound may be too wide for a clock error shared by many observations. Determine exact attainable warning counts under increasingly local timing errors without changing the eligible sample.
+
+1. Reuse the complete-throughout controls and, for displacement, the common-offset matched histories whose controls remain quiet throughout. For each frozen rule use its original eligibility set at all offsets. Evaluate all 37 offsets for the wide interval and the 13 offsets of the nested interval. Preserve missing outcomes and include both streams.
+2. Within each set compare one offset for the panel, one per passage, one per recording and one per replay. Sum the minimum or maximum warned counts within independent offset groups. Test that the limits nest, include zero-offset counts and recover the encounter-specific limits. For each control row determine whether the 5% criterion holds at every assignment, some assignments or none. Distinguish the effect of a common query shift from any physical assertion about clock behavior.
+3. Check small schedules by enumerating the full product of offset choices, including cases with opposing changes. Verify counts directly against the private per-offset decisions. Report pooled limits and the numbers of groups, with any presentation of offsets clearly identified as sensitivity analysis. Do not select timing by fitting it to the observed discrepancy.

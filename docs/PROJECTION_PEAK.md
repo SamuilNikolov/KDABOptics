@@ -4,6 +4,8 @@
 
 [Plan](PROJECTION_PEAK_PLAN.md) · [280 summary rows](metrics/projection_peak.csv) · [Analysis](../airwatch/projection_peak.py) · [Replay](../airwatch/projection_peak_study.py) · [Tests](../airwatch/test_projection_peak.py)
 
+The [timing comparison](PROJECTION_PEAK_INTERVAL.md) applies these boundaries at every plausible alignment in the simulated interval.
+
 ## Calibration
 
 We used the original unshifted Guarded panel and shared timing for all fits. The [window boundary](PROJECTION_COMMON_THRESHOLD.md) used the individual scores. For a complete encounter we took the maximum norm over its three windows. For a nonempty encounter we took the maximum over its one to three usable windows. A maximum above the cutoff means at least one warning in that encounter. Each fit excluded the first descending score whose inclusion would exceed the 5% budget. We retained ties together.

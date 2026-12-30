@@ -317,7 +317,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-601 | P0 | Done | Which warning rate should accompany the control target? | [Discussion](../paper/sections/discussion.tex). On identical complete histories the frozen boundary met the 5% target in all 64 repeats by window and in none by encounter. |
 | KD-602 | P0 | Done | Which encounters would a rooftop timing check leave available? | [Coverage inventory](ROOFTOP_COVERAGE.md). Reconciled all ten support transitions in generated cases and 126,720 simulated comparison masks. No field measurements. |
 | KD-603 | P0 | Done | Can an epoch outside the track interval still count toward timing coverage? | [Boundary correction](ROOFTOP_BOUNDARY.md). Removed 160 pre-lock discrepancies in 1,152 generated checks. Verified 8,640 uncertain pairs. The field inventory alone changed. |
-| KD-604 | P0 | Active | Does the encounter control criterion hold over a common timing interval? | [Encounter timing plan](PROJECTION_PEAK_INTERVAL_PLAN.md). Compare frozen rules with the same controls and preserve indeterminate outcomes. |
+| KD-604 | P0 | Done | Does the encounter control criterion hold over a common timing interval? | [Frozen decision bounds](PROJECTION_PEAK_INTERVAL.md). For 3,427 complete controls the encounter boundary allowed 160–186 warnings under separate alignments. Holding out each target passage gave 179–207. |
+| KD-605 | P0 | Active | How much does sharing a clock narrow the range of warning counts? | [Shared offset plan](PROJECTION_PEAK_CLOCK_PLAN.md). Calculate exact extrema by panel, passage, recording and replay on identical encounters. |
 
 ## How to use this board
 
