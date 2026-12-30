@@ -256,7 +256,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-540 | P0 | Done | Develop the LaTeX paper and evidence outline | [One-page outline and five-page manuscript](../paper/README.md) compiled with embedded fonts. Reviewed the two figures, two tables and five external references. Field results and author review remain pending. |
 | KD-541 | P1 | Done | Examine reuse of simulated timing draws | [Omission ranges](PROJECTION_ANCHORS.md#statistical-interpretation) for new forward warnings were 5.51–6.05% after omitting a calibration image index and 5.70–5.94% after omitting a report index. |
 | KD-542 | P0 | Done | Test the proposed rooftop time budget against recorded optical decisions | [Common offset results](PROJECTION_RETIMING.md). Of 920 forward changes that introduced a warning, 828 persisted over ±25 ms. All 4,118,400 scheduled score entries checked. |
-| KD-543 | P0 | Ready | How does varying the timing of each report affect the result? | [Plan](PROJECTION_JITTER_PLAN.md). Compare independent offset choices to a common offset, reproduce the common case and preserve the original comparison unit. |
+| KD-543 | P0 | Done | How does varying the timing of each report affect the result? | [Per-report analysis](PROJECTION_JITTER.md). Of 828 persistent forward warnings, 826 remained. Independently checked 1,340,438 distinct selections in five conditions. |
+| KD-544 | P0 | Active | Does the paired effect of 100 ms of hidden age persist under timing uncertainty? | [Paired contrast plan](PROJECTION_AGE_PAIRS_PLAN.md). Hold report membership constant within each comparison, bound the net change and disclose coverage by flight. |
 
 ## How to use this board
 
