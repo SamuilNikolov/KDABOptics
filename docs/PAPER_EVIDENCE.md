@@ -1,0 +1,33 @@
+# When does a rooftop camera reveal a displaced ADS-B report?
+
+Working results for the KDAB optical integrity paper. The primary evidence is simulated. The following claims apply to the tested camera geometry and observation schedule.
+
+## Candidate results paragraph
+
+We compared independent, image-derived aircraft tracks with the projected positions of simulated 1 Hz ADS-B reports in 55 KDAB recordings. The recordings represent nine simulated passages under multiple camera and weather configurations. At a fixed threshold the Guarded profile supported 11,102 of 15,840 scheduled four-report comparisons. Of these, 6.8% triggered warnings without an injected offset, 14.6% with a 25 m forward offset and 100% with a 25 m rightward offset. Calibrating the threshold on the other aircraft seeds reduced the unshifted warning fraction to 1.7% but also reduced the rightward response to 26.6%. At 100 m rightward displacement, only 49.8% of scheduled comparisons remained usable. These results identify a tradeoff between directional sensitivity, false warnings and the availability of optical evidence. A detectable shift cannot be characterized by distance alone.
+
+## Figure 1
+
+**Image-plane response and comparison coverage by displacement.** The first two panels show the fraction of usable four-report windows that produced a warning for the fixed threshold and the 99th-percentile threshold trained on other aircraft seeds. The third panel shows the fraction of all scheduled windows that were usable. Zero displacement retains simulated measurement noise, report loss and timing uncertainty. Orange squares indicate the cross-track direction, and blue circles indicate the along-track direction. Lines connect tested levels. Each point pools repeated 1 Hz schedules over the same nine simulated passages. The optical profile and the shared timing correction are fixed throughout.
+
+From the repository root, use a fresh destination. Plot generation uses Matplotlib and the checked-in aggregate table. The two tests require only standard Python.
+
+```powershell
+python -B -S -m unittest airwatch.test_projection_figure
+python -B -m airwatch.projection_figure Results/Projection-Fig1.pdf
+python -B -m airwatch.projection_figure Results/Projection-Fig1.png
+```
+
+## Evidence and limits
+
+| Question | Evidence | Constraint on interpretation |
+|---|---|---|
+| Can a single image stream reveal displacement? | [Projection results](REPORT_PROJECTION.md) and [protocol](PROJECTION_PLAN.md) | Camera A only, one intended subject, fixed geometry, no field calibration. |
+| Is the result stable under a change of threshold or population weights? | [Threshold and omission analysis](PROJECTION_THRESHOLDS.md) | Equal passage weighting reduced coverage to 63.9%. No qualifying displacement under the declared criteria. |
+| Does apparent model superiority persist on paired observations? | [Matched warning counts](metrics/projection_thresholds.csv) | The nominal warning difference reversed on the subset with identical usable packets. Assignments may differ. |
+| Can extra cameras recover depth? | [Measured stereo replay](ANCHOR_DEPTH.md) and [third-bearing sensitivity](THIRD_BEARING.md) | Camera B is simulated at a separate location. Camera C supplies analytical rays. Neither establishes practical rooftop geometry. |
+| Can the method diagnose a navigation fault on a public video? | [Real footage and timing analysis](FLIGHT_RESEARCH.md) | One apparent 99 m gap can be explained by changing the assumed alignment by 1.44 s. No verified cause. |
+
+## Outstanding evidence
+
+The next tests should quantify time to alert for growing discrepancies, audit false warnings associated with uncertain target selection and distinguish out-of-view reports from missed detections. Preserve the fixed-threshold baseline. A prospective rooftop trial needs independently surveyed calibration, exposure timestamps and synchronized report capture. Report its results separately from simulation and online footage.

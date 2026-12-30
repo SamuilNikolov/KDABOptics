@@ -12,6 +12,8 @@ A real-time, visual simulation of Daytona Beach International Airport from the M
 
 ## Optical recognition research
 
+[Paper evidence and reproducible figure](docs/PAPER_EVIDENCE.md) · [Threshold and coverage tradeoffs](docs/PROJECTION_THRESHOLDS.md)
+
 **[Compare a 1 Hz report directly with a calibrated image](docs/REPORT_PROJECTION.md)**. The single-camera experiment separates lateral and along-track errors, timing uncertainty and missed observations. It includes a [frozen protocol](docs/PROJECTION_PLAN.md) and paired aggregate data for two recognition profiles.
 
 **[Test two camera placements against lateral movement](docs/PAIR_MOTION.md)**. A simulated second viewpoint improved position estimates when the aircraft moved off the runway centerline. Hidden report age remained a major source of false alerts.
