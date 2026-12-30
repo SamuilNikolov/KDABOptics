@@ -18,11 +18,24 @@ python -B -m airwatch.projection_figure Results/Projection-Fig1.pdf
 python -B -m airwatch.projection_figure Results/Projection-Fig1.png
 ```
 
+## Figure 2
+
+**Time to a first incremental warning after a 25 m displacement.** The left panel shows an immediate step. The right panel shows a six-second ramp. Each point includes all scheduled histories in the denominator, even those with no optical lock or an earlier warning. The numerator counts first warnings that precede any unshifted warning with matching packet inclusion at that decision. Filled symbols pool the histories. Open symbols give each of the nine underlying passages equal weight. Both panels use Guarded, shared timing and the fixed threshold. Times end at simulated report receipt.
+
+At four seconds, the rightward step yielded 3,375 incremental warnings in 5,280 histories (63.9%), compared with 268 (5.1%) forward. For a ramp these fell to 1,041 (19.7%) and 56 (1.1%). An unshifted control still warned in 427 of 3,523 initially quiet histories over eight seconds. The paired endpoint depends on observing the simulated control and cannot be computed from a single live stream.
+
+```powershell
+python -B -S -m unittest airwatch.test_projection_onset_figure
+python -B -m airwatch.projection_onset_figure Results/Projection-Fig2.pdf
+python -B -m airwatch.projection_onset_figure Results/Projection-Fig2.png
+```
+
 ## Evidence and limits
 
 | Question | Evidence | Constraint on interpretation |
 |---|---|---|
 | Can a single image stream reveal displacement? | [Projection results](REPORT_PROJECTION.md) and [protocol](PROJECTION_PLAN.md) | Camera A only, one intended subject, fixed geometry, no field calibration. |
+| How quickly does a growing displacement trigger a warning? | [Onset replay](PROJECTION_ONSET.md) and [prespecified endpoints](PROJECTION_ONSET_PLAN.md) | Only 3,523 of 5,280 histories had a supported quiet baseline. Timings exclude processing latency. |
 | Is the result stable under a change of threshold or population weights? | [Threshold and omission analysis](PROJECTION_THRESHOLDS.md) | Equal passage weighting reduced coverage to 63.9%. No qualifying displacement under the declared criteria. |
 | Does apparent model superiority persist on paired observations? | [Matched warning counts](metrics/projection_thresholds.csv) | The nominal warning difference reversed on the subset with identical usable packets. Assignments may differ. |
 | Can extra cameras recover depth? | [Measured stereo replay](ANCHOR_DEPTH.md) and [third-bearing sensitivity](THIRD_BEARING.md) | Camera B is simulated at a separate location. Camera C supplies analytical rays. Neither establishes practical rooftop geometry. |
@@ -30,4 +43,4 @@ python -B -m airwatch.projection_figure Results/Projection-Fig1.png
 
 ## Outstanding evidence
 
-The next tests should quantify time to alert for growing discrepancies, audit false warnings associated with uncertain target selection and distinguish out-of-view reports from missed detections. Preserve the fixed-threshold baseline. A prospective rooftop trial needs independently surveyed calibration, exposure timestamps and synchronized report capture. Report its results separately from simulation and online footage.
+The next tests should audit false warnings associated with uncertain target selection and distinguish out-of-view reports from missed detections. Preserve the fixed-threshold baseline. A prospective rooftop trial needs independently surveyed calibration, exposure timestamps and synchronized report capture. Report its results separately from simulation and online footage.
