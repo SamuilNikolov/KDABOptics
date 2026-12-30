@@ -4,6 +4,8 @@
 
 This was a development pilot to check the [new acquisition method](NEW_FLIGHT_PLAN.md). It is excluded from independent evaluation. All report draws reuse one rendered flight. We examined the tracking output before running the report comparison. No detection settings were changed. The packet treatments are exploratory.
 
+The [width audit](PILOT_ENVELOPE.md) found that Guarded overestimated the projected jet width on every retained frame. The estimated widths exceeded the initial threshold for releasing a type even though the projected widths fell below it.
+
 ## Acquisition and optical check
 
 The local offscreen renderer produced 480 frames of a 16-second descending turn. The horizontal speed was 73.5 m/s, vertical rate −2.35 m/s and yaw rate 0.32°/s. A fixed 18.5° camera covered the entire flight from the simulated research park roof. The course axis made an angle of 26.2° to 44.7° with the line of sight. The original development panel covered a [much narrower angular range](PROJECTION_GEOMETRY.md). Many other conditions also changed, so this pilot cannot isolate a viewpoint effect.
