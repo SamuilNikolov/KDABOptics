@@ -8,6 +8,8 @@ The [ideal observer analysis](PROJECTION_IDEAL.md) considers one received positi
 
 The [timing information analysis](PROJECTION_TIME_INFORMATION.md) gives the ideal observer a separate measurement of report age. It shows how repeated clock errors affect the value of this additional measurement. No device accuracy was measured.
 
+The [encounter timing analysis](PROJECTION_INTERVAL.md) extends the common offset to −125 through +25 ms. Of 498 nominal new forward warnings, 408 persisted. Among the 90 losses, 52 involved a control warning, 37 lost the displaced response with a quiet control and one lost paired support.
+
 The [signed distance analysis](PROJECTION_BEARING.md) provides the metric discrepancy estimates for Section V. Its separate regression tests verify the original window counts and sign errors against the published summaries. Fitting a [constant horizontal vector](PROJECTION_VECTOR.md) across each complete encounter gave a median error of 72.65 m. The [reference calculation](PROJECTION_VECTOR_LIMITS.md) retained a median error of 71.59 m with exact bearings at the true measurement epochs. The single signed distance and the vector estimate have different targets.
 
 The [comparison of rendered settings](PROJECTION_SKY.md) pairs each sky with noon. Of 264 new forward warnings at noon, 252 had no usable sunset counterpart. Matching reports and exposure times on quiet controls gave 9 warnings at noon and 17 at sunset. Exposure values also changed.

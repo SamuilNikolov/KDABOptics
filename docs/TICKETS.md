@@ -290,7 +290,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-574 | P0 | Done | How closely does an extra 100 ms of age resemble a horizontal rearward offset? | [Age and displacement](PROJECTION_AGE_EQUIVALENCE.md). Only 5 of 11,102 matched Guarded windows differed. The older reports and the speed-dependent offsets each added 42 warnings, 40 in common. |
 | KD-575 | P0 | Done | Could a different statistic distinguish age and position when the warning agrees? | [Ideal observer](PROJECTION_IDEAL.md). On twelve scheduled reports an observer given the path distinguished 100 ms of age from the original with probability 91.14%, from a speed-dependent shift with 50.56%. |
 | KD-576 | P0 | Done | What would independent measurement of report age add? | [Timing information](PROJECTION_TIME_INFORMATION.md). For a hypothetical 100 ms age measurement error, twelve scheduled reports gave 94.29% correct with independent errors and 69.16% with one common offset. |
-| KD-577 | P0 | Active | Do endpoint checks capture sensitivity to a possible common delay? | [Timing interval](PROJECTION_INTERVAL_PLAN.md). Replay both report ages with identical camera detections. Check warnings over all admissible times within each encounter. |
+| KD-577 | P0 | Done | Do endpoint checks capture sensitivity to a possible common delay? | [Timing interval](PROJECTION_INTERVAL.md). Of 498 new forward warnings, 408 persisted from −125 to +25 ms. Checking both endpoints and zero overstated persistence in two forward and eleven rightward encounters. |
+| KD-578 | P0 | Active | Does the first warning meet a deadline throughout the timing interval? | [First response](PROJECTION_ONSET_INTERVAL_PLAN.md). Test the four-second result across every alignment and retain competing control warnings, support and changes in decision time. |
 
 ## How to use this board
 
