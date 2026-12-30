@@ -309,7 +309,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-593 | P0 | Done | How should the paper interpret a distance displayed after an image warning? | [Analysis](../paper/sections/statistics.tex) and [results](../paper/sections/results.tex). The warning and distance share report errors even with exact bearings. The difference in exceedance rates ranged from 3.33 to 12.83 percentage points. |
 | KD-594 | P0 | Done | Does the false-warning criterion alone rule out sensitivity at 25 m? | [Common threshold](PROJECTION_COMMON_THRESHOLD.md). At most 1,196 of 11,102 windows could warn for a forward shift under a 5% control constraint on this sample. All 11,102 could warn rightward. |
 | KD-595 | P0 | Done | Does that control boundary transfer to different reports and omitted passages? | [Threshold transfer](PROJECTION_COMMON_TRANSFER.md). The pooled control rate met 5% in 57 of 64 repeats at the original boundary and in 48 with the target passage excluded from calibration. No repeat met 5% on all nine passages. |
-| KD-596 | P0 | Active | Why do pooled and passage-specific warning rates differ? | [Denominator plan](PROJECTION_COMMON_WEIGHT_PLAN.md). Separate recording count from coverage on the same nine passages, with recording and passage omissions. |
+| KD-596 | P0 | Done | Why do pooled and passage-specific warning rates differ? | [Weighting analysis](PROJECTION_COMMON_WEIGHT.md). At the original boundary the three sampling conventions gave repeat means of 4.65%, 6.16% and 9.67%. The passage mean exceeded the pooled rate even after each single omission. |
+| KD-597 | P0 | Active | What limits the 25 m response under the exploratory control criterion? | [Paper plan](PAPER_COMMON_THRESHOLD_PLAN.md). Distinguish the raw response bound from threshold transfer and passage-specific warning rates. |
 
 ## How to use this board
 

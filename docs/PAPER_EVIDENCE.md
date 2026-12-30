@@ -34,7 +34,7 @@ The [comparison of every tied track](PROJECTION_SET.md) used the same reports an
 
 The [common threshold calculation](PROJECTION_COMMON_THRESHOLD.md) bounds raw warnings for a single norm threshold with at most 5% unshifted warnings on the same controls. At 25 m the maximum was 10.77% forward and 100% rightward. Coverage fell below two thirds at 100 m rightward regardless of threshold.
 
-The [transfer test](PROJECTION_COMMON_TRANSFER.md) applies the original boundary without recalibration. Of 64 panels with different target reports, 57 met the pooled 5% criterion. None met the criterion on every passage.
+The [transfer test](PROJECTION_COMMON_TRANSFER.md) applies the original boundary without recalibration. Of 64 panels with different target reports, 57 met the pooled 5% criterion. None met the criterion on every passage. The [denominator comparison](PROJECTION_COMMON_WEIGHT.md) gave a pooled mean of 4.65% and an arithmetic mean of passage rates of 9.67%.
 
 The [calibration transfer](PROJECTION_CORRELATION_TRANSFER.md) holds the evaluation reports fixed while changing which temporal error model supplies the training controls. The original 95th percentile norm calibration warned on 577 windows, compared with 1,328 when calibrated on independent errors.
 
