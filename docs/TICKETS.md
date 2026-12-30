@@ -301,7 +301,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-585 | P0 | Done | Why does equal passage weighting reduce the directional difference? | [Paired decomposition](PROJECTION_MIX.md). Quiet controls accounted for 6.301 of the 8.335 percentage points in the mean weighting difference. Every passage favored the rightward shift throughout the 64 repeats. |
 | KD-586 | P0 | Done | Does the directional ordering depend on a single simulated passage? | [Results](../paper/sections/results.tex). All nine passages retained the ordering across 64 repeats. On the original reports the pooled difference ranged from 50.98 to 64.65 points after omitting whole passages. |
 | KD-587 | P0 | Done | What lateral discrepancy would the test display on a warning? | [Display estimates](PROJECTION_DISPLAY.md). On unshifted reports 188 of 756 warned windows showed at least 25 m of apparent lateral displacement. All came from one recording. |
-| KD-588 | P0 | Active | Does replacing the image point remove the large apparent lateral discrepancies? | [Matched reference plan](PROJECTION_DISPLAY_REFERENCE_PLAN.md). Hold the original warning selection fixed while substituting the simulated reference point. |
+| KD-588 | P0 | Done | Does replacing the image point remove the large apparent lateral discrepancies? | [Reference substitution](PROJECTION_DISPLAY_REFERENCE.md). The same 188 unshifted windows fell below 25 m and ceased to warn. The median absolute distance fell from 57.76 to 1.48 m on this subset. |
+| KD-589 | P0 | Active | What should the paper say about signed distances when the camera warns? | [Paired warning analysis](PROJECTION_DISPLAY_REFERENCE.md). Distinguish the full sample, fixed original warning set and substitute decisions. Check the concentration in one recording and limits on attribution. |
 
 ## How to use this board
 

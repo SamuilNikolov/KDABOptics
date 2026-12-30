@@ -16,7 +16,7 @@ The [first-warning comparison](PROJECTION_ONSET_INTERVAL.md) checks the four-sec
 
 The [signed distance analysis](PROJECTION_BEARING.md) provides the metric discrepancy estimates for Section V. Its separate regression tests verify the original window counts and sign errors against the published summaries. Fitting a [constant horizontal vector](PROJECTION_VECTOR.md) across each complete encounter gave a median error of 72.65 m. The [reference calculation](PROJECTION_VECTOR_LIMITS.md) retained a median error of 71.59 m with exact bearings at the true measurement epochs. The single signed distance and the vector estimate have different targets.
 
-The [signed distances on warning windows](PROJECTION_DISPLAY.md) reveal a large error in a single recording. The 90th percentile absolute lateral estimate without displacement was 4.22 m across usable windows and 74.21 m among warnings.
+The [signed distances on warning windows](PROJECTION_DISPLAY.md) reveal a large error in a single recording. The 90th percentile absolute lateral estimate without displacement was 4.22 m across usable windows and 74.21 m among warnings. On the same 756 warning windows, [substitution of the projected aircraft origin](PROJECTION_DISPLAY_REFERENCE.md) reduced the latter value to 5.08 m. All 188 estimates of at least 25 m came from one recording and fell below 25 m after substitution.
 
 The [comparison of rendered settings](PROJECTION_SKY.md) pairs each sky with noon. Of 264 new forward warnings at noon, 252 had no usable sunset counterpart. Matching reports and exposure times on quiet controls gave 9 warnings at noon and 17 at sunset. Exposure values also changed.
 
