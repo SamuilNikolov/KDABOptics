@@ -85,4 +85,6 @@ In the onset experiment, 1,512 of 5,280 histories lacked a usable baseline and 2
 \subsection{Effect of moving the camera}
 In the separate analytical calculation, a 25~m forward displacement introduced 163 warnings near the flight axis and 2,214 in the oblique view (Fig.~\ref{fig:ideal}). The difference was 71.2 percentage points of the 2,880 scheduled windows per view. The oblique view yielded more new warnings on each of the ten paths. Omitting one path at a time gave differences of 68.7 to 74.0 points. Unshifted warnings numbered 82 and 88, respectively.
 
-When we added 100~ms of hidden delay, the oblique count fell from 2,214 to 1,622. Using receipt time directly produced 2,762 unshifted warnings in that view. In this last case, moving the reported position 25~m forward cleared 2,473 warnings and introduced only 26. The applied displacement partly compensated for the timing error.
+Both views retained the same 2,843 windows. A purely forward shift of 25~m changed the signed distance in~(\ref{eq:bearing}) by a median absolute amount of 3.48~m near the axis and 15.74~m obliquely. For a 25~m rightward shift, the median absolute error relative to the injected offset rose from 1.60 to 5.68~m. Mean absolute error increased on all ten paths.
+
+Adding 100~ms of hidden delay reduced the oblique forward count to 1,622. Using receipt time directly produced 2,762 unshifted warnings. Moving the report 25~m forward then cleared 2,473 warnings and introduced only 26. The displacement partly compensated for the timing error.

@@ -102,6 +102,8 @@ python -B -m airwatch.view_geometry_figure Results/Ideal-views.pdf
 | Can extra cameras recover depth? | [Measured stereo replay](ANCHOR_DEPTH.md) and [third-bearing sensitivity](THIRD_BEARING.md) | Camera B is simulated at a separate location. Camera C supplies analytical rays. Neither establishes practical rooftop geometry. |
 | Can the method diagnose a navigation fault on a public video? | [Real footage and timing analysis](FLIGHT_RESEARCH.md) | One apparent 99 m gap can be explained by changing the assumed alignment by 1.44 s. No verified cause. |
 
+The [analytical signed distance study](VIEW_BEARING.md) quantifies the contribution of a forward displacement to the measured distance from the bearing plane. Run `python -B -m airwatch.view_bearing` to reproduce its 75 aggregate rows.
+
 ## Outstanding evidence
 
 The [prospective rooftop protocol](ROOFTOP_VALIDATION.md) specifies independent calibration, exposure timestamps, report capture and flight-level analysis. The initial visit is for feasibility. Preserve the fixed-threshold baseline and report field results separately from simulation and online footage. No independently qualified field session is included in the results above.

@@ -26,7 +26,7 @@ Back-projecting the anchor gives a horizontal unit bearing $\mathbf b_i=(b_{E,i}
 \end{equation}
 where $H$ denotes the east and north components. We averaged $z_i$ over the same pairs used in~(\ref{eq:score}). We reversed the sign if the displacement from the first to the last included report had a negative projection on the mean bearing. A zero projection leaves the sign undefined.
 
-For nearly radial flight a rightward shift thus contributes positively. We compared the estimate with the injected cross-track component, which is zero for an along-track injection.
+Let $\alpha_i$ be the clockwise horizontal angle from the bearing, reversed for approaching motion, to the course. With the same pairs and sign convention, an injected forward component $d_F$ and rightward component $d_R$ change the oriented distance by $d_F\sin\alpha_i+d_R\cos\alpha_i$ per pair. We compared the window estimate with $d_R$.
 
 \subsection{Repeated measurements}
 We pooled windows and repeated the analysis with equal passage weights. For the latter, the conditional warning fraction is the mean within-passage warning yield per scheduled window divided by mean coverage. We omitted each passage in turn.
