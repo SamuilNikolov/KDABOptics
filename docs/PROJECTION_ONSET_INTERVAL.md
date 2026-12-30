@@ -20,6 +20,8 @@ For Guarded with shared timing, 3,523 histories had a usable, quiet opening wind
 
 An event is persistent if it occurred by the deadline at every alignment and possible if it occurred at any alignment. Different histories can require different alignments. The 171 persistent responses in the unchanged stream show that timing stability alone does not establish a displacement.
 
+A [separate offset for each report](PROJECTION_ONSET_JITTER.md) reduced the narrower ±25 ms counts from 229 to 228 for the forward step and from 3,363 to 3,361 for the rightward step. Each report kept one exposure across the overlapping windows.
+
 ## What changed when the alignment moved?
 
 Of 71 forward step events lost at four seconds, seven had a baseline warning somewhere in the interval, 30 lacked a raw response by the deadline at some alignment and 34 had an earlier or simultaneous control warning. The categories are exclusive in the [specified priority order](PROJECTION_ONSET_INTERVAL_PLAN.md). Checking the endpoints and zero would have overstated persistence in two forward cases and missed two possible events.
