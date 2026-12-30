@@ -1,6 +1,6 @@
 # When does a rooftop camera reveal a displaced ADS-B report?
 
-The [working manuscript](PAPER_DRAFT.md) develops the geometry and timing results below. The primary evidence is simulated. The following claims apply to the tested camera geometry and observation schedule.
+The [working manuscript](PAPER_DRAFT.md) develops the geometry and timing results below. The primary evidence is simulated. All nine passages [share motion with the recorded proposal training recipe](TRAINING_PHASE.md). The comparisons estimate the effects of altering reports on a development panel. The following claims apply to the tested camera geometry and observation schedule.
 
 ## Verify the public evidence
 
@@ -28,7 +28,7 @@ This audit checks arithmetic and consistency across public summaries. It cannot 
 
 ## Candidate results paragraph
 
-We compared independent, image-derived aircraft tracks with the projected positions of simulated 1 Hz ADS-B reports in 55 KDAB recordings. The recordings represent nine simulated passages under multiple camera and weather configurations. At a fixed threshold the Guarded profile supported 11,102 of 15,840 scheduled four-report comparisons. Of these, 6.8% triggered warnings without an injected offset, 14.6% with a 25 m forward offset and 100% with a 25 m rightward offset. Calibrating the threshold on the other aircraft seeds reduced the unshifted warning fraction to 1.7% but also reduced the rightward response to 26.6%. At 100 m rightward displacement, only 49.8% of scheduled comparisons remained usable. These results identify a tradeoff between directional sensitivity, false warnings and the availability of optical evidence. A detectable shift cannot be characterized by distance alone.
+We compared aircraft tracks selected from images without ADS-B input with the projected positions of simulated 1 Hz ADS-B reports in 55 KDAB recordings. The recordings represent nine simulated passages under multiple camera and weather configurations. At a fixed threshold the Guarded profile supported 11,102 of 15,840 scheduled four-report comparisons. Of these, 6.8% triggered warnings without an injected offset, 14.6% with a 25 m forward offset and 100% with a 25 m rightward offset. Calibrating the threshold on the other aircraft seeds reduced the unshifted warning fraction to 1.7% but also reduced the rightward response to 26.6%. At 100 m rightward displacement, only 49.8% of scheduled comparisons remained usable. These results identify a tradeoff between directional sensitivity, false warnings and the availability of optical evidence. A detectable shift cannot be characterized by distance alone.
 
 ## Figure 1
 
