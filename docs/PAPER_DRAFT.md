@@ -22,6 +22,8 @@ The [paired replay](../airwatch/paired_models.py) ran the Guarded 811 and Silhou
 
 A type prediction did not establish identity. During the first two seconds we counted appearances of each optical track on distinct camera A frames. We accepted the most frequent track only when it had at least 15 detections and a strict lead over the next candidate. The selected track remained fixed. Neither radio coordinates nor simulator labels resolved ties or gaps. The framing targeted one subject per recording, so this test does not establish association accuracy in dense traffic.
 
+A [standalone replay](SINGLE_SCHEDULE.md) using only camera A reproduced every recorded detection output at all 26,247 common exposures for both profiles. Restoring 64 additional camera A exposures increased Guarded coverage from 11,102 to 11,111 usable windows. On the full timeline, 758 unshifted windows warned, compared with 1,627 forward and 11,111 rightward at 25 m. We retained the original schedule for the primary analysis.
+
 ### B. Report timing and paired displacement
 
 The U.S. ADS-B Out requirement sets a minimum position and velocity transmission rate of once per second in flight or moving on the surface [4]. Receiver and network delivery can have different timing. We simulated scheduled receipts at seconds 3 through 14. The nominal position epoch was 500 ms before receipt, with uniform jitter of ±50 ms and independent 15% packet loss. Gaussian position errors had marginal standard deviations of 3, 3 and 5 m in east, north and up, with lag-one correlation $0.9^5$ per component [5]. These are experimental assumptions.

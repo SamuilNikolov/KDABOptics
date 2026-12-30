@@ -1,0 +1,3 @@
+profile,recordings,scheduled_frames,extra_recordings,common,left_n,right_n,b_failed,exact,archived,shared,added,removed,label_changes,max_abs_px,common_locks,full_locks,lock_status_changes,lock_id_changes,prefix_count_changes,common_points,full_points,lost_points,gained_points,changed_anchors,changed_observations,common_points_b_failed,packet_slots_changed,packet_reasons_changed
+bundled,55,26400,5,26247,26311,26336,1413,26247,27504,27504,0,0,0,0.0,40,40,0,0,2,16182,16236,4,58,376,377,1006,253,132
+guarded,55,26400,5,26247,26311,26336,1413,26247,39086,39086,0,0,0,0.0,40,40,0,0,2,16203,16248,1,46,320,320,1061,220,120

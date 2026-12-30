@@ -22,9 +22,20 @@ class PaperAudit(unittest.TestCase):
         self.assertEqual(rows['Qualifying signed series | balanced']['denominator'], 64)
         self.assertEqual(rows['Ideal shift below 5 | along 25 m']['count'], 160)
         self.assertEqual(rows['Ideal shift below 5 | right 25 m']['count'], 0)
+        self.assertEqual(len(rows), 43)
+        self.assertEqual(rows['Training proximity within 50 ms']['count'], 1090)
+        self.assertEqual(rows['Training proximity within 100 ms']['denominator'], 1179)
+        self.assertEqual(rows['Camera A replay | exact frame outputs']['count'], 52494)
+        self.assertEqual(rows['Extra exposures | available A']['count'], 64)
 
     def test_corrupted_public_rows(self):
         cases = [('projection_geometry', 'nominal', '1'),
+                 ('training_phase', 'within_50ms', '2000'),
+                 ('training_phase', 'max_label_error_px', '0.5'),
+                 ('single_replay', 'exact', '1'),
+                 ('single_replay', 'gained_points', '34522'),
+                 ('single_schedule', 'full_warnings', '15001'),
+                 ('single_schedule', 'added_same_mask', '12345'),
                  ('projection_geometry', 'arm_min_range_m', '0'),
                  ('report_projection', 'matched_control', '9999'),
                  ('projection_support', 'changed_mask', '1'),

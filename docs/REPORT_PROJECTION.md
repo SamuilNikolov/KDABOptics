@@ -6,6 +6,8 @@
 
 ## What the camera could judge
 
+A [camera A replay](SINGLE_SCHEDULE.md) reproduced every recorded frame output on the original schedule. Using all available camera A exposures increased Guarded coverage by nine windows and left the main directional result intact.
+
 The [retrospective geometry analysis](PROJECTION_GEOMETRY.md) found that every course axis was within 12.39° of the viewing line at the three reference times. A 25 m displacement along that axis usually projected below the fixed cutoff.
 
 The [step and ramp study](PROJECTION_ONSET.md) measures time to a first warning after an initially unshifted interval. The results below instead describe independent scoring of each four-report window, with a constant displacement throughout the replay.

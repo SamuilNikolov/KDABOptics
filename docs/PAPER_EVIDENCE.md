@@ -10,7 +10,7 @@ From the repository root, run the [public arithmetic audit](../airwatch/paper_au
 python -B -S -m airwatch.paper_audit
 ```
 
-Add `--json` for the 35 counts, denominators and percentages in machine-readable form. The command checks 3,632 rows across seven tables and validates the input series for all three figures. An inconsistency returns a nonzero exit status. To repeat the regression checks, run `python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_figure airwatch.test_projection_onset_figure airwatch.test_projection_support_figure`.
+Add `--json` for the 43 counts, denominators and percentages in machine-readable form. The command checks 3,657 rows across ten tables and validates the input series for all three figures. An inconsistency returns a nonzero exit status. To repeat the regression checks, run `python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_figure airwatch.test_projection_onset_figure airwatch.test_projection_support_figure`.
 
 | Published input | Rows | Checks |
 |---|---:|---|
@@ -21,6 +21,9 @@ Add `--json` for the 35 counts, denominators and percentages in machine-readable
 | [Time to alert](metrics/projection_onset.csv) | 272 | Cumulative counts, first-warning medians and mutually exclusive outcomes |
 | [Comparison availability](metrics/projection_support.csv) | 264 | Missing report and window partitions, changes of support and packet inclusion |
 | [Geometry](metrics/projection_geometry.csv) | 720 | Marginal totals, angle and range limits, missing comparisons and sparse groups |
+| [Detector development](metrics/training_phase.csv) | 3 | Motion overlap and proximity accounting across nine passages |
+| [Camera A reproduction](metrics/single_replay.csv) | 2 | Exposures, retained tracks, coordinate and label agreement |
+| [Standalone schedule](metrics/single_schedule.csv) | 20 | Support and warning transitions against the primary comparison |
 
 For example, the same 5,973 new warnings at 100 m rightward represent 95.0% of windows with identical reports, 53.8% of usable controls or 37.7% of all scheduled windows. The denominator determines which question each fraction answers.
 
@@ -71,6 +74,8 @@ python -B -m airwatch.projection_support_figure Results/Projection-Fig3.png
 | Question | Evidence | Constraint on interpretation |
 |---|---|---|
 | Can a single image stream reveal displacement? | [Projection results](REPORT_PROJECTION.md) and [protocol](PROJECTION_PLAN.md) | Camera A only, one intended subject, fixed geometry, no field calibration. |
+| Did camera B affect the comparison? | [Standalone replay](SINGLE_SCHEDULE.md) | All 52,494 frame outputs reproduced with A alone. Pairing omitted 64 available exposures. Restoring them added nine usable Guarded windows. |
+| Does the panel test unseen trajectories? | [Motion overlap](TRAINING_PHASE.md) and [local archive inventory](TRAJECTORY_SPLIT.md) | All nine simulated passages repeat development motion. None of the screened trials establishes an independent flight path. |
 | Why was forward response low? | [Midpoint geometry](PROJECTION_GEOMETRY.md) | The viewing line lay within 12.39° of the course axis. The forward +25 m shift projected below the cutoff in 160/165 reference windows. No side-on course was tested. |
 | How quickly does a growing displacement trigger a warning? | [Onset replay](PROJECTION_ONSET.md) and [prespecified endpoints](PROJECTION_ONSET_PLAN.md) | Only 3,523 of 5,280 histories had a supported quiet baseline. Timings exclude processing latency. |
 | Why do comparisons disappear? | [Support audit](PROJECTION_SUPPORT.md) | Tied prefixes accounted for 91.2% of unsupported Guarded controls. A 100 m leftward shift removed all remaining support from three of nine passages. |

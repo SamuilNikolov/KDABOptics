@@ -221,6 +221,95 @@ def geometry(root, raw):
     return grid
 
 
+def supplemental(root, name, keys, expected):
+    records = {}
+    with (root/(name+'.csv')).open(newline='', encoding='utf-8') as f:
+        reader = csv.DictReader(f)
+        header = reader.fieldnames or []
+        check(len(header) == len(set(header)) and set(keys) <= set(header), name, 'columns')
+        for r in reader:
+            check(None not in r and None not in r.values(), name, reader.line_num)
+            key = tuple(r[k] for k in keys)
+            check(key in expected and key not in records, name, key)
+            values = {k: number(v) for k, v in r.items() if k not in keys}
+            for k, v in values.items():
+                if k not in ('max_label_error_px', 'median_gap_s', 'max_gap_s', 'max_abs_px'):
+                    check(type(v) is int, name, key, k)
+            records[key] = values
+    check(records.keys() == expected, name, 'incomplete grid')
+    return records
+
+
+def provenance(root, raw):
+    phases = supplemental(root, 'training_phase', ('group',), {('all',), ('overlap',), ('no_overlap',)})
+    training = phases['all',]
+    check(training == phases['overlap',] and training['passages'] == 9
+          and training['recordings'] == 55 and training['configs'] == 11, 'reused motion')
+    check((training['training_clips'], training['training_frames']) == (50, 4860)
+          and training['max_label_error_px'] <= .001
+          and training['passages'] <= training['overlapping_clips'] <= training['training_clips']
+          and training['overlapping_clips'] <= training['overlapping_frames'] <= training['training_frames']
+          and 0 <= training['within_50ms'] <= training['within_100ms'] <= training['ticks'] == 131*9
+          and 0 <= training['median_gap_s'] <= training['max_gap_s'], 'training membership')
+    for k, v in phases['no_overlap',].items():
+        if k in ('training_clips', 'training_frames', 'max_label_error_px'):
+            check(v == training[k], 'training inventory', k)
+        elif k in ('median_gap_s', 'max_gap_s'):
+            check(v is None, 'empty phase gaps', k)
+        else:
+            check(v == 0, 'empty phase count', k)
+    replay = supplemental(root, 'single_replay', ('profile',), {(p,) for p in PROFILES})
+    for key, r in replay.items():
+        check(r['scheduled_frames'] == r['recordings']*480 == 26400
+              and r['common'] == r['exact'] == 26247 and r['archived'] == r['shared']
+              and r['max_abs_px'] == r['label_changes'] == r['removed'] == r['added'] == 0,
+              key, 'optical replay')
+        check(r['common_locks'] == raw[key[0], 'shared', *CONTROL]['locks']
+              and r['common_points'] <= r['archived']
+              and r['common_points_b_failed'] <= min(r['b_failed'], r['common_points'])
+              and r['full_points'] == r['common_points']-r['lost_points']+r['gained_points']
+              and r['changed_anchors'] <= r['changed_observations'] <= r['common_points']-r['lost_points']
+              and abs(r['common_locks']-r['full_locks']) <= r['lock_status_changes'] <= r['extra_recordings']
+              and max(r['lock_id_changes'], r['prefix_count_changes']) <= r['extra_recordings']
+              and max(r['packet_slots_changed'], r['packet_reasons_changed']) <= 96*12*r['extra_recordings'],
+              key, 'optical selections')
+        check(r['left_n']+r['right_n']-r['common'] <= r['scheduled_frames']
+              and r['common'] <= min(r['left_n'], r['right_n'])
+              and 0 < r['extra_recordings'] <= r['left_n']-r['common'], key, 'slot intersection')
+    for k in ('extra_recordings', 'left_n', 'right_n', 'b_failed'):
+        check(replay['guarded',][k] == replay['bundled',][k], 'shared exposures', k)
+    arms = [arm for arm in ARMS if abs(arm[1]) in (0, 25)]
+    schedule = supplemental(root, 'single_schedule', ('profile', 'group', 'axis', 'shift_m'),
+                            {(p, g, a, str(m)) for p, g, (a, m) in product(PROFILES, ('all', 'additional'), arms)})
+    for key, r in schedule.items():
+        p, group, axis, m = key
+        n = 55 if group == 'all' else replay[p,]['extra_recordings']
+        check(r['recordings'] == n and r['scheduled'] == n*96*3, key, 'schedule')
+        same, both = r['same_report_mask'], r['both_usable']
+        check(r['common_usable'] == both+r['support_lost'] and r['full_usable'] == both+r['support_gained']
+              and both+r['support_lost']+r['support_gained'] <= r['scheduled']
+              and r['common_warnings'] <= r['common_usable'] and r['full_warnings'] <= r['full_usable']
+              and r['warnings_lost_with_support'] <= r['support_lost']
+              and r['warnings_gained_with_support'] <= r['support_gained'], key, 'schedule support')
+        old = r['cleared_same_mask']+r['cleared_changed_mask']+r['warnings_lost_with_support']
+        new = r['added_same_mask']+r['added_changed_mask']+r['warnings_gained_with_support']
+        check(r['added_same_mask']+r['cleared_same_mask'] <= r['changed_score'] <= same <= both
+              and r['added_changed_mask']+r['cleared_changed_mask'] <= both-same
+              and 0 <= r['common_warnings']-old == r['full_warnings']-new <= both, key, 'schedule transitions')
+        if group == 'all':
+            base = raw[p, 'shared', axis, int(m)]
+            subset = schedule[p, 'additional', axis, m]
+            check(r['common_usable'] == base['usable'] and r['common_warnings'] == base['warnings'],
+                  key, 'primary projection')
+            for k, v in r.items():
+                if k in ('recordings', 'scheduled', 'common_usable', 'full_usable', 'common_warnings',
+                         'full_warnings', 'both_usable', 'same_report_mask'):
+                    check(v >= subset[k], key, 'subset', k)
+                else:
+                    check(v == subset[k], key, 'unchanged recordings', k)
+    return training, replay, schedule
+
+
 def audit(root=METRICS):
     rule = (('rule', RULES),)
     raw = load(root, 'report_projection')
@@ -245,10 +334,10 @@ def audit(root=METRICS):
         onset(r, timing[*key[:3], 'control', *CONTROL], key)
     for module in (projection_figure, projection_onset_figure, projection_support_figure):
         module.series(root/module.SOURCE.name)
-    return headlines(raw, availability, cutoff, screen, fits, timing, geometry(root, raw))
+    return headlines(raw, availability, cutoff, screen, fits, timing, geometry(root, raw), provenance(root, raw))
 
 
-def headlines(raw, availability, cutoff, screen, fits, timing, geometry_grid):
+def headlines(raw, availability, cutoff, screen, fits, timing, geometry_grid, optical):
     pc = ('guarded', 'shared')
     fixed = (*pc, 'fixed')
     c = raw[*pc, *CONTROL]
@@ -260,6 +349,17 @@ def headlines(raw, availability, cutoff, screen, fits, timing, geometry_grid):
         rows[name] = dict(count=n, denominator=d, percent=round(100.*n/d, 4))
 
     add('Control coverage', c['usable'], N)
+    training, replay, schedule = optical
+    add('Passages sharing training motion', training['passages'], 9)
+    add('Training proximity within 50 ms', training['within_50ms'], training['ticks'])
+    add('Training proximity within 100 ms', training['within_100ms'], training['ticks'])
+    add('Camera A replay | exact frame outputs', sum(r['exact'] for r in replay.values()),
+        sum(r['common'] for r in replay.values()))
+    first = replay['guarded',]
+    add('Extra exposures | available A', first['left_n']-first['common'], first['left_n'])
+    for axis, m in (CONTROL, ('along', 25), ('right', 25)):
+        r = schedule['guarded', 'all', axis, str(m)]
+        add(f'Full camera A {axis} {m} m | usable', r['full_warnings'], r['full_usable'])
     add('Ties among unsupported controls', availability[*pc, *CONTROL]['window_ambiguous'], N-c['usable'])
     for axis, m in (CONTROL, ('along', 25), ('right', 25), ('right', 100)):
         x = raw[*pc, axis, m]
@@ -316,7 +416,7 @@ if __name__ == '__main__':
     if args.json:
         print(json.dumps(results, indent=2, allow_nan=False))
     else:
-        print('Checked 3,632 public rows and three figure inputs.')
+        print('Checked 3,657 public rows and three figure inputs.')
         print('Guarded with shared timing except for paired profiles, training omissions and qualifying series.')
         for name, row in results.items():
             print(f"{name:<53} {row['count']:>6,} / {row['denominator']:>6,}   {row['percent']:6.2f}%")
