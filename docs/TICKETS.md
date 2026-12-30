@@ -308,7 +308,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-592 | P0 | Done | Does the excess on warning windows recur across simulated reports? | [Conditional repeats](PROJECTION_DISPLAY_REPEATS.md). At exact measurement bearings the fraction outside averaged 13.02% among warnings and 4.54% among quiet windows. The difference remained positive across all 64 repeats. |
 | KD-593 | P0 | Done | How should the paper interpret a distance displayed after an image warning? | [Analysis](../paper/sections/statistics.tex) and [results](../paper/sections/results.tex). The warning and distance share report errors even with exact bearings. The difference in exceedance rates ranged from 3.33 to 12.83 percentage points. |
 | KD-594 | P0 | Done | Does the false-warning criterion alone rule out sensitivity at 25 m? | [Common threshold](PROJECTION_COMMON_THRESHOLD.md). At most 1,196 of 11,102 windows could warn for a forward shift under a 5% control constraint on this sample. All 11,102 could warn rightward. |
-| KD-595 | P0 | Active | Does that control boundary transfer to different reports and omitted passages? | [Transfer plan](PROJECTION_COMMON_TRANSFER_PLAN.md). Apply the frozen shared boundaries on 64 repeat panels with and without extra age. |
+| KD-595 | P0 | Done | Does that control boundary transfer to different reports and omitted passages? | [Threshold transfer](PROJECTION_COMMON_TRANSFER.md). The pooled control rate met 5% in 57 of 64 repeats at the original boundary and in 48 with the target passage excluded from calibration. No repeat met 5% on all nine passages. |
+| KD-596 | P0 | Active | Why do pooled and passage-specific warning rates differ? | [Denominator plan](PROJECTION_COMMON_WEIGHT_PLAN.md). Separate recording count from coverage on the same nine passages, with recording and passage omissions. |
 
 ## How to use this board
 
