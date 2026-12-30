@@ -32,6 +32,8 @@ The [motion comparison](PROJECTION_TIE_MOTION.md) selected a track in every tie.
 
 The [comparison of every tied track](PROJECTION_SET.md) used the same reports and exposures on all candidates. Of 3,490 Guarded control windows, 416 warned on every candidate and 3,074 gave different decisions across candidates. These ties remain outside the primary estimates.
 
+The [common threshold calculation](PROJECTION_COMMON_THRESHOLD.md) bounds raw warnings for a single norm threshold with at most 5% unshifted warnings on the same controls. At 25 m the maximum was 10.77% forward and 100% rightward. Coverage fell below two thirds at 100 m rightward regardless of threshold.
+
 The [calibration transfer](PROJECTION_CORRELATION_TRANSFER.md) holds the evaluation reports fixed while changing which temporal error model supplies the training controls. The original 95th percentile norm calibration warned on 577 windows, compared with 1,328 when calibrated on independent errors.
 
 The [correlation replay](PROJECTION_CORRELATION.md) varies the simulated position errors at the original fixed threshold. With the same marginal standard deviations, unshifted warnings ranged from 303 to 1,155 on the same 11,102 usable windows.

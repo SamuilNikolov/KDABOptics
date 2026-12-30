@@ -307,7 +307,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-591 | P0 | Done | How much does reusing noisy reports matter after a warning? | [Independent noise comparison](PROJECTION_DISPLAY_REDRAW.md). On 756 original warnings the measured fraction outside was 36.24% against 29.18% expected with fresh errors. At exact epochs the comparison was 10.85% against 5%. |
 | KD-592 | P0 | Done | Does the excess on warning windows recur across simulated reports? | [Conditional repeats](PROJECTION_DISPLAY_REPEATS.md). At exact measurement bearings the fraction outside averaged 13.02% among warnings and 4.54% among quiet windows. The difference remained positive across all 64 repeats. |
 | KD-593 | P0 | Done | How should the paper interpret a distance displayed after an image warning? | [Analysis](../paper/sections/statistics.tex) and [results](../paper/sections/results.tex). The warning and distance share report errors even with exact bearings. The difference in exceedance rates ranged from 3.33 to 12.83 percentage points. |
-| KD-594 | P0 | Active | Does the false-warning criterion alone rule out sensitivity at 25 m? | [Common threshold plan](PROJECTION_COMMON_THRESHOLD_PLAN.md). Bound raw response on this sample while separating loss of coverage. Keep the primary decision unchanged. |
+| KD-594 | P0 | Done | Does the false-warning criterion alone rule out sensitivity at 25 m? | [Common threshold](PROJECTION_COMMON_THRESHOLD.md). At most 1,196 of 11,102 windows could warn for a forward shift under a 5% control constraint on this sample. All 11,102 could warn rightward. |
+| KD-595 | P0 | Active | Does that control boundary transfer to different reports and omitted passages? | [Transfer plan](PROJECTION_COMMON_TRANSFER_PLAN.md). Apply the frozen shared boundaries on 64 repeat panels with and without extra age. |
 
 ## How to use this board
 
