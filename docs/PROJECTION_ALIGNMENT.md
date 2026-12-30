@@ -27,6 +27,8 @@ The 172 forward events represent 18.7% of the original 920 and 1.09% of all sche
 
 Of the 654 forward events that persisted under timing alone but lost that guarantee at one unit, 337 could lose the displaced warning alone. In 183 the control could warn while the displaced warning persisted. Another 134 failed both margin checks, potentially for different translations. For 25 m right, 597 of the 627 losses arose solely from the quiet-control requirement.
 
+The [common-offset analysis](PROJECTION_DIRECTION.md) fixes exposure timing and uses one offset of length one throughout each recording. At least 420 of the 920 original forward events remained under any such combination of directions, although only 208 persisted individually for every direction.
+
 ## Exact margin calculation
 
 For a fixed choice of frames let $x$ and $y$ denote the two scaled mean residual vectors for the control and the shifted report. For a common translation $u$ with $\lVert u\rVert\le B$, a new warning requires
