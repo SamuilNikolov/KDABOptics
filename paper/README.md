@@ -12,7 +12,7 @@ python -B paper/build.py Results/PlansReview
 
 Open `outline.pdf` and `main.pdf` in the output directory. The accompanying `PLANS-LaTeX.zip` contains both LaTeX entry points, section files, references and two generated vector figures. It can be opened as an independent LaTeX project. Select `main.tex` for the paper. To build just the portable package, add `--source-only`. To compile offline after caching TeX resources, use `--cached`.
 
-To verify all three numerical tables directly against the public summaries, run `python -B -S -m unittest airwatch.test_paper_tables`. Table III restricts displaced cases to windows with a common quiet control under all three calibrated rules. The [weighting comparison](../docs/PROJECTION_WEIGHT.md) gives the totals on each rule’s own support. The [margin replay](../docs/PROJECTION_WEIGHT_MARGIN.md) applies the proposed timing and alignment allowances.
+To verify all three numerical tables directly against the public summaries, run `python -B -S -m unittest airwatch.test_paper_tables`. Table III restricts displaced cases to windows with a common quiet control under all three calibrated rules. The [weighting comparison](../docs/PROJECTION_WEIGHT.md) gives the totals on each rule’s own support. The [margin replay](../docs/PROJECTION_WEIGHT_MARGIN.md) applies the proposed timing and alignment allowances. The same test command checks the two-component error and [uncertainty ellipse](../docs/PROJECTION_VECTOR_COVARIANCE.md) results in Section V.
 
 ## Review priorities
 

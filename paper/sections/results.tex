@@ -60,7 +60,7 @@ In 190 control windows an anchor lay at least half the measured box width or 8 p
 
 Of the 920 new forward warnings at 25~m, 794 remained new after substitution. Another 34 qualified only with the reference point. Substitution reduced the count on all nine passages.
 
-New forward warnings accounted for 5.81\% of scheduled windows. Omitting one calibration image index gave 5.51--6.05\% and omitting one calibration report index gave 5.70--5.94\%. With equal passage weights the fraction was 6.95\%, or 5.39--7.81\% after omitting one passage.
+New forward warnings accounted for 5.81\% of scheduled windows. Equal passage weights gave 6.95\%, or 5.39--7.81\% after omitting one passage.
 
 \subsection{Warnings per encounter}
 Of 5,280 unshifted replays, 3,445 had three usable windows, 394 had one or two, and 1,441 had none. At least one warning occurred in 474 complete replays (13.8\%) and 128 partial replays (32.5\%). The single recording with distant anchors accounted for 94 of the 128. Substituting the reference point at the same exposures left 473 complete and 25 partial replays with warnings.
@@ -79,10 +79,15 @@ For the rightward displacement, mean absolute error was 2.89~m when pooled and 4
 \label{fig:ideal}
 \end{figure*}
 
+\subsection{Uncertainty in two horizontal components}
+All 3,445 complete unshifted replays gave a rank-two fit. The median ratio of the two singular values of $A$ was 78.2. The median length of the fitted displacement was 72.65~m. With exact bearings at measurement time it was still 71.59~m. Resolving the latter estimates along and across the mean true horizontal bearing gave median absolute components of 71.58 and 1.09~m, respectively.
+
+With exact bearings, 157 estimates (4.56\%) fell outside the ellipse from~(\ref{eq:cov}). Treating successive reports as independent placed 1,014 (29.43\%) outside. With measured bearings the corresponding counts were 191 (5.54\%) and 1,114 (32.34\%). Omitting one passage at a time gave 5.16--5.83\% with the simulated correlation and 31.15--33.46\% under independence.
+
 \subsection{Choice of score and threshold}
 At a threshold of five, using only the horizontal component reduced the number of unshifted warnings from 756 to 216. It also reduced new warnings for a 25~m forward shift from 920 to 614.
 
-Calibrating each score separately reversed the ordering for forward displacements (Table~\ref{tab:scores}). The 95th percentile cutoffs ranged from 5.20 to 7.11 for the norm, 3.63 to 4.95 for the weighted score and 2.81 to 4.12 for the horizontal score. On the aircraft omitted from calibration, the three scores warned in 5.20\%, 5.77\% and 5.60\% of usable controls, respectively.
+Separate calibration reversed the ordering for forward displacements (Table~\ref{tab:scores}). The calibrated norm, weighted and horizontal scores warned in 5.20\%, 5.77\% and 5.60\% of usable controls on the omitted aircraft models.
 
 \begin{table}[t]
 \caption{Warnings after separate calibration at the 95th percentile. Displaced rows count new warnings on identical reports where all three controls were quiet.}
@@ -107,25 +112,22 @@ None         & 11,102 & 577   & 641    & 622\\
 
 On the 10,176 common quiet controls, weighting introduced 829 forward warnings and removed 15 relative to the norm. For a 25~m increase in height, weighting introduced two warnings and removed 855. The horizontal score responded only once to the increase in height.
 
-A height error can also obscure the effect of a forward shift. Using the calibrated norm's own quiet controls, the 25~m forward shift introduced 773 warnings. Raising both the control and the forward reports by 10~m reduced this count to 364. In 562 of the original 773 cases the raised control already warned.
-
 With the 99th percentile calibration in Fig.~\ref{fig:response}B, the norm cutoffs ranged from 7.04 to 30.17. Control warnings fell to 189, including 188 on one recording. The 25~m forward shift introduced just one warning.
-
 
 \subsection{Report age and onset}
 Of the 920 new forward warnings, 828 persisted for every common offset within $\pm25$~ms and 826 when offsets could vary by report. With the additional image translation allowance, 172 persisted. For rightward shifts, 9,692 of 10,346 persisted under both perturbations. Different windows can lose their warnings at different offsets.
 
-Across the full timing and translation intervals, 9,058 windows remained usable and quiet under all three calibrated rules for the forward comparison. The norm, weighted and horizontal scores gave 24, 239 and 510 persistent new warnings on this subset. For a 25~m increase in height the same windows yielded 7,654, 6,458 and zero. Even without a displacement, 330 of the weighted score's 641 warnings persisted.
+Under both perturbations 9,058 windows remained usable and quiet for all three calibrated controls. The norm, weighted and horizontal scores yielded 24, 239 and 510 persistent new forward warnings. For a 25~m increase in height the counts were 7,654, 6,458 and zero.
 
 The age comparison retained 11,092 windows. At nominal image timing, 100~ms of hidden age removed 250 new forward warnings and introduced 28, leaving 698. Across frame choices alone the net reduction ranged from 79 to 373. The rearward count rose by 37 to 349, consistent with~(\ref{eq:age}).
 
 In the onset experiment, 1,512 of 5,280 histories lacked a usable baseline and 245 already had a warning. Of the 3,523 quiet starts, 427 warned within the next 8~s without a displacement. Four seconds after a 25~m step, 3,375 histories had a new warning ahead of the control for a rightward change and 268 for a forward change. For the ramp, the corresponding counts were 1,041 and 56. These times refer to simulated receipt. They exclude camera delivery and processing time.
 
 \subsection{Effect of moving the camera}
-In the separate analytical calculation, a 25~m forward displacement introduced 163 warnings near the flight axis and 2,214 in the oblique view (Fig.~\ref{fig:ideal}). The difference was 71.2 percentage points of the 2,880 scheduled windows per view. The oblique view yielded more new warnings on each of the ten paths. Omitting one path at a time gave differences of 68.7 to 74.0 points. Unshifted warnings numbered 82 and 88, respectively.
+In the analytical comparison, a 25~m forward shift introduced 163 warnings near the flight axis and 2,214 obliquely (Fig.~\ref{fig:ideal}). The difference was 71.2 percentage points on 2,880 scheduled windows, or 68.7--74.0 points after omitting one path. Unshifted counts were 82 and 88.
 
-Both views retained the same 2,843 windows. A purely forward shift of 25~m changed the signed distance in~(\ref{eq:bearing}) by a median absolute amount of 3.48~m near the axis and 15.74~m obliquely. For a 25~m rightward shift, the median absolute error relative to the injected offset rose from 1.60 to 5.68~m. Mean absolute error increased on all ten paths.
+On the same 2,843 usable windows, the median absolute change in~(\ref{eq:bearing}) for this forward shift rose from 3.48 to 15.74~m. For a 25~m rightward shift, median absolute error rose from 1.60 to 5.68~m.
 
 With 100~ms of hidden age the oblique forward count fell to 1,622. Using receipt time alone produced 2,762 unshifted warnings. Moving the report 25~m forward then cleared 2,473 warnings and introduced 26.
 
-Four seconds after a 25~m forward step, 58 of 960 histories had an incremental warning near the axis and 693 obliquely. The additional 100~ms reduced the oblique count to 475. The median time among histories with an incremental warning by 8~s was 3~s in both oblique comparisons.
+By 4~s after a 25~m forward step, 58 of 960 histories had an incremental warning near the axis and 693 obliquely. The additional 100~ms reduced the latter count to 475.

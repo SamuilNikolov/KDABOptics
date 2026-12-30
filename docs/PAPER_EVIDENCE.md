@@ -4,6 +4,8 @@ The [LaTeX manuscript and outline](../paper/README.md) develop the geometry and 
 
 The [signed distance analysis](PROJECTION_BEARING.md) provides the metric discrepancy estimates for Section V. Its separate regression tests verify the original window counts and sign errors against the published summaries. Fitting a [constant horizontal vector](PROJECTION_VECTOR.md) across each complete encounter gave a median error of 72.65 m. The [reference calculation](PROJECTION_VECTOR_LIMITS.md) retained a median error of 71.59 m with exact bearings at the true measurement epochs. The single signed distance and the vector estimate have different targets.
 
+The [covariance study](PROJECTION_VECTOR_COVARIANCE.md) traces the uncertainty ellipse in Section V to the simulated position error process. The [manuscript checks](../airwatch/test_paper_tables.py) reconcile the fitted displacement errors, ellipse exceedances and omission ranges in the text with the original aggregate rows.
+
 The [alignment study](PROJECTION_ALIGNMENT.md) tests the proposed geometric tolerance together with the exposure interval. It distinguishes persistence of an individual decision from the effect of one shift across a recording.
 
 The [analytical onset comparison](VIEW_ONSET.md) provides the paired times for ten additional paths. The [common image offset calculation](PROJECTION_DIRECTION.md) explains why the number of individually invariant events can be smaller than the number that remain for any one translation.

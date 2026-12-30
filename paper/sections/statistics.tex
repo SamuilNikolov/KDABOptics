@@ -13,7 +13,7 @@ A \emph{new warning} required a quiet control with exactly the same contributing
 
 Let $x$ and $y$ denote the horizontal and vertical components of the mean residual after scaling by $1000/f$. In an exploratory comparison we evaluated $|x|$ and $\sqrt{x^2+(0.6y)^2}$ alongside $S$. We chose 0.6 from the ratio of the simulated horizontal and vertical error standard deviations. This approximation neglects the effects of perspective, timing and optical errors on the two components.
 
-For each aircraft model we calibrated each score at the 95th percentile of usable unshifted scores from the other four models. We also evaluated $S$ at the 99th percentile. For $n$ sorted scores and quantile $q$ we used rank $1+\lceil q(n-1)\rceil$. To test sensitivity to reported height we changed the up coordinate by $\pm10$ and $\pm25$~m and recomputed image membership. For combined shifts we compared each forward displacement with a control at the same height.
+For each aircraft model, the 95th percentile of usable unshifted scores from the other four models set the cutoff. We also tested $S$ at the 99th percentile. We used rank $1+\lceil q(n-1)\rceil$ for $n$ sorted scores and quantile $q$. We recomputed image membership after shifts of $\pm25$~m in height.
 
 \begin{figure*}[t]
 \centering
@@ -32,10 +32,19 @@ where $H$ denotes the east and north components. We averaged $z_i$ over the same
 
 Let $\alpha_i$ be the clockwise horizontal angle from the bearing, reversed for approaching motion, to the course. With the same pairs and sign convention, an injected forward component $d_F$ and rightward component $d_R$ change the oriented distance by $d_F\sin\alpha_i+d_R\cos\alpha_i$ per pair. We compared the window estimate with $d_R$.
 
+\subsection{Horizontal displacement over an encounter}
+We also asked whether the change in bearing during a complete encounter sufficed to estimate both horizontal components of a constant displacement $\mathbf d$. Let $A$ have rows $\mathbf n_i=(b_{N,i},-b_{E,i})$ and let $\mathbf z$ contain the distances in~(\ref{eq:bearing}) before sign reversal. We used the ordinary least-squares estimate $\hat{\mathbf d}=G\mathbf z$, where $G=(A^\mathsf{T}A)^{-1}A^\mathsf{T}$ for a rank-two design. We repeated the fit using exact bearings at the simulated measurement times on the same reports.
+
+With the bearings fixed, horizontal report errors contribute covariance $K$ to $\mathbf z$ and $C$ to $\hat{\mathbf d}$, where
+\begin{equation}
+ K_{ij}=\sigma^2\rho^{|i-j|}\mathbf n_i\mathbf n_j^\mathsf{T},
+ \qquad C=GKG^\mathsf{T}.
+ \label{eq:cov}
+\end{equation}
+Here $\sigma=3$~m, $\rho=0.9^5$, and the indices retain gaps in the scheduled sequence. We counted unshifted estimates outside the nominal 95\% Gaussian ellipse, $\hat{\mathbf d}^\mathsf{T} C^{-1}\hat{\mathbf d}>-2\ln(0.05)$. The ellipse excludes optical and timing errors. We also computed it with $\rho=0$ without changing the estimates.
+
 \subsection{Repeated measurements}
 We pooled windows and repeated the analysis with equal passage weights. For the latter, the conditional warning fraction is the mean within-passage warning yield per scheduled window divided by mean coverage. We omitted each passage in turn.
-
-The delay calibration crossed six simulated optical realizations with sixteen report histories. We omitted each optical and report index in turn, retaining identical target histories for the measured and reference comparisons.
 
 \subsection{Reference points and timing}
 Let $\mathbf q(t)$ denote the projected aircraft origin, obtained by interpolating the 10~Hz simulated trajectory before projection. For exposure time $t_e$ and measurement time $t_m$, the signed residual for an unshifted report is
@@ -50,11 +59,11 @@ The terms represent anchor error, motion between the two times, and projected re
 
 We varied each requested exposure time by $\pm25$~ms. At 30~Hz with age estimates in 25~ms increments, all ties and eligibility limits fall on a $1/120$~s grid. We sampled each boundary and midpoint to enumerate frame choices, first for a common offset and then independently for each report.
 
-To examine alignment sensitivity, we translated both mean residuals by a common vector of length at most $f/1000$ pixels (8.13--14.66 pixels across lenses), keeping report membership fixed. With the original threshold a new warning persists for every translation exactly when the control score is below four and the displaced score is at least six. We checked both inequalities for each exposure choice.
+We also translated both mean residuals by a common vector of length at most $f/1000$ pixels at fixed report membership. For a new warning to persist under every translation, the control must lie more than one scaled unit inside its decision boundary and the displaced point at least one unit outside. We checked these distances for each exposure choice.
 
-For the calibrated scores we applied the same translation before weighting. The decision boundaries in $(x,y)$ are a circle, an ellipse and two vertical lines for the norm, weighted and horizontal scores, respectively. A quiet control must lie more than one scaled unit inside its boundary. A persistent displaced warning must lie at least one unit outside.
+The boundaries in $(x,y)$ are a circle for the norm, an ellipse for the weighted score and two vertical lines for the horizontal score. We applied the translation before weighting.
 
-We also compared two report ages 100~ms apart, requiring identical frames and report membership across ages and displacements. For each window we subtracted the original new-warning indicator from that at the greater age. Summing the minima and maxima gave bounds on the net change.
+For reports 100~ms apart in age we required identical frames and report membership across ages and displacements. We bounded the net change in new warnings by summing the minimum and maximum changes per window.
 
 We introduced a step or a 6~s linear ramp at 6~s. After the first four receipts we advanced one receipt at a time, requiring a valid newest pair. We counted a first warning as incremental if the baseline was usable and quiet, report membership matched at the decision, and the control had not warned through that decision. We retained all 5,280 histories.
 

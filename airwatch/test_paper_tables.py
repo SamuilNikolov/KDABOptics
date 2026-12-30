@@ -73,6 +73,32 @@ class Tables(unittest.TestCase):
             expected[label] = tuple(f'{int(n):,}' for n in counts)
         self.assertEqual(table('scores'), expected)
 
+    def test_horizontal_vector_text(self):
+        src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        body = src.split(r'\subsection{Uncertainty in two horizontal components}')[1].split(r'\subsection')[0]
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        for stage in ('measured', 'epoch'):
+            limits = record('projection_vector_limits', baseline='measured', stage=stage)
+            self.assertIn(f"{float(limits['error_median_m']):.2f}~m", body)
+            if stage == 'epoch':
+                for field in ('parallel_median_m', 'perpendicular_median_m'):
+                    for document in (body, outline):
+                        self.assertIn(f"{float(limits[field]):.2f}", document)
+            else:
+                self.assertIn(f"{float(limits['condition_median']):.1f}", body)
+            for method in ('ordinary', 'independent'):
+                r = record('projection_vector_covariance', stage=stage, method=method)
+                self.assertEqual(r['paired'], limits['common'])
+                n, k = int(r['paired']), int(r['outside'])
+                self.assertIn(f'{n:,}', body)
+                self.assertIn(f'{k:,}', body)
+                self.assertIn(f'({100*k/n:.2f}'+r'\%)', body)
+                if stage == 'epoch':
+                    self.assertIn(f'{k:,}', outline)
+                else:
+                    low, high = (float(r['passage_'+s+'_outside_pct']) for s in ('min', 'max'))
+                    self.assertIn(f'{low:.2f}--{high:.2f}'+r'\%', body)
+
     def test_calibrated_persistence(self):
         for axis, counts in [('along', (24, 239, 510)), ('up', (7654, 6458, 0))]:
             for rule, n in zip(('norm', 'weighted', 'horizontal'), counts, strict=True):
