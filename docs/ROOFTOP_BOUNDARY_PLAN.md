@@ -1,0 +1,7 @@
+# Do the timing inventory and the common-offset replay agree at track lock?
+
+**KD-603.** The [field inventory](ROOFTOP_MANIFEST.md) checks the selected exposure against the lock and receipt boundaries. The [fixed-track solver](ROOFTOP_INTERVAL.md) checks both the requested epoch and the exposure. Examine whether a timestamp just before lock or just after receipt can still contribute to a window in the inventory.
+
+1. Reproduce any difference on generated records before making a change. Treat the two-second lock and the recorded receipt as inclusive boundaries, and use an exact midpoint even when the interval has an odd width. Preserve existing rejections of incompatible intervals. A conservative pair must also keep the full state interval within the allowed time span. Keep unavailable slots in the denominator and provide a reason.
+2. On exact epochs with no timing error, compare the inventory and the fixed-track solver for every subset of a small exposure grid, with targets on either side of the boundaries. Independently enumerate fixed-pair eligibility with nonzero frame, state and receipt allowances. Include midpoint ties, missing updates and large changes of time origin.
+3. Demonstrate any effect at the two-pair window threshold and rerun the previous manifest, coverage and interval tests. Record which outputs, if any, depend on this field check. Keep these generated examples separate from the archived optical experiment.

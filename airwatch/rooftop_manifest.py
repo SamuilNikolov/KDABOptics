@@ -189,9 +189,11 @@ def encounter(e, times, frame_error, radio, issues, counts):
     counts.update(result)
     if result['bounded_pair'] != 12:
         issues.add('incomplete_or_sensitive_slots')
+    return result
 
 
-def audit(manifest):
+def audit(manifest, *, observe=None):
+    """Optionally collect private per-encounter counts in memory during the same pass."""
     fields(manifest, 'version segments')
     require(integer(manifest['version']) == 1)
     require(type(manifest['segments']) is list and manifest['segments'])
@@ -228,7 +230,9 @@ def audit(manifest):
                 assign('aircraft', e['aircraft'], split)
             else:
                 totals['unknown_aircraft'] += 1
-            encounter(e, times, frame_error, radio, issues, totals)
+            result = encounter(e, times, frame_error, radio, issues, totals)
+            if observe is not None:
+                observe(s, e, result)
         failures.update(issues)
     require(totals['windows'] == 3*totals['optical_encounters'])
     complete = bool(totals['optical_encounters']) and not failures and not overlaps

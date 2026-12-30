@@ -315,7 +315,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-599 | P0 | Done | What changes if the control target is set per encounter? | [Encounter maxima](PROJECTION_PEAK.md). Fitting on complete controls gave repeat means of 4.84% on complete encounters and 29.45% on partial encounters. A nonempty fit met its 5% criterion in 33 of 64 repeats. |
 | KD-600 | P0 | Done | Do incomplete controls warn more often within the same recording? | [Recording mix](PROJECTION_PEAK_MIX.md). One recording supplied 95.28% of partial warnings on average. Using identical recording weights gave a difference of −0.68 percentage points. The pooled difference was +24.60. |
 | KD-601 | P0 | Done | Which warning rate should accompany the control target? | [Discussion](../paper/sections/discussion.tex). On identical complete histories the frozen boundary met the 5% target in all 64 repeats by window and in none by encounter. |
-| KD-602 | P0 | Active | Which encounters would a rooftop timing check leave available? | [Timing support plan](ROOFTOP_COVERAGE_PLAN.md). Count partial and empty histories by split, distinct flight and session from the private manifest. |
+| KD-602 | P0 | Done | Which encounters would a rooftop timing check leave available? | [Coverage inventory](ROOFTOP_COVERAGE.md). Reconciled all ten support transitions in generated cases and 126,720 simulated comparison masks. No field measurements. |
+| KD-603 | P0 | Active | Can an epoch outside the track interval still count toward timing coverage? | [Boundary check](ROOFTOP_BOUNDARY_PLAN.md). Match exact epochs to the fixed-track solver and check uncertain intervals independently. |
 
 ## How to use this board
 

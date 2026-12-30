@@ -11,6 +11,8 @@ The [synthetic example](examples/synthetic_rooftop.json) uses one 15 s segment, 
 
 Use one private file below the ignored `Results/` directory, with all calibration, development and evaluation recordings together. Keep the unmodified raw logs, surveyed points, per-frame metadata and independent review records alongside it. The CLI reads one JSON file, writes no files and prints counts and fixed reason codes only. Exit 0 means complete for manual review, 2 means incomplete or conflicting evidence and 1 means unreadable or malformed data. Inspect each segment separately to diagnose problems, then rerun the combined check for leakage. Retain every failed or truncated segment.
 
+Use the [encounter inventory](ROOFTOP_COVERAGE.md) to compare nominal and bounded coverage by flight and acquisition session before scoring.
+
 ## Manifest version 1
 
 Use the keys in the example. All times are integer microseconds. The common clock has a local origin near the recording. Only the raw camera exposures and the first element of each timing mark use the device clock. Do not mix civil dates, frame numbers, Unix seconds or playback timestamps into these fields.
