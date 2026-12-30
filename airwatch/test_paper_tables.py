@@ -141,7 +141,8 @@ class Tables(unittest.TestCase):
         for k in ('large_removed', 'wrong', 'wrong_corrected', 'both', 'large_warned'):
             self.assertEqual(overlap[k], overlap['large'])
         n = int(overlap['large'])
-        self.assertIn(f'One recording accounted for all {n} unshifted warnings', abstract)
+        self.assertIn(f'All {n} unshifted warnings with an apparent lateral discrepancy '
+                      'of at least 25~m came from one recording', abstract)
         self.assertIn(f'{n} estimates of magnitude at least 25~m', body)
         self.assertIn(f"{overlap['large_distinct_exposures']} distinct exposures from one recording", body)
         self.assertIn(f'cleared all {n} warnings', body)
@@ -198,6 +199,23 @@ class Tables(unittest.TestCase):
         self.assertEqual(n, data['lost_at_encounter']['panels_true'])
         self.assertEqual(data['encounter_ok']['panels_true'], '0')
         self.assertIn(f'All {n} repeats met the limit per window and none per encounter', main)
+
+    def test_exposure_ties(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        with (ROOT/'docs/metrics/projection_frame_tie.csv').open(encoding='utf8') as f:
+            data = {(x['axis'], int(x['shift_m'])): x for x in csv.DictReader(f) if x['clock'] == 'shared'}
+        control = data['control', 0]
+        n = int(control['ties'])
+        self.assertEqual(n, sum(int(control[key]) for key in ('gap_one', 'gap_two', 'gap_three')))
+        self.assertIn(f"{int(control['matched_slots']):,} matched requests, {n:,} fell midway", body)
+        self.assertIn(f"{n:,} exact ties", outline)
+        for m, label in ((25, 'forward'), (-25, 'behind')):
+            result = data['along', m]
+            old = record('report_projection', axis='along', shift_m=m)
+            self.assertEqual(result['early_event'], old['gained_alerts'])
+            self.assertEqual(result['usable'], old['usable'])
+            self.assertIn(f"25~m {label} from {result['early_event']} to {result['late_event']}", body)
 
     def test_selected_distance_limits(self):
         main = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')

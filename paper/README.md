@@ -16,13 +16,15 @@ To verify all three numerical tables directly against the public summaries, run 
 
 The [common timing interval](../docs/PROJECTION_INTERVAL.md) and [first-response study](../docs/PROJECTION_ONSET_INTERVAL.md) support Sections IV and V. Run `python -B -S -m airwatch.paper_audit` for the [public consistency checks](../docs/PAPER_EVIDENCE.md#verify-the-public-evidence). The timing results use a common offset from −125 to +25 ms throughout a replay. The nominal response count, the number meeting a deadline at every offset, and the number retaining the same first receipt answer different questions.
 
+The [exposure tie study](../docs/PROJECTION_FRAME_TIE.md) verifies the frame selection rule in Sections II and IV. Section V reports the sensitivity to selecting the later exposure on an exact tie. The table tests reconcile these results with the primary counts. Ties in track selection during the initial two seconds are a separate issue.
+
 The [64 repeat simulations](../docs/PROJECTION_REPEATS.md) in Sections IV and V use the original nine passages. The table tests also check the rightward and forward counts, the difference per scheduled window and both sets of repeat statistics. The standard deviations quantify variability from drawing target reports again while retaining the same camera observations and estimated delays.
 
 The [signed discrepancy study](../docs/PROJECTION_DISPLAY_REFERENCE.md) holds the original 756 warning windows fixed for the reference comparison in Section V. The [exposure counts](../docs/metrics/projection_display_overlap.csv) distinguish repeated uses of one optical track from independent recordings. The paper tests check the aggregate intersection between large unshifted estimates and incorrect signs. The [conditional exceedance study](../docs/PROJECTION_DISPLAY_REPEATS.md) uses exact bearings for the distance only. Its warning decisions still use the recorded optical measurements.
 
 The [common threshold bound](../docs/PROJECTION_COMMON_THRESHOLD.md) in Section VI uses the same controls to set and assess a boundary. The [transfer calculation](../docs/PROJECTION_COMMON_TRANSFER.md) uses other simulated reports on the same recordings. The [weighting comparison](../docs/PROJECTION_COMMON_WEIGHT.md) explains the distinction between pooling windows and averaging the nine passage rates.
 
-The [warning unit comparison](../docs/PROJECTION_COMMON_ENCOUNTER.md) uses the same complete encounters for both rates in Section VI. The [encounter calibration](../docs/PROJECTION_PEAK.md) and [recording mix](../docs/PROJECTION_PEAK_MIX.md) are secondary analyses. They do not change the primary image warning threshold.
+The [warning unit comparison](../docs/PROJECTION_COMMON_ENCOUNTER.md) uses the same complete encounters for both rates in Section VI. The [encounter calibration](../docs/PROJECTION_PEAK.md) and [recording mix](../docs/PROJECTION_PEAK_MIX.md) are secondary analyses. The [shared clock analysis](../docs/PROJECTION_PEAK_CLOCK.md) tests whether the encounter criterion is met across the timing interval. The fixed primary image threshold remains five.
 
 ## Review priorities
 

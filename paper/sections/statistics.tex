@@ -7,7 +7,7 @@ Let $\mathbf{a}_i$ denote the selected anchor. For the set $I$ of valid report a
 \end{equation}
 We required at least two pairs. Opposing errors can cancel in the vector average. Near the principal point, $S$ approximates the magnitude of the mean angular residual in milliradians. We used $S\geq5$ as an experimental warning threshold.
 
-Three disjoint windows for each of 96 histories and 55 recordings gave 15,840 comparisons. Unshifted controls retained position and timing errors. We counted control warnings as false alarms in simulation.
+We scheduled three disjoint windows for each of 96 histories on each of 55 recordings. Unshifted controls retained position and timing errors. We counted control warnings as false alarms in simulation.
 
 A \emph{new warning} required a quiet control with matching report membership. Each recording and history defined one encounter. Any usable window could trigger a warning. A new encounter warning required three matched windows and a quiet control throughout. Only the experiment provides this control.
 
@@ -59,7 +59,7 @@ We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain
 \end{align}
 The terms represent anchor error, motion and projected report error. We scored each term and their sums. Substituting $\mathbf q(t_e)$ removes the first term. We also recomputed~(\ref{eq:bearing}) on the original warning windows.
 
-We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, all ties and eligibility limits lie on a $1/120$~s grid. We tested the grid and its midpoints.
+We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, all exposure ties and eligibility limits lie on a $1/120$~s grid. We tested the grid and its midpoints and separately reversed the tie rule.
 
 We allowed a common image translation of up to one scaled unit before weighting. For persistence, the control had to lie more than one unit inside the boundary and the shifted point at least one unit outside, for every exposure choice.
 
