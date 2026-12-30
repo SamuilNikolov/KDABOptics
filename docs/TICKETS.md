@@ -283,7 +283,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-567 | P0 | Done | Does a cutoff fitted at one report correlation transfer to another? | [Calibration transfer](PROJECTION_CORRELATION_TRANSFER.md). On the original 11,102 usable controls, assuming independent calibration errors raised warnings from 577 to 1,328. All 30 fold fits and 1,425,600 decisions verified. |
 | KD-568 | P0 | Done | How much of the difference across rendered conditions reflects availability of the visual track? | [Paired conditions](PROJECTION_SKY.md). Of 264 new forward warnings at noon, 252 had no usable sunset comparison. On 1,283 fully matched quiet controls, 9 warned at noon and 17 at sunset. |
 | KD-569 | P0 | Done | Do failed selections remove a disproportionate share of potential warnings? | [Acquisition and geometry](PROJECTION_ACQUISITION.md). At sunset, initial selection retained 45.3% of usable analytical windows, 2.4% of new forward warnings and 48.2% of new rightward warnings. |
-| KD-570 | P0 | Active | Can a longer optical observation resolve tied track selections? | [One extension to four seconds](PROJECTION_WAIT_PLAN.md). Keep accepted tracks unchanged, prohibit retrospective credit and check new measurements against the independent reference after scoring. |
+| KD-570 | P0 | Done | Can a longer optical observation resolve tied track selections? | [Waiting four seconds](PROJECTION_WAIT.md) resolved 0 of 15 Guarded ties. Silhouette resolved two, adding 513 windows and 323 unshifted warnings. |
+| KD-571 | P0 | Active | Are the tied candidates spatially distinct and is there a plausible optical measurement among them? | [Prefix geometry](PROJECTION_PREFIX_PLAN.md). Keep all leaders, check shared appearances and box overlap, then measure proximity to the reference after selection. |
 
 ## How to use this board
 

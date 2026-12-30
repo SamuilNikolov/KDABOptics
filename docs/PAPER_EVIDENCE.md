@@ -8,6 +8,8 @@ The [comparison of rendered settings](PROJECTION_SKY.md) pairs each sky with noo
 
 The [acquisition analysis](PROJECTION_ACQUISITION.md) projects exact image points on the planned schedule before imposing the recorded track selection. At sunset this step retained 45.3% of the usable analytical windows and 2.4% of the new 25 m forward warnings. These are diagnostic projections only.
 
+The [extended observation interval](PROJECTION_WAIT.md) left all 15 Guarded ties unresolved. Two additional Silhouette selections added 513 usable windows. Of these, 323 warned without any shift and all 81 additional forward responses came from one recording.
+
 The [calibration transfer](PROJECTION_CORRELATION_TRANSFER.md) holds the evaluation reports fixed while changing which temporal error model supplies the training controls. The original 95th percentile norm calibration warned on 577 windows, compared with 1,328 when calibrated on independent errors.
 
 The [correlation replay](PROJECTION_CORRELATION.md) varies the simulated position errors at the original fixed threshold. With the same marginal standard deviations, unshifted warnings ranged from 303 to 1,155 on the same 11,102 usable windows.
