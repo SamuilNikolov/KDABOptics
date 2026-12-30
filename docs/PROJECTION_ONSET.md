@@ -23,6 +23,8 @@ The [analytical onset comparison](VIEW_ONSET.md) repeats this timing rule on ten
 
 The [change from the opening window](PROJECTION_CHANGE.md) produced the same four-second forward count of 268 with only 112 histories in common. Unchanged reports generated 691 warnings by eight seconds with that rule.
 
+The [confirmation study](PROJECTION_CONFIRM.md) required two warnings a second apart. It reduced unshifted responses by eight seconds from 427 to 214, with losses of 226 incremental forward and 40 incremental rightward step responses.
+
 ## What changes the result?
 
 * Giving the nine passages equal weight reduced the rightward step response at eight seconds from 65.1% to 58.1% and increased the forward response from 12.0% to 14.0%. Five simulated aircraft seeds underlie the nine passages. The 96 schedules per recording measure variation in report delivery and error. They do not provide independent flights.

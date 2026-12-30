@@ -266,7 +266,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-550 | P0 | Done | How many responses coexist under one camera offset per recording? | [Shared camera offsets](PROJECTION_DIRECTION.md). With one unit of image translation per recording, 420–839 of 920 original forward events remained. Total events ranged from 456 to 1,724. |
 | KD-551 | P0 | Done | How does an oblique view change time to first warning with exact image points? | [Paired onset analysis](VIEW_ONSET.md). By four seconds, 693 of 960 histories responded to a 25 m forward step obliquely and 58 near the axis. Hidden age reduced the oblique count to 475. |
 | KD-552 | P0 | Done | Does subtracting the initial signed residual improve first warnings? | [Paired change comparison](PROJECTION_CHANGE.md). Both rules gave 268 forward responses by four seconds but shared only 112. By eight seconds there were 264 additional control warnings and 53 additional forward responses. |
-| KD-553 | P0 | Active | Does confirmation remove control warnings at an acceptable cost in delay and coverage? | [Two-warning analysis](PROJECTION_CONFIRM_PLAN.md). Measure confirmation opportunities, shared reports, losses, gains and additional decision time with adjacent or disjoint windows. |
+| KD-553 | P0 | Done | Does confirmation remove control warnings at an acceptable cost in delay and coverage? | [Two-warning analysis](PROJECTION_CONFIRM.md). Adjacent decisions reduced control responses from 427 to 214 at eight seconds. Forward responses fell from 636 to 410 and rightward responses from 3,439 to 3,399. |
+| KD-554 | P0 | Active | What explains the unshifted residual after removing measured anchor error? | [Signed decomposition](PROJECTION_TERMS_PLAN.md). Separate optical error, exposure mismatch and simulated report error on the original masks, verify the vector identity, and count cancellations and threshold crossings. |
 
 ## How to use this board
 
