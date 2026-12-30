@@ -1,0 +1,7 @@
+# Does replacing the image point remove the large apparent discrepancies?
+
+**KD-588.** The [display analysis](PROJECTION_DISPLAY.md) found 188 unshifted estimates at least 25 m from zero. Determine what survives when the simulated aircraft origin at each selected exposure replaces the measured anchor. This is a retrospective measurement diagnostic, unavailable to the live tracker.
+
+1. Reuse the two profiles, four clocks and five signed conditions in the display study. Keep the recorded selection, exposures, packet masks and report positions identical. Use the existing trajectory interpolation and camera projection. Check raw decisions, signed distances and reference decisions against the prior archives before summarizing.
+2. Compare measured and reference estimates on **the same original warning windows** before considering the effect of replacing the warning itself. Count how many apparent lateral distances at least 25 m disappear, persist or appear. Report signed errors, sign reversals on lateral shifts, the fraction of cases missing either estimate and sensitivity to omitting a passage. Keep the original warning, substituted warning and matched new-warning definitions separate.
+3. For the primary unshifted condition cross-tabulate the original large estimates with the reference warning and proximity diagnostic. Reconcile all marginals with the previous studies and check paired outcomes independently. Keep raw records private. Separate the effect of changing one optical measurement from an inference about the cause of the original discrepancy.
