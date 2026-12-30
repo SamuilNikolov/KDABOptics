@@ -76,7 +76,7 @@ For the rightward displacement, mean absolute error was 2.89~m when pooled and 4
 We also set the threshold at the 99th percentile of usable control scores on the other four aircraft models. The resulting cutoffs ranged from 7.04 to 30.17. Control warnings fell to 189, including 188 on one recording. Rightward 25~m warnings fell from 11,102 to 2,954.
 
 \subsection{Report age and onset}
-Of the 920 new forward warnings, 828 persisted for every common offset within $\pm25$~ms and 826 when offsets could vary by report. With the additional image translation allowance, only 172 persisted. For rightward shifts, 9,692 of 10,346 persisted under both perturbations. These counts describe the stability of individual comparisons. A single translation need not change all sensitive windows simultaneously.
+Of the 920 new forward warnings, 828 persisted for every common offset within $\pm25$~ms and 826 when offsets could vary by report. With the additional image translation allowance, 172 persisted. For rightward shifts, 9,692 of 10,346 persisted under both perturbations. Different windows can lose their warnings at different offsets.
 
 The age comparison retained 11,092 windows. At nominal image timing, 100~ms of hidden age removed 250 new forward warnings and introduced 28, leaving 698. Across frame choices alone the net reduction ranged from 79 to 373. The rearward count rose by 37 to 349, consistent with~(\ref{eq:age}).
 
@@ -87,4 +87,6 @@ In the separate analytical calculation, a 25~m forward displacement introduced 1
 
 Both views retained the same 2,843 windows. A purely forward shift of 25~m changed the signed distance in~(\ref{eq:bearing}) by a median absolute amount of 3.48~m near the axis and 15.74~m obliquely. For a 25~m rightward shift, the median absolute error relative to the injected offset rose from 1.60 to 5.68~m. Mean absolute error increased on all ten paths.
 
-Adding 100~ms of hidden delay reduced the oblique forward count to 1,622. Using receipt time directly produced 2,762 unshifted warnings. Moving the report 25~m forward then cleared 2,473 warnings and introduced only 26. The displacement partly compensated for the timing error.
+With 100~ms of hidden age the oblique forward count fell to 1,622. Using receipt time alone produced 2,762 unshifted warnings. Moving the report 25~m forward then cleared 2,473 warnings and introduced 26.
+
+Four seconds after a 25~m forward step, 58 of 960 histories had an incremental warning near the axis and 693 obliquely. The additional 100~ms reduced the oblique count to 475. The median time among histories with an incremental warning by 8~s was 3~s in both oblique comparisons.

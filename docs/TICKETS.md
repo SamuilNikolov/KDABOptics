@@ -264,7 +264,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-548 | P0 | Done | How does an oblique view change the interpretation of a signed lateral estimate? | [Analytical projection](VIEW_BEARING.md). The same 25 m forward shift changed the signed distance by a median absolute 3.48 m near the flight axis and 15.74 m obliquely. Verified all 144,000 comparison windows. |
 | KD-549 | P0 | Done | Test the proposed image alignment allowance jointly with exposure uncertainty | [Margin analysis](PROJECTION_ALIGNMENT.md). Of 920 new 25 m forward warnings, 826 persisted for all exposure choices. A one-unit translation allowance left 172 individually invariant. Of 10,346 rightward responses, 9,692 persisted. |
 | KD-550 | P0 | Done | How many responses coexist under one camera offset per recording? | [Shared camera offsets](PROJECTION_DIRECTION.md). With one unit of image translation per recording, 420–839 of 920 original forward events remained. Total events ranged from 456 to 1,724. |
-| KD-551 | P0 | Active | How does an oblique view change time to first warning with exact image points? | [Paired onset analysis](VIEW_ONSET_PLAN.md). Test the forward 25 m step at four seconds, retain all 960 schedules, and examine hidden age, control warnings and sensitivity to omitting a flight. |
+| KD-551 | P0 | Done | How does an oblique view change time to first warning with exact image points? | [Paired onset analysis](VIEW_ONSET.md). By four seconds, 693 of 960 histories responded to a 25 m forward step obliquely and 58 near the axis. Hidden age reduced the oblique count to 475. |
+| KD-552 | P0 | Active | Does subtracting the initial signed residual improve first warnings? | [Change from baseline](PROJECTION_CHANGE_PLAN.md). Pair raw control warnings with changes in incremental response using the original optical tracks and identical quiet starts. |
 
 ## How to use this board
 

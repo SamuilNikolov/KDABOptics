@@ -6,6 +6,8 @@ The [signed distance analysis](PROJECTION_BEARING.md) provides the metric discre
 
 The [alignment study](PROJECTION_ALIGNMENT.md) tests the proposed geometric tolerance together with the exposure interval. It distinguishes persistence of an individual decision from the effect of one shift across a recording.
 
+The [analytical onset comparison](VIEW_ONSET.md) provides the paired times for ten additional paths. The [common image offset calculation](PROJECTION_DIRECTION.md) explains why the number of individually invariant events can be smaller than the number that remain for any one translation.
+
 ## Verify the public evidence
 
 From the repository root, run the [public arithmetic audit](../airwatch/paper_audit.py) with Python 3.11 or later. It needs no installed packages, graphics hardware, network, model weights or raw recordings.

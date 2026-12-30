@@ -19,6 +19,8 @@ Of the 5,280 Guarded histories with shared timing and the fixed threshold, 1,512
 
 Each final offset is +25 m relative to the instantaneous course. The raw counts include 80, 252, 181 and 330 cases respectively in which the matched control warned first or at the same time. No first warnings in these four groups were excluded for different packet masks. The 18.78 m describes the injected shift at the triggering measurement. The score does not estimate range or recover displacement in metres. Medians exclude histories without an incremental warning. For example, the forward step reached only 12.0% of scheduled histories after eight seconds, so the median time across all scheduled histories was never reached.
 
+The [analytical onset comparison](VIEW_ONSET.md) repeats this timing rule on ten other paths with exact image points. It separates the effect of viewpoint from optical track acquisition.
+
 ## What changes the result?
 
 * Giving the nine passages equal weight reduced the rightward step response at eight seconds from 65.1% to 58.1% and increased the forward response from 12.0% to 14.0%. Five simulated aircraft seeds underlie the nine passages. The 96 schedules per recording measure variation in report delivery and error. They do not provide independent flights.

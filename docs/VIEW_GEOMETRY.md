@@ -8,6 +8,8 @@ These are analytical projections of points on [ten planned flight paths](VIEW_PA
 
 The [signed distance calculation](VIEW_BEARING.md) uses these same reports. An oblique camera increased the median absolute response of the distance from the bearing plane to a 25 m forward shift from 3.48 to 15.74 m.
 
+The [first-warning analysis](VIEW_ONSET.md) uses the same ten paths with the displacement starting six seconds into each history. By four seconds after a 25 m forward step, 693 of 960 histories had an incremental warning obliquely and 58 near the flight axis.
+
 ## How the cameras differ
 
 For each flight, place two simulated cameras at the same height and the same distance from the aircraft at 8 s. Keep their aim fixed for the full 16 s. Both use a 16.5° horizontal field of view and 1,280 × 720 pixels. The angle between the viewing ray and the horizontal course axis spans 5.4–13.6° near the axis and 30.7–49.9° at the oblique site. Range histories vary after moving the camera. Each view is scored on its own.
