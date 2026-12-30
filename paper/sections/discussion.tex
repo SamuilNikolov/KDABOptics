@@ -1,7 +1,7 @@
 \subsection{What a warning establishes}
 An oblique view makes forward motion and timing error more apparent. It also makes an along-track discrepancy harder to distinguish from a lateral one. The distance in~(\ref{eq:bearing}) constrains only one horizontal component.
 
-For a camera with a horizontal optical axis and no roll, a change in reported height affects neither $X_i$ nor $Z_i$ in~(\ref{eq:projection}). The horizontal score then cannot register the change except through the image boundary. Our cameras pointed slightly downward. The additional sensitivity to forward displacement in Table~\ref{tab:scores} came at the expense of nearly all sensitivity to height.
+For a camera with a horizontal optical axis and no roll, a change in reported height affects neither $X_i$ nor $Z_i$ in~(\ref{eq:projection}). The horizontal score then cannot register the change except through the image boundary. Our cameras pointed slightly downward. Omitting the vertical coordinate nearly eliminated the response to height errors. Weighting it less heavily preserved most of that response in Table~\ref{tab:scores}. The three rules had different unshifted warning rates, so their comparison cannot establish which score performs best at a given false-alarm rate.
 
 A field recording ordinarily supplies only the sum in~(\ref{eq:terms}). The simulation specifies each error separately. Its unshifted warning fraction therefore depends on the assumed distribution of position errors.
 

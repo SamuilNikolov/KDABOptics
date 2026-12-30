@@ -11,7 +11,9 @@ Three disjoint windows per history gave $55\times96\times3=15{,}840$ scheduled c
 
 A \emph{new warning} required a quiet control with exactly the same contributing reports. Only the experiment provides this paired control. A field system would see the received stream alone.
 
-In an exploratory comparison we replaced the norm in~(\ref{eq:score}) with the absolute horizontal component of the mean residual, retaining the scale factor. For each aircraft model we set separate thresholds at the 95th and 99th percentiles of usable unshifted scores from the other four models. For $n$ sorted scores and quantile $q$ we used rank $1+\lceil q(n-1)\rceil$. To test sensitivity to reported height we changed the up coordinate by $\pm10$ and $\pm25$~m and recomputed image membership. For combined shifts we compared each forward displacement with a control at the same height.
+Let $x$ and $y$ denote the horizontal and vertical components of the mean residual after scaling by $1000/f$. In an exploratory comparison we evaluated $|x|$ and $\sqrt{x^2+(0.6y)^2}$ alongside $S$. We chose 0.6 from the ratio of the simulated horizontal and vertical error standard deviations. This approximation neglects the effects of perspective, timing and optical errors on the two components.
+
+For each aircraft model we calibrated each score at the 95th percentile of usable unshifted scores from the other four models. We also evaluated $S$ at the 99th percentile. For $n$ sorted scores and quantile $q$ we used rank $1+\lceil q(n-1)\rceil$. To test sensitivity to reported height we changed the up coordinate by $\pm10$ and $\pm25$~m and recomputed image membership. For combined shifts we compared each forward displacement with a control at the same height.
 
 \begin{figure*}[t]
 \centering
@@ -48,7 +50,9 @@ The terms represent anchor error, motion between the two times, and projected re
 
 We varied each requested exposure time by $\pm25$~ms. At 30~Hz with age estimates in 25~ms increments, all ties and eligibility limits fall on a $1/120$~s grid. We sampled each boundary and midpoint to enumerate frame choices, first for a common offset and then independently for each report.
 
-To examine alignment sensitivity, we translated both mean residuals by a common vector of length at most $f/1000$ pixels (8.13--14.66 pixels across lenses). We kept report membership fixed. A new warning persists for every such translation exactly when the control score is below four and the displaced score is at least six. We checked both inequalities for each exposure choice.
+To examine alignment sensitivity, we translated both mean residuals by a common vector of length at most $f/1000$ pixels (8.13--14.66 pixels across lenses), keeping report membership fixed. With the original threshold a new warning persists for every translation exactly when the control score is below four and the displaced score is at least six. We checked both inequalities for each exposure choice.
+
+For the calibrated scores we applied the same translation before weighting. The decision boundaries in $(x,y)$ are a circle, an ellipse and two vertical lines for the norm, weighted and horizontal scores, respectively. A quiet control must lie more than one scaled unit inside its boundary. A persistent displaced warning must lie at least one unit outside.
 
 We also compared two report ages 100~ms apart, requiring identical frames and report membership across ages and displacements. For each window we subtracted the original new-warning indicator from that at the greater age. Summing the minima and maxima gave bounds on the net change.
 

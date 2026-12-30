@@ -75,38 +75,42 @@ For the rightward displacement, mean absolute error was 2.89~m when pooled and 4
 \end{figure*}
 
 \subsection{Choice of score and threshold}
-At the fixed threshold, using only the horizontal component reduced the number of unshifted warnings from 756 to 216. It also reduced new warnings for a 25~m forward shift from 920 to 614.
+At a threshold of five, using only the horizontal component reduced the number of unshifted warnings from 756 to 216. It also reduced new warnings for a 25~m forward shift from 920 to 614.
 
-Calibrating the two scores separately reversed the ordering for forward displacements (Table~\ref{tab:scores}). The 95th percentile cutoffs ranged from 5.20 to 7.11 for the norm and from 2.81 to 4.12 for the horizontal score. On the aircraft omitted from calibration, 5.20\% and 5.60\% of usable controls warned, respectively.
+Calibrating each score separately reversed the ordering for forward displacements (Table~\ref{tab:scores}). The 95th percentile cutoffs ranged from 5.20 to 7.11 for the norm, 3.63 to 4.95 for the weighted score and 2.81 to 4.12 for the horizontal score. On the aircraft omitted from calibration, the three scores warned in 5.20\%, 5.77\% and 5.60\% of usable controls, respectively.
 
 \begin{table}[t]
-\caption{Warnings after separate calibration at the 95th percentile. Displaced rows count new warnings among the controls quiet under both rules, with identical report membership.}
+\caption{Warnings after separate calibration at the 95th percentile. Displaced rows count new warnings on identical reports where all three controls were quiet.}
 \label{tab:scores}
 \centering
 \small
-\begin{tabular}{@{}lrrr@{}}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Report offset & Compared & Norm & Horizontal\\
+Report offset & Compared & Norm & Weighted & Horizontal\\
 \midrule
-None         & 11,102 & 577   & 622\\
-25 m ahead   & 10,183 & 592   & 1,872\\
-25 m behind  & 10,183 & 537   & 1,735\\
-25 m right   & 10,183 & 9,951 & 10,183\\
-25 m higher  & 10,183 & 9,588 & 1\\
-25 m lower   & 10,156 & 9,843 & 0\\
+None         & 11,102 & 577   & 641    & 622\\
+25 m ahead   & 10,176 & 589   & 1,403  & 1,869\\
+25 m behind  & 10,176 & 533   & 1,305  & 1,731\\
+25 m right   & 10,176 & 9,944 & 10,176 & 10,176\\
+25 m left    & 10,176 & 10,045& 10,176 & 10,176\\
+25 m higher  & 10,176 & 9,581 & 8,728  & 1\\
+25 m lower   & 10,149 & 9,836 & 9,105  & 0\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Of 10,183 controls quiet under both rules, 1,316 warned only with the horizontal score after a 25~m forward shift and 36 only with the norm. For a 25~m increase in height the horizontal score introduced just one warning. Lowering the reported height by 25~m left 18 fewer usable windows and changed the contributing reports in another 48.
+On the 10,176 common quiet controls, weighting introduced 829 forward warnings and removed 15 relative to the norm. For a 25~m increase in height, weighting introduced two warnings and removed 855. The horizontal score responded only once to the increase in height.
 
-With the calibrated norm, 773 windows newly warned for a 25~m forward shift. Raising both the control and the forward reports by 10~m reduced this count to 364. Of the original 773 responses, 562 now had a warning before the forward shift. The horizontal score gave 2,052 new warnings at either height.
+A height error can also obscure the effect of a forward shift. Using the calibrated norm's own quiet controls, the 25~m forward shift introduced 773 warnings. Raising both the control and the forward reports by 10~m reduced this count to 364. In 562 of the original 773 cases the raised control already warned.
 
-At the 99th percentile the norm cutoffs ranged from 7.04 to 30.17. Control warnings fell to 189, including 188 on one recording. Only one window newly warned for a 25~m forward shift.
+With the 99th percentile calibration in Fig.~\ref{fig:response}B, the norm cutoffs ranged from 7.04 to 30.17. Control warnings fell to 189, including 188 on one recording. The 25~m forward shift introduced just one warning.
 
 
 \subsection{Report age and onset}
 Of the 920 new forward warnings, 828 persisted for every common offset within $\pm25$~ms and 826 when offsets could vary by report. With the additional image translation allowance, 172 persisted. For rightward shifts, 9,692 of 10,346 persisted under both perturbations. Different windows can lose their warnings at different offsets.
+
+Across the full timing and translation intervals, 9,058 windows remained usable and quiet under all three calibrated rules for the forward comparison. The norm, weighted and horizontal scores gave 24, 239 and 510 persistent new warnings on this subset. For a 25~m increase in height the same windows yielded 7,654, 6,458 and zero. Even without a displacement, 330 of the weighted score's 641 warnings persisted.
 
 The age comparison retained 11,092 windows. At nominal image timing, 100~ms of hidden age removed 250 new forward warnings and introduced 28, leaving 698. Across frame choices alone the net reduction ranged from 79 to 373. The rearward count rose by 37 to 349, consistent with~(\ref{eq:age}).
 

@@ -54,18 +54,27 @@ class Tables(unittest.TestCase):
 
     def test_scores_common_support(self):
         expected = {}
-        for label in ('None', '25 m ahead', '25 m behind', '25 m right'):
-            axis, m = LABELS[label]
-            r = record('projection_axis_cutoff', axis=axis, shift_m=m, rule='horizontal', percentile=95)
-            if m:
-                counts = r['common_quiet'], r['common_reference'], r['common_response']
-            else:
-                norm = record('projection_axis_cutoff', axis=axis, shift_m=m, rule='norm', percentile=95)
-                self.assertEqual(norm['usable'], r['usable'])
-                counts = r['usable'], norm['raw'], r['raw']
+        offsets = {k: v for k, v in LABELS.items() if abs(v[1]) <= 25}
+        offsets.update({'25 m higher': ('up', 25), '25 m lower': ('up', -25)})
+        for label, (axis, m) in offsets.items():
+            counts = []
+            for rule in ('norm', 'weighted', 'horizontal'):
+                match = dict(axis=axis, shift_m=m, rule=rule)
+                r = record('projection_weight', **match)
+                check = record('projection_weight_margin', mode='nominal', **match)
+                size = r['common_quiet'] if m else r['usable']
+                n = r['common_response'] if m else r['raw']
+                self.assertEqual(n, check['common_response'] if m else check['raw'])
+                self.assertEqual(size, check['common_quiet'] if m else check['matched'])
+                if not counts:
+                    counts.append(size)
+                self.assertEqual(counts[0], size)
+                counts.append(n)
             expected[label] = tuple(f'{int(n):,}' for n in counts)
-        for label, z in [('25 m higher', 25), ('25 m lower', -25)]:
-            r = record('projection_height', up_m=z, axis='control', shift_m=0, rule='horizontal')
-            self.assertEqual(r['contrast'], 'calibrated_norm')
-            expected[label] = tuple(f'{int(r[k]):,}' for k in ('common_quiet', 'common_ref', 'common_new'))
         self.assertEqual(table('scores'), expected)
+
+    def test_calibrated_persistence(self):
+        for axis, counts in [('along', (24, 239, 510)), ('up', (7654, 6458, 0))]:
+            for rule, n in zip(('norm', 'weighted', 'horizontal'), counts, strict=True):
+                row = record('projection_weight_margin', axis=axis, shift_m=25, rule=rule, mode='joint')
+                self.assertEqual((int(row['common_quiet']), int(row['common_response'])), (9058, n))

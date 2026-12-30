@@ -12,7 +12,7 @@ The [signed decomposition](PROJECTION_TERMS.md) verifies the three terms of the 
 
 The [directional threshold comparison](PROJECTION_AXIS_CUTOFF.md) separates the effect of using the horizontal coordinate from that of changing the calibration. Within 10,183 windows where both controls were quiet, a 25 m forward change triggered 1,872 warnings with the horizontal score and 592 with the norm.
 
-The [height comparison](PROJECTION_HEIGHT.md) supplies the vertical offsets in Table III. Raising the reported position 25 m produced 9,588 warnings with the calibrated norm and one with the horizontal component on the same 10,183 quiet controls. The [table checks](../airwatch/test_paper_tables.py) verify all numerical rows of the three LaTeX tables against four public inputs.
+The [height comparison](PROJECTION_HEIGHT.md) isolates the effect of a change in the up coordinate. Table III uses [three calibrated scores](PROJECTION_WEIGHT.md), so its common quiet set is seven windows smaller than in the two-score comparison. The [joint tolerance study](PROJECTION_WEIGHT_MARGIN.md) repeats the comparison over all proposed exposure choices and translations. The [table checks](../airwatch/test_paper_tables.py) verify the numerical rows of all three LaTeX tables against four public inputs.
 
 ## Verify the public evidence
 

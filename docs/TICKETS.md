@@ -273,7 +273,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-557 | P0 | Done | How do directional scores compare after calibrating on other aircraft? | [Fitted thresholds](PROJECTION_AXIS_CUTOFF.md). At the training 95th percentile, the horizontal score gave 2,052 new forward warnings against 773 with the norm. Controls warned 622 and 577 times. |
 | KD-558 | P0 | Done | What does the horizontal test miss when the reported height is wrong? | [Height sensitivity](PROJECTION_HEIGHT.md). A 25 m increase triggered one new horizontal warning compared with 9,588 for the calibrated norm on 10,183 common quiet windows. All three [LaTeX tables](../paper/README.md) checked against public data. |
 | KD-559 | P0 | Done | Can unequal image weights recover some forward response while preserving height sensitivity? | [Fixed weight](PROJECTION_WEIGHT.md). On 10,176 common quiet controls, weighting increased new forward warnings from 589 to 1,403 relative to the calibrated norm. Height responses fell from 9,581 to 8,728. |
-| KD-560 | P0 | Active | Do these calibrated contrasts persist under the proposed camera tolerances? | [Sensitivity plan](PROJECTION_WEIGHT_MARGIN_PLAN.md). Test the full image translation disk and per-report exposure intervals. Keep original calibration and matched controls. |
+| KD-560 | P0 | Done | Do these calibrated contrasts persist under the proposed camera tolerances? | [Joint exposure and translation changes](PROJECTION_WEIGHT_MARGIN.md). On 9,058 common quiet controls 239 weighted and 24 norm responses persisted forward. Height responses were 6,458 and 7,654. |
+| KD-561 | P0 | Active | How do four-report warnings change when counted once per encounter? | [Encounter analysis](PROJECTION_ENCOUNTER_PLAN.md). Reconcile all disjoint blocks, prior warnings, partial support and matched complete histories. Compare the 25 m forward and rightward contrasts. |
 
 ## How to use this board
 
