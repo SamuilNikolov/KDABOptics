@@ -6,6 +6,8 @@
 
 ### Rendered camera measurements and real footage
 
+The [single-camera projection test](REPORT_PROJECTION.md) compared a projected 1 Hz report with the independently selected visual track. In this geometry a 25 m rightward shift triggered 11,102 warnings and a forward shift just 1,625 over the same usable windows. Without a shift there were 756 warnings. Another 4,738 scheduled windows lacked usable evidence.
+
 The [A320neo replay](OFFSET_DEMO.md) follows a simulated arrival through three four-report tests. An injected 25 m forward shift measured 18.9 m and missed the 20 m threshold. A later backward shift measured 32.1 m and triggered an alert. In rain the first test lacked enough pairs to decide.
 
 The [rendered KDAB comparison](PIXEL_CLOCK.md) applied timing estimated from separate simulated turns to measured stereo tracks. False warnings fell from 1,773 to 11 on 3,676 matched windows. [Screening unreliable comparisons](REPORT_SCREEN.md) left most errors unresolved. The [signed error analysis](ERROR_TERMS.md) traced an unusually strong directional imbalance to a 10.96 m optical lag on one sunset crossing.
