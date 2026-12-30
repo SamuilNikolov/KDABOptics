@@ -1,0 +1,17 @@
+profile,head,crop,baseline_fallback,n,C172P,DA42,DA62,A320neo,B739,missing,either_jet,common,exit_DA42,exit_to_jet,exit_missing,enter_DA42,median_margin_change
+bundled,single,measured,0,420,0,315,34,71,0,0,71,420,0,0,0,0,0.0
+bundled,single,width,0,420,39,135,5,140,17,84,157,336,203,104,67,23,0.257338
+bundled,single,center,0,420,1,321,60,38,0,0,38,420,70,25,0,76,-0.088104
+bundled,single,both,0,420,26,93,3,133,17,148,150,272,243,100,118,21,0.26758
+guarded,first,measured,0,420,1,408,5,4,0,2,4,418,0,0,0,0,0.0
+guarded,first,width,0,420,0,8,9,75,7,321,82,97,400,75,316,0,1.379448
+guarded,first,center,0,420,0,415,4,0,1,0,1,418,4,1,0,11,-0.025752
+guarded,first,both,0,420,0,8,17,90,17,288,107,130,400,97,286,0,1.239889
+guarded,second,measured,0,420,0,368,15,36,1,0,37,420,0,0,0,0,0.0
+guarded,second,width,0,420,2,128,43,111,22,114,133,306,256,106,107,16,0.560673
+guarded,second,center,0,420,0,386,1,25,8,0,33,420,19,18,0,37,-0.006839
+guarded,second,both,0,420,6,116,45,123,16,114,139,306,267,107,111,15,0.581314
+guarded,blend,measured,0,420,0,406,5,9,0,0,9,420,0,0,0,0,0.0
+guarded,blend,width,0,420,2,109,47,129,20,113,149,307,298,140,109,1,0.651952
+guarded,blend,center,0,420,0,417,0,3,0,0,3,420,2,2,0,13,-0.021596
+guarded,blend,both,0,420,3,94,51,148,17,107,165,313,315,155,106,3,0.698397

@@ -22,7 +22,7 @@ The fixed 1,280 × 720 camera recorded a jet moving from approximately 3.23 to 2
 
 The ratio is computed per exposure before taking the median. Guarded had the smaller median point error and the larger width error. Position and extent therefore need separate checks. All 216 Silhouette DA42 calls had estimated widths of at least 63.8 pixels. The two profiles share images and the 420 measurements repeat one approach.
 
-The [outline decision](../airwatch/geometry.py) uses the newest box width. At this resolution the width multiplier is one. The [crop sampler](../airwatch/refine.py) uses the estimated width to map an object into a fixed input window. A width error can therefore affect both eligibility and the sampled outline. A separate change to the crop is needed to distinguish the two mechanisms.
+The [outline decision](../airwatch/geometry.py) uses the newest box width. At this resolution the width multiplier is one. The [crop sampler](../airwatch/refine.py) uses the estimated width to map an object into a fixed input window. A width error can therefore affect both eligibility and the sampled outline. The [paired crop experiment](PILOT_CROPS.md) tests that change before temporal averaging.
 
 ## A diagnostic with known range
 
