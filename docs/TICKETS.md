@@ -234,7 +234,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-518 | P0 | Done | Estimate detection and false-alarm tradeoffs by passage | [Operating points](PROJECTION_THRESHOLDS.md) cut Guarded false warnings from 756 to 189. No tested shift met all reporting criteria. 188 of 189 residual warnings involved a proximity concern. |
 | KD-519 | P0 | Active | Produce a paper evidence package | Reproduce figures from verified aggregates, map manuscript claims to data and caveats, and separate field validation, independent calibration and development-only evidence. |
 | KD-520 | P1 | Done | Test growing position discrepancies in image coordinates | [Onset replay](PROJECTION_ONSET.md) found 3,375 incremental alerts by four seconds after a 25 m rightward step and 268 forward. Ramps yielded 1,041 and 56. The unchanged control warned in 427 quiet starts by eight seconds. |
-| KD-521 | P0 | Ready | Diagnose the proximity failures without using truth to select a track | Measure where nominal false alerts originate. Compare a frozen image-only motion or continuity check against the primary baseline on identical report masks and retain exclusions. |
+| KD-521 | P0 | Active | Diagnose the proximity failures without using truth to select a track | Measure where nominal false alerts originate. Compare a frozen image-only motion or continuity check against the primary baseline on identical report masks and retain exclusions. |
 
 ## How to use this board
 
