@@ -26,7 +26,7 @@ The first two rules use the nearest exposure and differ only on ties. The third 
 | | Later | 0.8661 | 0.4651 | 1.0065 | 3,174 | 10,439 |
 | | Interpolate | 0.8461 | 0.4446 | 0.9840 | 9,052 | 16,029 |
 
-Interpolation reduced the median at the requested time while increasing the 90th percentile. The later convention had the smallest mean at that time. The 11,468 asymmetric brackets gave identical results for the two nearest-exposure rules. Interpolation changed mean error at measurement time by only +0.0008 on those brackets in the original stream. On midpoints the corresponding change was −0.0094 and became +0.0303 with 100 ms of added age.
+Interpolation reduced the median at the requested time while increasing the 90th percentile. The later convention had the smallest mean at that time. The [midpoint analysis](PROJECTION_MIDPOINT.md) repeats this comparison with equal weight per distinct exposure pair. The 11,468 asymmetric brackets gave identical results for the two nearest-exposure rules. Interpolation changed mean error at measurement time by only +0.0008 on those brackets in the original stream. On midpoints the corresponding change was −0.0094 and became +0.0303 with 100 ms of added age.
 
 For example, consider measurements at 0 and 8 pixels on a line and a request halfway between them. At constant image velocity interpolation gives 4 pixels at the request. If the reported position was actually sampled at the earlier exposure, the same interpolation incurs a four-pixel error relative to that position. The example assumes exact optical measurements. Real anchor errors can either offset or compound an error in time.
 

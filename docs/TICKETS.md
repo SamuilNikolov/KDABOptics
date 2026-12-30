@@ -323,7 +323,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-607 | P0 | Done | Which timing details belong in the paper? | [Manuscript](../paper/README.md). Revised the abstract and documented the exposure choice. Later selection changed new forward and rearward warnings to 893 and 822. Both PDFs and the source bundle were checked. |
 | KD-608 | P0 | Done | Can interpolating measured image points reduce dependence on frame choice? | [Image interpolation](PROJECTION_INTERPOLATE.md). Strict brackets lost 63 usable windows. Fallback retained all 11,102 and changed 11 control decisions. On common quiet controls the forward-minus-behind count was 84. |
 | KD-609 | P0 | Done | Does interpolating the optical point improve localization at the measurement epoch? | [Localization error](PROJECTION_INTERPOLATE_ERROR.md). For 25,081 bracketed requests interpolation reduced mean error by 0.00474 at measurement time. With 100 ms of additional age it increased error by 0.01652. |
-| KD-610 | P0 | Active | Why can the later exposure be closer to the aircraft position? | [Midpoint plan](PROJECTION_MIDPOINT_PLAN.md). Separate the change in reference position from error at the query and compare weighting by distinct exposure pair. |
+| KD-610 | P0 | Done | Why can the later exposure be closer to the aircraft position? | [Midpoint analysis](PROJECTION_MIDPOINT.md). The 13,613 requests used 1,491 distinct pairs. At measurement time six passages favored the later exposure under equal pair weights. With added age all nine favored the earlier exposure. |
+| KD-611 | P0 | Active | What should the paper conclude from repeated observations? | [Manuscript review](PAPER_INTERPRETATION_PLAN.md). Distinguish the primary comparison, repeated observations and timing sensitivities. Check both rendered drafts. |
 
 ## How to use this board
 
