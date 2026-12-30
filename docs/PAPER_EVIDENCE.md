@@ -30,12 +30,25 @@ python -B -m airwatch.projection_onset_figure Results/Projection-Fig2.pdf
 python -B -m airwatch.projection_onset_figure Results/Projection-Fig2.png
 ```
 
+## Figure 3
+
+**What happened to the same 11,102 usable control windows after displacement?** Blue shows previously quiet windows that started warning with the same included reports. Light grey covers all other results with the same reports. Hatching indicates changed report inclusion. Dark grey shows lost comparisons. The other 4,738 scheduled windows lacked usable controls and are excluded from this figure. The original fixed threshold, Guarded and shared timing apply throughout.
+
+A lateral shift from 25 to 100 m rightward reduced the share of usable control windows yielding a new warning with unchanged reports from 93.2% to 53.8%. At 100 m, 3,208 previously usable windows no longer had enough projected points in the image. Every remaining usable window warned, demonstrating why the conditional warning fraction alone is insufficient.
+
+```powershell
+python -B -S -m unittest airwatch.test_projection_support_figure
+python -B -m airwatch.projection_support_figure Results/Projection-Fig3.pdf
+python -B -m airwatch.projection_support_figure Results/Projection-Fig3.png
+```
+
 ## Evidence and limits
 
 | Question | Evidence | Constraint on interpretation |
 |---|---|---|
 | Can a single image stream reveal displacement? | [Projection results](REPORT_PROJECTION.md) and [protocol](PROJECTION_PLAN.md) | Camera A only, one intended subject, fixed geometry, no field calibration. |
 | How quickly does a growing displacement trigger a warning? | [Onset replay](PROJECTION_ONSET.md) and [prespecified endpoints](PROJECTION_ONSET_PLAN.md) | Only 3,523 of 5,280 histories had a supported quiet baseline. Timings exclude processing latency. |
+| Why do comparisons disappear? | [Support audit](PROJECTION_SUPPORT.md) | Tied prefixes accounted for 91.2% of unsupported Guarded controls. A 100 m leftward shift removed all remaining support from three of nine passages. |
 | Is the result stable under a change of threshold or population weights? | [Threshold and omission analysis](PROJECTION_THRESHOLDS.md) | Equal passage weighting reduced coverage to 63.9%. No qualifying displacement under the declared criteria. |
 | Does apparent model superiority persist on paired observations? | [Matched warning counts](metrics/projection_thresholds.csv) | The nominal warning difference reversed on the subset with identical usable packets. Assignments may differ. |
 | Did 189 calibrated false warnings represent separate failures? | [Motion and concentration audit](PROJECTION_MOTION.md) | One recording contributed 188. Screening reduced coverage to 65.3% and left just one new 25 m forward warning. |
@@ -45,4 +58,4 @@ python -B -m airwatch.projection_onset_figure Results/Projection-Fig2.png
 
 ## Outstanding evidence
 
-The next analysis should distinguish out-of-view reports from missed detections. Preserve the fixed-threshold baseline. A prospective rooftop trial needs independently surveyed calibration, exposure timestamps and synchronized report capture. Report its results separately from simulation and online footage.
+A prospective rooftop trial needs independently surveyed calibration, exposure timestamps and synchronized report capture. Preserve the fixed-threshold baseline and report field results separately from simulation and online footage.
