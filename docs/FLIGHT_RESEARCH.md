@@ -16,6 +16,8 @@ On two real recordings, [refining visible engine centers](EXIT_REFINEMENT.md) im
 
 ### What changed after checking the difficult passages
 
+An [analytical third camera](THIRD_BEARING.md) eliminated every usable comparison in 89 of 96 settings after a five-pixel error on a replacement track. Report both the false-warning count and the number of comparisons that remained possible.
+
 The [stereo acquisition audit](ACQUISITION_GAPS.md) found that a changed tracker identifier hid 296 compatible second-camera detections in rain. At sunset the same camera frequently lacked a nearby detection. [Checking earlier images](WITNESS_GATE.md) recovered 47 position estimates and 91 four-report windows in rain. Only 26 recognized a forward 25 m shift. A [five-pixel replacement error](SUBSTITUTION.md) caused 71 false warnings on those 91 windows. Keep replacement tracking experimental.
 
 The [optical depth comparison](ANCHOR_DEPTH.md) trained models on other simulated aircraft. Choosing a robust model for each known sky reduced pooled matched moving-camera position error from 3.02 to 2.55 m. Three checks limit the conclusion.
