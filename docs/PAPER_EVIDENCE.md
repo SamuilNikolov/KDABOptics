@@ -28,6 +28,8 @@ The [report covariance calculation](PROJECTION_DISPLAY_UNCERTAINTY.md) uses the 
 
 The [comparison of rendered settings](PROJECTION_SKY.md) pairs each sky with noon. Of 264 new forward warnings at noon, 252 had no usable sunset counterpart. Matching reports and exposure times on quiet controls gave 9 warnings at noon and 17 at sunset. Exposure values also changed.
 
+The [five-setting comparison](PROJECTION_SKY_OVERLAP.md) retains 894 of 3,168 scheduled windows from three passages. The 35 forward warnings on this subset occurred in 16 distinct windows. In the other 878 windows the rightward displacement warned and the forward displacement remained quiet in every setting. [Counts by number of settings](metrics/projection_sky_overlap.csv)
+
 The [acquisition analysis](PROJECTION_ACQUISITION.md) projects exact image points on the planned schedule before imposing the recorded track selection. At sunset this step retained 45.3% of the usable analytical windows and 2.4% of the new 25 m forward warnings. These are diagnostic projections only.
 
 The [extended observation interval](PROJECTION_WAIT.md) left all 15 Guarded ties unresolved. Two additional Silhouette selections added 513 usable windows. Of these, 323 warned without any shift and all 81 additional forward responses came from one recording.

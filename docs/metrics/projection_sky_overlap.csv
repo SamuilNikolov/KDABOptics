@@ -1,0 +1,13 @@
+profile,clock,axis,shift_m,scheduled,passages,all_usable,all_usable_passages,all_reports,all_reports_passages,all_times,all_times_passages,all_quiet_times,all_quiet_times_passages,eligible,eligible_passages,in_0,in_1,in_2,in_3,in_4,in_5,occurrences,every_passages,every_per_schedule,every_per_eligible,empty_omissions,omit_low,omit_high
+guarded,shared,control,0,3168,9,1294,3,1110,3,914,3,894,3,914,3,894,3,2,2,3,10,75,1,0.00315657,0.01094092,0,0.0,0.01703578
+guarded,shared,along,-25,3168,9,1294,3,1110,3,914,3,894,3,894,3,892,0,2,0,0,0,4,0,0.0,0.0,0,0.0,0.0
+guarded,shared,along,25,3168,9,1294,3,1110,3,914,3,894,3,894,3,878,5,7,0,4,0,35,0,0.0,0.0,0,0.0,0.0
+guarded,shared,right,-25,3168,9,1294,3,1110,3,914,3,894,3,894,3,0,0,0,0,0,894,4470,3,0.28219697,1.0,0,1.0,1.0
+guarded,shared,right,25,3168,9,1294,3,1110,3,914,3,894,3,894,3,0,0,0,0,0,894,4470,3,0.28219697,1.0,0,1.0,1.0
+guarded,shared,right_without_forward,25,3168,9,1294,3,1110,3,914,3,894,3,894,3,0,4,0,7,5,878,4435,3,0.27714646,0.98210291,0,0.97192982,0.98984772
+bundled,shared,control,0,3168,9,180,1,102,1,44,1,0,0,44,1,0,0,39,0,0,5,103,1,0.00157828,0.11363636,1,,
+bundled,shared,along,-25,3168,9,180,1,102,1,44,1,0,0,0,0,0,0,0,0,0,0,0,0,0.0,,0,,
+bundled,shared,along,25,3168,9,180,1,102,1,44,1,0,0,0,0,0,0,0,0,0,0,0,0,0.0,,0,,
+bundled,shared,right,-25,3168,9,180,1,102,1,44,1,0,0,0,0,0,0,0,0,0,0,0,0,0.0,,0,,
+bundled,shared,right,25,3168,9,180,1,102,1,44,1,0,0,0,0,0,0,0,0,0,0,0,0,0.0,,0,,
+bundled,shared,right_without_forward,25,3168,9,180,1,102,1,44,1,0,0,0,0,0,0,0,0,0,0,0,0,0.0,,0,,

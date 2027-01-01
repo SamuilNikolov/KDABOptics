@@ -10,6 +10,7 @@ A simulated fixed camera on the MicaPlex roof overlooks Daytona Beach Internatio
 
 * **Coverage and controls.** Of 15,840 scheduled four-report windows, 11,102 were usable. There were 756 warnings without displacement, or 6.81% of usable windows. Unavailable windows have no decision. [Primary comparison](REPORT_PROJECTION.md)
 * **Direction.** A 25 m rightward displacement triggered 10,346 new warnings, compared with 920 forward. This ordering held on all nine passages in 64 further simulations of report errors, losses and jitter. The camera viewed the aircraft nearly along their course. [Passage sensitivity](PROJECTION_MIX.md)
+* **Repeated renderings.** Among 894 windows with identical reports, identical exposure times and quiet controls across five settings, 878 warned for a 25 m rightward displacement and remained quiet for a 25 m forward displacement in every setting. Those 878 represent 27.7% of 3,168 scheduled comparisons and only three passages. [Matched outcomes](PROJECTION_SKY_OVERLAP.md)
 * **Geometry.** A 25 m forward displacement reached five scaled units at just 5 of 165 [ideal reference instants](PROJECTION_GEOMETRY.md). Of the 920 new warnings on measured windows, 882 occurred in the much larger group below five at the reference instant. The measured comparison includes the original residual and combines multiple reports.
 * **Discrepancy magnitude.** The median absolute error for a 25 m rightward displacement was 1.68 m. All 188 unshifted warnings with an apparent discrepancy of at least 25 m came from one recording. [Bearing estimates](PROJECTION_BEARING.md) · [Error concentration](PROJECTION_DISPLAY_REFERENCE.md)
 * **Timing.** Exchanging 100 ms of added report age for a rearward shift proportional to speed changed only five of 11,102 decisions. For a 25 m step, 268 forward and 3,375 rightward responses preceded the control by the four-second deadline. These times omit camera delivery and processing. [Age comparison](PROJECTION_AGE_EQUIVALENCE.md) · [Onset](PROJECTION_ONSET.md)
@@ -37,5 +38,6 @@ python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay a
 python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_ideal airwatch.test_projection_age_equivalence
 python -B -m unittest airwatch.test_projection_direction airwatch.test_projection_alignment airwatch.test_projection_retiming
 python -B -m unittest airwatch.test_projection_geometry
+python -B -m unittest airwatch.test_projection_sky_overlap airwatch.test_projection_sky
 python -B -m unittest airwatch.test_projection_selection_support airwatch.test_projection_selection airwatch.test_projection_set airwatch.test_paper_tables
 ~~~
