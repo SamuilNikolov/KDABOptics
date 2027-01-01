@@ -185,6 +185,32 @@ Across all 2,843 usable windows, the median absolute change in~(\ref{eq:bearing}
 
 At the oblique site, 100~ms of extra age reduced new forward warnings to 1,622 of 2,880. Using receipt time alone gave 2,762 unshifted warnings.
 
-For the lateral comparison, 2,692 windows had four quiet controls. At the oblique site, extra age removed 636 of 2,612 warnings when the delay opposed the shift and added none. For the opposite shift it added 73 to the original 2,619 and removed none. All changes came from four paths, two approaching and two receding. Near the axis one warning disappeared and one appeared.
-
 By 4~s after a 25~m forward step, 58 of 960 histories had an incremental warning near the axis and 693 obliquely. The additional 100~ms reduced the latter count to 475.
+
+For the lateral comparison, 2,692 windows had four quiet controls. At the oblique site, extra age removed 636 of 2,612 warnings when the delay opposed the shift and added none. For the opposite shift it added 73 to the original 2,619 and removed none. All changes came from the four faster paths, two approaching and two receding. Near the axis one warning disappeared and one appeared.
+
+\begin{table}[t]
+\caption{Effect of 100~ms of additional report age on warnings for a 25~m lateral shift in the oblique view}
+\label{tab:margins}
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Median} & \multicolumn{2}{c}{Changes}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Speed (m/s), shift & Windows & $S$ & $L$ & Possible & Observed\\
+\midrule
+32--44, opposed    & 1,556 & 11.57 & 1.459 & 0   & 0\\
+32--44, reinforced & 1,556 & 11.51 & 1.457 & 1   & 0\\
+72--77, opposed    & 1,136 & 6.16  & 1.464 & 743 & 636\\
+72--77, reinforced & 1,136 & 6.13  & 1.461 & 745 & 73\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.97\columnwidth}\footnotesize
+Each window contributes both shifts. A change is possible when $S-L<5\leq S+L$, where $S$ is the nominal score and $L$ is the length of the change in the scaled mean residual.
+\end{minipage}
+\end{table}
+
+The two speed groups had similar median values of $L$ but differed in their initial scores (Table~\ref{tab:margins}). On the slower paths only one decision could have changed and it did not. On the faster paths the bound allowed nearly as many changes for the reinforced shift as for the opposed shift.

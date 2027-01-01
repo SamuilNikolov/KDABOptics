@@ -634,7 +634,34 @@ class Tables(unittest.TestCase):
             rows_by_group = {x['group']: x for x in csv.DictReader(f) if x['site'] == 'oblique'}
         self.assertEqual([rows_by_group[g]['lower'] for g in ('all', 'approach', 'recession')], ['4', '2', '2'])
         self.assertTrue(all(x['higher'] == '0' for x in rows_by_group.values()))
-        self.assertIn('four paths, two approaching and two receding', para)
+        self.assertIn('four faster paths, two approaching and two receding', para)
+
+    def test_oblique_score_margins(self):
+        folder = ROOT/'docs/metrics'
+        with (folder/'view_age_margin.csv').open() as f:
+            data = [x for x in csv.DictReader(f) if x['site'] == 'oblique' and x['speed_mps'] != 'all']
+        with (folder/'view_lateral_age.csv').open() as f:
+            pooled = {x['displacement']: x for x in csv.DictReader(f)
+                      if x['group'] == 'all' and x['site'] == 'oblique'}
+        self.assertEqual(len(data), 4)
+        expected = {}
+        methods = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
+        for r in data:
+            lo, hi = map(int, r['speed_mps'].split('-'))
+            self.assertIn(f'{lo}--{hi}~m/s', methods)
+            self.assertIn(f'{43*lo:,}--{43*hi:,}~m', methods)
+            name = f"{lo}--{hi}, {r['displacement']}"
+            expected[name] = (f"{int(r['eligible']):,}", f"{float(r['start_median']):.2f}",
+                              f"{float(r['step_median']):.3f}", r['possible'], r['changed'])
+            self.assertEqual(int(r['changed']), int(r['gained']) + int(r['lost']))
+            self.assertEqual(int(r['possible']), int(r['changed']) + int(r['possible_unchanged']))
+            self.assertEqual((r['paths'], r['paths_unchanged_both']), ('6', '6') if lo == 32 else ('4', '0'))
+        self.assertEqual(table('margins'), expected)
+        for sign in ('opposed', 'reinforced'):
+            group = [r for r in data if r['displacement'] == sign]
+            self.assertEqual({r['speed_mps'] for r in group}, {'32-44', '72-77'})
+            for key in ('eligible', 'gained', 'lost', 'scheduled', 'paths'):
+                self.assertEqual(sum(int(r[key]) for r in group), int(pooled[sign][key]))
 
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')

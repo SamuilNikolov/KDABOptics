@@ -1,6 +1,6 @@
 # Research status · 1 January 2027
 
-**Manuscript revision in progress.** The paper reports a simulation study. Fig. 2 shows how additional report age can mask a lateral displacement or make it more apparent. Section V-L gives the paired analytical comparison and identifies the four paths responsible for the changes. The [source notes](../paper/README.md#references-checked-for-this-version) distinguish prior measurements from simulated timing conditions.
+**Manuscript revision in progress.** The paper reports a simulation study. Fig. 2 shows how additional report age can mask a lateral displacement or make it more apparent. [Table V](VIEW_AGE_MARGIN.md) relates the observed changes to the initial scores. All changes in the oblique view came from the four faster paths, which also had the longest midpoint ranges by design. The [source notes](../paper/README.md#references-checked-for-this-version) distinguish prior measurements from simulated timing conditions.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 
