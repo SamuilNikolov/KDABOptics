@@ -10,6 +10,7 @@ A simulated fixed camera on the MicaPlex roof overlooks Daytona Beach Internatio
 
 * **Coverage and controls.** Of 15,840 scheduled four-report windows, 11,102 were usable. There were 756 warnings without displacement, or 6.81% of usable windows. Unavailable windows have no decision. [Primary comparison](REPORT_PROJECTION.md)
 * **Direction.** A 25 m rightward displacement triggered 10,346 new warnings, compared with 920 forward. This ordering held on all nine passages in 64 further simulations of report errors, losses and jitter. The camera viewed the aircraft nearly along their course. [Passage sensitivity](PROJECTION_MIX.md)
+* **Geometry.** A 25 m forward displacement reached five scaled units at just 5 of 165 [ideal reference instants](PROJECTION_GEOMETRY.md). Of the 920 new warnings on measured windows, 882 occurred in the much larger group below five at the reference instant. The measured comparison includes the original residual and combines multiple reports.
 * **Discrepancy magnitude.** The median absolute error for a 25 m rightward displacement was 1.68 m. All 188 unshifted warnings with an apparent discrepancy of at least 25 m came from one recording. [Bearing estimates](PROJECTION_BEARING.md) · [Error concentration](PROJECTION_DISPLAY_REFERENCE.md)
 * **Timing.** Exchanging 100 ms of added report age for a rearward shift proportional to speed changed only five of 11,102 decisions. For a 25 m step, 268 forward and 3,375 rightward responses preceded the control by the four-second deadline. These times omit camera delivery and processing. [Age comparison](PROJECTION_AGE_EQUIVALENCE.md) · [Onset](PROJECTION_ONSET.md)
 * **Ambiguous tracks.** The primary analysis withheld 15 recordings with tied optical candidates. Across 110,592 fixed assignments, the lowest unshifted warning rate was 8.07% using [common exposures](PROJECTION_SELECTION.md) and 8.55% using [each track's own exposures](PROJECTION_SELECTION_SUPPORT.md). No forced choice matched the original control rate.
@@ -35,5 +36,6 @@ python -B -m unittest airwatch.test_rooftop_manifest airwatch.test_landmarks air
 python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay airwatch.test_single_schedule airwatch.test_view_geometry
 python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_ideal airwatch.test_projection_age_equivalence
 python -B -m unittest airwatch.test_projection_direction airwatch.test_projection_alignment airwatch.test_projection_retiming
+python -B -m unittest airwatch.test_projection_geometry
 python -B -m unittest airwatch.test_projection_selection_support airwatch.test_projection_selection airwatch.test_projection_set airwatch.test_paper_tables
 ~~~

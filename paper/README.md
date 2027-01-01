@@ -34,6 +34,12 @@ The [fixed assignment comparison](../docs/PROJECTION_SELECTION.md) and [track-sp
 
 Table IV compares two possible causes of the same apparent position error. The [age measurement analysis](../docs/PROJECTION_TIME_INFORMATION.md) provides the hypothetical timing data for Eq. (8). Its four- and twelve-report schedules reuse the same 8,744 received positions. The tests verify each entry and the maximum contribution of the positions to the combined result. Run `python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_age_equivalence airwatch.test_projection_ideal` for the underlying calculations.
 
+## Interpreting the image threshold
+
+The [geometry calculation](../docs/PROJECTION_GEOMETRY.md) uses three exact reference points per recording. A single ideal displacement parallel to the image plane reaches five units when its length equals 0.005 times camera depth. For a general displacement the depth can change and the projected shift follows Eq. (2). The measured window score in Eq. (4) includes the existing residual and averages vectors before taking the norm.
+
+The [public geometric groups](../docs/metrics/projection_geometry.csv) use the same observations in several different partitions. For Section V-B, use only Guarded with a +25 m forward shift and group by ideal scaled shift. Below five, the first two bins contribute 149 + 733 = 882 new warnings in 7,891 + 2,391 = 10,282 quiet windows (8.58%). The remaining bins contribute 38 of 64 (59.38%) from a single passage. Together these groups reproduce 920 of 10,346. The contribution of each group depends on its size, and these descriptive fractions cannot establish a detection range for future flights.
+
 ## Interpreting alignment sensitivity
 
 Sections IV-G and V-I compare [individual warning persistence](../docs/PROJECTION_ALIGNMENT.md) with [one common translation per recording](../docs/PROJECTION_DIRECTION.md). In the 25 m forward case, 172 of 920 responses persisted for every permitted timing choice and translation of at most one unit. Holding exposure times fixed gave 208 responses invariant to every translation direction at radius one.

@@ -7,6 +7,8 @@ Let $\mathbf{a}_i$ denote the selected anchor. For the set $I$ of valid report a
 \end{equation}
 We required at least two pairs. Opposing errors can cancel. Near the principal point, $S$ approximates the mean residual's angular magnitude in milliradians. We fixed the threshold at $S\geq5$ before replay.
 
+At depth $Z$, a displacement of length $d$ parallel to the image plane gives a scaled shift $1000d/Z$ by~(\ref{eq:projection}). Five units correspond to 5~m at 1~km depth and 15~m at 3~km. After scoring, we grouped windows by the exact projected shift at 4, 8 and 12~s in each recording.
+
 Each passage contributed the same 96 histories to every recording of that passage. The nine passages therefore supplied 864 distinct schedules. Applying these to 55 recordings gave 5,280 replays. Three disjoint windows per replay gave 15,840 scheduled windows per displacement. We report coverage and warnings per scheduled and per usable window. An unusable window has no decision. Unshifted controls retained timing and position errors. Their warnings were false alarms in simulation.
 
 A \emph{new warning} required a quiet control with identical contributing reports. Each recording and history defined an encounter. Any usable window could trigger a warning. A new encounter warning required three matched windows and a quiet control throughout. Only the experiment supplies this control.

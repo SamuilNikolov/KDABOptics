@@ -201,8 +201,10 @@ class Tables(unittest.TestCase):
         for k in ('large_removed', 'wrong', 'wrong_corrected', 'both', 'large_warned'):
             self.assertEqual(overlap[k], overlap['large'])
         n = int(overlap['large'])
-        self.assertIn(f'All {n} unshifted warnings with an apparent lateral discrepancy '
-                      'of at least 25~m came from one recording', abstract)
+        claim = f'{n} unshifted warnings with an apparent lateral discrepancy of at least 25~m'
+        self.assertIn(f'All {claim} came from one recording', abstract)
+        conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
+        self.assertIn(f'A single recording accounted for all {claim}', conclusion)
         self.assertIn(f'{n} estimates of magnitude at least 25~m', body)
         self.assertIn(f"{overlap['large_distinct_exposures']} distinct exposures from one recording", body)
         self.assertIn(f'cleared all {n} warnings', body)
@@ -504,6 +506,43 @@ class Tables(unittest.TestCase):
         self.assertIn(f"{kept['invariant']} of the {kept['original']} forward responses", body)
         self.assertIn(f"at least {kept['min']} of the original responses", body)
         self.assertIn(f"minimum count was {total['min']}", body)
+
+    def test_reference_instants_and_window_counts(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        methods = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
+        self.assertIn('4, 8 and 12~s', methods)
+        with (ROOT/'docs/metrics/projection_geometry.csv').open(encoding='utf8') as f:
+            data = [r for r in csv.DictReader(f) if (r['profile'], r['factor'], r['shift_m'])
+                    == ('guarded', 'ideal_scaled', '25')]
+
+        def count(group, field):
+            return sum(int(r[field]) for r in group)
+
+        for axis in ('along', 'right'):
+            group = [r for r in data if r['axis'] == axis]
+            self.assertCountEqual([r['level'] for r in group],
+                                  ['[0,2.5)', '[2.5,5)', '[5,10)', '[10,20)', '[20,inf)'])
+            primary = record('report_projection', axis=axis, shift_m=25)
+            n = count(group, 'reference_windows')
+            self.assertEqual(n, 3*int(primary['recordings']))
+            self.assertEqual(count(group, 'scheduled'), 96*n)
+            self.assertEqual(count(group, 'gained'), int(primary['gained_alerts']))
+            self.assertEqual(count(group, 'quiet_pairs'), int(primary['matched']) - int(primary['matched_control']))
+            for field in ('min', 'max'):
+                for quantity, fmt in (('range_m', ',.0f'), ('ideal_scaled', '.2f'), ('acute_deg', '.2f')):
+                    if axis == 'right' and quantity == 'acute_deg':
+                        continue
+                    value, = {r[f'arm_{field}_{quantity}'] for r in group}
+                    self.assertIn(format(float(value), fmt), body)
+            low = [r for r in group if r['level'] in ('[0,2.5)', '[2.5,5)')]
+            high = [r for r in group if r not in low and int(r['reference_windows'])]
+            if axis == 'along':
+                self.assertEqual([r['paired_passages'] for r in high], ['1'])
+                self.assertIn(f"{count(high, 'reference_windows')} of {n} instants", body)
+                for bins in (low, high):
+                    self.assertIn(f"{count(bins, 'gained'):,} of {count(bins, 'quiet_pairs'):,}", body)
+            else:
+                self.assertEqual(count(low, 'reference_windows'), 0)
 
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
