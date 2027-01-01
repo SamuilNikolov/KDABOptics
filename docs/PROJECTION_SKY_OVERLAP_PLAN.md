@@ -1,0 +1,10 @@
+# Does the same window warn in all five renderings?
+
+**KD-623.** The [comparison by setting](PROJECTION_SKY.md) gives the number of warnings in each rendering. Counts alone leave open whether the same windows repeatedly warned. This is a retrospective analysis. The five marginal counts were known when we specified the following checks.
+
+1. Use the existing shared timing estimate and unaltered optical selections. Match the eleven camera configurations, 96 report histories and three scheduled four-receipt windows across all five renderings. Each configuration, history and window combination counts once. Keep the two optical methods separate.
+2. Count the windows that are usable everywhere, then those with identical contributing reports, then those with identical exposure indices on those reports. On this last set count the occurrences of unshifted warnings per window from zero through five. For displaced copies also require quiet controls in every setting. Retain the number of distinct simulated passages represented at each restriction.
+3. Count recurrence for each signed 25 m displacement. For the primary directional comparison count settings in which the rightward displacement warns and the forward displacement remains quiet in the same window. Give the count with this pattern in all five settings both per scheduled window and per eligible window. A conditional proportion with no eligible windows is undefined. Publish all six bins, including zeros.
+4. Reconcile the bin totals and weighted counts with the earlier marginal results. Check the joint event against bounds from those marginals. Repeat the conditional comparison omitting each represented passage in turn and report the range, retaining any empty omissions. Publish only aggregate counts, proportions and checks.
+
+The five settings combine changes in lighting, clouds, precipitation and exposure. Matching scheduled windows does not certify track identity, remove selection effects or create independent flights. The analysis describes the retained development passages. It cannot separate weather effects or estimate a field detection probability.
