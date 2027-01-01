@@ -37,13 +37,14 @@ The next evaluation needs unseen rendered paths and a [synchronized rooftop pilo
 
 ## Verification
 
-The nine manuscript pages and outline were inspected after compilation. The source package includes all three vector figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,143 aggregate rows across 15 tables and three evidence plot inputs. The following focused checks cover the paper, recording schedule and track-selection analyses. Replaying individual optical observations requires the private archives.
+All ten manuscript pages and the one-page outline were inspected after compilation. The source package includes all three vector figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,143 aggregate rows across 15 tables and three evidence plot inputs. The following focused checks cover the paper, recording schedule and track-selection analyses. Replaying individual optical observations requires the private archives.
 
 ~~~powershell
 python -B -S -m airwatch.paper_audit
 python -B -S -m unittest airwatch.test_paper_package airwatch.test_projection_figure airwatch.test_bearing_figure
 python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_onset_figure airwatch.test_projection_support_figure
 python -B -m unittest airwatch.test_rooftop_manifest airwatch.test_landmarks airwatch.test_align_exposures airwatch.test_image_session
+python -B -m unittest airwatch.test_projection_clock_audit airwatch.test_lag_motion airwatch.test_lag_pool airwatch.test_pixel_clock airwatch.test_report_projection
 python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay airwatch.test_single_schedule airwatch.test_view_geometry
 python -B -m unittest airwatch.test_view_panel airwatch.test_view_panel_stats airwatch.test_view_bearing airwatch.test_view_onset
 python -B -m unittest airwatch.test_view_direction
