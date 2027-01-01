@@ -1,6 +1,6 @@
-# Research status · 30 December 2026
+# Research status · 1 January 2027
 
-**Paused after KD-613.** The current paper is a simulation study. The additional track-selection analyses below are supplementary and have not been folded into the manuscript.
+**Manuscript revision in progress.** The paper reports a simulation study. The next revision addresses the effect of resolving tied optical tracks on coverage and unshifted warnings.
 
 [Six-page manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 
@@ -26,5 +26,6 @@ The six manuscript pages and outline were inspected after compilation. The sourc
 
 ~~~powershell
 python -B -S -m airwatch.paper_audit
+python -B -S -m unittest airwatch.test_paper_package
 python -B -m unittest airwatch.test_projection_selection_support airwatch.test_projection_selection airwatch.test_projection_set airwatch.test_paper_tables
 ~~~

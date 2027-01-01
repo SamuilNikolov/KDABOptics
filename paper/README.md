@@ -28,6 +28,8 @@ The [common threshold bound](../docs/PROJECTION_COMMON_THRESHOLD.md) in Section 
 
 The [warning unit comparison](../docs/PROJECTION_COMMON_ENCOUNTER.md) uses the same complete encounters for both rates in Section VI. The [encounter calibration](../docs/PROJECTION_PEAK.md) and [recording mix](../docs/PROJECTION_PEAK_MIX.md) are secondary analyses. The [shared clock analysis](../docs/PROJECTION_PEAK_CLOCK.md) tests whether the encounter criterion is met across the timing interval. The fixed primary image threshold remains five.
 
+Run `python -B -S -m unittest airwatch.test_paper_package` to check the published download. The tests compare the archived LaTeX files byte for byte with this checkout, follow the input and figure paths from both entry points, reject extra files and check PDF boundaries. Rebuild and inspect both PDFs after a revision. The package checks alone cannot verify the rendered contents.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.

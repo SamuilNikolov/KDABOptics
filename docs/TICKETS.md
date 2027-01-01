@@ -1,6 +1,6 @@
 # KDAB research tickets
 
-**Paused on 30 December 2026.** See the [research status and manuscript](RESEARCH_STATUS.md). Earlier sprint dates are historical. The last completed analysis is KD-613.
+**Manuscript revision resumed on 1 January 2027.** See the [research status and manuscript](RESEARCH_STATUS.md). Earlier sprint dates are historical.
 
 Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline except for obtaining reusable research material and publishing reviewed project changes.
 
@@ -329,6 +329,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-611 | P0 | Done | What should the paper conclude from repeated observations? | [Manuscript](../paper/README.md). Table I reports both scheduled and usable rates. The exposure comparison distinguishes 13,613 requests from 1,491 pairs. Verified all pages, figures, tables and portable sources. |
 | KD-612 | P0 | Done | How much can one unresolved track change the comparison? | [Fixed candidate choices](PROJECTION_SELECTION.md). Across 110,592 assignments on common exposures every passage favored rightward over forward. Even the minimum unshifted warning rate was 8.07% of usable windows. |
 | KD-613 | P0 | Done | Does the unshifted warning penalty remain when each track uses its own exposures? | [Candidate-specific exposure results](PROJECTION_SELECTION_SUPPORT.md). The lowest rate was 1,313/15,358 (8.55%) across 110,592 assignments. All exceeded the original 6.81%. |
+| KD-614 | P0 | Done | Can readers retrieve all manuscript inputs from the published archive? | [Package tests](../airwatch/test_paper_package.py) verify file membership, source bytes, input paths from both entry points and PDF file boundaries. |
+| KD-615 | P0 | Active | What does withholding tied tracks cost in coverage and unshifted warnings? | Reconcile both fixed-choice analyses with the manuscript and inspect the rebuilt documents. |
 
 ## How to use this board
 
