@@ -24,10 +24,13 @@ class PaperPackage(unittest.TestCase):
         with zipfile.ZipFile(PAPER / 'PLANS-LaTeX.zip') as archive:
             self.assertCountEqual(archive.namelist(), sources | figures)
             self.assertIsNone(archive.testzip())
+            for entry in archive.infolist():
+                self.assertEqual(entry.date_time, (1980, 1, 1, 0, 0, 0))
             for name in sources:
                 self.assertEqual(archive.read(name), (PAPER / name).read_bytes(), name)
             for name in figures:
                 self.assert_pdf(archive.read(name), name)
+                self.assertNotIn(b'/CreationDate', archive.read(name))
 
     def test_all_inputs_reachable_from_entry_points(self):
         with zipfile.ZipFile(PAPER / 'PLANS-LaTeX.zip') as archive:

@@ -34,6 +34,14 @@ The [fixed assignment comparison](../docs/PROJECTION_SELECTION.md) and [track-sp
 
 Table IV compares two possible causes of the same apparent position error. The [age measurement analysis](../docs/PROJECTION_TIME_INFORMATION.md) provides the hypothetical timing data for Eq. (8). Its four- and twelve-report schedules reuse the same 8,744 received positions. The tests verify each entry and the maximum contribution of the positions to the combined result. Run `python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_age_equivalence airwatch.test_projection_ideal` for the underlying calculations.
 
+## Figure verification
+
+Fig. 1 uses the [two-sided displacement curves](../docs/metrics/projection_thresholds.csv). Fig. 2 uses the separate [analytical camera comparison](../docs/metrics/view_geometry.csv). Run `python -B -S -m unittest airwatch.test_projection_figure` to check the counts and denominators behind the plots. The figures use different markers and line patterns or solid and hatched bars so the series remain distinguishable in grayscale.
+
+The [print settings](../airwatch/paper_figure_style.py) select Times New Roman when installed, then Liberation Serif or STIXGeneral. Both vector PDFs use a nominal width of 7.23 inches with labels of 8.15 points or larger. The published figures were checked at the final full text width and in grayscale. The LaTeX archive contains the vector PDFs, so compiling the download does not require the plotting fonts.
+
+To check a local rebuild, run `python -B paper/build.py Results/CheckA --source-only` and repeat in a fresh `Results/CheckB` directory. Compare SHA-256 hashes of the two ZIP files. The archive uses fixed entry dates and permissions and omits figure creation times. Repeated builds matched on the same system. Different fonts, dependencies or compression libraries can change the bytes. Compiled manuscript PDFs are outside this comparison.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.

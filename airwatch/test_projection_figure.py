@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from .projection_figure import SOURCE, series
+from . import view_geometry_figure
 
 
 class ProjectionFigure(unittest.TestCase):
@@ -26,3 +27,14 @@ class ProjectionFigure(unittest.TestCase):
                     csv.writer(f).writerows(altered)
                 with self.assertRaises(ValueError):
                     series(target)
+
+    def test_exact_view_rates_per_scheduled_window(self):
+        data = view_geometry_figure.series()
+        self.assertEqual(len(data), 30)
+        for view, control, forward in (('near', 82, 163), ('oblique', 88, 2214)):
+            self.assertAlmostEqual(data['nominal', view, 0], 100.*control/2880)
+            self.assertAlmostEqual(data['nominal', view, 25], 100.*forward/2880)
+        self.assertAlmostEqual(data['receipt', 'oblique', 0], 100.*2762/2880)
+        self.assertAlmostEqual(data['late100', 'oblique', 25], 100.*1622/2880)
+        self.assertEqual(data['geometry', 'near', 0], 0.)
+        self.assertEqual(data['geometry', 'oblique', 0], 0.)

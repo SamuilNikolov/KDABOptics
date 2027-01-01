@@ -3,6 +3,11 @@ import argparse
 import csv
 from pathlib import Path
 
+if __package__:
+    from .paper_figure_style import WIDTH_IN, save, style
+else:
+    from paper_figure_style import WIDTH_IN, save, style
+
 SOURCE = Path(__file__).resolve().parents[1]/'docs/metrics/projection_thresholds.csv'
 
 
@@ -35,16 +40,25 @@ def render(path, output):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
-    from matplotlib.ticker import PercentFormatter
 
     levels, data = series(path)
-    plt.rcParams.update({'font.size': 8, 'axes.titlesize': 9, 'axes.titleweight': 'bold',
-                         'svg.fonttype': 'path', 'pdf.fonttype': 42, 'axes.edgecolor': '#82909a'})
-    fig, panels = plt.subplots(1, 3, figsize=(7.16, 2.92), sharey=True)
+    with plt.rc_context(style()):
+        fig, panels = plt.subplots(1, 3, figsize=(WIDTH_IN, 2.78), sharey=True)
+        try:
+            draw(fig, panels, levels, data)
+            save(fig, output)
+        finally:
+            plt.close(fig)
+
+
+def draw(fig, panels, levels, data):
+    from matplotlib.ticker import PercentFormatter
+
     fig.subplots_adjust(left=.072, right=.985, bottom=.32, top=.80, wspace=.15)
     for ax, rule, label, measure in zip(panels, ('fixed', 'train99', 'coverage'),
-            ('A   Fixed threshold', 'B   Calibrated threshold', 'C   Coverage'),
-            ('Warnings / usable', 'Warnings / usable', 'Usable / scheduled'), strict=True):
+            ('A   Fixed threshold of 5', 'B   Calibrated 99th percentile', 'C   Coverage'),
+            ('Warnings per usable window', 'Warnings per usable window',
+             'Usable fraction of scheduled windows'), strict=True):
         ax.set_title(label, loc='left', color='#142938', pad=21)
         ax.text(0., 1.055, measure, transform=ax.transAxes, color='#415664')
         ax.set_ylim(-3, 104)
@@ -53,20 +67,18 @@ def render(path, output):
         ax.set_xlim(-106, 106)
         ax.set_xticks([-100, -50, 0, 50, 100])
         ax.tick_params(length=0, pad=4, colors='#2a434e')
-        ax.grid(axis='y', color='#d7dfe3', linewidth=.6)
+        ax.grid(axis='y', color='#c9d2d7', linewidth=.55)
         ax.axvline(0., color='#8796a2', linewidth=.65, linestyle=':')
         ax.spines[['left', 'right', 'top']].set_visible(False)
-        for k, color, marker, style, text in (
-                ('right', '#ba4a09', 's', '-', 'Across track  (+ right)'),
-                ('along', '#065d85', 'o', '--', 'Along track  (+ forward)')):
-            ax.plot(levels, data[k, rule], label=text, marker=marker, markersize=3.0,
-                    linewidth=1.35, linestyle=style, color=color, markeredgewidth=.4)
+        for k, color, marker, line, text in (
+                ('right', '#ad420c', 's', '-', 'Across track (positive to the right)'),
+                ('along', '#004f78', 'o', '--', 'Along track (positive forward)')):
+            ax.plot(levels, data[k, rule], label=text, marker=marker, markersize=3.35,
+                    linewidth=1.15, linestyle=line, color=color, markeredgewidth=.75,
+                    markerfacecolor='white' if k == 'along' else color)
     fig.text(.53, .16, 'Injected horizontal displacement (m)', ha='center', color='#142938')
     fig.legend(*panels[0].get_legend_handles_labels(), loc='lower center', frameon=False,
                ncol=2, bbox_to_anchor=(.53, .004))
-    with output.open('xb') as f:
-        fig.savefig(f, format=output.suffix[1:], dpi=300, facecolor='white')
-    plt.close(fig)
 
 
 if __name__ == '__main__':

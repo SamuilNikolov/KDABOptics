@@ -3,6 +3,10 @@ import argparse
 import csv
 from pathlib import Path
 
+if __package__:
+    from .paper_figure_style import WIDTH_IN, save, style
+else:
+    from paper_figure_style import WIDTH_IN, save, style
 
 SOURCE = Path(__file__).resolve().parents[1]/'docs/metrics/view_geometry.csv'
 TIMING = ('geometry', 'known_epoch', 'nominal', 'late100', 'receipt')
@@ -46,17 +50,15 @@ def render(source, dest):
     from matplotlib.ticker import PercentFormatter
 
     data = series(source)
-    styles = {'font.size': 8, 'axes.titlesize': 9, 'axes.titleweight': 'bold', 'pdf.fonttype': 42,
-              'svg.fonttype': 'path', 'axes.edgecolor': '#82909a'}
-    labels = ['Geometry only', 'Known epoch', 'Nominal age', 'Hidden 100 ms', 'Receipt time']
-    with plt.rc_context(styles):
-        fig, panels = plt.subplots(1, 3, figsize=(7.16, 3.2), sharey=True)
-        fig.subplots_adjust(left=.174, right=.987, top=.80, bottom=.22, wspace=.125)
+    labels = ['Geometry only', 'Known epoch', 'Nominal age', 'Extra 100 ms', 'Receipt time']
+    with plt.rc_context(style()):
+        fig, panels = plt.subplots(1, 3, figsize=(WIDTH_IN, 3.18), sharey=True)
+        fig.subplots_adjust(left=.145, right=.985, top=.81, bottom=.20, wspace=.14)
         for ax, shift, title in zip(panels, (0, 25, -25),
                 ('A   No displacement', 'B   25 m forward', 'C   25 m behind'), strict=True):
             ax.set_title(title, loc='left', color='#142938', pad=20)
             metric = 'Warnings' if not shift else 'New warnings'
-            ax.text(0., 1.045, metric+' / scheduled', transform=ax.transAxes, color='#415664')
+            ax.text(0., 1.045, metric+' per scheduled window', transform=ax.transAxes, color='#415664')
             ax.set_xlim(0., 122.)
             ax.set_xticks([0., 50., 100.])
             ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=0))
@@ -66,19 +68,20 @@ def render(source, dest):
             ax.grid(axis='x', color='#d7dfe3', linewidth=.55)
             ax.tick_params(length=0, pad=4, colors='#2a434e')
             ax.spines[['left', 'top', 'right']].set_visible(False)
-            for view, offset, color, label in (('near', -.183, '#065d85', 'Near axis (5–14°)'),
-                                              ('oblique', .183, '#ba4a09', 'Oblique (31–50°)')):
+            for view, offset, color, label in (('near', -.19, '#004f78', 'Near axis (5.4–13.6°)'),
+                                              ('oblique', .19, '#963a0a', 'Oblique (30.7–49.9°)')):
                 values = [data[k, view, shift] for k in TIMING]
                 ys = [j+offset for j in range(len(values))]
-                ax.barh(ys, values, height=.28, color=color, label=label)
+                ax.barh(ys, values, height=.255, edgecolor=color, linewidth=.55,
+                        color=color if view == 'near' else '#fff1df', label=label,
+                        hatch=None if view == 'near' else '////')
                 for y, rate in zip(ys, values, strict=True):
-                    ax.text(rate+2., y, f'{rate:.1f}', fontsize=7, color='#142938', va='center',
+                    ax.text(rate+2., y, f'{rate:.1f}', color='#142938', va='center',
                             bbox=dict(facecolor='white', edgecolor='none', pad=.2))
         fig.legend(*panels[0].get_legend_handles_labels(), loc='lower center', frameon=False,
-                   ncol=2, bbox_to_anchor=(.68, .006))
-        fig.text(.028, .052, 'Ideal image positions', fontsize=8, fontweight='bold', color='#142938')
-        with dest.open('xb') as f:
-            fig.savefig(f, format=dest.suffix[1:], dpi=300, facecolor='white')
+                   ncol=2, bbox_to_anchor=(.60, .006))
+        fig.text(.028, .052, 'Exact image positions', fontweight='bold', color='#142938')
+        save(fig, dest)
         plt.close(fig)
 
 

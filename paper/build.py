@@ -28,9 +28,13 @@ def build(output, *, cached=False, source_only=False):
         subprocess.run([sys.executable, '-B', '-m', module, str(source/dest)], cwd=PROJECT, check=True)
         files.append(dest)
     package = output/'PLANS-LaTeX.zip'
-    with zipfile.ZipFile(package, 'x', compression=zipfile.ZIP_DEFLATED) as z:
+    with zipfile.ZipFile(package, 'x') as z:
         for name in files:
-            z.write(source/name, name)
+            # Keep local paths, file times and platform permissions out of the bundle.
+            entry = zipfile.ZipInfo(name)
+            entry.create_system = 3
+            entry.external_attr = 0o100644 << 16
+            z.writestr(entry, (source/name).read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(package) as z:
         if z.testzip() is not None or any(z.read(name) != (source/name).read_bytes() for name in files):
             raise ValueError('incomplete package')
