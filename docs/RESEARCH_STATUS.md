@@ -28,6 +28,8 @@ With [exact image positions](VIEW_GEOMETRY.md), moving the camera from near the 
 
 Of the 2,045 matched windows that gained a forward warning, 2,015 retained the warning for a separate 25 m rightward shift. Another 29 lost the rightward warning and one had none in either view. The [paired analysis](VIEW_DIRECTION.md) also checks whether the same windows gain a forward warning when report age increases by 100 ms.
 
+At the oblique site, 100 ms of unreported age also [changed warnings for lateral shifts](VIEW_LATERAL_AGE.md). Among 2,692 windows quiet in all four controls, 636 warnings disappeared when the added age opposed the shift in the horizontal bearing calculation. For the opposite shift 73 warnings appeared. All changes came from four paths. This is a retrospective calculation with exact image points.
+
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [example session](ROOFTOP_MANIFEST.md) is synthetic. An independent reference trajectory is necessary for absolute position errors.
 
 ## Verification
@@ -43,6 +45,7 @@ python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay a
 python -B -m unittest airwatch.test_view_panel airwatch.test_view_panel_stats airwatch.test_view_bearing airwatch.test_view_onset
 python -B -m unittest airwatch.test_view_direction
 python -B -m unittest airwatch.test_view_aspect
+python -B -m unittest airwatch.test_view_lateral_age
 python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_ideal airwatch.test_projection_age_equivalence
 python -B -m unittest airwatch.test_projection_direction airwatch.test_projection_alignment airwatch.test_projection_retiming
 python -B -m unittest airwatch.test_projection_geometry

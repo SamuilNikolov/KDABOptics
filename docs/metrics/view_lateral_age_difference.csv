@@ -1,0 +1,7 @@
+group,site,scheduled,matched,quiet_nominal,quiet_older,eligible,paths,contributing,right_opposed_paths,pooled_pp,equal_path_pp,lower,tied,higher,empty_omissions,omit_low_pp,omit_high_pp
+all,near,2880,2843,2746,2698,2692,10,10,5,-0.074294,-0.06993,1,9,0,0,-0.0777,0.0
+all,oblique,2880,2843,2746,2698,2692,10,10,5,-26.337296,-24.949698,4,6,0,0,-27.721886,-19.407978
+approach,near,1440,1423,1367,1341,1338,5,5,3,0.0,0.0,0,5,0,0,0.0,0.0
+approach,oblique,1440,1423,1367,1341,1338,5,5,3,-23.542601,-22.213513,2,3,0,0,-27.766891,-12.85461
+recession,near,1440,1420,1379,1357,1354,5,5,2,-0.14771,-0.13986,1,4,0,0,-0.174825,0.0
+recession,oblique,1440,1420,1379,1357,1354,5,5,2,-29.098966,-27.685883,2,3,0,0,-34.607354,-15.90106

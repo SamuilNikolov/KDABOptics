@@ -146,6 +146,8 @@ The [paper tests](../airwatch/test_paper_tables.py) compare Section V-L with [co
 
 The [joint outcomes by direction and site](VIEW_DIRECTION.md) give the overlap between forward gains and rightward losses. Run `python -B -m airwatch.view_direction` to reproduce the 64 cells and four summaries. The comparison across both timing conditions uses 2,692 windows with four quiet controls.
 
+The [lateral timing comparison](VIEW_LATERAL_AGE.md) uses the same 2,692 windows. The [sign](../airwatch/view_aspect.py) is determined by the course relative to the bearing. Each path supplies both lateral shifts. The [counts](metrics/view_lateral_age.csv) report changes by left and right and by the sign relative to the added delay. Run `python -B -m airwatch.view_lateral_age` to repeat the calculation.
+
 ```powershell
 python -B -m airwatch.view_geometry
 python -B -m airwatch.view_geometry_lag
