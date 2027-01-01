@@ -20,11 +20,18 @@ With this boundary fixed, 57 of 64 repeats met the pooled 5\% limit. The mean ra
 
 On complete encounters the rates averaged 3.09\% per window and 8.25\% per encounter. All 64 repeats met the limit per window and none per encounter.
 
-\subsection{Proposed rooftop measurements}
+\subsection{Validation on new trajectories}
 Withholding an aircraft model during threshold calibration does not remove its motion from detector development. The next simulation should reserve entire trajectories before training and retain all camera settings and weather variants of a trajectory in the same partition.
 
-We plan continuous rooftop video and ADS-B logging at MicaPlex. We will verify pose on withheld landmarks and exposure times against independent events. Receipt time alone cannot establish measurement time.
+\subsection{Proposed rooftop measurements}
+The first MicaPlex rooftop trial will assess whether we can bound the errors in a bearing comparison. We plan to record continuous video with a fixed lens and to log passive ADS-B receptions at their original cadence. We will retain the source timestamps and local receipt times before constructing a 1~Hz series. No field recording has yet qualified for this analysis.
 
-Reviewers will label tracks before seeing reports. We will hold out entire sessions and retain partial, empty and ambiguous encounters in coverage counts. Testing associations in dense traffic will require independent aircraft identities.
+We will survey the camera center and landmarks in a common coordinate frame. Landmarks withheld from the pose fit will test the projection near the center and edges of the image before and after each recording. We propose a maximum residual of one scaled image unit, one fifth of the warning threshold, at either check. This criterion applies to the camera calibration. It does not bound the error in locating an aircraft within its image.
 
-Shifting copies of reports tests sensitivity on real images. Absolute error requires an independently timed reference trajectory of known accuracy.
+Independently timed visible transitions will bracket each recording interval. At least two further transitions inside the interval will test the mapping from camera time to reference time. The proposed 25~ms limit on exposure uncertainty includes residual variation across sensor rows. At 60~m/s the aircraft travels 1.5~m during this interval. Uncertainty in the epoch of the reported position enters separately. If that epoch cannot be bounded, we will report sensitivity to assumed age and withhold a position comparison at a specified instant.
+
+Reviewers will label optical tracks before seeing the reports. We will retain missed and ambiguous encounters in coverage counts and report calibration failures separately. A failed timing check still permits an assessment of tracking continuity. Testing associations in dense traffic will require independent aircraft identities.
+
+For qualified encounters we will apply known displacements to copies of the logs offline. The paired comparison will count newly triggered and cleared warnings, changes in availability and time to first warning. An unmodified report may itself be in error. We will therefore count a warning on the original stream as a discrepancy unless an independent reference establishes a false alarm. Absolute position errors require a separately timed reference trajectory of known accuracy.
+
+We will summarize results by flight and acquisition session. The pilot will estimate the frequency of missing observations and variation between sessions before we select a sample size for an independent evaluation.

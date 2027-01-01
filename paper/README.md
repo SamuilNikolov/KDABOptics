@@ -48,6 +48,12 @@ The [print settings](../airwatch/paper_figure_style.py) select Times New Roman w
 
 To check a local rebuild, run `python -B paper/build.py Results/CheckA --source-only` and repeat in a fresh `Results/CheckB` directory. Compare SHA-256 hashes of the two ZIP files. The archive uses fixed entry dates and permissions and omits figure creation times. Repeated builds matched on the same system. Different fonts, dependencies or compression libraries can change the bytes. Compiled manuscript PDFs are outside this comparison.
 
+## Proposed rooftop trial
+
+Section VI-D follows the [field protocol](../docs/ROOFTOP_VALIDATION.md). The limit of one scaled image unit at withheld landmarks and the 25 ms exposure budget are proposed eligibility criteria. Report age requires separate evidence. A failed clock check still permits an optical continuity measurement. An unshifted warning on a real flight cannot be called a false alarm solely because the report was left unchanged.
+
+Run `python -B -S -m airwatch.rooftop_manifest docs/examples/synthetic_rooftop.json` to check the example. It contains one synthetic encounter and three windows. Passing the [manifest checks](../docs/ROOFTOP_MANIFEST.md) establishes completeness for review only. No rooftop trial results enter the paper.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.
