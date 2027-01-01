@@ -221,7 +221,7 @@ def geometry(root, raw):
     return grid
 
 
-def supplemental(root, name, keys, expected, fields=None, *, rates=False):
+def supplemental(root, name, keys, expected, fields=None, *, rates=False, fractions=()):
     records = {}
     with (root/(name+'.csv')).open(newline='', encoding='utf-8') as f:
         reader = csv.DictReader(f)
@@ -234,7 +234,9 @@ def supplemental(root, name, keys, expected, fields=None, *, rates=False):
             use = fields if fields is not None else (k for k in r if k not in keys)
             values = {k: number(r[k]) for k in use}
             for k, v in values.items():
-                if rates and k.endswith(('_pct', '_pp')):
+                if k in fractions:
+                    check(v is None or 0 <= v <= 1, name, key, k)
+                elif rates and k.endswith(('_pct', '_pp')):
                     check(v is not None and 0 <= v <= 100, name, key, k)
                 elif k not in ('max_label_error_px', 'median_gap_s', 'max_gap_s', 'max_abs_px'):
                     check(type(v) is int, name, key, k)
@@ -426,6 +428,83 @@ def intervals(root, raw, timing):
     return fixed, roll
 
 
+def check_bins(hist, totals):
+    """A window present in j settings contributes at most min(j, k) to any k of them."""
+    check(sum(j*h for j, h in enumerate(hist)) == sum(totals), 'setting totals')
+    largest = sorted(totals, reverse=True)
+    for k in range(1, len(totals)):
+        check(sum(largest[:k]) <= sum(min(j, k)*h for j, h in enumerate(hist)),
+              'infeasible recurrence', k)
+
+
+def renderings(root, raw):
+    skies = ('high-noon', 'backlight', 'cold-front', 'sunset', 'three-decks')
+    arms = (('control', '0'), *product(AXES, ('-25', '25')))
+    joint = ('right_without_forward', '25')
+    keys = ('profile', 'clock', 'axis', 'shift_m')
+    expected = {(p, 'shared', *a) for p in PROFILES for a in arms}
+    support_fields = ('scheduled', 'all_usable', 'all_reports', 'all_times', 'all_quiet_times')
+    stages = ('passages', *(k+'_passages' for k in support_fields[1:]))
+    base = supplemental(root, 'projection_sky', (*keys, 'sky'),
+                        {(*k, s) for k in expected for s in skies},
+                        (*support_fields, 'all_report_passages', 'all_timed_response',
+                         'usable', 'warnings', 'event'))
+    data = supplemental(root, 'projection_sky_overlap', keys,
+                        expected | {(p, 'shared', *joint) for p in PROFILES},
+                        fractions=('every_per_schedule', 'every_per_eligible', 'omit_low', 'omit_high'))
+    for profile in PROFILES:
+        pc = profile, 'shared'
+        ctrl = data[*pc, 'control', '0']
+        sizes = [ctrl[k] for k in support_fields]
+        groups = [ctrl[k] for k in stages]
+        check(sizes[0] == N//5 and groups[0] == 9 and sizes == sorted(sizes, reverse=True)
+              and groups == sorted(groups, reverse=True), pc, 'nested restrictions')
+        for n, g in zip(sizes, groups):
+            check(g <= n and bool(g) == bool(n), pc, 'passage coverage')
+        for axis, shift in (*arms, joint):
+            key = (*pc, axis, shift)
+            row = data[key]
+            i = -2 if axis == 'control' else -1
+            n, g = sizes[i], groups[i]
+            hist = [row['in_'+str(j)] for j in range(6)]
+            check(all(row[k] == ctrl[k] for k in (*support_fields, *stages))
+                  and n == row['eligible'] == sum(hist) and g == row['eligible_passages']
+                  and row['occurrences'] == sum(j*h for j, h in enumerate(hist))
+                  and ctrl['in_0'] == sizes[-1], key, 'eligible windows')
+            check(row['every_per_schedule'] == round(hist[-1]/sizes[0], 8)
+                  and row['every_per_eligible'] == (round(hist[-1]/n, 8) if n else None)
+                  and bool(row['every_passages']) == bool(hist[-1])
+                  and max(0, g-(n-hist[-1])) <= row['every_passages'] <= min(g, hist[-1]),
+                  key, 'repeated outcomes')
+            lo, hi = row['omit_low'], row['omit_high']
+            check(row['empty_omissions'] == int(g == 1), key, 'empty omission')
+            if g < 2:
+                check(lo is None and hi is None, key, 'undefined range')
+            else:
+                check(lo is not None and hi is not None and lo <= row['every_per_eligible'] <= hi
+                      and (lo == 0) == (row['every_passages'] <= 1)
+                      and (hi == 0) == (hist[-1] == 0) and (lo == 1) == (hist[-1] == n),
+                      key, 'omission range')
+            if (axis, shift) == joint:
+                # All eligible rightward copies warned, so the joint pattern is the complement.
+                check(data[*pc, 'right', '25']['in_5'] == n and
+                      hist == [data[*pc, 'along', '25']['in_'+str(5-j)] for j in range(6)],
+                      key, 'directional comparison')
+                continue
+            earlier = [base[*key, sky] for sky in skies]
+            overall = raw[*pc, axis, int(shift)]
+            for r in earlier:
+                check(all(r[k] == row[k] for k in support_fields)
+                      and r['all_report_passages'] == groups[2]
+                      and r['all_timed_response'] <= r['event'] <= r['warnings'] <= r['usable'],
+                      key, 'prior summary')
+            event = 'warnings' if axis == 'control' else 'gained_alerts'
+            for field, column in [('usable', 'usable'), ('warnings', 'warnings'), ('event', event)]:
+                check(sum(r[field] for r in earlier) == overall[column], key, field)
+            check_bins(hist, [r['all_timed_response'] for r in earlier])
+    return data['guarded', 'shared', *joint]
+
+
 def audit(root=METRICS):
     rule = (('rule', RULES),)
     raw = load(root, 'report_projection')
@@ -450,11 +529,12 @@ def audit(root=METRICS):
         onset(r, timing[*key[:3], 'control', *CONTROL], key)
     for module in (projection_figure, projection_onset_figure, projection_support_figure):
         module.series(root/module.SOURCE.name)
+    joint = renderings(root, raw)
     return headlines(raw, availability, cutoff, screen, fits, timing, geometry(root, raw),
-                     provenance(root, raw), intervals(root, raw, timing))
+                     provenance(root, raw), intervals(root, raw, timing), joint)
 
 
-def headlines(raw, availability, cutoff, screen, fits, timing, geometry_grid, optical, sensitivity):
+def headlines(raw, availability, cutoff, screen, fits, timing, geometry_grid, optical, sensitivity, joint):
     pc = ('guarded', 'shared')
     fixed = (*pc, 'fixed')
     c = raw[*pc, *CONTROL]
@@ -466,6 +546,10 @@ def headlines(raw, availability, cutoff, screen, fits, timing, geometry_grid, op
         rows[name] = dict(count=n, denominator=d, percent=round(100.*n/d, 4))
 
     add('Control coverage', c['usable'], N)
+    add('Five scenes | matched before control exclusion', joint['all_times'], joint['scheduled'])
+    add('Five scenes | eligible passages', joint['eligible_passages'], joint['passages'])
+    add('Five scenes | right warns and forward quiet per schedule', joint['in_5'], joint['scheduled'])
+    add('Five scenes | right warns and forward quiet per eligible', joint['in_5'], joint['eligible'])
     training, replay, schedule = optical
     add('Passages sharing training motion', training['passages'], 9)
     add('Training proximity within 50 ms', training['within_50ms'], training['ticks'])
@@ -544,7 +628,7 @@ if __name__ == '__main__':
     if args.json:
         print(json.dumps(results, indent=2, allow_nan=False))
     else:
-        print('Checked 4,081 public rows and three figure inputs.')
+        print('Checked 4,143 public rows and three figure inputs.')
         print('Guarded with shared timing except for paired profiles, training omissions and qualifying series.')
         for name, row in results.items():
             print(f"{name:<53} {row['count']:>6,} / {row['denominator']:>6,}   {row['percent']:6.2f}%")

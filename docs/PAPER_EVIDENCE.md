@@ -72,7 +72,9 @@ From the repository root, run the [public arithmetic audit](../airwatch/paper_au
 python -B -S -m airwatch.paper_audit
 ```
 
-Add `--json` for the 61 counts, denominators and percentages in machine-readable form. The command checks 4,081 rows across 13 tables and validates the input series for the three evidence figures below. The manuscript includes the response and analytical geometry figures. An inconsistency returns a nonzero exit status. To repeat the regression checks, run `python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_figure airwatch.test_projection_onset_figure airwatch.test_projection_support_figure`.
+Add `--json` for the 65 counts, denominators and percentages in machine-readable form. The command checks 4,143 rows across 15 tables and validates the input series for the three evidence figures below. The manuscript includes the response and analytical geometry figures. An inconsistency returns a nonzero exit status. To repeat the regression checks, run `python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_figure airwatch.test_projection_onset_figure airwatch.test_projection_support_figure`.
+
+The [five-scene checks](PROJECTION_SKY_OVERLAP.md) reconcile the marginal counts with the pooled experiment and the number of windows that warned in zero through five scenes. A window that warns in three scenes, for example, contributes at most two warnings to any pair of scenes. The audit applies this bound to the largest totals for each subset size. It also checks the nested denominators, passage counts, directional complement and empty comparisons. Several joint patterns can have the same marginal counts. Recovering the observed pattern requires the original matches.
 
 | Published input | Rows | Checks |
 |---|---:|---|

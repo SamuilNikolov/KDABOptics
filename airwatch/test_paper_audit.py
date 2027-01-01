@@ -4,7 +4,7 @@ import shutil
 import tempfile
 import unittest
 
-from .paper_audit import METRICS, audit
+from .paper_audit import METRICS, audit, check_bins
 
 
 class PaperAudit(unittest.TestCase):
@@ -22,7 +22,13 @@ class PaperAudit(unittest.TestCase):
         self.assertEqual(rows['Qualifying signed series | balanced']['denominator'], 64)
         self.assertEqual(rows['Ideal shift below 5 | along 25 m']['count'], 160)
         self.assertEqual(rows['Ideal shift below 5 | right 25 m']['count'], 0)
-        self.assertEqual(len(rows), 61)
+        self.assertEqual(len(rows), 65)
+        for label, top, bottom in [('matched before control exclusion', 914, 3168),
+                                   ('eligible passages', 3, 9),
+                                   ('right warns and forward quiet per schedule', 878, 3168),
+                                   ('right warns and forward quiet per eligible', 878, 894)]:
+            r = rows['Five scenes | '+label]
+            self.assertEqual((r['count'], r['denominator']), (top, bottom))
         for axis, held, n, steps, initial, changed in [('control', 436, 474, 171, 187, 15),
                                                       ('along', 408, 498, 197, 268, 28),
                                                       ('right', 2899, 2971, 3318, 3375, 458)]:
@@ -36,8 +42,24 @@ class PaperAudit(unittest.TestCase):
         self.assertEqual(rows['Camera A replay | exact frame outputs']['count'], 52494)
         self.assertEqual(rows['Extra exposures | available A']['count'], 64)
 
+    def test_impossible_overlap_with_equal_totals(self):
+        # Two windows warn three times each, the third just once. The busiest two
+        # scenes can contain at most five of those seven warnings.
+        hist = [0, 1, 0, 2, 0, 0]
+        check_bins(hist, [3, 2, 1, 1, 0])
+        with self.assertRaisesRegex(ValueError, 'infeasible recurrence'):
+            check_bins(hist, [3, 3, 1, 0, 0])
+
     def test_corrupted_public_rows(self):
-        cases = [('projection_geometry', 'nominal', '1'),
+        cases = [('projection_sky', 'all_timed_response', '1'),
+                 ('projection_sky', 'usable', '3100'),
+                 ('projection_sky_overlap', 'in_2', '0'),
+                 ('projection_sky_overlap', 'eligible_passages', '9'),
+                 ('projection_sky_overlap', 'empty_omissions', '1'),
+                 ('projection_sky_overlap', 'every_passages', '2'),
+                 ('projection_sky_overlap', 'every_per_schedule', '0.5'),
+                 ('projection_sky_overlap', 'omit_high', ''),
+                 ('projection_geometry', 'nominal', '1'),
                  ('training_phase', 'within_50ms', '2000'),
                  ('training_phase', 'max_label_error_px', '0.5'),
                  ('single_replay', 'exact', '1'),
