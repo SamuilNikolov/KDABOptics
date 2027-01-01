@@ -144,6 +144,8 @@ The [analytical results](VIEW_GEOMETRY.md) are separate from the audit of 15 tab
 
 The [paper tests](../airwatch/test_paper_tables.py) compare Section V-L with [counts by site](metrics/view_geometry.csv), [paired counts](metrics/view_geometry_contrast.csv), [signed distances](metrics/view_bearing.csv) and [time to first warning](metrics/view_onset.csv). At nominal timing, loss removed the same 37 windows in both views. The 2,843 remaining windows include 97 that warned in at least one control. Requiring both controls to be quiet leaves 2,746. The primary comparison still divides by 2,880. The [planned rendering study](VIEW_PANEL_PLAN.md) may lose additional windows at optical selection or measurement.
 
+The [joint outcomes by direction and site](VIEW_DIRECTION.md) give the overlap between forward gains and rightward losses. Run `python -B -m airwatch.view_direction` to reproduce the 64 cells and four summaries. The comparison across both timing conditions uses 2,692 windows with four quiet controls.
+
 ```powershell
 python -B -m airwatch.view_geometry
 python -B -m airwatch.view_geometry_lag

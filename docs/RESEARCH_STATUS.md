@@ -26,6 +26,8 @@ The [ten additional paths](VIEW_PANEL_STATUS.md) have analytical projections onl
 
 With [exact image positions](VIEW_GEOMETRY.md), moving the camera from near the flight axis to an oblique site increased new warnings for 25 m forward from 163 to 2,214 per 2,880 scheduled windows. On the 2,746 windows with identical reports and quiet controls at both sites, the counts were 160 and 2,205. This calculation assumes a measurement is available at each required time.
 
+Of the 2,045 matched windows that gained a forward warning, 2,015 retained the warning for a separate 25 m rightward shift. Another 29 lost the rightward warning and one had none in either view. The [paired analysis](VIEW_DIRECTION.md) also checks whether the same windows gain a forward warning when report age increases by 100 ms.
+
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [example session](ROOFTOP_MANIFEST.md) is synthetic. An independent reference trajectory is necessary for absolute position errors.
 
 ## Verification
@@ -39,6 +41,7 @@ python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_onse
 python -B -m unittest airwatch.test_rooftop_manifest airwatch.test_landmarks airwatch.test_align_exposures airwatch.test_image_session
 python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay airwatch.test_single_schedule airwatch.test_view_geometry
 python -B -m unittest airwatch.test_view_panel airwatch.test_view_panel_stats airwatch.test_view_bearing airwatch.test_view_onset
+python -B -m unittest airwatch.test_view_direction
 python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_ideal airwatch.test_projection_age_equivalence
 python -B -m unittest airwatch.test_projection_direction airwatch.test_projection_alignment airwatch.test_projection_retiming
 python -B -m unittest airwatch.test_projection_geometry
