@@ -14,6 +14,8 @@ The principal point $(u_0,v_0)$ and focal length $f$ are expressed in pixels. We
 Motion along the viewing ray leaves~(\ref{eq:projection}) unchanged. For a displacement $d$ small relative to slant range $r$, the angular change is approximately $|d|\sin\theta/r$ radians, where $\theta$ is the angle between the displacement and the ray. A forward error on a nearly radial course therefore produces little image motion.
 
 \subsection{Time of observation}
+We define report age at the point of comparison as the elapsed time since the epoch represented by the position. The FAA distinguishes the time of measurement at the position source, the epoch to which a position applies and the time of transmission~\cite{latency}. Our simulated age spans the interval from the represented epoch to receipt at the monitor. We make no inference about the delay in any particular avionics installation.
+
 For a report received at $t_i$ with estimated age $\hat{\tau}_i$, we used the exposure nearest $t_i-\hat{\tau}_i$ within 50~ms. We chose the earlier exposure on a tie and excluded images taken after receipt.
 
 Suppose the actual report age exceeds the estimate by $\delta t$. Neglecting the difference between requested and selected exposure times, the apparent displacement along a straight segment at constant horizontal speed $v$ is

@@ -1,6 +1,6 @@
 # Research status · 1 January 2027
 
-**Manuscript revision in progress.** The paper reports a simulation study. Sections IV–VI now address the effect of resolving tied optical tracks on coverage and unshifted warnings.
+**Manuscript revision in progress.** The paper reports a simulation study. Sections IV–VI now cover both the ambiguity of optical track selection and the conditions under which independent timing information can help separate delay from displacement.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 
@@ -13,6 +13,8 @@ A simulated fixed camera on the MicaPlex roof overlooks Daytona Beach Internatio
 * **Discrepancy magnitude.** The median absolute error for a 25 m rightward displacement was 1.68 m. All 188 unshifted warnings with an apparent discrepancy of at least 25 m came from one recording. [Bearing estimates](PROJECTION_BEARING.md) · [Error concentration](PROJECTION_DISPLAY_REFERENCE.md)
 * **Timing.** Exchanging 100 ms of added report age for a rearward shift proportional to speed changed only five of 11,102 decisions. For a 25 m step, 268 forward and 3,375 rightward responses preceded the control by the four-second deadline. These times omit camera delivery and processing. [Age comparison](PROJECTION_AGE_EQUIVALENCE.md) · [Onset](PROJECTION_ONSET.md)
 * **Ambiguous tracks.** The primary analysis withheld 15 recordings with tied optical candidates. Across 110,592 fixed assignments, the lowest unshifted warning rate was 8.07% using [common exposures](PROJECTION_SELECTION.md) and 8.55% using [each track's own exposures](PROJECTION_SELECTION_SUPPORT.md). No forced choice matched the original control rate.
+
+* **Independent timing.** An ideal observer with the true trajectory chose correctly between 100 ms of added age and a speed-dependent rearward shift with probability 50.56% over twelve scheduled reports. Giving it a separate age measurement with a 100 ms standard deviation increased this to 94.29% with independent errors or 69.16% with one shared offset. These are [analytical probabilities](PROJECTION_TIME_INFORMATION.md) under specified noise models. No timing device was evaluated.
 
 ## Limits and remaining work
 
@@ -27,5 +29,6 @@ The seven manuscript pages and outline were inspected after compilation. The sou
 ~~~powershell
 python -B -S -m airwatch.paper_audit
 python -B -S -m unittest airwatch.test_paper_package
+python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_ideal airwatch.test_projection_age_equivalence
 python -B -m unittest airwatch.test_projection_selection_support airwatch.test_projection_selection airwatch.test_projection_set airwatch.test_paper_tables
 ~~~

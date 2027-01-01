@@ -19,7 +19,7 @@ We first required every tied track to supply the same nearest exposure for a giv
 \subsection{Alternative scores and thresholds}
 Exploratory scores used the horizontal and vertical components $x,y$ of the scaled mean residual. We tested $|x|$ and $\sqrt{x^2+(0.6y)^2}$. The weight 0.6 is the ratio of horizontal to vertical report error standard deviations. It neglects perspective and optical and timing errors.
 
-For each aircraft model we set thresholds at the 95th percentile of usable controls from the other four models. We also tested $S$ at the 99th percentile. We used rank $1+\lceil q(n-1)\rceil$ at quantile $q$ for $n$ scores. We rechecked visibility after height shifts of $\pm25$~m.
+For each aircraft model we set thresholds at the 95th percentile of usable controls from the other four models. We also tested $S$ at the 99th percentile. We used rank $1+\lceil q(n-1)\rceil$ at quantile $q$ for $n$ scores. We rechecked visibility after height shifts of $\pm25$~m. Fig.~\ref{fig:response} compares the fixed and 99th percentile thresholds across the full range of horizontal displacements.
 
 \begin{figure*}[t]
 \centering
@@ -55,7 +55,7 @@ We pooled windows and also averaged the nine passage rates with equal weights. W
 For unshifted reports we used exact bearings at measurement time to compare $|\bar z|$ with $1.96s$, where $s^2=|I|^{-2}\sum_{i,j\in I}K_{ij}$. We retained the original image measurements for the warning and compared exceedance rates in warned and quiet windows.
 
 \subsection{Reference points and timing}
-We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain $\mathbf q(t)$. At exposure time $t_e$ and measurement time $t_m$, the unshifted residual is
+We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain $\mathbf q(t)$. At exposure time $t_e$ and simulated position epoch $t_m$, the unshifted residual is
 \begin{align}
  \pi(\mathbf p_i)-\mathbf a_i
  &= [\mathbf q(t_e)-\mathbf a_i] \nonumber\\
@@ -76,9 +76,17 @@ For a step or 6~s ramp starting at 6~s we advanced the window at each receipt, r
 With reports fixed we varied the image request time by a common offset in $[-125,+25]$~ms. This extends the timing test to 100~ms of extra age. We checked encounter warnings and the 4~s deadline at every offset.
 
 \subsection{Distinguishing report age from displacement}
-To approximate 100~ms of additional age, we subtracted $0.1\,\mathrm{s}$ times the instantaneous horizontal velocity from each position. Only the actual delay changed height.
+Let $\mathbf r(t)$ denote the simulated trajectory and $\mathbf v_H(t)$ its horizontal velocity with zero vertical component. For an additional delay $h=100$~ms we compared $\mathbf r(t_m-h)$ with $\mathbf r(t_m)-h\mathbf v_H(t_m)$. The second alternative preserves the original height. We retained the same position errors, image times and report losses in both replays.
 
-An ideal observer knew the trajectory, nominal epochs including jitter and error covariance $\Sigma$. It received one position sequence without independent timestamps. For equal priors and mean difference $\boldsymbol\Delta$, the optimal probability of a correct decision is $\Phi(\sqrt{\boldsymbol\Delta^\mathsf{T}\Sigma^{-1}\boldsymbol\Delta}/2)$, where $\Phi$ is the standard normal distribution function~\cite{forney}. We averaged over 864 twelve-report schedules with loss, irrespective of image coverage.
+Identical warning decisions can conceal differences between the positions. We therefore considered an ideal observer given a single sequence of received positions, the exact trajectory, the nominal epochs including jitter and the Gaussian error covariance $\Sigma$. The observer had to choose between two equally likely explanations for the sequence. Let $\boldsymbol\Delta$ be the difference between the two predicted mean sequences at the received indices. The probability of a correct choice is $\Phi(D_p/2)$, where $D_p^2=\boldsymbol\Delta^\mathsf{T}\Sigma^{-1}\boldsymbol\Delta$ and $\Phi$ is the standard normal distribution function~\cite{forney}.
+
+We next gave the observer a hypothetical measurement of additional age for each received position. Its mean was $h$ under delay and zero under displacement. We modeled its error as the sum of a common Gaussian offset and an independent Gaussian fluctuation, both zero mean and independent of the position errors. For marginal standard deviation $s_t$ and shared variance fraction $c$, the mean of $n>0$ such measurements has variance $V_n$. The joint separation $D$ satisfies
+\begin{equation}
+ V_n=s_t^2\left(c+\frac{1-c}{n}\right),\qquad
+ D^2=D_p^2+\frac{h^2}{V_n}.
+ \label{eq:ageinfo}
+\end{equation}
+Only the mean of the age measurements differs between hypotheses. We averaged $\Phi(D/2)$ over 864 twelve-report schedules and separately over their 2,592 four-report windows, irrespective of image coverage. An empty window contributed probability $1/2$.
 
 \subsection{Separate camera placement calculation}
-For ten other paths we projected exact points at two sites of equal height and midpoint range. The angle to the course axis was $5.4^\circ$--$13.6^\circ$ near the axis and $30.7^\circ$--$49.9^\circ$ obliquely. Both views used a $16.5^\circ$ horizontal field, 96 histories per path and a 500~ms age correction.
+For ten other paths we projected exact points at two sites of equal height and midpoint range. The angle to the course axis was $5.4^\circ$--$13.6^\circ$ near the axis and $30.7^\circ$--$49.9^\circ$ obliquely. Both views used a $16.5^\circ$ horizontal field, 96 histories per path and a 500~ms age correction. Fig.~\ref{fig:ideal} separates the effects of projection, position error and report timing for these paths.

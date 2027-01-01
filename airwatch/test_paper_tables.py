@@ -366,7 +366,10 @@ class Tables(unittest.TestCase):
         self.assertEqual(timing['older_new'], timing['rearward_new'])
         self.assertIn(f"{timing['older_new']} warnings, {timing['shared_new']} in common", para)
         self.assertIn(f"{float(timing['offset_m_median']):.2f}~m over {int(timing['contributing_pairs']):,}", para)
-        ideal, = [p for p in src.split('\n\n') if p.startswith('The ideal observer')]
+        abstract = (ROOT/'paper/sections/abstract.tex').read_text(encoding='utf8')
+        self.assertIn(f"{timing['lag_ms']}~ms of additional report age", abstract)
+        self.assertIn(f"{timing['changed']} of {int(timing['matched']):,} decisions", abstract)
+        ideal, = [p for p in src.split('\n\n') if 'The ideal observer distinguished' in p]
         with (ROOT/'docs/metrics/projection_ideal.csv').open() as f:
             data = [v for v in csv.DictReader(f) if (v['coordinates'], v['schedule'], v['lag_ms'],
                     v['receipts']) == ('xyz', 'received', '100', '12')]
@@ -379,6 +382,35 @@ class Tables(unittest.TestCase):
             if kind == 'velocity':
                 low, high = [float(r['correct_pct_omit_passage_'+k]) for k in ('low', 'high')]
                 self.assertIn(f"{low:.2f}--{high:.2f}"+r'\%', ideal)
+
+    def test_independent_age_information(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        values = table('ageinfo')
+        conditions = {'With independent timing errors': '0.0',
+                      'With half the variance shared': '0.5',
+                      'With a common timing offset': '1.0'}
+        self.assertEqual(set(values), {'Positions alone', *conditions})
+        with (ROOT/'docs/metrics/projection_time_information.csv').open(encoding='utf8') as f:
+            data = [v for v in csv.DictReader(f) if (v['coordinates'], v['schedule'], v['lag_ms'],
+                    v['sd_ms'], v['contrast']) == ('xyz', 'received', '100', '100', 'velocity')]
+        self.assertEqual(len(data), 6)
+        for i, size in enumerate((4, 12)):
+            for label, fraction in conditions.items():
+                r, = [v for v in data if v['receipts'] == str(size) and v['shared_variance'] == fraction]
+                self.assertEqual(int(r['sequences'])*size, 9*96*12)
+                self.assertEqual(int(r['empty']), 3 if size == 4 else 0)
+                self.assertIn(f"{int(r['observations']):,} of {int(r['sequences'])*size:,} positions", body)
+                self.assertEqual(values['Positions alone'][i], f"{float(r['position_pct_mean']):.2f}")
+                combined = float(r['combined_pct_mean'])
+                self.assertEqual(values[label][i], f'{combined:.2f}')
+                if size == 12:
+                    diff = combined - float(r['timing_pct_mean'])
+                    self.assertGreaterEqual(diff, 0)
+                    self.assertLess(diff, 0.011)
+                    self.assertIn('within 0.011 percentage points', body)
+                    if fraction != '0.5':
+                        self.assertIn(f'{combined:.2f}' + r'\%', outline)
 
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
@@ -410,7 +442,7 @@ class Tables(unittest.TestCase):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         block = src.split(r'\subsection{Warnings per encounter}')[1].split(r'\subsection')[0]
-        onset = src.split(r'\subsection{Report age and onset}')[1].split(r'\subsection')[0]
+        onset = src.split(r'\subsection{Time to first warning}')[1].split(r'\subsection')[0]
         common = dict(start_ms=-125, end_ms=25)
         def pair(rel, name):
             return ' and '.join(f"{int(r[name]):,}" for r in rel)

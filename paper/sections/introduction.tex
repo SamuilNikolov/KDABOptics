@@ -1,11 +1,11 @@
 A ground station can correctly decode an erroneous Automatic Dependent Surveillance--Broadcast (ADS-B) position if spoofing has corrupted the aircraft's Global Navigation Satellite System (GNSS) solution~\cite{faa}.
 
-A calibrated camera measures the aircraft bearing independently. A large change in reported position can produce little change in bearing when the aircraft approaches the camera.
+Consider an aircraft on final approach. A camera near the extended runway centerline may record little change in bearing while the aircraft covers several hundred meters. The same camera can resolve a much smaller displacement across the approach path. The observation time also matters. If the reported position applies to an earlier instant than the image, the aircraft will appear ahead of its projected position even when both observations are accurate.
 
 Liu et al.\ used ADS-B data to detect and locate suspected spoofing events~\cite{liu}. Baege et al.\ examined the consistency of aircraft trajectories with reception times at distributed ground stations~\cite{baege}.
 
 In TartanAviation, nearby ADS-B reports triggered the cameras. Patrikar et al.\ projected the reports into the images to screen candidate detections before manual review~\cite{patrikar}. Domine et al.\ used projected aircraft positions to evaluate detections in infrared imagery~\cite{domine}. Here the reported position is itself under examination. Selecting the detection nearest its projection could favor an incorrect match and conceal the discrepancy.
 
-We selected an optical track before examining the reports. For each recorded passage, we compared equal displacements along and across the flight path. We also asked when a timing error could explain the discrepancy.
+We selected an optical track before examining the reports. For each recorded passage we compared identical images first with unshifted reports and then with copies displaced along or across the flight path. This pairing separates the warnings introduced by a displacement from those already present on the same images. We then asked how well an observer who knew the exact trajectory could distinguish an older position from a rearward displacement.
 
 Here \emph{integrity monitoring} denotes a consistency check without a navigation error bound. We simulated errors in reported position without modeling GNSS signals or receivers.

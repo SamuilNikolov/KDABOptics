@@ -126,7 +126,7 @@ At the 99th percentile (Fig.~\ref{fig:response}B), norm cutoffs ranged from 7.04
 
 At the fixed norm threshold, raising $\rho$ from zero to 0.9 increased control warnings from 303 to 1,155 of 11,102. With $\rho=0.9^5$ in evaluation, assuming independence in calibration raised control warnings from 577 to 1,328 at the 95th percentile. On 9,774 controls quiet under both calibrations, new forward warnings rose from 387 to 1,431.
 
-\subsection{Report age and onset}
+\subsection{Report age and exposure selection}
 Of 37,823 matched requests, 13,613 fell midway between exposures. These ties involved 1,491 distinct exposure pairs. Choosing the later image reduced new warnings for 25~m forward from 920 to 893 and increased those for 25~m behind from 809 to 822.
 
 Of 920 new forward warnings, 828 persisted over a common $\pm25$~ms offset and 826 over independent offsets. Allowing image translation as well left 172 forward and 9,692 of 10,346 rightward warnings.
@@ -137,7 +137,29 @@ On 11,092 matched windows, 100~ms of additional age reduced new forward warnings
 
 At fixed image times the delay and speed-dependent shift gave different decisions in 5 of 11,102 windows. Each added 42 warnings, 40 in common. The median shift was 6.42~m over 37,536 pairs.
 
-The ideal observer distinguished the delay from the original reports with probability 91.14\%. Against the speed-dependent shift this fell to 50.56\% (50.49--50.62\% on omitting one passage). Against a fixed 7~m rearward shift it was 75.31\%.
+\subsection{Information supplied by a separate age measurement}
+The ideal observer distinguished the delay from the original reports with probability 91.14\% over twelve scheduled receipts. Against the speed-dependent shift this fell to 50.56\% (50.49--50.62\% on omitting one passage). Against a fixed 7~m rearward shift it was 75.31\%.
+
+Table~\ref{tab:ageinfo} gives the probability of distinguishing delay from the speed-dependent shift when separate age measurements were available. The schedules retained 8,744 of 10,368 positions. In the twelve-report comparison, timing alone came within 0.011 percentage points of the joint result at every listed variance fraction.
+
+\begin{table}[t]
+\caption{Ideal observer probability of a correct choice (\%) for 100~ms of extra age versus a speed-dependent rearward shift. Each age measurement has a standard deviation of 100~ms.}
+\label{tab:ageinfo}
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Observer inputs & 4 scheduled & 12 scheduled\\
+\midrule
+Positions alone & 50.25 & 50.56\\
+With independent timing errors & 81.75 & 94.29\\
+With half the variance shared & 73.12 & 74.99\\
+With a common timing offset & 69.13 & 69.16\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Time to first warning}
 
 Of 5,280 histories, 1,512 lacked a baseline and 245 already warned. Of 3,523 quiet starts, 427 warned within 8~s without displacement. Within 4~s of a 25~m step, 268 forward and 3,375 rightward responses preceded the control. Ramp counts were 56 and 1,041.
 
