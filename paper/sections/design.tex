@@ -20,6 +20,11 @@ We compared the evaluation passages with the cached examples for the Guarded pro
 \subsection{Simulated reports}
 For each passage we generated 96 histories of 12 scheduled receipts at 1~Hz from 3 through 14~s. We imposed independent 15\% loss and sampled positions 500~ms before receipt with uniform $\pm50$~ms jitter. Gaussian errors east, north and up had standard deviations of 3, 3 and 5~m and lag-one correlation $\rho=0.9^5$. We also tested $\rho=0$ and 0.9 with the same initial errors and standardized innovations.
 
-The median delay estimated from analytical stereo observations of other aircraft on separate turns supplied the age correction. These aircraft shared the imposed 500~ms delay with the target. We also sampled the target position 100~ms earlier without changing this correction.
-
 We shifted only the reports by 5, 10, 15, 20, 25, 40, 60 and 100~m along and across the true horizontal course. The primary comparison used $\pm25$~m, positive forward and to the right.
+
+\subsection{Estimating report age from other aircraft}
+We assumed a common 500~ms nominal delay. To avoid fitting away a discrepancy on the target, we estimated this delay from separate simulated turns of the other four aircraft. On each turn we fitted quadratic curves to four seconds of analytical stereo observations to obtain horizontal positions and velocities at 10~Hz.
+
+We tested delays from $-1$ to $1.5$~s in 100~ms increments using the first eight scheduled 1~Hz receipts per turn. We required at least four receipts common to all delays, spanning at least 4~s, and an rms variation of optical velocity about its mean of at least 3~m/s at receipt. For each delay we subtracted the fitted state at the candidate epoch from the reported state. We centered the position residuals within the turn and divided them by 3~m. We divided the velocity residuals by 1~m/s without centering. We chose the delay minimizing the mean sum of the two squared norms, taking the smaller delay on ties.
+
+We averaged the available estimates from two turns per aircraft and took the median over at least three aircraft. This gave 25~ms increments. Each turn crossed six optical noise realizations with 16 report histories. The five target exclusions thus supplied 480 estimates with overlapping calibration data. We reused each estimate for all twelve receipts and all recordings of that aircraft at the same draw index. In a separate replay we sampled target positions 100~ms earlier without changing the correction.

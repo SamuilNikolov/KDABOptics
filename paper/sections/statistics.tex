@@ -82,6 +82,12 @@ We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain
 \end{align}
 The terms represent anchor error, motion and projected report error. We scored each term and their sums. Substituting $\mathbf q(t_e)$ removes the first term. We also recomputed~(\ref{eq:bearing}) on the original warning windows.
 
+For actual age $\tau_i$ and requested image time $t_q=t_i-\hat{\tau}_i$, the interval over which the aircraft moved satisfies
+\[
+ t_e-t_m=(t_e-t_q)+(\tau_i-\hat{\tau}_i).
+\]
+We measured $t_e-t_q$ and $t_e-t_m$ on the same matched requests before screening windows. A positive $t_e-t_m$ indicates an exposure later than the represented epoch.
+
 We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested the grid and its midpoints and separately reversed the tie rule.
 
 We modeled misalignment by translating both mean residuals equally before weighting. For control and displaced scores $S_0$ and $S_d$, a new warning persists for all translations of length at most $B$ exactly when $S_0<5-B$ and $S_d\geq5+B$. The bounds follow by maximizing the control norm and minimizing the displaced norm over the disk. We required matched reports at every exposure choice and used $B=1$.

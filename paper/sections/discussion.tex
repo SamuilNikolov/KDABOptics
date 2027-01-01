@@ -34,7 +34,7 @@ No field recording has yet qualified for this analysis. At MicaPlex we plan cont
 
 We will survey the camera center and landmarks together. Before and after recording, withheld landmarks near the center and edges must project within one scaled unit, a fifth of the warning threshold. This check cannot bound aircraft localization error or exclude lens errors between landmarks.
 
-Independently timed visible transitions will bracket each interval. At least two interior transitions will check the camera clock. The proposed 25~ms exposure budget includes timing variation across sensor rows and corresponds to 1.5~m of travel at 60~m/s. Where the position epoch cannot be bounded separately, we will report only sensitivity to assumed age.
+Independently timed visible transitions will bracket each interval. At least two interior transitions will check the camera clock. The proposed 25~ms exposure budget includes timing variation across sensor rows and corresponds to 1.5~m of travel at 60~m/s. Even with exact simulated frame times, only 26.7\% of matched exposures lay within 25~ms of the position epoch. Where that epoch cannot be bounded separately, we will report only sensitivity to assumed age.
 
 Reviewers will mark entry before seeing reports. Each entry contributes three scheduled windows even if association fails. We will count radio-only encounters separately. Multiple aircraft in view will require independent identification.
 

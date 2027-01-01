@@ -663,6 +663,28 @@ class Tables(unittest.TestCase):
             for key in ('eligible', 'gained', 'lost', 'scheduled', 'paths'):
                 self.assertEqual(sum(int(r[key]) for r in group), int(pooled[sign][key]))
 
+    def test_epoch_and_request_have_different_errors(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        with (ROOT/'docs/metrics/projection_clock_audit.csv').open() as f:
+            data = {x['scope']: x for x in csv.DictReader(f)}
+        fit = data['target_exclusion']
+        self.assertEqual(fit['measured'], fit['scheduled'])
+        self.assertIn(f"All {fit['measured']} age estimates were available", body)
+        self.assertIn('signed mean error was $' + f"{float(fit['mean_ms']):.2f}$~ms", body)
+        self.assertIn(f"mean absolute error was {float(fit['mae_ms']):.2f}~ms", body)
+        self.assertIn(f"95th percentile of absolute error was {float(fit['abs_p95_ms']):.0f}~ms", body)
+        a, b, c = [data['exposure_minus_'+s] for s in ('requested', 'epoch', 'older_epoch')]
+        self.assertEqual({x['measured'] for x in (a, b, c)}, {a['measured']})
+        for doc in (body, outline):
+            for n in (a['measured'], a['within_25ms'], b['within_25ms']):
+                self.assertIn(f'{int(n):,}', doc)
+        self.assertIn(f"were {float(a['mae_ms']):.2f} and {float(b['mae_ms']):.2f}~ms", body)
+        self.assertIn(f"rose to {float(c['mae_ms']):.2f}~ms on the same exposures", body)
+        rate = 100*int(b['within_25ms'])/int(b['measured'])
+        self.assertIn(f'{rate:.1f}'+r'\% of matched exposures', discussion)
+
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('A 25~m forward shift introduced')]
