@@ -3,15 +3,15 @@ At constant velocity in level flight, a delay and its equivalent rearward displa
 
 Cloete et al.\ estimated that their ADS-B reference lagged their cameras by about 0.3~s. They noted that camera calibration could absorb part of that lag~\cite{cloete}. We held the simulated camera pose fixed when varying report age. Fitting the rooftop camera pose to stationary landmarks would likewise keep report timing errors out of the fit.
 
-With a common clock offset, $V_n$ in~(\ref{eq:ageinfo}) stays constant as more reports arrive. With independent errors it falls as $1/n$. The gains in Table~\ref{tab:ageinfo} assume an age measurement that exposure and arrival times alone cannot supply.
+With a common clock offset, $V_n$ in~(\ref{eq:ageinfo}) stays constant. With independent errors it falls as $1/n$. Exposure and arrival times alone cannot supply the age measurement in Table~\ref{tab:ageinfo}.
 
-The distance in~(\ref{eq:bearing}) uses the same image and report as the warning and cannot confirm it independently. The 188 large estimates in one recording illustrate how a recurring image error can affect both quantities.
+The warning and the distance in~(\ref{eq:bearing}) share the same image and report. The 188 large estimates in one recording illustrate why a distance estimate cannot independently confirm a warning.
 
-Resolving all ties increased coverage at the cost of more frequent unshifted warnings. Even the lowest rate required a retrospective comparison across assignments. Independent identity labels would allow us to separate the cost of choosing the wrong track from the difficulty of measuring the aircraft in these images.
+Resolving ties increased both coverage and the unshifted warning rate. Independent identity labels would distinguish selection errors from errors in locating the aircraft within the image.
 
 Differencing paired fits conceals uncertainty along the viewing ray. Adding a constant $\mathbf h$ on identical reports changes $\mathbf z$ by $A\mathbf h$. Since $GA=I$, the fitted difference recovers $\mathbf h$ regardless of initial error.
 
-At zero pitch and roll, $X_i$ and $Z_i$ in~(\ref{eq:projection}) are independent of height. Even with slight tilt the horizontal score missed nearly all height errors. This loss matters when the direction of the discrepancy is unknown.
+At zero pitch and roll, $X_i$ and $Z_i$ in~(\ref{eq:projection}) are independent of height. Even with slight tilt the horizontal score missed nearly all height errors.
 
 \subsection{Limits on a detectable displacement}
 After inspecting the response curves, we required two-thirds coverage, warnings on at least 90\% of usable displaced windows and at most 5\% of usable controls. At 100~m rightward, coverage fell below this limit at any threshold.
@@ -23,17 +23,17 @@ With this boundary fixed, 57 of 64 repeats met the pooled 5\% limit. The mean ra
 On complete encounters the rates averaged 3.09\% per window and 8.25\% per encounter. All 64 repeats met the limit per window and none per encounter.
 
 \subsection{Validation on new trajectories}
-Threshold calibration leaves the overlap with detector development intact. The next simulation should reserve entire trajectories before training, including every view and weather variant.
+Only three passages supplied matched windows across all scenes. Reserving entire trajectories before training, including every view and weather variant, would permit an independent test of the directional difference.
 
 \subsection{Proposed rooftop measurements}
-The first MicaPlex rooftop trial will assess whether we can bound the errors in a bearing comparison. We plan continuous video with a fixed lens and passive ADS-B recording. We will preserve source and receipt times before constructing a 1~Hz series. No field recording has yet qualified for this analysis.
+No field recording has yet qualified for this analysis. At MicaPlex we plan continuous video with a fixed lens and passive ADS-B reception, preserving source and receipt times before constructing a 1~Hz series.
 
-We will survey the camera center and landmarks in a common coordinate frame. Withheld landmarks near the image center and edges must project within one scaled unit before and after recording. This proposed tolerance is one fifth of the warning threshold. A uniform translation cannot represent spatially varying lens errors, and a passing landmark check puts no bound on aircraft localization error.
+We will survey the camera center and landmarks together. Before and after recording, withheld landmarks near the center and edges must project within one scaled unit, a fifth of the warning threshold. This check cannot bound aircraft localization error or exclude lens errors between landmarks.
 
 Independently timed visible transitions will bracket each interval. At least two interior transitions will check the camera clock. The proposed 25~ms exposure budget includes timing variation across sensor rows and corresponds to 1.5~m of travel at 60~m/s. Where the position epoch cannot be bounded separately, we will report only sensitivity to assumed age.
 
-Reviewers will label tracks before seeing reports. Coverage counts will include missed and ambiguous encounters. We will record calibration failures separately. A failed clock check still permits assessment of track continuity. Dense traffic will require independent aircraft identities.
+Reviewers will label tracks before seeing reports. We will retain missed and ambiguous encounters in coverage counts and log calibration failures separately. Dense traffic requires independent aircraft identities.
 
-For qualified encounters we will displace copies of reports offline and measure gains and losses of warnings, changes in coverage and time to first warning. An unmodified report may itself be wrong. Calling a warning a false alarm or quantifying absolute position error requires an independently timed reference trajectory of known accuracy.
+For qualified encounters we will displace report copies offline and measure changes in warnings, coverage and time to first warning. An unmodified report may itself be wrong. Classifying false alarms and measuring absolute error require an independently timed reference trajectory of known accuracy.
 
 We will summarize results by flight and session. Missingness and between-session variation will inform the sample size for an independent evaluation.

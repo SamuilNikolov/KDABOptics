@@ -1,6 +1,6 @@
 # Research status · 1 January 2027
 
-**Manuscript revision in progress.** The paper reports a simulation study. Sections I and VI distinguish checking a reported position from using that position to label or validate detections. The [source notes](../paper/README.md#references-checked-for-this-version) link the claims to the published methods and distinguish prior measurements from the simulated timing conditions.
+**Manuscript revision in progress.** The paper reports a simulation study. Sections IV-A and V-B now distinguish changes in availability from the recurrence of a warning in the same window across five scenes. The [source notes](../paper/README.md#references-checked-for-this-version) distinguish prior measurements from simulated timing conditions.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 

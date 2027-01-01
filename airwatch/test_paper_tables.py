@@ -553,6 +553,28 @@ class Tables(unittest.TestCase):
         self.assertIn(f"{int(r['both_timed']):,} windows", para)
         self.assertIn(f"{r['timed_reference']} warned at noon and {r['timed_current']} at sunset", para)
 
+    def test_repeated_renderings(self):
+        src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        para, = [p for p in src.split('\n\n') if p.startswith('Across all five scenes,')]
+        stem = 'projection_sky_overlap'
+        controls = record(stem, axis='control', shift_m=0)
+        forward = record(stem, axis='along', shift_m=25)
+        joint = record(stem, axis='right_without_forward', shift_m=25)
+        matched, total, kept, every = map(int, (controls['eligible'], controls['scheduled'],
+                                               joint['eligible'], joint['in_5']))
+        self.assertEqual(kept, int(controls['in_0']))
+        self.assertEqual(joint['eligible_passages'], '3')
+        self.assertEqual(forward['in_0'], joint['in_5'])
+        self.assertIn(f'{matched} of {total:,} windows matched', para)
+        self.assertIn(f'In {matched-kept} windows the control warned', para)
+        self.assertIn(f'leaving {kept} from three passages', para)
+        self.assertIn(f'In {every} of these', para)
+        self.assertIn(f'{100*every/total:.1f}'+r'\% of the schedule', para)
+        self.assertIn(f"The {forward['occurrences']} forward warnings occurred in the other "
+                      f"{kept-every} windows", para)
+        self.assertIn(f'{every} of {kept} eligible & {total:,} scheduled', outline)
+
     def test_correlation_transfer_text(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('At the fixed norm threshold')]
