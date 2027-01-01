@@ -42,6 +42,7 @@ python -B -m unittest airwatch.test_rooftop_manifest airwatch.test_landmarks air
 python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay airwatch.test_single_schedule airwatch.test_view_geometry
 python -B -m unittest airwatch.test_view_panel airwatch.test_view_panel_stats airwatch.test_view_bearing airwatch.test_view_onset
 python -B -m unittest airwatch.test_view_direction
+python -B -m unittest airwatch.test_view_aspect
 python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_ideal airwatch.test_projection_age_equivalence
 python -B -m unittest airwatch.test_projection_direction airwatch.test_projection_alignment airwatch.test_projection_retiming
 python -B -m unittest airwatch.test_projection_geometry
