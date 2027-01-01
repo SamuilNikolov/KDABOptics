@@ -34,6 +34,12 @@ The [fixed assignment comparison](../docs/PROJECTION_SELECTION.md) and [track-sp
 
 Table IV compares two possible causes of the same apparent position error. The [age measurement analysis](../docs/PROJECTION_TIME_INFORMATION.md) provides the hypothetical timing data for Eq. (8). Its four- and twelve-report schedules reuse the same 8,744 received positions. The tests verify each entry and the maximum contribution of the positions to the combined result. Run `python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_age_equivalence airwatch.test_projection_ideal` for the underlying calculations.
 
+## Interpreting alignment sensitivity
+
+Sections IV-G and V-I compare [individual warning persistence](../docs/PROJECTION_ALIGNMENT.md) with [one common translation per recording](../docs/PROJECTION_DIRECTION.md). In the 25 m forward case, 172 of 920 responses persisted for every permitted timing choice and translation of at most one unit. Holding exposure times fixed gave 208 responses invariant to every translation direction at radius one.
+
+The minimum over a single direction per recording at that radius preserved 420 original responses. Allowing for newly introduced responses gave a minimum total of 456. Each minimum is optimized separately. The analysis holds visibility and tracking fixed and assigns no probability to the offsets. The table tests reconcile these results with the unmodified schedule and the timing-only calculation.
+
 ## Recording and report schedules
 
 Sections III–V draw on the [camera layout](../docs/WEATHER_LAYOUT.md), [optical measurement description](../docs/OPTICAL_PROVENANCE.md), [development data audit](../docs/TRAINING_PHASE.md), [first-camera replay](../docs/SINGLE_SCHEDULE.md) and [both tracker summaries](../docs/metrics/report_projection.csv). The public summaries use `guarded` for Guarded and `bundled` for Silhouette. A configuration names a pair of views. The primary comparison uses only the first camera on the shared exposure schedule.

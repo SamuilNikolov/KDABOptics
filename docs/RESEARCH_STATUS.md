@@ -14,6 +14,7 @@ A simulated fixed camera on the MicaPlex roof overlooks Daytona Beach Internatio
 * **Timing.** Exchanging 100 ms of added report age for a rearward shift proportional to speed changed only five of 11,102 decisions. For a 25 m step, 268 forward and 3,375 rightward responses preceded the control by the four-second deadline. These times omit camera delivery and processing. [Age comparison](PROJECTION_AGE_EQUIVALENCE.md) · [Onset](PROJECTION_ONSET.md)
 * **Ambiguous tracks.** The primary analysis withheld 15 recordings with tied optical candidates. Across 110,592 fixed assignments, the lowest unshifted warning rate was 8.07% using [common exposures](PROJECTION_SELECTION.md) and 8.55% using [each track's own exposures](PROJECTION_SELECTION_SUPPORT.md). No forced choice matched the original control rate.
 * **Independent timing.** An ideal observer with the true trajectory chose correctly between 100 ms of added age and a speed-dependent rearward shift with probability 50.56% over twelve scheduled reports. Giving it a separate age measurement with a 100 ms standard deviation increased this to 94.29% with independent errors or 69.16% with one shared offset. These are [analytical probabilities](PROJECTION_TIME_INFORMATION.md) under specified noise models. No timing device was evaluated.
+* **Camera alignment.** Of 920 new forward warnings, 172 persisted under [both exposure and alignment changes](PROJECTION_ALIGNMENT.md). At nominal times, 208 persisted in every direction of a one-unit image translation. Holding one direction throughout each recording [retained at least 420](PROJECTION_DIRECTION.md). Different windows can lose their warnings at different directions.
 
 ## Limits and remaining work
 
@@ -33,5 +34,6 @@ python -B -S -m unittest airwatch.test_paper_package airwatch.test_projection_fi
 python -B -m unittest airwatch.test_rooftop_manifest airwatch.test_landmarks airwatch.test_align_exposures airwatch.test_image_session
 python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay airwatch.test_single_schedule airwatch.test_view_geometry
 python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_ideal airwatch.test_projection_age_equivalence
+python -B -m unittest airwatch.test_projection_direction airwatch.test_projection_alignment airwatch.test_projection_retiming
 python -B -m unittest airwatch.test_projection_selection_support airwatch.test_projection_selection airwatch.test_projection_set airwatch.test_paper_tables
 ~~~

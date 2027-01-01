@@ -472,6 +472,39 @@ class Tables(unittest.TestCase):
                     if fraction != '0.5':
                         self.assertIn(f'{combined:.2f}' + r'\%', outline)
 
+    def test_individual_and_shared_alignment_bounds(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        bounds = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
+        self.assertIn(r'$S_0<5-B$ and $S_d\geq5+B$', bounds)
+        fwd = record('projection_alignment', axis='along', shift_m=25, budget=1.)
+        right = record('projection_alignment', axis='right', shift_m=25, budget=1.)
+        ctrl = record('projection_alignment', axis='control', shift_m=0, budget=1.)
+        common = record('projection_retiming', axis='along', shift_m=25)
+        for r in (fwd, right, ctrl):
+            old = record('report_projection', axis=r['axis'], shift_m=r['shift_m'])
+            self.assertEqual(r['nominal'], old['warnings' if r is ctrl else 'gained_alerts'])
+            self.assertLessEqual(int(r['joint']), min(int(r['translation_only']), int(r['timing_only'])))
+            self.assertEqual(int(r['timing_only']) - int(r['joint']), int(r['lost']))
+        self.assertIn(f"Of {fwd['nominal']} new forward warnings, {common['all_offsets']} persisted", body)
+        self.assertIn(f"{fwd['timing_only']} over independent offsets", body)
+        self.assertIn(f"{fwd['joint']} forward and {int(right['joint']):,} of "
+                      f"{int(right['nominal']):,} rightward warnings", body)
+        self.assertIn(f"{ctrl['joint']} of the {ctrl['nominal']} unshifted warnings", body)
+
+        def offsets(kind):
+            return record('projection_direction', axis='along', shift_m=25, count=kind)
+
+        kept, added, total = map(offsets, ('retained', 'introduced', 'total'))
+        self.assertEqual(kept['original'], fwd['nominal'])
+        self.assertEqual(kept['invariant'], fwd['translation_only'])
+        self.assertLess(int(kept['invariant']), int(kept['min']))
+        self.assertLess(int(kept['min']) + int(added['min']), int(total['min']))
+        for direction in ('left', 'right', 'up', 'down'):
+            self.assertEqual(int(kept[direction]) + int(added[direction]), int(total[direction]))
+        self.assertIn(f"{kept['invariant']} of the {kept['original']} forward responses", body)
+        self.assertIn(f"at least {kept['min']} of the original responses", body)
+        self.assertIn(f"minimum count was {total['min']}", body)
+
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('A 25~m forward shift introduced')]

@@ -69,9 +69,9 @@ One recording accounted for all 190 controls with an anchor at least 8 pixels or
 Substitution retained 794 of 920 new forward warnings and added 34. Counts fell on all nine passages.
 
 \subsection{Sensitivity to the recording schedule and tracker}
-Restoring the 64 first-camera exposures increased the number of usable Guarded windows from 11,102 to 11,111. The unshifted, forward and rightward conditions then produced 758, 1,627 and 11,111 warnings, respectively, for the same 25~m comparison.
+Restoring the 64 first-camera exposures increased usable Guarded windows from 11,102 to 11,111. Controls and 25~m forward and rightward shifts then gave 758, 1,627 and 11,111 warnings, respectively.
 
-On the original schedule Silhouette produced 1,762 unshifted warnings in 11,195 usable windows. A 25~m rightward shift introduced 9,433 warnings and an equal forward shift introduced 791. The directional ordering persisted. The trackers could select different objects and exposures, so the difference in counts between trackers cannot be attributed to a single stage of image processing.
+On the original schedule Silhouette produced 1,762 unshifted warnings in 11,195 usable windows. A 25~m rightward shift introduced 9,433 warnings and an equal forward shift introduced 791. The trackers could select different objects and exposures.
 
 \subsection{Warnings per encounter}
 Of 5,280 unshifted replays, 3,445 were complete, 394 partial and 1,441 empty. Warnings occurred in 474 complete (13.8\%) and 128 partial replays (32.5\%). The recording with distant anchors contributed 94 of the latter. Substitution left 473 and 25, respectively.
@@ -134,9 +134,11 @@ At the fixed norm threshold, raising $\rho$ from zero to 0.9 increased control w
 \subsection{Report age and exposure selection}
 Of 37,823 matched requests, 13,613 fell midway between exposures. These ties involved 1,491 distinct exposure pairs. Choosing the later image reduced new warnings for 25~m forward from 920 to 893 and increased those for 25~m behind from 809 to 822.
 
-Of 920 new forward warnings, 828 persisted over a common $\pm25$~ms offset and 826 over independent offsets. Allowing image translation as well left 172 forward and 9,692 of 10,346 rightward warnings.
+Of 920 new forward warnings, 828 persisted over a common $\pm25$~ms offset and 826 over independent offsets. Allowing image translation as well left 172 forward and 9,692 of 10,346 rightward warnings. Under the same perturbations, 445 of the 756 unshifted warnings persisted.
 
-Both perturbations left 9,058 windows usable and quiet under all three calibrated controls. Persistent new forward warnings numbered 24, 239 and 510 for the norm, weighted and horizontal scores.
+At nominal exposure times, 208 of the 920 forward responses persisted for every direction of a one-unit translation. Different directions removed different warnings. A fixed direction per recording preserved at least 420 of the original responses. Including newly introduced responses, the minimum count was 456.
+
+Both perturbations together left 9,058 windows usable and quiet under all three calibrated controls. Persistent new forward warnings numbered 24, 239 and 510 for the norm, weighted and horizontal scores.
 
 On 11,092 matched windows, 100~ms of additional age reduced new forward warnings from 920 to 698, with 250 losses and 28 gains. Varying requests independently by $\pm25$~ms gave net reductions of 79 to 373 and rearward increases of 37 to 349, consistent with~(\ref{eq:age}).
 
