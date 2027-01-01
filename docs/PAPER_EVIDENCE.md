@@ -156,6 +156,8 @@ The [joint outcomes by direction and site](VIEW_DIRECTION.md) give the overlap b
 
 The [lateral timing comparison](VIEW_LATERAL_AGE.md) uses the same 2,692 windows. The [sign](../airwatch/view_aspect.py) is determined by the course relative to the bearing. Each path supplies both lateral shifts. The [counts](metrics/view_lateral_age.csv) report changes by left and right and by the sign relative to the added delay. Run `python -B -m airwatch.view_lateral_age` to repeat the calculation.
 
+The [margin diagnostic](VIEW_AGE_MARGIN.md) compares each nominal score with the length of the residual change under added age. It uses the two previously defined speed groups and does not change the threshold. [All counts and score summaries](metrics/view_age_margin.csv) can be checked with `python -B -m airwatch.view_age_margin`.
+
 ```powershell
 python -B -m airwatch.view_geometry
 python -B -m airwatch.view_geometry_lag

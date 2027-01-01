@@ -30,6 +30,8 @@ Of the 2,045 matched windows that gained a forward warning, 2,015 retained the w
 
 At the oblique site, 100 ms of unreported age also [changed warnings for lateral shifts](VIEW_LATERAL_AGE.md). Among 2,692 windows quiet in all four controls, 636 warnings disappeared when the added age opposed the shift in the horizontal bearing calculation. For the opposite shift 73 warnings appeared. All changes came from four paths. This is a retrospective calculation with exact image points.
 
+The [threshold margin check](VIEW_AGE_MARGIN.md) traced all these changes to the four paths with greater speed and longer midpoint range. For the opposed shift the nominal score had a median of 6.16 on those paths and 11.57 on the other six. The change in the residual vector had a median length of about 1.46 units in both groups.
+
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [example session](ROOFTOP_MANIFEST.md) is synthetic. An independent reference trajectory is necessary for absolute position errors.
 
 ## Verification
@@ -46,6 +48,7 @@ python -B -m unittest airwatch.test_view_panel airwatch.test_view_panel_stats ai
 python -B -m unittest airwatch.test_view_direction
 python -B -m unittest airwatch.test_view_aspect
 python -B -m unittest airwatch.test_view_lateral_age
+python -B -m unittest airwatch.test_view_age_margin
 python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_ideal airwatch.test_projection_age_equivalence
 python -B -m unittest airwatch.test_projection_direction airwatch.test_projection_alignment airwatch.test_projection_retiming
 python -B -m unittest airwatch.test_projection_geometry
