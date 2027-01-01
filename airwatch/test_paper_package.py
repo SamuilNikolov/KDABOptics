@@ -17,6 +17,30 @@ class PaperPackage(unittest.TestCase):
         for name in ('manuscript.pdf', 'outline.pdf'):
             self.assert_pdf((PAPER / name).read_bytes(), name)
 
+    def test_citations_and_cross_references(self):
+        def source(name):
+            text = (PAPER / name).read_text(encoding='utf8')
+            return re.sub(r'(?<!\\)%.*', '', text)
+
+        # Expand the section files in their actual reading order.
+        text = re.sub(r'\\input\{([^}]+)\}', lambda m: source(m[1] + '.tex'), source('main.tex'))
+        groups = re.findall(r'\\cite(?:\[[^]]*\])?\{([^}]+)\}', text)
+        first_use = list(dict.fromkeys(k.strip() for group in groups for k in group.split(',')))
+        self.assertTrue(first_use)
+        self.assertEqual(re.findall(r'\\bibitem\{([^}]+)\}', text), first_use)
+        labels = re.findall(r'\\label\{([^}]+)\}', text)
+        self.assertEqual(len(labels), len(set(labels)))
+        self.assertEqual(set(re.findall(r'\\(?:eq)?ref\{([^}]+)\}', text)), set(labels))
+
+    def test_publisher_identifiers(self):
+        citations = (PAPER / 'references.tex').read_text(encoding='utf8')
+        notes = (PAPER / 'README.md').read_text(encoding='utf8').split(
+            '## References checked for this version', 1)[1]
+        identifiers = re.findall(r'doi:\s*(10\.\d+/[^\s]+)\.\s*$', citations, re.M)
+        self.assertTrue(identifiers)
+        self.assertEqual(len(set(identifiers)), len(identifiers))
+        self.assertCountEqual(identifiers, re.findall(r'https://doi.org/([^)]+)', notes))
+
     def test_download_matches_public_sources(self):
         sources = {'main.tex', 'outline.tex', 'references.tex'}
         sources.update('sections/' + p.name for p in (PAPER / 'sections').glob('*.tex'))

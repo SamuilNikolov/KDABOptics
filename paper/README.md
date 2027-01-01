@@ -63,10 +63,14 @@ Run `python -B -S -m airwatch.rooftop_manifest docs/examples/synthetic_rooftop.j
 
 ## References checked for this version
 
-* The [FAA interference guide](https://www.faa.gov/about/office_org/headquarters_offices/avs/offices/afx/afs/afs400/afs410/GNSS/GPS_GNSS_Interference_Resource_Guide.pdf#page=24) describes how erroneous navigation information can affect ADS-B Out.
-* [Liu et al.](https://www.ion.org/publications/abstract.cfm?articleID=19749) describe an ADS-B approach to spoofing detection and localization. The draft uses only the scope described in the proceedings abstract.
-* [Baege et al.](https://journals.open.tudelft.nl/joas/article/view/7205) describe timing-based verification using ground receivers.
-* [Patrikar et al.](https://doi.org/10.1038/s41597-025-04775-6) describe the paired airport imagery and ADS-B data.
-* [Domine et al.](https://www.mdpi.com/1424-8220/25/3/783) describe camera calibration and projection of ADS-B records in their detection evaluation.
+The entries follow first citation order. The package checks compare citation keys, bibliography order, cross-references and DOI links. These checks complement the primary-source review below.
+
+* The [FAA interference guide, version 1.2, Section 3.3](https://www.faa.gov/about/office_org/headquarters_offices/avs/offices/afx/afs/afs400/afs410/GNSS/GPS_GNSS_Interference_Resource_Guide.pdf#page=22) explains how spoofing can affect the position in ADS-B Out. The qualification concerning dependence on GNSS matters because equipment configurations vary.
+* [Liu et al.](https://doi.org/10.33012/2024.19749) use a velocity estimate to screen abrupt position changes in the first stage of their method. See Algorithm 1 and Fig. 3 in the [authors' paper](https://web.stanford.edu/group/scpnt/gpslab/pubs/papers/Liu_ION_GNSS_2024_ADSB_Spoof_Detection.pdf). The constant-offset observation in our introduction follows from differencing two positions.
+* [Baege et al.](https://doi.org/10.59490/joas.2023.7205) compare reported aircraft locations with reception-time differences at multiple ground stations. The [full article](https://journals.open.tudelft.nl/joas/article/download/7205/5910?inline=1) describes the OpenSky data and sensor selection.
+* [Reck et al.](https://doi.org/10.1017/S1759078712000086) compare measured and expected radio arrival directions. We use only the method described in the publisher's abstract. Its performance is not a benchmark for a camera.
+* [Patrikar et al.](https://doi.org/10.1038/s41597-025-04775-6) describe the role of report projections in preparing image labels. See the [post-processing and label verification procedure](https://www.joaopadantas.com/files/patrikar2025image.pdf#page=4).
+* [Domine et al.](https://doi.org/10.3390/s25030783) evaluate infrared detections against projections of positions derived from ADS-B. See the [evaluation of the camera system](https://www.mdpi.com/1424-8220/25/3/783).
+* [Cloete et al.](https://doi.org/10.3390/s26247881) describe calibration on separate days, an estimated 0.3 s lag of their reference relative to their cameras and the selection of the scored sample in [Sections 3.2.4 and 3.2.5](https://www.mdpi.com/1424-8220/26/24/7881). The lag is specific to that study. Our imposed ages and the proposed rooftop timing budget have different meanings.
 * [FAA AC 20-165B, Appendix C, Section C.4.8 and Appendix D](https://www.faa.gov/documentlibrary/media/advisory_circular/ac_20-165b.pdf#page=97) distinguishes measurement, applicability and transmission epochs. The simulated age also accounts for the time to receipt.
 * [Forney, Section 5.2.1](https://ocw.mit.edu/courses/6-451-principles-of-digital-communication-ii-spring-2005/9c669af76ebf74ffe46645541f1ff6b3_chap_5.pdf#page=7) gives the Gaussian pairwise error probability. The [ideal observer comparison](../docs/PROJECTION_IDEAL.md) applies it to the two simulated position sequences after whitening.

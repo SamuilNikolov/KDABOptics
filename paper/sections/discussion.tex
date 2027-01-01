@@ -1,7 +1,9 @@
 \subsection{What a warning establishes}
 At constant velocity in level flight, a delay and its equivalent rearward displacement give identical positions. An oblique view can increase sensitivity to both while leaving their causes indistinguishable.
 
-The benefit of repeated timing measurements depends on how their errors arise. If each report carries the same clock offset, $V_n$ in~(\ref{eq:ageinfo}) stays constant as more reports arrive. With independent errors it falls in proportion to $1/n$. The gains in Table~\ref{tab:ageinfo} assume a separate measurement of the age of the position. A camera exposure stamp and the arrival time of a message alone do not provide that measurement.
+Cloete et al.\ estimated that their ADS-B reference lagged their cameras by about 0.3~s. They noted that camera calibration could absorb part of that lag~\cite{cloete}. We held the simulated camera pose fixed when varying report age. Fitting the rooftop camera pose to stationary landmarks would likewise keep report timing errors out of the fit.
+
+With a common clock offset, $V_n$ in~(\ref{eq:ageinfo}) stays constant as more reports arrive. With independent errors it falls as $1/n$. The gains in Table~\ref{tab:ageinfo} assume an age measurement that exposure and arrival times alone cannot supply.
 
 The distance in~(\ref{eq:bearing}) uses the same image and report as the warning and cannot confirm it independently. The 188 large estimates in one recording illustrate how a recurring image error can affect both quantities.
 
@@ -24,7 +26,7 @@ On complete encounters the rates averaged 3.09\% per window and 8.25\% per encou
 Withholding an aircraft model during threshold calibration does not remove its motion from detector development. The next simulation should reserve entire trajectories before training and retain all camera settings and weather variants of a trajectory in the same partition.
 
 \subsection{Proposed rooftop measurements}
-The first MicaPlex rooftop trial will assess whether we can bound the errors in a bearing comparison. We plan to record continuous video with a fixed lens and to log passive ADS-B receptions at their original cadence. We will retain the source timestamps and local receipt times before constructing a 1~Hz series. No field recording has yet qualified for this analysis.
+The first MicaPlex rooftop trial will assess whether we can bound the errors in a bearing comparison. We plan continuous video with a fixed lens and passive ADS-B recording. We will preserve source and receipt times before constructing a 1~Hz series. No field recording has yet qualified for this analysis.
 
 We will survey the camera center and landmarks in a common coordinate frame. Landmarks withheld from the pose fit will test the projection near the center and edges of the image before and after each recording. We propose a maximum residual of one scaled image unit, one fifth of the warning threshold, at either check. This criterion applies to the camera calibration. It does not bound the error in locating an aircraft within its image.
 
