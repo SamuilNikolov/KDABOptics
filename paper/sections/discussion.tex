@@ -1,13 +1,13 @@
 \subsection{What a warning establishes}
 At constant velocity in level flight, a delay and its equivalent rearward displacement give identical positions. An oblique view can increase sensitivity to both while leaving their causes indistinguishable.
 
-Cloete et al.\ estimated that their ADS-B reference lagged their cameras by about 0.3~s. They noted that camera calibration could absorb part of that lag~\cite{cloete}. We held the simulated camera pose fixed when varying report age. Fitting the rooftop camera pose to stationary landmarks would likewise keep report timing errors out of the fit.
+Cloete et al.\ estimated an ADS-B lag of about 0.3~s relative to their cameras. Calibration could absorb some of this lag~\cite{cloete}. We held camera pose fixed when varying report age. Surveyed landmarks allow a similar separation in the field.
 
 With a common clock offset, $V_n$ in~(\ref{eq:ageinfo}) stays constant. With independent errors it falls as $1/n$. Exposure and arrival times alone cannot supply the age measurement in Table~\ref{tab:ageinfo}.
 
-The warning and the distance in~(\ref{eq:bearing}) share the same image and report. The 188 large estimates in one recording illustrate why a distance estimate cannot independently confirm a warning.
+The distance in~(\ref{eq:bearing}) uses the same image and report as the warning. It cannot confirm the warning independently.
 
-Resolving ties increased both coverage and the unshifted warning rate. Independent identity labels would distinguish selection errors from errors in locating the aircraft within the image.
+Resolving ties raised coverage and control warnings. Independent labels could separate errors in track selection from errors in locating the aircraft in the image.
 
 Differencing paired fits conceals uncertainty along the viewing ray. Adding a constant $\mathbf h$ on identical reports changes $\mathbf z$ by $A\mathbf h$. Since $GA=I$, the fitted difference recovers $\mathbf h$ regardless of initial error.
 
@@ -23,7 +23,7 @@ With this boundary fixed, 57 of 64 repeats met the pooled 5\% limit. The mean ra
 On complete encounters the rates averaged 3.09\% per window and 8.25\% per encounter. All 64 repeats met the limit per window and none per encounter.
 
 \subsection{Validation on new trajectories}
-Only three passages supplied matched windows across all scenes. Reserving entire trajectories before training, including every view and weather variant, would permit an independent test of the directional difference.
+The nine rendered passages compare displacement directions within a view. Fig.~\ref{fig:ideal} compares sites for a fixed displacement. To include effects of aspect and background on tracking, we plan to render both views of each of the ten paths. We will select tracks separately and compare new warnings per scheduled window for 25~m forward, oblique minus near. Each path contributes one contrast over 96 histories. A second comparison will require identical contributing reports and quiet controls at both sites.
 
 \subsection{Proposed rooftop measurements}
 No field recording has yet qualified for this analysis. At MicaPlex we plan continuous video with a fixed lens and passive ADS-B reception, preserving source and receipt times before constructing a 1~Hz series.
@@ -32,8 +32,8 @@ We will survey the camera center and landmarks together. Before and after record
 
 Independently timed visible transitions will bracket each interval. At least two interior transitions will check the camera clock. The proposed 25~ms exposure budget includes timing variation across sensor rows and corresponds to 1.5~m of travel at 60~m/s. Where the position epoch cannot be bounded separately, we will report only sensitivity to assumed age.
 
-Reviewers will label tracks before seeing reports. We will retain missed and ambiguous encounters in coverage counts and log calibration failures separately. Dense traffic requires independent aircraft identities.
+Reviewers will mark entry before seeing reports. Each entry contributes three scheduled windows even if association fails. We will count radio-only encounters separately. Multiple aircraft in view will require independent identification.
 
-For qualified encounters we will displace report copies offline and measure changes in warnings, coverage and time to first warning. An unmodified report may itself be wrong. Classifying false alarms and measuring absolute error require an independently timed reference trajectory of known accuracy.
+With association fixed, we will shift report copies along and across the reported ground track. Even an unchanged report may be wrong. Classifying false alarms and measuring absolute error require an independently timed reference trajectory of known accuracy.
 
-We will summarize results by flight and session. Missingness and between-session variation will inform the sample size for an independent evaluation.
+Missing data and variation across flights and sessions will guide sample size for an independent evaluation.

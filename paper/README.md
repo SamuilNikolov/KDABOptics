@@ -64,9 +64,17 @@ The [print settings](../airwatch/paper_figure_style.py) select Times New Roman w
 
 To check a local rebuild, run `python -B paper/build.py Results/CheckA --source-only` and repeat in a fresh `Results/CheckB` directory. Compare SHA-256 hashes of the two ZIP files. The archive uses fixed entry dates and permissions and omits figure creation times. Repeated builds matched on the same system. Different fonts, dependencies or compression libraries can change the bytes. Compiled manuscript PDFs are outside this comparison.
 
+## What a new camera comparison would measure
+
+Sections IV-I, V-L and VI-C distinguish two questions. The nine simulated passages compare a rightward and a forward shift in the same recorded view. The [analytical calculation](../docs/VIEW_GEOMETRY.md) holds the forward shift fixed and compares sites on ten different paths. The two percentage point differences use different samples and timing corrections. Subtracting them would have no direct interpretation.
+
+The [planned recordings](../docs/VIEW_PANEL_PLAN.md) use the same ten paths and the fixed 500 ms correction. Each path contributes 96 histories and three windows per history to each site. Each view is scored separately. The primary difference uses all 2,880 scheduled windows per site, including failures to acquire a track. The restricted difference pools only identical contributing reports with two quiet controls. It is undefined on an empty set. Compare the number of paths contributing to each estimate. [No rendered observations on these paths are available yet.](../docs/VIEW_PANEL_STATUS.md)
+
 ## Proposed rooftop trial
 
 Section VI-D follows the [field protocol](../docs/ROOFTOP_VALIDATION.md). The limit of one scaled image unit at withheld landmarks and the 25 ms exposure budget are proposed eligibility criteria. Report age requires separate evidence. A failed clock check still permits an optical continuity measurement. An unshifted warning on a real flight cannot be called a false alarm solely because the report was left unchanged.
+
+An independent video review establishes the start of a field encounter. Retain all three scheduled windows of the secondary 1 Hz replay even if track selection or association fails. List radio-only encounters separately. Keep repeated views of one flight together and preserve session boundaries. Offline displacements follow the recorded ground track where available. Simulated displacements use the true horizontal course. An error in the reported track can therefore also change the direction of a field test offset.
 
 Run `python -B -S -m airwatch.rooftop_manifest docs/examples/synthetic_rooftop.json` to check the example. It contains one synthetic encounter and three windows. Passing the [manifest checks](../docs/ROOFTOP_MANIFEST.md) establishes completeness for review only. No rooftop trial results enter the paper.
 

@@ -1,6 +1,6 @@
 # Research status · 1 January 2027
 
-**Manuscript revision in progress.** The paper reports a simulation study. Sections IV-A and V-B now distinguish changes in availability from the recurrence of a warning in the same window across five scenes. The [source notes](../paper/README.md#references-checked-for-this-version) distinguish prior measurements from simulated timing conditions.
+**Manuscript revision in progress.** The paper reports a simulation study. Sections V-L and VI-C now distinguish the contrast between displacement directions within one view from the contrast between sites for a fixed displacement. The [source notes](../paper/README.md#references-checked-for-this-version) distinguish prior measurements from simulated timing conditions.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 
@@ -24,6 +24,8 @@ The 55 recordings repeat nine simulated passages. Each had some [overlap with th
 
 The [ten additional paths](VIEW_PANEL_STATUS.md) have analytical projections only. Storage constraints stopped the planned image acquisition before the first retained exposure. A [real landing](FLIGHT_RESEARCH.md) has uncertain timing and cannot validate absolute position error. The results do not identify spoofing or jamming as the cause of a discrepancy.
 
+With [exact image positions](VIEW_GEOMETRY.md), moving the camera from near the flight axis to an oblique site increased new warnings for 25 m forward from 163 to 2,214 per 2,880 scheduled windows. On the 2,746 windows with identical reports and quiet controls at both sites, the counts were 160 and 2,205. This calculation assumes a measurement is available at each required time.
+
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [example session](ROOFTOP_MANIFEST.md) is synthetic. An independent reference trajectory is necessary for absolute position errors.
 
 ## Verification
@@ -36,6 +38,7 @@ python -B -S -m unittest airwatch.test_paper_package airwatch.test_projection_fi
 python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_onset_figure airwatch.test_projection_support_figure
 python -B -m unittest airwatch.test_rooftop_manifest airwatch.test_landmarks airwatch.test_align_exposures airwatch.test_image_session
 python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay airwatch.test_single_schedule airwatch.test_view_geometry
+python -B -m unittest airwatch.test_view_panel airwatch.test_view_panel_stats airwatch.test_view_bearing airwatch.test_view_onset
 python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_ideal airwatch.test_projection_age_equivalence
 python -B -m unittest airwatch.test_projection_direction airwatch.test_projection_alignment airwatch.test_projection_retiming
 python -B -m unittest airwatch.test_projection_geometry

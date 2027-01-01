@@ -544,6 +544,50 @@ class Tables(unittest.TestCase):
             else:
                 self.assertEqual(count(low, 'reference_windows'), 0)
 
+    def test_camera_sites_and_same_reports(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        body = body.split(r'\subsection{Camera placement with exact image points}')[1]
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        metrics = ROOT/'docs/metrics'
+
+        def find(table, condition='nominal', axis='along', shift=25, **where):
+            fields = dict(condition=condition, axis=axis, shift_m=str(shift), **where)
+            with (metrics/f'view_{table}.csv').open(encoding='utf8') as f:
+                row, = [r for r in csv.DictReader(f) if all(r[k] == v for k, v in fields.items())]
+            return row
+
+        pair = find('geometry_contrast')
+        flights, n, common = (int(pair[k]) for k in ('flights', 'scheduled', 'common'))
+        self.assertEqual((flights, n, int(pair['improved'])), (10, 10*96*3, 10))
+        self.assertEqual(int(pair['common_flights']), flights)
+        near, oblique = (find('geometry', view=v) for v in ('near', 'oblique'))
+        self.assertEqual({int(x['neither']) for x in (near, oblique)}, {37})
+        self.assertIn(f"from {int(near['new']):,} near the axis to {int(oblique['new']):,}", body)
+        self.assertIn(f"{float(pair['difference_pp']):.1f} percentage points over {n:,} windows", body)
+        self.assertIn(f"{float(pair['omit_flight_low_pp']):.1f}--{float(pair['omit_flight_high_pp']):.1f}", body)
+        self.assertIn(f"Packet loss precluded {near['neither']}", body)
+        self.assertIn(f"Unshifted counts were {near['control_warning']} and {oblique['control_warning']}", body)
+        self.assertIn(f"all {n:,} windows & {int(near['new']):,} near axis & {int(oblique['new']):,}", outline)
+        self.assertIn(f"On {common:,} windows with identical reports and quiet controls", body)
+        self.assertIn(f"{common:,} windows quiet at both sites & {int(pair['common_near']):,} near axis "
+                      f"& {int(pair['common_oblique']):,} oblique", outline)
+        for axis, field in [('along', 'median_abs_change_m'), ('right', 'median_abs_m')]:
+            r = find('geometry_contrast', axis=axis)
+            self.assertEqual(int(r['common']), common)
+            self.assertIn(f"from {int(r['common_near']):,} to {int(r['common_oblique']):,}", body)
+            a, b = (find('bearing', axis=axis, view=v) for v in ('near', 'oblique'))
+            self.assertEqual({int(a['paired']), int(b['paired'])}, {n-int(near['neither'])})
+            self.assertIn(f"from {float(a[field]):.2f} to {float(b[field]):.2f}~m", body)
+        delay = find('geometry', 'late100', view='oblique')
+        raw = find('geometry', 'receipt', 'control', 0, view='oblique')
+        self.assertIn(f"{int(delay['new']):,} of {n:,}", body)
+        self.assertIn(f"{int(raw['warning']):,} unshifted warnings", body)
+        left, right, older = (find('onset', c, view=v, shape='step')
+                              for c, v in [('nominal', 'near'), ('nominal', 'oblique'), ('late100', 'oblique')])
+        self.assertIn(f"{left['incremental_4s']} of {n//3} histories", body)
+        self.assertIn(f"{right['incremental_4s']} obliquely", body)
+        self.assertIn(f"reduced the latter count to {older['incremental_4s']}", body)
+
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('A 25~m forward shift introduced')]

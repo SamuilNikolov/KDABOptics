@@ -140,7 +140,9 @@ python -B -m airwatch.projection_support_figure Results/Projection-Fig3.png
 
 **Analytical response to a change in viewpoint and report age.** Each bar represents 2,880 scheduled four-receipt windows from ten newly specified trajectories. Panel A counts unshifted warnings. Panels B and C count warnings introduced by shifting the same included reports 25 m ahead or behind. The near-axis and oblique views have the same midpoint range. Image positions are exact. No detector contributes to this figure.
 
-The [analytical results](VIEW_GEOMETRY.md) are separate from the ten-table audit. NumPy alone can reconstruct all 82 rows from the specified relative geometry, motion and timing draws. The figure also requires Matplotlib.
+The [analytical results](VIEW_GEOMETRY.md) are separate from the audit of 15 tables above. NumPy can reconstruct the 82 rows in the geometry, site comparison and timing change summaries from the specified relative geometry, motion and timing draws. The figure also requires Matplotlib.
+
+The [paper tests](../airwatch/test_paper_tables.py) compare Section V-L with [counts by site](metrics/view_geometry.csv), [paired counts](metrics/view_geometry_contrast.csv), [signed distances](metrics/view_bearing.csv) and [time to first warning](metrics/view_onset.csv). At nominal timing, loss removed the same 37 windows in both views. The 2,843 remaining windows include 97 that warned in at least one control. Requiring both controls to be quiet leaves 2,746. The primary comparison still divides by 2,880. The [planned rendering study](VIEW_PANEL_PLAN.md) may lose additional windows at optical selection or measurement.
 
 ```powershell
 python -B -m airwatch.view_geometry
