@@ -11,6 +11,12 @@ We scored three disjoint windows per history, reporting coverage and warnings pe
 
 A \emph{new warning} required a quiet control with identical contributing reports. Each recording and history defined an encounter. Any usable window could trigger a warning. A new encounter warning required three matched windows and a quiet control throughout. Only the experiment supplies this control.
 
+\subsection{Sensitivity to track selection}
+The primary analysis withheld a decision when tracks tied for the most appearances. To assess the effect of this rule, we assigned one of the tied tracks to each unresolved recording. We kept that choice fixed across all 96 histories and all displacements. The recordings with a unique leader retained their original tracks.
+
+We first required every tied track to supply the same nearest exposure for a given report. This restriction isolates the effect of changing the image coordinates. We then let each track supply its own nearest exposure. For each assignment we divided unshifted warnings by the number of usable windows under that assignment. The extremes bound the rates attainable by a fixed choice among the leaders on these recordings. They require no assumption about which candidate represents the aircraft.
+
+\subsection{Alternative scores and thresholds}
 Exploratory scores used the horizontal and vertical components $x,y$ of the scaled mean residual. We tested $|x|$ and $\sqrt{x^2+(0.6y)^2}$. The weight 0.6 is the ratio of horizontal to vertical report error standard deviations. It neglects perspective and optical and timing errors.
 
 For each aircraft model we set thresholds at the 95th percentile of usable controls from the other four models. We also tested $S$ at the 99th percentile. We used rank $1+\lceil q(n-1)\rceil$ at quantile $q$ for $n$ scores. We rechecked visibility after height shifts of $\pm25$~m.

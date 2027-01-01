@@ -1,8 +1,8 @@
 # Research status · 1 January 2027
 
-**Manuscript revision in progress.** The paper reports a simulation study. The next revision addresses the effect of resolving tied optical tracks on coverage and unshifted warnings.
+**Manuscript revision in progress.** The paper reports a simulation study. Sections IV–VI now address the effect of resolving tied optical tracks on coverage and unshifted warnings.
 
-[Six-page manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
+[Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 
 ## What the camera comparison establishes
 
@@ -22,7 +22,7 @@ The next evaluation needs unseen rendered paths and a [synchronized rooftop pilo
 
 ## Verification
 
-The six manuscript pages and outline were inspected after compilation. The source package includes both plotted figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,081 aggregate rows and three figure inputs. The following focused checks cover the paper and the two supplementary analyses. Replaying individual observations requires the private archives.
+The seven manuscript pages and outline were inspected after compilation. The source package includes both plotted figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,081 aggregate rows and three figure inputs. The following focused checks cover the paper and both track-selection analyses. Replaying individual observations requires the private archives.
 
 ~~~powershell
 python -B -S -m airwatch.paper_audit

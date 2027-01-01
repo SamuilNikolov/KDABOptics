@@ -330,7 +330,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-612 | P0 | Done | How much can one unresolved track change the comparison? | [Fixed candidate choices](PROJECTION_SELECTION.md). Across 110,592 assignments on common exposures every passage favored rightward over forward. Even the minimum unshifted warning rate was 8.07% of usable windows. |
 | KD-613 | P0 | Done | Does the unshifted warning penalty remain when each track uses its own exposures? | [Candidate-specific exposure results](PROJECTION_SELECTION_SUPPORT.md). The lowest rate was 1,313/15,358 (8.55%) across 110,592 assignments. All exceeded the original 6.81%. |
 | KD-614 | P0 | Done | Can readers retrieve all manuscript inputs from the published archive? | [Package tests](../airwatch/test_paper_package.py) verify file membership, source bytes, input paths from both entry points and PDF file boundaries. |
-| KD-615 | P0 | Active | What does withholding tied tracks cost in coverage and unshifted warnings? | Reconcile both fixed-choice analyses with the manuscript and inspect the rebuilt documents. |
+| KD-615 | P0 | Done | What does withholding tied tracks cost in coverage and unshifted warnings? | [Manuscript](../paper/manuscript.pdf), Sections IV–VI. Both rates and the lower bound on the directional contrast were checked against public summaries. All seven pages and the outline were reviewed. |
+| KD-616 | P0 | Active | What can a warning establish when report time is uncertain? | Connect the measurement model, paired results and timing limit in the abstract and interpretation. Check timing values and inspect the typeset paper. |
 
 ## How to use this board
 

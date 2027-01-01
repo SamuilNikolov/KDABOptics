@@ -320,6 +320,43 @@ class Tables(unittest.TestCase):
         for k in ('common_usable', 'control_warn', 'control_mixed', 'from_mixed'):
             self.assertIn(f"{int(r[k]):,}", para)
 
+    def test_fixed_assignment_bounds(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        prefix = record('projection_prefix', category='tied', axis='control', shift_m=0)
+        primary = record('report_projection', axis='control', shift_m=0)
+        tied = record('projection_set', sky='all', axis='control', shift_m=0)
+        two, three = int(prefix['two']), int(prefix['more'])
+        self.assertEqual((two, three), (12, 3))
+        self.assertEqual(2*two + 3*three, int(tied['leaders']))
+        choices = 2**two * 3**three
+        self.assertIn(f'{choices:,}'.replace(',', '{,}'), body)
+
+        def fixed(stem):
+            with (ROOT/'docs/metrics'/(stem+'.csv')).open(encoding='utf8') as f:
+                return {r['metric']: r for r in csv.DictReader(f)
+                        if r.get('policy', 'recording') == 'recording'}
+
+        shared = fixed('projection_selection')
+        own = fixed('projection_selection_support')
+        a, b = shared['control'], own['control']
+        self.assertEqual(int(a['usable']), int(primary['usable']) + int(tied['common_usable']))
+        self.assertEqual(a['usable'], b['common_usable'])
+        self.assertEqual(a['low_total'], own['common_control']['low_total'])
+        self.assertEqual(int(b['gains_within_rate']), 0)
+        for data in (shared, own):
+            self.assertEqual(int(data['control']['choices']), choices)
+            self.assertEqual(data['control']['original'], primary['warnings'])
+            contrast = data['right_minus_forward']
+            self.assertEqual(contrast['low_positive'], primary['passages'])
+            self.assertIn(f"at least {int(contrast['low_total']):,} more new warnings", body)
+        for w, u in ((primary['warnings'], primary['usable']),
+                     (a['low_total'], a['usable']), (b['low_warnings'], b['low_usable'])):
+            rate = f'{100*int(w)/int(u):.2f}' + r'\%'
+            self.assertIn(f'{int(w):,} of {int(u):,} ({rate})' if w != primary['warnings']
+                          else f'{int(w):,} of {int(u):,} usable controls warned ({rate})', body)
+            self.assertIn(rate, outline)
+
     def test_age_and_displacement(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')

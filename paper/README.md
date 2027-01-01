@@ -30,6 +30,8 @@ The [warning unit comparison](../docs/PROJECTION_COMMON_ENCOUNTER.md) uses the s
 
 Run `python -B -S -m unittest airwatch.test_paper_package` to check the published download. The tests compare the archived LaTeX files byte for byte with this checkout, follow the input and figure paths from both entry points, reject extra files and check PDF boundaries. Rebuild and inspect both PDFs after a revision. The package checks alone cannot verify the rendered contents.
 
+The [fixed assignment comparison](../docs/PROJECTION_SELECTION.md) and [track-specific exposures](../docs/PROJECTION_SELECTION_SUPPORT.md) in Sections IV–VI address the 15 unresolved recordings. The table tests compare both rates with their own denominators and check the smallest difference between rightward and forward counts across assignments.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.
