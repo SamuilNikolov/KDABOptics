@@ -1,6 +1,6 @@
 # Research status · 1 January 2027
 
-**Manuscript revision in progress.** The paper reports a simulation study. Sections IV–VI now cover both the ambiguity of optical track selection and the conditions under which independent timing information can help separate delay from displacement.
+**Manuscript revision in progress.** The paper reports a simulation study. It describes the overlap with detector development, sensitivity to track selection and the conditions under which independent timing information can separate delay from displacement.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 
@@ -18,17 +18,20 @@ A simulated fixed camera on the MicaPlex roof overlooks Daytona Beach Internatio
 
 ## Limits and remaining work
 
-The 55 recordings repeat nine simulated passages used during detector development. The [ten additional paths](VIEW_PANEL_STATUS.md) have analytical projections only. Storage constraints stopped the planned image acquisition before the first retained exposure. A [real landing](FLIGHT_RESEARCH.md) has uncertain timing and cannot validate absolute position error. The results do not identify spoofing or jamming as the cause of a discrepancy.
+The 55 recordings repeat nine simulated passages. Each had some [overlap with the detector development schedule](TRAINING_PHASE.md). At 1,090 of 1,179 evaluation instants, the training cache included the same aircraft within 50 ms of its simulated circuit phase. This establishes repeated motion. The images could differ. The evaluation reuses 864 report schedules across 5,280 replays, with three windows per replay.
+
+The [ten additional paths](VIEW_PANEL_STATUS.md) have analytical projections only. Storage constraints stopped the planned image acquisition before the first retained exposure. A [real landing](FLIGHT_RESEARCH.md) has uncertain timing and cannot validate absolute position error. The results do not identify spoofing or jamming as the cause of a discrepancy.
 
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Check camera geometry on withheld landmarks, bound exposure and report times independently, mark tracks before inspecting reports and retain missing outcomes. An independent reference trajectory is necessary for absolute position errors.
 
 ## Verification
 
-The seven manuscript pages and outline were inspected after compilation. The source package includes both plotted figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,081 aggregate rows and three figure inputs. The following focused checks cover the paper and both track-selection analyses. Replaying individual observations requires the private archives.
+The eight manuscript pages and outline were inspected after compilation. The source package includes both plotted figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,081 aggregate rows and three figure inputs. The following focused checks cover the paper, recording schedule and track-selection analyses. Replaying individual observations requires the private archives.
 
 ~~~powershell
 python -B -S -m airwatch.paper_audit
-python -B -S -m unittest airwatch.test_paper_package
+python -B -S -m unittest airwatch.test_paper_package airwatch.test_projection_figure
+python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay airwatch.test_single_schedule airwatch.test_view_geometry
 python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_ideal airwatch.test_projection_age_equivalence
 python -B -m unittest airwatch.test_projection_selection_support airwatch.test_projection_selection airwatch.test_projection_set airwatch.test_paper_tables
 ~~~

@@ -333,7 +333,8 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-615 | P0 | Done | What does withholding tied tracks cost in coverage and unshifted warnings? | [Manuscript](../paper/manuscript.pdf), Sections IV–VI. Both rates and the lower bound on the directional contrast were checked against public summaries. All seven pages and the outline were reviewed. |
 | KD-616 | P0 | Done | What can a warning establish when report time is uncertain? | [Manuscript](../paper/manuscript.pdf), Eq. (8) and Table IV. Verified all eight probabilities against the [age measurement study](PROJECTION_TIME_INFORMATION.md) and reviewed the rebuilt paper and outline. |
 | KD-617 | P1 | Done | Can both figures be read at publication size and in grayscale? | [Figure checks](../paper/README.md#figure-verification). Inspected both figures in color and grayscale, verified embedded Times New Roman labels above 8 pt and reproduced both vector figures and the archive byte for byte on the same system. |
-| KD-618 | P0 | Active | Can a reader reconstruct the statistical units and track selection from the methods? | Trace the 55 recordings, 96 histories and 15,840 windows from the study design. Explain the detector and what was shared with training. |
+| KD-618 | P0 | Done | Can a reader reconstruct the statistical units and track selection from the methods? | [Manuscript](../paper/manuscript.pdf), Sections III–V. Verified 864 schedules, 5,280 replays and 15,840 windows. Added the motion overlap audit, first-camera replay and Silhouette comparison. |
+| KD-619 | P0 | Ready | How should a rooftop trial distinguish a timing failure from an image or position error? | Reconcile the proposed field measurements with the [rooftop protocol](ROOFTOP_VALIDATION.md). Specify what can be assessed without independent position truth and how to count failed or ambiguous observations. |
 
 ## How to use this board
 

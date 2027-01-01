@@ -37,6 +37,66 @@ def table(stem):
 
 
 class Tables(unittest.TestCase):
+    def test_replication_and_motion_overlap(self):
+        design = (ROOT/'paper/sections/design.tex').read_text(encoding='utf8')
+        methods = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
+        with (ROOT/'docs/metrics/training_phase.csv').open(encoding='utf8') as f:
+            groups = {r['group']: r for r in csv.DictReader(f)}
+        inventory = groups['all']
+        self.assertEqual(groups['no_overlap']['passages'], '0')
+        self.assertEqual(inventory['passages'], groups['overlap']['passages'])
+        self.assertEqual(int(inventory['ticks']), 131*int(inventory['passages']))
+        self.assertIn(f"{int(inventory['within_50ms']):,} of the {int(inventory['ticks']):,} instants", design)
+        with (ROOT/'docs/metrics/weather_grid_scores.csv').open(encoding='utf8') as f:
+            grid = [r for r in csv.DictReader(f) if r['profile'] == 'guarded'
+                    and r['grouping'] == 'all' and r['value'] == 'all']
+        self.assertEqual(len({r['weather'] for r in grid}), 5)
+        for r in grid:
+            self.assertEqual((r['configurations'], r['passages'], r['types']),
+                             (inventory['configs'], inventory['passages'], '5'))
+        recordings = sum(int(r['configurations']) for r in grid)
+        self.assertEqual(recordings, int(inventory['recordings']))
+        with (ROOT/'docs/metrics/projection_ideal.csv').open(encoding='utf8') as f:
+            timing, = [r for r in csv.DictReader(f) if (r['schedule'], r['contrast'], r['coordinates'],
+                       r['lag_ms'], r['receipts']) == ('received', 'velocity', 'xyz', '100', '12')]
+        histories = int(timing['draws'])
+        schedules = int(inventory['passages'])*histories
+        self.assertEqual(schedules, int(timing['sequences']))
+        replays = recordings*histories
+        windows = replays*int(timing['receipts'])//4
+        self.assertEqual(windows, int(record('report_projection', axis='control', shift_m=0)['windows']))
+        self.assertIn(f"{histories} histories of 12 scheduled receipts", design)
+        self.assertIn(f"{schedules} distinct schedules", methods)
+        self.assertIn(f"{recordings} recordings gave {replays:,} replays", methods)
+        self.assertIn(f"{windows:,} scheduled windows per displacement", methods)
+
+    def test_schedule_and_tracking_sensitivity(self):
+        design = (ROOT/'paper/sections/design.tex').read_text(encoding='utf8')
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        with (ROOT/'docs/metrics/single_replay.csv').open(encoding='utf8') as f:
+            for r in csv.DictReader(f):
+                self.assertEqual(r['exact'], r['common'])
+                self.assertIn(f"{int(r['common']):,} exposure slots", design)
+                self.assertIn(f"{int(r['left_n']) - int(r['common'])} first-camera exposures", body)
+        with (ROOT/'docs/metrics/single_schedule.csv').open(encoding='utf8') as f:
+            full = {r['axis']: r for r in csv.DictReader(f) if r['profile'] == 'guarded'
+                    and r['group'] == 'all' and r['shift_m'] in ('0', '25')}
+        a = full['control']
+        self.assertIn(f"from {int(a['common_usable']):,} to {int(a['full_usable']):,}", body)
+        counts = [int(full[k]['full_warnings']) for k in ('control', 'along', 'right')]
+        self.assertIn(f"{counts[0]:,}, {counts[1]:,} and {counts[2]:,} warnings", body)
+        with (ROOT/'docs/metrics/report_projection.csv').open(encoding='utf8') as f:
+            alt = {r['axis']: r for r in csv.DictReader(f) if r['profile'] == 'bundled'
+                   and r['clock'] == 'shared' and r['shift_m'] in ('0', '25')}
+        c = alt['control']
+        self.assertIn(f"{int(c['warnings']):,} unshifted warnings in {int(c['usable']):,}", body)
+        for key in ('right', 'along'):
+            r = alt[key]
+            self.assertEqual(c['usable'], r['matched'])
+            self.assertEqual(int(c['warnings']) + int(r['gained_alerts']) - int(r['lost_alerts']),
+                             int(r['warnings']))
+            self.assertIn(f"introduced {int(r['gained_alerts']):,}", body)
+
     def test_abstract(self):
         src = (ROOT/'paper/sections/abstract.tex').read_text(encoding='utf8')
         control = record('report_projection', axis='control', shift_m=0)

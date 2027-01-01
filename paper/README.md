@@ -34,6 +34,12 @@ The [fixed assignment comparison](../docs/PROJECTION_SELECTION.md) and [track-sp
 
 Table IV compares two possible causes of the same apparent position error. The [age measurement analysis](../docs/PROJECTION_TIME_INFORMATION.md) provides the hypothetical timing data for Eq. (8). Its four- and twelve-report schedules reuse the same 8,744 received positions. The tests verify each entry and the maximum contribution of the positions to the combined result. Run `python -B -m unittest airwatch.test_projection_time_information airwatch.test_projection_age_equivalence airwatch.test_projection_ideal` for the underlying calculations.
 
+## Recording and report schedules
+
+Sections III–V draw on the [camera layout](../docs/WEATHER_LAYOUT.md), [optical measurement description](../docs/OPTICAL_PROVENANCE.md), [development data audit](../docs/TRAINING_PHASE.md), [first-camera replay](../docs/SINGLE_SCHEDULE.md) and [both tracker summaries](../docs/metrics/report_projection.csv). The public summaries use `guarded` for Guarded and `bundled` for Silhouette. A configuration names a pair of views. The primary comparison uses only the first camera on the shared exposure schedule.
+
+The nine passages each have 96 simulated report histories. Reusing these across the 55 recordings gives 5,280 replays and 15,840 disjoint four-receipt windows per condition. Report histories, camera settings and repeated rendering of the same motion are different levels of replication. The table tests trace the totals and both tracking configurations to the public summaries. Replaying the underlying images requires private data and weights.
+
 ## Figure verification
 
 Fig. 1 uses the [two-sided displacement curves](../docs/metrics/projection_thresholds.csv). Fig. 2 uses the separate [analytical camera comparison](../docs/metrics/view_geometry.csv). Run `python -B -S -m unittest airwatch.test_projection_figure` to check the counts and denominators behind the plots. The figures use different markers and line patterns or solid and hatched bars so the series remain distinguishable in grayscale.

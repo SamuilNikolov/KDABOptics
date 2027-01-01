@@ -1,18 +1,25 @@
 \subsection{Camera recordings}
-In Unreal Engine we modeled a camera on the MicaPlex roof overlooking Daytona Beach International Airport (KDAB). We recorded nine passages of five aircraft models under eleven camera configurations ($5^\circ$--$9^\circ$ horizontal fields of view). Each configuration included noon, backlight, rain, sunset and layered clouds. Exposure varied by scene. Recordings lasted 16~s at $1280\times720$ pixels and a nominal 30 frames/s.
+We modeled a fixed camera on the MicaPlex roof overlooking Daytona Beach International Airport (KDAB) in Unreal Engine. The simulated aircraft were an Airbus A320neo, a Boeing 737-900, a Cessna 172P and two Diamond twins, the DA42 and DA62. A passage denotes a particular aircraft and segment of its simulated circuit. Eleven camera configurations covered nine passages. The first camera's horizontal field of view ranged from $5^\circ$ to $9^\circ$.
 
-We used the first camera of a recorded pair. Processing its images alone reproduced the original track outputs on all 26,247 common exposures. The nine passages overlapped the motion used in detector development.
+For each configuration we rendered five scenes covering noon, backlight, rain, sunset and layered clouds. Lighting and exposure varied with the scene. Thus, a comparison between scenes also includes changes in illumination and camera settings. Each of the 55 recordings lasted 16~s at $1280\times720$ pixels and a nominal 30 frames/s.
+
+The recordings came from a two-camera experiment. We used images from the first camera only, retaining the 26,247 exposure slots present in both streams. Replaying the first camera alone at these times reproduced every recorded track output. We also checked the effect of restoring the 64 available first-camera exposures omitted by the pairing rule.
 
 \subsection{Aircraft selection and image measurement}
-From grayscale intensity and temporal change the detector estimated a bounding box and the image coordinates of the aircraft model origin. This \emph{anchor} need not coincide with a visible feature. A reweighted linear fit over the preceding 220~ms estimated each coordinate at the current exposure.
+The detector scored $96\times56$ pixel patches with two channels, grayscale intensity and change from earlier images. Separate regression outputs estimated the center of the bounding box and the projection of the aircraft model origin. We call the latter point the \emph{anchor}. Its training label came from the simulated camera geometry. The point need not coincide with a visible feature or the location of an aircraft antenna.
+
+The tracker associated candidates by predicted image position and size. For each anchor coordinate we fitted a line to the preceding 220~ms of observations, including the current exposure. We used the residuals to reweight the fit once and evaluated it at the current exposure. Successive estimates therefore share observations.
 
 At 2~s we retained the most frequent track in the first 60 exposure slots, requiring 15 or more appearances and a strict lead. Selection used neither reports nor aircraft type. The camera framed one intended subject.
 
-The primary tracker (Guarded) used foreground proposals and rechecked unmatched tracks. We retained the original track identifier through any gaps.
+We evaluated two tracking configurations on the same images. We report Guarded in detail and use Silhouette as a sensitivity check. Guarded used a longer interval to measure image change after initialization, a foreground proposal network and an additional image search for unmatched tracks. Neither configuration required a type decision. We retained the original track identifier through any gaps.
+
+\subsection{Overlap with detector development}
+We compared the evaluation passages with the cached examples for the Guarded proposal network. For each passage we sampled 131 instants at 10~Hz from 1.5 through 14.5~s. At 1,090 of the 1,179 instants, the cache contained an example of the same aircraft within 50~ms of the same point in its circuit. All nine passages overlapped. This check measures repeated motion across the recorded training and evaluation schedules. It cannot establish pixel duplication or verify which examples contributed to the final weights.
 
 \subsection{Simulated reports}
-Each passage supplied 96 simulated report histories shared across recordings. We scheduled 12 receipts at 1~Hz from 3~s with independent 15\% loss. We sampled positions 500~ms before receipt with uniform $\pm50$~ms jitter. Gaussian errors east, north and up had standard deviations of 3, 3 and 5~m and lag-one correlation $\rho=0.9^5$. We also tested $\rho=0$ and 0.9 with the same initial errors and standardized innovations.
+For each passage we generated 96 histories of 12 scheduled receipts at 1~Hz from 3 through 14~s. We imposed independent 15\% loss and sampled positions 500~ms before receipt with uniform $\pm50$~ms jitter. Gaussian errors east, north and up had standard deviations of 3, 3 and 5~m and lag-one correlation $\rho=0.9^5$. We also tested $\rho=0$ and 0.9 with the same initial errors and standardized innovations.
 
-The median delay estimated from analytical stereo observations of other aircraft on separate turns supplied the age correction. We also sampled the target position 100~ms earlier without changing this correction.
+The median delay estimated from analytical stereo observations of other aircraft on separate turns supplied the age correction. These aircraft shared the imposed 500~ms delay with the target. We also sampled the target position 100~ms earlier without changing this correction.
 
 We shifted only the reports by 5, 10, 15, 20, 25, 40, 60 and 100~m along and across the true horizontal course. The primary comparison used $\pm25$~m, positive forward and to the right.
