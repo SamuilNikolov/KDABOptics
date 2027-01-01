@@ -588,6 +588,33 @@ class Tables(unittest.TestCase):
         self.assertIn(f"{right['incremental_4s']} obliquely", body)
         self.assertIn(f"reduced the latter count to {older['incremental_4s']}", body)
 
+    def test_joint_site_changes(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        folder = ROOT/'docs/metrics'
+        with (folder/'view_direction.csv').open() as f:
+            row, = [r for r in csv.DictReader(f) if (r['scope'], r['condition']) == ('within_age', 'nominal')]
+        with (folder/'view_direction_cells.csv').open() as f:
+            cells = {(x['near'], x['oblique']): int(x['windows']) for x in csv.DictReader(f)
+                     if (x['scope'], x['condition']) == ('within_age', 'nominal')}
+        self.assertEqual(len(cells), 16)
+        self.assertEqual(sum(cells.values()), int(row['eligible']))
+        kept = cells['right', 'both']
+        lost = cells['right', 'forward']
+        self.assertEqual((cells['neither', 'forward'], cells['neither', 'both']), (1, 0))
+        gains = kept+lost+1
+        self.assertEqual((gains, 0), (int(row['forward_gain']), int(row['forward_loss'])))
+        self.assertEqual(gains, int(row['oblique_forward'])-int(row['near_forward']))
+        self.assertIn(f'Of the {gains:,} windows that gained a forward warning, {kept:,} retained '
+                      f'the rightward warning, {lost} lost it and one had none at either site', body)
+        self.assertIn(f"Across all {int(row['matched']):,} usable windows", body)
+        with (folder/'view_bearing.csv').open() as f:
+            r, = [x for x in csv.DictReader(f)
+                  if (x['view'], x['axis'], x['shift_m'], x['condition']) == ('oblique', 'along', '25', 'nominal')]
+        self.assertEqual(r['paired'], row['matched'])
+        self.assertEqual((r['orientation_flips'], r['wrong_orientation']), ('0', '0'))
+        self.assertIn(f"median magnitude of {float(r['median_abs_change_m']):.2f}~m", discussion)
+
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('A 25~m forward shift introduced')]

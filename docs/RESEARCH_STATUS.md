@@ -1,6 +1,6 @@
 # Research status · 1 January 2027
 
-**Manuscript revision in progress.** The paper reports a simulation study. Sections V-L and VI-C now distinguish the contrast between displacement directions within one view from the contrast between sites for a fixed displacement. The [source notes](../paper/README.md#references-checked-for-this-version) distinguish prior measurements from simulated timing conditions.
+**Manuscript revision in progress.** The paper reports a simulation study. Sections V-L and VI-A now explain how a change of viewing angle affects sensitivity to a forward shift and the interpretation of a signed distance. The [source notes](../paper/README.md#references-checked-for-this-version) distinguish prior measurements from simulated timing conditions.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 
