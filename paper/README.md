@@ -12,7 +12,9 @@ Run from the repository root with Python, Matplotlib, and Tectonic. Choose a new
 python -B paper/build.py Results/PlansReview
 ```
 
-Open `outline.pdf` and `main.pdf` in the output directory. The accompanying `PLANS-LaTeX.zip` contains both LaTeX entry points, section files, references and two generated vector figures. It can be opened as an independent LaTeX project. Select `main.tex` for the paper. To build just the portable package, add `--source-only`. To compile offline after caching TeX resources, use `--cached`.
+Open `outline.pdf` and `main.pdf` in the output directory. The accompanying `PLANS-LaTeX.zip` contains both LaTeX entry points, section files, references and three vector figures. It can be opened as an independent LaTeX project. Select `main.tex` for the paper. To build just the portable package, add `--source-only`. To compile offline after caching TeX resources, use `--cached`.
+
+The current nine-page draft uses US Letter, two columns and the margins in the [IEEE/ION PLANS preparation instructions](https://www.ion.org/plans/author-resource-center-preparation.cfm). The author block remains a placeholder. This is a working copy.
 
 To verify all four numerical tables directly against the public summaries, run `python -B -S -m unittest airwatch.test_paper_tables`. Table I counts warnings over all 15,840 scheduled windows and over the usable subset. A missing comparison contributes to the first denominator only and has no warning decision. Table II retains the same windows when substituting the simulated reference point. Table III restricts displaced cases to windows with a common quiet control under all three calibrated rules. The [weighting comparison](../docs/PROJECTION_WEIGHT.md) gives the totals on each rule’s own support. The [margin replay](../docs/PROJECTION_WEIGHT_MARGIN.md) applies the proposed timing and alignment allowances. The same test command checks the two-component error and [uncertainty ellipse](../docs/PROJECTION_VECTOR_COVARIANCE.md) results in Section V.
 
@@ -58,9 +60,11 @@ The nine passages each have 96 simulated report histories. Reusing these across 
 
 ## Figure verification
 
-Fig. 1 uses the [two-sided displacement curves](../docs/metrics/projection_thresholds.csv). Fig. 2 uses the separate [analytical camera comparison](../docs/metrics/view_geometry.csv). Run `python -B -S -m unittest airwatch.test_projection_figure` to check the counts and denominators behind the plots. The figures use different markers and line patterns or solid and hatched bars so the series remain distinguishable in grayscale.
+Fig. 1 uses the [two-sided displacement curves](../docs/metrics/projection_thresholds.csv). Fig. 2 illustrates the [signed distance calculation](../airwatch/bearing_figure.py) for straight, level flight. Fig. 3 uses the separate [analytical camera comparison](../docs/metrics/view_geometry.csv). Run `python -B -S -m unittest airwatch.test_projection_figure airwatch.test_bearing_figure` to check the two numerical series and the diagram geometry.
 
-The [print settings](../airwatch/paper_figure_style.py) select Times New Roman when installed, then Liberation Serif or STIXGeneral. Both vector PDFs use a nominal width of 7.23 inches with labels of 8.15 points or larger. The published figures were checked at the final full text width and in grayscale. The LaTeX archive contains the vector PDFs, so compiling the download does not require the plotting fonts.
+At 39° and 70 m/s in Fig. 2, the perpendicular distance for a 25 m rightward shift decreases from 19.43 to 15.02 m when the report is 100 ms older. For the 25 m leftward shift the magnitude increases to 23.83 m. This example holds course and speed fixed. Section V-L uses the actual simulated motion, position errors and both image coordinates for its [lateral timing comparison](../docs/VIEW_LATERAL_AGE.md). The sign of a horizontal contribution alone does not determine the warning.
+
+The [print settings](../airwatch/paper_figure_style.py) select Times New Roman when installed, then Liberation Serif or STIXGeneral. Each vector PDF uses a nominal width of 7.23 inches with labels of 8.15 points or larger. The published figures were checked at the final full text width and in grayscale. The LaTeX archive contains the vector PDFs, so compiling the download does not require the plotting fonts.
 
 To check a local rebuild, run `python -B paper/build.py Results/CheckA --source-only` and repeat in a fresh `Results/CheckB` directory. Compare SHA-256 hashes of the two ZIP files. The archive uses fixed entry dates and permissions and omits figure creation times. Repeated builds matched on the same system. Different fonts, dependencies or compression libraries can change the bytes. Compiled manuscript PDFs are outside this comparison.
 

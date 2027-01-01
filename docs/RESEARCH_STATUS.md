@@ -1,6 +1,6 @@
 # Research status · 1 January 2027
 
-**Manuscript revision in progress.** The paper reports a simulation study. Sections V-L and VI-A now explain how a change of viewing angle affects sensitivity to a forward shift and the interpretation of a signed distance. The [source notes](../paper/README.md#references-checked-for-this-version) distinguish prior measurements from simulated timing conditions.
+**Manuscript revision in progress.** The paper reports a simulation study. Fig. 2 shows how additional report age can mask a lateral displacement or make it more apparent. Section V-L gives the paired analytical comparison and identifies the four paths responsible for the changes. The [source notes](../paper/README.md#references-checked-for-this-version) distinguish prior measurements from simulated timing conditions.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 
@@ -34,11 +34,11 @@ The next evaluation needs unseen rendered paths and a [synchronized rooftop pilo
 
 ## Verification
 
-The eight manuscript pages and outline were inspected after compilation. The source package includes both plotted figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,143 aggregate rows across 15 tables and three figure inputs. The following focused checks cover the paper, recording schedule and track-selection analyses. Replaying individual observations requires the private archives.
+The nine manuscript pages and outline were inspected after compilation. The source package includes all three vector figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,143 aggregate rows across 15 tables and three evidence plot inputs. The following focused checks cover the paper, recording schedule and track-selection analyses. Replaying individual optical observations requires the private archives.
 
 ~~~powershell
 python -B -S -m airwatch.paper_audit
-python -B -S -m unittest airwatch.test_paper_package airwatch.test_projection_figure
+python -B -S -m unittest airwatch.test_paper_package airwatch.test_projection_figure airwatch.test_bearing_figure
 python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_onset_figure airwatch.test_projection_support_figure
 python -B -m unittest airwatch.test_rooftop_manifest airwatch.test_landmarks airwatch.test_align_exposures airwatch.test_image_session
 python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay airwatch.test_single_schedule airwatch.test_view_geometry

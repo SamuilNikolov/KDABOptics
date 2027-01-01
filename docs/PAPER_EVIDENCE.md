@@ -91,6 +91,8 @@ The [five-scene checks](PROJECTION_SKY_OVERLAP.md) reconcile the marginal counts
 | [Detector development](metrics/training_phase.csv) | 3 | Motion overlap and proximity accounting across nine passages |
 | [Camera A reproduction](metrics/single_replay.csv) | 2 | Exposures, retained tracks, coordinate and label agreement |
 | [Standalone schedule](metrics/single_schedule.csv) | 20 | Support and warning transitions against the primary comparison |
+| [Rendered settings](metrics/projection_sky.csv) | 50 | Timed matches, marginal warning counts and agreement with pooled counts |
+| [Recurrence](metrics/projection_sky_overlap.csv) | 12 | Matched support, occurrence bounds, eligibility and directional transitions |
 
 For example, the same 5,973 new warnings at 100 m rightward represent 95.0% of windows with identical reports, 53.8% of usable controls or 37.7% of all scheduled windows. The denominator determines which question each fraction answers.
 
@@ -99,6 +101,12 @@ This audit checks arithmetic and consistency across public summaries. It cannot 
 ## Candidate results paragraph
 
 We compared aircraft tracks selected from images without ADS-B input with the projected positions of simulated 1 Hz ADS-B reports in 55 KDAB recordings. The recordings represent nine simulated passages under multiple camera and weather configurations. At a fixed threshold the Guarded profile supported 11,102 of 15,840 scheduled four-report comparisons. Of these, 6.8% triggered warnings without an injected offset, 14.6% with a 25 m forward offset and 100% with a 25 m rightward offset. Calibrating the threshold on the other aircraft seeds reduced the unshifted warning fraction to 1.7% but also reduced the rightward response to 26.6%. At 100 m rightward displacement, only 49.8% of scheduled comparisons remained usable. These results identify a tradeoff between directional sensitivity, false warnings and the availability of optical evidence. A detectable shift cannot be characterized by distance alone.
+
+## Manuscript figures and supplementary plots
+
+The figure numbers below identify the original evidence plots. In the [manuscript](../paper/manuscript.pdf), Fig. 1 is the response plot, Fig. 2 is the bearing diagram and Fig. 3 is the analytical site comparison labeled S1 below. The time-to-alert and availability plots are supplementary.
+
+The new bearing diagram follows the horizontal projection in Section IV-D. Run `python -B -S -m unittest airwatch.test_bearing_figure` to verify the perpendicular projection, lateral sign reversal and marked example. To regenerate the vector figure, run `python -B -m airwatch.bearing_figure Results/Bearing.pdf` with a fresh output path.
 
 ## Figure 1
 

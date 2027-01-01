@@ -615,6 +615,27 @@ class Tables(unittest.TestCase):
         self.assertEqual((r['orientation_flips'], r['wrong_orientation']), ('0', '0'))
         self.assertIn(f"median magnitude of {float(r['median_abs_change_m']):.2f}~m", discussion)
 
+    def test_lateral_shifts_at_two_ages(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        para, = [p for p in body.split('\n\n') if p.startswith('For the lateral comparison,')]
+        folder = ROOT/'docs/metrics'
+        with (folder/'view_lateral_age.csv').open() as f:
+            data = {(x['site'], x['displacement']): x for x in csv.DictReader(f) if x['group'] == 'all'}
+        a, b = data['oblique', 'opposed'], data['oblique', 'reinforced']
+        self.assertEqual({r['eligible'] for r in data.values()}, {a['eligible']})
+        self.assertIn(f"{int(a['eligible']):,} windows had four quiet controls", para)
+        self.assertEqual((a['gained'], b['lost']), ('0', '0'))
+        self.assertIn(f"removed {a['lost']} of {int(a['nominal']):,} warnings", para)
+        self.assertIn(f"added {b['gained']} to the original {int(b['nominal']):,}", para)
+        self.assertEqual((data['near', 'opposed']['lost'], data['near', 'reinforced']['gained']), ('1', '1'))
+        self.assertEqual((data['near', 'opposed']['gained'], data['near', 'reinforced']['lost']), ('0', '0'))
+        self.assertIn('one warning disappeared and one appeared', para)
+        with (folder/'view_lateral_age_difference.csv').open() as f:
+            rows_by_group = {x['group']: x for x in csv.DictReader(f) if x['site'] == 'oblique'}
+        self.assertEqual([rows_by_group[g]['lower'] for g in ('all', 'approach', 'recession')], ['4', '2', '2'])
+        self.assertTrue(all(x['higher'] == '0' for x in rows_by_group.values()))
+        self.assertIn('four paths, two approaching and two receding', para)
+
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('A 25~m forward shift introduced')]

@@ -9,7 +9,8 @@ import zipfile
 
 HERE = Path(__file__).resolve().parent
 PROJECT = HERE.parent
-FIGURES = {'response': 'airwatch.projection_figure', 'ideal': 'airwatch.view_geometry_figure'}
+FIGURES = {'response': 'airwatch.projection_figure', 'bearing': 'airwatch.bearing_figure',
+           'ideal': 'airwatch.view_geometry_figure'}
 SECTIONS = ('abstract', 'introduction', 'observation', 'design', 'statistics', 'results',
             'discussion', 'conclusion')
 

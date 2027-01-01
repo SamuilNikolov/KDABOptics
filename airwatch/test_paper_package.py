@@ -44,7 +44,7 @@ class PaperPackage(unittest.TestCase):
     def test_download_matches_public_sources(self):
         sources = {'main.tex', 'outline.tex', 'references.tex'}
         sources.update('sections/' + p.name for p in (PAPER / 'sections').glob('*.tex'))
-        figures = {'figures/response.pdf', 'figures/ideal.pdf'}
+        figures = {'figures/response.pdf', 'figures/bearing.pdf', 'figures/ideal.pdf'}
         with zipfile.ZipFile(PAPER / 'PLANS-LaTeX.zip') as archive:
             self.assertCountEqual(archive.namelist(), sources | figures)
             self.assertIsNone(archive.testzip())

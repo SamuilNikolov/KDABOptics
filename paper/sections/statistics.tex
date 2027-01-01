@@ -42,6 +42,19 @@ where $H$ denotes the east and north components. We averaged $z_i$ over the same
 
 Let $\alpha_i$ be the clockwise horizontal angle from the bearing, reversed for approaching motion, to the course. With the same pairs and sign convention, an injected forward component $d_F$ and rightward component $d_R$ change the oriented distance by $d_F\sin\alpha_i+d_R\cos\alpha_i$ per pair. We compared the window estimate with $d_R$.
 
+An uncorrected delay changes this distance even if the course is straight. Substituting~(\ref{eq:age}) for the forward component gives the approximate contribution
+\[
+ (d_F-v\delta t)\sin\alpha_i+d_R\cos\alpha_i .
+\]
+The delay term can add to or oppose the lateral term (Fig.~\ref{fig:bearing}). Their signs describe one horizontal component. The warning still uses both image coordinates in~(\ref{eq:score}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/bearing.pdf}
+\caption{Effect of an additional 100~ms of report age in level flight at 70~m/s. Panel A shows the horizontal geometry of a 25~m rightward shift. The older report lies 7~m behind the shifted position. The dashed segment is perpendicular to the bearing. Panel B shows the magnitude of this distance for separate 25~m rightward and leftward shifts as the angle to the course varies. With no extra delay the magnitudes coincide. The square marks the example in panel A.}
+\label{fig:bearing}
+\end{figure*}
+
 \subsection{Horizontal displacement over an encounter}
 To estimate a constant horizontal displacement $\mathbf d$ over a complete encounter, we formed $A$ with rows $\mathbf n_i=(b_{N,i},-b_{E,i})$ and stacked the distances in~(\ref{eq:bearing}) before sign reversal in $\mathbf z$. For rank two, the least-squares estimate is $\hat{\mathbf d}=G\mathbf z$, where $G=(A^\mathsf{T}A)^{-1}A^\mathsf{T}$. We repeated the fit on the same reports with exact bearings at measurement time.
 
@@ -96,3 +109,5 @@ Only the mean of the age measurements differs between hypotheses. We averaged $\
 
 \subsection{Separate camera placement calculation}
 For ten other paths we projected exact aircraft positions from two sites of equal height and midpoint range. The angle to the course axis was $5.4^\circ$--$13.6^\circ$ near the axis and $30.7^\circ$--$49.9^\circ$ obliquely. The sites shared a $16.5^\circ$ horizontal field and 96 histories per path. With a fixed 500~ms age correction we compared views for the same 25~m forward shift (Fig.~\ref{fig:ideal}).
+
+In a retrospective comparison we applied separate 25~m leftward and rightward shifts at both sites. We classified each shift by whether its contribution to the signed distance opposed or reinforced the effect of 100~ms of extra age. We used the midpoint course and bearing, then checked the sign against the actual horizontal motion over 100~ms at each report. We required identical contributing reports and quiet controls at both ages and sites. For each shift we counted windows that gained or lost a warning when we increased report age.
