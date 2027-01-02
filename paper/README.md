@@ -38,7 +38,7 @@ The [exposure tie study](../docs/PROJECTION_FRAME_TIE.md) verifies the frame sel
 
 The [frame comparison](../docs/PROJECTION_FRAME_SUPPORT.md) in Sections IV-G and V-I follows the original 920 new forward warnings over nested time intervals. At ±1 ms all 523 windows with at least two fixed pairs kept every pair fixed. Of the 397 with no fixed pair, 361 still warned throughout. At ±25 ms none retained two fixed pairs, yet 828 warnings persisted. The [public check](../airwatch/test_projection_frame_support.py) reconciles the text and aggregates with the earlier retiming and tie results.
 
-The [starting offset analysis](../docs/PROJECTION_FRAME_PHASE.md) repeats the ±1 ms comparison over a full frame period. The public verification command checks the 13 isolated cuts and 12 open intervals, the original event totals, the weighted losses and the passage omission ranges. Each offset uses its own initial warning set.
+Sections IV-G and V-I repeat the ±1 ms comparison over a full frame period. The [starting offset analysis](../docs/PROJECTION_FRAME_PHASE.md) explains why 36 losses at zero offset can accompany a mean loss of 3.54 over the interval. Each offset uses its own initial warning set. The public verification command checks the 13 isolated cuts and 12 open intervals, the original event totals, the weighted losses, passage omission ranges and paper text.
 
 The [64 repeat simulations](../docs/PROJECTION_REPEATS.md) in Sections IV and V use the original nine passages. The table tests also check the rightward and forward counts, the difference per scheduled window and both sets of repeat statistics. The standard deviations quantify variability from drawing target reports again while retaining the same camera observations and estimated delays.
 

@@ -73,8 +73,9 @@ class FrameSupportTest(unittest.TestCase):
         self.assertEqual(sum(small['changed', str(k)]['nominal'] for k in range(5)), 0)
         n = sum(small['same', str(k)]['nominal'] for k in range(5))
         switched = small['same', '0']
-        self.assertIn(r'Even over $\pm1$~ms, '+f"{switched['nominal']} of the original {n} had no "
-                      f"fixed pair and {switched['persistent']} of those warnings persisted", body)
+        lost = switched['nominal']-switched['persistent']
+        self.assertEqual(small['same', '2+']['persistent'] + switched['nominal'], n)
+        self.assertIn(f"{lost} of {n} new forward warnings failed to persist", body)
         wide = cells['along', 25, 25]['same', '0']
         self.assertIn(f"In {wide['persistent']} of these windows the reports stayed the same "
                       "but no pair stayed fixed", body)

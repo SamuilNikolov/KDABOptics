@@ -77,6 +77,20 @@ class PhaseTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             summary(raw, [{**groups[0], 'loss_integral': 1800}, *groups[1:]], *earlier)
 
+    def test_manuscript(self):
+        root = Path(__file__).resolve().parents[1]/'paper/sections'
+        body = (root/'results.tex').read_text(encoding='utf8')
+        design = (root/'statistics.tex').read_text(encoding='utf8')
+        data = published()['along', 25]
+        orig, avg = data['original'], data['averages']
+        lo, hi = data['ranges']['lost']
+        self.assertIn(r'from $-1/60$ to $1/60$~s', design)
+        self.assertIn(r'a further $\pm1$~ms', design)
+        self.assertIn(f"{orig['lost']} of {orig['nominal']} new forward warnings "
+                      +r"failed to persist over $\pm1$~ms", body)
+        self.assertIn(f"losses ranged from {lo} to {hi}. The initial count averaged "
+                      f"{avg['nominal']} and the loss averaged {float(avg['lost']):.2f}", body)
+
     def test_published_tables(self):
         text = (Path(__file__).resolve().parents[1]/'docs/PROJECTION_FRAME_PHASE.md').read_text(encoding='utf8')
         names = {('control', 0): 'Unchanged', ('along', 25): '25 m forward',

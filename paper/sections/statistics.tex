@@ -69,7 +69,7 @@ With the bearings fixed, horizontal report errors contribute covariance $K$ to $
 Here $\sigma=3$~m and $\rho=0.9^5$. Indices retain gaps in the schedule. We tested the nominal 95\% ellipse, $\hat{\mathbf d}^\mathsf{T}C^{-1}\hat{\mathbf d}\leq-2\ln(0.05)$, and repeated the test with $\rho=0$. Both omit optical and timing errors.
 
 \subsection{Repeated measurements}
-The pooled rate gives greater weight to passages with more recordings. For rates per usable window, availability also affects the weights. We therefore also averaged the nine passage rates with equal weights and omitted each passage in turn. The omission ranges describe sensitivity to the composition of this sample. We drew 64 further sets of errors, losses and jitter, pairing the forward and rightward 25~m shifts. Variation across repeats is conditional on the same images and age estimates. Neither calculation provides a confidence interval for performance on future flights.
+Pooling gives greater weight to passages with more recordings or, for rates per usable window, more usable observations. We also averaged the nine passage rates equally and omitted each passage in turn. We drew 64 further sets of errors, losses and jitter, pairing the forward and rightward 25~m shifts. Omission ranges describe sensitivity to passage selection. Repeats retain the images and age estimates. Neither gives confidence limits for future flights.
 
 For unshifted reports we used exact bearings at measurement time to compare $|\bar z|$ with $1.96s$, where $s^2=|I|^{-2}\sum_{i,j\in I}K_{ij}$. We retained the original image measurements for the warning and compared exceedance rates in warned and quiet windows.
 
@@ -92,9 +92,11 @@ We measured $t_e-t_q$ and $t_e-t_m$ before screening windows. After scoring, we 
 
 On the same optical track we then requested the exposure nearest the exact simulated epoch $t_m$, including jitter. With 100~ms of added age, $t_m$ moved 100~ms earlier while $t_q$ stayed fixed. We required identical contributing reports under both rules at both ages.
 
-For each timing rule we subtracted the warning rate at nominal age from that at increased age. Within each repeat we took the difference between these changes, exact minus estimated. On all matched windows we counted unshifted warnings, displaced warnings and new warnings relative to each condition's own control. For the paired comparison in Table~\ref{tab:epoch}, we required quiet controls under both rules at both ages.
+In each repeat we compared changes in warning rate (increased minus nominal age) between timing rules, exact minus estimated. On matched windows we counted unshifted warnings, displaced warnings and new warnings relative to each condition's own control. Table~\ref{tab:epoch} requires quiet controls under both rules at both ages.
 
-We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested the boundaries and the intervening intervals and separately reversed the tie rule. A pair stayed fixed if the same report contributed with the same frame throughout.
+We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested each boundary and intervening interval and separately reversed the tie rule. A fixed pair used the same report and frame throughout.
+
+We shifted all requests together from $-1/60$ to $1/60$~s. At each starting offset we counted initial warnings that failed to persist over a further $\pm1$~ms. We averaged by interval length and included isolated boundaries in the range.
 
 We modeled misalignment by translating both mean residuals equally before weighting. For control and displaced scores $S_0$ and $S_d$, a new warning persists for all translations of length at most $B$ exactly when $S_0<5-B$ and $S_d\geq5+B$. The bounds follow by maximizing the control norm and minimizing the displaced norm over the disk. We required matched reports at every exposure choice and used $B=1$.
 

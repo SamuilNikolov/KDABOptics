@@ -14,7 +14,7 @@ Section VI-D and the [rooftop protocol](ROOFTOP_VALIDATION.md) distinguish timin
 
 Section V-I reports a different pattern on the [simulated optical tracks](PROJECTION_FRAME_SUPPORT.md). Over ±25 ms, 825 of 828 persistent new forward warnings retained their reports with no exposure choice fixed throughout. Even at ±1 ms, 397 of the original 920 forward warnings had no fixed pair. The discrete clock schedule puts some requests exactly midway between frames. The frequency of such ties on the roof remains unknown.
 
-The [starting alignment comparison](PROJECTION_FRAME_PHASE.md) tests this dependence directly. The ±1 ms interval lost 36 of the 920 new forward warnings at the original alignment. Varying the initial request time over one frame period gave a mean of 3.54 losses from 909 initial warnings. The loss count ranged from zero to 44. This calculation holds the images and tracking fixed.
+The [starting alignment comparison](PROJECTION_FRAME_PHASE.md) in Sections IV-G and V-I tests this dependence directly. The ±1 ms interval lost 36 of the 920 new forward warnings at the original alignment. Varying the initial request time over one frame period gave a mean of 3.54 losses from 909 initial warnings. The loss count ranged from zero to 44. This calculation holds the images and tracking fixed.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 
