@@ -1,5 +1,6 @@
 """Numerical examples for the optical methods. No weights or recordings required."""
 import unittest
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -22,6 +23,15 @@ class MockLens:
 
 
 class OpticalMeasurement(unittest.TestCase):
+    def test_paper_describes_detector_and_selection(self):
+        body = (Path(__file__).resolve().parents[1]/'paper/sections/design.tex').read_text(encoding='utf8')
+        for phrase in (r'Four convolutional layers processed $96\times56$ pixel patches',
+                       r'exposures nearest 0.6 and 1.2~s earlier', 'one foreground logit',
+                       '220~ms', 'same two-dimensional residual magnitudes',
+                       'slots 0 through 59', 'at least 15 appearances and a strict lead',
+                       'Selection used neither reports nor type calls'):
+            self.assertIn(phrase, body)
+
     def test_change_at_regular_exposures(self):
         # A monotone ramp makes the shorter lag visible. A second pixel
         # repeats its current value only at the longer lag.

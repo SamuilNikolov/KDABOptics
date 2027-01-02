@@ -8,7 +8,7 @@ The [abstract](sections/abstract.tex) separates two questions. The first asks ho
 
 ## Verify the published evidence
 
-The [optical methods supplement](../docs/OPTICAL_MEASUREMENT.md) traces Section III-B from image differencing through the anchor fit and track selection. It includes numerical examples with synthetic inputs and a separate check against the private camera replay.
+The [optical methods supplement](../docs/OPTICAL_MEASUREMENT.md) gives the channel normalization, search thresholds and regression weights behind Section III-B. The [numerical examples](../airwatch/test_optical_measurement.py) use constructed inputs. A separate check repeats selection on archived detections with their type calls removed.
 
 From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11 or later. This command uses only the standard library. It checks all six numerical tables, the inputs and geometry of the three figures, the timing comparisons, citation order, internal references and agreement between the LaTeX files and the downloadable archive. Failed or skipped checks give a nonzero exit status.
 
