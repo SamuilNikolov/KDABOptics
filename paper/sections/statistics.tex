@@ -94,7 +94,7 @@ On the same optical track we then requested the exposure nearest the exact simul
 
 For each timing rule we subtracted the warning rate at nominal age from that at increased age. Within each repeat we took the difference between these changes, exact minus estimated. On all matched windows we counted unshifted warnings, displaced warnings and new warnings relative to each condition's own control. For the paired comparison in Table~\ref{tab:epoch}, we required quiet controls under both rules at both ages.
 
-We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested the grid and its midpoints and separately reversed the tie rule.
+We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested the boundaries and the intervening intervals and separately reversed the tie rule. A pair stayed fixed if the same report contributed with the same frame throughout.
 
 We modeled misalignment by translating both mean residuals equally before weighting. For control and displaced scores $S_0$ and $S_d$, a new warning persists for all translations of length at most $B$ exactly when $S_0<5-B$ and $S_d\geq5+B$. The bounds follow by maximizing the control norm and minimizing the displaced norm over the disk. We required matched reports at every exposure choice and used $B=1$.
 

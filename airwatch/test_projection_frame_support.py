@@ -1,5 +1,6 @@
 """Public window counts, exact clock cells and tie reconciliation."""
 from itertools import combinations
+from pathlib import Path
 import unittest
 
 from .projection_frame_support import ARMS, RADII, check, read, ticks
@@ -64,3 +65,16 @@ class FrameSupportTest(unittest.TestCase):
         for malformed in (rows[:-1], [*rows, rows[0]]):
             with self.assertRaises(ValueError):
                 check(malformed, parent)
+
+    def test_paper_counts(self):
+        body = (Path(__file__).resolve().parents[1]/'paper/sections/results.tex').read_text(encoding='utf8')
+        cells = check(read('projection_frame_support'), read('projection_retiming'))
+        small = cells['along', 25, 1]
+        self.assertEqual(sum(small['changed', str(k)]['nominal'] for k in range(5)), 0)
+        n = sum(small['same', str(k)]['nominal'] for k in range(5))
+        switched = small['same', '0']
+        self.assertIn(r'Even over $\pm1$~ms, '+f"{switched['nominal']} of the original {n} had no "
+                      f"fixed pair and {switched['persistent']} of those warnings persisted", body)
+        wide = cells['along', 25, 25]['same', '0']
+        self.assertIn(f"In {wide['persistent']} of these windows the reports stayed the same "
+                      "but no pair stayed fixed", body)

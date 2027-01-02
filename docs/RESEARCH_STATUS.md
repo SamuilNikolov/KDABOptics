@@ -12,7 +12,7 @@ Section IV now identifies the populations for [Tables I–VI](../paper/README.md
 
 Section VI-D and the [rooftop protocol](ROOFTOP_VALIDATION.md) distinguish timing coverage, frame selection and warning stability. A [three-report example](ROOFTOP_EPOCH.md#two-stable-pairs-can-accompany-a-change-in-the-warning) retains two exposures and all three reports while the third frame changes the warning. No camera or radio records from the rooftop enter this check.
 
-The [archived frame comparison](PROJECTION_FRAME_SUPPORT.md) found a different pattern. Of 828 persistent new forward warnings over ±25 ms, 825 retained their reports with no exposure choice fixed throughout. Among the 920 original forward warnings, none had a mixture of two or more fixed pairs and a changing frame at unchanged membership at any tested radius. The constructed example therefore has no measured forward frequency in that subset.
+Section V-I reports a different pattern on the [simulated optical tracks](PROJECTION_FRAME_SUPPORT.md). Over ±25 ms, 825 of 828 persistent new forward warnings retained their reports with no exposure choice fixed throughout. Even at ±1 ms, 397 of the original 920 forward warnings had no fixed pair. The discrete clock schedule puts some requests exactly midway between frames. The frequency of such ties on the roof remains unknown.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 

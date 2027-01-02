@@ -485,6 +485,7 @@ class Tables(unittest.TestCase):
 
         shared = fixed('projection_selection')
         own = fixed('projection_selection_support')
+        self.assertIn(f"{choices:,} track assignments", outline)
         a, b = shared['control'], own['control']
         self.assertEqual(int(a['usable']), int(primary['usable']) + int(tied['common_usable']))
         self.assertEqual(a['usable'], b['common_usable'])
@@ -576,7 +577,7 @@ class Tables(unittest.TestCase):
             self.assertLessEqual(int(r['joint']), min(int(r['translation_only']), int(r['timing_only'])))
             self.assertEqual(int(r['timing_only']) - int(r['joint']), int(r['lost']))
         self.assertIn(f"Of {fwd['nominal']} new forward warnings, {common['all_offsets']} persisted", body)
-        self.assertIn(f"{fwd['timing_only']} over independent offsets", body)
+        self.assertIn(f"{fwd['timing_only']} persisted over independent offsets", body)
         self.assertIn(f"{fwd['joint']} forward and {int(right['joint']):,} of "
                       f"{int(right['nominal']):,} rightward warnings", body)
         self.assertIn(f"{ctrl['joint']} of the {ctrl['nominal']} unshifted warnings", body)
