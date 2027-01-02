@@ -1,0 +1,6 @@
+group,windows,pairs,different,equal_distance,earlier,later,within_25ms,control,quiet,forward_gain,forward_loss,right_gain
+no_pair,4451,0,0,0,0,0,0,0,0,0,0,0
+single_same,287,287,0,0,0,0,286,0,0,0,0,0
+single_different,0,0,0,0,0,0,0,0,0,0,0,0
+usable_same,10902,36871,0,0,0,0,36807,750,10152,918,50,10152
+usable_different,200,665,240,23,97,143,537,6,194,2,1,194

@@ -18,6 +18,8 @@ The [covariance sensitivity calculation](PROJECTION_AGE_CALIBRATION.md) in Secti
 
 Sections II-B and VI-D distinguish report applicability from the time at which coordinates were sampled. An accurate timestamp cannot by itself show that the position was current. If a timing source has the same distribution under delay and displacement, its power equals its false displacement probability. The [calculation](PROJECTION_AGE_DECISION.md) assumes the source actually responds to the added age.
 
+An [exposure audit](PROJECTION_PICK.md) recovered the original image assignment for all 37,823 simulated matches. In 240 matches the selected track supplied a different frame from the nearest recorded exposure. These pairs fell in 200 usable windows, which accounted for two of 920 new forward warnings. The original decisions were left unchanged.
+
 [Section V-A](../paper/sections/results.tex) assigns each of the 4,738 unavailable control windows to the first step leaving fewer than two pairs. The [counts](PROJECTION_SUPPORT.md) are 4,320 tied selections, 205 windows lost to packet loss, nine to missing exposures and 204 to missing observations on the selected track. The proposed field procedure in Section VI-D therefore checks timing on both the recording and the track. These simulated counts used the original timing rule.
 
 The [exposure check](ROOFTOP_TRACK.md) reconstructs the nearest observation on the selected track for each contributing report in both pilot conditions. The constructed recording has 12 bounded pairs. Nine remain eligible on the track, three windows retain timing support and two use identical reports. No field results enter these counts.
