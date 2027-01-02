@@ -15,6 +15,7 @@ A simulated fixed camera on the MicaPlex roof overlooks Daytona Beach Internatio
 * **Discrepancy magnitude.** The median absolute error for a 25 m rightward displacement was 1.68 m. All 188 unshifted warnings with an apparent discrepancy of at least 25 m came from one recording. [Bearing estimates](PROJECTION_BEARING.md) · [Error concentration](PROJECTION_DISPLAY_REFERENCE.md)
 * **Timing.** Exchanging 100 ms of added report age for a rearward shift proportional to speed changed only five of 11,102 decisions. For a 25 m step, 268 forward and 3,375 rightward responses preceded the control by the four-second deadline. These times omit camera delivery and processing. [Age comparison](PROJECTION_AGE_EQUIVALENCE.md) · [Onset](PROJECTION_ONSET.md)
 * **Exposure timing.** Of 37,823 matched requests, 99.49% selected an exposure within 25 ms of the request, while 26.70% did so relative to the simulated position epoch. The [age correction audit](PROJECTION_CLOCK_AUDIT.md) separates calibration, jitter and frame selection. These repeated matches precede window screening.
+* **Timing within a decision.** In 3,195 of 11,102 usable windows no contributing pair met the 50 ms tolerance against the simulated position epoch. This included 282 of the 920 new forward warnings. Adding 100 ms of age increased the count of windows without any such pair to 7,739. [Retrospective comparison](PROJECTION_EPOCH_SUPPORT.md)
 * **Ambiguous tracks.** The primary analysis withheld 15 recordings with tied optical candidates. Across 110,592 fixed assignments, the lowest unshifted warning rate was 8.07% using [common exposures](PROJECTION_SELECTION.md) and 8.55% using [each track's own exposures](PROJECTION_SELECTION_SUPPORT.md). No forced choice matched the original control rate.
 * **Independent timing.** An ideal observer with the true trajectory chose correctly between 100 ms of added age and a speed-dependent rearward shift with probability 50.56% over twelve scheduled reports. Giving it a separate age measurement with a 100 ms standard deviation increased this to 94.29% with independent errors or 69.16% with one shared offset. These are [analytical probabilities](PROJECTION_TIME_INFORMATION.md) under specified noise models. No timing device was evaluated.
 * **Camera alignment.** Of 920 new forward warnings, 172 persisted under [both exposure and alignment changes](PROJECTION_ALIGNMENT.md). At nominal times, 208 persisted in every direction of a one-unit image translation. Holding one direction throughout each recording [retained at least 420](PROJECTION_DIRECTION.md). Different windows can lose their warnings at different directions.
@@ -41,6 +42,8 @@ All ten manuscript pages and the one-page outline were inspected after compilati
 
 ~~~powershell
 python -B -S -m airwatch.paper_audit
+python -B -S -m airwatch.projection_epoch_support
+python -B -S -m unittest airwatch.test_projection_epoch_support
 python -B -S -m unittest airwatch.test_paper_package airwatch.test_projection_figure airwatch.test_bearing_figure
 python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_onset_figure airwatch.test_projection_support_figure
 python -B -m unittest airwatch.test_rooftop_manifest airwatch.test_landmarks airwatch.test_align_exposures airwatch.test_image_session
