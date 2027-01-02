@@ -81,7 +81,8 @@ def evaluate(b, distances, keep, codes, targets):
     return out
 
 
-def visit(origin, blocks, vectors, bearings, view):
+def inputs(origin, blocks, vectors, bearings, view):
+    """Verify masks, original warnings and constant shifts before comparing fit schedules."""
     slots, raw = bearings.execute("SELECT slots,bearings FROM exposures WHERE id=? AND clock='shared'",
                                   (view,)).fetchone()
     b = unpack(raw, '<f8', 96, 12, 2)
@@ -118,7 +119,11 @@ def visit(origin, blocks, vectors, bearings, view):
             np.testing.assert_allclose(shift[valid], -targets[valid], atol=1e-8, rtol=0.)
         else:
             require((shift[valid] == 0).all())
-    return evaluate(b, distances, keep, codes, targets)
+    return b, distances, keep, codes, targets
+
+
+def visit(origin, blocks, vectors, bearings, view):
+    return evaluate(*inputs(origin, blocks, vectors, bearings, view))
 
 
 def reconstruct(root):
