@@ -685,6 +685,20 @@ class Tables(unittest.TestCase):
         rate = 100*int(b['within_25ms'])/int(b['measured'])
         self.assertIn(f'{rate:.1f}'+r'\% of matched exposures', discussion)
 
+    def test_position_epoch_agreement_within_windows(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        with (ROOT/'docs/metrics/projection_epoch_support.csv').open() as f:
+            data = {(x['clock'], x['group']): x for x in csv.DictReader(f) if x['group'] != 'cell'}
+        good, every, partial, none = [data['shared', g] for g in ('usable', 'every', 'partial', 'none')]
+        older = data['late100', 'none']
+        self.assertIn(f"{int(good['usable']):,} usable windows contained {int(good['reports']):,} pairs", body)
+        a, b, c, d = [int(x['windows']) for x in (every, partial, none, older)]
+        self.assertEqual(a+b+c, int(good['usable']))
+        self.assertIn(f"all pairs met it in {a:,} windows, some in {b:,} and none in {c:,}", body)
+        self.assertIn(f"{none['control']} of {good['control']} control warnings", body)
+        self.assertIn(f"{none['new_forward']} of {good['new_forward']} new forward warnings", body)
+        self.assertIn(f"{d:,} windows had no pair within tolerance", body)
+
     def test_paired_sunset(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('A 25~m forward shift introduced')]

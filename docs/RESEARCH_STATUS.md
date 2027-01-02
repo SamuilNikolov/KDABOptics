@@ -1,6 +1,6 @@
 # Research status · 2 January 2027
 
-**Manuscript revision in progress.** The ten-page simulation paper now traces the age correction from other aircraft to each requested frame. Section V-I distinguishes the timing of the chosen image from the epoch represented by the position. [Table V](VIEW_AGE_MARGIN.md) examines a separate analytical comparison. All changes in the oblique view under added age for the lateral shifts came from the four faster paths, which also had the longest midpoint ranges by design.
+**Manuscript revision in progress.** The ten-page paper traces the age correction from other aircraft to each selected exposure. Section V-I reports how often the images contributing to a warning fell within 50 ms of the simulated position epochs. Section VI-D proposes an independent [interval check](ROOFTOP_EPOCH.md) for the pilot. The synthetic timing records verify the procedure only.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 

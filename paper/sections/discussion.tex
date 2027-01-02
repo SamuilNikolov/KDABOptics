@@ -38,6 +38,14 @@ Independently timed visible transitions will bracket each interval. At least two
 
 Reviewers will mark entry before seeing reports. Each entry contributes three scheduled windows even if association fails. We will count radio-only encounters separately. Multiple aircraft in view will require independent identification.
 
+After two seconds for track selection, we will divide the next 12~s into one-second intervals. In each interval we will retain the last new position update, counting a repeated message only at first receipt. If the selected update lacks independent timing evidence, the slot remains undated. We will preserve the original stream for a separate comparison at its native rate.
+
+An independent position timestamp or bounds on age at first receipt must supply an interval $[l_m,u_m]$ for the position epoch. For an exposure interval $[l_e,u_e]$, a fixed pair meets the tolerance throughout both intervals if
+\[
+ \max\{u_e-l_m,\;u_m-l_e\}\leq 50~\mathrm{ms}.
+\]
+We will also require both intervals to lie between track selection and the earliest possible receipt, and the same update to remain selected under receipt uncertainty. Two such pairs suffice for the timing check of a window. This check alone cannot establish that the same frame remains nearest or that a warning persists under retiming.
+
 With association fixed, we will shift report copies along and across the reported ground track. Even an unchanged report may be wrong. Classifying false alarms and measuring absolute error require an independently timed reference trajectory of known accuracy.
 
 Missing data and variation across flights and sessions will guide sample size for an independent evaluation.
