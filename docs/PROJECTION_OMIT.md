@@ -68,6 +68,36 @@ python -B -m airwatch.projection_omit_windows --archives ARCHIVE_DIRECTORY
 
 The last command requires the original simulation environment and all five [timing archives](PROJECTION_CLOCK_AUDIT.md#reproduction). All 63,360 comparisons reuse the nine simulated development passages. They describe the effects of the specified omissions under a shared nominal delay.
 
+## Which warnings persisted under every omission?
+
+We counted each of the 15,840 original windows once. A persistent new warning required all four omissions to yield a correction, at least two pairs and identical report membership across the original and revised comparisons. Exposures could change. Every control had to remain quiet and every shifted comparison had to warn. For an original control warning we tested whether it continued to warn on the same reports.
+
+| First reason the original event did not persist, or final outcome | Control warning | New warning, 25 m forward | New warning, 25 m right |
+|---|---:|---:|---:|
+| Missing correction | 57 | 56 | 594 |
+| Too few pairs | 1 | 0 | 23 |
+| Different reports | 36 | 2 | 168 |
+| Control acquired a warning | — | 17 | 31 |
+| Tested score fell below five | 22 | 104 | 0 |
+| **Persisted** | **640** | **741** | **9,530** |
+| Original events | 756 | 920 | 10,346 |
+
+When several conditions failed we counted only the first row that applied. The missing correction row concerns windows with three original contributors. At least one omission left only two contributors. The rightward warning persisted in every comparison with common membership and quiet controls throughout. The losses in that column therefore arose from timing availability, report membership or control warnings.
+
+**Of 10,223 windows with the same reports throughout, 9,530 had quiet controls throughout.** Within these 9,530, the original correction gave 845 forward warnings. Choosing the smaller of the two possible remaining medians gave 741 and choosing the larger gave 956. Both choices gave 9,530 rightward warnings. For equal middle estimates the three corrections coincide. The smaller age requests a later image. This ordering of the counts is specific to the simulated motion and residuals. The lower and upper values summarize all omissions within each draw. They do not designate a particular aircraft or bound other age errors.
+
+[Joint outcomes](metrics/projection_omit_all.csv) · [Independent replay](../airwatch/projection_omit_all.py) · [Checks](../airwatch/test_projection_omit_all.py)
+
+The joint table distinguishes three contributors, four with equal middle estimates and four with unequal middle estimates. For three contributors the lower and upper entries copy the original as placeholders. On expansion, one omission retains the original outcome and three have no correction. Equal middle estimates give four unchanged comparisons. Unequal estimates give each endpoint twice. Expanding the 53 joint rows recovers the 51 paired rows exactly.
+
+~~~text
+python -B -S -m airwatch.projection_omit_all
+python -B -S -m unittest airwatch.test_projection_omit_all
+python -B -S -m airwatch.projection_omit_all --archives ARCHIVE_DIRECTORY
+~~~
+
+The last command reconstructs the aircraft means from the stored turn choices, matches exposures with integer ticks at 120 Hz and uses direct pinhole projection. It uses four private archives from the [timing audit](PROJECTION_CLOCK_AUDIT.md#reproduction), excluding lag-pool. This second calculation reproduces the original exposure indices and all paired transition counts independently of the numerical projection and nearest-frame routines. It reuses the same simulated measurements.
+
 ## Reproduction
 
 ~~~text

@@ -10,6 +10,8 @@ The [introduction](sections/introduction.tex) asks three questions. How often do
 
 Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.
 
+The [joint omission check](../docs/PROJECTION_OMIT.md#which-warnings-persisted-under-every-omission) uses the 15,840 original windows once each. Run `python -B -S -m airwatch.projection_omit_all` to recover warning persistence and check that the [joint counts](../docs/metrics/projection_omit_all.csv) expand to the full paired comparison. The optional private replay uses integer time ticks and direct pinhole projection.
+
 The [optical replay of calibration omissions](../docs/PROJECTION_OMIT.md#effect-on-the-optical-comparison) separates warning changes on the full schedule from changes among windows usable on the same reports. Each original window enters four times. Run `python -B -S -m airwatch.projection_omit_windows` to reconstruct the totals from the [transition counts](../docs/metrics/projection_omit_windows.csv).
 
 The [omission check](../docs/PROJECTION_OMIT.md) removes one candidate calibration aircraft at a time after the target is excluded. It separates missing corrections from errors on the remaining comparisons. The public [histogram](../docs/metrics/projection_omit.csv) reproduces the signed and absolute error changes with `python -B -S -m airwatch.projection_omit`.
