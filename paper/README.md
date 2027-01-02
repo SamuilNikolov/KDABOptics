@@ -179,7 +179,7 @@ Include the [survey record](../docs/ROOFTOP_PROJECTION.md#checking-the-fixed-pos
 
 The proposed field study uses the reported ground track to define the forward and transverse directions. The simulation used known motion. The [direction comparison](../docs/ROOFTOP_PROJECTION.md#comparing-directions) derives both shifts from one position and course. A missing course preserves the original. The example has two matched quiet windows rightward, one forward and one common to both.
 
-The [course sensitivity analysis](../docs/PROJECTION_COURSE.md) links the true course in Section III to the proposed use of reported course in Section VI-D. The [plan](../docs/PROJECTION_COURSE_PLAN.md) fixed nine rotations of both displacement axes. The same 10,346 quiet controls qualified throughout. Of 920 forward gains, 59 persisted at all nine rotations. Run `python -B -S -m airwatch.projection_course` to reconstruct the totals, changes and passage comparisons from aggregate counts.
+Section VI-D uses the [course sensitivity analysis](../docs/PROJECTION_COURSE.md) to relate the true course in Section III to the proposed use of reported course. The [plan](../docs/PROJECTION_COURSE_PLAN.md) fixed nine rotations of both displacement axes. The same 10,346 quiet controls qualified throughout. Of 920 forward gains, 59 persisted at all nine rotations. Run `python -B -S -m airwatch.projection_course` to reconstruct the totals, changes and passage comparisons from aggregate counts.
 
 ## Reading the signed timing result
 

@@ -26,19 +26,19 @@ The larger correction requested an earlier image, favoring forward warnings. It 
 All nine passages shared motion with detector development. We will render both views in Fig.~\ref{fig:ideal}, select tracks independently and compare forward gains on matched quiet controls.
 
 \subsection{Proposed rooftop measurements}
-We have yet to test the method on synchronized field data. At MicaPlex we propose to record fixed-lens video continuously alongside passive ADS-B reception so that gaps in reception do not exclude visible aircraft.
+We propose continuous fixed-lens video and passive ADS-B reception at MicaPlex. Field validation is pending.
 
-\emph{Geometry and timing.} We will survey the optical center and landmarks in one reference frame. The same camera pose will project aircraft and withheld landmarks near the image center and edges. For each landmark we will subtract measured from projected coordinates before and after recording. A missing residual or a norm above $f/1000$ pixels excludes the recording from precision analysis. This check cannot bound aircraft location error.
+\emph{Geometry and timing.} We will survey the optical center and landmarks in one reference frame. Using the same pose as for aircraft, we will subtract measured from projected coordinates at withheld center and edge points before and after recording. Missing residuals or norms above $f/1000$ pixels preclude precision analysis. This check cannot bound aircraft location error.
 
-Cloete et al.\ estimated that reference positions lagged images by about 0.3~s and calibration likely absorbed part of this lag~\cite{cloete}. We will determine pointing and clock alignment independently of aircraft. Timed transitions will bracket each recording with two or more interior checks. Our proposed 25~ms camera allowance includes row timing and corresponds to 1.5~m at 60~m/s. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
+Cloete et al.\ estimated a 0.3~s reference lag that may have affected calibration~\cite{cloete}. We will calibrate pointing and time independently of aircraft. Timed transitions will bracket each recording with at least two interior checks. Our proposed 25~ms allowance includes row timing. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
 
-\emph{Selection and pairing.} A reviewer blinded to the reports will mark entries into a fixed region. Each entry schedules three windows in 15~s, even if calibration, tracking or association fails. A second reviewer will assess identity independently of the residual. We will count radio-only encounters separately.
+\emph{Selection and pairing.} A reviewer blinded to reports will mark entries into a fixed region. Each schedules three windows in 15~s even if calibration or tracking fails. A second reviewer will assess identity independently of residuals. We will retain unresolved cases and count radio-only encounters separately.
 
 For 1~Hz replay, we will select the track from the first 2~s and retain its frame indices. For $(k-1,k]$~s after entry, $k=3,\ldots,14$, we will keep the last new position. Duplicates count once at first receipt. Missing slots stay empty.
 
-We will document timestamp definitions and shared clocks. If delay and displacement have identical timing distributions, a timing test has power equal to its false displacement probability.
+We will document timestamp definitions and shared clocks. For identical timing distributions under delay and displacement, a timing test has power equal to its false displacement probability.
 
-A documented time of applicability or an independent bound on age at first receipt must give an epoch interval $[l_m,u_m]$. With receipt time alone we can only vary the assumed age. An exposure with interval $[l_e,u_e]$ meets the timing tolerance throughout both intervals if
+A documented time of applicability or independent bounds on age at first receipt must give an epoch interval $[l_m,u_m]$. Receipt alone is insufficient. The exposure interval $[l_e,u_e]$ qualifies if
 \[
  \max\{u_e-l_m,\;u_m-l_e\}\leq 50~\mathrm{ms}.
 \]
@@ -48,8 +48,8 @@ We will test the recorded frame nearest the epoch midpoint and the nearest on th
 
 For receipt at $3.800\pm0.002$~s and age 292 to 308~ms, the epoch lies in $[3.490,3.510]$~s. Exposure at $3.515\pm0.025$~s just qualifies. Moving its midpoint 1~ms later violates the bound. Two qualifying pairs establish coverage, but a third can reverse the warning. We will check the decision itself over the admissible times.
 
-\emph{Evaluation.} We will shift report copies 25~m along and across the reported ground track at fixed height. Without a course we will retain only the original. We will project each position separately. Gains and losses require identical reports (Table~\ref{tab:response}). A projection crossing the image boundary can change that set even when both scores exist.
+\emph{Choice of course.} We will shift report copies 25~m along and across the reported ground track at fixed height. Without a course we will retain only the original.
 
-We will compare pooled gains and losses per scheduled window with means by flight and session and report gains per matched window with a quiet original.
+To assess sensitivity to the choice of course, we rotated both displacement axes in the original simulations by $0^\circ$, $\pm1^\circ$, $\pm2^\circ$, $\pm5^\circ$ and $\pm10^\circ$. Report membership stayed fixed. All 10,346 quiet controls warned for every rightward shift. Of 920 forward gains at zero, 59 persisted at all nine angles. Rotating $10^\circ$ counterclockwise removed 797 gains and added 740, a net decrease of 57. The experiment gives no estimate of actual course error.
 
-Pilot data will inform sample size. Absolute error and false alarm rates require independently timed reference trajectories of known accuracy.
+\emph{Evaluation.} Gains and losses require identical reports in view. We will compare pooled rates per scheduled window with means by flight and session and report gains on common quiet controls. Absolute error and false alarm rates require independently timed reference trajectories of known accuracy.

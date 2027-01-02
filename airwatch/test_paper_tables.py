@@ -42,6 +42,21 @@ def table(stem, panel=None):
 
 
 class Tables(unittest.TestCase):
+    def test_course_sensitivity(self):
+        from . import projection_course as course
+        totals, cells = course.summarize(course.read(course.TABLE), course.read(course.GROUPS))
+        discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        original, retained = cells[0]['forward'], totals['forward_always']
+        self.assertIn(f"Of {original} forward gains at zero, {retained} persisted at all nine angles", discussion)
+        self.assertIn(f"{retained} of {original} forward gains persisted at all nine angles", outline)
+        self.assertEqual(totals['right_always'], totals['quiet'])
+        self.assertIn(f"All {totals['quiet']:,} quiet controls warned for every rightward shift", discussion)
+        self.assertIn(r"$0^\circ$, $\pm1^\circ$, $\pm2^\circ$, $\pm5^\circ$ and $\pm10^\circ$", discussion)
+        lost, added = cells[-10]['forward_lost'], cells[-10]['forward_added']
+        self.assertIn(f"counterclockwise removed {lost} gains and added {added}, a net decrease of {lost-added}",
+                      discussion)
+
     def test_alignment_group_weights(self):
         from . import projection_omit_mix as mix
         x = mix.by_alignment(mix.read(mix.timing.TABLE))['forward']
