@@ -287,7 +287,7 @@ class Tables(unittest.TestCase):
         n = int(control['usable'])
         unshifted = int(control['warnings'])
         quiet = n-unshifted
-        self.assertIn(f"{control['recordings']} image sequences of nine simulated aircraft passages", src)
+        self.assertIn(f"{control['recordings']} rendered image sequences of nine aircraft passages", src)
         self.assertEqual(int(control['passages']), 9)
         with (ROOT/'docs/metrics/training_phase.csv').open(encoding='utf8') as f:
             phase = {r['group']: r for r in csv.DictReader(f)}
@@ -350,9 +350,11 @@ class Tables(unittest.TestCase):
             return f"{float(rates[i][0]):.2f}"+r"\%"
         self.assertIn(f"Of {c['scheduled']:,} encounters, {c['any_warning']} warned without displacement",
                       (ROOT/'paper/outline.tex').read_text(encoding='utf8'))
-        self.assertIn('Among encounters with a warning, the fitted component along the imposed shift '
-                      f'had the correct sign at the first warning in {ratio(r)} rightward trials and '
-                      f'{ratio(f)} forward trials.', source('conclusion'))
+        self.assertIn('At the first warning the fitted component along the shift had the correct sign '
+                      f"in {ratio(r)} rightward trials and {ratio(f)} forward trials. Across all "
+                      f"{c['scheduled']:,} replays these counts represent {percent(1)} and {percent(0)}, "
+                      'respectively. They include trials in which unshifted reports also warned.',
+                      source('conclusion'))
         self.assertIn('even in partial encounters', source('statistics'))
         self.assertIn(f"Of {c['scheduled']:,} replays, {c['complete']:,} were complete, {c['incomplete']} "
                       f"partial and {c['unobserved']:,} lacked a usable window. Unshifted reports triggered "
@@ -364,12 +366,17 @@ class Tables(unittest.TestCase):
                       f"control warned at or before that decision. A warning with the correct sign occurred "
                       f"in {percent(0)} and {percent(1)} of all replays, respectively.", source('results'))
         self.assertEqual(round(rates[3][0]), round(rates[4][0]))
-        self.assertIn("Among three-window encounters with a warning, the fitted component along the imposed "
-                      f"shift had the correct sign at the first warning in about {round(rates[3][0])}"+
-                      r"\% of cases for either direction.", source('abstract'))
+        self.assertIn("The fitted displacement had the correct sign along the imposed shift at about "
+                      f"{round(rates[3][0])}" r"\% of first warnings for either direction. "
+                      f"Across all {c['scheduled']:,} three-window replays, this occurred in "
+                      f"{percent(1)} for the rightward shift and {percent(0)} for the forward shift.",
+                      source('abstract'))
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn('Correct sign at first warning, among warned encounters & '
+                      f"{f['C']:,}/{f['any_warning']:,} ({percent(3)}) & "
+                      f"{r['C']:,}/{r['any_warning']:,} ({percent(4)})", outline)
         self.assertIn(f"Correct sign at first warning, all {c['scheduled']:,} encounters & "
-                      f"{ratio(f)} warned & {ratio(r)} warned", outline)
+                      f"{f['C']:,} ({percent(0)}) & {r['C']:,} ({percent(1)})", outline)
 
     def test_intervals_at_first_warning(self):
         from .projection_vector_ellipse import GROUPS, RULES, TABLE, passages, read, totals
@@ -613,12 +620,13 @@ class Tables(unittest.TestCase):
         self.assertEqual(len({c['full_quiet_control'], *(r['full_quiet_control'] for r in encounters)}), 1)
         cells = [[s.strip() for s in line.removesuffix('\\\\').split('&')]
                  for line in outline.splitlines() if '&' in line]
-        self.assertEqual(len(cells), 5)
+        self.assertEqual(len(cells), 6)
         self.assertEqual(cells[0], ['Effect of a 25~m displacement', 'Forward', 'Rightward'])
         self.assertEqual(cells[1], [f'New warnings in {usable-warned:,} quiet windows',
                                    *(f"{int(r['gained_alerts']):,}" for r in windows)])
-        self.assertEqual(cells[2][0], f"Correct sign at first warning, all {int(c['scheduled']):,} encounters")
-        self.assertEqual(cells[3], [f"New warnings in {int(c['full_quiet_control']):,} complete quiet encounters",
+        self.assertEqual(cells[2][0], 'Correct sign at first warning, among warned encounters')
+        self.assertEqual(cells[3][0], f"Correct sign at first warning, all {int(c['scheduled']):,} encounters")
+        self.assertEqual(cells[4], [f"New warnings in {int(c['full_quiet_control']):,} complete quiet encounters",
                                    *(f"{int(r['full_new']):,}" for r in encounters)])
         with (ROOT/'docs/metrics/projection_ideal.csv').open() as f:
             row, = [r for r in csv.DictReader(f) if (r['schedule'], r['coordinates'], r['contrast'],
