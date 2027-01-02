@@ -4,6 +4,8 @@ The [exact timestamp replay](PROJECTION_TRUE_TIME.md) uses the nearest measured 
 
 The [64 repeated timing comparisons](PROJECTION_TRUE_TIME_REPEATS.md) retain the original optical measurements and donor clocks. Run `python -B -S -m unittest airwatch.test_projection_true_time_repeats airwatch.test_paper_tables` to reconcile [117 summary rows](metrics/projection_true_time_repeats.csv) with Table IV, earlier repeat statistics and the two reported tables. The repeats exclude the original histories. The same tests distinguish this sample from the [request interval comparison](PROJECTION_AGE_PAIRS.md) in Section V-I.
 
+The [control selection check](PROJECTION_TIMING_SELECTION.md) reconstructs the omitted windows and bounds total warnings on the original common sample. Run `python -B -S -m unittest airwatch.test_projection_timing_selection` without any archives.
+
 The [timing of contributing pairs](PROJECTION_EPOCH_SUPPORT.md) links 37,823 selected exposures to 37,536 pairs in usable windows. Run `python -B -S -m airwatch.projection_epoch_support` to reconcile the [40 public rows](metrics/projection_epoch_support.csv) with the original warning totals. The comparison labels outcomes after scoring. No simulated epochs entered track selection.
 
 The [report age audit](PROJECTION_CLOCK_AUDIT.md) traces the timing correction from ten separate analytical turns to the nine rendered passages. Its [aggregate errors](metrics/projection_clock_audit.csv) distinguish the request time from the actual simulated epoch. The 480 estimates supplied 864 passage histories and 5,280 recording replays. The timing calculation excludes the target aircraft. Its correction is common to the twelve requests of a history.
