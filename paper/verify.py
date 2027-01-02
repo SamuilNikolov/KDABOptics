@@ -8,7 +8,7 @@ CHECKS = (
     'paper_package', 'paper_tables', 'paper_audit',
     'projection_figure', 'bearing_figure', 'projection_onset_figure', 'projection_support_figure',
     'projection_epoch_support', 'projection_true_time_summary', 'projection_true_time_joint',
-    'projection_true_time_repeats', 'projection_timing_selection',
+    'projection_true_time_repeats', 'projection_timing_selection', 'rooftop_nearest',
 )
 
 

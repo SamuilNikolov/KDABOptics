@@ -66,6 +66,8 @@ class FieldEvidenceTests(unittest.TestCase):
         self.assertEqual(result.pop('first_update_evidence'),
                          {'independent_epoch': 6, 'independent_age': 6})
         self.assertEqual(result, expected)
+        self.assertEqual(result['counts']['stable_nearest_pairs'], 12)
+        self.assertEqual(result['counts']['two_stable_windows'], 3)
         a = packets(before['segments'][0]['encounters'][0]['updates'])
         self.assertEqual(packets(self.updates, evidence=Counter(), error=2000), a)
         self.assertEqual(self.data, original)

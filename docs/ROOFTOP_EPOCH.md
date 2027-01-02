@@ -27,11 +27,29 @@ For example, a receipt at 3.800 s with a 2 ms allowance and age between 292 and 
 
 If evidence is absent, use null. To record the reason, supply just a `basis` of `receipt_only`, `last_contact`, `source_update`, `assumed_age` or `target_fit`. None dates a position independently. An undated update can still be the last new update in its receipt bin. The program leaves that slot unresolved instead of reverting to an older report. Keep these records for an explicitly conditional [timing sensitivity analysis](ROOFTOP_INTERVAL.md).
 
+## Does the nearest exposure stay the same?
+
+The [timing inventory](../airwatch/rooftop_schedule.py) now counts two subsets without changing any decision or denominator. `stable_nearest_pairs` counts bounded pairs for which the same exposure wins throughout the timing intervals. `two_stable_windows` requires at least two such pairs in a scheduled window. This does not fix the remaining reports, the selected optical track or the warning. Neither count affects readiness for review.
+
+Consider a generated example with exposures at 2,483,333 and 2,516,667 microseconds. The earlier frame wins an exact tie at 2,500,000. Expanding the position interval by one microsecond on either side preserves the 50 ms tolerance for that frame, but the later frame wins at the upper endpoint. With one further exact pair and no other reports, the encounter still contributes three scheduled windows and one bounded window. The count with at least two stable pairs falls from one to zero.
+
+### Conservative test
+
+First require the fixed pair to pass the existing bounds, including stability of the radio update. Write the position interval as [a, b], the nominal time of the winning frame as t and the common absolute frame allowance as f. Allow each frame to move independently within its interval. From the strictly ordered list of nominal times, consider the immediate predecessor p and successor s, including frames outside the nominal search interval.
+
+* If p + f reaches the end of track selection, require t − p > 2f and 2a > p + t + 2f.
+* If s − f is no later than the latest possible receipt, require s − t > 2f and 2b ≤ t + s − 2f.
+
+Skip an absent neighbor. The separation conditions exclude touching or overlapping time intervals around the selected frame. Every earlier frame is then bounded above by p + f and every later frame below by s − f. The two midpoint inequalities use the latest possible left boundary and earliest possible right boundary. Equality on the left favors the predecessor. Equality on the right favors the selected frame. The bounds suffice even when the clock errors are dependent. Failure leaves stability unresolved, since physical clock constraints may rule out some combinations.
+
+The [direct enumeration](../airwatch/test_rooftop_nearest.py) checks every nonempty subset of four synthetic frame times, all integer position intervals between 0 and 8 microseconds and frame and receipt allowances of 0 or 1 microsecond. Of 1,944 bounded cases, 1,222 retained the same nearest frame. The inequalities agreed with an independent search over every allowed integer timestamp in all 1,944 cases. Separate tests cover overlapping intervals and large changes of time origin. These are checks on constructed cases, with no estimate of the prevalence of unstable pairs in the field.
+
 ## Checks on generated records
 
 ~~~powershell
 python -B -S -m airwatch.rooftop_manifest docs/examples/synthetic_rooftop_v2.json
 python -B -S -m airwatch.rooftop_coverage docs/examples/synthetic_rooftop_v2.json
+python -B -S -m unittest airwatch.test_rooftop_nearest
 python -B -S -m unittest airwatch.test_rooftop_epoch airwatch.test_rooftop_manifest airwatch.test_rooftop_coverage airwatch.test_rooftop_boundary airwatch.test_rooftop_interval
 ~~~
 

@@ -310,7 +310,8 @@ def audit(manifest, *, observe=None):
                 groups={k: len(v) for k, v in groups.items()},
                 split_conflicts=sorted(overlaps), segments_with_issue=dict(failures),
                 counts={**dict.fromkeys(('optical_encounters', 'radio_only', 'windows',
-                                        'nominal_windows', 'bounded_windows'), 0), **totals})
+                                        'nominal_windows', 'bounded_windows', 'stable_nearest_pairs',
+                                        'two_stable_windows'), 0), **totals})
 
 
 def unique_pairs(items):

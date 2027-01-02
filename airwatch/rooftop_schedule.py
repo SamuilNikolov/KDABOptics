@@ -43,6 +43,31 @@ def select(packets, left, right, error):
     return chosen, stable
 
 
+def nearest_index(times, first, end, doubled_target):
+    """Keep half-microsecond midpoints and favor the earlier exposure on ties."""
+    j = bisect_left(times, (doubled_target + 1) // 2, first, end)
+    return min(range(max(first, j - 1), min(end, j + 1)),
+               key=lambda k: (abs(2*times[k] - doubled_target), k))
+
+
+def stable_nearest(times, lock, p, frame_error, receipt_error):
+    """Additional sufficient test only for a bounded pair on a strictly ordered time axis."""
+    lo, hi = p.state
+    j = nearest_index(times, bisect_left(times, lock), bisect_right(times, p.receipt), lo + hi)
+    t = times[j]
+    # Even nominally ineligible neighbors may enter the comparison.
+    # Reject touching intervals and use the least favorable midpoint on each side.
+    if j and times[j-1] + frame_error >= lock:
+        prev = times[j-1]
+        if t - prev <= 2*frame_error or 2*lo <= prev + t + 2*frame_error:
+            return False
+    if j+1 < len(times) and times[j+1] - frame_error <= p.receipt + receipt_error:
+        after = times[j+1]
+        if after - t <= 2*frame_error or 2*hi > t + after - 2*frame_error:
+            return False
+    return True
+
+
 def pair(times, lock, p, frame_error, receipt_error, stable):
     """A fixed pair can satisfy the tolerance without being the only possible pair."""
     if p.state is None:
@@ -54,12 +79,9 @@ def pair(times, lock, p, frame_error, receipt_error, stable):
     end = bisect_right(times, p.receipt)
     if first >= end:
         return 'no_exposure'
-    # Double integer times preserve half-microsecond midpoints and earlier ties.
     if lo + hi < 2*lock:
         return 'epoch_before_lock'
-    j = bisect_left(times, (lo + hi + 1) // 2, first, end)
-    t = min(times[max(first, j - 1):min(end, j + 1)],
-            key=lambda x: (abs(2*x - lo - hi), x))
+    t = times[nearest_index(times, first, end, lo + hi)]
     if abs(2*t - lo - hi) > 2*TOLERANCE:
         return 'no_exposure'
     if not stable:
@@ -75,6 +97,7 @@ def inventory(entry, packets, times, frame_error, receipt_error, epoch_known):
     updates = distinct(packets)
     counts = Counter(duplicates=len(packets) - len(updates))
     slots = []
+    unchanged = []
     lock = entry + 2*SECOND
     for second in range(3, 15):
         right = entry + second*SECOND
@@ -91,6 +114,9 @@ def inventory(entry, packets, times, frame_error, receipt_error, epoch_known):
             code = pair(times, lock, p, frame_error, receipt_error, stable)
         counts[code] += 1
         slots.append(code)
+        unchanged.append(code == 'bounded_pair' and
+                         stable_nearest(times, lock, p, frame_error, receipt_error))
+    counts['stable_nearest_pairs'] = sum(unchanged)
     for i in range(0, 12, 4):
         window = slots[i:i+4]
         bounded = window.count('bounded_pair')
@@ -98,4 +124,5 @@ def inventory(entry, packets, times, frame_error, receipt_error, epoch_known):
         counts['windows'] += 1
         counts['nominal_windows'] += int(nominal >= 2)
         counts['bounded_windows'] += int(bounded >= 2)
+        counts['two_stable_windows'] += int(sum(unchanged[i:i+4]) >= 2)
     return counts

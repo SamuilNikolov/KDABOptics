@@ -104,7 +104,7 @@ Section VI-D follows the [field protocol](../docs/ROOFTOP_VALIDATION.md). The li
 
 An independent video review establishes the start of a field encounter. Retain all three scheduled windows of the secondary 1 Hz replay even if track selection or association fails. List radio-only encounters separately. Keep repeated views of one flight together and preserve session boundaries. Offline displacements follow the recorded ground track where available. Simulated displacements use the true horizontal course. An error in the reported track can therefore also change the direction of a field test offset.
 
-Run `python -B -S -m airwatch.rooftop_manifest docs/examples/synthetic_rooftop.json` to check the example. It contains one synthetic encounter and three windows. Passing the [manifest checks](../docs/ROOFTOP_MANIFEST.md) establishes completeness for review only. No rooftop trial results enter the paper.
+Run `python -B -S -m airwatch.rooftop_manifest docs/examples/synthetic_rooftop_v2.json` to check the example. Its twelve bounded pairs also pass the [nearest exposure check](../docs/ROOFTOP_EPOCH.md#does-the-nearest-exposure-stay-the-same) in three scheduled windows. The public verification command includes a separate example where the nearest exposure can change while the fixed pair stays in tolerance. Passing the [manifest checks](../docs/ROOFTOP_MANIFEST.md) establishes completeness for review only. No rooftop trial results enter the paper.
 
 ## Review priorities
 
