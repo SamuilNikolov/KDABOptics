@@ -90,6 +90,8 @@ The [signed decomposition](PROJECTION_TERMS.md) verifies the three terms of the 
 
 The [64 conditional repeats](PROJECTION_REPEATS.md) held recordings and reference clock estimates fixed. The difference in newly triggered warnings between 25 m rightward and forward shifts averaged 59.74 percentage points of scheduled windows. The standard deviation across repeats was 0.36 points. Giving each passage equal weight reduced the mean to 51.40 points. The [paired analysis by passage](PROJECTION_MIX.md) traces most of this change to the fraction of windows that were usable and quiet before displacement.
 
+The [joint control counts](PROJECTION_CONTROL_LIMITS.md) show how often a low overall warning fraction coincided with higher rates on most passages. At the common boundary, only three passages met the 5% limit in 32 of the 57 repeats meeting it overall. The [public check](../airwatch/projection_control_limits.py) verifies the two margins and the signed levels. No tested magnitude met all three criteria at that and every larger tested displacement through 100 m.
+
 The [common threshold calculation](PROJECTION_COMMON_THRESHOLD.md) bounds raw warnings for a single norm threshold with at most 5% unshifted warnings on the same controls. At 25 m the maximum was 10.77% forward and 100% rightward. Coverage fell below two thirds at 100 m rightward regardless of threshold.
 
 The [transfer test](PROJECTION_COMMON_TRANSFER.md) applies the original boundary without recalibration. Of 64 panels with different target reports, 57 met the pooled 5% criterion. None met the criterion on every passage. The [denominator comparison](PROJECTION_COMMON_WEIGHT.md) gave a pooled mean of 4.65% and an arithmetic mean of passage rates of 9.67%.
