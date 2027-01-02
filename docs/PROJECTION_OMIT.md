@@ -132,13 +132,42 @@ These are retrospective comparisons. The monitor never chose an exposure by its 
 
 [Timing categories](metrics/projection_omit_nearest.csv) · [Calculation](../airwatch/projection_omit_nearest.py) · [Checks](../airwatch/test_projection_omit_nearest.py)
 
-The columns **nominal** and **exposure** name the endpoint with lower error. The label *same* denotes coincident endpoints, *tie* equal errors at distinct endpoints, and *excluded* a missing correction or lack of common support. Dropping these columns and summing the counts reproduces every joint cell. The optional reconstruction also checks the count, mean signed error, mean absolute error and the 25 and 100 ms counts for all 37,823 original exposure matches in the [timing audit](PROJECTION_CLOCK_AUDIT.md). It requires the same four archives as the joint replay.
+The columns **nominal** and **exposure** name the endpoint with lower error. The label *same* denotes coincident endpoints, *tie* equal errors at distinct endpoints, and *excluded* a missing correction or lack of common support. Dropping these two columns and the rearward decisions and summing the counts reproduces every joint cell. The optional reconstruction also checks the count, mean signed error, mean absolute error and the 25 and 100 ms counts for all 37,823 original exposure matches in the [timing audit](PROJECTION_CLOCK_AUDIT.md). It requires the same four archives as the joint replay.
 
 ~~~text
 python -B -S -m airwatch.projection_omit_nearest
 python -B -S -m unittest airwatch.test_projection_omit_nearest
 python -B -S -m airwatch.projection_omit_nearest --archives ARCHIVE_DIRECTORY
 ~~~
+
+## Reversing the direction of displacement
+
+We repeated the comparison at 25 m behind the aircraft. At the original median, 1,512 of 11,102 usable windows warned. Relative to the 756 control warnings, 809 appeared and 53 cleared, leaving 703 warnings common to both conditions. These counts reproduce Table I before any restriction to the omission subset.
+
+The 9,530 windows below had identical contributing reports and quiet controls under the lower, original and upper corrections. The alternatives changed only the image times. The opposite displacements were applied separately along the simulated horizontal course. At the original correction the forward shift introduced 845 warnings and the rearward shift 744 on this subset.
+
+| Lower and upper decisions | 25 m forward | 25 m behind |
+|---|---:|---:|
+| Neither warned | 8,574 | 8,700 |
+| Lower correction only | 0 | 144 |
+| Upper correction only | 215 | 0 |
+| Both warned | 741 | 686 |
+| **Compared** | **9,530** | **9,530** |
+
+For the 215 forward disagreements, the original correction warned in 104. For the 144 rearward disagreements it warned in 58. All other windows kept the same decision across the three corrections for the corresponding shift. Eleven windows had disagreements under both shifts. Thus 348 distinct windows changed at least one decision.
+
+Of 9,530 windows, 2,410 had coincident endpoints and 31 had distinct endpoints with tied mean absolute exposure errors. On the other 7,089, the endpoint with lower exposure error gave **37 more forward warnings and 52 fewer rearward warnings**. The comparison by nominal age uses a different set, as shown below.
+
+| Definition of closer | Compared | Shift | Closer only | Farther only | Both | Neither |
+|---|---:|---|---:|---:|---:|---:|
+| Nominal age | 6,723 | Forward | 126 | 64 | 474 | 6,059 |
+| Nominal age | 6,723 | Rearward | 33 | 99 | 426 | 6,165 |
+| Exposure time | 7,089 | Forward | 126 | 89 | 517 | 6,357 |
+| Exposure time | 7,089 | Rearward | 46 | 98 | 441 | 6,504 |
+
+The correction that requested earlier exposures favored forward warnings. Its effect reversed with a rearward shift. Thus even a timing comparison against the actual simulated epochs cannot rank these corrections by counting responses to just one displacement direction. These observations refer to three particular corrections, a fixed threshold and repeated histories of nine passages. They do not imply monotonicity at other corrections or viewing angles.
+
+The [timing categories](metrics/projection_omit_nearest.csv) include a **rear** column with three letters in original, lower and upper order. A dash denotes an unavailable score. For incomplete pools the alternatives copy the original as in the joint table. Dropping this column and summing the counts recovers the earlier timing categories. The [checks](../airwatch/test_projection_omit_nearest.py) verify the original rearward gains and losses against the [paired support](metrics/projection_support.csv) and [threshold counts](metrics/projection_thresholds.csv). The same commands above reproduce both directions.
 
 ## Reproduction
 

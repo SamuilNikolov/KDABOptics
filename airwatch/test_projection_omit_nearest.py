@@ -2,7 +2,7 @@
 from itertools import product
 import unittest
 
-from .projection_omit_nearest import TABLE, classify, closer, distance, ordered, read, summarize
+from .projection_omit_nearest import TABLE, classify, closer, distance, ordered, read, rear_counts, summarize
 
 
 class NearestOmissionTests(unittest.TestCase):
@@ -62,5 +62,29 @@ class NearestOmissionTests(unittest.TestCase):
         for before, after in [('lower', 'excluded'), ('excluded', 'tie'), ('same', 'upper'), ('tie', 'invalid')]:
             rows = [r.copy() for r in self.rows]
             next(r for r in rows if r['nominal'] == before)['nominal'] = after
+            with self.assertRaises(ValueError):
+                summarize(rows)
+
+    def test_reverse_direction(self):
+        counts = rear_counts(self.rows)
+        self.assertEqual([counts[k] for k in ('matched', 'original', 'displaced', 'gain', 'loss', 'both')],
+                         [11102, 756, 1512, 809, 53, 703])
+        totals, groups, _ = summarize(self.rows)
+        self.assertEqual(totals['both_change'], 11)
+        for arm, expected in [('rear', dict(QQQ=8700, WQQ=86, WWQ=58, WWW=686)),
+                              ('forward', dict(QQQ=8574, QQW=111, QWW=104, WWW=741))]:
+            prefix = 'pattern_'+arm+'_'
+            self.assertEqual({k[len(prefix):]: n for k, n in totals.items() if k.startswith(prefix)}, expected)
+            self.assertEqual(sum(expected.values()), totals['common_quiet'])
+        for rule, expected in [('nominal', [459, 525, 33, 99]), ('exposure', [487, 539, 46, 98])]:
+            c = ordered(groups[rule])
+            self.assertEqual([c[k] for k in ('closer_rear', 'farther_rear', 'closer_only_rear',
+                                             'farther_only_rear')], expected)
+
+    def test_reject_rear_inconsistency(self):
+        for a, b in [('---', 'W--'), ('WWW', 'QQQ'), ('QQQ', 'QWQ'), ('QQQ', 'QQ')]:
+            rows = [r.copy() for r in self.rows]
+            row = next(r for r in rows if r['rear'] == a and r['pool'] == 'equal')
+            row['rear'] = b
             with self.assertRaises(ValueError):
                 summarize(rows)

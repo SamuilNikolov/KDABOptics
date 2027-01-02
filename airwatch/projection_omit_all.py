@@ -145,7 +145,7 @@ def residual(c, edge, point, pixel):
     return ((u-pixel[0])*1000/f, (v-pixel[1])*1000/f)
 
 
-def classify(track, cam, kept, xyz, heading, w, correction):
+def classify(track, cam, kept, xyz, heading, w, correction, *, rear=False):
     slots, pairs = [], []
     for k in range(4*w, 4*w+4):
         slot = choose(track, 3+k%12, correction) if kept[k] else -1
@@ -155,17 +155,19 @@ def classify(track, cam, kept, xyz, heading, w, correction):
         x, y, z = xyz[4*k:4*k+3]
         u, v = heading[2*k:2*k+2]
         arms = ((x, y, z), (x+25*u, y+25*v, z), (x+25*v, y-25*u, z))
+        if rear:
+            arms += ((x-25*u, y-25*v, z),)
         pairs.append([residual(cam['cameras']['cam0'], cam['edge'], p, track[slot]) for p in arms])
     if len(pairs) < 2:
-        return slots, '---'
+        return slots, '----' if rear else '---'
     flags = ''
-    for a in range(3):
+    for a in range(len(pairs[0])):
         x, y = [fsum(pair[a][k] for pair in pairs)/len(pairs) for k in (0, 1)]
         flags += 'W' if x*x+y*y >= 25 else 'Q'
     return slots, flags
 
 
-def windows(root):
+def windows(root, *, rear=False):
     """Replay the original and both omission endpoints, retaining timing for paired audits."""
     with ExitStack() as stack:
         def db(name):
@@ -191,12 +193,12 @@ def windows(root):
                 (k, e, h), _ = pools[target][w//3]
                 center = e+500
                 args = track, cam, kept, xyz, heading, w
-                slots, orig = classify(*args, center)
+                slots, orig = classify(*args, center, rear=rear)
                 require(tuple(slots) == expected[4*w:4*w+4])
                 pool = 'three' if k == 3 else 'equal' if h == 0 else 'split'
                 variants, frames = [], [slots]
                 for correction in (center-h, center+h):
-                    alt, flags = classify(*args, correction)
+                    alt, flags = classify(*args, correction, rear=rear)
                     variants.extend([membership(slots, alt), flags])
                     frames.append(alt)
                 epoch = [3+j%12-.5+offsets[j] for j in range(4*w, 4*w+4)]

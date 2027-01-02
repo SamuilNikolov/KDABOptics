@@ -5,14 +5,14 @@ import csv
 from math import fsum
 from pathlib import Path
 
-from . import projection_omit_all as joint
+from . import projection_balance, projection_omit_all as joint
 from .projection_pick import ROOT, read
 from .projection_omit_windows import require
 
 
 TABLE = ROOT / 'projection_omit_nearest.csv'
 KEY = joint.FIELDS[:-1]
-FIELDS = (*KEY, 'nominal', 'exposure', 'windows')
+FIELDS = (*KEY, 'nominal', 'exposure', 'rear', 'windows')
 ORDER = ('lower', 'tie', 'upper')
 RULES = ('nominal', 'exposure')
 
@@ -51,11 +51,14 @@ def classify(key, e, h, frames, epochs):
 def reconstruct(root):
     counts = Counter()
     errors = []
-    for key, e, h, frames, epochs in joint.windows(root):
+    for full, e, h, frames, epochs in joint.windows(root, rear=True):
+        pool, orig, ls, low, hs, high = full
+        key = pool, orig[:3], ls, low[:3], hs, high[:3]
+        rear = orig[3]+low[3]+high[3]
         for f, t in zip(frames[0], epochs, strict=True):
             if f >= 0:
                 errors.append(1000*(f/30 - t))
-        counts[(*key, *classify(key, e, h, frames, epochs))] += 1
+        counts[(*key, *classify(key, e, h, frames, epochs), rear)] += 1
     reference, = (r for r in read(ROOT / 'projection_clock_audit.csv')
                   if r['scope'] == 'exposure_minus_epoch')
     require(len(errors) == int(reference['measured']))
@@ -66,6 +69,31 @@ def reconstruct(root):
     return [dict(zip(FIELDS, (*key, n), strict=True)) for key, n in sorted(counts.items())]
 
 
+def rear_counts(rows):
+    """Validate all rearward comparisons, including windows outside the common quiet subset."""
+    counts = Counter()
+    for r in rows:
+        require(len(r['rear']) == 3)
+        orig, lo, hi = r['rear']
+        for label, decision in zip(('original', 'lower', 'upper'), r['rear'], strict=True):
+            require(decision in ('Q', 'W') if r[label] != '---' else decision == '-')
+        if r['lower_support'] == 'identical':
+            require(orig == lo)
+        if r['upper_support'] == 'identical':
+            require(orig == hi)
+        control = r['original'][0]
+        n = int(r['windows'])
+        counts['matched'] += n*(orig != '-')
+        counts['original'] += n*(control == 'W')
+        counts['displaced'] += n*(orig == 'W')
+        counts['gain'] += n*(control == 'Q' and orig == 'W')
+        counts['loss'] += n*(control == 'W' and orig == 'Q')
+        counts['both'] += n*(control == orig == 'W')
+    expected = projection_balance.published()['guarded', 'shared', 'along', -25]
+    require(counts and all(v == expected[k] for k, v in counts.items()))
+    return counts
+
+
 def summarize(rows):
     """Preserve all original windows and compare only common membership and quiet controls."""
     ref = read(joint.TABLE)
@@ -73,13 +101,16 @@ def summarize(rows):
     totals, overlap, collapsed = Counter(), Counter(), Counter()
     groups = {rule: {label: Counter() for label in (*ORDER, 'same')} for rule in RULES}
     seen = set()
+    rows = list(rows)
+    require(all(set(r) == set(FIELDS) for r in rows))
+    rear_counts(rows)
     for r in rows:
-        require(set(r) == set(FIELDS))
         key = tuple(r[k] for k in KEY)
         labels = (r['nominal'], r['exposure'])
         n = int(r['windows'])
-        require((key, labels) not in seen and 0 < n <= parent['windows'] and str(n) == str(r['windows']))
-        seen.add((key, labels))
+        unique = key, labels, r['rear']
+        require(unique not in seen and 0 < n <= parent['windows'] and str(n) == str(r['windows']))
+        seen.add(unique)
         collapsed[key] += n
         if not common(key):
             require(labels == ('excluded', 'excluded'))
@@ -98,10 +129,16 @@ def summarize(rows):
             cell['lower_only_control' if low[0] == 'W' else 'upper_only_control'] += n
         if low[0] == orig[0] == high[0] == 'Q':
             cell['common_quiet'] += n
-            for name, state in [('lower', low), ('original', orig), ('upper', high)]:
-                cell[name+'_forward'] += n*(state[1] == 'W')
-            if low[1] != high[1]:
-                cell['lower_only_forward' if low[1] == 'W' else 'upper_only_forward'] += n
+            for name, state in [('forward', orig[1]+low[1]+high[1]), ('rear', r['rear'])]:
+                base, left, right = state
+                cell['original_'+name] += n*(base == 'W')
+                cell['lower_'+name] += n*(left == 'W')
+                cell['upper_'+name] += n*(right == 'W')
+                if left != right:
+                    cell[('lower_only_' if left == 'W' else 'upper_only_')+name] += n
+                cell['pattern_'+name+'_'+left+base+right] += n
+            if low[1] != high[1] and r['rear'][1] != r['rear'][2]:
+                cell['both_change'] += n
         totals.update(cell)
         for rule, label in zip(RULES, labels, strict=True):
             groups[rule][label].update(cell)
@@ -112,7 +149,7 @@ def summarize(rows):
     for group in groups.values():
         require(sum(group.values(), Counter()) == totals - Counter(excluded=totals['excluded']))
         for cell in group.values():
-            for outcome in ('control', 'forward'):
+            for outcome in ('control', 'forward', 'rear'):
                 require(cell['upper_'+outcome] - cell['lower_'+outcome] ==
                         cell['upper_only_'+outcome] - cell['lower_only_'+outcome])
     return totals, groups, overlap
@@ -122,7 +159,7 @@ def ordered(group):
     """Compare strictly closer to farther. Keep discordant counts even when the net is small."""
     a, b = group['lower'], group['upper']
     counts = Counter(common=a['common']+b['common'], common_quiet=a['common_quiet']+b['common_quiet'])
-    for name in ('control', 'forward'):
+    for name in ('control', 'forward', 'rear'):
         for prefix in ('', 'only_'):
             k = prefix+name
             counts['closer_'+k] = a['lower_'+k]+b['upper_'+k]

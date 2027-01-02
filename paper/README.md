@@ -179,6 +179,8 @@ For persistence, count each of the 15,840 scheduled windows once. An original ga
 
 The [timing comparison](../docs/PROJECTION_OMIT.md#does-better-timing-imply-more-warnings) examines the 215 windows in which only the larger age correction warned for 25 m forward. It gave a smaller mean absolute difference between exposure and simulated position times in 126 windows and a larger difference in 89. Run `python -B -S -m airwatch.projection_omit_nearest` to check the two definitions of alignment against the joint cells. Both use the frozen track.
 
+[Reversing the shift](../docs/PROJECTION_OMIT.md#reversing-the-direction-of-displacement) reverses the effect of the correction. Among the 9,530 matched quiet windows, 144 rearward decisions differed and all warned only at the smaller correction. Among the 7,089 with distinct mean absolute exposure errors, the closer alignment gave 37 more forward warnings and 52 fewer rearward warnings. These counts reuse the same windows.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.
