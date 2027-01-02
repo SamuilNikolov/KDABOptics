@@ -49,6 +49,8 @@ The [timing of contributing pairs](../docs/PROJECTION_EPOCH_SUPPORT.md) in Secti
 
 The frame test and the comparison of timing rules select their windows separately. The [64 repetitions](../docs/PROJECTION_TRUE_TIME_REPEATS.md) give the variation in the Table IV contrast when the report histories change.
 
+The [timing-only calculation](../docs/PROJECTION_AGE_DECISION.md) compares a 100 ms delay and a rearward shift at a fixed probability of calling a delay a displacement. Run `python -B -S -m airwatch.projection_age_decision` to reconstruct all 30 rows from the [two receipt histograms](../docs/metrics/projection_age_counts.csv). The public checks reproduce the timing-only column in all 60 earlier conditions before testing this decision rule. Table V uses equal prior probabilities and combines positions with the timing measurement.
+
 ## Other checks on the numerical results
 
 To verify all six numerical tables directly against the public summaries, run `python -B -S -m unittest airwatch.test_paper_tables`. Table I counts warnings over all 15,840 scheduled windows and over the usable subset. A missing comparison contributes to the first denominator only and has no warning decision. Table II retains the same windows when substituting the simulated reference point. Table III restricts displaced cases to windows with a common quiet control under all three calibrated rules. The [weighting comparison](../docs/PROJECTION_WEIGHT.md) gives the totals on each rule’s own support. The [margin replay](../docs/PROJECTION_WEIGHT_MARGIN.md) applies the proposed timing and alignment allowances. The same test command checks the two-component error and [uncertainty ellipse](../docs/PROJECTION_VECTOR_COVARIANCE.md) results in Section V.
