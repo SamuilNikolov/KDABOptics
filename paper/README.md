@@ -26,6 +26,8 @@ The [matched replay](../docs/PROJECTION_VECTOR_OVERLAP.md) in [Section V-G](manu
 
 The [distance analysis](../docs/PROJECTION_NORMAL.md) compares a scalar estimate with the fitted vector projected across the observed bearing. Run `python -B -S -m airwatch.projection_normal` to recover the [paired error counts](../docs/metrics/projection_normal.csv) and check the [published quantiles](../docs/metrics/projection_normal_summary.csv) against their bins. Neither estimate requires the imposed direction. Full position error is outside this comparison.
 
+The [constant-zero comparison](../docs/PROJECTION_NORMAL.md#would-reporting-zero-also-meet-the-criterion) keeps the first warning fixed and changes only the reported distance. Run `python -B -S -m airwatch.projection_normal_zero` for [paired counts](../docs/metrics/projection_normal_zero.csv) within 5 m and the number of smaller absolute errors. Both comparisons use the component perpendicular to the observed bearing.
+
 ## Verify the published evidence
 
 Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.

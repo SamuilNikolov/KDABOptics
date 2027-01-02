@@ -49,6 +49,33 @@ The smallest ratio of $\|\mathbf B\|$ to the pair count was 0.999755. All first 
 
 Both lateral shifts first warned at 6 s in 3,768 replays and at 10 s in 71. Within each replay they used identical pairs through the same cutoff. Their targets had opposite signs and their errors agreed to numerical precision. They are paired evaluations of the same imagery.
 
+## Would reporting zero also meet the criterion?
+
+We added this comparison after observing that the median projected forward shift fell below 5 m. We retained the original warning times, pairs and scalar estimates. Reporting zero on each warning has absolute error $|q|$. We compared this with $|\hat q-q|$ before rounding. This exercise changes only the reported distance. It cannot change which windows trigger a warning.
+
+The middle four columns partition the warnings according to which estimates fell within 5 m. The final two compare absolute errors directly, including when both estimates met the criterion or both missed it. No errors tied.
+
+| Shift | Both | Scalar only | Zero only | Neither | Scalar closer | Zero closer |
+|---|---:|---:|---:|---:|---:|---:|
+| None | 483 | 0 | 119 | 0 | 0 | 602 |
+| Forward | 966 | 0 | 132 | 0 | 867 | 231 |
+| Right | 0 | 3,574 | 0 | 265 | 3,743 | 96 |
+| Left | 0 | 3,574 | 0 | 265 | 3,743 | 96 |
+
+**Reporting zero was within 5 m at all 1,098 forward warnings.** Every 25 m forward displacement in this selected sample projected to 5 m or less across the mean camera bearing. The measured component was closer in 867 of 1,098 cases (78.96%), but missed the tolerance in 132. The 5 m criterion alone cannot show whether the camera supplied useful information about forward motion.
+
+For either lateral shift, reporting zero never met the criterion. The scalar estimate was closer in 3,743 of 3,839 warnings (97.50%) and met the criterion more often on each of the nine passages. The same image and report histories appear under both shifts. In controls zero is the evaluation target by construction.
+
+[Paired frequencies](metrics/projection_normal_zero.csv) · [Calculation](../airwatch/projection_normal_zero.py) · [Archive comparison](../airwatch/projection_normal_zero_study.py)
+
+The scalar column records the original signed error bin. Zero gives the bin of the absolute target. Closer identifies the smaller absolute error. The [public checks](../airwatch/test_projection_normal_zero.py) reconcile each passage with the earlier signed counts. A separate position-based calculation compared squared errors using the sign of $\hat q(\hat q-2q)$ and reproduced all 130 frequencies.
+
+~~~text
+python -B -S -m airwatch.projection_normal_zero
+python -B -S -m unittest airwatch.test_projection_normal_zero
+python -B -m airwatch.projection_normal_zero_study PATH_TO_ARCHIVES
+~~~
+
 ## Verification
 
 ~~~text

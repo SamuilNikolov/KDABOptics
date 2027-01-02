@@ -153,6 +153,8 @@ The [planned comparison of axes](PROJECTION_VECTOR_AXES_PLAN.md) asks why the si
 
 The [distance across the camera bearing](PROJECTION_NORMAL.md) was within 5 m of the projected target in 3,574 of 3,839 first warnings for either 25 m lateral shift, or 67.69% of all 5,280 replays. Both shifts used the same observations. The forward projection had a median magnitude of 3.79 m, below the 5 m comparison threshold. In controls the median absolute error was 1.82 m and the 90th percentile was 75.65 m.
 
+In the [exploratory zero comparison](PROJECTION_NORMAL.md#would-reporting-zero-also-meet-the-criterion), a constant estimate of zero was within 5 m of the projected target at all 1,098 forward warnings and at none of the 3,839 warnings for either lateral shift. The scalar estimate was closer at 867 forward warnings and 3,743 warnings for each lateral shift. The tolerance alone cannot establish sensitivity to a 25 m forward displacement.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.
