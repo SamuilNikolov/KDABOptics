@@ -141,6 +141,8 @@ The [exact rooftop estimator](ROOFTOP_FIRST_SIGN.md#reproduce-the-estimator-chec
 
 The [constructed version 4 rehearsal](ROOFTOP_FIRST_SIGN.md#run-the-constructed-rehearsal) now carries the first three validated pairs through a forward warning at 6 s and a positive fitted sign. The original first warns at 10 s and the rightward copy stays quiet. These are checks on a constructed example. A shift applied to the reports preserves their original unknown errors.
 
+The [first-warning ellipse plan](PROJECTION_VECTOR_ELLIPSE_PLAN.md) fixes the three covariance and cutoff comparisons before calculating their outcomes. It distinguishes a positive point estimate from an interval wholly above zero and retains warnings in the unshifted control.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.

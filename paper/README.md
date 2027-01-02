@@ -16,6 +16,8 @@ The [passage breakdown](../docs/PROJECTION_VECTOR_SCHEDULE.md#how-much-did-pooli
 
 In [Fig. 3](../airwatch/projection_sign_figure.py), each horizontal row gives one passage, ordered by the difference in correct signs per scheduled replay. Both panels plot rightward minus forward differences on the same scale. Squares denote negative differences, circles positive differences or a tie. The last two rows compare pooling with an equal mean of passage rates. Section VI-A explains the result for the passage with ten forward warnings in 960 replays. The [checks](../airwatch/test_projection_figure.py) verify the data order, denominators, signs, rounding and manuscript claims. Regenerate the plot with `python -B -m airwatch.projection_sign_figure Results/FirstSigns.pdf` using a fresh output name.
 
+The [first-warning ellipse plan](../docs/PROJECTION_VECTOR_ELLIPSE_PLAN.md) specifies how to check the uncertainty of the signs in Section V-G. The paper currently reports the signs of the point estimates. Its uncertainty results on complete unshifted encounters use a different sample and cutoff.
+
 ## Verify the published evidence
 
 Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.
