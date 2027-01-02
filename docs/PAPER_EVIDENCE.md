@@ -1,5 +1,7 @@
 # When does a rooftop camera reveal a displaced ADS-B report?
 
+The [exact timestamp replay](PROJECTION_TRUE_TIME.md) uses the nearest measured exposure at the simulated position epoch on the frozen track. The [timing rule comparison](metrics/projection_true_time.csv) holds the reports fixed. The [age comparison](metrics/projection_true_time_age.csv) holds the timing rule fixed. Use `python -B -S -m unittest airwatch.test_projection_true_time_summary` to check the public counts.
+
 The [timing of contributing pairs](PROJECTION_EPOCH_SUPPORT.md) links 37,823 selected exposures to 37,536 pairs in usable windows. Run `python -B -S -m airwatch.projection_epoch_support` to reconcile the [40 public rows](metrics/projection_epoch_support.csv) with the original warning totals. The comparison labels outcomes after scoring. No simulated epochs entered track selection.
 
 The [report age audit](PROJECTION_CLOCK_AUDIT.md) traces the timing correction from ten separate analytical turns to the nine rendered passages. Its [aggregate errors](metrics/projection_clock_audit.csv) distinguish the request time from the actual simulated epoch. The 480 estimates supplied 864 passage histories and 5,280 recording replays. The timing calculation excludes the target aircraft. Its correction is common to the twelve requests of a history.
