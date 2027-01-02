@@ -143,7 +143,7 @@ The [constructed version 4 rehearsal](ROOFTOP_FIRST_SIGN.md#run-the-constructed-
 
 The [first-warning ellipse analysis](PROJECTION_VECTOR_ELLIPSE.md) found that all 3,839 rightward warning ellipses excluded the origin but 3,630 projected intervals contained zero along the shift axis. Only 20 forward and 110 rightward intervals were strictly positive. One passage supplied 96 of the 102 negative forward intervals, 96 of the 99 negative rightward intervals and 96 of 152 control exclusions. Report covariance alone cannot calibrate uncertainty after optical selection and warning.
 
-The [overlap plan](PROJECTION_VECTOR_OVERLAP_PLAN.md) tests whether the three counts of 96 arise in the same replays and whether they persist when the image point changes. Each comparison retains the original warning time.
+The [matched analysis](PROJECTION_VECTOR_OVERLAP.md) traced all three sets of 96 events to the same report histories of one recording. The fits drew on 46 distinct exposures. Replacing the optical point by the projected aircraft origin at those exposures cleared all 96 control and forward warnings in the original windows. All 96 rightward warnings persisted, but only one projected interval became strictly positive. This diagnostic cannot establish the cause of the optical discrepancy.
 
 ## Verification
 

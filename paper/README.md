@@ -18,7 +18,7 @@ In [Fig. 3](../airwatch/projection_sign_figure.py), each horizontal row gives on
 
 The [first-warning ellipse analysis](../docs/PROJECTION_VECTOR_ELLIPSE.md) supplies the interval counts in the abstract, [Section V-G](manuscript.pdf#page=7) and the outline. Section IV-E gives the endpoints. Section VI-A explains how the ellipse can exclude zero displacement and still cross zero on the shift axis. Run `python -B -S -m airwatch.projection_vector_ellipse` to compare the original error model, a wider boundary for three cutoffs and an independence assumption from [decision counts](../docs/metrics/projection_vector_ellipse.csv) and [passage totals](../docs/metrics/projection_vector_ellipse_groups.csv). These results use each stream's first warning. The separate comparison of 3,445 complete controls uses the final cutoff.
 
-The three counts of 96 in Section V-G are passage totals. The [matched comparison plan](../docs/PROJECTION_VECTOR_OVERLAP_PLAN.md) defines how to check for shared replays and how to substitute a simulated reference point at fixed exposure times.
+The [matched replay](../docs/PROJECTION_VECTOR_OVERLAP.md) links the three counts of 96 in Section V-G to one recording. Run `python -B -S -m airwatch.projection_vector_overlap` to reconstruct the [joint outcomes](../docs/metrics/projection_vector_overlap.csv), [history counts](../docs/metrics/projection_vector_overlap_groups.csv) and [exposure reuse](../docs/metrics/projection_vector_overlap_uses.csv). The analysis holds each original warning time fixed and substitutes the simulated optical reference point. It gives no estimate of the first warning time under an alternative tracker.
 
 ## Verify the published evidence
 
