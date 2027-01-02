@@ -157,7 +157,7 @@ def summary(frames, masks, warnings, passage):
     return timing_rows, age_rows
 
 
-def calculate(root):
+def replay(root):
     source = root/'pixel-clock-v1.sqlite'
     with read(source) as clock, read(root/'report-projection-v1.sqlite') as archive:
         original = meta(archive)
@@ -171,7 +171,11 @@ def calculate(root):
         data = [measure(archive, clock, view) for view in views]
         frames, masks, warnings = (np.concatenate(items, axis=dim)
                                    for items, dim in zip(zip(*data, strict=True), (1, 2, 2), strict=True))
-    return summary(frames, masks, warnings, groups)
+    return frames, masks, warnings, groups
+
+
+def calculate(root):
+    return summary(*replay(root))
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # What changed when the camera requested the correct position time?
 
-**With an extra 100 ms of report age, a 25 m forward displacement lost 241 warnings and gained none under the original timing rule. When the exact simulated position times were supplied, it lost 25 and gained 16.** These paired counts use 9,992 windows with identical reports and quiet controls under both rules and at both ages. The smaller net loss does not establish that the same warnings returned. Both the reports and the exposure choices can affect individual outcomes.
+**With an extra 100 ms of report age, a 25 m forward displacement lost 241 warnings and gained none under the original timing rule. When the exact simulated position times were supplied, it lost 25 and gained 16.** These paired counts use 9,992 windows with identical reports and quiet controls under both rules and at both ages. The [joint outcomes](#which-windows-accounted-for-the-difference) distinguish the original losses from the changes on other windows.
 
 [Retrospective plan](PROJECTION_TRUE_TIME_PLAN.md) · [Replacement of the time estimate](metrics/projection_true_time.csv) · [Paired effect of extra age](metrics/projection_true_time_age.csv) · [Replay](../airwatch/projection_true_time.py) · [Independent check](../airwatch/projection_true_time_reference.py)
 
@@ -43,10 +43,28 @@ The four-control restriction conditions on outcomes in the simulation. It isolat
 
 The comparison also shows a limit of timing information. Even with exact epochs, 742 of 11,101 usable controls warned at nominal timing. Errors in reported positions and measured image points remain. The simulated timing intervention cannot establish the source of a discrepancy, the accuracy of a field timestamp or the performance of a live receiver.
 
+## Which windows accounted for the difference?
+
+For each window compare its two decisions before and after the increase in report age. A warning can persist, appear, disappear or remain absent. The rows use estimated times and the columns use exact times. All cells refer to the same 25 m forward displacement on the 9,992 windows with four quiet controls.
+
+| Estimated time | Quiet twice | Gained | Lost | Warned twice | Total |
+|---|---:|---:|---:|---:|---:|
+| Quiet twice | 9,010 | 10 | 13 | 55 | 9,088 |
+| Gained | 0 | 0 | 0 | 0 | 0 |
+| Lost | 68 | 5 | 10 | 158 | 241 |
+| Warned twice | 0 | 1 | 2 | 660 | 663 |
+| Total | 9,078 | 16 | 25 | 873 | 9,992 |
+
+Of the 241 windows that lost a warning with estimated timing, 158 warned at both ages with exact timing. In 68 the forward displacement no longer produced a warning at either age. Ten lost a warning under both rules and five changed from a loss to a gain. The other 15 losses under exact timing occurred in different windows. Thus the reduction in net losses from 241 to nine cannot be interpreted as recovery of 232 original warnings.
+
+For the 25 m rearward displacement, estimated timing gave 209 gains under additional age. With exact timing, 150 of those windows were quiet at both ages, 51 warned at both ages, three still gained a warning and five lost one. These outcomes depend on the measured anchor at each selected frame. They do not establish which warning is correct in a field recording.
+
+The [joint table](metrics/projection_true_time_joint.csv) includes all sixteen outcomes per displacement, including zero counts. Its control rows cover all 10,710 matches. The control cell with no warning in any of the four conditions supplies the 9,992 windows used for each displacement. Check the margins against the earlier comparison using `python -B -S -m airwatch.projection_true_time_joint`. To reconstruct the joint cells, supply the archives directory without `-S`. Marginal counts alone do not identify the cells.
+
 ## Reproduction
 
 ~~~powershell
-python -B -S -m unittest airwatch.test_projection_true_time_summary
+python -B -S -m unittest airwatch.test_projection_true_time_summary airwatch.test_projection_true_time_joint
 python -B -m unittest airwatch.test_projection_true_time
 python -B -m airwatch.projection_true_time ARCHIVE_DIRECTORY
 python -B -m airwatch.projection_true_time_reference ARCHIVE_DIRECTORY
