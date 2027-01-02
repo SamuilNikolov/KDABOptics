@@ -8,6 +8,8 @@ The [introduction](sections/introduction.tex) asks three questions. How often do
 
 ## Verify the published evidence
 
+Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.
+
 The [calibration supplement](../docs/PROJECTION_CLOCK_AUDIT.md#from-analytical-stereo-observations-to-480-corrections) traces the analytical stereo observations, quadratic fits, radio errors and available turns behind the age estimates. Run `python -B -S -m airwatch.projection_donor` to reconcile the [stage counts](../docs/metrics/projection_donor.csv). The optional reconstruction also requires the original simulation environment and private archives.
 
 The [optical methods supplement](../docs/OPTICAL_MEASUREMENT.md) gives the channel normalization, search thresholds and regression weights behind Section III-B. The [numerical examples](../airwatch/test_optical_measurement.py) use constructed inputs. A separate check repeats selection on archived detections with their type calls removed.

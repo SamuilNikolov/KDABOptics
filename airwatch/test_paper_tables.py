@@ -42,6 +42,18 @@ def table(stem, panel=None):
 
 
 class Tables(unittest.TestCase):
+    def test_donor_calibration_counts(self):
+        from .projection_donor import TABLE, read, verify
+        data = verify(read(TABLE))
+        main = (ROOT/'paper/sections/design.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        t, p = data['turn'], data['pool']
+        self.assertIn(f"Of {sum(t.values())} combinations, {t['usable']} supplied estimates", main)
+        self.assertIn(f"Three contributed to {p['three_aircraft']} corrections and four to {p['four_aircraft']}", main)
+        self.assertIn(f"{sum(p.values())} pooled age estimates", outline)
+        self.assertIn(r'3840\times2160', main)
+        self.assertIn('Correspondence was known', main)
+
     def test_timing_control_selection(self):
         from .projection_timing_selection import TABLE, check_selection, read
         rows = check_selection(read(TABLE))
