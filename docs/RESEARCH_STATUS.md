@@ -163,6 +163,8 @@ The [paired rehearsal](ROOFTOP_DISTANCE.md#constructed-example) reports +9.96 m 
 
 The [planned reference comparison](PROJECTION_NORMAL_REFERENCE_PLAN.md) evaluates both targets at the same simulated first warnings. It separates the distance of the aircraft origin from the measured ray at exposure, motion between epochs and the simulated position noise. The first calculation concerns the image measurement and can include an association error.
 
+The [paired reference comparison](PROJECTION_NORMAL_REFERENCE.md) held the estimated distances fixed. For a 25 m lateral shift, the median absolute error was 1.76 m against the imposed component and 0.37 m against the full transverse report discrepancy. For the latter target, every error above 5 m occurred in the same 96 histories of one recording across all four streams. The result changes the quantity being scored. It gives no evidence of improved detection or independent field performance.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.

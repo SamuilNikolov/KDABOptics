@@ -28,6 +28,8 @@ The [matched replay](../docs/PROJECTION_VECTOR_OVERLAP.md) in [Section V-G](manu
 
 The [paired reference plan](../docs/PROJECTION_NORMAL_REFERENCE_PLAN.md) specifies how to compare the targets in Sections V-G and VI-D with the warning times and observed axes held fixed. No field reference trajectory enters the simulation.
 
+The [reference comparison](../docs/PROJECTION_NORMAL_REFERENCE.md) evaluates each measurement against the imposed component and the report discrepancy at the sampled epoch. Run `python -B -S -m airwatch.projection_normal_reference` to reconstruct the [paired counts](../docs/metrics/projection_normal_reference.csv) and check the [signed distributions](../docs/metrics/projection_normal_reference_summary.csv). The [replay](../airwatch/projection_normal_reference_study.py) separately verifies the identities of the contributing histories and the sampled positions.
+
 The [constant-zero comparison](../docs/PROJECTION_NORMAL.md#would-reporting-zero-also-meet-the-criterion) keeps the first warning fixed and changes only the reported distance. Run `python -B -S -m airwatch.projection_normal_zero` for [paired counts](../docs/metrics/projection_normal_zero.csv) within 5 m and the number of smaller absolute errors. Both comparisons use the component perpendicular to the observed bearing.
 
 ## Verify the published evidence

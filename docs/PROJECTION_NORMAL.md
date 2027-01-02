@@ -4,6 +4,8 @@ For a 25 m lateral displacement the estimated component across the bearing was w
 
 [Analysis plan](PROJECTION_NORMAL_PLAN.md) · [Paired counts](metrics/projection_normal.csv) · [Quantiles](metrics/projection_normal_summary.csv) · [Public calculation](../airwatch/projection_normal.py) · [Archive calculation](../airwatch/projection_normal_study.py)
 
+This page scores the imposed component. The [paired reference analysis](PROJECTION_NORMAL_REFERENCE.md) also scores the same measurements against the transverse discrepancy of the full noisy report at its represented epoch.
+
 ## What is the target?
 
 Each replay combined one of 55 recordings of nine simulated development passages with one of 96 report histories. Guarded selected the track from the imagery alone. We retained the original timing correction, loss pattern and warning threshold. Each stream stopped at its own first warning, even if the corresponding unshifted reports had also triggered a warning. We included isolated pairs from earlier windows. A replay could contribute without three usable windows.
