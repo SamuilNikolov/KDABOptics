@@ -141,7 +141,7 @@ The [exact rooftop estimator](ROOFTOP_FIRST_SIGN.md#reproduce-the-estimator-chec
 
 The [constructed version 4 rehearsal](ROOFTOP_FIRST_SIGN.md#run-the-constructed-rehearsal) now carries the first three validated pairs through a forward warning at 6 s and a positive fitted sign. The original first warns at 10 s and the rightward copy stays quiet. These are checks on a constructed example. A shift applied to the reports preserves their original unknown errors.
 
-The [first-warning ellipse plan](PROJECTION_VECTOR_ELLIPSE_PLAN.md) fixes the three covariance and cutoff comparisons before calculating their outcomes. It distinguishes a positive point estimate from an interval wholly above zero and retains warnings in the unshifted control.
+The [first-warning ellipse analysis](PROJECTION_VECTOR_ELLIPSE.md) found that all 3,839 rightward warning ellipses excluded the origin but 3,630 projected intervals contained zero along the shift axis. Only 20 forward and 110 rightward intervals were strictly positive. One passage supplied 96 of the 102 negative forward intervals, 96 of the 99 negative rightward intervals and 96 of 152 control exclusions. Report covariance alone cannot calibrate uncertainty after optical selection and warning.
 
 ## Verification
 

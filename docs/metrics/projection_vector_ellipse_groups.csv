@@ -1,0 +1,10 @@
+scheduled,quiet_complete,paired,forward_warn,forward_correct,right_warn,right_correct,control_warn,correlated_control_out,correlated_forward_P,correlated_forward_N,correlated_right_P,correlated_right_N,three_control_out,three_forward_P,three_forward_N,three_right_P,three_right_N,independent_control_out,independent_forward_P,independent_forward_N,independent_right_P,independent_right_N
+480,39,34,88,64,96,64,55,8,3,1,4,0,5,0,0,2,0,20,7,0,1,0
+480,89,1,99,1,192,69,99,96,0,96,1,96,96,0,96,0,96,97,1,96,0,96
+480,159,107,223,177,288,182,120,15,9,0,15,0,2,3,0,11,0,45,25,0,9,0
+480,182,135,238,155,288,189,97,9,0,5,9,2,7,0,1,9,0,22,15,2,8,0
+480,203,90,160,110,288,197,76,8,3,0,6,0,4,0,0,0,0,28,16,0,2,0
+480,211,79,144,102,288,164,68,6,5,0,12,0,6,0,0,3,0,19,23,0,3,0
+480,345,18,38,14,479,305,13,4,0,0,3,1,4,0,0,0,0,7,6,0,0,0
+960,840,30,98,58,960,525,68,6,0,0,10,0,2,0,0,0,0,12,14,0,2,0
+960,903,4,10,10,960,706,6,0,0,0,50,0,0,0,0,20,0,0,0,0,48,0
