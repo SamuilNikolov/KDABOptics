@@ -62,6 +62,8 @@ The [calibration transfer](PROJECTION_CORRELATION_TRANSFER.md) holds the evaluat
 
 The [correlation replay](PROJECTION_CORRELATION.md) varies the simulated position errors at the original fixed threshold. With the same marginal standard deviations, unshifted warnings ranged from 303 to 1,155 on the same 11,102 usable windows.
 
+For the [first-warning ellipses](PROJECTION_VECTOR_ELLIPSE.md), Sections IV-E and V-G project the two-component uncertainty ellipse onto the known shift axis after fitting. The [decision counts](metrics/projection_vector_ellipse.csv) retain the first warning in each stream, even for incomplete replays. The [nine passage totals](metrics/projection_vector_ellipse_groups.csv) establish concentration within a passage. Equal counts within one passage alone cannot show whether the same histories contributed. See [the numerical checks](../airwatch/test_projection_vector_ellipse_study.py) and [the manuscript comparisons](../airwatch/test_paper_tables.py).
+
 The [covariance study](PROJECTION_VECTOR_COVARIANCE.md) traces the uncertainty ellipse in Section V to the simulated position error process. The [manuscript checks](../airwatch/test_paper_tables.py) reconcile the fitted displacement errors, ellipse exceedances and omission ranges in the text with the original aggregate rows.
 
 The [direction check](PROJECTION_VECTOR_SIGN.md) pairs each warning decision with the horizontal fit over its complete encounter. A 25 m forward shift produced 498 new encounter warnings, of which 368 had a forward estimate. On the same 3,445 complete encounters, the fit gave the correct sign for both opposing shifts in 653 cases along the course and 3,105 across it. Each fit used only one report stream. The comparison between signs uses simulation truth.

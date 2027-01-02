@@ -62,7 +62,7 @@ The delay term can add to or oppose the lateral term (Fig.~\ref{fig:bearing}). T
 \subsection{Horizontal displacement over an encounter}
 We fitted one constant horizontal displacement per complete encounter. Stacking the normals $\mathbf n_i=(b_{N,i},-b_{E,i})$ in $A$ and the distances~(\ref{eq:bearing}) before sign reversal in $\mathbf z$ gives the rank-two least-squares estimate $\hat{\mathbf d}=G\mathbf z$, where $G=(A^\mathsf{T}A)^{-1}A^\mathsf{T}$. We repeated the fit with exact bearings at the position epochs.
 
-At the first warning for each 25~m shift, even in partial encounters, we fitted all pairs through that window, including isolated earlier pairs. A positive dot product of the estimate with the shift gave the correct sign. For complete encounters with new warnings under both shifts, we also fitted each displaced stream through each window close (6, 10 and 14~s).
+We repeated the fit at the first warning in each control and each replay shifted 25~m forward or rightward, even in partial encounters. We used all pairs through that window, including isolated earlier pairs. A positive dot product of the estimate with the shift gave the correct sign. For complete encounters with new warnings under both shifts, we also fitted each displaced stream through each window close (6, 10 and 14~s).
 
 With the bearings fixed, horizontal report errors contribute covariance $K$ to $\mathbf z$ and $C$ to $\hat{\mathbf d}$, where
 \begin{equation}
@@ -70,7 +70,9 @@ With the bearings fixed, horizontal report errors contribute covariance $K$ to $
  \qquad C=GKG^\mathsf{T}.
  \label{eq:cov}
 \end{equation}
-Here $\sigma=3$~m and $\rho=0.9^5$. Indices retain gaps in the schedule. We tested the nominal 95\% ellipse, $\hat{\mathbf d}^\mathsf{T}C^{-1}\hat{\mathbf d}\leq-2\ln(0.05)$, and repeated the test with $\rho=0$. Both omit optical and timing errors.
+Here $\sigma=3$~m and $\rho=0.9^5$. Indices retain gaps. The nominal 95\% ellipse contains vectors $\mathbf h$ satisfying $(\hat{\mathbf d}-\mathbf h)^\mathsf{T}C^{-1}(\hat{\mathbf d}-\mathbf h)\leq\lambda$, with $\lambda=-2\ln(0.05)$. We also tested $\rho=0$.
+
+At first warning we projected the ellipse onto the imposed shift direction $\mathbf u$ of unit length. The endpoints were $\mathbf u^\mathsf{T}\hat{\mathbf d}\pm\sqrt{\lambda\mathbf u^\mathsf{T}C\mathbf u}$. The fit did not use $\mathbf u$. The nominal level assumes a fixed cutoff and omits optical and timing errors.
 
 \subsection{Repeated measurements}
 We pooled counts over passages before dividing. For the sign at first warning we used two denominators, all scheduled replays and only those that warned (Fig.~\ref{fig:sign}). We also averaged passage rates with equal weights and omitted each passage in turn. We paired the 25~m shifts in 64 further sets of errors, losses and jitter, retaining the images and age estimates. Neither check gives confidence limits for new flights.

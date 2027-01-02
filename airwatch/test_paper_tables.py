@@ -368,6 +368,35 @@ class Tables(unittest.TestCase):
         self.assertIn(f"Correct sign at first warning, all {c['scheduled']:,} encounters & "
                       f"{ratio(f)} warned & {ratio(r)} warned", outline)
 
+    def test_intervals_at_first_warning(self):
+        from .projection_vector_ellipse import GROUPS, RULES, TABLE, passages, read, totals
+        counts = totals(read(TABLE))
+        data, _ = passages(read(GROUPS), counts)
+        c, f, r = (counts[k] for k in ('control', 'forward', 'right'))
+        main = ROOT/'paper/sections'
+        abstract = (main/'abstract.tex').read_text(encoding='utf8')
+        method = (main/'statistics.tex').read_text(encoding='utf8')
+        results = (main/'results.tex').read_text(encoding='utf8')
+        discussion = (main/'discussion.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn(r'\lambda=-2\ln(0.05)', method)
+        self.assertIn(r'\pm\sqrt{\lambda\mathbf u^\mathsf{T}C\mathbf u}', method)
+        self.assertIn('fixed cutoff and omits optical and timing errors', method)
+        self.assertIn('no guarantee of nominal coverage', discussion)
+        rule = RULES[0]
+        self.assertEqual(r[rule, 'origin'], r['warn'])
+        self.assertIn(f"spanned zero in {f[rule, 'Z']:,} and {r[rule, 'Z']:,} warnings, respectively.", abstract)
+        self.assertIn(f"All {r['warn']:,} rightward warning ellipses excluded the origin, yet "
+                      f"{r[rule, 'Z']:,} spanned zero on the shift axis.", outline)
+        peak = max(data, key=lambda row: row[8])
+        self.assertIn(f"projected intervals contained zero in {f[rule, 'Z']:,} forward and "
+                      f"{r[rule, 'Z']:,} rightward trials. Only {f[rule, 'P']} and {r[rule, 'P']} intervals, "
+                      f"respectively, lay wholly above zero. The ellipses excluded the origin at all "
+                      f"{r[rule, 'origin']:,} rightward warnings and at {c[rule, 'origin']} of {c['warn']} "
+                      f"control warnings. One passage accounted for {peak[8]} of these {c[rule, 'origin']} "
+                      f"exclusions. It also supplied {peak[10]} of {f[rule, 'N']} wholly negative forward "
+                      f"intervals and {peak[12]} of {r[rule, 'N']} wholly negative rightward intervals.", results)
+
     def test_direction_at_warning_and_common_cutoffs(self):
         from .projection_vector_first import TABLE, GROUPS, TIMES, read, summarize
         cells, joint, _ = summarize(read(TABLE), read(GROUPS))
