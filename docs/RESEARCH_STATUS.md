@@ -145,7 +145,7 @@ The [first-warning ellipse analysis](PROJECTION_VECTOR_ELLIPSE.md) found that al
 
 [Section V-G](../paper/manuscript.pdf#page=7) and the [matched analysis](PROJECTION_VECTOR_OVERLAP.md) trace all three sets of 96 events to the same histories of one recording. The fits drew on 46 distinct exposures. Replacing the optical point by the projected aircraft origin at those exposures cleared all 96 control and all 96 forward warnings in the original windows. All 96 rightward warnings persisted, but only one projected interval became strictly positive. Section VI-A explains why this diagnostic cannot distinguish a misplaced image point from a wrong track.
 
-The [exposure comparison](PROJECTION_SHARED_FRAMES.md) matched the 96 coincident first warnings to 96 of the 188 large unshifted lateral estimates. The remaining 92 occurred later in the same histories. All 46 first-warning exposures appeared among the 73 lateral exposures. The two findings share the same recording.
+[Section V-G](../paper/manuscript.pdf#page=7) reports the [overlap in imagery](PROJECTION_SHARED_FRAMES.md) between two analyses. Of 188 large unshifted lateral estimates, 96 occurred at the first simultaneous warning and 92 later in the same histories. All 46 exposures used in the corresponding fits appeared among the 73 lateral exposures. The recording was the same in both analyses.
 
 ## Verification
 

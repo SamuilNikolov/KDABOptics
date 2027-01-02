@@ -398,9 +398,11 @@ class Tables(unittest.TestCase):
         self.assertEqual(peak[8], peak[12])
 
     def test_overlap_at_same_cutoffs(self):
+        from . import projection_shared_frames as shared
         from .projection_vector_overlap import GROUPS, TABLE, USES, read, reuse, summarize
         by_set = summarize(read(TABLE), read(GROUPS))
         used = reuse(read(USES), by_set)
+        overlap = shared.summarize(read(shared.TABLE), read(shared.USES))
         main = by_set['selected']
         pooled = main+by_set['remaining']
         n = pooled[1, 1, 1]
@@ -415,10 +417,16 @@ class Tables(unittest.TestCase):
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         results = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         self.assertIn(f"One recording supplied {n} of {right} wholly negative rightward intervals.", outline)
+        self.assertEqual(overlap['common_window'], n)
+        self.assertEqual(overlap['shared'], used['exposures'])
+        self.assertEqual(overlap['only_prefix'], 0)
+        self.assertEqual(overlap['large'], n+overlap['later'])
+        self.assertIn("\\subsection{Magnitude and sign of a lateral discrepancy}\n\\label{sec:lateral}", results)
         self.assertIn(f"Of {forward} forward and {right} rightward intervals wholly below zero, {n} in each set "
-                      f"came from the same replays of one recording. All {n} control ellipses excluded the origin. "
-                      f"The three streams first warned together in each replay. The fits drew on "
-                      f"{used['exposures']} distinct exposures.", results)
+                      "came from the same replays of one recording. In each replay all three streams first warned "
+                      "together and the control ellipse excluded the origin. "
+                      f"All {overlap['shared']} exposures used in these fits also contributed to the "
+                      f"{overlap['large']} large unshifted estimates in Section~" + r"\ref{sec:lateral}.", results)
         self.assertIn(f"cleared every control and forward warning. All {n} rightward warnings persisted, but "
                       f"{remaining} projected intervals now contained zero and only one lay above it.", results)
 
