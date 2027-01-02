@@ -171,6 +171,10 @@ For the [unavailable controls](../docs/PROJECTION_SUPPORT.md) in Section V-A, [t
 
 The [indexed pilot rehearsal](../docs/ROOFTOP_TRACK.md) checks the exposure assigned to each declared report. The timing rule is applied to the recording and to the selected track. Frame indices and report membership are checked separately from the warning itself. The test data are synthetic.
 
+## Reading the signed timing result
+
+Sections IV-G and V-I compare the two extreme estimates obtained after one omission. The [outline](outline.pdf) reports net differences among 7,089 windows with the same reports, quiet controls and unequal timing errors. For each window we compared the mean absolute interval from simulated position time to selected exposure across its contributing reports. We made the timing comparison after fixing both sets of decisions. In the [paired results](../docs/PROJECTION_OMIT.md#reversing-the-direction-of-displacement) the closer alternative alone warned in 126 forward and 46 rearward comparisons. The farther alone warned in 89 and 98, respectively. Section VI-C relates these counts to the earlier image requested by a larger correction.
+
 ## Interpreting the calibration comparison
 
 Sections IV-G and V-I report the [calibration omissions](../docs/PROJECTION_OMIT.md) at two levels. Compare timing errors only on the 1,848 omissions for which an estimate remained available. The original signed error changes from −10.99 to −14.18 ms when weighted by usable omissions. The latter mean stays fixed after omission because the two middle estimates receive equal weight. Mean absolute error rises by 8.98 ms.

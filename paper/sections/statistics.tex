@@ -75,7 +75,7 @@ Here $\sigma=3$~m and $\rho=0.9^5$. Indices retain gaps in the schedule. We test
 \subsection{Repeated measurements}
 Each pooled rate weights passages by the number of windows in its denominator. We also weighted passages equally and omitted each in turn. We paired the 25~m shifts in 64 further sets of errors, losses and jitter, retaining the images and age estimates. Neither check gives confidence limits for new flights.
 
-We ranked recordings separately by unshifted warnings and new forward warnings at 25~m. We retained recordings through half the cumulative count, including ties. We fixed these sets for the repeats and the image point substitution.
+For control warnings and new 25~m forward warnings separately, we retained the leading recordings through half the count, including ties. We fixed both sets for subsequent comparisons.
 
 For unshifted reports we compared $|\bar z|$ from exact bearings at the position epochs with $1.96s$, where $s^2=|I|^{-2}\sum_{i,j\in I}K_{ij}$. We compared exceedances in warned and quiet windows, retaining the original image measurements for the warning.
 
@@ -88,9 +88,9 @@ We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain
  &\quad + [\pi(\mathbf p_i)-\mathbf q(t_m)].
  \label{eq:terms}
 \end{align}
-The terms represent anchor error, motion and projected report error. We scored each term and their sums. Substituting $\mathbf q(t_e)$ removes the first term. For the forward shift we also required controls quiet at both image points. We recomputed~(\ref{eq:bearing}) on the original warning windows.
+We scored anchor error, motion and projected report error separately and in combination. Substituting $\mathbf q(t_e)$ removes anchor error. For forward shifts we also required both controls quiet. We recomputed~(\ref{eq:bearing}) on the original warning windows.
 
-\emph{Calibration aircraft.} With the target excluded, we omitted each of the four other aircraft in turn. We required at least three estimates. A new warning persisted if the same reports supported every comparison, all controls remained quiet and all displaced scores reached five.
+\emph{Calibration aircraft.} After excluding the target we omitted each other aircraft in turn, requiring three contributors. Persistence required identical reports, quiet controls and displaced scores of at least five throughout. After scoring, we compared the smallest and largest remaining medians by mean absolute exposure error relative to the simulated position epochs.
 
 \emph{Timing of an image.} For request time $t_q=t_i-\hat{\tau}_i$ and position epoch $t_m=t_i-\tau_i$,
 \[
@@ -136,6 +136,6 @@ On ten other paths we projected exact positions from two sites at equal height. 
 
 The angle to the course axis was $5.4^\circ$--$13.6^\circ$ near the axis and $30.7^\circ$--$49.9^\circ$ obliquely. The sites shared a $16.5^\circ$ horizontal field and 96 histories per path. With a fixed 500~ms age correction we compared views for the same 25~m forward shift (Fig.~\ref{fig:ideal}).
 
-We then classified leftward and rightward 25~m shifts by whether they opposed or reinforced the effect of 100~ms of extra age on signed distance. We used midpoint course and bearing and checked the sign against actual horizontal travel at each report. We counted gains and losses of warnings on identical reports with quiet controls at both ages and sites.
+At midpoint course and bearing, we classified 25~m lateral shifts as opposing or reinforcing the effect of 100~ms extra age on signed distance. We verified the sign against travel at each report and compared identical reports with quiet controls at both ages and sites.
 
 Let $\mathbf{e}$ and $\mathbf{e}'$ be the scaled mean residual vectors in~(\ref{eq:score}) at nominal and increased age, with scores $S$ and $S'$. By the triangle inequality, $|S'-S|\leq L$, where $L=\|\mathbf{e}'-\mathbf{e}\|_2$. Hence a warning must persist if $S-L\geq5$ and a quiet decision must persist if $S+L<5$. We computed $L$ from both replays and compared possible and observed changes by speed group (Table~\ref{tab:margins}).

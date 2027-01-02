@@ -42,6 +42,23 @@ def table(stem, panel=None):
 
 
 class Tables(unittest.TestCase):
+    def test_timing_and_displacement_direction(self):
+        from . import projection_omit_nearest as timing, projection_omit_score as score
+        x, groups, _ = timing.summarize(timing.read(timing.TABLE))
+        y = timing.ordered(groups['exposure'])
+        changes = score.summarize(score.read(score.TABLE))
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn(f"{x['lower_rear']}, {x['original_rear']} and {x['upper_rear']} at 25~m behind", body)
+        self.assertEqual(changes['forward']['WQ'], 0)
+        self.assertEqual(changes['rear']['QW'], 0)
+        self.assertIn(f"upper correction warned in all {changes['forward']['QW']} forward disagreements", body)
+        self.assertIn(f"only the lower in all {changes['rear']['WQ']} rearward disagreements", body)
+        for doc in (body, outline):
+            self.assertIn(f"In {y['common_quiet']:,} ", doc)
+            self.assertIn(f"{y['closer_forward']-y['farther_forward']} more forward warnings and "
+                          f"{y['farther_rear']-y['closer_rear']} fewer rearward warnings", doc)
+
     def test_paired_calibration_omissions(self):
         from . import projection_omit as age, projection_omit_all as joint
         x = age.summarize(age.read(age.TABLE))
