@@ -10,20 +10,19 @@ class EncounterSign(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]/'paper'
         data = published()
         p = paired(read(PAIRED), data)
-        abstract = (root/'sections/abstract.tex').read_text(encoding='utf8')
-        self.assertIn(f"{data['right', 25]['quiet']:,} complete three-window encounters with quiet controls, "
-                      f"{p['n']} acquired warnings under both shifts", abstract)
-        self.assertIn(f"At 14~s the counts were {p['forward']} and {p['right']}", abstract)
+        supplement = (root.parent/'docs/PROJECTION_VECTOR_SIGN.md').read_text(encoding='utf8')
         methods = (root/'sections/statistics.tex').read_text(encoding='utf8')
         results = (root/'sections/results.tex').read_text(encoding='utf8')
         outline = (root/'outline.tex').read_text(encoding='utf8')
-        self.assertIn("A positive dot product with its shift gave the correct sign", methods)
+        self.assertIn("A positive dot product of the estimate with the shift gave the correct sign", methods)
+        self.assertIn(f"{data['right', 25]['quiet']:,} complete quiet controls, "
+                      f"{p['n']} warned for the forward shift", results)
         self.assertIn(f"{p['n']} encounters with new warnings under both shifts", results)
         self.assertIn(f"{p['forward']} forward and {p['right']} rightward", results)
-        self.assertIn(f"both signs in {p['both']} encounters, the rightward sign alone in "
-                      f"{p['only_right']} and the forward sign alone in {p['only_forward']}", results)
-        self.assertIn("It missed both in one", results)
-        self.assertIn(f"Correct sign at 14~s in the same {p['n']} encounters that warned under both shifts "
+        self.assertIn(f"both shifts in {p['both']} encounters, for the rightward shift alone in "
+                      f"{p['only_right']}, for the forward shift alone in {p['only_forward']} "
+                      "and for neither in one", supplement)
+        self.assertIn(f"Correct sign at 14~s, same {p['n']} encounters with both warnings "
                       f"& {p['forward']} & {p['right']}", outline)
 
     def test_identical_warned_encounters(self):

@@ -310,7 +310,6 @@ class Tables(unittest.TestCase):
         self.assertIn('over eleven times as many warnings', conclusion)
 
     def test_warning_and_sign_populations(self):
-        abstract = (ROOT/'paper/sections/abstract.tex').read_text(encoding='utf8')
         results = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         intro = (ROOT/'paper/sections/introduction.tex').read_text(encoding='utf8')
         self.assertIn("A unique selection does not verify the aircraft's identity", intro)
@@ -334,11 +333,40 @@ class Tables(unittest.TestCase):
         self.assertEqual(n, int(ahead['full_new']))
         forward, lateral = (sum(int(r['encounters']) for r in paired if r[k] == '1')
                             for k in ('forward_correct', 'right_correct'))
-        self.assertIn(f'Of {total:,} complete three-window encounters with quiet controls, '
-                      f'{n} acquired warnings under both shifts', abstract)
-        self.assertIn(f'At 14~s the counts were {forward} and {lateral}', abstract)
+        self.assertIn(f'Of {total:,} complete quiet controls, {n} warned for the forward shift '
+                      f'and all {total:,} for the rightward shift', results)
         self.assertIn(f'In the {n} encounters with new warnings under both shifts, the final fit '
                       f'gave the correct sign in {forward} forward and {lateral} rightward trials', results)
+
+    def test_first_warning_on_the_full_schedule(self):
+        from .projection_vector_schedule import TABLE, GROUPS, read, summarize
+        (c, f, r), _, _, rates = summarize(read(TABLE), read(GROUPS))
+        def source(section):
+            return (ROOT/'paper/sections'/(section+'.tex')).read_text(encoding='utf8')
+        def ratio(row):
+            return f"{row['C']:,} of {row['any_warning']:,}"
+        def percent(i):
+            return f"{float(rates[i][0]):.2f}"+r"\%"
+        self.assertIn(f"Of {c['scheduled']:,} three-window encounters, {c['any_warning']} warned without "
+                      f"displacement. At the first warning the fitted displacement had the correct sign in "
+                      f"{ratio(f)} warned encounters for the forward shift and {ratio(r)} for the rightward shift",
+                      source('abstract'))
+        self.assertIn('even in partial encounters', source('statistics'))
+        self.assertIn(f"Of {c['scheduled']:,} replays, {c['complete']:,} were complete, {c['incomplete']} "
+                      f"partial and {c['unobserved']:,} lacked a usable window. Unshifted reports triggered "
+                      f"{c['any_warning']} encounter warnings, {c['complete_warning']} in complete and "
+                      f"{c['incomplete_warning']} in partial replays", source('results'))
+        self.assertIn(f"At the first warning the fitted sign was correct in {ratio(f)} forward trials "
+                      f"({percent(3)}) and {ratio(r)} rightward trials ({percent(4)}). In "
+                      f"{f['earlier']+f['same']} and {r['earlier']+r['same']} trials, respectively, the "
+                      f"control warned at or before that decision. A warning with the correct sign occurred "
+                      f"in {percent(0)} and {percent(1)} of all replays, respectively.", source('results'))
+        self.assertEqual(round(rates[3][0]), round(rates[4][0]))
+        self.assertIn(f"about {round(rates[3][0])}"+r"\% for either shift at the first warning. "
+                      "The two samples differed.", source('conclusion'))
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn(f"Correct sign at first warning, all {c['scheduled']:,} encounters & "
+                      f"{ratio(f)} warned & {ratio(r)} warned", outline)
 
     def test_direction_at_warning_and_common_cutoffs(self):
         from .projection_vector_first import TABLE, GROUPS, TIMES, read, summarize
@@ -351,8 +379,6 @@ class Tables(unittest.TestCase):
         six = joint['six']['CC'] + joint['six']['CI']
         later = joint['later']['CC'] + joint['later']['IC']
         self.assertIn('each displaced stream through each window close (6, 10 and 14~s)', source('statistics'))
-        self.assertIn(f"correct in {f['first']} forward and {r['first']} rightward trials. "
-                      f"At 14~s the counts were {f['final']} and {r['final']}", source('abstract'))
         self.assertIn(f"{f['first']} forward and {r['first']} rightward signs were correct. "
                       f"All {n} rightward trials warned at 6~s. Forward warnings first occurred at 6, 10 and 14~s "
                       f"in {a}, {b} and {c} trials. At 6~s the forward fit gave {six} correct signs. "
@@ -360,12 +386,12 @@ class Tables(unittest.TestCase):
         self.assertIn(f"The forward warning came later in {b+c} of the {n} pairs. Comparing both fits at 6~s "
                       f"reduced the forward advantage from {f['first']-r['first']} correct signs to "
                       f"{six-r['first']}", source('discussion'))
-        self.assertIn(f"In the {n} paired encounters", source('conclusion'))
         self.assertGreater(f['first'], r['first'])
         self.assertLess(f['final'], r['final'])
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
-        self.assertIn(f"correct in {f['first']} forward and {r['first']} rightward trials. The forward "
-                      f"warning came later in {b+c} encounters. At 6~s the counts were {six} and {r['first']}", outline)
+        self.assertIn(f"In the {n} paired encounters the first fit at a warning gave {f['first']} correct "
+                      f"forward and {r['first']} correct rightward signs. The forward warning came later "
+                      f"in {b+c} encounters.", outline)
 
     def test_outline_populations_and_column_order(self):
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
@@ -374,19 +400,20 @@ class Tables(unittest.TestCase):
         usable, warned = int(w['usable']), int(w['warnings'])
         self.assertIn(f"Of {int(w['windows']):,} scheduled windows, {usable:,} were usable. "
                       f"Unshifted reports triggered {warned} warnings ({100*warned/usable:.2f}"+r'\%)', outline)
-        self.assertIn(f"Of {int(c['scheduled']):,} encounters, {int(c['complete']):,} had three usable windows "
-                      f"and {c['complete_warning']} of these warned before displacement", outline)
+        self.assertIn(f"Of {int(c['scheduled']):,} encounters, {c['any_warning']} warned without displacement "
+                      f"and {int(c['unobserved']):,} lacked a usable window", outline)
         axes = ('along', 'right')
         windows = [record('report_projection', axis=a, shift_m=25) for a in axes]
         encounters = [record('projection_encounter', axis=a, shift_m=25) for a in axes]
         self.assertEqual(len({c['full_quiet_control'], *(r['full_quiet_control'] for r in encounters)}), 1)
         cells = [[s.strip() for s in line.removesuffix('\\\\').split('&')]
                  for line in outline.splitlines() if '&' in line]
-        self.assertEqual(len(cells), 4)
+        self.assertEqual(len(cells), 5)
         self.assertEqual(cells[0], ['Effect of a 25~m displacement', 'Forward', 'Rightward'])
         self.assertEqual(cells[1], [f'New warnings in {usable-warned:,} quiet windows',
                                    *(f"{int(r['gained_alerts']):,}" for r in windows)])
-        self.assertEqual(cells[2], [f"New warnings in {int(c['full_quiet_control']):,} complete quiet encounters",
+        self.assertEqual(cells[2][0], f"Correct sign at first warning, all {int(c['scheduled']):,} encounters")
+        self.assertEqual(cells[3], [f"New warnings in {int(c['full_quiet_control']):,} complete quiet encounters",
                                    *(f"{int(r['full_new']):,}" for r in encounters)])
         with (ROOT/'docs/metrics/projection_ideal.csv').open() as f:
             row, = [r for r in csv.DictReader(f) if (r['schedule'], r['coordinates'], r['contrast'],

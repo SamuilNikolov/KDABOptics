@@ -86,12 +86,19 @@ Using each point's own quiet controls added 16 and 27 warnings, respectively. Of
 \subsection{Sensitivity to the recording schedule and tracker}
 Restoring the 64 first-camera exposures increased usable Guarded windows from 11,102 to 11,111. Controls and 25~m forward and rightward shifts then gave 758, 1,627 and 11,111 warnings, respectively.
 
-On the original schedule Silhouette produced 1,762 unshifted warnings in 11,195 usable windows. A 25~m rightward shift introduced 9,433 warnings and an equal forward shift introduced 791. The trackers could select different objects and exposures.
+On the original schedule Silhouette gave 1,762 unshifted warnings in 11,195 usable windows. A 25~m rightward shift introduced 9,433 warnings and an equal forward shift introduced 791. The trackers could select different objects and exposures.
 
 \subsection{Warnings per encounter}
-Of 5,280 unshifted replays, 3,445 were complete, 394 partial and 1,441 empty. Warnings occurred in 474 complete (13.8\%) and 128 partial replays (32.5\%). The recording with distant anchors contributed 94 of the latter. Substitution left 473 and 25, respectively.
+Of 5,280 replays, 3,445 were complete, 394 partial and 1,441 lacked a usable window. Unshifted reports triggered 602 encounter warnings, 474 in complete and 128 in partial replays. One recording supplied 94 of the latter. Substitution left 473 and 25, respectively.
 
-Of 701 replays with new forward warnings, 174 had control warnings elsewhere and 29 more were incomplete. Of 2,971 complete quiet controls, 498 warned for the forward shift and all 2,971 for the rightward shift. Of these, 408 and 2,899 persisted over $[-125,+25]$~ms, respectively.
+Of 2,971 complete quiet controls, 498 warned for the forward shift and all 2,971 for the rightward shift. Of these, 408 and 2,899 persisted over $[-125,+25]$~ms, respectively.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/ideal.pdf}
+\caption{Analytical calculation on ten additional flight paths. Each bar uses 2,880 scheduled windows. Geometry alone retains packet loss. Known epoch adds position error but uses the true measurement time. Nominal age corrects for 500~ms while leaving jitter unresolved. The last two cases apply an extra delay or omit the correction. All image positions in this figure are exact.}
+\label{fig:ideal}
+\end{figure*}
 
 \subsection{Magnitude and sign of a lateral discrepancy}
 All 11,102 usable Guarded windows showed approaching motion before and after the shifts. For 25~m shifts right and left, median estimates were $+24.55$ and $-24.99$~m. Median absolute errors were 1.68 and 1.69~m. All rightward and 10,914 leftward estimates had the correct sign.
@@ -102,17 +109,12 @@ For the rightward shift, mean absolute error was 2.89~m pooled and 4.36~m with e
 
 With exact bearings at the simulated position epoch, 82 of 756 unshifted warnings and 429 of 10,346 quiet windows exceeded the nominal 95\% limits. Across 64 repeats the rates averaged 13.02\% and 4.54\%, respectively. The difference ranged from 3.33 to 12.83 percentage points.
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/ideal.pdf}
-\caption{Analytical calculation on ten additional flight paths. Each bar uses 2,880 scheduled windows. Geometry alone retains packet loss. Known epoch adds position error but uses the true measurement time. Nominal age corrects for 500~ms while leaving jitter unresolved. The last two cases apply an extra delay or omit the correction. All image positions in this figure are exact.}
-\label{fig:ideal}
-\end{figure*}
-
 \subsection{Uncertainty in two horizontal components}
 All 3,445 complete unshifted replays gave a rank-two fit with median singular value ratio 78.2. Median fitted length was 72.65~m, or 71.59~m with exact bearings at the simulated position epoch. In the latter case median absolute components along and across the mean true horizontal bearing were 71.58 and 1.09~m.
 
-In the 498 encounters with new warnings under both shifts, the final fit gave the correct sign in 368 forward and 459 rightward trials. It recovered both signs in 330 encounters, the rightward sign alone in 129 and the forward sign alone in 38. It missed both in one.
+At the first warning the fitted sign was correct in 691 of 1,098 forward trials (62.93\%) and 2,401 of 3,839 rightward trials (62.54\%). In 478 and 250 trials, respectively, the control warned at or before that decision. A warning with the correct sign occurred in 13.09\% and 45.47\% of all replays, respectively.
+
+In the 498 encounters with new warnings under both shifts, the final fit gave the correct sign in 368 forward and 459 rightward trials.
 
 At each shift's first warning, 402 forward and 286 rightward signs were correct. All 498 rightward trials warned at 6~s. Forward warnings first occurred at 6, 10 and 14~s in 118, 143 and 237 trials. At 6~s the forward fit gave 298 correct signs. At the first forward warning the rightward fit gave 365.
 
@@ -215,16 +217,7 @@ The 64 repeats retained 9,968 to 10,223 windows with four quiet controls. The di
 
 \emph{Delay or displacement.} For the speed-dependent rearward shift the median displacement was 6.42~m over 37,536 pairs.
 
-At fixed image times the delay and speed-dependent shift gave different decisions in 5 of 11,102 windows. Each added 42 warnings, 40 in common. Of the differences, four arose in previously quiet windows and one in a window that already warned. Substituting the earlier horizontal coordinates alone changed no decisions. All five differences appeared when we also used the earlier height.
-
-\subsection{Information supplied by a separate age measurement}
-The ideal observer distinguished the delay from the original reports with probability 91.14\% over twelve scheduled receipts. Against the speed-dependent shift this fell to 50.56\% (50.49--50.62\% on omitting one passage). Against a fixed 7~m rearward shift it was 75.31\%.
-
-Table~\ref{tab:ageinfo} shows how age measurements changed the comparison with the speed-dependent shift. The schedules retained 8,744 of 10,368 positions. Over twelve receipts, timing alone came within 0.011 percentage points of the joint result at every listed variance fraction.
-
-At the 5\% limit on mistaking delay for displacement, we calculated power using timing alone ($s_t=100$~ms). Over twelve scheduled reports, power was 93.32\% with independent errors, 38.34\% with half the variance shared and 25.95\% with a common offset. Over four reports the probabilities were 57.01\%, 34.06\% and 25.92\%, including three empty intervals in 2,592. All 864 longer sequences contained reports.
-
-With a common offset but a cutoff set for independent errors, the probability of mistaking delay for displacement rose to 18.18\% over four scheduled reports and 30.16\% over twelve, conditional on at least one receipt. The corresponding powers were 53.31\% and 68.42\%.
+At fixed image times the delay and speed-dependent shift differed in 5 of 11,102 decisions. Each added 42 warnings, 40 in common. Of the differences, four arose in previously quiet windows and one in a window that already warned. Substituting earlier horizontal coordinates changed no decisions. All five differences appeared when we also used the earlier height.
 
 \begin{table}[t]
 \caption{Probability of a correct choice (\%) with equal priors for 100~ms of extra age versus a speed-dependent rearward shift. Each age measurement has a standard deviation of 100~ms.}
@@ -242,6 +235,15 @@ With a common timing offset & 69.13 & 69.16\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Information supplied by a separate age measurement}
+The ideal observer distinguished the delay from the original reports with probability 91.14\% over twelve scheduled receipts. Against the speed-dependent shift this fell to 50.56\% (50.49--50.62\% on omitting one passage). Against a fixed 7~m rearward shift it was 75.31\%.
+
+Table~\ref{tab:ageinfo} shows how age measurements changed the comparison with the speed-dependent shift. The schedules retained 8,744 of 10,368 positions. Over twelve receipts, timing alone came within 0.011 percentage points of the joint result at every listed variance fraction.
+
+At the 5\% limit on mistaking delay for displacement, we calculated power using timing alone ($s_t=100$~ms). Over twelve scheduled reports, power was 93.32\% with independent errors, 38.34\% with half the variance shared and 25.95\% with a common offset. Over four reports the probabilities were 57.01\%, 34.06\% and 25.92\%, including three empty intervals in 2,592. All 864 longer sequences contained reports.
+
+With a common offset but a cutoff set for independent errors, the probability of mistaking delay for displacement rose to 18.18\% over four scheduled reports and 30.16\% over twelve, conditional on at least one receipt. The corresponding powers were 53.31\% and 68.42\%.
 
 \subsection{Time to first warning}
 
