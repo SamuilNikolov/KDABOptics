@@ -8,7 +8,7 @@ The [64 further simulations](PROJECTION_TRUE_TIME_REPEATS.md) changed the target
 
 The [control selection check](PROJECTION_TIMING_SELECTION.md) in Sections V-I and VI-A retains all matched reports. Counting every warning for 25 m forward gave a mean difference of 2.14 points. Counting only new warnings relative to each condition's control gave 1.90 points. All three comparisons gave positive differences in all repeats. For 25 m rightward, changes in new warnings came entirely from the controls. Changes in unshifted warnings had no consistent sign. These comparisons cannot determine the cause of a discrepancy.
 
-Section V-I also reports how often the images contributing to a warning fell within 50 ms of the simulated position epochs. Section VI-D proposes an independent [interval check](ROOFTOP_EPOCH.md) for the pilot. The synthetic timing records verify the procedure only.
+Section IV now identifies the populations for [Tables I–VI](../paper/README.md#verify-the-published-evidence) before the results. Section V-I reports how often the images contributing to a warning fell within 50 ms of the simulated position epochs. Section VI-D proposes an independent [interval check](ROOFTOP_EPOCH.md) for the pilot. The synthetic timing records verify the procedure only.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 

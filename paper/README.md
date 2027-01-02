@@ -12,6 +12,8 @@ From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11
 
 The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.
 
+The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 4, 5 and 5, with the tables on pages 6, 6, 7, 8, 9 and 9. Figures 1–3 are introduced on pages 3, 3 and 5 and appear on pages 4, 5 and 8.
+
 ## Build
 
 Run from the repository root with Python, Matplotlib, and Tectonic. Choose a new output directory each time. The first compilation may download public TeX dependencies.

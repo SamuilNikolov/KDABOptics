@@ -9,21 +9,23 @@ We required at least two pairs. Opposing errors can cancel. Near the principal p
 
 At depth $Z$, a displacement of length $d$ parallel to the image plane gives a scaled shift $1000d/Z$ by~(\ref{eq:projection}). Five units correspond to 5~m at 1~km depth and 15~m at 3~km. After scoring, we grouped windows by the exact projected shift at 4, 8 and 12~s in each recording.
 
-Each passage contributed the same 96 histories to every recording of that passage. The nine passages therefore supplied 864 distinct schedules. Applying these to 55 recordings gave 5,280 replays. Three disjoint windows per replay gave 15,840 scheduled windows per displacement. We report coverage and warnings per scheduled and per usable window. An unusable window has no decision. Unshifted controls retained timing and position errors. Their warnings were false alarms in simulation.
+We reused each passage's 96 histories across its recordings. Applying the 864 distinct schedules to 55 recordings gave 5,280 replays. Three disjoint windows per replay gave 15,840 scheduled windows per displacement. Table~\ref{tab:response} gives warning rates per scheduled and per usable window. Unusable windows had no decision.
 
-A \emph{new warning} required a quiet control with identical contributing reports. Each recording and history defined an encounter. Any usable window could trigger a warning. A new encounter warning required three matched windows and a quiet control throughout. Only the experiment supplies this control.
+Unshifted controls retained timing and position errors. Their warnings were false alarms in simulation. We rescored these controls with the projected aircraft origin at exposure in place of the anchor (Table~\ref{tab:anchors}).
 
-To compare renderings, we matched each window by camera configuration, report history and receipt indices. We counted repeated warnings only when the contributing reports and their exposure times agreed across scenes. For new warnings, every matched control also had to be quiet.
+A \emph{new warning} required a quiet control with identical contributing reports. Any warning flagged the encounter (one recording and history). A new encounter warning required all three windows to match a quiet control.
+
+Across renderings we matched camera configuration, history and receipt indices. Repeated warnings required identical contributing reports and exposure times. New warnings also required quiet controls in every scene.
 
 \subsection{Sensitivity to track selection}
-The primary analysis withheld a decision on ties. We then tried every assignment of one tied leader per unresolved recording, keeping each choice fixed across histories and displacements.
+We withheld a decision on ties, then tested every choice of one tied leader per recording, fixed across histories and displacements.
 
-We first required the same nearest exposure from every leader to isolate changes in image coordinates. We then allowed each leader its own nearest exposure. For each assignment we divided unshifted warnings by usable windows. These bounds require no assumption about which track followed the aircraft.
+We first required a common nearest exposure to isolate changes in image coordinates, then allowed each leader its own nearest exposure. The range of control warnings per usable window across assignments requires no assumption about which track followed the aircraft.
 
 \subsection{Alternative scores and thresholds}
 Exploratory scores used the horizontal and vertical components $x,y$ of the scaled mean residual. We tested $|x|$ and $\sqrt{x^2+(0.6y)^2}$. The weight 0.6 is the ratio of horizontal to vertical report error standard deviations. It neglects perspective and optical and timing errors.
 
-For each aircraft model we set thresholds at the 95th percentile of usable controls from the other four models. We also tested $S$ at the 99th percentile. We used rank $1+\lceil q(n-1)\rceil$ at quantile $q$ for $n$ scores. We rechecked visibility after height shifts of $\pm25$~m. Fig.~\ref{fig:response} compares the fixed and 99th percentile thresholds across the full range of horizontal displacements.
+For each aircraft model we set thresholds at the 95th percentile of usable controls from the other four models (Table~\ref{tab:scores}). For $S$ we also compared the 99th percentile with the fixed threshold (Fig.~\ref{fig:response}). We used rank $1+\lceil q(n-1)\rceil$ for quantile $q$ of $n$ scores. We rechecked visibility after height shifts of $\pm25$~m.
 
 \begin{figure*}[t]
 \centering
@@ -90,7 +92,7 @@ We measured $t_e-t_q$ and $t_e-t_m$ before screening windows. After scoring, we 
 
 On the same optical track we then requested the exposure nearest the exact simulated epoch $t_m$, including jitter. With 100~ms of added age, $t_m$ moved 100~ms earlier while $t_q$ stayed fixed. We required identical contributing reports under both rules at both ages.
 
-For each timing rule we subtracted the warning rate at nominal age from that at increased age. Within each repeat we took the difference between these changes, exact minus estimated. On all matched windows we counted unshifted warnings, displaced warnings and new warnings relative to each condition's own control. To compare the same initially quiet windows throughout, we also required all four controls to be quiet.
+For each timing rule we subtracted the warning rate at nominal age from that at increased age. Within each repeat we took the difference between these changes, exact minus estimated. On all matched windows we counted unshifted warnings, displaced warnings and new warnings relative to each condition's own control. For the paired comparison in Table~\ref{tab:epoch}, we required quiet controls under both rules at both ages.
 
 We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested the grid and its midpoints and separately reversed the tie rule.
 
@@ -115,7 +117,7 @@ We next gave the observer a hypothetical measurement of additional age for each 
  D^2=D_p^2+\frac{h^2}{V_n}.
  \label{eq:ageinfo}
 \end{equation}
-Only the mean of the age measurements differs between hypotheses. We averaged $\Phi(D/2)$ over 864 twelve-report schedules and separately over their 2,592 four-report windows, irrespective of image coverage. An empty window contributed probability $1/2$.
+Only the mean of the age measurements differs between hypotheses. We averaged $\Phi(D/2)$ over 864 twelve-report schedules and separately over their 2,592 four-report windows, irrespective of image coverage (Table~\ref{tab:ageinfo}). An empty window contributed probability $1/2$.
 
 \subsection{Separate camera placement calculation}
 For each of ten other paths we projected exact aircraft positions from two camera sites at equal height. At the midpoint both cameras were at a horizontal range of $43\,\mathrm{s}\times v$, where $v$ is horizontal speed. The six paths at 32--44~m/s thus had midpoint ranges of 1,376--1,892~m and the four at 72--77~m/s had ranges of 3,096--3,311~m.
@@ -124,4 +126,4 @@ The angle to the course axis was $5.4^\circ$--$13.6^\circ$ near the axis and $30
 
 In a retrospective comparison we applied separate 25~m leftward and rightward shifts at both sites. We classified each shift by whether its contribution to the signed distance opposed or reinforced the effect of 100~ms of extra age. We used the midpoint course and bearing, then checked the sign against the actual horizontal motion over 100~ms at each report. We required identical contributing reports and quiet controls at both ages and sites. For each shift we counted windows that gained or lost a warning when we increased report age.
 
-Let $\mathbf{e}$ and $\mathbf{e}'$ be the scaled mean residual vectors in~(\ref{eq:score}) at nominal and increased age, with scores $S$ and $S'$. By the triangle inequality, $|S'-S|\leq L$, where $L=\|\mathbf{e}'-\mathbf{e}\|_2$. Hence a warning must persist if $S-L\geq5$ and a quiet decision must persist if $S+L<5$. We computed $L$ from both replays to identify where a change was possible.
+Let $\mathbf{e}$ and $\mathbf{e}'$ be the scaled mean residual vectors in~(\ref{eq:score}) at nominal and increased age, with scores $S$ and $S'$. By the triangle inequality, $|S'-S|\leq L$, where $L=\|\mathbf{e}'-\mathbf{e}\|_2$. Hence a warning must persist if $S-L\geq5$ and a quiet decision must persist if $S+L<5$. We computed $L$ from both replays and compared possible and observed changes by speed group (Table~\ref{tab:margins}).

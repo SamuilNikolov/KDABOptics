@@ -31,6 +31,17 @@ class PaperPackage(unittest.TestCase):
         labels = re.findall(r'\\label\{([^}]+)\}', text)
         self.assertEqual(len(labels), len(set(labels)))
         self.assertEqual(set(re.findall(r'\\(?:eq)?ref\{([^}]+)\}', text)), set(labels))
+        # A top float can still move ahead of its first reference during typesetting.
+        # Check the PDF separately after building.
+        for prefix, env in (('fig:', 'figure'), ('tab:', 'table')):
+            ordered = [k for k in labels if k.startswith(prefix)]
+            uses = [k for k in re.findall(r'\\ref\{([^}]+)\}', text) if k.startswith(prefix)]
+            self.assertTrue(ordered)
+            self.assertEqual(list(dict.fromkeys(uses)), ordered)
+            for key in ordered:
+                caption = text.index(r'\label{' + key + '}')
+                start = text.rfind(r'\begin{' + env, 0, caption)
+                self.assertLess(text.index(r'\ref{' + key + '}'), start, key)
 
     def test_publisher_identifiers(self):
         citations = (PAPER / 'references.tex').read_text(encoding='utf8')
