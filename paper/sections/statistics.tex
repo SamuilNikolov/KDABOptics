@@ -86,30 +86,32 @@ We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain
 \end{align}
 The terms represent anchor error, motion and projected report error. We scored each term and their sums. Substituting $\mathbf q(t_e)$ removes the first term. We also recomputed~(\ref{eq:bearing}) on the original warning windows.
 
-For actual age $\tau_i$ and requested image time $t_q=t_i-\hat{\tau}_i$, the interval over which the aircraft moved satisfies
+\emph{Timing of an image.} For request time $t_q=t_i-\hat{\tau}_i$ and position epoch $t_m=t_i-\tau_i$,
 \[
  t_e-t_m=(t_e-t_q)+(\tau_i-\hat{\tau}_i).
 \]
 We measured $t_e-t_q$ and $t_e-t_m$ before screening windows. After scoring, we counted pairs with $|t_e-t_m|\leq50$~ms in each usable window. This retrospective check left all decisions unchanged.
 
-On the same optical track we then requested the exposure nearest the exact simulated epoch $t_m$, including jitter. With 100~ms of added age, $t_m$ moved 100~ms earlier while $t_q$ stayed fixed. We required identical contributing reports under both rules at both ages.
-
-In each repeat we compared changes in warning rate (increased minus nominal age) between timing rules, exact minus estimated. On matched windows we counted unshifted warnings, displaced warnings and new warnings relative to each condition's own control. Table~\ref{tab:epoch} requires quiet controls under both rules at both ages.
-
-We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested each boundary and intervening interval and separately reversed the tie rule. A fixed pair used the same report and frame throughout.
+\emph{Sensitivity to frame choice.} We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested each boundary and intervening interval and separately reversed the tie rule. A fixed pair used the same report and frame throughout.
 
 We shifted all requests together from $-1/60$ to $1/60$~s. At each starting offset we counted initial warnings that failed to persist over a further $\pm1$~ms. We averaged by interval length and included isolated boundaries in the range.
 
 We modeled misalignment by translating both mean residuals equally before weighting. For control and displaced scores $S_0$ and $S_d$, a new warning persists for all translations of length at most $B$ exactly when $S_0<5-B$ and $S_d\geq5+B$. The bounds follow by maximizing the control norm and minimizing the displaced norm over the disk. We required matched reports at every exposure choice and used $B=1$.
 
-For a step or 6~s ramp starting at 6~s we advanced the window at each receipt, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that receipt.
+\emph{Additional report age.} We sampled positions 100~ms earlier with the same jitter, errors, losses and age estimates. Holding exposure choice fixed, we first compared warnings on windows usable throughout the $\pm25$~ms range per report.
+
+We separately requested the nearest exposure within 50~ms of the exact simulated epoch, including jitter. Adding 100~ms of age moved this request 100~ms earlier and left the estimated request unchanged. Both used the same optical track.
+
+We matched report indices under both timing rules at both ages. We counted warnings before and after displacement and new warnings relative to each condition's control. Table~\ref{tab:epoch} requires all four controls to be quiet. We compared the changes in warning rate with added age, exact minus estimated. A smaller loss with exact timing gives a positive difference.
+
+\emph{Time to first warning.} For a step or 6~s ramp starting at 6~s we advanced the window at each receipt, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that receipt.
 
 With reports fixed we varied the image request time by a common offset in $[-125,+25]$~ms. This extends the timing test to 100~ms of extra age. We checked encounter warnings and the 4~s deadline at every offset.
 
 \subsection{Distinguishing report age from displacement}
-Let $\mathbf r(t)$ denote the simulated trajectory and $\mathbf v_H(t)$ its horizontal velocity with zero vertical component. For an additional delay $h=100$~ms we compared $\mathbf r(t_m-h)$ with $\mathbf r(t_m)-h\mathbf v_H(t_m)$. The second alternative preserves the original height. We retained the same position errors, image times and report losses in both replays.
+Let $\mathbf r(t)$ denote the simulated trajectory and $\mathbf v_H(t)$ its horizontal velocity with zero vertical component. For an additional delay $h=100$~ms we compared $\mathbf r(t_m-h)$ with $\mathbf r(t_m)-h\mathbf v_H(t_m)$. To separate horizontal and vertical motion we also used the earlier horizontal coordinates with height at $t_m$. Errors, exposures and losses were identical across replays.
 
-Identical warning decisions can conceal differences between the positions. We therefore considered an ideal observer given a single sequence of received positions, the exact trajectory, the nominal epochs including jitter and the Gaussian error covariance $\Sigma$. The observer had to choose between two equally likely explanations for the sequence. Let $\boldsymbol\Delta$ be the difference between the two predicted mean sequences at the received indices. Whitening by the common covariance gives squared separation $D_p^2=\boldsymbol\Delta^\mathsf{T}\Sigma^{-1}\boldsymbol\Delta$. Projecting onto the line joining the two whitened means reduces the decision to a scalar Gaussian comparison~\cite{forney}. The midpoint rule gives probability $\Phi(D_p/2)$ of a correct choice, where $\Phi$ is the standard normal distribution function.
+An ideal observer received one sequence of positions, the exact trajectory, nominal epochs including jitter and Gaussian error covariance $\Sigma$. We assigned equal prior probabilities to delay and rearward displacement. Let $\boldsymbol\Delta$ be the difference between the two predicted mean sequences at the received indices. Whitening by the common covariance gives squared separation $D_p^2=\boldsymbol\Delta^\mathsf{T}\Sigma^{-1}\boldsymbol\Delta$. Projecting onto the line joining the two whitened means reduces the decision to a scalar Gaussian comparison~\cite{forney}. The midpoint rule gives probability $\Phi(D_p/2)$ of a correct choice, where $\Phi$ is the standard normal distribution function.
 
 We next gave the observer a hypothetical measurement of additional age for each received position. Its mean was $h$ under delay and zero under displacement. We modeled its error as the sum of a common Gaussian offset and an independent Gaussian fluctuation, both zero mean and independent of the position errors. For marginal standard deviation $s_t$ and shared variance fraction $c$, the mean of $n>0$ such measurements has variance $V_n$. The joint separation $D$ satisfies
 \begin{equation}
@@ -120,10 +122,10 @@ We next gave the observer a hypothetical measurement of additional age for each 
 Only the mean of the age measurements differs between hypotheses. We averaged $\Phi(D/2)$ over 864 twelve-report schedules and separately over their 2,592 four-report windows, irrespective of image coverage (Table~\ref{tab:ageinfo}). An empty window contributed probability $1/2$.
 
 \subsection{Separate camera placement calculation}
-For each of ten other paths we projected exact aircraft positions from two camera sites at equal height. At the midpoint both cameras were at a horizontal range of $43\,\mathrm{s}\times v$, where $v$ is horizontal speed. The six paths at 32--44~m/s thus had midpoint ranges of 1,376--1,892~m and the four at 72--77~m/s had ranges of 3,096--3,311~m.
+On ten other paths we projected exact positions from two sites at equal height. Midpoint horizontal range at both sites was 43~s times horizontal speed, giving 1,376--1,892~m on six paths at 32--44~m/s and 3,096--3,311~m on four at 72--77~m/s.
 
 The angle to the course axis was $5.4^\circ$--$13.6^\circ$ near the axis and $30.7^\circ$--$49.9^\circ$ obliquely. The sites shared a $16.5^\circ$ horizontal field and 96 histories per path. With a fixed 500~ms age correction we compared views for the same 25~m forward shift (Fig.~\ref{fig:ideal}).
 
-In a retrospective comparison we applied separate 25~m leftward and rightward shifts at both sites. We classified each shift by whether its contribution to the signed distance opposed or reinforced the effect of 100~ms of extra age. We used the midpoint course and bearing, then checked the sign against the actual horizontal motion over 100~ms at each report. We required identical contributing reports and quiet controls at both ages and sites. For each shift we counted windows that gained or lost a warning when we increased report age.
+We then classified leftward and rightward 25~m shifts by whether they opposed or reinforced the effect of 100~ms of extra age on signed distance. We used midpoint course and bearing and checked the sign against actual horizontal travel at each report. We counted gains and losses of warnings on identical reports with quiet controls at both ages and sites.
 
 Let $\mathbf{e}$ and $\mathbf{e}'$ be the scaled mean residual vectors in~(\ref{eq:score}) at nominal and increased age, with scores $S$ and $S'$. By the triangle inequality, $|S'-S|\leq L$, where $L=\|\mathbf{e}'-\mathbf{e}\|_2$. Hence a warning must persist if $S-L\geq5$ and a quiet decision must persist if $S+L<5$. We computed $L$ from both replays and compared possible and observed changes by speed group (Table~\ref{tab:margins}).

@@ -6,7 +6,9 @@
 * **Direction.** Among the [498 complete encounters](PROJECTION_VECTOR_SIGN.md) with new warnings under both shifts, the final fit recovered the sign on 459 rightward and 368 forward trials. These results use the entire encounter. Even with exact bearings at the position epochs, the [median absolute error](PROJECTION_VECTOR_LIMITS.md) along the mean bearing on unshifted encounters was 71.58 m.
 * **Attribution.** The [50.56% probability](PROJECTION_IDEAL.md) applies to an ideal observer choosing between two equally likely explanations for twelve scheduled receipts. The alternatives were 100 ms of added age and a rearward shift proportional to speed. This calculation assumes a known trajectory and error model. A disagreement alone cannot establish spoofing.
 
-[Table IV](PROJECTION_TRUE_TIME.md) follows 9,992 simulated windows with four quiet controls. With an extra 100 ms of report age, a 25 m forward shift lost 241 warnings and gained none under estimated timing. Supplying the simulated position epochs for exposure selection gave 25 losses and 16 gains. Only ten windows lost a warning under both rules.
+[Section V-I](../paper/README.md#timing-comparisons-in-sections-iv-and-v) follows the comparisons from 37,823 matched pairs to 37,536 pairs used in a score. The 11,092 windows usable under all allowed frame choices and the 10,710 matched by report index across timing rules answer different questions.
+
+[Table IV](PROJECTION_TRUE_TIME.md) retains 9,992 of the 10,710 matches with four quiet controls. After adding 100 ms of age, the net loss for a 25 m forward shift fell from 241 with estimated timing to nine with exact timing. This difference of 232 warnings is 2.32 percentage points. Only ten windows lost a warning under both rules.
 
 The [64 further simulations](PROJECTION_TRUE_TIME_REPEATS.md) changed the target reports while preserving the original nine passages, optical tracks and donor clocks. With four quiet controls the difference between the changes in forward warning rate averaged 2.25 percentage points, with a standard deviation of 0.24. Giving the passages equal weight raised the mean to 3.99 points.
 

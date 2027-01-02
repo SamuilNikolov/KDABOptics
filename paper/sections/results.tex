@@ -140,13 +140,13 @@ At the fixed norm threshold, raising $\rho$ from zero to 0.9 increased control w
 \subsection{Report age and exposure selection}
 All 480 age estimates were available. Relative to 500~ms, the signed mean error was $-10.99$~ms and the mean absolute error was 53.70~ms. The 95th percentile of absolute error was 125~ms.
 
-The three timing rules retained identical reports in 10,542 usable windows. Correcting for estimated age, subtracting 500~ms and using receipt time gave 671, 655 and 1,104 control warnings, respectively. Of the matched windows, 9,385 had quiet controls under all three rules. For 25~m forward, the respective warning counts were 818, 824 and 149. Replacing the estimate by 500~ms lost 61 warnings and gained 67. All 9,385 warned for 25~m rightward under every rule.
+\emph{Choice of age correction.} The three timing rules retained identical reports in 10,542 usable windows. Correcting for estimated age, subtracting 500~ms and using receipt time gave 671, 655 and 1,104 control warnings, respectively. Of the matched windows, 9,385 had quiet controls under all three rules. For 25~m forward, the respective warning counts were 818, 824 and 149. Replacing the estimate by 500~ms lost 61 warnings and gained 67. All 9,385 warned for 25~m rightward under every rule.
 
-Of 37,823 matched requests, 13,613 fell midway between exposures. These ties involved 1,491 distinct exposure pairs. Choosing the later image reduced new warnings for 25~m forward from 920 to 893 and increased those for 25~m behind from 809 to 822.
+\emph{Exposure and position times.} Of 37,823 matches before screening, 37,630 fell within 25~ms of the request and 10,100 within 25~ms of the position epoch. The corresponding mean absolute differences were 8.87 and 57.46~ms. With 100~ms of additional age the latter rose to 109.94~ms on the same exposures.
 
-The selected exposure fell within 25~ms of the requested time in 37,630 matches and within 25~ms of the simulated position epoch in 10,100. The corresponding mean absolute differences were 8.87 and 57.46~ms. With 100~ms of additional age the latter rose to 109.94~ms on the same exposures.
+Of the 15,840 scheduled windows, 4,451 had no pair and 287 had only one. The 11,102 usable windows contained 37,536 pairs. Every pair met the 50~ms tolerance relative to the request. Relative to the position epoch, all pairs met it in 3,053 windows, some in 4,854 and none in 3,195. The last group included 261 of 756 control warnings and 282 of 920 new forward warnings. With 100~ms of added age, 7,739 windows had no pair within tolerance.
 
-The 11,102 usable windows contained 37,536 pairs. Every pair met the 50~ms tolerance relative to the request. Relative to the position epoch, all pairs met it in 3,053 windows, some in 4,854 and none in 3,195. The last group included 261 of 756 control warnings and 282 of 920 new forward warnings. With 100~ms of added age, 7,739 windows had no pair within tolerance. The membership of this group changed with report age.
+\emph{Sensitivity to frame choice.} Of 37,823 matched requests, 13,613 fell midway between exposures. These ties involved 1,491 distinct exposure pairs. Choosing the later image reduced new warnings for 25~m forward from 920 to 893 and increased those for 25~m behind from 809 to 822.
 
 At the original alignment, 36 of 920 new forward warnings failed to persist over $\pm1$~ms. As the starting offset varied over one frame period, losses ranged from 0 to 44. The initial count averaged 909 and the loss averaged 3.54. The frequency of exact ties depends on the simulated clock schedule.
 
@@ -156,9 +156,9 @@ With offsets of up to 25~ms per report, 826 forward warnings persisted. Allowing
 
 Under both perturbations, 9,058 windows remained usable and quiet for all three calibrated controls. The norm, weighted and horizontal scores retained 24, 239 and 510 new forward warnings.
 
-Of 11,102 windows, 11,092 remained usable throughout the $\pm25$~ms interval. At zero offset, adding 100~ms of age reduced new forward warnings from 920 to 698, with 250 losses and 28 gains.
+\emph{Additional report age.} Of 11,102 windows, 11,092 remained usable throughout the $\pm25$~ms interval for each report. On this subset, with no change in exposure selection, adding 100~ms of age reduced new forward warnings from 920 to 698, with 250 losses and 28 gains.
 
-Matching reports across estimated and exact position epochs at both ages left 10,710 windows. With added age, control warnings rose from 671 to 685 using estimated epochs and fell from 657 to 650 using exact epochs. For 25~m forward, total warnings fell by 244 and 11, respectively. Counting only new warnings gave reductions of 220 and 3.
+Requiring the same report indices with estimated and exact timing at both ages left 10,710 windows. With added age, control warnings rose from 671 to 685 using estimated epochs and fell from 657 to 650 using exact epochs. For 25~m forward, total warnings fell by 244 and 11, respectively. Counting only new warnings gave reductions of 220 and 3.
 
 \begin{table}[t]
 \caption{Changes in warnings for a 25~m forward shift when report age increased by 100~ms}
@@ -186,11 +186,13 @@ All four controls were quiet. Gained denotes a warning only at increased age and
 \end{minipage}
 \end{table}
 
-All four controls were quiet in 9,992 windows. Forward warnings fell from 904 to 663 with estimated epochs and from 898 to 889 with exact epochs (Table~\ref{tab:epoch}). Of the 241 windows that lost a warning with estimated timing, 158 warned at both ages with exact timing and 68 at neither. Ten still lost a warning and five gained one.
+All four controls were quiet in 9,992 windows. Forward warnings fell from 904 to 663 with estimated epochs and from 898 to 889 with exact epochs (Table~\ref{tab:epoch}). With estimated timing, 241 warnings were lost and none gained. With exact timing, 25 were lost and 16 gained. The net losses differed by 232 warnings, or 2.32 percentage points. Of the 241 original losses, only ten were also losses with exact timing. Of the rest, 158 warned at both ages, 68 at neither and five only at increased age.
 
-The 64 repeats retained 9,968 to 10,223 windows with four quiet controls. The difference in rate changes was positive in every repeat and averaged 2.25 percentage points (standard deviation 0.24), or 3.99 points with equal passage weights. On all matched windows the difference averaged 2.14 points for total forward warnings and 1.90 for new warnings. For unshifted reports it was negative in 42 repeats, zero in seven and positive in 15.
+The 64 repeats retained 9,968 to 10,223 windows with four quiet controls. The difference in forward rate changes was positive in every repeat and averaged 2.25 percentage points (standard deviation 0.24), or 3.99 points with equal passage weights. Without the restriction to four quiet controls the difference averaged 2.14 points for total forward warnings and 1.90 for new warnings. For unshifted reports it was negative in 42 repeats, zero in seven and positive in 15.
 
-At fixed image times the delay and speed-dependent shift gave different decisions in 5 of 11,102 windows. Each added 42 warnings, 40 in common. The median shift was 6.42~m over 37,536 pairs.
+\emph{Delay or displacement.} For the speed-dependent rearward shift the median displacement was 6.42~m over 37,536 pairs.
+
+At fixed image times the delay and speed-dependent shift gave different decisions in 5 of 11,102 windows. Each added 42 warnings, 40 in common. Of the differences, four arose in previously quiet windows and one in a window that already warned. Substituting the earlier horizontal coordinates alone changed no decisions. All five differences appeared when we also used the earlier height.
 
 \subsection{Information supplied by a separate age measurement}
 The ideal observer distinguished the delay from the original reports with probability 91.14\% over twelve scheduled receipts. Against the speed-dependent shift this fell to 50.56\% (50.49--50.62\% on omitting one passage). Against a fixed 7~m rearward shift it was 75.31\%.
@@ -257,4 +259,4 @@ Each window contributes both shifts. A change is possible when $S-L<5\leq S+L$, 
 \end{minipage}
 \end{table}
 
-The two speed groups had similar median values of $L$ but differed in their initial scores (Table~\ref{tab:margins}). On the slower paths only one decision could have changed and it did not. On the faster paths the bound allowed nearly as many changes for the reinforced shift as for the opposed shift.
+Median $L$ varied little with speed (Table~\ref{tab:margins}). Initial scores were higher on the slower paths, where only one decision could have changed. It did not.

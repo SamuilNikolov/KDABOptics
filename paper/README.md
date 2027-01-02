@@ -20,7 +20,7 @@ From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11
 
 The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.
 
-The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 4, 5 and 6, with the tables on pages 6, 6, 7, 9, 9 and 9. Figures 1–3 are introduced on pages 3, 3 and 5 and appear on pages 4, 5 and 8.
+The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 6, 7, 9, 9 and 9. Figures 1–3 are introduced on pages 3, 3 and 6 and appear on pages 4, 5 and 8.
 
 ## Build
 
@@ -36,7 +36,20 @@ The eleven-page draft uses US Letter, two columns and the prescribed margins. Th
 
 Sections III-E, IV-G and V-I describe and evaluate the [report age estimate](../docs/PROJECTION_CLOCK_AUDIT.md). Its calibration uses separate analytical stereo turns of the other aircraft. The target camera selects a track from imagery alone. Of 37,823 matched requests, 37,630 selected an exposure within 25 ms of the request and 10,100 within 25 ms of the position epoch. These repeated comparisons precede window screening. The [public timing summaries](../docs/metrics/projection_clock_audit.csv) distinguish the 480 estimates from their reuse across histories and recordings.
 
+## Timing comparisons in Sections IV and V
+
 The [timing of contributing pairs](../docs/PROJECTION_EPOCH_SUPPORT.md) in Section V-I describes the original decisions after scoring. Of 37,823 matches, 287 were isolated in windows with no other pair. In 3,195 of 11,102 usable windows, no pair met the 50 ms tolerance against the simulated position epoch. Verify the 40 aggregate rows with `python -B -S -m airwatch.projection_epoch_support`. Section VI-D proposes a separate [field check](../docs/ROOFTOP_EPOCH.md) requiring time bounds derived independently of the observed discrepancy. No field results enter these counts.
+
+| Comparison | Windows | What was held fixed |
+|---|---:|---|
+| [Frame selection](../docs/PROJECTION_AGE_PAIRS.md) | 11,092 | Every request could vary by up to 25 ms without losing the comparison. The reported counts use the original exposure selection. |
+| [Estimated and exact timing](../docs/PROJECTION_TIMING_SELECTION.md) | 10,710 | The same reports contributed at both ages under both timing rules. Frames could change. |
+| [Table IV](../docs/PROJECTION_TRUE_TIME.md) | 9,992 | All four unshifted controls were quiet on this subset of the 10,710. The difference in net losses was (241 − 0) − (25 − 16) = 232 warnings, or 2.32 percentage points. |
+| [Delay and rearward shift](../docs/PROJECTION_AGE_EQUIVALENCE.md) | 11,102 | The originally selected exposures and reports contributed to both scores. The earlier horizontal coordinates alone changed no decisions. Substituting the earlier height as well changed five. |
+
+The frame test and the comparison of timing rules select their windows separately. The [64 repetitions](../docs/PROJECTION_TRUE_TIME_REPEATS.md) give the variation in the Table IV contrast when the report histories change.
+
+## Other checks on the numerical results
 
 To verify all six numerical tables directly against the public summaries, run `python -B -S -m unittest airwatch.test_paper_tables`. Table I counts warnings over all 15,840 scheduled windows and over the usable subset. A missing comparison contributes to the first denominator only and has no warning decision. Table II retains the same windows when substituting the simulated reference point. Table III restricts displaced cases to windows with a common quiet control under all three calibrated rules. The [weighting comparison](../docs/PROJECTION_WEIGHT.md) gives the totals on each rule’s own support. The [margin replay](../docs/PROJECTION_WEIGHT_MARGIN.md) applies the proposed timing and alignment allowances. The same test command checks the two-component error and [uncertainty ellipse](../docs/PROJECTION_VECTOR_COVARIANCE.md) results in Section V.
 

@@ -108,6 +108,13 @@ class Tables(unittest.TestCase):
         n = counts['Total'][-1]
         self.assertEqual(n, cells['control', 0, 'quiet', 'quiet'])
         self.assertIn(f'All four controls were quiet in {n:,} windows', body)
+        net = counts['Lost'][-1] - counts['Gained'][-1] - counts['Total'][2] + counts['Total'][1]
+        self.assertIn(f'The net losses differed by {net} warnings, or {100*net/n:.2f} percentage points', body)
+        self.assertEqual(counts['Gained'][-1], 0)
+        self.assertIn(f"{counts['Lost'][-1]} warnings were lost and none gained", body)
+        self.assertIn(f"{counts['Total'][2]} were lost and {counts['Total'][1]} gained", body)
+        from .projection_true_time_repeats import TABLE, verify
+        self.assertAlmostEqual(100*net/n, verify(read(TABLE))['along', 'pooled_pp']['original'], places=7)
         for rule, totals in [('estimated', [counts[l][-1] for l in labels]),
                              ('exact', counts['Total'][:4])]:
             self.assertIn(f"from {ctrl[rule+'_before']} to {ctrl[rule+'_after']} using {rule}", body)
@@ -590,7 +597,13 @@ class Tables(unittest.TestCase):
         self.assertIn(f"{timing['changed']} of {int(timing['matched']):,}", para)
         self.assertEqual(timing['older_new'], timing['rearward_new'])
         self.assertIn(f"{timing['older_new']} warnings, {timing['shared_new']} in common", para)
-        self.assertIn(f"{float(timing['offset_m_median']):.2f}~m over {int(timing['contributing_pairs']):,}", para)
+        self.assertIn(f"{float(timing['offset_m_median']):.2f}~m over {int(timing['contributing_pairs']):,}", src)
+        quiet = int(timing['older_new']) + int(timing['rearward_new']) - 2*int(timing['shared_new'])
+        self.assertEqual((quiet, int(timing['changed']) - quiet), (4, 1))
+        self.assertIn('four arose in previously quiet windows and one in a window that already warned', para)
+        self.assertEqual(int(timing['horizontal_flip']), 0)
+        self.assertEqual(timing['height_flip'], timing['changed'])
+        self.assertIn('All five differences appeared when we also used the earlier height', para)
         abstract = (ROOT/'paper/sections/abstract.tex').read_text(encoding='utf8')
         self.assertIn('At fixed image times', abstract)
         self.assertIn(f"{timing['lag_ms']}~ms of additional report age", abstract)
@@ -852,6 +865,23 @@ class Tables(unittest.TestCase):
         self.assertIn(f"rose to {float(c['mae_ms']):.2f}~ms on the same exposures", body)
         rate = 100*int(b['within_25ms'])/int(b['measured'])
         self.assertIn(f'{rate:.1f}'+r'\% of matched exposures', discussion)
+
+    def test_pair_counts_before_and_after_screening(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        with (ROOT/'docs/metrics/projection_epoch_support.csv').open() as f:
+            cells = [x for x in csv.DictReader(f) if x['group'] == 'cell' and x['clock'] == 'shared']
+        windows = [sum(int(x['windows']) for x in cells if int(x['pairs']) == k) for k in range(5)]
+        scored = sum(k*n for k, n in enumerate(windows) if k >= 2)
+        control = record('report_projection', axis='control', shift_m=0)
+        with (ROOT/'docs/metrics/projection_clock_audit.csv').open() as f:
+            requests, = [int(x['measured']) for x in csv.DictReader(f) if x['scope'] == 'exposure_minus_requested']
+        self.assertEqual(sum(windows), int(control['windows']))
+        self.assertEqual(sum(windows[2:]), int(control['usable']))
+        self.assertEqual(requests, scored + windows[1])
+        self.assertIn(f"{windows[0]:,} had no pair and {windows[1]:,} had only one", body)
+        self.assertIn(f"{windows[1]:,} isolated pairs", outline)
+        self.assertIn(f"{scored:,} pairs entered {sum(windows[2:]):,} usable windows", outline)
 
     def test_position_epoch_agreement_within_windows(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
