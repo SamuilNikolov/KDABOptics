@@ -44,7 +44,8 @@ class ClockRulesTest(unittest.TestCase):
         body = (root/'results.tex').read_text(encoding='utf8')
         data = published()
         a, b, c = (data[k] for k in RULES)
-        self.assertIn("simulated stereo observations of other aircraft", abstract)
+        self.assertIn("estimated a common report age from analytical stereo projections "
+                      "of other aircraft", abstract)
         self.assertIn(f"identical reports in {a['matched']:,} usable windows", body)
         self.assertIn(f"gave {a['controls']}, {b['controls']} and {c['controls']:,} control warnings", body)
         self.assertIn(f"{a['quiet']:,} had quiet controls under all three rules", body)

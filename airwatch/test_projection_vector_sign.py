@@ -8,9 +8,11 @@ from .projection_vector_sign import FILES, PAIRED, calculate, paired, published,
 class EncounterSign(unittest.TestCase):
     def test_direction_in_manuscript(self):
         root = Path(__file__).resolve().parents[1]/'paper'
-        p = paired(read(PAIRED), published())
+        data = published()
+        p = paired(read(PAIRED), data)
         abstract = (root/'sections/abstract.tex').read_text(encoding='utf8')
-        self.assertIn(f"{p['n']} three-window encounters with new warnings under both shifts", abstract)
+        self.assertIn(f"{data['right', 25]['quiet']:,} complete three-window encounters with quiet controls, "
+                      f"{p['n']} acquired warnings under both shifts", abstract)
         self.assertIn(f"{p['right']} rightward and {p['forward']} forward trials", abstract)
         methods = (root/'sections/statistics.tex').read_text(encoding='utf8')
         results = (root/'sections/results.tex').read_text(encoding='utf8')

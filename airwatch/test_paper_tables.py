@@ -311,7 +311,8 @@ class Tables(unittest.TestCase):
         self.assertIn('Portions of all nine trajectories appeared in the detector development data', src)
         self.assertIn('selected tracks from imagery alone', src)
         self.assertIn('A discrepancy alone cannot establish spoofing', src)
-        self.assertIn(f"{int(control['windows']):,} scheduled four-report windows", src)
+        self.assertIn('Each window covered four scheduled receipts', src)
+        self.assertIn(f"Of {int(control['windows']):,} windows,", src)
         self.assertIn(f"{n:,} supported a comparison and {unshifted:,} produced a warning", src)
         for r in (right, ahead):
             self.assertEqual(int(r['matched']), n)
@@ -322,6 +323,38 @@ class Tables(unittest.TestCase):
         conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
         self.assertGreater(quiet/int(ahead['gained_alerts']), 11.)
         self.assertIn('over eleven times as many warnings', conclusion)
+
+    def test_warning_and_sign_populations(self):
+        abstract = (ROOT/'paper/sections/abstract.tex').read_text(encoding='utf8')
+        results = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        intro = (ROOT/'paper/sections/introduction.tex').read_text(encoding='utf8')
+        self.assertIn("A unique selection does not verify the aircraft's identity", intro)
+        self.assertIn('selected a track from imagery alone and abstained on ties', intro)
+        with (ROOT/'docs/metrics/projection_vector_sign_paired.csv').open() as f:
+            pairs = list(csv.DictReader(f))
+        total = sum(int(r['encounters']) for r in pairs)
+        # All complete quiet controls warned after the rightward shift.
+        # Restricting to forward warnings therefore selects both warnings.
+        right = record('projection_encounter', axis='right', shift_m=25)
+        ahead = record('projection_encounter', axis='along', shift_m=25)
+        control = record('projection_encounter', axis='control', shift_m=0)
+        self.assertEqual(total, int(control['complete']) - int(control['complete_warning']))
+        for r in (right, ahead):
+            self.assertEqual(total, int(r['full_quiet_control']))
+            self.assertEqual(int(r['scheduled']) * 3, int(record(
+                'report_projection', axis=r['axis'], shift_m=25)['windows']))
+        self.assertEqual(total, int(right['full_new']))
+        paired = [r for r in pairs if r['forward_warn'] == '1']
+        n = sum(int(r['encounters']) for r in paired)
+        self.assertEqual(n, int(ahead['full_new']))
+        forward, lateral = (sum(int(r['encounters']) for r in paired if r[k] == '1')
+                            for k in ('forward_correct', 'right_correct'))
+        self.assertIn(f'Of {total:,} complete three-window encounters with quiet controls, '
+                      f'{n} acquired warnings under both shifts', abstract)
+        self.assertIn(f'Separate fits to the full encounters recovered the sign in '
+                      f'{lateral} rightward and {forward} forward trials', abstract)
+        self.assertIn(f'In the {n} encounters with new warnings under both shifts, the final fit '
+                      f'gave the correct sign in {forward} forward and {lateral} rightward trials', results)
 
     def test_paired_repeat_contrasts(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')

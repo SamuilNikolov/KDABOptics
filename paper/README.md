@@ -4,7 +4,7 @@
 
 Start with the [one-page outline](outline.tex). The [paper](main.tex) uses the submitted title and separate LaTeX files for each section. The author block is provisional. The conference portal and personal information are outside this repository.
 
-The [introduction](sections/introduction.tex) asks three questions. How often does a shift produce a new warning? Can a fit to the complete encounter recover the sign of the shift? Can an observer distinguish a delay from a displacement using the reported positions alone? The [abstract](sections/abstract.tex) gives the comparison population for each result. The [conclusion](sections/conclusion.tex) explains why a warning can coexist with substantial error along the viewing direction. All nine simulated passages [share motion with detector development](../docs/TRAINING_PHASE.md).
+The [introduction](sections/introduction.tex) asks three questions. How often does a shift produce a new warning? Can a fit to the complete encounter recover the sign of the shift? Can an observer who knows the trajectory distinguish delay from displacement using reported positions alone? The [abstract](sections/abstract.tex) identifies the comparison population for each result. The [checks](../airwatch/test_paper_tables.py) reconcile the [encounter totals](../docs/metrics/projection_encounter.csv) with the [paired signs](../docs/metrics/projection_vector_sign_paired.csv). The [conclusion](sections/conclusion.tex) explains why a warning can coexist with substantial error along the viewing direction. All nine simulated passages [share motion with detector development](../docs/TRAINING_PHASE.md).
 
 ## Verify the published evidence
 
