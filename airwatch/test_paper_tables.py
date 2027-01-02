@@ -472,6 +472,23 @@ class Tables(unittest.TestCase):
         projection = 25*cos(radians(10))-150*sin(radians(10))
         self.assertIn(r"25\cos 10^\circ-150\sin 10^\circ\approx"+f"{projection:.2f}", discussion)
 
+    def test_lateral_signs_on_identical_encounters(self):
+        from .projection_vector_reversal import TABLE, read, summarize
+
+        _, c, _, _, _ = summarize(read(TABLE))
+        discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn('both lateral shifts of 25~m exactly when the unshifted component '
+                      'has magnitude below 25~m', discussion)
+        self.assertIn(f"In all {c['n']:,} complete encounters both shifts first warned at 6~s. "
+                      f"Both signs were correct in {c[0, 'B']:,} encounters at 6~s, {c[1, 'B']:,} at 10~s "
+                      f"and {c[2, 'B']:,} at 14~s. Between 6 and 14~s, {c[2, 'gain']:,} met this criterion "
+                      f"only at the later cutoff and {c[2, 'loss']} only at the earlier one. "
+                      "Completeness was known only in retrospect.", discussion)
+        self.assertIn(f"In {c['n']:,} complete encounters both lateral shifts first warned at 6~s. "
+                      f"Both signs were correct in {c[0, 'B']:,} encounters at 6~s and "
+                      f"{c[2, 'B']:,} at 14~s.", outline)
+
     def test_bearing_normal_distance(self):
         from . import projection_normal as p
         from . import projection_normal_zero as baseline
