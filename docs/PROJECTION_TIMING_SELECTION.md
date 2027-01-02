@@ -1,6 +1,6 @@
 # Sensitivity to the choice of controls
 
-For a 25 m forward displacement, the timing contrast was **2.32 percentage points on 9,992 windows with four quiet controls and 2.03 points on all 10,710 matched windows**. Even without access to the individual decisions, the published counts establish that the contrast remains positive when every warning on the shifted reports counts. The control restriction affects the magnitude.
+For a 25 m forward displacement, the timing contrast was **2.32 percentage points on 9,992 windows with four quiet controls and 2.03 points on all 10,710 matched windows**. Counting every warning on the displaced reports gave 2.18 points. The sign persisted in [all 64 repeats](#direct-counts-on-the-original-panel-and-the-64-repeats) under each definition. The size of the contrast depends on the control restriction.
 
 [Original timing comparison](PROJECTION_TRUE_TIME.md) · [Paired counts](metrics/projection_true_time_age.csv) · [Counts by rule and age](metrics/projection_true_time.csv) · [Joint control counts](metrics/projection_true_time_joint.csv) · [Reconstruction](../airwatch/projection_timing_selection.py)
 
@@ -43,3 +43,29 @@ python -B -S -m unittest airwatch.test_projection_timing_selection
 Both commands use the public tables and standard Python. The tests enumerate every assignment of control warnings, shifted warnings and membership in a small population, then check the three sets and both tables above.
 
 The [previous repeats](PROJECTION_TRUE_TIME_REPEATS.md) describe the conditional response on four quiet controls. For a direct check, retain those 64 redraws of the full panel, the original separately, and the same frozen selections. Compare the three definitions within each panel for 25 m forward and rightward. Use a common denominator for all warnings and condition-specific new warnings, then restrict to four quiet controls for Table IV. Keep unusable windows separate. Verify the original all-warning counts against the bounds above. Report the mean, sample standard deviation and observed range of each paired contrast, including the change caused by the restriction. Check the rightward control explanation independently in each repeat.
+
+## Direct counts on the original panel and the 64 repeats
+
+The [replay](../airwatch/projection_timing_selection_study.py) counted all warnings for 25 m forward on the same 10,710 windows. With estimated timing these fell from 1,537 to 1,293. With exact timing they fell from 1,545 to 1,534. All four counts are inside the bounds derived above. The difference between the two changes was 233 warnings, or 2.18 points. This includes warnings already present on the corresponding control.
+
+In the following table the first three rows compare 100 ms of added age with nominal age. Values are differences in percentage points, exact minus estimated. The last row subtracts the second row from the third within each repeat. A positive value there means that requiring four quiet controls increased the estimated contrast. The first column of numbers uses the original reports only.
+
+| Forward warning definition | Original | Repeat mean | Sample SD | Minimum | Maximum |
+|---|---:|---:|---:|---:|---:|
+| All warnings, matched reports | 2.18 | 2.14 | 0.23 | 1.68 | 2.71 |
+| New warnings, matched reports | 2.03 | 1.90 | 0.26 | 1.44 | 2.49 |
+| Four quiet controls | 2.32 | 2.25 | 0.24 | 1.76 | 2.81 |
+| Effect of requiring four quiet controls | 0.30 | 0.36 | 0.09 | 0.15 | 0.59 |
+
+Each repeat contributed between 10,691 and 10,825 matched windows. Requiring four quiet controls left 9,968 to 10,223. In each repeat the restriction increased the forward contrast. The average increase, 0.36 points, uses the unrounded differences. The counts for 25 m rightward reached the full matched denominator in all four conditions for every repeat. The contrast for new rightward warnings was therefore the negative of the unshifted contrast in each repeat. This identity does not require the control rates to be equal.
+
+All three comparisons use repeated histories on the same nine simulated passages. Even the count of all displaced warnings depends on the matched sample. It cannot establish operational sensitivity, a real-world false alarm rate or the origin of a position error.
+
+[Aggregate replay results](metrics/projection_timing_selection.csv) · [Generated examples](../airwatch/test_projection_timing_selection_study.py)
+
+~~~powershell
+python -B -m unittest airwatch.test_projection_timing_selection_study
+python -B -m airwatch.projection_timing_selection_study ARCHIVE_DIRECTORY
+~~~
+
+The last command uses the same four private archives as the [timing replay](PROJECTION_TRUE_TIME_REPEATS.md#verification). It checks the paired contrasts, the unshifted and rightward counts, and the previously published quiet subset. The CSV scopes `raw`, `new` and `quiet` correspond to the first three rows above. In each case `matched` is the denominator used for that row. The `pooled_pp` figures use all qualifying windows within a repeat. The `equal_pp` figures average the nine passage rates.

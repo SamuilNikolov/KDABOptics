@@ -188,7 +188,8 @@ def summarize(groups):
             for (axis, m), values in fields.items()]
 
 
-def calculate(root):
+def panel_counts(root, count):
+    """Reduce verified timing outcomes per view without retaining any new archives."""
     deadline = monotonic()+240
     def guard():
         if any((folder/'STOP').exists() for folder in (root, root.parent, root/'panel536', root/'clock12')):
@@ -222,14 +223,18 @@ def calculate(root):
             group = {}
             for row in views:
                 guard()
-                for key, value in tally(*outcomes(original, prior, row, packets, signals)).items():
+                for key, value in count(*outcomes(original, prior, row, packets, signals)).items():
                     group[key] = group.get(key, 0)+value
             groups.append(group)
             n += len(views)
             print('Checked', n, 'of 55 views', flush=True)
         require(n == 55 and all(digest(v) == hashes[k] for k,v in paths.items()))
         guard()
-        return summarize(groups)
+        return groups
+
+
+def calculate(root):
+    return summarize(panel_counts(root, tally))
 
 
 if __name__ == '__main__':

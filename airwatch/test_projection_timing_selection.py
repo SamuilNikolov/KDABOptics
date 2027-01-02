@@ -3,10 +3,30 @@ from collections import defaultdict
 from itertools import product
 import unittest
 
-from .projection_timing_selection import ROOT, change, decompose, raw_bounds, recover
+from .projection_timing_selection import ROOT, TABLE, change, check_selection, decompose, raw_bounds, read, recover
 
 
 class TimingSelection(unittest.TestCase):
+    def test_control_selection_in_repeats(self):
+        data = check_selection(read(TABLE))
+        self.assertEqual(len(data), 64)
+        for s in ('quiet','new','raw','quiet_minus_new','raw_minus_new'):
+            self.assertGreater(data['along',s,'pooled_pp']['low'], 0)
+        self.assertEqual(data['right','raw','pooled_pp']['tied'], 64)
+        self.assertEqual(data['right','new','pooled_pp']['tied'], 7)
+        self.assertEqual(data['along','raw','difference']['original'], 233)
+
+    def test_changes_to_direct_replay(self):
+        for scope, name, field, value in [('raw','estimated_before','original','1535'),
+                                          ('new','estimated_change','original','-221'),
+                                          ('quiet','estimated_before','original','916'),
+                                          ('quiet_minus_new','pooled_pp','average','0.25')]:
+            rows = read(TABLE)
+            row, = [r for r in rows if (r['axis'],r['scope'],r['measure']) == ('along',scope,name)]
+            row[field] = value
+            with self.subTest(scope=scope, name=name), self.assertRaises(ValueError):
+                check_selection(rows)
+
     def test_all_allocations(self):
         # Each of four windows can be matched or omitted and can have either decision in each arm.
         possible = defaultdict(set)
@@ -44,6 +64,16 @@ class TimingSelection(unittest.TestCase):
 
     def test_public_tables(self):
         doc = (ROOT.parent/'PROJECTION_TIMING_SELECTION.md').read_text(encoding='utf8')
+        data = check_selection(read(TABLE))
+        for label, scope in [('All warnings, matched reports','raw'), ('New warnings, matched reports','new'),
+                             ('Four quiet controls','quiet'), ('Effect of requiring four quiet controls','quiet_minus_new')]:
+            series = data['along',scope,'pooled_pp']
+            cells = [f'{series[f]:.2f}' for f in ('original','average','sd','low','high')]
+            self.assertIn('| '+' | '.join([label,*cells])+' |', doc)
+        for scope in ('raw','quiet'):
+            sizes = data['along',scope,'matched']
+            self.assertIn(f"{sizes['low']:,.0f} and {sizes['high']:,.0f}" if scope == 'raw'
+                          else f"{sizes['low']:,.0f} to {sizes['high']:,.0f}", doc)
         row = recover()['along', 25]
         n, q = row['matched'], row['quiet']
         for field,size in [('quiet_new', q), ('omitted_new', n-q), ('all_new', n)]:
