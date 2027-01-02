@@ -8,6 +8,8 @@
 
 The [first-warning comparison](PROJECTION_VECTOR_FIRST.md) reverses the ordering in the final fits. Section V-G reports 402 correct forward and 286 correct rightward signs at the respective first warnings in the same 498 encounters. All rightward trials warned at the first opportunity, but 380 forward warnings first appeared later. At the common 6 s cutoff the counts were 298 and 286. Section VI-A explains why the comparison remains retrospective. Processing delay is excluded.
 
+The [full schedule plan](PROJECTION_VECTOR_SCHEDULE_PLAN.md) retains all 5,280 replays. The analysis will count correct signs at the first warning per scheduled replay and per warned replay, then examine when controls warned. This separates the opportunity to warn from the sign of a fitted displacement.
+
 The [one-page outline](../paper/outline.pdf) presents new warnings per window, new warnings per encounter and the sign of the final fit in separate rows. It identifies the information available to the ideal observer and distinguishes the ten additional paths with exact image points from the proposed rooftop test.
 
 The [abstract](../paper/sections/abstract.tex) distinguishes four scheduled receipts from the reports that arrived. Each complete encounter contributed three usable windows. Of 3,445 complete encounters, 474 warned before displacement. The [paired sign check](PROJECTION_VECTOR_SIGN.md#the-same-warned-encounters) used the 498 of the remaining 2,971 that warned under both separately applied shifts. The [introduction](../paper/sections/introduction.tex) explains why a unique track selection still needs an independent identity check.
