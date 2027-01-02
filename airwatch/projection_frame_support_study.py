@@ -41,7 +41,7 @@ def direct(slots, mask, delta, radius, response, same, nfixed, persistent):
         require(all(event(j) for j in use) == persistent[2, w])
 
 
-def tabulate(group, blobs, counts, totals, affected):
+def observations(blobs):
     s, reason, d, m = blobs
     slots = unpack(s, '<i2', 13, 288, 4)
     require(np.array_equal(slots >= 0, unpack(reason, 'u1', 13, 288, 4) == 0))
@@ -53,6 +53,11 @@ def tabulate(group, blobs, counts, totals, affected):
     usable = used.sum(-1) >= 2
     require(np.array_equal(np.isfinite(delta).all(-1), usable))
     require(np.isnan(delta[~usable]).all())
+    return slots, mask, delta, used, usable
+
+
+def tabulate(group, blobs, counts, totals, affected):
+    slots, mask, delta, used, usable = observations(blobs)
     matched = usable & (mask == mask[:, :1])
     warn = np.linalg.norm(delta, axis=-1) >= 5
     response = matched & warn & ~warn[:, :1]
@@ -83,7 +88,7 @@ def tabulate(group, blobs, counts, totals, affected):
                 cell['all_fixed'] += int(unchanged[a, w])
 
 
-def study(db, stop):
+def recordings(db, stop):
     metadata = {k: json.loads(v) for k, v in db.execute('SELECT key,value FROM meta')}
     require(metadata['study'] == 'projection_retiming_v1')
     settings = metadata['settings']
@@ -92,8 +97,6 @@ def study(db, stop):
     for stem in ('projection_retiming', 'projection_retiming_study', 'report_projection'):
         with Path(__file__).with_name(stem+'.py').open('rb') as f:
             require(file_digest(f, 'sha256').hexdigest() == metadata['hashes'][stem])
-    counts, totals, affected = defaultdict(Counter), Counter(), defaultdict(Counter)
-    groups = Counter()
     seen = set()
     for signature, group, *blobs in db.execute(
             "SELECT signature,passage,slots,reason,delta,mask FROM views JOIN comparisons USING(id) "
@@ -101,9 +104,17 @@ def study(db, stop):
         stop()
         require(signature not in seen)
         seen.add(signature)
+        yield group, blobs
+    require(len(seen) == 55)
+
+
+def study(db, stop):
+    counts, totals, affected = defaultdict(Counter), Counter(), defaultdict(Counter)
+    groups = Counter()
+    for group, blobs in recordings(db, stop):
         groups[group] += 288
         tabulate(group, blobs, counts, totals, affected)
-    require(len(seen) == 55 and len(groups) == 9)
+    require(len(groups) == 9)
     rows = []
     parent = read('projection_retiming')
     for a, (axis, shift) in enumerate(ARMS):
