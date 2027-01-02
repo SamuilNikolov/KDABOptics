@@ -7,13 +7,13 @@ The forward warning came later in 380 of the 498 pairs. Comparing both fits at 6
 
 For the forward shift, 620 of 1,098 first warnings preceded any observed control warning. All 620 estimates were within 5~m of $d_\perp$ (11.74\% of replays). This restriction excluded 382 estimates within tolerance and all 96 errors over 25~m. A live observer lacks the paired control.
 
-For fixed rank-two $A$, a shift $\mathbf h$ adds $GA\mathbf h=\mathbf h$ to the fit. A rotation of the reporting axis can nevertheless reverse a sign.
+For fixed rank-two $A$, a shift $\mathbf h$ adds $GA\mathbf h=\mathbf h$ to the fit. Changing axes can reverse a sign.
 
 For a fit of 25~m along the normal and 150~m toward the camera, rotating the normal $10^\circ$ toward the ray gives $25\cos 10^\circ-150\sin 10^\circ\approx-1.43$~m.
 
 Warning selection gives no guarantee of nominal coverage. Replacing the image point conflates anchor and track errors.
 
-With zero camera pitch and roll, height leaves $X_i/Z_i$ unchanged. With small tilts the horizontal score missed nearly all height errors.
+At zero pitch and roll, height leaves $X_i/Z_i$ unchanged. With small tilts the horizontal score missed nearly all height errors.
 
 \subsection{Limits on a detectable displacement}
 We required two-thirds coverage after inspecting the curves. This excluded 100~m rightward. Could one threshold flag 90\% of usable windows at 25~m with at most 5\% control warnings?
@@ -29,7 +29,7 @@ Requiring four quiet controls increased the forward contrast for new warnings by
 
 For a camera east of a northbound flight, delay opposes a leftward shift on approach and a rightward shift on recession (Fig.~\ref{fig:bearing}). In Table~\ref{tab:margins}, travel in 100~ms divided by midpoint range was $0.1/43$. The faster paths were also farther away.
 
-The $B=1$ bounds assume correct association and no missed observations. Since histories reuse images, the extremes may not be jointly attainable. We will render both views in Fig.~\ref{fig:ideal} and select tracks independently.
+The $B=1$ bounds assume correct association. Since histories share images, the limits need not be attainable together. Acquisition remains to be tested in both views (Fig.~\ref{fig:ideal}).
 
 \subsection{Proposed rooftop measurements}
 We propose fixed-lens video and passive ADS-B reception at MicaPlex. Field validation is pending.

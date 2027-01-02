@@ -1256,7 +1256,8 @@ class Tables(unittest.TestCase):
         self.assertIn('With reports fixed, we translated both mean residuals together in each window', methods)
         self.assertIn(f'$B=1$ ({px:.2f} pixels in a 1,280-pixel image)', methods)
         self.assertIn('subtracting all possible near-axis gains from the guaranteed oblique gains', methods)
-        self.assertIn('assume correct association and no missed observations', discussion)
+        self.assertIn('assume correct association', discussion)
+        self.assertIn('With $B=1$ and all images available', body)
         self.assertIn('All image positions in this figure are exact', body)
         panel = summarize(read(TABLE))
         early, late = (panel[c, 100] for c in ('nominal', 'late100'))
@@ -1269,6 +1270,30 @@ class Tables(unittest.TestCase):
                       f"and {late['oblique']['control_possible']}", body)
         self.assertIn(f"With a {px:.2f}-pixel error bound the gain was at least {float(early['low']):.2f} "
                       f"percentage points over {early['near']['scheduled']:,} scheduled windows", outline)
+
+    def test_shared_gaps_and_site_limits(self):
+        from .view_gaps import TABLE, read, summarize
+
+        panel = summarize(read(TABLE))
+        early, late = (panel[c, 1, 1] for c in ('nominal', 'late100'))
+        low, delayed = (sum(x['lo_counts']) for x in (early, late))
+        for case in (early, late):
+            self.assertEqual(sum(case['lo_counts']), case['oblique']['new_lo'] - case['near']['new_hi'])
+        paper = ROOT/'paper'
+        methods = (paper/'sections/statistics.tex').read_text(encoding='utf8')
+        body = (paper/'sections/results.tex').read_text(encoding='utf8')
+        discussion = (paper/'sections/discussion.tex').read_text(encoding='utf8')
+        outline = (paper/'outline.tex').read_text(encoding='utf8')
+        self.assertIn('up to one missing observation per four requests at each site', methods)
+        self.assertIn('summed counts over all 96 histories before taking extrema', methods)
+        self.assertIn(f"Allowing one gap per block left at least {early['near']['usable_lo']:,} usable windows.", body)
+        self.assertIn(f"At $B=1$ the lower limit on the gain fell to {low} of {early['near']['scheduled']:,} windows "
+                      f"at nominal age and {delayed} with the extra 100~ms "
+                      f"({late['oblique']['control_lo']}--{late['oblique']['control_hi']} oblique control warnings)", body)
+        self.assertEqual((early['positive'], late['positive']), (10, 7))
+        self.assertIn('positive on all ten paths at nominal age and on seven with extra age', body)
+        self.assertIn('Since histories share images, the limits need not be attainable together', discussion)
+        self.assertIn(f'Allowing one gap per four requests lowered the bound to {low} windows.', outline)
 
     def test_joint_site_changes(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')

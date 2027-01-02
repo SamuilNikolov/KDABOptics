@@ -117,13 +117,13 @@ We varied requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms ag
 
 For offsets from $-1/60$ to $1/60$~s we counted warnings lost within a further $\pm1$~ms. We weighted by interval length and included isolated boundaries in the range.
 
-With reports matched at every exposure choice we translated both mean residuals equally before weighting. Over a disk of radius $B$ a gain persists if $S_0<5-B$ and $S_d\geq5+B$. We used $B=1$.
+For reports matched across frame choices we translated both means equally before weighting. Over a disk of radius $B=1$ a gain persists if $S_0<5-B$ and $S_d\geq5+B$.
 
 \emph{Additional report age.} We sampled positions 100~ms earlier, retaining jitter, errors, losses and estimated ages. At fixed exposures we compared windows usable throughout $\pm25$~ms per report.
 
-We also requested the nearest exposure within 50~ms of the simulated epoch including jitter. Extra age advanced only this request by 100~ms.
+We also chose the nearest exposure within 50~ms of the simulated epoch including jitter. Only this request moved 100~ms earlier.
 
-We matched reports under both rules at both ages. Table~\ref{tab:epoch} requires four quiet controls. We subtracted the change in warning rate under estimated timing from that under exact timing.
+We matched reports across rules and ages (four quiet controls in Table~\ref{tab:epoch}) and subtracted the rate change at estimated times from that at exact times.
 
 \emph{Time to first warning.} For a step or 6~s ramp starting at 6~s we advanced the window at each receipt, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that receipt.
 
@@ -145,12 +145,14 @@ We averaged $\Phi(D/2)$ over 864 twelve-report schedules and 2,592 four-report w
 Using timing alone, we selected displacement for a mean below $h-z\sqrt{V_n}$, $z=\Phi^{-1}(0.95)$. For $n>0$ the test has size 5\% and power $\Phi(h/\sqrt{V_n}-z)$. We also applied the $c=0$ cutoff at $c=1$. Empty windows gave no decision.
 
 \subsection{Separate camera placement calculation}
-On ten other paths we projected the aircraft origin from two sites at equal height. Midpoint range in the horizontal plane was 43~s times speed, or 1,376--1,892~m at 32--44~m/s (six paths) and 3,096--3,311~m at 72--77~m/s (four).
+On ten other paths we projected the aircraft origin from equal heights. Midpoint horizontal range was 43~s times speed, or 1,376--1,892~m at 32--44~m/s (six paths) and 3,096--3,311~m at 72--77~m/s (four).
 
 Angles to the course axis were $5.4^\circ$--$13.6^\circ$ and $30.7^\circ$--$49.9^\circ$. Both sites used a $16.5^\circ$ horizontal field, 96 histories per path and a 500~ms age correction for the 25~m forward shift (Fig.~\ref{fig:ideal}).
 
 With reports fixed, we translated both mean residuals together in each window (Section IV-G). For $B=1$ (4.41 pixels in a 1,280-pixel image), we bounded the difference from below by subtracting all possible near-axis gains from the guaranteed oblique gains.
 
-For lateral shifts of 25~m we checked whether 100~ms of extra age opposed or reinforced the shift in signed distance at midpoint and at each report. We required matching reports and quiet controls at both ages and sites.
+We allowed up to one missing observation per four requests at each site. For each pattern we recomputed both means and summed counts over all 96 histories before taking extrema.
 
-For scaled mean residuals $\mathbf{e},\mathbf{e}'$ at the two ages, $|S'-S|\leq L=\|\mathbf{e}'-\mathbf{e}\|_2$ by the triangle inequality. Table~\ref{tab:margins} compares possible and observed changes by speed group.
+For 25~m lateral shifts we checked whether an extra 100~ms opposed or reinforced the shift in signed distance at midpoint and each report. We required matching reports and quiet controls at both sites and ages.
+
+For scaled means $\mathbf e,\mathbf e'$ at the two ages, $|S'-S|\leq L=\|\mathbf e'-\mathbf e\|_2$. Table~\ref{tab:margins} compares possible and observed changes.
