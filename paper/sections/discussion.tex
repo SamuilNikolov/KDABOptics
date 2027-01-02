@@ -60,6 +60,4 @@ Of 920 forward gains at zero, 59 persisted at all nine angles. Each pixel coordi
 
 \emph{Evaluation.} We will compare pooled rates per scheduled window with flight and session means. Gains and losses require identical reports. We will record time, pair count and $\hat d_\perp$ at each stream's first warning. We will assess sign separately for fixed and varying shifts. Estimates at different cutoffs need not differ by the imposed component.
 
-Let $\mathbf r_{H,i}$ denote the true horizontal position of the chosen aircraft point at report epoch $i$. On fixed bearings the target is $d_\perp=-\sum_i\mathbf n_i(\mathbf p_{H,i}-\mathbf r_{H,i})/\|\mathbf B\|$. This includes the original report error as well as any imposed shift.
-
-If independent reference positions have simultaneous error bounds $\epsilon_i$ including timing, the triangle inequality bounds their contribution to $\hat d_\perp-d_\perp$ by $\sum_i\epsilon_i/\|\mathbf B\|$. Without independent verification we cannot count every warning on the original reports as a false alarm.
+Evaluating $d_\perp$ requires independently timed positions of the chosen aircraft point. On fixed bearings, simultaneous reference error bounds $\epsilon_i$ including timing contribute at most $\sum_i\epsilon_i/\|\mathbf B\|$ to the error by the triangle inequality. Without independent verification we cannot count every warning on the original reports as a false alarm.

@@ -32,7 +32,8 @@ class DistanceTests(unittest.TestCase):
     def test_paper_report_epoch_target_and_bound(self):
         paper = Path(__file__).resolve().parents[1]/'paper'
         text = (paper/'sections/discussion.tex').read_text(encoding='utf8')
-        self.assertIn(r'd_\perp=-\sum_i\mathbf n_i(\mathbf p_{H,i}-\mathbf r_{H,i})/\|\mathbf B\|', text)
+        methods = (paper/'sections/statistics.tex').read_text(encoding='utf8')
+        self.assertIn(r'd_\perp=-\sum_i\mathbf n_i(\mathbf p_{H,i}-\mathbf r_{H,i})/\|\mathbf B\|', methods)
         self.assertIn(r'\sum_i\epsilon_i/\|\mathbf B\|', text)
         self.assertIn('independent positions at the report epochs',
                       (paper/'outline.tex').read_text(encoding='utf8'))

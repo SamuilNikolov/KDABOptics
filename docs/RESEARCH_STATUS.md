@@ -159,7 +159,7 @@ The [rooftop distance protocol](ROOFTOP_DISTANCE.md) separates the measurement f
 
 The [paired rehearsal](ROOFTOP_DISTANCE.md#constructed-example) reports +9.96 m at the original warning and −24.94 m on the forward copy of the constructed encounter. Different warning times give five and three pairs, respectively. The [command](../airwatch/rooftop_paired.py) keeps counts in fixed categories and makes no field accuracy claim.
 
-[Section VI-D](../paper/manuscript.pdf#page=12) now defines the component to evaluate if a rooftop flight has independently timed reference positions. This target includes the original position error. The simulated first-warning results in Section V-G use only the imposed shift as their target. The two comparisons answer different questions.
+[Section IV-E](../paper/manuscript.pdf#page=4) defines two transverse distances. One is the imposed shift projected across the observed bearing. The other includes the original position error at each report epoch. [Section V-G](../paper/manuscript.pdf#page=8) scores the same simulated measurements against both. [Section VI-D](../paper/manuscript.pdf#page=12) specifies the independent positions needed for the latter comparison on the roof.
 
 The [planned reference comparison](PROJECTION_NORMAL_REFERENCE_PLAN.md) evaluates both targets at the same simulated first warnings. It separates the distance of the aircraft origin from the measured ray at exposure, motion between epochs and the simulated position noise. The first calculation concerns the image measurement and can include an association error.
 

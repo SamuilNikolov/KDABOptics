@@ -60,7 +60,7 @@ The delay term can add to or oppose the lateral term (Fig.~\ref{fig:bearing}). T
 \end{figure*}
 
 \subsection{Horizontal displacement over an encounter}
-We fitted one constant horizontal displacement per complete encounter. Stacking the normals $\mathbf n_i=(b_{N,i},-b_{E,i})$ in $A$ and the distances~(\ref{eq:bearing}) before sign reversal in $\mathbf z$ gives the rank-two least-squares estimate $\hat{\mathbf d}=G\mathbf z$, where $G=(A^\mathsf{T}A)^{-1}A^\mathsf{T}$. We repeated the fit with exact bearings at the position epochs.
+For each complete encounter we fitted a constant horizontal displacement. With rows $\mathbf n_i=(b_{N,i},-b_{E,i})$ in $A$ and distances~(\ref{eq:bearing}) before reversal in $\mathbf z$, the rank-two least-squares fit is $\hat{\mathbf d}=G\mathbf z$, where $G=(A^\mathsf{T}A)^{-1}A^\mathsf{T}$. We also used exact bearings at the position epochs.
 
 We repeated the fit at the first warning in the control and for 25~m shifts forward and rightward, even in partial encounters. We used all pairs through that window, including isolated earlier pairs. A positive dot product of the estimate with the shift gave the correct sign. For complete encounters with new warnings under both shifts, we also fitted each displaced stream through each window close (6, 10 and 14~s).
 
@@ -74,19 +74,19 @@ Here $\sigma=3$~m and $\rho=0.9^5$. Indices retain gaps. The nominal 95\% ellips
 
 At first warning we projected the ellipse onto the imposed shift direction $\mathbf u$ of unit length. The endpoints were $\mathbf u^\mathsf{T}\hat{\mathbf d}\pm\sqrt{\lambda\mathbf u^\mathsf{T}C\mathbf u}$. The fit did not use $\mathbf u$. The nominal level assumes a fixed cutoff and omits optical and timing errors.
 
-In an exploratory comparison including 25~m leftward shifts, we projected the same fit and ellipse onto the normal to the mean observed bearing for both lateral shifts and for controls.
-
-\emph{Distance at first warning.} With $\mathbf B=\sum_i\mathbf b_i$ through the warning and $\|\mathbf B\|>0$, define
+\emph{Distance at first warning.} In an exploratory analysis we included 25~m leftward shifts. For $\mathbf B=\sum_i\mathbf b_i\ne0$ through the first warning, define
 \[
  \mathbf m=\frac{(-B_N,B_E)^\mathsf{T}}{\|\mathbf B\|},\qquad
  \hat d_\perp=-\frac{\sum_i z_i}{\|\mathbf B\|}.
 \]
-By~(\ref{eq:bearing}), a constant shift $\mathbf h$ on fixed pairs changes $\hat d_\perp$ by exactly $\mathbf m^\mathsf{T}\mathbf h$. We measured error relative to this component. We counted absolute errors at most 5~m and then compared $\hat d_\perp$ with a constant zero estimate. We interpolated distance quantiles at rank $1+(n-1)q$.
+For controls and both lateral shifts we projected the same fit and ellipse onto the normal to the mean observed bearing, $\mathbf m$. By~(\ref{eq:bearing}), a constant shift $\mathbf h$ on fixed pairs changes $\hat d_\perp$ by exactly $\mathbf m^\mathsf{T}\mathbf h$.
+
+Our targets were this imposed component and the transverse report discrepancy $d_\perp=-\sum_i\mathbf n_i(\mathbf p_{H,i}-\mathbf r_{H,i})/\|\mathbf B\|$, where $\mathbf r_{H,i}$ is the true horizontal position at the report epoch. Only the latter includes the original position error. We counted absolute errors at most 5~m and compared with reporting zero. Quantiles used rank $1+(n-1)q$.
 
 \subsection{Repeated measurements}
-We pooled counts before dividing by scheduled replays or warnings (Fig.~\ref{fig:sign}). We also averaged passage rates equally and omitted each passage in turn. We repeated the paired 25~m shifts with 64 further sets of errors, losses and jitter on the same images and age estimates. Neither check gives confidence limits for new flights.
+We computed pooled fractions over replays or warnings (Fig.~\ref{fig:sign}). We also weighted passages equally and omitted one passage at a time. We tested 64 further sets of errors, losses and jitter on the same images and age estimates for both 25~m shifts. These checks give no confidence limits for new flights.
 
-For control warnings and new 25~m forward warnings separately, we retained the leading recordings through half the count, including ties. We fixed both sets for subsequent comparisons.
+We ranked recordings by control warnings and separately by new 25~m forward warnings. We retained each set through half the count, including ties.
 
 For unshifted reports we compared $|\bar z|$ from exact bearings at the position epochs with $1.96s$, where $s^2=|I|^{-2}\sum_{i,j\in I}K_{ij}$. We compared exceedances in warned and quiet windows, retaining the original image measurements for the warning.
 
@@ -99,7 +99,7 @@ We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain
  &\quad + [\pi(\mathbf p_i)-\mathbf q(t_m)].
  \label{eq:terms}
 \end{align}
-We scored anchor error, motion and projected report error separately and in combination. Substituting $\mathbf q(t_e)$ removes anchor error. For forward shifts we also required both controls quiet. We recomputed~(\ref{eq:bearing}) on the original warning windows.
+We scored the three terms separately and together. Replacing $\mathbf a_i$ by $\mathbf q(t_e)$ removes anchor error. For forward gains we required both controls quiet. We recomputed~(\ref{eq:bearing}) on the original warning windows.
 
 \emph{Calibration aircraft.} Each omission required three remaining contributors. Persistence required identical reports, quiet controls and displaced scores of at least five throughout. We compared the two extreme corrections by mean absolute time difference between exposure and position epoch, excluding ties.
 
@@ -107,40 +107,40 @@ We scored anchor error, motion and projected report error separately and in comb
 \[
  t_e-t_m=(t_e-t_q)+(\tau_i-\hat{\tau}_i).
 \]
-We measured $t_e-t_q$ and $t_e-t_m$ before screening and counted pairs within 50~ms of the epoch per usable window without changing decisions.
+We measured both time differences before screening and counted pairs within 50~ms of the epoch per usable window.
 
 \emph{Sensitivity to frame choice.} We omitted reports whose nearest recorded frame lacked a measurement on the selected track. Separately, we reversed the tie rule.
 
-We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, ties and eligibility limits lie on a $1/120$~s grid. We tested each boundary and intervening interval. A fixed pair used the same report and frame throughout.
+We varied requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, we tested each $1/120$~s boundary and intervening interval. Fixed pairs retained report and frame throughout.
 
-For starting offsets from $-1/60$ to $1/60$~s we counted warnings lost within a further $\pm1$~ms. We averaged by interval length and included isolated boundaries in the range.
+For offsets from $-1/60$ to $1/60$~s we counted warnings lost within a further $\pm1$~ms. We weighted by interval length and included isolated boundaries in the range.
 
-For matched reports at every exposure choice we translated both mean residuals equally before weighting. Maximizing the control norm and minimizing the displaced norm over a disk of radius $B$ gives the conditions for persistence, $S_0<5-B$ and $S_d\geq5+B$. We used $B=1$.
+With reports matched at every exposure choice we translated both mean residuals equally before weighting. Over a disk of radius $B$ a gain persists if $S_0<5-B$ and $S_d\geq5+B$. We used $B=1$.
 
 \emph{Additional report age.} We sampled positions 100~ms earlier, retaining jitter, errors, losses and estimated ages. At fixed exposures we compared windows usable throughout $\pm25$~ms per report.
 
-We also requested the nearest exposure within 50~ms of the simulated epoch including jitter. Added age advanced this request by 100~ms without changing the estimated request or track.
+We also requested the nearest exposure within 50~ms of the simulated epoch including jitter. Extra age advanced only this request by 100~ms.
 
-We matched reports under both rules at both ages, counting control, displaced and new warnings. Table~\ref{tab:epoch} requires four quiet controls. We subtracted the change in warning rate under estimated timing from that under exact timing. A smaller loss with exact timing gives a positive difference.
+We matched reports under both rules at both ages. Table~\ref{tab:epoch} requires four quiet controls. We subtracted the change in warning rate under estimated timing from that under exact timing.
 
 \emph{Time to first warning.} For a step or 6~s ramp starting at 6~s we advanced the window at each receipt, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that receipt.
 
-With reports fixed we varied the image request time by a common offset in $[-125,+25]$~ms. This extends the timing test to 100~ms of extra age. We checked encounter warnings and the 4~s deadline at every offset.
+With reports fixed we varied the common image request offset over $[-125,+25]$~ms, checking warnings and the 4~s deadline throughout.
 
 \subsection{Distinguishing report age from displacement}
-Let $\mathbf r(t)$ denote the simulated trajectory and $\mathbf v_H(t)$ its horizontal velocity with zero vertical component. For an additional delay $h=100$~ms we compared $\mathbf r(t_m-h)$ with $\mathbf r(t_m)-h\mathbf v_H(t_m)$. To separate horizontal and vertical motion we also used the earlier horizontal coordinates with height at $t_m$. Errors, exposures and losses were identical across replays.
+For trajectory $\mathbf r(t)$, horizontal velocity $\mathbf v_H(t)$ and extra age $h=100$~ms we compared $\mathbf r(t_m-h)$ with $\mathbf r(t_m)-h\mathbf v_H(t_m)$. We also paired the earlier horizontal coordinates with height at $t_m$. Errors, exposures and losses were fixed.
 
-We gave an ideal observer one position sequence, the trajectory, nominal epochs including jitter and Gaussian error covariance $\Sigma$. Delay and displacement had equal prior probabilities. Let $\boldsymbol\Delta$ be the difference between the predicted means at the received indices. The squared separation is $D_p^2=\boldsymbol\Delta^\mathsf{T}\Sigma^{-1}\boldsymbol\Delta$. Projecting onto the line joining the whitened means gives a scalar Gaussian comparison~\cite{forney}. The midpoint rule succeeds with probability $\Phi(D_p/2)$, where $\Phi$ is the standard normal distribution function.
+An ideal observer knew the trajectory, nominal epochs including jitter and Gaussian error covariance $\Sigma$. For mean difference $\boldsymbol\Delta$ at the received indices, $D_p^2=\boldsymbol\Delta^\mathsf{T}\Sigma^{-1}\boldsymbol\Delta$. With equal priors, projection onto the line joining the whitened means gives a midpoint rule~\cite{forney} with success probability $\Phi(D_p/2)$, where $\Phi$ is the standard normal distribution function.
 
-For each received report a hypothetical measurement of additional age had mean $h$ under delay and zero under displacement. Its error combined a common Gaussian offset and independent Gaussian noise, both zero mean and independent of position errors. For marginal standard deviation $s_t$ and shared variance fraction $c$, the mean of $n>0$ such measurements has variance $V_n$. The joint separation $D$ satisfies
+Hypothetical age increments had mean $h$ under delay and zero under displacement. Each timing error was the sum of a common offset and independent noise. Both were zero-mean Gaussian and independent of position errors. For standard deviation $s_t$ and shared variance fraction $c$, the variance of the mean over $n>0$ receipts and joint separation satisfy
 \begin{equation}
  V_n=s_t^2\left(c+\frac{1-c}{n}\right),\qquad
  D^2=D_p^2+\frac{h^2}{V_n}.
  \label{eq:ageinfo}
 \end{equation}
-Only the mean of the age measurements differs between hypotheses. We averaged $\Phi(D/2)$ over 864 twelve-report schedules and separately over their 2,592 four-report windows, irrespective of image coverage (Table~\ref{tab:ageinfo}). An empty window contributed probability $1/2$.
+We averaged $\Phi(D/2)$ over 864 twelve-report schedules and separately over their 2,592 four-report windows regardless of image coverage (Table~\ref{tab:ageinfo}). An empty window contributed $1/2$.
 
-For timing alone, let $z=\Phi^{-1}(0.95)$. We declared displacement if the mean measured age increment was below $h-z\sqrt{V_n}$. For $n>0$ the probability of this decision is 5\% under delay and $\Phi(h/\sqrt{V_n}-z)$ under displacement. An empty interval gave no decision. To test sensitivity to clock calibration we also held the cutoff at its value for $c=0$ and evaluated both probabilities at $c=1$.
+For timing alone we declared displacement for a mean below $h-z\sqrt{V_n}$, $z=\Phi^{-1}(0.95)$. For $n>0$ this has probability 5\% under delay and $\Phi(h/\sqrt{V_n}-z)$ under displacement. Empty windows gave no decision. We also applied the $c=0$ cutoff at $c=1$.
 
 \subsection{Separate camera placement calculation}
 On ten other paths we projected exact positions from two sites at equal height. Midpoint horizontal range at both sites was 43~s times horizontal speed, giving 1,376--1,892~m on six paths at 32--44~m/s and 3,096--3,311~m on four at 72--77~m/s.

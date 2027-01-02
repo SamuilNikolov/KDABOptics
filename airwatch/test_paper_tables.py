@@ -492,6 +492,31 @@ class Tables(unittest.TestCase):
                       r"and $\hat d_\perp$ at "+f"{a['scalar_within']}.", results)
         self.assertIn(f"zero met this criterion at all {a['warn']:,} forward warnings", outline)
 
+    def test_two_transverse_targets(self):
+        from . import projection_normal_reference as ref
+        totals, groups = ref.summarize(ref.read(ref.TABLE))
+        stats = ref.verify(ref.read(ref.SUMMARY), totals)
+        results = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        right, left, forward = (stats[arm, 'report_error'][0][1]
+                                for arm in ('right', 'left', 'forward'))
+        self.assertEqual(right, left)
+        self.assertIn(r'median absolute error against $d_\perp$ was '+
+                      f'{right:.2f}~m for either lateral shift and {forward:.2f}~m forward.', results)
+        f = totals['forward']
+        zero = f['report_target', 'within']
+        self.assertIn(f"forward shift {f['report_error', 'within']:,} estimates were within "
+                      r"5~m of $d_\perp$, compared with "+f"{zero} for zero.", results)
+        self.assertIn(f'original position error in the target reduced this count to {zero}', outline)
+        tail = totals['control']['warn'] - totals['control']['report_error', 'within']
+        for arm, c in totals.items():
+            self.assertEqual(c['warn'] - c['report_error', 'within'], tail)
+            self.assertEqual(c['report_error', 4] + c['report_error', -4], tail)
+            self.assertEqual([g[arm]['warn'] - g[arm]['report_error', 'within'] for g in groups],
+                             [g['control']['warn'] - g['control']['report_error', 'within'] for g in groups])
+        self.assertIn(f'only in the same {tail} replays of one recording. '
+                      f'All {tail} errors exceeded 25~m.', results)
+
     def test_direction_at_warning_and_common_cutoffs(self):
         from .projection_vector_first import TABLE, GROUPS, TIMES, read, summarize
         cells, joint, _ = summarize(read(TABLE), read(GROUPS))
