@@ -51,7 +51,7 @@ def classify(key, e, h, frames, epochs):
 def reconstruct(root):
     counts = Counter()
     errors = []
-    for full, e, h, frames, epochs in joint.windows(root, rear=True):
+    for full, e, h, frames, epochs, _ in joint.windows(root, rear=True):
         pool, orig, ls, low, hs, high = full
         key = pool, orig[:3], ls, low[:3], hs, high[:3]
         rear = orig[3]+low[3]+high[3]

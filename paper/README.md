@@ -181,6 +181,8 @@ The [timing comparison](../docs/PROJECTION_OMIT.md#does-better-timing-imply-more
 
 [Reversing the shift](../docs/PROJECTION_OMIT.md#reversing-the-direction-of-displacement) reverses the effect of the correction. Among the 9,530 matched quiet windows, 144 rearward decisions differed and all warned only at the smaller correction. Among the 7,089 with distinct mean absolute exposure errors, the closer alignment gave 37 more forward warnings and 52 fewer rearward warnings. These counts reuse the same windows.
 
+[Decomposing the squared score](../docs/PROJECTION_OMIT.md#how-exposure-choice-enters-the-warning-score) distinguishes the change in the control from its interaction with the projected displacement. Among 7,120 common quiet windows with unequal corrections, the larger correction reduced the score in 533 forward tests and increased it in 999 rearward tests. None of these changes crossed the threshold. Run `python -B -S -m airwatch.projection_omit_score` to check the published signs and counts.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.

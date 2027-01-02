@@ -169,6 +169,42 @@ The correction that requested earlier exposures favored forward warnings. Its ef
 
 The [timing categories](metrics/projection_omit_nearest.csv) include a **rear** column with three letters in original, lower and upper order. A dash denotes an unavailable score. For incomplete pools the alternatives copy the original as in the joint table. Dropping this column and summing the counts recovers the earlier timing categories. The [checks](../airwatch/test_projection_omit_nearest.py) verify the original rearward gains and losses against the [paired support](metrics/projection_support.csv) and [threshold counts](metrics/projection_thresholds.csv). The same commands above reproduce both directions.
 
+## How exposure choice enters the warning score
+
+Let $\mathbf r_L$ and $\mathbf r_U$ be the scaled mean residual vectors in (4) for the unshifted reports at the lower and upper age corrections. These use the same reports. Changing the correction changes only the measured image points. Let $\mathbf s$ be the change in the scaled mean of the projected positions when we shift the reports. Each shift leaves exposure selection unchanged, so $\mathbf s$ is common to both corrections. The change in squared score from lower to upper is
+
+$$
+\begin{aligned}
+D &= \|\mathbf r_U+\mathbf s\|^2-\|\mathbf r_L+\mathbf s\|^2 \\
+  &= \underbrace{\|\mathbf r_U\|^2-\|\mathbf r_L\|^2}_{C}
+     +\underbrace{2(\mathbf r_U-\mathbf r_L)^\mathsf{T}\mathbf s}_{J}.
+\end{aligned}
+$$
+
+The control term $C$ is the same for either direction. The interaction $J$ depends on the component of the change in the measured image points along the projected displacement. We projected the forward and rearward shifts separately because perspective need not give opposite vectors of equal length.
+
+Among the 9,530 windows on the same reports with quiet controls throughout, 2,410 had coincident corrections. The table covers the other 7,120 windows. Here *increase* and *decrease* compare squared scores at the larger correction with those at the smaller correction.
+
+| Quantity | 25 m forward | 25 m rearward |
+|---|---:|---:|
+| Positive interaction | 7,115 | 5 |
+| Negative interaction | 5 | 7,115 |
+| Score increase | 6,587 | 999 |
+| Score decrease | 533 | 6,121 |
+| Changed decision | 215 | 144 |
+| Of those, control and interaction had opposite signs | 33 | 23 |
+| Of those 215 or 144, interaction had greater magnitude | 186 | 123 |
+
+**Threshold crossings were more consistent in direction than score changes.** In all 215 forward crossings the interaction was positive. In all 144 rearward crossings it was negative. The control change opposed it in 33 and 23 crossings, respectively. In those cases the interaction outweighed the control change. In the remaining 182 and 121 crossings the two terms reinforced each other. These are counts of crossings under separate displacements. The 11 windows with both changes contribute to both columns.
+
+The [aggregate signs](metrics/projection_omit_score.csv) record decisions at lower and upper corrections in that order. The [calculation](../airwatch/projection_omit_score.py) treats absolute values at most $10^{-9}$ as zero for the sign analysis, applies the original threshold without rounding and compares the directly computed squared scores with the identity above. The private replay checks that the projected change is common to both corrections. The [public tests](../airwatch/test_projection_omit_score.py) verify the algebra on constructed vectors, reconcile the signs and decision counts, and reject inconsistent comparisons.
+
+~~~text
+python -B -S -m airwatch.projection_omit_score
+python -B -S -m unittest airwatch.test_projection_omit_score
+python -B -S -m airwatch.projection_omit_score --archives ARCHIVE_DIRECTORY
+~~~
+
 ## Reproduction
 
 ~~~text
