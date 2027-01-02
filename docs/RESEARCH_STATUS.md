@@ -149,6 +149,8 @@ The [first-warning ellipse analysis](PROJECTION_VECTOR_ELLIPSE.md) found that al
 
 The [planned comparison of axes](PROJECTION_VECTOR_AXES_PLAN.md) asks why the signed distance and fitted vector can disagree at the same warning. It separates the observations used, the estimator and the scoring direction. These are exploratory checks on the existing recordings.
 
+The [paired comparison of axes](PROJECTION_VECTOR_AXES.md) explains why the sign can change at the first warning. For a 25 m rightward shift, all 3,839 fits had the correct sign across the mean camera bearing. Projecting each fit onto the imposed shift reversed 1,438 signs. For a 25 m leftward shift it reversed 1,132 correct signs and corrected 96. The interval across the bearing excluded zero at 123 of 602 unshifted warnings. Its nominal level does not describe coverage following selection.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.

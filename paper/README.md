@@ -22,6 +22,8 @@ The [matched replay](../docs/PROJECTION_VECTOR_OVERLAP.md) in [Section V-G](manu
 
 [Section V-G](manuscript.pdf#page=7) connects the 96 coincident first warnings to the large lateral estimates in Section V-F. The [shared imagery check](../docs/PROJECTION_SHARED_FRAMES.md) shows that all 46 exposures used in those fits also contributed to the 188 unshifted estimates. Run `python -B -S -m airwatch.projection_shared_frames` to recover the overlap from the published frequencies.
 
+The [comparison of axes](../docs/PROJECTION_VECTOR_AXES.md) holds each first-warning fit fixed. Run `python -B -S -m airwatch.projection_vector_axes` to compare signs across the camera bearing and across the aircraft course for shifts to either side. The [frequencies](../docs/metrics/projection_vector_axes.csv) include controls and replays without a usable window.
+
 ## Verify the published evidence
 
 Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.
