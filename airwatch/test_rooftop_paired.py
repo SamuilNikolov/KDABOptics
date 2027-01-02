@@ -2,10 +2,11 @@
 from contextlib import redirect_stdout
 from copy import deepcopy
 from io import StringIO
+from itertools import product
 from pathlib import Path
 import unittest
 
-from .rooftop_paired import CATEGORIES, classify, compare, load, main
+from .rooftop_paired import CATEGORIES, classify, compare, load, main, summarize
 
 
 EXAMPLES = Path(__file__).resolve().parents[1]/'docs/examples'
@@ -106,6 +107,30 @@ class PairedAuditTests(unittest.TestCase):
             source['independent_of_target_fit'] = False
         with self.assertRaises(ValueError):
             self.audit()
+
+    def test_denominators_for_every_three_window_pattern(self):
+        # Independent counts from the eight possible outcomes in each of three windows.
+        cases = dict(neither_usable=pair(), control_only=pair(3, 0, 4), forward_only=pair(0, 6, None, 6),
+                     different_reports=pair(3, 6, 4, 6), both_quiet=pair(3, 3, 4, 4),
+                     gain=pair(3, 3, 4, 5), loss=pair(3, 3, 5, 4), both_warned=pair(3, 3, 5, 5))
+        for pattern in product(cases, repeat=3):
+            a, b, c = [classify(cases[key], 15) for key in pattern]
+            r = summarize([('flight', 'session', a+b+c)], 0)
+            for name in ('gain', 'loss'):
+                for rate in r[name+'_pct_scheduled'].values():
+                    self.assertAlmostEqual(rate, 100*pattern.count(name)/3)
+            quiet = pattern.count('gain')+pattern.count('both_quiet')
+            self.assertEqual(r['gain_pct_matched_quiet'],
+                             100*pattern.count('gain')/quiet if quiet else None)
+
+    def test_no_optical_entry_is_undefined(self):
+        self.e.update(link='radio_only', entry_us=None)
+        self.outcomes['entries'] = []
+        result = self.audit()['development']
+        self.assertEqual((result['scheduled'], result['radio_only']), (0, 1))
+        self.assertIsNone(result['gain_pct_matched_quiet'])
+        for name in ('matched', 'gain', 'loss'):
+            self.assertTrue(all(v is None for v in result[name+'_pct_scheduled'].values()))
 
     def test_incomplete_video(self):
         clock = self.s['clock']
