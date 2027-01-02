@@ -177,6 +177,8 @@ Sections IV-G and V-I report the [calibration omissions](../docs/PROJECTION_OMIT
 
 For persistence, count each of the 15,840 scheduled windows once. An original gain must retain the same reports, a quiet control and a warning after displacement for **every** omission. Of the 179 forward gains that failed this test, 56 lost timing support, two changed reports, 17 no longer had a quiet control and 104 lost the displaced warning despite quiet controls. The [numerical checks](../airwatch/test_paper_tables.py) compare the paper and outline with the aggregate evidence. No additional target flights enter either calculation.
 
+The [timing comparison](../docs/PROJECTION_OMIT.md#does-better-timing-imply-more-warnings) examines the 215 windows in which only the larger age correction warned for 25 m forward. It gave a smaller mean absolute difference between exposure and simulated position times in 126 windows and a larger difference in 89. Run `python -B -S -m airwatch.projection_omit_nearest` to check the two definitions of alignment against the joint cells. Both use the frozen track.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.

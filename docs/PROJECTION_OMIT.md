@@ -98,6 +98,48 @@ python -B -S -m airwatch.projection_omit_all --archives ARCHIVE_DIRECTORY
 
 The last command reconstructs the aircraft means from the stored turn choices, matches exposures with integer ticks at 120 Hz and uses direct pinhole projection. It uses four private archives from the [timing audit](PROJECTION_CLOCK_AUDIT.md#reproduction), excluding lag-pool. This second calculation reproduces the original exposure indices and all paired transition counts independently of the numerical projection and nearest-frame routines. It reuses the same simulated measurements.
 
+## Does better timing imply more warnings?
+
+The larger age correction requests an earlier image. Across the 9,530 windows with identical reports and quiet controls throughout, **all 215 disagreements between the two remaining medians were forward warnings at the larger correction only**. More warnings need not mean better alignment. We examined which correction was closer to two timing references after making the optical decisions.
+
+1. For nominal age we compared absolute errors relative to 500 ms. For distinct endpoints $m-h$ and $m+h$, the lower endpoint is closer if $m>500$ ms, the upper if $m<500$ ms. At $m=500$ ms the errors are equal.
+2. For the actual simulated epochs we compared the mean absolute time difference between the selected exposures and the positions they were used to check. For a common set $I$ of reports the error in seconds was
+   $$
+   E=\frac{1}{|I|}\sum_{i\in I}\left|t_{e,i}-(t_i-0.5+j_i)\right|,
+   $$
+   where $j_i$ is the signed jitter of the position epoch. The two corrections share the same $I$ and $j_i$. Exposure times can differ. The calculation treats differences within $10^{-10}$ s as ties.
+
+The original and both alternative corrections had identical report membership in 10,223 windows. Of these, 2,595 used coincident endpoints and 7,628 used distinct endpoints. The latter split as follows. In 167 windows the two references strictly preferred opposite endpoints.
+
+| Closer to 500 ms | Lower gives smaller exposure error | Equal exposure errors | Upper gives smaller exposure error |
+|---|---:|---:|---:|
+| Lower | 2,512 | 0 | 3 |
+| Equal | 299 | 0 | 118 |
+| Upper | 164 | 31 | 4,501 |
+
+The following counts compare the endpoints only where one was strictly closer by the indicated reference. Controls use all matched windows in that comparison. For a forward shift of 25 m we additionally require quiet controls under both endpoints and the original median. Each row uses its own denominator.
+
+| Reference and condition | Compared | Warned at closer | Warned at farther | Closer only | Farther only |
+|---|---:|---:|---:|---:|---:|
+| Nominal, control | 7,211 | 451 | 472 | 16 | 37 |
+| Nominal, forward | 6,723 | 600 | 538 | 126 | 64 |
+| Exposure, control | 7,597 | 471 | 492 | 16 | 37 |
+| Exposure, forward | 7,089 | 643 | 606 | 126 | 89 |
+
+For the 215 differing forward decisions, the larger correction was closer to 500 ms in 126 cases, farther in 64 and tied in 25. It reduced the actual mean absolute exposure error in 126 cases and increased it in 89. No exposure tie affected a forward decision on common quiet windows. Thus in 89 cases the warning occurred only with the less accurate alignment. Comparing 643 to 606 alone conceals these reversals.
+
+These are retrospective comparisons. The monitor never chose an exposure by its proximity to the actual position epoch. The nominal age was common to all targets by design, and the same nine passages and their repeated histories supplied both comparisons. The data do not establish which rule a field receiver should use.
+
+[Timing categories](metrics/projection_omit_nearest.csv) · [Calculation](../airwatch/projection_omit_nearest.py) · [Checks](../airwatch/test_projection_omit_nearest.py)
+
+The columns **nominal** and **exposure** name the endpoint with lower error. The label *same* denotes coincident endpoints, *tie* equal errors at distinct endpoints, and *excluded* a missing correction or lack of common support. Dropping these columns and summing the counts reproduces every joint cell. The optional reconstruction also checks the count, mean signed error, mean absolute error and the 25 and 100 ms counts for all 37,823 original exposure matches in the [timing audit](PROJECTION_CLOCK_AUDIT.md). It requires the same four archives as the joint replay.
+
+~~~text
+python -B -S -m airwatch.projection_omit_nearest
+python -B -S -m unittest airwatch.test_projection_omit_nearest
+python -B -S -m airwatch.projection_omit_nearest --archives ARCHIVE_DIRECTORY
+~~~
+
 ## Reproduction
 
 ~~~text

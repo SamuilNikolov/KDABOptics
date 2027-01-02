@@ -165,8 +165,8 @@ def classify(track, cam, kept, xyz, heading, w, correction):
     return slots, flags
 
 
-def reconstruct(root):
-    counts = Counter()
+def windows(root):
+    """Replay the original and both omission endpoints, retaining timing for paired audits."""
     with ExitStack() as stack:
         def db(name):
             path = (root/(name+'-v1.sqlite')).resolve(strict=True)
@@ -181,9 +181,11 @@ def reconstruct(root):
             expected = unpack(data, 1152, 'h')
             cam = json.loads(meta)
             track = {s: (x, y) for s, x, y in source.execute('SELECT slot,ax,ay FROM observations WHERE id=?', (i,))}
-            target, kept, xyz, heading = clock.execute("""SELECT aircraft,kept,reported,unit FROM packets
+            target, kept, xyz, heading, jitter = clock.execute("""SELECT aircraft,kept,reported,unit,jitter_s FROM packets
                 JOIN passages ON passages.id=passage WHERE passage=? AND scenario='same'""", (p,)).fetchone()
             kept = unpack(kept, 1152, 'B')
+            offsets = unpack(jitter, 1152, 'd')
+            require(all(-.05 <= t <= .05 for t in offsets))
             xyz, heading = unpack(xyz, 4608, 'd'), unpack(heading, 2304, 'd')
             for w in range(288):
                 (k, e, h), _ = pools[target][w//3]
@@ -192,11 +194,17 @@ def reconstruct(root):
                 slots, orig = classify(*args, center)
                 require(tuple(slots) == expected[4*w:4*w+4])
                 pool = 'three' if k == 3 else 'equal' if h == 0 else 'split'
-                variants = []
+                variants, frames = [], [slots]
                 for correction in (center-h, center+h):
                     alt, flags = classify(*args, correction)
                     variants.extend([membership(slots, alt), flags])
-                counts[(pool, orig, *variants)] += 1
+                    frames.append(alt)
+                epoch = [3+j%12-.5+offsets[j] for j in range(4*w, 4*w+4)]
+                yield (pool, orig, *variants), e, h, frames, epoch
+
+
+def reconstruct(root):
+    counts = Counter(key for key, *_ in windows(root))
     return [dict(zip(FIELDS, (*key, n), strict=True)) for key, n in sorted(counts.items())]
 
 

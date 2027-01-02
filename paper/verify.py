@@ -12,7 +12,7 @@ CHECKS = (
     'projection_frame_support', 'projection_frame_phase', 'projection_clock_rules', 'projection_vector_sign',
     'projection_anchor_groups', 'projection_balance', 'rooftop_paired', 'rooftop_track',
     'projection_pick', 'projection_recorded', 'projection_donor', 'projection_omit', 'projection_omit_windows',
-    'projection_omit_all',
+    'projection_omit_all', 'projection_omit_nearest',
     'projection_age_decision', 'projection_age_calibration', 'rooftop_sources', 'projection_concentration',
 )
 
