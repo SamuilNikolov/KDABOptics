@@ -71,6 +71,32 @@ class ControlLimits(unittest.TestCase):
         with self.assertRaises(ValueError):
             limits.pooled(self.data, self.transfer, self.weights)
 
+    def test_discussion_separates_levels_from_a_lower_limit(self):
+        body = (Path(__file__).resolve().parents[1]/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        section = body.split(r'\subsection{Limits on a detectable displacement}')[1].split(r'\subsection')[0]
+        self.assertIn(r'After inspecting the curves we set exploratory limits of at least two-thirds coverage, '
+                      r'at least 90\% warnings in usable shifted windows and at most 5\% in usable controls.', section)
+        self.assertIn('maximized total warnings on this sample', section)
+        self.assertIn('including existing warnings', section)
+        levels = limits.limits(self.rows, self.original)
+        common = levels['left'][0]
+        self.assertEqual(levels['right'][0], common+[60])
+        self.assertFalse(levels['forward'][0] or levels['behind'][0])
+        self.assertFalse(any(through for _, through in levels.values()))
+        cells = limits.grid(self.rows)
+        for m in (-100, 100):
+            self.assertEqual(cells['right', m]['coverage_ok'], '0')
+        a, b, c = common
+        self.assertIn(f'Only {a}, {b} and {c}~m to either side and 60~m rightward qualified. '
+                      'At 100~m both sides lacked sufficient coverage, precluding a minimum valid through 100~m.',
+                      section)
+        tab = limits.pooled(self.data, self.transfer, self.weights)['original']
+        passed = sum(n for (status, _), n in tab.items() if status)
+        passages = int(self.original[0]['passages'])
+        self.assertEqual(passages, 9)
+        self.assertIn(rf'At this cutoff {passed} of {sum(tab.values())} repeats met the pooled 5\% limit. '
+                      f'In {tab[1, passages-6]} of those {passed}, six of nine passages exceeded it.', section)
+
     def test_pooling_and_original_exclusion(self):
         # First entry is the excluded calibration panel. Six small groups exceed 5%.
         groups = {j: [(1, 1)]+[(100, 4) if j < 3 else (10, 1)]*64 for j in range(9)}

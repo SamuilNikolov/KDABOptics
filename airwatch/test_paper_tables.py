@@ -364,10 +364,9 @@ class Tables(unittest.TestCase):
             return f"{float(rates[i][0]):.2f}"+r"\%"
         self.assertIn(f"Of {c['scheduled']:,} encounters, {c['any_warning']} warned without displacement",
                       (ROOT/'paper/outline.tex').read_text(encoding='utf8'))
-        self.assertIn('At the first warning the fitted component along the shift had the correct sign '
-                      f"in {ratio(r)} rightward trials and {ratio(f)} forward trials. Across all "
-                      f"{c['scheduled']:,} replays these counts represent {percent(1)} and {percent(0)}, "
-                      'respectively. They include trials in which unshifted reports also warned.',
+        self.assertIn('A first warning with the correct sign occurred in '
+                      f"{percent(1)} and {percent(0)} of the {c['scheduled']:,} replays, "
+                      'respectively, including replays with control warnings.',
                       source('conclusion'))
         self.assertIn('even in partial encounters', source('statistics'))
         self.assertIn(f"Of {c['scheduled']:,} replays, {c['complete']:,} were complete, {c['incomplete']} "
@@ -472,9 +471,9 @@ class Tables(unittest.TestCase):
         self.assertEqual(r['normal', 'P'], r['warn'])
         self.assertEqual(r['course', 'P'], r['warn']-r['lost', 'course'])
         conclusion = (sections/'conclusion.tex').read_text(encoding='utf8')
-        self.assertIn(f"At all {r['warn']:,} first warnings for the rightward shift, the component across "
-                      "the mean bearing had the correct sign. Projecting the same estimates across the course "
-                      f"reversed {r['lost','course']:,} signs.", conclusion)
+        self.assertIn(f"All {r['warn']:,} rightward fits at first warning had the correct sign "
+                      f"across the mean bearing. Across the course, {r['lost','course']:,} signs reversed.",
+                      conclusion)
         self.assertIn(f"correct at all {r['warn']:,} rightward and {lft['normal','P']:,} of "
                       f"{lft['warn']:,} leftward warnings. Projecting the same fits across the aircraft "
                       f"course reversed {r['lost','course']:,} correct signs for rightward shifts and "
@@ -841,12 +840,10 @@ class Tables(unittest.TestCase):
         for k in ('large_removed', 'wrong', 'wrong_corrected', 'both', 'large_warned'):
             self.assertEqual(overlap[k], overlap['large'])
         n = int(overlap['large'])
-        claim = f'{n} unshifted warnings with an apparent lateral discrepancy of at least 25~m'
         conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
-        self.assertIn(f'A single recording accounted for all {claim}', conclusion)
-        self.assertIn(f"These windows drew on {overlap['large_distinct_exposures']} distinct exposures", conclusion)
-        self.assertIn(f"Replacing the measured image points by the projected aircraft origin cleared "
-                      f"all {n} warnings.", conclusion)
+        self.assertIn(f"All {n} unshifted warnings with apparent lateral errors of at least 25~m drew on "
+                      f"{overlap['large_distinct_exposures']} distinct exposures from one recording. "
+                      f"Substituting the projected aircraft origin cleared all {n}.", conclusion)
         self.assertIn(f'{n} estimates of magnitude at least 25~m', body)
         self.assertIn(f"{overlap['large_distinct_exposures']} distinct exposures from one recording", body)
         self.assertIn(f'cleared all {n} warnings', body)
@@ -1222,7 +1219,9 @@ class Tables(unittest.TestCase):
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         values = table('ageinfo')
         conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
-        self.assertIn(rf"{values['Positions alone'][1]}\% under equal priors. Adding hypothetical age "
+        self.assertIn(r"Over twelve scheduled receipts, the ideal observer distinguished 100~ms of delay "
+                      rf"from a speed-dependent rearward shift with probability {values['Positions alone'][1]}\% "
+                      "under equal priors. Adding hypothetical age "
                       rf"measurements with 100~ms standard deviation raised this probability to "
                       rf"{values['With independent timing errors'][1]}\% for independent errors but only "
                       rf"{values['With a common timing offset'][1]}\% for a shared offset", conclusion)
