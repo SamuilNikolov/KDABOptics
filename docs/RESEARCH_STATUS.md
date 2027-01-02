@@ -16,6 +16,8 @@ Section V-I reports a different pattern on the [simulated optical tracks](PROJEC
 
 The [starting alignment comparison](PROJECTION_FRAME_PHASE.md) in Sections IV-G and V-I tests this dependence directly. The ±1 ms interval lost 36 of the 920 new forward warnings at the original alignment. Varying the initial request time over one frame period gave a mean of 3.54 losses from 909 initial warnings. The loss count ranged from zero to 44. This calculation holds the images and tracking fixed.
 
+The [timing rule comparison](PROJECTION_CLOCK_RULES.md) separates the single target camera from the analytical stereo observations used to estimate delay. On 9,385 matched windows quiet under all three rules, a 25 m forward shift introduced 818 warnings with estimated age, 824 with the known 500 ms setting and 149 using receipt time. The first two sets differ on 128 decisions. The rightward shift introduced 9,385 warnings under every rule.
+
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 
 ## What the camera comparison establishes
