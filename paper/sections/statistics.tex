@@ -11,7 +11,7 @@ At depth $Z$, a displacement of length $d$ parallel to the image plane gives a s
 
 We reused each passage's 96 histories across its recordings. Applying the 864 distinct schedules to 55 recordings gave 5,280 replays. Three disjoint windows per replay gave 15,840 scheduled windows per displacement. Table~\ref{tab:response} gives warning rates per scheduled and per usable window. Unusable windows had no decision.
 
-Unshifted controls retained timing and position errors. Their warnings were false alarms in simulation. We rescored these controls with the projected aircraft origin at exposure in place of the anchor (Table~\ref{tab:anchors}).
+Unshifted reports retained timing and position errors. Their warnings were false alarms in simulation. We rescored the same exposures with the projected aircraft origin in place of the anchor (Table~\ref{tab:anchors}).
 
 A \emph{new warning} required a quiet control with identical contributing reports. Any warning flagged the encounter (one recording and history). A new encounter warning required all three windows to match a quiet control.
 
@@ -73,7 +73,7 @@ Here $\sigma=3$~m and $\rho=0.9^5$. Indices retain gaps in the schedule. We test
 \subsection{Repeated measurements}
 Each pooled rate weights passages by the number of windows in its denominator. We also weighted passages equally and omitted each in turn. We paired the 25~m shifts in 64 further sets of errors, losses and jitter, retaining the images and age estimates. Neither check gives confidence limits for new flights.
 
-We ranked recordings by unshifted warnings and separately by new forward warnings at 25~m. In each ranking we retained recordings through the halfway point in cumulative warnings, including ties, and pooled their counts over the repeats.
+We ranked recordings separately by unshifted warnings and new forward warnings at 25~m. We retained recordings through half the cumulative count, including ties. We fixed these sets for the repeats and the image point substitution.
 
 For unshifted reports we compared $|\bar z|$ from exact bearings at the position epochs with $1.96s$, where $s^2=|I|^{-2}\sum_{i,j\in I}K_{ij}$. We compared exceedances in warned and quiet windows, retaining the original image measurements for the warning.
 
@@ -86,7 +86,7 @@ We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain
  &\quad + [\pi(\mathbf p_i)-\mathbf q(t_m)].
  \label{eq:terms}
 \end{align}
-The terms represent anchor error, motion and projected report error. We scored each term and their sums. Substituting $\mathbf q(t_e)$ removes the first term. We also recomputed~(\ref{eq:bearing}) on the original warning windows.
+The terms represent anchor error, motion and projected report error. We scored each term and their sums. Substituting $\mathbf q(t_e)$ removes the first term. For the forward shift we also required controls quiet at both image points. We recomputed~(\ref{eq:bearing}) on the original warning windows.
 
 \emph{Timing of an image.} For request time $t_q=t_i-\hat{\tau}_i$ and position epoch $t_m=t_i-\tau_i$,
 \[

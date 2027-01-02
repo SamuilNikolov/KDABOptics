@@ -8,7 +8,7 @@
 
 Section V-B shows that [five recordings](PROJECTION_CONCENTRATION.md) accounted for 51.72% of unshifted warnings from 11.86% of usable windows. Six accounted for 56.41% of new forward warnings from 13.94% of quiet windows. With the two sets fixed, they contributed 48.78% and 51.88% of those events over 64 further draws of the reports. All draws reused the same imagery.
 
-[Replacing the measured image point](PROJECTION_ANCHOR_GROUPS.md) reduced unshifted warnings from 391 to 197 in the five recordings and from 365 to 360 elsewhere. In the 10,312 windows quiet at both points, new forward warnings fell from 904 to 801. Six recordings still accounted for 462 of those 801 warnings. This comparison uses the simulated position at exposure and does not establish track identity.
+[Table II](PROJECTION_ANCHOR_GROUPS.md) shows the effect of replacing the measured image point. Unshifted warnings fell from 391 to 197 in the five recordings and from 365 to 360 elsewhere. Among 10,312 windows quiet at both points the 25 m forward shift triggered 904 warnings at the measured point and 801 at the reference point. Six recordings supplied 462 of those 801. This check uses the simulated position at exposure and cannot establish optical identity.
 
 Section V-J reports [timing-only power](PROJECTION_AGE_DECISION.md). This calculation fixes the chance of mistaking a 100 ms delay for a speed-dependent rearward shift at 5% per nonempty sequence. For twelve scheduled updates and 100 ms standard deviation, the chance of identifying the shift when present was 93.32% with independent errors, 38.34% with half the variance shared and 25.95% with a common offset. These are conditional model probabilities. No independent timing device was evaluated.
 

@@ -22,10 +22,15 @@ def record(stem, **where):
     return r
 
 
-def table(stem):
+def table(stem, panel=None):
     src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
     _, rest = src.split(r'\label{tab:'+stem+'}')
     body = rest.split(r'\end{tabular}', 1)[0].split(r'\midrule', 1)[1]
+    if panel is not None:
+        prefix, a, b = body.split(r'\multicolumn{4}{@{}l}{\emph{')
+        if prefix.strip() or not a.startswith('A. Unshifted reports') or not b.startswith('B. Reports shifted 25~m forward'):
+            raise ValueError('unexpected image point comparison')
+        body = {'A': a, 'B': b}[panel]
     result = {}
     for line in body.splitlines():
         if '&' in line:
@@ -423,7 +428,34 @@ class Tables(unittest.TestCase):
         r = record('projection_anchors', axis='control', shift_m=0, subset='all')
         nn, ny, yn, yy = [int(r[k]) for k in ('neither', 'reference_only', 'measured_only', 'both')]
         cells = {'Quiet': (nn, ny, nn+ny), 'Warned': (yn, yy, yn+yy), 'Total': (nn+yn, ny+yy, nn+ny+yn+yy)}
-        self.assertEqual(table('anchors'), {k: tuple(f'{n:,}' for n in v) for k, v in cells.items()})
+        self.assertEqual(table('anchors', 'A'), {k: tuple(f'{n:,}' for n in v) for k, v in cells.items()})
+
+    def test_forward_reference_point(self):
+        from .projection_anchor_groups import published
+        groups = published()
+        a, b = (groups['forward', k] for k in ('selected', 'other'))
+        total = {k: a[k]+b[k] for k in a}
+        n = total['quiet_both']
+        self.assertEqual(n, int(record('projection_anchors', axis='control', shift_m=0, subset='all')['neither']))
+        lost, gained, both = (total[k] for k in ('lost', 'gained', 'new_both'))
+        quiet = n-lost-gained-both
+        counts = dict(Quiet=(quiet, gained, quiet+gained), Warned=(lost, both, lost+both),
+                      Total=(quiet+lost, gained+both, n))
+        self.assertEqual(table('anchors', 'B'), {k: tuple(f'{x:,}' for x in v) for k, v in counts.items()})
+        text = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        body = text.split(r'\subsection{Contribution of the measured image point}')[1].split(r'\subsection')[0]
+        self.assertIn(f"removed {lost} new forward warnings and added seven", body)
+        self.assertEqual(gained, 7)
+        for part in ('selected', 'other'):
+            u = groups['control', part]
+            self.assertIn(f"from {u['measured_control']} to {u['reference_control']}", body)
+        for k in ('common_measured', 'common_reference'):
+            self.assertIn(f"{a[k]} of {total[k]}", body)
+        self.assertIn(f"added {total['measured_extra']} and {total['reference_extra']} warnings", body)
+        self.assertIn(f"original {total['new_measured']} new forward warnings, {both} persisted", body)
+        self.assertIn(f"With {total['new_reference']-both} gains, the total fell to {total['new_reference']}", body)
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn(f"{n:,} controls quiet at both image points & {lost+both} measured & {gained+both} reference", outline)
 
     def test_scores_common_support(self):
         expected = {}

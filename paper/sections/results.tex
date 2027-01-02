@@ -50,7 +50,7 @@ Across all five scenes, 914 of 3,168 windows matched. In 20 windows the control 
 Substituting the projected aircraft origin for the anchor cleared 233 of 756 control warnings and added 34 (Table~\ref{tab:anchors}). The net reduction was 1.26 percentage points of scheduled windows, or 1.52 with equal passage weights (0.08--1.72 on single omissions).
 
 \begin{table}[t]
-\caption{Decisions on the same 11,102 usable unshifted windows}
+\caption{Effect of substituting the simulated reference point. Panel B uses the windows quiet at both points in panel A.}
 \label{tab:anchors}
 \centering
 \small
@@ -60,19 +60,28 @@ Substituting the projected aircraft origin for the anchor cleared 233 of 756 con
 \cmidrule(lr){2-3}
 Measured anchor & Quiet & Warned & Total\\
 \midrule
+\multicolumn{4}{@{}l}{\emph{A. Unshifted reports}}\\
 Quiet  & 10,312 & 34  & 10,346\\
 Warned & 233    & 523 & 756\\
 \midrule
 Total & 10,545 & 557 & 11,102\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{B. Reports shifted 25~m forward}}\\
+Quiet  & 9,401 & 7   & 9,408\\
+Warned & 110   & 794 & 904\\
+\midrule
+Total & 9,511 & 801 & 10,312\\
 \bottomrule
 \end{tabular}
 \end{table}
 
 Report error alone reached threshold in 507 of the 523 common warnings. The other 16 required both motion and report error in~(\ref{eq:terms}). With shared age correction, motion alone never reached threshold.
 
-One recording accounted for all 190 controls with an anchor at least 8 pixels or half a box width from the simulated origin, whichever was greater. These included 189 of 233 cleared warnings.
+Substitution reduced warnings from 391 to 197 in the five recordings selected by unshifted warnings and from 365 to 360 elsewhere. One recording contained all 190 windows with an anchor at least 8 pixels or half a box width from the simulated origin, whichever was greater. These included 189 of the 233 cleared warnings.
 
-Substitution retained 794 of 920 new forward warnings and added 34. Counts fell on all nine passages.
+On controls quiet at both points, substitution removed 110 new forward warnings and added seven (Table~\ref{tab:anchors}, panel B). The six recordings selected by forward response supplied 516 of 904 at the measured point and 462 of 801 at the reference point.
+
+Using each point's own quiet controls added 16 and 27 warnings, respectively. Of the original 920 new forward warnings, 794 persisted. With 34 gains, the total fell to 828. Counts fell on all nine passages.
 
 \subsection{Sensitivity to the recording schedule and tracker}
 Restoring the 64 first-camera exposures increased usable Guarded windows from 11,102 to 11,111. Controls and 25~m forward and rightward shifts then gave 758, 1,627 and 11,111 warnings, respectively.
