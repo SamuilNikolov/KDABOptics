@@ -42,6 +42,23 @@ def table(stem, panel=None):
 
 
 class Tables(unittest.TestCase):
+    def test_paired_calibration_omissions(self):
+        from . import projection_omit as age, projection_omit_all as joint
+        x = age.summarize(age.read(age.TABLE))
+        y = joint.summarize(joint.read(joint.TABLE))
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        for doc in (body, outline):
+            self.assertIn(f"{x['scheduled']:,} omissions, {x['missing']} left fewer than three contributors", doc)
+        self.assertIn(f"{x['paired']['n']:,} comparisons", body)
+        self.assertIn(f"{x['paired']['mae_ms']:.2f} to {x['omitted']['mae_ms']:.2f}~ms", body)
+        self.assertEqual(x['paired']['mean_ms'], x['omitted']['mean_ms'])
+        self.assertIn("at $" + f"{x['paired']['mean_ms']:.2f}$~ms", body)
+        self.assertIn(f"{y['windows']:,} windows, {y['common']:,} retained the same reports", body)
+        self.assertIn(f"{y['common_quiet']:,} also", body)
+        self.assertIn(f"{y['lower_forward']}, {y['original_forward']} and {y['upper_forward']}", body)
+        self.assertIn(f"{y['forward_persistent']} and {y['right_persistent']:,} persisted", body)
+
     def test_donor_calibration_counts(self):
         from .projection_donor import TABLE, read, verify
         data = verify(read(TABLE))

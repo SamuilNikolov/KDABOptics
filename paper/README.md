@@ -171,6 +171,12 @@ For the [unavailable controls](../docs/PROJECTION_SUPPORT.md) in Section V-A, [t
 
 The [indexed pilot rehearsal](../docs/ROOFTOP_TRACK.md) checks the exposure assigned to each declared report. The timing rule is applied to the recording and to the selected track. Frame indices and report membership are checked separately from the warning itself. The test data are synthetic.
 
+## Interpreting the calibration comparison
+
+Sections IV-G and V-I report the [calibration omissions](../docs/PROJECTION_OMIT.md) at two levels. Compare timing errors only on the 1,848 omissions for which an estimate remained available. The original signed error changes from −10.99 to −14.18 ms when weighted by usable omissions. The latter mean stays fixed after omission because the two middle estimates receive equal weight. Mean absolute error rises by 8.98 ms.
+
+For persistence, count each of the 15,840 scheduled windows once. An original gain must retain the same reports, a quiet control and a warning after displacement for **every** omission. Of the 179 forward gains that failed this test, 56 lost timing support, two changed reports, 17 no longer had a quiet control and 104 lost the displaced warning despite quiet controls. The [numerical checks](../airwatch/test_paper_tables.py) compare the paper and outline with the aggregate evidence. No additional target flights enter either calculation.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.

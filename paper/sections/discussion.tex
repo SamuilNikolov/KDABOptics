@@ -1,11 +1,11 @@
 \subsection{What a warning establishes}
 At 25~m rightward every usable window warned, yet nearly three in ten scheduled windows lacked a comparison. Larger shifts can move the report outside the image while the aircraft remains visible (Fig.~\ref{fig:response}C).
 
-In 498 encounters we assessed sign at the end of the encounter, even when the warning came early. Another 2,473 initially quiet encounters warned only for the rightward shift.
+The final sign estimates used all three windows. Of 2,971 complete quiet encounters, 2,473 warned only for the rightward shift.
 
-A correct change in the fitted displacement can coexist with a large absolute error. For fixed rank-two $A$, a constant shift $\mathbf h$ changes $\mathbf z$ by $A\mathbf h$ and the estimate by $GA\mathbf h=\mathbf h$. Yet the nearly parallel bearing planes on approach left substantial uncertainty along the viewing direction even with exact bearings.
+For fixed rank-two $A$, a constant shift $\mathbf h$ changes $\mathbf z$ by $A\mathbf h$ and the estimate by $GA\mathbf h=\mathbf h$. Yet nearly parallel bearing planes left substantial uncertainty along the viewing direction even with exact bearings.
 
-The distance in~(\ref{eq:bearing}) uses the same observations as the warning and cannot confirm it independently. It measures one horizontal component. In the oblique view a forward shift changed it by a median magnitude of 15.74~m. At zero pitch and roll, height leaves $X_i/Z_i$ unchanged. With small camera tilts the horizontal score missed nearly all height errors.
+Equation~(\ref{eq:bearing}) uses the warning data and measures one horizontal component. In the oblique view a forward shift changed it by a median magnitude of 15.74~m. At zero pitch and roll, height leaves $X_i/Z_i$ unchanged. With small tilts the horizontal score missed nearly all height errors.
 
 \subsection{Limits on a detectable displacement}
 After inspecting the curves we required two-thirds coverage, excluding 100~m rightward at any threshold. Could a single threshold flag at least 90\% of usable windows at 25~m while warning on at most 5\% of usable controls?
@@ -15,20 +15,20 @@ The 5\% limit permits 555 warnings in 11,102 controls. The threshold must exceed
 With the boundary fixed, 57 of 64 repeats met the pooled 5\% limit. Mean control rates were 4.65\% pooled and 9.67\% by passage. On complete encounters the rates averaged 3.09\% per window and 8.25\% per encounter. All 64 repeats met the limit per window and none per encounter.
 
 \subsection{Report age and viewing geometry}
-In level flight at constant velocity, a delay and its equivalent rearward displacement produce identical positions at every viewing angle. Greater sensitivity to displacement need not help identify its cause. Table~\ref{tab:epoch} uses the simulated position epoch to select exposures. Table~\ref{tab:ageinfo} concerns information about age itself. Under~(\ref{eq:ageinfo}), averaging reduces the independent variance by a factor of $n$. A common offset remains. With an independence cutoff, each receipt narrows the assumed uncertainty even when the offset persists. The nominal 5\% limit concerns a choice between explanations and does not constrain camera warnings.
+In level flight at constant velocity, delay and an equivalent rearward displacement agree from every viewpoint. Table~\ref{tab:epoch} compares known and estimated epochs. Table~\ref{tab:ageinfo} concerns age measurements. In~(\ref{eq:ageinfo}) independent variance decreases as $1/n$ but a common offset persists. Ignoring it understates uncertainty. The 5\% timing limit does not constrain camera warnings.
 
 Requiring four quiet controls increased the forward contrast for new warnings by 0.36 percentage points on average. For 25~m rightward every matched window warned at both ages under both rules in all repeats. Only the controls changed the count of new rightward warnings.
 
-For a northbound aircraft with the camera to the east, the delay in Fig.~\ref{fig:bearing} opposes a leftward shift on approach and a rightward shift on recession. Speed and range also varied together. Travel in 100~ms divided by midpoint range was $0.1/43$. At equal aspect a 25~m shift subtended a smaller angle on faster paths. Table~\ref{tab:margins} cannot isolate an effect of speed.
+With the camera east of a northbound flight, delay opposes a leftward shift on approach and a rightward shift on recession (Fig.~\ref{fig:bearing}). Travel in 100~ms divided by midpoint range was $0.1/43$. At equal aspect 25~m subtended a smaller angle on faster paths. Table~\ref{tab:margins} cannot isolate an effect of speed.
 
-The same six recordings supplied over half the new forward warnings even with projected reference points. Substitution leaves the geometry, report errors and timing unchanged. All nine passages shared motion with detector development.
+Six recordings still supplied over half the new forward warnings after substitution of exact image points. All nine passages shared motion with detector development.
 
-We plan to render both views in Fig.~\ref{fig:ideal} for the ten additional paths and select tracks separately. For 25~m forward we will compare new warnings over 96 matched histories per path, both per scheduled window and on identical reports with quiet controls at both sites.
+We will render both views in Fig.~\ref{fig:ideal} and select tracks separately. For 25~m forward we will compare gains per scheduled window and on identical reports with quiet controls at both sites.
 
 \subsection{Proposed rooftop measurements}
-No field recording has qualified. We propose continuous fixed-lens video and passive ADS-B reception at MicaPlex. Report-triggered recording would miss aircraft during outages.
+No field recording has qualified. We propose continuous fixed-lens video and passive ADS-B reception at MicaPlex to include passages during radio outages.
 
-\emph{Geometry and timing.} We will survey the optical center and landmarks in a common coordinate and height system. After rectification, withheld landmarks near the image center and edges must project within one scaled unit before and after each recording. This proposed tolerance cannot bound the error in locating an aircraft.
+\emph{Geometry and timing.} We will survey the optical center and landmarks in one reference system. Withheld landmarks at center and edges must project within one scaled unit before and after recording. This tolerance on rectified images cannot bound aircraft location error.
 
 Cloete et al.\ estimated that their reference positions lagged the images by about 0.3~s and that calibration likely absorbed part of this delay~\cite{cloete}. We will determine pointing and clock alignment independently of the aircraft. Timed transitions will bracket each recording, with at least two interior checks. The proposed 25~ms camera allowance includes sensor row timing. At 60~m/s this represents 1.5~m of travel. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
 
@@ -36,7 +36,7 @@ Cloete et al.\ estimated that their reference positions lagged the images by abo
 
 For the 1~Hz replay, we will select the track from the first 2~s of imagery and retain its frame indices. For each $(k-1,k]$~s after entry, $k=3,\ldots,14$, we will keep the last new position, counting duplicates only at first receipt. Missing slots remain empty.
 
-We will record what each timestamp represents and which clocks share a reference. Time of applicability alone cannot show whether the source used current data. If timing observations have the same joint distribution under delay and displacement, a timing-only test has power equal to its false displacement probability.
+We will document timestamp definitions and shared clocks. Time of applicability alone cannot establish data freshness. If delay and displacement give identical timing distributions, a timing-only test has power equal to its false displacement probability.
 
 A documented time of applicability or an independent bound on age at first receipt must give an epoch interval $[l_m,u_m]$. With receipt time alone we can only vary the assumed age. An exposure with interval $[l_e,u_e]$ meets the timing tolerance throughout both intervals if
 \[
@@ -44,12 +44,12 @@ A documented time of applicability or an independent bound on age at first recei
 \]
 Both intervals must lie between the end of track selection and the earliest possible receipt. Receipt uncertainty must preserve the choice of update.
 
-The frame nearest the epoch midpoint may lack a detection. We will test the nearest frame in the recording and the nearest on the selected track, choosing the earlier frame on a tie. Both must pass. Both report conditions will use the track observation.
+We will test the recorded frame nearest the epoch midpoint and the nearest on the selected track, choosing earlier frames on ties. Both must pass. Both report conditions will use the track observation.
 
-For a receipt at $3.800\pm0.002$~s and an age of 292 to 308~ms, the epoch lies in $[3.490,3.510]$~s. An exposure at $3.515\pm0.025$~s just meets the criterion. Moving its midpoint 1~ms later violates the bound. Two qualifying pairs suffice for timing coverage. Even if both remain nearest, a change in the third exposure can reverse the warning. We will check the decision itself over the admissible times.
+For receipt at $3.800\pm0.002$~s and age 292 to 308~ms, the epoch lies in $[3.490,3.510]$~s. Exposure at $3.515\pm0.025$~s just qualifies. Moving its midpoint 1~ms later violates the bound. Two qualifying pairs establish coverage, but a third can reverse the warning. We will check the decision itself over the admissible times.
 
-\emph{Evaluation.} We will displace copies of reports along and across the recorded ground track. As in Table~\ref{tab:response}, gains and losses require identical reports. We will distinguish changes in membership from missing comparisons.
+\emph{Evaluation.} We will shift report copies along and across the ground track. As in Table~\ref{tab:response}, gains and losses require identical reports. We will separate membership changes from missing comparisons.
 
-We will report gains and losses per scheduled window, comparing pooled rates with the mean rates by flight and by session. We will also report gains per matched window with a quiet original.
+We will compare pooled gains and losses per scheduled window with means by flight and session and report gains per matched window with a quiet original.
 
 The first visit will inform sample size for separate development and evaluation sets. Estimating absolute error or labeling a warning a false alarm requires an independently timed reference trajectory of known accuracy.

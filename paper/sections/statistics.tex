@@ -20,9 +20,9 @@ Any warning flagged the encounter (one recording and history). A new encounter w
 Across renderings we matched camera configuration, history and receipt indices. Repeated warnings required identical contributing reports and exposure times. New warnings also required quiet controls in every scene.
 
 \subsection{Sensitivity to track selection}
-We withheld a decision on ties, then tested every choice of one tied leader per recording, fixed across histories and displacements.
+After abstaining on ties we tested every assignment of one leader per tied recording, fixed across histories and shifts.
 
-We compared control warning rates across assignments on common exposures and with each leader's own nearest exposure. Neither comparison assumes a correct identity.
+We compared control rates on common exposures and on each leader's nearest exposures without assuming correct identity.
 
 \subsection{Alternative scores and thresholds}
 Exploratory scores used the horizontal and vertical components $x,y$ of the scaled mean residual. We tested $|x|$ and $\sqrt{x^2+(0.6y)^2}$. The weight 0.6 is the ratio of horizontal to vertical report error standard deviations. It neglects perspective and optical and timing errors.
@@ -90,13 +90,15 @@ We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain
 \end{align}
 The terms represent anchor error, motion and projected report error. We scored each term and their sums. Substituting $\mathbf q(t_e)$ removes the first term. For the forward shift we also required controls quiet at both image points. We recomputed~(\ref{eq:bearing}) on the original warning windows.
 
+\emph{Calibration aircraft.} With the target excluded, we omitted each of the four other aircraft in turn. We required at least three estimates. A new warning persisted if the same reports supported every comparison, all controls remained quiet and all displaced scores reached five.
+
 \emph{Timing of an image.} For request time $t_q=t_i-\hat{\tau}_i$ and position epoch $t_m=t_i-\tau_i$,
 \[
  t_e-t_m=(t_e-t_q)+(\tau_i-\hat{\tau}_i).
 \]
-We measured $t_e-t_q$ and $t_e-t_m$ before screening windows. After scoring, we counted pairs with $|t_e-t_m|\leq50$~ms in each usable window. This retrospective check left all decisions unchanged.
+We measured $t_e-t_q$ and $t_e-t_m$ before screening and counted pairs within 50~ms of the epoch per usable window without changing decisions.
 
-\emph{Sensitivity to frame choice.} We first omitted reports when the nearest recorded frame lacked a measurement on the selected track and recomputed~(\ref{eq:score}). Separately, we reversed the tie rule between available measurements.
+\emph{Sensitivity to frame choice.} We omitted reports whose nearest recorded frame lacked a measurement on the selected track. Separately, we reversed the tie rule.
 
 We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, ties and eligibility limits lie on a $1/120$~s grid. We tested each boundary and intervening interval. A fixed pair used the same report and frame throughout.
 
@@ -104,11 +106,11 @@ For starting offsets from $-1/60$ to $1/60$~s we counted warnings lost within a 
 
 We modeled misalignment by translating both mean residuals equally before weighting. For control and displaced scores $S_0$ and $S_d$, a new warning persists for all translations of length at most $B$ exactly when $S_0<5-B$ and $S_d\geq5+B$. The bounds follow by maximizing the control norm and minimizing the displaced norm over the disk. We required matched reports at every exposure choice and used $B=1$.
 
-\emph{Additional report age.} We sampled positions 100~ms earlier with the same jitter, errors, losses and age estimates. Holding exposure choice fixed, we first compared warnings on windows usable throughout the $\pm25$~ms range per report.
+\emph{Additional report age.} We sampled positions 100~ms earlier, retaining jitter, errors, losses and estimated ages. At fixed exposures we compared windows usable throughout $\pm25$~ms per report.
 
-We separately requested the nearest exposure within 50~ms of the exact simulated epoch, including jitter. Adding 100~ms of age moved this request 100~ms earlier and left the estimated request unchanged. Both used the same optical track.
+We also requested the nearest exposure within 50~ms of the simulated epoch including jitter. Added age advanced this request by 100~ms without changing the estimated request or track.
 
-We matched report indices under both timing rules at both ages. We counted warnings before and after displacement and new warnings relative to each condition's control. Table~\ref{tab:epoch} requires all four controls to be quiet. We compared the changes in warning rate with added age, exact minus estimated. A smaller loss with exact timing gives a positive difference.
+We matched reports under both rules at both ages, counting control, displaced and new warnings. Table~\ref{tab:epoch} requires four quiet controls. We subtracted the change in warning rate under estimated timing from that under exact timing. A smaller loss with exact timing gives a positive difference.
 
 \emph{Time to first warning.} For a step or 6~s ramp starting at 6~s we advanced the window at each receipt, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that receipt.
 
