@@ -42,6 +42,8 @@ python -B paper/build.py Results/PlansReview
 
 Open `outline.pdf` and `main.pdf` in the output directory. The accompanying `PLANS-LaTeX.zip` contains both LaTeX entry points, section files, references and four vector figures. It can be opened as an independent LaTeX project. Select `main.tex` for the paper. To build just the portable package, add `--source-only`. To compile offline after caching TeX resources, use `--cached`.
 
+For the 2 January check we started from a clean copy of the tracked inputs and regenerated the four figures with Python 3.13.0, Matplotlib 3.9.2 and Times New Roman. The [font selection](../airwatch/paper_figure_style.py) also supports Liberation Serif and STIXGeneral. A different font or plotting library can change the figure files. On the preparation system the rebuilt ZIP matched the published ZIP byte for byte. Both PDFs had different creation dates, with identical extracted text, page content streams and RGB renderings at 120 dpi. The [verification record](../docs/RESEARCH_STATUS.md#verification) distinguishes these checks from replaying the recordings.
+
 The twelve-page draft uses US Letter, two columns and the prescribed margins. The [IEEE/ION PLANS preparation instructions](https://www.ion.org/plans/author-resource-center-preparation.cfm) allow up to twelve pages. The author block remains a placeholder. This is a working copy.
 
 ## Detailed checks on the reported results

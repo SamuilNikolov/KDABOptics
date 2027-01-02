@@ -1,12 +1,43 @@
 # Research status · 2 January 2027
 
-**Manuscript revision in progress.** The [paper](../paper/manuscript.pdf) separates three questions about a displacement in simulated reports. [All nine passages](TRAINING_PHASE.md) shared motion with detector development.
+[Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 
-* **Detection.** The [abstract](../paper/manuscript.pdf#page=1) and [outline](../paper/outline.pdf) now report warnings per scheduled window. Of 15,840 windows, [756 warned without displacement](PAPER_EVIDENCE.md#how-to-read-table-i) (4.8%), 1,625 with 25 m forward (10.3%) and 11,102 with 25 m rightward (70.1%). Among the 11,102 usable windows, the forward shift introduced 920 warnings and cleared 51. The rightward shift introduced 10,346 and cleared none.
-* **Direction.** Among replays that warned, the [first fit](PROJECTION_VECTOR_SCHEDULE.md) recovered the sign on 691 of 1,098 forward trials (62.93%) and 2,401 of 3,839 rightward trials (62.54%). These are different samples. Even with exact bearings at the position epochs, the [median absolute error](PROJECTION_VECTOR_LIMITS.md) along the mean bearing on unshifted encounters was 71.58 m.
-* **Attribution.** The [50.56% probability](PROJECTION_IDEAL.md) applies to an ideal observer choosing between two equally likely explanations for twelve scheduled receipts. The alternatives were 100 ms of added age and a rearward shift proportional to speed. This calculation assumes a known trajectory and error model. A disagreement alone cannot establish spoofing.
+**Working manuscript checked on 2 January.** The [paper](../paper/manuscript.pdf) asks which position errors a fixed camera can reveal in simulated 1 Hz ADS-B reports. We selected tracks from imagery alone and compared shifted and unshifted copies of the same reports. Each of the [nine simulated passages](TRAINING_PHASE.md) repeated motion seen during detector development. The [public results and typeset pages](#verification) can be checked without the recordings.
 
-**Limits on detection.** [Section VI-B](../paper/manuscript.pdf#page=11) uses an exploratory cutoff on the original reports. Only 20, 25 and 40 m to either side and 60 m rightward met all three criteria. Neither side retained two-thirds coverage at 100 m. In the [repeat analysis](PROJECTION_CONTROL_LIMITS.md), 57 of 64 repeats met the pooled 5% limit on unshifted warnings. In 32 of those 57, six of nine passages exceeded it. Calibration on the other eight passages gave a corresponding count of 29 of 48. The repeats varied simulated reports on the same nine passages. The primary threshold stayed at five.
+* **Detection.** Of 15,840 scheduled windows, [756 warned without displacement](PAPER_EVIDENCE.md#how-to-read-table-i) (4.8%), 1,625 with 25 m forward (10.3%) and 11,102 with 25 m rightward (70.1%). All three comparisons used the same 11,102 usable windows. The forward shift introduced 920 warnings and cleared 51. The rightward shift introduced 10,346 and cleared none.
+* **Direction.** Among replays that warned, the [first fit](PROJECTION_VECTOR_SCHEDULE.md) recovered the sign on 691 of 1,098 forward trials (62.93%) and 2,401 of 3,839 rightward trials (62.54%). Across all 5,280 replays, the fractions with both a warning and the correct sign were 13.09% and 45.47%, respectively.
+* **Attribution.** Given the trajectory and error model, an [ideal observer](PROJECTION_IDEAL.md) using positions alone had a 50.56% probability of choosing correctly between two equally likely explanations for twelve scheduled receipts. These were 100 ms of added report age and a rearward shift proportional to speed. A disagreement alone cannot establish spoofing.
+
+**Limits on detection.** [Section VI-B](../paper/manuscript.pdf#page=11) asks whether at least two thirds of scheduled windows were usable, at most 5% of usable controls warned and at least 90% of usable shifted windows warned. We chose these criteria after inspecting the response curves. With a cutoff calibrated on the original controls, only 20, 25 and 40 m to either side and 60 m rightward met all three. At 100 m both sides lost too much coverage to establish a minimum detectable displacement.
+
+Pooling concealed differences between passages. We [varied the report errors, losses and jitter](PROJECTION_CONTROL_LIMITS.md) while retaining the same imagery. The calibrated cutoff met the pooled 5% limit in 57 of 64 repeats. In 32 of those 57, six of nine passages exceeded it. The [primary analysis](../paper/manuscript.pdf#page=6) used the original fixed threshold of five throughout.
+
+**Next observations.** The [ten additional paths](VIEW_PANEL_STATUS.md) have analytical projections only. Storage limits interrupted recording before the first retained exposure. The next comparison needs the same paths rendered from both planned viewpoints, with optical selection fixed before consulting reported positions. The [MicaPlex pilot](ROOFTOP_VALIDATION.md) requires an independent check of camera pose, timing and aircraft identity. Measuring absolute position error also requires independent positions at the report epochs. The [frame timing calculation](ROOFTOP_PHASE.md) gives a design constraint for the pilot. Phone performance remains unmeasured.
+
+[Camera results](#what-the-camera-comparison-establishes) · [Evidence by question](#evidence-by-question) · [Limits and remaining work](#limits-and-remaining-work) · [Verification](#verification)
+
+## What the camera comparison establishes
+
+A simulated fixed camera on the MicaPlex roof overlooks Daytona Beach International Airport. The optical tracker selects an aircraft without consulting the reports. The experiment projects simulated 1 Hz positions into the camera image and displaces copies of the reports while keeping the images, report noise and timing paired.
+
+Section III-B describes the two image channels and how both anchor coordinates enter the temporal fit. The [measurement audit](OPTICAL_MEASUREMENT.md) traced both detector configurations to the archived replay. Removing type calls after detection preserved the 40 selections per profile, 16,203 Guarded observations and 16,182 Silhouette observations. Identification of the actual aircraft remains a separate question.
+
+* **Coverage and controls.** Of 15,840 scheduled four-report windows, 11,102 were usable. There were 756 warnings without displacement, or 6.81% of usable windows. Unavailable windows have no decision. [Primary comparison](REPORT_PROJECTION.md)
+* **Direction.** A 25 m rightward displacement triggered 10,346 new warnings, compared with 920 forward. This ordering held on all nine passages in 64 further simulations of report errors, losses and jitter. The camera viewed the aircraft nearly along their course. [Passage sensitivity](PROJECTION_MIX.md)
+* **Repeated renderings.** Among 894 windows with identical reports, identical exposure times and quiet controls across five settings, 878 warned for a 25 m rightward displacement and remained quiet for a 25 m forward displacement in every setting. Those 878 represent 27.7% of 3,168 scheduled comparisons and only three passages. [Matched outcomes](PROJECTION_SKY_OVERLAP.md)
+* **Geometry.** A 25 m forward displacement reached five scaled units at just 5 of 165 [ideal reference instants](PROJECTION_GEOMETRY.md). Of the 920 new warnings on measured windows, 882 occurred in the much larger group below five at the reference instant. The measured comparison includes the original residual and combines multiple reports.
+* **Discrepancy magnitude.** Over 11,102 usable windows the signed distance from the bearing plane had a median absolute error of 1.68 m relative to the imposed 25 m rightward shift. This measures one component of the displacement. Even with exact bearings at the position epochs, the [median absolute error](PROJECTION_VECTOR_LIMITS.md) along the mean bearing on unshifted encounters was 71.58 m. All 188 unshifted warnings with an apparent lateral discrepancy of at least 25 m came from one recording. [Bearing estimates](PROJECTION_BEARING.md) · [Error concentration](PROJECTION_DISPLAY_REFERENCE.md)
+* **Timing.** Exchanging 100 ms of added report age for a rearward shift proportional to speed changed only five of 11,102 decisions. For a 25 m step, 268 forward and 3,375 rightward responses preceded the control by the four-second deadline. These times omit camera delivery and processing. [Age comparison](PROJECTION_AGE_EQUIVALENCE.md) · [Onset](PROJECTION_ONSET.md)
+* **Exposure timing.** Of 37,823 matched requests, 99.49% selected an exposure within 25 ms of the request, while 26.70% did so relative to the simulated position epoch. The [age correction audit](PROJECTION_CLOCK_AUDIT.md) separates calibration, jitter and frame selection. These repeated matches precede window screening.
+* **Timing within a decision.** In 3,195 of 11,102 usable windows no contributing pair met the 50 ms tolerance against the simulated position epoch. This included 282 of the 920 new forward warnings. Adding 100 ms of age increased the count of windows without any such pair to 7,739. [Retrospective comparison](PROJECTION_EPOCH_SUPPORT.md)
+* **Exact position time in simulation.** On 9,992 windows with four quiet controls, added age reduced forward warnings by 241 with estimated timing and by nine with an exact time for every position. The [replay](PROJECTION_TRUE_TIME.md) selected the nearest measured exposure on the same track. At nominal age 742 of 11,101 usable controls still warned with exact timestamps.
+* **Ambiguous tracks.** The primary analysis withheld 15 recordings with tied optical candidates. Across 110,592 fixed assignments, the lowest unshifted warning rate was 8.07% using [common exposures](PROJECTION_SELECTION.md) and 8.55% using [each track's own exposures](PROJECTION_SELECTION_SUPPORT.md). No forced choice matched the original control rate.
+* **Independent timing.** An ideal observer with the true trajectory chose correctly between 100 ms of added age and a speed-dependent rearward shift with probability 50.56% over twelve scheduled reports. Giving it a separate age measurement with a 100 ms standard deviation increased this to 94.29% with independent errors or 69.16% with one shared offset. These are [analytical probabilities](PROJECTION_TIME_INFORMATION.md) under specified noise models. No timing device was evaluated.
+* **Camera alignment.** Of 920 new forward warnings, 172 persisted under [both exposure and alignment changes](PROJECTION_ALIGNMENT.md). At nominal times, 208 persisted in every direction of a one-unit image translation. Holding one direction throughout each recording [retained at least 420](PROJECTION_DIRECTION.md). Different windows can lose their warnings at different directions.
+
+## Evidence by question
+
+### Direction and uncertainty
 
 The [lateral reversal comparison](PROJECTION_VECTOR_REVERSAL.md) in [Section VI-A](../paper/manuscript.pdf#page=11) used two copies of each history, one shifted 25 m to the left and the other 25 m to the right. In 3,445 complete encounters both copies first warned at 6 s. The fitted component across the course had the correct sign under both shifts in 32.95% at 6 s, 66.39% at 10 s and 90.13% at 14 s. Between 6 and 14 s, 2,071 gained this property and 101 lost it. The [plan](PROJECTION_VECTOR_REVERSAL_PLAN.md) specifies how we kept the sample fixed. Completeness is known only in retrospect.
 
@@ -28,11 +59,15 @@ The [one-page outline](../paper/outline.pdf) separates new warnings per window a
 
 The [abstract](../paper/manuscript.pdf#page=1) distinguishes correct signs among first warnings from correct signs at first warning per scheduled replay. The [outline](../paper/outline.pdf) shows both denominators. The [conclusion](../paper/manuscript.pdf#page=12) notes that the first-warning counts include replays in which unshifted reports also warned. [Section IV-E](../paper/manuscript.pdf#page=4) defines the interval projection and [Section V-G](../paper/manuscript.pdf#page=7) reports how often these intervals contain zero. Section VI-A explains why the nominal level gives no guarantee after selection. The [introduction](../paper/sections/introduction.tex) explains why a unique track selection still needs an independent identity check.
 
+### Matched reports and concentration of warnings
+
 Table I reports matched windows, gains and losses. The [warning balance](PROJECTION_BALANCE.md) separates the net change on identical reports from changes in unmatched windows. At 100 m rightward the total rose by 7,138 warnings. Only 5,973 were gains on matched quiet controls. The other 1,165 came from the difference between unmatched warning counts. At 25 m forward the 920 gains and 51 losses explain the entire raw change of 869.
 
 Section V-B shows that [five recordings](PROJECTION_CONCENTRATION.md) accounted for 51.72% of unshifted warnings from 11.86% of usable windows. Six accounted for 56.41% of new forward warnings from 13.94% of quiet windows. With the two sets fixed, they contributed 48.78% and 51.88% of those events over 64 further draws of the reports. All draws reused the same imagery.
 
 [Table II](PROJECTION_ANCHOR_GROUPS.md) shows the effect of replacing the measured image point. Unshifted warnings fell from 391 to 197 in the five recordings and from 365 to 360 elsewhere. Among 10,312 windows quiet at both points the 25 m forward shift triggered 904 warnings at the measured point and 801 at the reference point. Six recordings supplied 462 of those 801. This check uses the simulated position at exposure and cannot establish optical identity.
+
+### Report age and timing uncertainty
 
 Section V-J reports [timing-only power](PROJECTION_AGE_DECISION.md). This calculation fixes the chance of mistaking a 100 ms delay for a speed-dependent rearward shift at 5% per nonempty sequence. For twelve scheduled updates and 100 ms standard deviation, the chance of identifying the shift when present was 93.32% with independent errors, 38.34% with half the variance shared and 25.95% with a common offset. These are conditional model probabilities. No independent timing device was evaluated.
 
@@ -50,6 +85,8 @@ Section V-I now reports all three weighting schemes. [The paper](../paper/manusc
 
 [Omitting each passage](PROJECTION_OMIT.md#sensitivity-to-the-mix-of-passages) left pooled changes of +0.14 to +0.72 percentage points forward and −1.03 to −0.61 rearward. The 7,089 matched quiet windows represented 44.75% of the schedule. Six passages showed an increase forward and eight a decrease rearward. The ranges describe the existing passages only.
 
+### Camera pose and reported course
+
 The [rooftop rehearsal](ROOFTOP_PROJECTION.md) projects each original and a copy shifted 25 m along the reported ground track. The [score check](ROOFTOP_SCORE.md) verifies the warning on the same frozen optical track. In the constructed example the raw warning count increases by one while the matched count stays unchanged. Two shifted points leave the image. No field recording has qualified.
 
 Section VI-D now specifies the [survey check](ROOFTOP_PROJECTION.md#checking-the-fixed-pose), including the sign and the proposed limit of one scaled unit at each landmark. A missing or excessive residual disqualifies a recording from precision comparison while retaining its scheduled windows. The [two-direction rehearsal](ROOFTOP_PROJECTION.md#comparing-directions) distinguishes gains on the reports available in each direction from gains on identical reports in all three conditions. The proposed field offsets use reported ground track.
@@ -59,6 +96,8 @@ In Section VI-D the [course sensitivity comparison](PROJECTION_COURSE.md) rotate
 The [smaller offsets](PROJECTION_COURSE.md#how-much-rotation-changes-the-warning-set) retained 732 original forward gains at both signs of 1°. Checking only zero and both signs of 10° gave 62 persistent gains. Three of these failed at an intermediate sampled angle.
 
 The [continuous rotation comparison](PROJECTION_COURSE_INTERVAL.md) in Section VI-D retained 732 of 920 original forward gains throughout ±1° and 58 throughout ±10°. One window warned at all nine sampled angles but had a quiet score between them. The 10,346 original rightward gains persisted throughout ±10°. Each rotation was common to all reports within a window.
+
+### Calibration aircraft and exposure selection
 
 The [score decomposition](PROJECTION_OMIT.md#how-exposure-choice-enters-the-warning-score) explains why the change in the unshifted score cannot account for all of the changes after displacement. The control score decreased in 33 of the 215 newly warned forward comparisons and increased in 23 of the 144 cleared rearward comparisons. In these cases the interaction between measured image motion and projected displacement reversed the sign of the change.
 
@@ -81,6 +120,8 @@ The [score decomposition](PROJECTION_OMIT.md#how-exposure-choice-enters-the-warn
 An [exposure audit](PROJECTION_PICK.md) recovered the original image assignment for all 37,823 simulated matches. In 240 matches the selected track supplied a different frame from the nearest recorded exposure. These pairs fell in 200 usable windows, which accounted for two of 920 new forward warnings. The original decisions were left unchanged.
 
 [Section V-A](../paper/sections/results.tex) assigns each of the 4,738 unavailable control windows to the first step leaving fewer than two pairs. The [counts](PROJECTION_SUPPORT.md) are 4,320 tied selections, 205 windows lost to packet loss, nine to missing exposures and 204 to missing observations on the selected track. The proposed field procedure in Section VI-D therefore checks timing on both the recording and the track. These simulated counts used the original timing rule.
+
+### Matching images to reports
 
 The [exposure check](ROOFTOP_TRACK.md) reconstructs the nearest observation on the selected track for each contributing report in both pilot conditions. The constructed recording has 12 bounded pairs. Nine remain eligible on the track, three windows retain timing support and two use identical reports. No field results enter these counts.
 
@@ -106,27 +147,6 @@ The [starting alignment comparison](PROJECTION_FRAME_PHASE.md) in Sections IV-G 
 
 The abstract and Sections III-E and V-I now distinguish the timing and target observations. The [timing rule comparison](PROJECTION_CLOCK_RULES.md) separates the single target camera from the analytical stereo observations used to estimate delay. On 9,385 matched windows quiet under all three rules, a 25 m forward shift introduced 818 warnings with estimated age, 824 with the known 500 ms setting and 149 using receipt time. The first two sets differ on 128 decisions. The rightward shift introduced 9,385 warnings under every rule.
 
-[Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
-
-## What the camera comparison establishes
-
-A simulated fixed camera on the MicaPlex roof overlooks Daytona Beach International Airport. The optical tracker selects an aircraft without consulting the reports. The experiment projects simulated 1 Hz positions into the camera image and displaces copies of the reports while keeping the images, report noise and timing paired.
-
-Section III-B describes the two image channels and how both anchor coordinates enter the temporal fit. The [measurement audit](OPTICAL_MEASUREMENT.md) traced both detector configurations to the archived replay. Removing type calls after detection preserved the 40 selections per profile, 16,203 Guarded observations and 16,182 Silhouette observations. Identification of the actual aircraft remains a separate question.
-
-* **Coverage and controls.** Of 15,840 scheduled four-report windows, 11,102 were usable. There were 756 warnings without displacement, or 6.81% of usable windows. Unavailable windows have no decision. [Primary comparison](REPORT_PROJECTION.md)
-* **Direction.** A 25 m rightward displacement triggered 10,346 new warnings, compared with 920 forward. This ordering held on all nine passages in 64 further simulations of report errors, losses and jitter. The camera viewed the aircraft nearly along their course. [Passage sensitivity](PROJECTION_MIX.md)
-* **Repeated renderings.** Among 894 windows with identical reports, identical exposure times and quiet controls across five settings, 878 warned for a 25 m rightward displacement and remained quiet for a 25 m forward displacement in every setting. Those 878 represent 27.7% of 3,168 scheduled comparisons and only three passages. [Matched outcomes](PROJECTION_SKY_OVERLAP.md)
-* **Geometry.** A 25 m forward displacement reached five scaled units at just 5 of 165 [ideal reference instants](PROJECTION_GEOMETRY.md). Of the 920 new warnings on measured windows, 882 occurred in the much larger group below five at the reference instant. The measured comparison includes the original residual and combines multiple reports.
-* **Discrepancy magnitude.** The median absolute error for a 25 m rightward displacement was 1.68 m. All 188 unshifted warnings with an apparent discrepancy of at least 25 m came from one recording. [Bearing estimates](PROJECTION_BEARING.md) · [Error concentration](PROJECTION_DISPLAY_REFERENCE.md)
-* **Timing.** Exchanging 100 ms of added report age for a rearward shift proportional to speed changed only five of 11,102 decisions. For a 25 m step, 268 forward and 3,375 rightward responses preceded the control by the four-second deadline. These times omit camera delivery and processing. [Age comparison](PROJECTION_AGE_EQUIVALENCE.md) · [Onset](PROJECTION_ONSET.md)
-* **Exposure timing.** Of 37,823 matched requests, 99.49% selected an exposure within 25 ms of the request, while 26.70% did so relative to the simulated position epoch. The [age correction audit](PROJECTION_CLOCK_AUDIT.md) separates calibration, jitter and frame selection. These repeated matches precede window screening.
-* **Timing within a decision.** In 3,195 of 11,102 usable windows no contributing pair met the 50 ms tolerance against the simulated position epoch. This included 282 of the 920 new forward warnings. Adding 100 ms of age increased the count of windows without any such pair to 7,739. [Retrospective comparison](PROJECTION_EPOCH_SUPPORT.md)
-* **Exact position time in simulation.** On 9,992 windows with four quiet controls, added age reduced forward warnings by 241 with estimated timing and by nine with an exact time for every position. The [replay](PROJECTION_TRUE_TIME.md) selected the nearest measured exposure on the same track. At nominal age 742 of 11,101 usable controls still warned with exact timestamps.
-* **Ambiguous tracks.** The primary analysis withheld 15 recordings with tied optical candidates. Across 110,592 fixed assignments, the lowest unshifted warning rate was 8.07% using [common exposures](PROJECTION_SELECTION.md) and 8.55% using [each track's own exposures](PROJECTION_SELECTION_SUPPORT.md). No forced choice matched the original control rate.
-* **Independent timing.** An ideal observer with the true trajectory chose correctly between 100 ms of added age and a speed-dependent rearward shift with probability 50.56% over twelve scheduled reports. Giving it a separate age measurement with a 100 ms standard deviation increased this to 94.29% with independent errors or 69.16% with one shared offset. These are [analytical probabilities](PROJECTION_TIME_INFORMATION.md) under specified noise models. No timing device was evaluated.
-* **Camera alignment.** Of 920 new forward warnings, 172 persisted under [both exposure and alignment changes](PROJECTION_ALIGNMENT.md). At nominal times, 208 persisted in every direction of a one-unit image translation. Holding one direction throughout each recording [retained at least 420](PROJECTION_DIRECTION.md). Different windows can lose their warnings at different directions.
-
 ## Limits and remaining work
 
 The 55 recordings repeat nine simulated passages. Each had some [overlap with the detector development schedule](TRAINING_PHASE.md). At 1,090 of 1,179 evaluation instants, the training cache included the same aircraft within 50 ms of its simulated circuit phase. This establishes repeated motion. The images could differ. The evaluation reuses 864 report schedules across 5,280 replays, with three windows per replay.
@@ -134,6 +154,8 @@ The 55 recordings repeat nine simulated passages. Each had some [overlap with th
 The [ten additional paths](VIEW_PANEL_STATUS.md) have analytical projections only. Storage constraints stopped the planned image acquisition before the first retained exposure. A [real landing](FLIGHT_RESEARCH.md) has uncertain timing and cannot validate absolute position error. The results do not identify spoofing or jamming as the cause of a discrepancy.
 
 The [signed-distance check](PROJECTION_BEARING.md) found no reversal of inferred approach direction under any 25 m shift. The 188 leftward sign errors concern distance from the bearing plane. Sections IV-E and V-G compare the [horizontal fits on the same 498 newly warned encounters](PROJECTION_VECTOR_SIGN.md#the-same-warned-encounters). The forward component had the correct sign in 368 trials and the rightward component in 459. On all 2,971 new rightward warnings the corresponding count was 2,809. These fits used the full encounter, which can include reports after the warning.
+
+### Ten additional paths with analytical projections
 
 With [exact image positions](VIEW_GEOMETRY.md), moving the camera from near the flight axis to an oblique site increased new warnings for 25 m forward from 163 to 2,214 per 2,880 scheduled windows. On the 2,746 windows with identical reports and quiet controls at both sites, the counts were 160 and 2,205. This calculation assumes a measurement is available at each required time.
 
@@ -147,17 +169,19 @@ The [threshold margin check](VIEW_AGE_MARGIN.md) traced all these changes to the
 
 [Section V-L](../paper/manuscript.pdf#page=11) then allows [one missing observation](VIEW_GAPS.md) per block of four image requests. Each gap affects all 96 histories of a path. With the same error bound at least 2,634 windows remained usable. The oblique view gave at least 921 more new warnings per 2,880 scheduled windows at nominal timing and at least 597 more with 100 ms of extra age. In the latter condition the oblique control warning bounds were 36 and 445. This calculation assumes a correctly associated track.
 
+### Proposed rooftop measurements
+
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [version 2 timing example](ROOFTOP_EPOCH.md) derives a position interval per update from a separate timestamp or an independent bound on age at first receipt. All examples are synthetic. An independent reference trajectory is necessary for absolute position errors.
 
 The [camera timing calculation](ROOFTOP_PHASE.md) in [Section VI-D](../paper/manuscript.pdf#page=12) leaves a 15 ms allowance for separation of the two midpoints in the worked example. At exactly 30 frames/s with a complete track and perfectly periodic 1 Hz epochs, 90% of initial phases qualify in all three windows. With a fresh independent phase at each receipt the calculation would give 98.89%. These are ideal schedules. Field coverage and the stability of any warning require the measured timestamps.
-
-The [portable archive check](../paper/README.md#check-that-the-pdf-downloads-match-the-source-archive) reproduced the twelve manuscript pages and the outline from the published ZIP in a clean offline build. All thirteen page images matched at 120 dpi.
 
 The [rooftop sign protocol](ROOFTOP_FIRST_SIGN.md) defines the window cutoff, fit, numerical rank test and failure counts for Section VI-D. When the shifts applied to individual reports vary, the sign diagnostic is separate from the fixed-shift comparison in Fig. 3.
 
 The [exact rooftop estimator](ROOFTOP_FIRST_SIGN.md#reproduce-the-estimator-checks) matched both components of the simulation fit within 10⁻⁹ m on 176 constructed, well-separated sets of rays. This is a numerical consistency check only. Hand examples cover vertical and parallel bearings and put a singular value ratio exactly on the acceptance boundary.
 
 The [constructed version 4 rehearsal](ROOFTOP_FIRST_SIGN.md#run-the-constructed-rehearsal) now carries the first three validated pairs through a forward warning at 6 s and a positive fitted sign. The original first warns at 10 s and the rightward copy stays quiet. These are checks on a constructed example. A shift applied to the reports preserves their original unknown errors.
+
+### Uncertainty at the first warning
 
 The [first-warning ellipse analysis](PROJECTION_VECTOR_ELLIPSE.md) found that all 3,839 rightward warning ellipses excluded the origin but 3,630 projected intervals contained zero along the shift axis. Only 20 forward and 110 rightward intervals were strictly positive. One passage supplied 96 of the 102 negative forward intervals, 96 of the 99 negative rightward intervals and 96 of 152 control exclusions. Report covariance alone cannot calibrate uncertainty after optical selection and warning.
 
@@ -172,6 +196,8 @@ The [planned comparison of axes](PROJECTION_VECTOR_AXES_PLAN.md) asks why the si
 [Section V-G](../paper/manuscript.pdf#page=8) now reports [distance across the camera bearing](PROJECTION_NORMAL.md). For either 25 m lateral shift the estimate was within 5 m of its target at 3,574 of 3,839 first warnings, or 67.69% of all 5,280 replays. Both shifts used the same observations. The forward projection had a median magnitude of 3.79 m, below the 5 m comparison threshold. In controls the median absolute error was 1.82 m and the 90th percentile was 75.65 m.
 
 In the [exploratory zero comparison](PROJECTION_NORMAL.md#would-reporting-zero-also-meet-the-criterion), a constant estimate of zero was within 5 m of the projected target at all 1,098 forward warnings and at none of the 3,839 warnings for either lateral shift. The scalar estimate was closer at 867 forward warnings and 3,743 warnings for each lateral shift. The tolerance alone cannot establish sensitivity to a 25 m forward displacement.
+
+### Independent position references
 
 The [rooftop distance protocol](ROOFTOP_DISTANCE.md) separates the measurement from the known change on a shifted copy and error against independently timed reference positions. On fixed pairs the reference error bound depends on the sum of the reference radii and the observed bearings. Hand examples and 176 generated sets verify the calculation. There are no measured rooftop trajectories in this comparison.
 
@@ -196,6 +222,10 @@ The [planned reference comparison](PROJECTION_NORMAL_REFERENCE_PLAN.md) evaluate
 The [paired reference comparison](PROJECTION_NORMAL_REFERENCE.md) held the estimated distances fixed. For a 25 m lateral shift, the median absolute error was 1.76 m against the imposed component and 0.37 m against the full transverse report discrepancy. For the latter target, every error above 5 m occurred in the same 96 histories of one recording across all four streams. The result changes the quantity being scored. It gives no evidence of improved detection or independent field performance.
 
 ## Verification
+
+The 2 January check used a clean copy of the public sources and aggregate tables. All 461 manuscript tests passed under both Python 3.12.4 and 3.13.0. In a separate copy, changing the control counts caused the consistency check to fail under both versions. The 23 test commands below also passed under Python 3.13.0 (315 test executions, with some overlap). These checks do not repeat tracking on the original recordings.
+
+The [offline build](../paper/README.md#build) regenerated the four figures and reproduced the 15 files in the portable package byte for byte. All 13 pages matched the distributed PDFs at 120 dpi, including the outline. The creation dates differed. The [page comparison](../paper/README.md#check-that-the-pdf-downloads-match-the-source-archive) reproduced the pages a second way, starting directly from the published ZIP.
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). On success they print the [three main comparisons](../paper/README.md#three-questions-in-the-paper) using only standard Python. Run `python -B -S -m airwatch.paper_overview` for the comparisons alone. The longer list below also exercises calculations that use numerical libraries.
 

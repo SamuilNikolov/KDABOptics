@@ -1,6 +1,6 @@
 # KDAB research tickets
 
-**Manuscript revision resumed on 1 January 2027.** See the [research status and manuscript](RESEARCH_STATUS.md). Earlier sprint dates are historical.
+**Working manuscript checked on 2 January 2027.** See the [verification record](RESEARCH_STATUS.md#verification) and [remaining work](RESEARCH_STATUS.md#limits-and-remaining-work). KD-534 and KD-537 still require images from the new paths. Earlier sprint dates are historical.
 
 Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline except for obtaining reusable research material and publishing reviewed project changes.
 
@@ -501,7 +501,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-783 | P0 | Done | How far can one infer a detection limit from the tested displacements? | The [signed grid and joint counts](PROJECTION_CONTROL_LIMITS.md) show why no level qualifies through 100 m. At the common boundary 32 of the 57 repeats meeting the pooled 5% limit exceeded it on six passages. The [public checks](../airwatch/test_projection_control_limits.py) verify the margins and distinguish pooled and passage rates. |
 | KD-784 | P0 | Done | How should Section VI-B distinguish success at individual displacements from a reliable detection limit? | [Section VI-B](../paper/manuscript.pdf#page=11) gives the exploratory coverage, response and control criteria, the tested levels meeting all three and the loss of coverage at 100 m. The [checks](../airwatch/test_projection_control_limits.py) link the text to the signed grid and the 32 pooled passes in which six passage rates exceeded 5%. |
 | KD-785 | P0 | Done | Do the page references in the guide agree with the typeset paper? | Corrected the first mention of Table VI from page 6 to page 5. The [navigation check](../paper/verify_navigation.py) compares the [reading guide](../paper/README.md#verify-the-published-evidence) with the typeset headings, first mentions and captions. [Tests](../airwatch/test_published_pages.py) cover split words and incorrect page links. |
-| KD-786 | P0 | Ready | Can a reader reproduce this version of the working manuscript? | Rebuild the public package offline, compare the rendered pages and page references, run the checks on a clean copy of the public evidence and reconcile the [status](RESEARCH_STATUS.md) with the outstanding validation work. |
+| KD-786 | P0 | Done | Can a reader reproduce this version of the working manuscript? | [Clean-copy checks](RESEARCH_STATUS.md#verification) passed on the published aggregates. A [fresh build](../paper/README.md#build) reproduced the source archive byte for byte. All twelve manuscript pages and the outline matched at 120 dpi. The [navigation check](../paper/verify_navigation.py) verified the reading guide. [New images and independent field observations](RESEARCH_STATUS.md#limits-and-remaining-work) are still needed. |
 
 ## How to use this board
 
