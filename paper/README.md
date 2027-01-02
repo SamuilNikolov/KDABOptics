@@ -20,7 +20,7 @@ From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11
 
 The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.
 
-The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 6, 7, 9, 9 and 9. Figures 1–3 are introduced on pages 3, 3 and 6 and appear on pages 4, 5 and 8.
+The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 6, 7, 9, 9 and 10. Figures 1–3 are introduced on pages 3, 3 and 6 and appear on pages 4, 5 and 8.
 
 ## Build
 
@@ -49,7 +49,7 @@ The [timing of contributing pairs](../docs/PROJECTION_EPOCH_SUPPORT.md) in Secti
 
 The frame test and the comparison of timing rules select their windows separately. The [64 repetitions](../docs/PROJECTION_TRUE_TIME_REPEATS.md) give the variation in the Table IV contrast when the report histories change.
 
-The [timing-only calculation](../docs/PROJECTION_AGE_DECISION.md) compares a 100 ms delay and a rearward shift at a fixed probability of calling a delay a displacement. Run `python -B -S -m airwatch.projection_age_decision` to reconstruct all 30 rows from the [two receipt histograms](../docs/metrics/projection_age_counts.csv). The public checks reproduce the timing-only column in all 60 earlier conditions before testing this decision rule. Table V uses equal prior probabilities and combines positions with the timing measurement.
+The [timing-only calculation](../docs/PROJECTION_AGE_DECISION.md) in Sections IV-H and V-J compares a 100 ms delay and a rearward shift at a fixed probability of calling a delay a displacement. Run `python -B -S -m airwatch.projection_age_decision` to reconstruct all 30 rows from the [two receipt histograms](../docs/metrics/projection_age_counts.csv). The public checks reproduce the timing-only column in all 60 earlier conditions before testing this decision rule. Table V uses equal prior probabilities and combines positions with the timing measurement. The [manuscript checks](../airwatch/test_projection_age_decision.py) reconcile all six power values with the receipt counts. The assumed 5% rate concerns the two timing hypotheses alone. Section VI-B treats warnings on unshifted controls separately.
 
 ## Other checks on the numerical results
 

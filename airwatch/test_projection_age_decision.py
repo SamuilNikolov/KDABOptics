@@ -2,7 +2,7 @@ import math
 import unittest
 
 from .projection_age_decision import (
-    ALPHA, COUNTS, DATA, DECISIONS, DELAY_MS, FRACTIONS, NORMAL, REFERENCE, TARGET,
+    ALPHA, COUNTS, DATA, DECISIONS, DELAY_MS, FRACTIONS, HORIZONS, NORMAL, REFERENCE, TARGET,
     Z, distance, histograms, published, rates, read, sd_limit, verify_reference,
 )
 
@@ -73,3 +73,27 @@ class AgeDecisionTests(unittest.TestCase):
                               f"{r['conditional_power_pct']:.2f}% | {r['scheduled_power_pct']:.2f}% | "
                               f"{r['max_sd_ms']:.2f} |", text)
                 self.assertAlmostEqual(r['scheduled_false_pct'], 100*ALPHA*(1-r['empty']/r['sequences']))
+
+    def test_timing_decision_in_manuscript(self):
+        paper = DATA.parents[1]/'paper'
+        methods = (paper/'sections/statistics.tex').read_text(encoding='utf8')
+        results = (paper/'sections/results.tex').read_text(encoding='utf8')
+        outline = (paper/'outline.tex').read_text(encoding='utf8')
+        self.assertIn(r'$h-z\sqrt{V_n}$', methods)
+        self.assertIn(r'$\Phi(h/\sqrt{V_n}-z)$', methods)
+        self.assertIn(r'5\% limit on mistaking delay for displacement', results)
+        rows = [r for r in published() if r['sd_ms'] == 100]
+        for k in HORIZONS:
+            sample = [r for r in rows if r['scheduled'] == k]
+            self.assertEqual([r['shared_variance'] for r in sample], list(FRACTIONS))
+            a, b, c = [f"{r['scheduled_power_pct']:.2f}"+r'\%' for r in sample]
+            if k == 12:
+                self.assertIn(f"{a} with independent errors, {b} with half the variance shared "
+                              f"and {c} with a common offset", results)
+                self.assertIn(f"{a} and {c}", outline)
+                self.assertEqual(sample[0]['empty'], 0)
+                self.assertIn(f"All {sample[0]['sequences']} longer sequences", results)
+            else:
+                self.assertIn(f"{a}, {b} and {c}", results)
+                self.assertEqual(sample[0]['empty'], 3)
+                self.assertIn(f"three empty intervals in {sample[0]['sequences']:,}", results)
