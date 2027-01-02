@@ -72,23 +72,25 @@ With the bearings fixed, horizontal report errors contribute covariance $K$ to $
 \end{equation}
 Here $\sigma=3$~m and $\rho=0.9^5$. Indices retain gaps. The nominal 95\% ellipse contains vectors $\mathbf h$ satisfying $(\hat{\mathbf d}-\mathbf h)^\mathsf{T}C^{-1}(\hat{\mathbf d}-\mathbf h)\leq\lambda$, with $\lambda=-2\ln(0.05)$. We also tested $\rho=0$.
 
-At first warning we projected the ellipse onto the imposed shift direction $\mathbf u$ of unit length. The endpoints were $\mathbf u^\mathsf{T}\hat{\mathbf d}\pm\sqrt{\lambda\mathbf u^\mathsf{T}C\mathbf u}$. The fit did not use $\mathbf u$. The nominal level assumes a fixed cutoff and omits optical and timing errors.
+At the first warning, projecting the ellipse onto the unit vector $\mathbf u$ along the shift gave endpoints $\mathbf u^\mathsf{T}\hat{\mathbf d}\pm\sqrt{\lambda\mathbf u^\mathsf{T}C\mathbf u}$. The fit did not use $\mathbf u$. The nominal level assumes a fixed cutoff and omits optical and timing errors.
 
-\emph{Distance at first warning.} In an exploratory analysis we included 25~m leftward shifts. For $\mathbf B=\sum_i\mathbf b_i\ne0$ through the first warning, define
+\emph{Distance.} We added 25~m leftward shifts for exploratory comparisons. At first warning let $\mathbf B=\sum_i\mathbf b_i\ne0$ and
 \[
  \mathbf m=\frac{(-B_N,B_E)^\mathsf{T}}{\|\mathbf B\|},\qquad
  \hat d_\perp=-\frac{\sum_i z_i}{\|\mathbf B\|}.
 \]
-For controls and both lateral shifts we projected the same fit and ellipse onto the normal to the mean observed bearing, $\mathbf m$. By~(\ref{eq:bearing}), a constant shift $\mathbf h$ on fixed pairs changes $\hat d_\perp$ by exactly $\mathbf m^\mathsf{T}\mathbf h$.
+For controls and lateral shifts we projected the same fit and ellipse onto the normal to the mean observed bearing, $\mathbf m$. On fixed pairs a constant shift $\mathbf h$ changes $\hat d_\perp$ by exactly $\mathbf m^\mathsf{T}\mathbf h$.
 
-Our targets were this imposed component and the transverse report discrepancy $d_\perp=-\sum_i\mathbf n_i(\mathbf p_{H,i}-\mathbf r_{H,i})/\|\mathbf B\|$, where $\mathbf r_{H,i}$ is the true horizontal position at the report epoch. Only the latter includes the original position error. We counted absolute errors at most 5~m and compared with reporting zero. Quantiles used rank $1+(n-1)q$.
+We compared $\hat d_\perp$ with this component and with the transverse report discrepancy $d_\perp=-\sum_i\mathbf n_i(\mathbf p_{H,i}-\mathbf r_{H,i})/\|\mathbf B\|$, where $\mathbf r_{H,i}$ is the true position at the report epoch. Only $d_\perp$ includes the original position error. We counted errors within 5~m for $\hat d_\perp$ and for zero. Quantile $q$ used rank $1+(n-1)q$.
+
+We retained all first warnings. For both primary shifts we repeated the analysis after excluding replays with earlier or simultaneous control warnings.
 
 \subsection{Repeated measurements}
-We computed pooled fractions over replays or warnings (Fig.~\ref{fig:sign}). We also weighted passages equally and omitted one passage at a time. We tested 64 further sets of errors, losses and jitter on the same images and age estimates for both 25~m shifts. These checks give no confidence limits for new flights.
+We pooled replays or warnings (Fig.~\ref{fig:sign}) and checked equal passage weights and single passage omissions. We tested 64 further sets of errors, losses and jitter on the same images and age estimates for both 25~m shifts. These checks give no confidence limits for new flights.
 
-We ranked recordings by control warnings and separately by new 25~m forward warnings. We retained each set through half the count, including ties.
+We ranked recordings by control warnings and separately by new 25~m forward warnings, taking each list through half the total and retaining ties.
 
-For unshifted reports we compared $|\bar z|$ from exact bearings at the position epochs with $1.96s$, where $s^2=|I|^{-2}\sum_{i,j\in I}K_{ij}$. We compared exceedances in warned and quiet windows, retaining the original image measurements for the warning.
+With exact bearings at the position epochs, we counted controls with $|\bar z|>1.96s$, where $s^2=|I|^{-2}\sum_{i,j\in I}K_{ij}$. We grouped windows by the original warning decision.
 
 \subsection{Reference points and timing}
 We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain $\mathbf q(t)$. At exposure time $t_e$ and simulated position epoch $t_m$, the unshifted residual is

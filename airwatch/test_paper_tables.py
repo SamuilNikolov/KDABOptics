@@ -524,6 +524,32 @@ class Tables(unittest.TestCase):
         self.assertIn(f'only in the same {tail} replays of one recording. '
                       f'All {tail} errors exceeded 25~m.', results)
 
+    def test_selection_of_first_warning_distances(self):
+        from . import projection_normal_control as p
+        totals, _ = p.summarize(p.read(p.TABLE))
+        f = totals['forward']
+        all_warnings, within, large, *_ = p.metrics(f, 'all', 'report')
+        kept, ok, tail, _, scheduled, lost, _ = p.metrics(f, 'before', 'report')
+        self.assertEqual(kept, f['later']+f['absent'])
+        self.assertEqual(kept, ok)
+        self.assertEqual(tail, 0)
+        self.assertEqual(large+lost, f['earlier']+f['same'])
+        self.assertEqual(within, ok+lost)
+        self.assertEqual(f['scheduled'], int(record('projection_encounter', axis='along', shift_m=25)['scheduled']))
+        main = ROOT/'paper/sections'
+        methods = (main/'statistics.tex').read_text(encoding='utf8')
+        self.assertIn('We retained all first warnings. For both primary shifts we repeated the analysis '
+                      'after excluding replays with earlier or simultaneous control warnings.', methods)
+        discussion = (main/'discussion.tex').read_text(encoding='utf8')
+        self.assertIn(f'For the forward shift, {kept} of {all_warnings:,} first warnings preceded any '
+                      f'observed control warning. All {ok} estimates were within 5~m of '+r'$d_\perp$ ('+
+                      p.display(scheduled)+r'\% of replays). This restriction excluded '+
+                      f'{lost} estimates within tolerance and all {large} errors over 25~m. '
+                      'A live observer lacks the paired control.', discussion)
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn(f'The estimate was within 5~m at {within:,}, including all {ok} preceding '
+                      'any observed control warning.', outline)
+
     def test_direction_at_warning_and_common_cutoffs(self):
         from .projection_vector_first import TABLE, GROUPS, TIMES, read, summarize
         cells, joint, _ = summarize(read(TABLE), read(GROUPS))
