@@ -205,6 +205,8 @@ The [timing comparison](../docs/PROJECTION_OMIT.md#does-better-timing-imply-more
 
 The [nested course comparison](../docs/PROJECTION_COURSE.md#how-much-rotation-changes-the-warning-set) uses the same public frequencies to show which gains persisted at smaller rotations. Three of the original forward gains warned at both extremes but failed at an intermediate sample.
 
+The [continuous rotation plan](../docs/PROJECTION_COURSE_INTERVAL_PLAN.md) derives a bound for the intervals between samples using the fixed camera geometry and Eq. (4).
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.
