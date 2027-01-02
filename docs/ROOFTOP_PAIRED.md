@@ -30,6 +30,8 @@ The comparison assumes the declared exposures and scores are correct. It cannot 
 
 Both conditions have three usable windows. The raw warning counts are one and two. The matched comparison has one gain and one loss, hence zero net change. The remaining window contributes to the raw counts only. Gains are one of three scheduled windows and one of one matched quiet controls. The latter percentage is undefined when there is no matched quiet control.
 
+The `warning_balance` output gives the [raw change, matched change and remainder](PROJECTION_BALANCE.md). Unmatched warnings include both one-sided availability and decisions on different reports. The `changed_original` and `changed_displaced` fields count warnings specifically in the latter group. In the example the raw increase of one comes entirely from changed reports.
+
 The eight mutually exclusive outcomes are neither usable, control only, forward only, different reports, both quiet, gain, loss and both warned. Only the last four have identical membership and at least two reports. The histogram `by_matched_windows` counts optical entries with zero through three matched windows in order. All optical entries schedule three windows. Radio-only observations are counted separately.
 
 For matched coverage, gains and losses, the pooled rate divides the count by all scheduled windows. Equal flight weighting first calculates this fraction within each flight across its recorded views and then takes the mean over flights. Equal session weighting does the same by acquisition session. The pairing summary counts flights and sessions with optical entries. The timestamp inventory also includes radio-only records. These descriptive comparisons supply no confidence interval for independent flights.

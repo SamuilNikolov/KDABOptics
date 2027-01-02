@@ -4,6 +4,7 @@ import json
 from math import fsum
 from pathlib import Path
 
+from .projection_balance import balance
 from .rooftop_manifest import (PrivateParser, camera_clock, fields, geometry, integer,
                                label, number, packets, receive, require)
 from .rooftop_schedule import SECOND, inventory
@@ -41,6 +42,8 @@ def classify(window, allowed):
         category = MATCHED[2*int(c)+int(f)]
     return Counter({category: 1}, control_usable=int(c is not None), forward_usable=int(f is not None),
                    control_warnings=int(c is True), forward_warnings=int(f is True),
+                   original_only_warned=int(c is True and f is None),
+                   displaced_only_warned=int(f is True and c is None),
                    matched=int(category in MATCHED))
 
 
@@ -80,6 +83,12 @@ def summarize(rows, radio_only):
                                               equal_flight=equal(flights), equal_session=equal(sessions))
     quiet = total['gain']+total['both_quiet']
     report['gain_pct_matched_quiet'] = 100*total['gain']/quiet if quiet else None
+    report['warning_balance'] = balance(
+        original=total['control_warnings'], displaced=total['forward_warnings'],
+        gain=total['gain'], loss=total['loss'], both=total['both_warned'], matched=total['matched'],
+        original_only=total['control_only'], displaced_only=total['forward_only'],
+        changed=total['different_reports'], original_only_warned=total['original_only_warned'],
+        displaced_only_warned=total['displaced_only_warned'])
     return report
 
 

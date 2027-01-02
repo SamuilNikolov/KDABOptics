@@ -48,6 +48,9 @@ class PairedAuditTests(unittest.TestCase):
         self.assertEqual([counts[k] for k in ('gain', 'loss', 'different_reports')], [1, 1, 1])
         self.assertEqual(counts['control_warnings'], 1)
         self.assertEqual(counts['forward_warnings'], 2)
+        self.assertEqual(result['warning_balance'], dict(raw_change=1, matched_change=0,
+                         unmatched_change=1, unmatched_original=0, unmatched_displaced=1,
+                         changed_original=0, changed_displaced=1))
         self.assertEqual(result['gain_pct_matched_quiet'], 100)
         self.assertAlmostEqual(result['gain_pct_scheduled']['pooled'], 100/3)
 
@@ -116,6 +119,11 @@ class PairedAuditTests(unittest.TestCase):
         for pattern in product(cases, repeat=3):
             a, b, c = [classify(cases[key], 15) for key in pattern]
             r = summarize([('flight', 'session', a+b+c)], 0)
+            balance = r['warning_balance']
+            self.assertEqual(balance['matched_change'], pattern.count('gain')-pattern.count('loss'))
+            self.assertEqual(balance['unmatched_change'],
+                             pattern.count('different_reports')+pattern.count('forward_only'))
+            self.assertEqual(balance['raw_change'], balance['matched_change']+balance['unmatched_change'])
             for name in ('gain', 'loss'):
                 for rate in r[name+'_pct_scheduled'].values():
                     self.assertAlmostEqual(rate, 100*pattern.count(name)/3)
