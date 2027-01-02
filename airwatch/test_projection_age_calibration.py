@@ -51,6 +51,17 @@ class AgeCalibrationTests(unittest.TestCase):
             self.assertAlmostEqual(result[f'conditional_{label}_pct'],
                                    2*result[f'scheduled_{label}_pct'])
 
+    def test_manuscript_misspecification(self):
+        body = (DATA.parents[1]/'paper/sections/results.tex').read_text(encoding='utf8')
+        short, long = [r for r in published() if r['sd_ms'] == 100
+                       and r['assumed_common'] == 0 and r['actual_common'] == 1]
+        self.assertEqual((short['scheduled'], long['scheduled']), (4, 12))
+        f, g = (f"{r['conditional_false_pct']:.2f}"+r'\%' for r in (short, long))
+        p, q = (f"{r['conditional_power_pct']:.2f}"+r'\%' for r in (short, long))
+        self.assertIn(f"{f} over four scheduled reports and {g} over twelve, "
+                      "conditional on at least one receipt", body)
+        self.assertIn(f"The corresponding powers were {p} and {q}", body)
+
     def test_supplement(self):
         rows = published()
         self.assertEqual(len(rows), 90)
