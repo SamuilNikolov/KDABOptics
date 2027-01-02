@@ -74,10 +74,17 @@ Here $\sigma=3$~m and $\rho=0.9^5$. Indices retain gaps. The nominal 95\% ellips
 
 At first warning we projected the ellipse onto the imposed shift direction $\mathbf u$ of unit length. The endpoints were $\mathbf u^\mathsf{T}\hat{\mathbf d}\pm\sqrt{\lambda\mathbf u^\mathsf{T}C\mathbf u}$. The fit did not use $\mathbf u$. The nominal level assumes a fixed cutoff and omits optical and timing errors.
 
-In an exploratory comparison we included 25~m leftward shifts. For either lateral shift we projected the same fit and ellipse onto the normal to the mean observed bearing, oriented toward the imposed shift. We also checked whether this interval contained zero in unshifted controls.
+In an exploratory comparison including 25~m leftward shifts, we projected the same fit and ellipse onto the normal to the mean observed bearing for both lateral shifts and for controls.
+
+\emph{Distance at first warning.} With $\mathbf B=\sum_i\mathbf b_i$ through the warning and $\|\mathbf B\|>0$, define
+\[
+ \mathbf m=\frac{(-B_N,B_E)^\mathsf{T}}{\|\mathbf B\|},\qquad
+ \hat d_\perp=-\frac{\sum_i z_i}{\|\mathbf B\|}.
+\]
+By~(\ref{eq:bearing}), a constant shift $\mathbf h$ on fixed pairs changes $\hat d_\perp$ by exactly $\mathbf m^\mathsf{T}\mathbf h$. We measured error relative to this component. We counted absolute errors at most 5~m and then compared $\hat d_\perp$ with a constant zero estimate. We interpolated distance quantiles at rank $1+(n-1)q$.
 
 \subsection{Repeated measurements}
-We pooled counts over passages before dividing. For the sign at first warning we used two denominators, all scheduled replays and only those that warned (Fig.~\ref{fig:sign}). We also averaged passage rates with equal weights and omitted each passage in turn. We paired the 25~m shifts in 64 further sets of errors, losses and jitter, retaining the images and age estimates. Neither check gives confidence limits for new flights.
+We pooled counts before dividing by scheduled replays or warnings (Fig.~\ref{fig:sign}). We also averaged passage rates equally and omitted each passage in turn. We repeated the paired 25~m shifts with 64 further sets of errors, losses and jitter on the same images and age estimates. Neither check gives confidence limits for new flights.
 
 For control warnings and new 25~m forward warnings separately, we retained the leading recordings through half the count, including ties. We fixed both sets for subsequent comparisons.
 
@@ -94,7 +101,7 @@ We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain
 \end{align}
 We scored anchor error, motion and projected report error separately and in combination. Substituting $\mathbf q(t_e)$ removes anchor error. For forward shifts we also required both controls quiet. We recomputed~(\ref{eq:bearing}) on the original warning windows.
 
-\emph{Calibration aircraft.} We omitted each nontarget aircraft in turn, requiring three contributors. Persistence required identical reports, quiet controls and displaced scores of at least five throughout. After scoring, we grouped windows by which of the two extreme corrections minimized the mean absolute difference between exposure and simulated position times. We excluded ties when comparing the closer and farther alignments.
+\emph{Calibration aircraft.} Each omission required three remaining contributors. Persistence required identical reports, quiet controls and displaced scores of at least five throughout. We compared the two extreme corrections by mean absolute time difference between exposure and position epoch, excluding ties.
 
 \emph{Timing of an image.} For request time $t_q=t_i-\hat{\tau}_i$ and position epoch $t_m=t_i-\tau_i$,
 \[
@@ -108,7 +115,7 @@ We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25
 
 For starting offsets from $-1/60$ to $1/60$~s we counted warnings lost within a further $\pm1$~ms. We averaged by interval length and included isolated boundaries in the range.
 
-We modeled misalignment by translating both mean residuals equally before weighting. For control and displaced scores $S_0$ and $S_d$, a new warning persists for all translations of length at most $B$ exactly when $S_0<5-B$ and $S_d\geq5+B$. The bounds follow by maximizing the control norm and minimizing the displaced norm over the disk. We required matched reports at every exposure choice and used $B=1$.
+For matched reports at every exposure choice we translated both mean residuals equally before weighting. Maximizing the control norm and minimizing the displaced norm over a disk of radius $B$ gives the conditions for persistence, $S_0<5-B$ and $S_d\geq5+B$. We used $B=1$.
 
 \emph{Additional report age.} We sampled positions 100~ms earlier, retaining jitter, errors, losses and estimated ages. At fixed exposures we compared windows usable throughout $\pm25$~ms per report.
 

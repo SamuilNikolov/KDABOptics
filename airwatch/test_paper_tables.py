@@ -458,6 +458,40 @@ class Tables(unittest.TestCase):
         projection = 25*cos(radians(10))-150*sin(radians(10))
         self.assertIn(r"25\cos 10^\circ-150\sin 10^\circ\approx"+f"{projection:.2f}", discussion)
 
+    def test_bearing_normal_distance(self):
+        from . import projection_normal as p
+        from . import projection_normal_zero as baseline
+        totals, _ = p.summarize(p.read(p.TABLE))
+        summary = p.verify(p.read(p.SUMMARY), totals)
+        paired, _ = baseline.summarize(p.read(baseline.TABLE))
+        main = ROOT/'paper/sections'
+        methods = (main/'statistics.tex').read_text(encoding='utf8')
+        results = (main/'results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn(r'\hat d_\perp=-\frac{\sum_i z_i}{\|\mathbf B\|}', methods)
+        self.assertIn(r'by exactly $\mathbf m^\mathsf{T}\mathbf h$', methods)
+        c, r, f = (summary[arm, 'scalar'] for arm in ('control', 'right', 'forward'))
+        self.assertEqual(r, summary['left', 'scalar'])
+        self.assertEqual(paired['right'], paired['left'])
+        self.assertEqual(paired['right']['zero_within'], 0)
+        self.assertIn(r"projection onto $\mathbf m$ was "+f"{r['median_abs_target_m']:.2f}~m. "
+                      r"The median absolute error of $\hat d_\perp$ was "+
+                      f"{r['median_abs_error_m']:.2f}~m", results)
+        x, y = p.rates(totals['right'], 'scalar')
+        n = f"{paired['right']['scalar_within']:,} of {paired['right']['warn']:,}"
+        self.assertIn(f"within 5~m at {n} first warnings ({x:.2f}"+r"\%), or "+
+                      f"{y:.2f}"+r"\% of scheduled replays. Reporting zero never met this criterion.", results)
+        self.assertIn(f"within 5~m at {n} warnings for either lateral shift", outline)
+        self.assertIn(f"In the {paired['control']['warn']} control warnings the median and 90th percentile "
+                      f"absolute errors were {c['median_abs_error_m']:.2f} and {c['p90_abs_error_m']:.2f}~m.", results)
+        a = paired['forward']
+        self.assertEqual(a['zero_within'], a['warn'])
+        self.assertIn(f"forward shift the median absolute projection was {f['median_abs_target_m']:.2f}~m. "
+                      f"The estimate was closer to the projected shift than zero at {a['scalar']} of "
+                      f"{a['warn']:,} warnings. Reporting zero was within 5~m at all {a['warn']:,} warnings "
+                      r"and $\hat d_\perp$ at "+f"{a['scalar_within']}.", results)
+        self.assertIn(f"zero met this criterion at all {a['warn']:,} forward warnings", outline)
+
     def test_direction_at_warning_and_common_cutoffs(self):
         from .projection_vector_first import TABLE, GROUPS, TIMES, read, summarize
         cells, joint, _ = summarize(read(TABLE), read(GROUPS))
