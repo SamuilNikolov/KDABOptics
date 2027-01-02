@@ -12,6 +12,8 @@ The [full schedule analysis](../docs/PROJECTION_VECTOR_SCHEDULE.md) follows the 
 
 Section IV-E specifies the window cutoffs. Sections V-G and VI-A describe the result and its dependence on the time of comparison. The [first-warning comparison](../docs/PROJECTION_VECTOR_FIRST.md) restricts each horizontal fit to observations through the selected window. For 498 complete encounters with new warnings under both shifts, the forward and rightward counts with the correct sign were 298 and 286 at 6 s, 402 and 286 at their own first warnings, 402 and 365 at the first forward warning, and 368 and 459 at 14 s. The different cutoffs affect the interpretation. Run `python -B -S -m airwatch.projection_vector_first` to reproduce the transitions and passage omissions from the [joint frequencies](../docs/metrics/projection_vector_first.csv) and [passage totals](../docs/metrics/projection_vector_first_groups.csv).
 
+The [passage breakdown](../docs/PROJECTION_VECTOR_SCHEDULE.md#how-much-did-pooling-conceal) gives each passage its own denominator. The [calculation](../airwatch/projection_vector_schedule.py) reports equal means and separates the contribution of warning frequency from that of the sign among warnings. The same command checks that correct and incorrect counts in the [complete quiet subset](../docs/metrics/projection_vector_first_groups.csv) fit inside the counts on the full schedule.
+
 ## Verify the published evidence
 
 Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.

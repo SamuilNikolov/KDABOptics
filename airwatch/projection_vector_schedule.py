@@ -84,13 +84,11 @@ def paired_at_warning(c, f, r, a, b):
             'warned' if 'W' in c else 'quiet', a[0]+b[0])
 
 
-def omissions(groups, expected):
-    def rates(row):
-        n, _, _, fw, fc, rw, rc = row
-        j, k = Fraction(100*fc, n), Fraction(100*rc, n)
-        x, y = Fraction(100*fc, fw), Fraction(100*rc, rw)
-        return j, k, k-j, x, y, y-x
-
+def passage_counts(groups):
+    """Reconcile the warned subsets, including failures, without relying on row order."""
+    earlier = read(prior.GROUPS)
+    original = {(int(r['quiet']), int(r['paired'])): r for r in earlier}
+    require(len(original) == len(earlier) == 9)
     values = []
     for row in groups:
         require(set(row) == set(GROUP_KEYS))
@@ -98,12 +96,59 @@ def omissions(groups, expected):
         n, quiet, paired, fw, fc, rw, rc = v
         require(n > 0 and n % 96 == 0 and 0 < paired <= quiet <= rw <= n)
         require(0 <= fc <= fw <= rw and paired <= fw and 0 <= rc <= rw)
+        subset = original.pop((quiet, paired), None)
+        require(subset is not None)
+        # Every quiet complete control warned under the rightward shift.
+        # Remaining forward warnings must fit outside this complete quiet subset.
+        require(fw-paired <= rw-quiet)
+        require(0 <= fc-int(subset['forward_first']) <= fw-paired)
+        require(0 <= rc-int(subset['all_right_first']) <= rw-quiet)
         values.append(v)
-    original = Counter((int(r['quiet']), int(r['paired'])) for r in read(prior.GROUPS))
-    require(len(values) == 9 and Counter(v[1:3] for v in values) == original)
+    require(not original)
+    return sorted(values)
+
+
+def rates(row):
+    """Percentages per schedule, then per warned replay, with right minus forward gaps."""
+    n, _, _, fw, fc, rw, rc = row
+    j, k = Fraction(100*fc, n), Fraction(100*rc, n)
+    x, y = Fraction(100*fc, fw), Fraction(100*rc, rw)
+    return j, k, k-j, x, y, y-x
+
+
+def omissions(groups, expected):
+    values = passage_counts(groups)
     require(tuple(map(sum, zip(*values))) == tuple(expected))
     leave = [rates([t-x for t, x in zip(expected, row)]) for row in values]
     return [(v, min(g), max(g)) for v, g in zip(rates(expected), zip(*leave), strict=True)]
+
+
+def split_gaps(values):
+    """Split each difference of products symmetrically, in percentage points."""
+    totals = tuple(map(sum, zip(*values, strict=True)))
+    n, _, _, fw_total, _, rw_total, _ = totals
+    opportunity = sign = within = mix = Fraction()
+    for row in values:
+        _, _, _, fw, _, rw, _ = row
+        x, y, delta = rates(row)[3:]
+        # For the joint event, weights are warnings divided by all scheduled replays.
+        opportunity += Fraction(rw-fw, n)*(x+y)/2
+        sign += Fraction(rw+fw, n)*delta/2
+        # Among warnings, normalize each shift by its own total before splitting.
+        u, v = Fraction(fw, fw_total), Fraction(rw, rw_total)
+        within += (u+v)*delta/2
+        mix += (v-u)*(x+y)/2
+    pooled = rates(totals)
+    require(opportunity+sign == pooled[2] and within+mix == pooled[5])
+    return opportunity, sign, within, mix
+
+
+def passage_summary(groups):
+    values = passage_counts(groups)
+    equal = tuple(sum(col)/len(values) for col in zip(*map(rates, values), strict=True))
+    omitted = [split_gaps(values[:i]+values[i+1:]) for i in range(len(values))]
+    parts = [(v, min(col), max(col)) for v, col in zip(split_gaps(values), zip(*omitted), strict=True)]
+    return values, equal, parts
 
 
 def summarize(rows, groups):
@@ -171,6 +216,16 @@ def report(rows, groups):
     for k, row in zip(('scheduled forward', 'scheduled right', 'difference', 'warned forward',
                        'warned right', 'difference'), ranges, strict=True):
         print(k, *(f'{float(v):.2f}' for v in row))
+    values, equal, parts = passage_summary(groups)
+    print('Scheduled, forward correct/warned, right correct/warned, excess correct, gap among warnings')
+    for row in values:
+        n, _, _, fw, fc, rw, rc = row
+        print(n, f'{fc}/{fw}', f'{rc}/{rw}', rc-fc, f'{float(rates(row)[5]):+.2f}')
+    print('Equal passage means, forward/right/difference per schedule then per warning')
+    print(*(f'{float(v):.2f}' for v in equal))
+    for k, part in zip(('warning frequency', 'conditional sign', 'within passages', 'passage mix'),
+                       parts, strict=True):
+        print(k, *(f'{float(v):+.2f}' for v in part))
 
 
 if __name__ == '__main__':

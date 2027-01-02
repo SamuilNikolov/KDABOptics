@@ -4,7 +4,8 @@ from fractions import Fraction
 from pathlib import Path
 import unittest
 
-from .projection_vector_schedule import GROUPS, ORDER, TABLE, read, summarize
+from . import projection_vector_first as prior
+from .projection_vector_schedule import GROUPS, ORDER, TABLE, passage_summary, read, split_gaps, summarize
 
 
 DOC = Path(__file__).resolve().parents[1]/'docs/PROJECTION_VECTOR_SCHEDULE.md'
@@ -97,3 +98,71 @@ class Scheduled(unittest.TestCase):
         for t in (self.groups[:-1], self.groups*2, [dict(self.groups[0], forward_correct=0), *self.groups[1:]]):
             with self.assertRaises(ValueError):
                 summarize(self.rows, t)
+
+    def test_passage_denominators(self):
+        values, equal, parts = passage_summary(self.groups)
+        self.assertEqual(passage_summary(self.groups[::-1]), (values, equal, parts))
+        sums = [Fraction() for _ in range(4)]
+        excess = large = higher = tied = higher_conditional = 0
+        minima = []
+        for n, quiet, paired, fw, fc, rw, rc in values:
+            row = (Fraction(fc, n), Fraction(rc, n), Fraction(fc, fw), Fraction(rc, rw))
+            sums = [a+b for a, b in zip(sums, row, strict=True)]
+            difference = f'{100*float(row[3]-row[2]):+.2f}'.replace('-', '−')
+            self.assertIn(cells(n, f'{fc}/{fw}', f'{rc}/{rw}', rc-fc, difference), self.doc)
+            excess += rc-fc
+            large += (rc-fc)*(n == 960)
+            higher += rc > fc
+            tied += rc == fc
+            higher_conditional += rc*fw > fc*rw
+            self.assertNotEqual(rc*fw, fc*rw)
+            minima.append((row[2], fw, fc, quiet, paired))
+        self.assertEqual((excess, large, higher, tied, higher_conditional), (1710, 1163, 8, 1, 3))
+        self.assertIn(f'{large:,} of the {excess:,} additional correct signs', self.doc)
+        self.assertEqual(min(minima)[1:], (99, 1, 89, 1))
+        self.assertEqual(max(minima)[1:3], (10, 10))
+        self.assertEqual(min(item[1] for item in minima), 10)
+        one, = [v for v in read(prior.GROUPS) if v['quiet'] == '89']
+        self.assertEqual(int(one['forward_first']), 1)
+        a, b, x, y = [100*s/9 for s in sums]
+        self.assertEqual(equal, (a, b, b-a, x, y, y-x))
+        for i, label in ((0, 'Correct sign with warning per scheduled replay'),
+                         (3, 'Correct sign per replay with a warning')):
+            f, r, gap = map(float, equal[i:i+3])
+            self.assertIn(cells(label, f'{f:.2f}', f'{r:.2f}', f'{gap:+.2f}'.replace('-', '−')), self.doc)
+
+    def test_cross_weighted_rates_and_omissions(self):
+        # Switch the rates first, then the weights. Average with the reverse order.
+        def direct(rows):
+            n, _, _, fw, fc, rw, rc = map(sum, zip(*rows, strict=True))
+            x = sum(Fraction(f*b, r) for _, _, _, f, a, r, b in rows)
+            y = sum(Fraction(r*a, f) for _, _, _, f, a, r, b in rows)
+            sign = 50*((x-fc)/n+(rc-y)/n)
+            within = 50*((x-fc)/fw+(rc-y)/rw)
+            return (Fraction(100*(rc-fc), n)-sign, sign, within,
+                    Fraction(100*rc, rw)-Fraction(100*fc, fw)-within)
+        rows, _, parts = passage_summary(self.groups)
+        full = direct(rows)
+        self.assertEqual(full[0]+full[1], self.ranges[2][0])
+        self.assertEqual(full[2]+full[3], self.ranges[5][0])
+        leave = [direct(rows[:i]+rows[i+1:]) for i in range(len(rows))]
+        for j, part in enumerate(parts):
+            points = [v[j] for v in leave]
+            self.assertEqual(part, (full[j], min(points), max(points)))
+            self.assertIn(f'{float(full[j]):+.2f}'.replace('-', '−')+' points', self.doc)
+            if j >= 2:
+                self.assertIn(f'{float(min(points)):+.2f} to {float(max(points)):+.2f}'.replace('-', '−'),
+                              self.doc)
+        # With one passage the mix disappears. With equal sign rates only frequency matters.
+        self.assertEqual(split_gaps([(8, 1, 1, 2, 1, 6, 3)]), (25, 0, 0, 0))
+        self.assertEqual(split_gaps([(8, 1, 1, 4, 1, 4, 3)]), (0, 25, 50, 0))
+
+    def test_balanced_changes_cannot_erase_known_subset(self):
+        # Preserve margins and the simple bounds on each cell but contradict a known success or failure.
+        for key, i, j, amount in [('forward_correct', 89, 39, 1), ('right_correct', 89, 39, 8),
+                                  ('forward_warn', 159, 39, 4), ('forward_correct', 159, 39, 18)]:
+            rows = {int(v['quiet_complete']): dict(v) for v in self.groups}
+            rows[i][key] = str(int(rows[i][key])-amount)
+            rows[j][key] = str(int(rows[j][key])+amount)
+            with self.subTest(key=key, i=i), self.assertRaises(ValueError):
+                summarize(self.rows, list(rows.values()))
