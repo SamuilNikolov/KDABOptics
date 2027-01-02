@@ -88,6 +88,41 @@ def summarize(rows):
     return {k: contrast(v) for k, v in groups.items()}
 
 
+def standardize(lower, upper):
+    """Each stratum gives eligible windows and excess warnings at the closer endpoint."""
+    n_l, d_l = lower
+    n_u, d_u = upper
+    require(all(type(x) is int for x in (n_l, d_l, n_u, d_u)))
+    require(n_l > 0 and n_u > 0 and abs(d_l) <= n_l and abs(d_u) <= n_u)
+    a, b = Fraction(d_l, n_l), Fraction(d_u, n_u)
+    w = Fraction(n_u, n_l+n_u)
+    pooled = Fraction(d_l+d_u, n_l+n_u)
+    balanced = (a+b)/2
+    composition = (w-Fraction(1, 2))*(b-a)
+    require(pooled == balanced+composition)
+    return dict(lower_n=n_l, upper_n=n_u, lower_net=d_l, upper_net=d_u, lower_rate=a,
+                upper_rate=b, upper_share=w, pooled=pooled, balanced=balanced, composition=composition)
+
+
+def by_alignment(rows):
+    """Rank the two endpoints retrospectively. Neither ties nor missing matches enter either stratum."""
+    _, parent, _ = timing.summarize(rows)
+    group = parent['exposure']
+    ordered = timing.ordered(group)
+    out = {}
+    for arm in ARMS:
+        n = 'common' if arm == 'control' else 'common_quiet'
+        strata = []
+        for near, far in [('lower', 'upper'), ('upper', 'lower')]:
+            cell = group[near]
+            strata.append((cell[n], cell[near+'_'+arm]-cell[far+'_'+arm]))
+        estimate = standardize(*strata)
+        diff = ordered['closer_only_'+arm] - ordered['farther_only_'+arm]
+        require(estimate['pooled'] == Fraction(diff, ordered[n]))
+        out[arm] = estimate
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archives', type=Path)
@@ -103,11 +138,15 @@ def main():
                 out.writeheader()
                 out.writerows(rows)
         require([{k: str(v) for k, v in r.items()} for r in rows] == read(args.write or TABLE))
+    alignment = by_alignment(read(timing.TABLE))
     for arm, result in summarize(read(args.write or TABLE)).items():
         print(arm, 'positive, tied, negative', result['signs'])
         for name, items in result.items():
             if name != 'signs':
                 print(name, *[f'{100*float(x):.6f}' for x in items])
+        require(alignment[arm]['pooled'] == result['pooled'][0])
+        print('By closer correction, counts and percentage points')
+        print({k: v if type(v) is int else round(float(100*v), 6) for k, v in alignment[arm].items()})
 
 
 if __name__ == '__main__':

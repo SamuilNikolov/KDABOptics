@@ -2,10 +2,39 @@
 from fractions import Fraction
 import unittest
 
-from .projection_omit_mix import TABLE, contrast, rates, read, summarize
+from . import projection_omit_nearest as timing
+from .projection_omit_mix import TABLE, by_alignment, contrast, rates, read, standardize, summarize
 
 
 class PassageTests(unittest.TestCase):
+    def test_alignment_weights(self):
+        x = by_alignment(read(timing.TABLE))
+        p = summarize(read(TABLE))
+        for arm, n, m, d, e, equal in [('control', 2975, 4622, -9, -12, -.28),
+                                        ('forward', 2761, 4328, -89, 126, -.16),
+                                        ('rear', 2761, 4328, 46, -98, -.30)]:
+            r = x[arm]
+            self.assertEqual((r['lower_n'], r['upper_n'], r['lower_net'], r['upper_net']), (n, m, d, e))
+            self.assertEqual(r['pooled'], p[arm]['pooled'][0])
+            self.assertEqual(r['balanced'], Fraction(d*m+e*n, 2*m*n))
+            self.assertEqual(r['composition'], r['pooled']-r['balanced'])
+            self.assertEqual(round(float(100*r['balanced']), 2), equal)
+        self.assertLess(x['forward']['balanced'], 0)
+        self.assertGreater(x['forward']['pooled'], 0)
+
+    def test_alignment_standardization(self):
+        for a, b in [((1, -1), (10, 9)), ((5, 2), (5, -2)), ((2, 1), (4, 2))]:
+            orig = standardize(a, b)
+            reverse = standardize(b, a)
+            self.assertEqual(orig['upper_share']+reverse['upper_share'], 1)
+            for name in ('pooled', 'balanced', 'composition'):
+                self.assertEqual(orig[name], reverse[name])
+            if a[0] == b[0] or a[1]*b[0] == b[1]*a[0]:
+                self.assertEqual(orig['composition'], 0)
+        for bad in ((0, 0), (3, -4), (3, 4), (2., 1), (4, True)):
+            with self.assertRaises(ValueError):
+                standardize(bad, (1, 1))
+
     def test_denominators(self):
         x = [(100, 25, -5), (300, 225, 45)]
         r = rates(x)

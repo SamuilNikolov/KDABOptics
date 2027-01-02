@@ -22,6 +22,8 @@ Sections IV-G and V-I of the [revised paper](../paper/manuscript.pdf) connect th
 
 The [manuscript](../paper/manuscript.pdf) and [outline](../paper/outline.pdf) now report the opposite changes in forward and rearward response when comparing timing corrections. Sections IV-G and V-I restrict this result to a retrospective comparison on matched reports. See the [denominators and paired counts](../paper/README.md#reading-the-signed-timing-result).
 
+[Balancing which correction was closer](PROJECTION_OMIT.md#which-correction-was-closer-more-often) reversed the sign of the forward difference. The larger correction was closer in 4,328 of 7,089 matched quiet windows. With equal weight on the two groups the forward difference changed from +0.52 to −0.16 percentage points and the rearward difference from −0.73 to −0.30. The timing comparison is retrospective.
+
 [Omitting each passage](PROJECTION_OMIT.md#sensitivity-to-the-mix-of-passages) left pooled changes of +0.14 to +0.72 percentage points forward and −1.03 to −0.61 rearward. The 7,089 matched quiet windows represented 44.75% of the schedule. Six passages showed an increase forward and eight a decrease rearward. The ranges describe the existing passages only.
 
 The [score decomposition](PROJECTION_OMIT.md#how-exposure-choice-enters-the-warning-score) explains why the change in the unshifted score cannot account for all of the changes after displacement. The control score decreased in 33 of the 215 newly warned forward comparisons and increased in 23 of the 144 cleared rearward comparisons. In these cases the interaction between measured image motion and projected displacement reversed the sign of the change.

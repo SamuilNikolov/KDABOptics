@@ -233,6 +233,29 @@ python -B -S -m airwatch.projection_omit_mix --archives ARCHIVE_DIRECTORY
 
 The frequency table contains counts grouped separately by outcome without identifiers. The checks reconcile the denominators and both discordant counts with the [joint timing categories](metrics/projection_omit_nearest.csv). The optional reconstruction reuses the same four private archives as the joint replay.
 
+## Which correction was closer more often?
+
+**The larger correction gave the closer alignment in 4,328 of 7,089 matched quiet windows (61.05%).** This distinction matters because every forward disagreement occurred in favor of the larger correction. In the 2,761 windows where the smaller correction was closer, the closer alternative gave 89 fewer forward warnings. In the other 4,328 it gave 126 more. The resulting excess of 37 warnings depends on both group sizes and the frequency of disagreement in each group.
+
+We calculated the warning rate at the closer alignment minus the rate at the farther alignment within each group. Write these differences as $D_L$ and $D_U$, according to whether the lower or upper age correction was closer. Let $w$ be the fraction of eligible windows in the upper group. Then
+
+$$
+D_{\rm pooled}=\underbrace{(D_L+D_U)/2}_{\text{equal group weights}}+
+\underbrace{(w-1/2)(D_U-D_L)}_{\text{change due to observed weights}}.
+$$
+
+| Outcome | Lower closer, net / eligible | Upper closer, net / eligible | Observed (pp) | Equal (pp) | Observed minus equal (pp) |
+|---|---:|---:|---:|---:|---:|
+| Unshifted | −9 / 2,975 | −12 / 4,622 | −0.276 | −0.281 | +0.005 |
+| 25 m forward | −89 / 2,761 | +126 / 4,328 | +0.522 | −0.156 | +0.678 |
+| 25 m rearward | +46 / 2,761 | −98 / 4,328 | −0.734 | −0.299 | −0.434 |
+
+Rates are differences in percentage points (pp), rounded independently. The unshifted row includes control warnings. The two displacement rows require all three controls to be quiet. The comparison omits identical corrections and ties in mean absolute exposure error.
+
+The forward contrast changes sign when the groups receive equal weight. The rearward contrast remains negative. This sensitivity calculation holds the rates within each group fixed and asks what their average would be under a different mixture. The two groups may differ in geometry, image quality and history. Equal weighting neither removes these differences nor identifies a causal effect. No camera or report history was altered. Knowing which correction was closer required the simulated position times after scoring.
+
+The [calculation](../airwatch/projection_omit_mix.py) reads the [joint timing categories](metrics/projection_omit_nearest.csv) and uses exact fractions. The [checks](../airwatch/test_projection_omit_mix.py) independently verify the pooled differences against the [passage counts](metrics/projection_omit_mix.csv) and the equal mixture by cross multiplication. Both are included in the commands above.
+
 ## Reproduction
 
 ~~~text
