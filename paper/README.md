@@ -22,7 +22,7 @@ The [matched replay](../docs/PROJECTION_VECTOR_OVERLAP.md) in [Section V-G](manu
 
 [Section V-G](manuscript.pdf#page=7) connects the 96 coincident first warnings to the large lateral estimates in Section V-F. The [shared imagery check](../docs/PROJECTION_SHARED_FRAMES.md) shows that all 46 exposures used in those fits also contributed to the 188 unshifted estimates. Run `python -B -S -m airwatch.projection_shared_frames` to recover the overlap from the published frequencies.
 
-The [comparison of axes](../docs/PROJECTION_VECTOR_AXES.md) holds each first-warning fit fixed. Run `python -B -S -m airwatch.projection_vector_axes` to compare signs across the camera bearing and across the aircraft course for shifts to either side. The [frequencies](../docs/metrics/projection_vector_axes.csv) include controls and replays without a usable window.
+[Section V-G](manuscript.pdf#page=8) compares signs across the camera bearing and aircraft course. [Section VI-A](manuscript.pdf#page=11) illustrates how 25 m across the bearing and 150 m toward the camera can project to −1.43 m after a 10° rotation. Run `python -B -S -m airwatch.projection_vector_axes` to reproduce the [paired comparison](../docs/PROJECTION_VECTOR_AXES.md). The [frequencies](../docs/metrics/projection_vector_axes.csv) include controls and replays without a usable window.
 
 ## Verify the published evidence
 
@@ -48,7 +48,7 @@ From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11
 
 The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.
 
-The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 7, 8, 9, 9 and 11. Figures 1–4 are introduced on pages 3, 3, 4 and 5 and appear on pages 4, 5, 8 and 10. The reference list begins in the second column of page 12. Check the column break in `main.tex` after edits that change pagination.
+The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 7, 8, 9, 10 and 10. Figures 1–4 are introduced on pages 3, 3, 4 and 5 and appear on pages 4, 5, 8 and 11. The reference list begins in the second column of page 12. Check the last column after edits that change pagination.
 
 ### Check that the PDF downloads match the source archive
 

@@ -430,6 +430,34 @@ class Tables(unittest.TestCase):
         self.assertIn(f"cleared every control and forward warning. All {n} rightward warnings persisted, but "
                       f"{remaining} projected intervals now contained zero and only one lay above it.", results)
 
+    def test_same_fit_different_axes(self):
+        from math import cos, radians, sin
+        from .projection_vector_axes import TABLE, read, summarize
+        counts, _ = summarize(read(TABLE))
+        c, r, lft = (counts[arm] for arm in ('control', 'right', 'left'))
+        sections = ROOT/'paper/sections'
+        methods = (sections/'statistics.tex').read_text(encoding='utf8')
+        results = (sections/'results.tex').read_text(encoding='utf8')
+        discussion = (sections/'discussion.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn('25~m leftward shifts', methods)
+        self.assertIn('the same fit and ellipse onto the normal to the mean observed bearing', methods)
+        for arm in (lft, r):
+            for step in ('prefix', 'normal'):
+                self.assertEqual(arm['lost', step]+arm['gained', step], 0)
+        self.assertEqual(r['normal', 'P'], r['warn'])
+        self.assertEqual(r['course', 'P'], r['warn']-r['lost', 'course'])
+        self.assertIn(f"correct at all {r['warn']:,} rightward and {lft['normal','P']:,} of "
+                      f"{lft['warn']:,} leftward warnings. Projecting the same fits across the aircraft "
+                      f"course reversed {r['lost','course']:,} correct signs for rightward shifts and "
+                      f"{lft['lost','course']:,} for leftward shifts. It also corrected "
+                      f"{lft['gained','course']} leftward signs. Across the bearing, the interval excluded "
+                      f"zero at {c['warn']-c['normal_interval','Z']} of {c['warn']} control warnings.", results)
+        self.assertIn(f"All {r['warn']:,} rightward fits had the correct sign across the mean bearing. "
+                      f"Projecting them across the course reversed {r['lost','course']:,} signs.", outline)
+        projection = 25*cos(radians(10))-150*sin(radians(10))
+        self.assertIn(r"25\cos 10^\circ-150\sin 10^\circ\approx"+f"{projection:.2f}", discussion)
+
     def test_direction_at_warning_and_common_cutoffs(self):
         from .projection_vector_first import TABLE, GROUPS, TIMES, read, summarize
         cells, joint, _ = summarize(read(TABLE), read(GROUPS))
