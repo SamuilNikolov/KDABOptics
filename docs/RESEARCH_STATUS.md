@@ -10,7 +10,7 @@ The [control selection check](PROJECTION_TIMING_SELECTION.md) in Sections V-I an
 
 Section IV now identifies the populations for [Tables I–VI](../paper/README.md#verify-the-published-evidence) before the results. Section V-I reports how often the images contributing to a warning fell within 50 ms of the simulated position epochs. Section VI-D proposes an independent [interval check](ROOFTOP_EPOCH.md) for the pilot. The synthetic timing records verify the procedure only.
 
-The field inventory separately records whether the [nearest exposure remains fixed](ROOFTOP_EPOCH.md#does-the-nearest-exposure-stay-the-same). A generated midpoint example changes that answer with one microsecond of added uncertainty while retaining the same timing coverage. No camera or radio records from the rooftop enter this check.
+Section VI-D and the [rooftop protocol](ROOFTOP_VALIDATION.md) distinguish timing coverage, frame selection and warning stability. A [three-report example](ROOFTOP_EPOCH.md#two-stable-pairs-can-accompany-a-change-in-the-warning) retains two exposures and all three reports while the third frame changes the warning. No camera or radio records from the rooftop enter this check.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 

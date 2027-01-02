@@ -15,6 +15,8 @@ Use one private file below the ignored `Results/` directory, with all calibratio
 
 Use the [encounter inventory](ROOFTOP_COVERAGE.md) to compare nominal and bounded coverage by flight and acquisition session before scoring.
 
+Both manifest versions report [nearest exposure stability](ROOFTOP_EPOCH.md#does-the-nearest-exposure-stay-the-same) separately. These counts use all recorded frames. Actual scoring uses the available observations on the selected track. A complete manifest can still contain windows whose decisions depend on the assumed clock offset.
+
 ## Manifest version 1
 
 Use the keys in the example. All times are integer microseconds. The common clock has a local origin near the recording. Only the raw camera exposures and the first element of each timing mark use the device clock. Do not mix civil dates, frame numbers, Unix seconds or playback timestamps into these fields.

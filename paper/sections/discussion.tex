@@ -32,22 +32,22 @@ On complete encounters the rates averaged 3.09\% per window and 8.25\% per encou
 To test how aspect and background affect tracking, we plan to render both views of each path in Fig.~\ref{fig:ideal}. We will select tracks separately. For 25~m forward, each path will yield one difference in new warnings per scheduled window over 96 histories, oblique minus near. A second comparison will require identical reports and quiet controls at both sites.
 
 \subsection{Proposed rooftop measurements}
-No field recording has yet qualified. At MicaPlex we plan continuous video with a fixed lens and passive ADS-B reception. We will preserve source and receipt times at the native rate.
+No field recording has yet qualified. At MicaPlex we propose continuous video with a fixed lens and passive ADS-B reception at the native rate.
 
-We will survey the camera center and landmarks together. Before and after recording, withheld landmarks near the center and edges must project within one scaled unit, a fifth of the warning threshold. This check cannot bound aircraft localization error or exclude lens errors between landmarks.
+We will survey the camera center and landmarks together. Before and after recording, withheld landmarks near the center and edges must project within one scaled unit, a fifth of the warning threshold. This check cannot bound errors between landmarks or in locating the aircraft.
 
-Independently timed visible transitions will bracket each interval. At least two interior transitions will check the camera clock. The proposed 25~ms exposure budget includes timing variation across sensor rows and corresponds to 1.5~m of travel at 60~m/s. Even with exact simulated frame times, only 26.7\% of matched exposures lay within 25~ms of the position epoch. Where that epoch cannot be bounded separately, we will report only sensitivity to assumed age.
+Independently timed visible transitions will bracket each recording, with at least two interior checks. The proposed 25~ms camera budget includes timing variation across sensor rows. At 60~m/s this interval corresponds to 1.5~m of travel. Even with exact simulated frame times, only 26.7\% of matched exposures lay within 25~ms of the position epoch.
 
-Reviewers will mark entry before seeing reports. Each entry contributes three scheduled windows even if association fails. We will count radio-only encounters separately. Multiple aircraft in view will require independent identification.
+Reviewers will mark entry before seeing reports. Each entry contributes three scheduled windows even if association fails. We will count radio-only encounters separately and require independent identification of simultaneous aircraft.
 
-After two seconds for track selection, we will retain the last new position in each of twelve one-second intervals. A repeated message counts only at first receipt. Without independent timing evidence the selected update remains undated.
+For the 1~Hz replay, two seconds of track selection precede twelve one-second intervals. We will retain the last new position in each, counting a repeated message only at first receipt.
 
-An independent position timestamp or bounds on age at first receipt must supply an interval $[l_m,u_m]$ for the position epoch. For an exposure interval $[l_e,u_e]$, a fixed pair meets the tolerance throughout both intervals if
+An independent timestamp or bounds on age at first receipt must give an interval $[l_m,u_m]$ for the position epoch. Otherwise we can test only sensitivity to assumed age. An exposure with bounds $[l_e,u_e]$ meets the timing tolerance if
 \[
  \max\{u_e-l_m,\;u_m-l_e\}\leq 50~\mathrm{ms}.
 \]
-Both intervals must lie between track selection and the earliest possible receipt. Receipt uncertainty must preserve the choice of update. Two such pairs pass the window timing check. The nearest frame and the decision may still change.
+Both intervals must lie between the end of track selection and the earliest possible receipt. Receipt uncertainty must preserve the selected update. Two qualifying pairs suffice for timing coverage. We will check separately whether the same frames remain nearest. Even if two pairs stay fixed, switching a third frame can move the mean residual across the threshold.
 
-With association fixed, we will shift report copies along and across the reported ground track. False alarm counts and absolute errors require an independently timed reference trajectory of known accuracy.
+With association fixed, we will shift report copies along and across the reported ground track. False alarm rates and absolute errors require an independently timed reference trajectory of known accuracy.
 
 Missing data and variation across flights and sessions will guide sample size for an independent evaluation.

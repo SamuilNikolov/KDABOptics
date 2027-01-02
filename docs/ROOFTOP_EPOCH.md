@@ -33,6 +33,12 @@ The [timing inventory](../airwatch/rooftop_schedule.py) now counts two subsets w
 
 Consider a generated example with exposures at 2,483,333 and 2,516,667 microseconds. The earlier frame wins an exact tie at 2,500,000. Expanding the position interval by one microsecond on either side preserves the 50 ms tolerance for that frame, but the later frame wins at the upper endpoint. With one further exact pair and no other reports, the encounter still contributes three scheduled windows and one bounded window. The count with at least two stable pairs falls from one to zero.
 
+### Two stable pairs can accompany a change in the warning
+
+The [decision example](../airwatch/test_rooftop_nearest.py) uses a common shift of the requested times between −1 and +1 microsecond. Two reports at 2.5 and 3.5 s retain their respective exposures and horizontal residuals of four scaled units each. A third at 4.5 s lies exactly between frames at 4,483,333 and 4,516,667 microseconds. The fourth report is missing. All vertical residuals are zero.
+
+At zero or a negative offset, the earlier third frame contributes six units. The score is 14/3, below five. A positive offset selects the later frame with eight units. The score is then 16/3, above five. All three reports remain paired throughout. This constructed example establishes why the pilot must replay the decision itself. It gives no frequency for such changes.
+
 ### Conservative test
 
 First require the fixed pair to pass the existing bounds, including stability of the radio update. Write the position interval as [a, b], the nominal time of the winning frame as t and the common absolute frame allowance as f. Allow each frame to move independently within its interval. From the strictly ordered list of nominal times, consider the immediate predecessor p and successor s, including frames outside the nominal search interval.

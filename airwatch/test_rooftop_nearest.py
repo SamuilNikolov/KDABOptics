@@ -2,7 +2,8 @@
 from itertools import combinations, combinations_with_replacement, product
 import unittest
 
-from .rooftop_schedule import Packet, inventory, pair, stable_nearest
+from .rooftop_interval import partition
+from .rooftop_schedule import Packet, TOLERANCE, inventory, pair, stable_nearest
 
 
 def oracle(times, interval, frame_error, receipt_error):
@@ -17,6 +18,26 @@ def oracle(times, interval, frame_error, receipt_error):
 
 
 class NearestTest(unittest.TestCase):
+    def test_two_fixed_pairs_do_not_fix_the_warning(self):
+        requests = (2_500_000, 3_500_000, 4_500_000)
+        receipts = tuple(t+300_000 for t in requests)
+        packets = [Packet(str(i), r, (q-1, q+1))
+                   for i, (q, r) in enumerate(zip(requests, receipts))]
+        times = (*requests[:2], 4_483_333, 4_516_667)
+        ledger = inventory(0, packets, times, 0, 0, True)
+        self.assertEqual((ledger['bounded_pair'], ledger['stable_nearest_pairs']), (3, 2))
+        self.assertEqual((ledger['windows'], ledger['bounded_windows'], ledger['two_stable_windows']),
+                         (3, 1, 1))
+        # All vertical residuals are zero. Only the third horizontal residual can change.
+        horizontal = (4, 4, 6, 8)
+        regions = partition(times, requests, receipts, lock=2_000_000, tolerance=TOLERANCE,
+                            start=-1, end=1)
+        self.assertEqual({r.slots for r in regions}, {(0, 1, 2), (0, 1, 3)})
+        for r in regions:
+            total = sum(horizontal[j] for j in r.slots)
+            self.assertEqual(total, 14 if r.right4 <= 0 else 16)
+            self.assertEqual(abs(total) >= 5*len(r.slots), r.right4 > 0)
+
     def test_exact_tie_and_asymmetric_boundaries(self):
         for base in (-10**18, 0, 10**18):
             def stable(lo, hi, err):
