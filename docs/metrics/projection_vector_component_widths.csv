@@ -1,0 +1,5 @@
+fit,region,n,minimum_m,median_m
+ordinary,ellipse,3657,27.981,36.606
+ordinary,component,3657,22.405,29.311
+generalized,ellipse,3657,27.016,34.881
+generalized,component,3657,21.632,27.930
