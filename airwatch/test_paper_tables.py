@@ -335,16 +335,34 @@ class Tables(unittest.TestCase):
                 self.assertIn(f"{float(warned[k]):.2f}~m", text)
 
     def test_primary(self):
+        from .projection_balance import published
         actual = table('response')
         expected = {}
+        paired = published()
         for label, (axis, m) in LABELS.items():
             r = record('report_projection', axis=axis, shift_m=m)
             n, w, new = (int(r[k]) for k in ('usable', 'warnings', 'gained_alerts'))
             scheduled = int(r['windows'])
             self.assertEqual(scheduled, 55*96*3)
+            v = paired['guarded', 'shared', axis, m]
+            counts = (int(r['matched']), new, int(r['lost_alerts']))
+            self.assertEqual(counts, (v['matched'], v['gain'], v['loss']))
+            self.assertEqual(v['displaced'], w)
             expected[label] = (f'{n:,}', f'{w:,}', f'{100*w/scheduled:.1f}', f'{100*w/n:.1f}',
-                               f'{new:,}' if m else '---')
+                               *(f'{x:,}' if m else '---' for x in counts))
         self.assertEqual(actual, expected)
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        v = paired['guarded', 'shared', 'along', 25]
+        self.assertIn(f"introduced {v['gain']} and cleared {v['loss']}, a net increase of {v['raw_change']}", body)
+        v = paired['guarded', 'shared', 'right', 100]
+        self.assertIn(f"removed {v['original_only']:,} usable windows and changed membership in "
+                      f"{v['changed']:,} others", body)
+        self.assertIn(f"The total rose by {v['raw_change']:,}. On identical reports the increase was "
+                      f"{v['matched_change']:,}", body)
+        self.assertIn(f"difference of {v['unmatched_change']:,} came from {v['unmatched_displaced']:,} displaced "
+                      f"and {v['unmatched_original']:,} original warnings", body)
+        self.assertIn(f"{v['raw_change']:,} overall & {v['matched_change']:,} on same reports", outline)
 
     def test_control_bound_and_transfer(self):
         discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
