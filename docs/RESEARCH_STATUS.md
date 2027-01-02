@@ -161,6 +161,8 @@ The [paired rehearsal](ROOFTOP_DISTANCE.md#constructed-example) reports +9.96 m 
 
 [Section VI-D](../paper/manuscript.pdf#page=12) now defines the component to evaluate if a rooftop flight has independently timed reference positions. This target includes the original position error. The simulated first-warning results in Section V-G use only the imposed shift as their target. The two comparisons answer different questions.
 
+The [planned reference comparison](PROJECTION_NORMAL_REFERENCE_PLAN.md) evaluates both targets at the same simulated first warnings. It separates the distance of the aircraft origin from the measured ray at exposure, motion between epochs and the simulated position noise. The first calculation concerns the image measurement and can include an association error.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.

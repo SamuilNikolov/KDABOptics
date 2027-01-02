@@ -26,6 +26,8 @@ The [matched replay](../docs/PROJECTION_VECTOR_OVERLAP.md) in [Section V-G](manu
 
 [Section IV-E](manuscript.pdf#page=4) defines a signed component across the observed bearing. [Section V-G](manuscript.pdf#page=8) gives the [first-warning distance results](../docs/PROJECTION_NORMAL.md), including the unshifted error tail. Run `python -B -S -m airwatch.projection_normal` to recover the [paired error counts](../docs/metrics/projection_normal.csv) and check the [published quantiles](../docs/metrics/projection_normal_summary.csv) against their bins. Neither estimate requires the imposed direction. Full position error is outside this comparison.
 
+The [paired reference plan](../docs/PROJECTION_NORMAL_REFERENCE_PLAN.md) specifies how to compare the targets in Sections V-G and VI-D with the warning times and observed axes held fixed. No field reference trajectory enters the simulation.
+
 The [constant-zero comparison](../docs/PROJECTION_NORMAL.md#would-reporting-zero-also-meet-the-criterion) keeps the first warning fixed and changes only the reported distance. Run `python -B -S -m airwatch.projection_normal_zero` for [paired counts](../docs/metrics/projection_normal_zero.csv) within 5 m and the number of smaller absolute errors. Both comparisons use the component perpendicular to the observed bearing.
 
 ## Verify the published evidence
