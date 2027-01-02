@@ -8,7 +8,7 @@
 
 The [first-warning comparison](PROJECTION_VECTOR_FIRST.md) reverses the ordering in the final fits. Section V-G reports 402 correct forward and 286 correct rightward signs at the respective first warnings in the same 498 encounters. All rightward trials warned at the first opportunity, but 380 forward warnings first appeared later. At the common 6 s cutoff the counts were 298 and 286. Section VI-A explains why the comparison remains retrospective. Processing delay is excluded.
 
-The [full schedule plan](PROJECTION_VECTOR_SCHEDULE_PLAN.md) retains all 5,280 replays. The analysis will count correct signs at the first warning per scheduled replay and per warned replay, then examine when controls warned. This separates the opportunity to warn from the sign of a fitted displacement.
+On the [full schedule](PROJECTION_VECTOR_SCHEDULE.md), the first warning gave the correct sign in 691 of 5,280 forward replays (13.09%) and 2,401 of 5,280 rightward replays (45.47%). Among replays that warned, those fractions were 691 of 1,098 (62.93%) and 2,401 of 3,839 (62.54%). The conditional difference changed sign on omitting a passage. The absolute counts include controls that warned at the same or an earlier time. In 602 unshifted replays at least one window warned. A further 1,441 had no usable window.
 
 The [one-page outline](../paper/outline.pdf) presents new warnings per window, new warnings per encounter and the sign of the final fit in separate rows. It identifies the information available to the ideal observer and distinguishes the ten additional paths with exact image points from the proposed rooftop test.
 

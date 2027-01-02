@@ -1,7 +1,7 @@
 """Replay existing archives read-only, one view at a time. Export aggregate counts only."""
 import argparse
 from collections import Counter, defaultdict
-from contextlib import ExitStack, closing
+from contextlib import ExitStack, closing, contextmanager
 import csv
 from hashlib import file_digest
 import json
@@ -101,14 +101,14 @@ def visit(origin, blocks, vectors, bearings, view):
     return counts, states
 
 
-def reconstruct(root):
+@contextmanager
+def checked_archives(root):
     def stop():
         if any((p/'STOP').exists() for p in (root, root.parent, root/'panel536', root/'clock12')):
             raise InterruptedError('stop requested')
     stop()
     names = ('report-projection', 'projection-encounter', 'projection-vector', 'projection-bearing')
     paths = [root/(name+'-v1.sqlite') for name in names]
-    totals, counts, groups = Counter(), Counter(), defaultdict(Counter)
     with ExitStack() as stack:
         dbs = [stack.enter_context(closing(sqlite3.connect(p.resolve().as_uri()+'?mode=ro', uri=True)))
                for p in paths]
@@ -126,6 +126,13 @@ def reconstruct(root):
         views = dbs[0].execute(query).fetchall()
         require(len(views) == len({row[3] for row in views}) == 55)
         require(all(db.execute(query).fetchall() == views for db in dbs[1:]))
+        yield dbs, views, stop
+        stop()
+
+
+def reconstruct(root):
+    totals, counts, groups = Counter(), Counter(), defaultdict(Counter)
+    with checked_archives(root) as (dbs, views, stop):
         for view, passage, *_ in views:
             stop()
             freq, state = visit(*dbs, view)
@@ -135,7 +142,6 @@ def reconstruct(root):
             for (window, _, f, r), n in freq.items():
                 for k, value in group_counts(window, f, r).items():
                     group[k] += n*value
-    stop()
     require((totals[0], totals[1]+totals[2], totals[3], totals['control']) == (1441, 394, 3445, 474))
     table = [dict(zip(KEYS, key, strict=True), encounters=n) for key, n in sorted(counts.items())]
     hist = sorted(tuple(row[k] for k in GROUP_KEYS) for row in groups.values())
