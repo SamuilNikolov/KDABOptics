@@ -69,6 +69,8 @@ Divide both counts by $N$ for the joint outcome of a warning, a measurement and 
 
 The [checks](../airwatch/test_rooftop_reference.py) enumerate all 625 assignments of the five outcomes to four estimates, including the two kinds of unresolved interval. They compare the bounds with every completion of the unknown outcomes. These examples use no field observations.
 
+The [simulation sensitivity analysis](PROJECTION_REFERENCE_PRECISION.md) asks how often a reference would establish both the 5 m criterion and an advantage over zero. Its comparison over all possible centers is a design calculation. For a known center in the field use the documented bound once.
+
 ## A sign check
 
 Consider two northward bearings with the same horizontal direction. Both original reports lie 30 m west of the rays. The original measurement is +30 m. Adding 25 m east changes it by −25 m to +5 m. Now suppose an independent reference places the aircraft 2 m east of each ray. The displaced report is then 7 m west of the reference. The estimation error is $5-7=-2$ m. Reference radii of 1 m and 3 m widen the error bounds to $[-4,0]$ m. No reference positions were needed to measure +5 m.

@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 
 from . import projection_normal_control as control
+from . import projection_reference_precision as precision
 from .distinct_study import read as archive
 from .field_scale import digest
 from .pixel_clock import GRID, RECEIPTS
@@ -75,7 +76,21 @@ def compare_tails(tails, ellipse):
     return Counter(t for _, t in joined)
 
 
-def visit(dbs, radio, trajectory, view, passage, config, counts, samples, selection):
+def precision_counts(counter, measurements, errors, ratios):
+    """Keep a numerical guard band around every recorded comparison boundary."""
+    require(measurements.shape == errors.shape == ratios.shape and measurements.ndim == 1)
+    require((ratios > 0).all() and (ratios <= 1+1e-14).all())
+    ratios = np.minimum(1., ratios)
+    for budget in precision.BUDGETS:
+        half = budget/(100*ratios)
+        require((np.abs(np.abs(precision.LIMIT_M-np.abs(errors))-half) > 1e-8).all())
+        require((np.abs(np.abs(measurements/2-errors)-half) > 1e-8).all())
+    require((np.abs(measurements) > 1e-8).all())
+    for d, e, q in zip(measurements, errors, ratios, strict=True):
+        precision.record(counter, float(d), float(e), float(q))
+
+
+def visit(dbs, radio, trajectory, view, passage, config, counts, samples, selection, margins):
     origin, blocks, vectors, bearings = dbs
     camera, = origin.execute('SELECT camera FROM views WHERE id=?', (view,)).fetchone()
     eye = np.asarray(json.loads(camera)['cameras']['cam0']['enu'][:2], dtype=float)
@@ -127,10 +142,11 @@ def visit(dbs, radio, trajectory, view, passage, config, counts, samples, select
             flag = 'N' if m else 'X11'
             ellipse[arm] = {i: item[0] for i, item in enumerate(fits) if item[2].startswith(flag)}
         paired = []
-        for j, at, (_, _, values) in decisions:
+        for j, at, (_, ratios, values) in decisions:
             s = (at, slice(None, 4*(j+1)))
             obs = decompose(b[s], keep[s], values[:, 0], pos[s]-eye, shift[s],
                             epoch[s]-eye, exposure[s]-eye, noise[s])
+            precision_counts(margins[arm], values[:, 0], obs[:, 1], ratios)
             for history, record in zip(at, obs, strict=True):
                 if abs(record[1]) > 5:
                     tails[arm].add((history, str(6+4*j)))
@@ -167,6 +183,7 @@ def statistics(samples):
 def reconstruct(root):
     populations, samples = defaultdict(Counter), defaultdict(list)
     selections = defaultdict(Counter)
+    margins = defaultdict(lambda: defaultdict(Counter))
     overlap = Counter()
     recordings = 0
     clock, path = root/'pixel-clock-v1.sqlite', root/'vectors-v1.sqlite'
@@ -177,7 +194,7 @@ def reconstruct(root):
         for view, passage, config, _ in views:
             stop()
             joined = visit(dbs, radio, trajectory, view, passage, config, populations[passage], samples,
-                           selections[passage])
+                           selections[passage], margins[passage])
             recordings += bool(joined)
             overlap.update(joined)
     cells = read('projection_vector_overlap')
@@ -192,7 +209,7 @@ def reconstruct(root):
     positions = {(int(r['scheduled']), int(r['control_warn'])): i
                  for i, r in enumerate(read('projection_vector_ellipse_groups'), 1)}
     require(len(positions) == len(populations) == 9)
-    rows, selected = [], []
+    rows, selected, limits = [], [], []
     for passage, c in populations.items():
         scheduled = sum(n for k, n in c.items() if k[0] == 'control')
         warned = sum(n for k, n in c.items() if k[0] == 'control' and k[1].isdigit())
@@ -200,22 +217,25 @@ def reconstruct(root):
         rows.extend(dict(zip(KEYS, (pos, *k), strict=True), encounters=n) for k, n in c.items())
         selected.extend(dict(zip(control.KEYS, (pos, *k), strict=True), encounters=n)
                         for k, n in selections[passage].items())
+        limits.extend(precision.aggregate(pos, margins[passage]))
     rows.sort(key=lambda row: tuple(row[k] for k in KEYS))
     selected.sort(key=lambda row: tuple(row[k] for k in control.KEYS))
-    return rows, list(statistics(samples)), selected
+    limits.sort(key=lambda row: tuple(row[k] for k in precision.KEYS))
+    return rows, list(statistics(samples)), selected, limits
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archives', type=Path)
-    parser.add_argument('--write', type=Path, help='fresh folder for three aggregate tables')
+    parser.add_argument('--write', type=Path, help='fresh folder for four aggregate tables')
     args = parser.parse_args()
     outputs = reconstruct(args.archives)
     report(*outputs[:2])
     control.report(outputs[2])
+    precision.report(outputs[3])
     if args.write:
         args.write.mkdir(exist_ok=False)
-    for name, rows in zip((TABLE, SUMMARY, control.TABLE), outputs, strict=True):
+    for name, rows in zip((TABLE, SUMMARY, control.TABLE, precision.TABLE), outputs, strict=True):
         if args.write:
             with (args.write/(name+'.csv')).open('x', encoding='utf8', newline='') as stream:
                 writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')

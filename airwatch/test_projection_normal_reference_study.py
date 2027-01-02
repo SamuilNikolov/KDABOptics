@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from .projection_normal_reference import ARMS
-from .projection_normal_reference_study import compare_tails, decompose, location
+from .projection_normal_reference_study import compare_tails, decompose, location, precision_counts
 from .pixel_clock import GRID
 
 
@@ -60,3 +60,12 @@ class ReferenceComponents(unittest.TestCase):
                 compare_tails(dict(tails, left=different), ellipse)
         with self.assertRaises(ValueError):
             compare_tails(tails, dict(ellipse, control={0: '10', 3: '6'}))
+
+    def test_near_boundary_requires_numerical_review(self):
+        for estimate, error, ratio in ((8, 5, 1), (12, 4+1e-10, 1), (7, 1, .6), (0, .3, 1),
+                                       (2, 0, 0), (12, 1, 1.01), (3, np.nan, 1)):
+            with self.assertRaises(ValueError):
+                precision_counts(Counter(), *[np.array([x]) for x in (estimate, error, ratio)])
+        counts = Counter()
+        precision_counts(counts, np.array([4.7, -4.7]), np.array([.6, -.6]), np.array([1., 1.+1e-15]))
+        self.assertEqual([counts[k, 'both'] for k in (0, 100, 200)], [2, 2, 0])

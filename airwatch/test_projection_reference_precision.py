@@ -1,8 +1,11 @@
-"""Verify the decisions using exact endpoints and fixed bearings."""
+"""Verify the decisions using exact endpoints and reproduce the aggregate comparisons."""
+from collections import Counter
 from fractions import Fraction as Q
+from pathlib import Path
 import unittest
 
-from .projection_reference_precision import BUDGETS, RADII_CM, classify
+from .projection_reference_precision import (BUDGETS, RADII_CM, TABLE, classify, omission_range,
+                                             rates, read, record, summarize)
 
 
 def direct(measured, lo, hi):
@@ -78,6 +81,87 @@ class FixedComparison(unittest.TestCase):
                      (False, 1, 1, 50), (1, float('nan'), 1, 0), (float('inf'), 0, 1, 50)):
             with self.assertRaises(ValueError):
                 classify(*args)
+
+
+    def test_intersection_is_recorded_per_measurement(self):
+        counts = Counter()
+        # A small estimate favoring zero, and an accurate ranking outside tolerance.
+        for measured, error in ((1, 2), (25, 6)):
+            record(counts, measured, error, 1)
+        self.assertEqual([counts[0, k] for k in ('within', 'measured', 'both')], [1, 1, 0])
+        record(counts, 8, 1, 1)
+        self.assertEqual([counts[0, k] for k in ('within', 'measured', 'both')], [2, 2, 1])
+
+
+def row(*values):
+    return '| '+' | '.join(f'{v:,}' if type(v) is int else str(v) for v in values)+' |'
+
+
+class PrecisionCounts(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rows = read(TABLE)
+        cls.totals, cls.cells = summarize(cls.rows)
+        folder = Path(__file__).resolve().parents[1]/'docs'
+        cls.text = (folder/'PROJECTION_REFERENCE_PRECISION.md').read_text(encoding='utf8')
+
+    def test_schedules_and_known_controls(self):
+        self.assertEqual(len(self.rows), 360)
+        for arm, n in zip(('control', 'forward', 'right', 'left'), (602, 1098, 3839, 3839), strict=True):
+            c = self.totals[arm, 0]
+            self.assertEqual((c['scheduled'], c['unusable'], c['warn']), (5280, 1441, n))
+            self.assertEqual(c['within'], n-96)
+            self.assertIn(row(arm.title(), *(c[k] for k in
+                              ('quiet', 'warn', 'within', 'measured', 'zero', 'both'))), self.text)
+            for budget in BUDGETS:
+                d = self.totals[arm, budget]
+                self.assertEqual((d['outside'], d['tie']), (96, 0))
+                self.assertEqual(self.cells[2, arm, budget]['outside'], 96)
+                if budget <= 200:
+                    self.assertEqual((d['within'], d['tol_open']), (n-96, 0))
+                if budget >= 500:
+                    self.assertEqual((d['within'], d['both']), (0, 0))
+
+    def test_hypothetical_one_meter_and_omissions(self):
+        for arm in ('control', 'forward', 'right', 'left'):
+            for centers, budget in (('Centered', 100), ('All', 200)):
+                c = self.totals[arm, budget]
+                omitted = []
+                for i in range(1, 10):
+                    remaining = [self.cells[j, arm, budget] for j in range(1, 10) if j != i]
+                    omitted.append(Q(100*sum(r['both'] for r in remaining), sum(r['scheduled'] for r in remaining)))
+                self.assertEqual(omission_range(self.totals, self.cells, arm, budget), (min(omitted), max(omitted)))
+                percentages = [f"{100*c['both']/c[d]:.2f}" for d in ('warn', 'scheduled')]
+                span = f'{float(min(omitted)):.2f}–{float(max(omitted)):.2f}'
+                self.assertIn(row(arm.title(), centers, c['measured'], c['zero'], c['rank_open'], c['both'],
+                                  *percentages, span), self.text)
+        self.assertEqual(rates(Counter(scheduled=5)), (None, 0))
+        self.assertEqual(rates(Counter()), (None, None))
+
+    def test_joint_decisions_and_unresolved_rankings(self):
+        f, g = (self.totals['forward', k] for k in (0, 200))
+        self.assertEqual((f['both'], g['both'], g['rank_open']), (995, 591, 411))
+        self.assertEqual((f['measured']-g['measured'], f['zero']-g['zero']), (404, 7))
+        self.assertEqual(rates(g), (Q(59100, 1098), Q(59100, 5280)))
+        self.assertIn('404 originally favored the measurement and seven favored zero', self.text)
+        for radius in RADII_CM:
+            values = [self.totals[arm, 2*radius]['both'] for arm in ('control', 'forward', 'right', 'left')]
+            self.assertIn(row(f'{radius/100:g}', *values), self.text)
+        h = self.totals['forward', 400]
+        self.assertEqual((h['within'], h['measured'], h['both']), (974, 50, 49))
+
+    def test_bad_rows_and_nonmonotone_results_fail(self):
+        for rows in (self.rows[:-1], self.rows+[self.rows[0]], [dict(self.rows[0], row=10)]+self.rows[1:],
+                     [dict(self.rows[0], budget_cm=75)]+self.rows[1:],
+                     [dict(self.rows[0], both=0)]+self.rows[1:]):
+            with self.assertRaises(ValueError):
+                summarize(rows)
+        rows = [r.copy() for r in self.rows]
+        # Valid margins for individual rows, but decisions previously lost reappear.
+        small = next(r for r in rows if (r['row'], r['stream'], r['budget_cm']) == ('1', 'forward', '50'))
+        small.update(measured=0, zero=0, both=0, rank_open=88)
+        with self.assertRaises(ValueError):
+            summarize(rows)
 
 
 if __name__ == '__main__':

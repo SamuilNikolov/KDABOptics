@@ -86,6 +86,8 @@ For forward shifts, zero fell within 5 m in 650 of 1,098 warnings against the re
 
 The [control comparison](PROJECTION_NORMAL_CONTROL.md) shows why the counts above include warnings that also occurred in the unshifted stream. The archive replay below now verifies that joint table as well.
 
+The [reference precision analysis](PROJECTION_REFERENCE_PRECISION.md) checks whether an evaluator could establish the 5 m and strict ranking decisions using independent positions with bounded errors. The same replay now reconstructs these counts as a fourth aggregate file.
+
 ## Reproduction
 
     python -B -S -m airwatch.projection_normal_reference
