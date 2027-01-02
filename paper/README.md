@@ -20,6 +20,8 @@ The [first-warning ellipse analysis](../docs/PROJECTION_VECTOR_ELLIPSE.md) suppl
 
 The [matched replay](../docs/PROJECTION_VECTOR_OVERLAP.md) in [Section V-G](manuscript.pdf#page=7) traced the three sets of 96 events to the same histories of a single recording. All 96 rightward warnings persisted on substituting the projected aircraft origin, while 95 of the projected intervals then included zero. Run `python -B -S -m airwatch.projection_vector_overlap` to reconstruct the [joint outcomes](../docs/metrics/projection_vector_overlap.csv), [history counts](../docs/metrics/projection_vector_overlap_groups.csv) and [exposure reuse](../docs/metrics/projection_vector_overlap_uses.csv). The analysis holds each original warning time fixed and substitutes the simulated optical reference point. It gives no estimate of the first warning time under an alternative tracker.
 
+The [shared imagery check](../docs/PROJECTION_SHARED_FRAMES.md) links Sections V-F and V-G. All 46 exposures used by the 96 coincident first-warning fits also contributed to the large unshifted estimates. The 188 windows and 96 replays count different observations from one recording.
+
 ## Verify the published evidence
 
 Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.
