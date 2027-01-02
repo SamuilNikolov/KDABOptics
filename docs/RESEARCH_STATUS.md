@@ -18,6 +18,8 @@ The [covariance sensitivity calculation](PROJECTION_AGE_CALIBRATION.md) in Secti
 
 Sections II-B and VI-D distinguish report applicability from the time at which coordinates were sampled. An accurate timestamp cannot by itself show that the position was current. If a timing source has the same distribution under delay and displacement, its power equals its false displacement probability. The [calculation](PROJECTION_AGE_DECISION.md) assumes the source actually responds to the added age.
 
+[Omitting one calibration aircraft](PROJECTION_OMIT.md) left 1,848 of 1,920 comparisons with an age estimate. For these same comparisons, mean absolute error increased from 53.03 to 62.01 ms while the mean signed error stayed at −14.18 ms. The latter follows from the symmetry of the median over four omissions. The omissions share the same simulated inputs.
+
 [Section III-E](../paper/sections/design.tex) now states the calibration geometry, assumed correspondence and error model. The analytical stereo observations supplied timing information only. The reported target position was compared with one rendered camera view.
 
 [Reconstructing the calibration turns](PROJECTION_CLOCK_AUDIT.md#from-analytical-stereo-observations-to-480-corrections) accounts for all 480 corrections. Only 642 of 960 turn combinations supplied estimates. After excluding each target, 456 corrections had four contributing aircraft and 24 had three. These were analytical observations with known correspondence and a shared nominal delay. They do not establish that the same information would be available on the roof.

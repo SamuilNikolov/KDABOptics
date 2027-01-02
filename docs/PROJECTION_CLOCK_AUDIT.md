@@ -44,6 +44,8 @@ python -B -m airwatch.projection_donor --archives ARCHIVE_DIRECTORY
 
 The first two commands use only public aggregate files. The optional last command needs the original circuits, project dependencies and five private archives listed below. It checks source and trajectory file hashes, regenerates the noisy observations and calibration reports, verifies the stored fit states and delay choices, then traces the assigned corrections to the eight public timing rows. The [ten additional paths](VIEW_GEOMETRY.md) have a separate purpose and use no estimates from these turns.
 
+The [omission experiment](PROJECTION_OMIT.md) holds these turn choices fixed and omits each of the four candidate aircraft after excluding the target. It reports both missing corrections and paired changes in error.
+
 ## Three ways of counting the estimates
 
 The error in this table is the estimated age minus 500 ms. No correction was missing. The first row counts each target exclusion and draw once. The last two change the weights on the same estimates.

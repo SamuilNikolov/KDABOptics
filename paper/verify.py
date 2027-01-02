@@ -11,7 +11,7 @@ CHECKS = (
     'projection_true_time_repeats', 'projection_timing_selection', 'rooftop_nearest',
     'projection_frame_support', 'projection_frame_phase', 'projection_clock_rules', 'projection_vector_sign',
     'projection_anchor_groups', 'projection_balance', 'rooftop_paired', 'rooftop_track',
-    'projection_pick', 'projection_recorded', 'projection_donor',
+    'projection_pick', 'projection_recorded', 'projection_donor', 'projection_omit',
     'projection_age_decision', 'projection_age_calibration', 'rooftop_sources', 'projection_concentration',
 )
 
