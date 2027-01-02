@@ -7,23 +7,23 @@ The forward warning came later in 380 of the 498 pairs. Comparing both fits at 6
 
 For the forward shift, 620 of 1,098 first warnings preceded any observed control warning. All 620 estimates were within 5~m of $d_\perp$ (11.74\% of replays). This restriction excluded 382 estimates within tolerance and all 96 errors over 25~m. A live observer lacks the paired control.
 
-For fixed rank-two $A$, a shift $\mathbf h$ adds $GA\mathbf h=\mathbf h$ to the fit. Nearly parallel bearings constrain the transverse component far better than the component along the ray.
+For fixed rank-two $A$, a shift $\mathbf h$ adds $GA\mathbf h=\mathbf h$ to the fit even for nearly parallel rays.
 
-Rotate the bearing normal $10^\circ$ toward the ray from camera to aircraft. A fit of 25~m along the normal and 150~m toward the camera projects to $25\cos 10^\circ-150\sin 10^\circ\approx-1.43$~m. Only the projection has changed.
+For a fit of 25~m along the normal and 150~m toward the camera, rotating the normal $10^\circ$ toward the outgoing ray gives $25\cos 10^\circ-150\sin 10^\circ\approx-1.43$~m without changing the fit.
 
-Warning selection gives no guarantee of nominal coverage. Substitution cannot separate anchor and track errors.
+Warning selection gives no guarantee of nominal coverage. Replacing the image point conflates anchor and track errors.
 
 In the oblique view a 25~m forward shift changed~(\ref{eq:bearing}) by a median magnitude of 15.74~m. At zero pitch and roll, height leaves $X_i/Z_i$ unchanged. With small tilts the horizontal score missed nearly all height errors.
 
 \subsection{Limits on a detectable displacement}
 We required two-thirds coverage after inspecting the curves. This excluded 100~m rightward. Could one threshold flag 90\% of usable windows at 25~m with at most 5\% control warnings?
 
-The 5\% limit permits 555 warnings in 11,102 controls. The threshold must exceed the 556th largest control score. At 25~m the maximum warning counts were 1,196 forward (10.77\%) and 11,102 rightward, including existing warnings. These bounds depend on the observed control scores.
+The limit permits 555 warnings in 11,102 controls, so the threshold must exceed the 556th largest control score. At 25~m this allowed at most 1,196 forward (10.77\%) and 11,102 rightward, including existing warnings.
 
 With the boundary fixed, 57 of 64 repeats met the pooled 5\% limit. Mean control rates were 4.65\% pooled and 9.67\% by passage. On complete encounters the rates averaged 3.09\% per window and 8.25\% per encounter. All 64 repeats met the limit per window and none per encounter.
 
 \subsection{Report age and viewing geometry}
-In level flight at constant velocity, delay and an equivalent rearward displacement agree from every viewpoint. In~(\ref{eq:ageinfo}) independent variance decreases as $1/n$ but a common offset persists. The 5\% timing limit does not constrain camera warnings.
+In level flight at constant velocity, delay and an equivalent rearward shift agree from every viewpoint. In~(\ref{eq:ageinfo}) independent variance falls as $1/n$ but a common offset persists. If timing distributions coincide, a timing test has power equal to its false displacement probability. A 5\% limit on that probability does not constrain camera warnings.
 
 Requiring four quiet controls increased the forward contrast for new warnings by 0.36 percentage points on average. For 25~m rightward every matched window warned at both ages under both rules in all repeats. Only the controls changed the count of new rightward warnings.
 
@@ -34,15 +34,13 @@ We will render both views in Fig.~\ref{fig:ideal}, select tracks independently a
 \subsection{Proposed rooftop measurements}
 We propose fixed-lens video and passive ADS-B reception at MicaPlex. Field validation is pending.
 
-\emph{Geometry and timing.} We will survey the optical center and landmarks in one frame. Missing residuals or errors above $f/1000$ pixels at withheld center or edge points before or after recording preclude precision analysis. This check cannot bound aircraft position error.
+\emph{Geometry and timing.} We will survey the optical center and landmarks together. Withheld center and edge points must project within $f/1000$ pixels before and after recording. This check cannot bound aircraft position error.
 
-Cloete et al.\ estimated a 0.3~s reference lag~\cite{cloete}. We will calibrate pointing and time independently of aircraft. Timed transitions will bracket each recording with at least two interior checks. Our 25~ms allowance includes row timing. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
+Cloete et al.\ estimated a 0.3~s reference lag~\cite{cloete}. We will document shared clocks and calibrate time independently of aircraft using timed transitions bracketing each recording and at least two interior checks. Our 25~ms allowance includes row timing. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
 
-\emph{Selection and pairing.} A reviewer blinded to reports will mark entries into a fixed region, each with three windows in 15~s. Another will check identity independently of residuals. We will retain unresolved cases and count radio-only encounters.
+\emph{Selection and pairing.} A reviewer blinded to reports will mark entries into a fixed region (three windows in 15~s). Another will check identity independently of residuals. We will retain unresolved cases and count radio-only encounters.
 
-We will freeze the track selected at 2~s and keep the last new position in $(k-1,k]$~s after entry, $k=3,\ldots,14$. Duplicates count once at first receipt. Missing slots stay empty.
-
-We will document timestamp definitions and shared clocks. If delay and displacement yield identical timing distributions, a timing test has power equal to its false displacement probability.
+We will freeze the track at 2~s and keep the last new position in $(k-1,k]$~s after entry, $k=3,\ldots,14$. Duplicates count once at first receipt. Missing slots stay empty.
 
 A documented applicability time or independent age bounds at first receipt must give the epoch interval $[l_m,u_m]$. The exposure interval $[l_e,u_e]$ qualifies if
 \[
@@ -54,12 +52,14 @@ The nearest recorded frame and the nearest track observation to the epoch midpoi
 
 Receipt at $3.800\pm0.002$~s and age 292 to 308~ms give $[3.490,3.510]$~s. An exposure at $3.515\pm0.025$~s qualifies. Moving its midpoint 1~ms later violates the bound. Adding a pair can reverse a warning. We will check the decision itself over the admissible times.
 
-\emph{Choice of course.} We will shift report copies 25~m along and across the reported ground track at fixed height. Without a course we will retain only the original.
+\emph{Course.} Where ground track is reported, we will shift copies 25~m along and across it at fixed height.
 
-In simulation we rotated both displacement axes by a common angle of $0^\circ$, $\pm1^\circ$, $\pm2^\circ$, $\pm5^\circ$ or $\pm10^\circ$. Report membership stayed fixed. Rotating $10^\circ$ counterclockwise removed 797 forward gains and added 740, a net decrease of 57.
+In simulation we rotated both axes by $0^\circ$, $\pm1^\circ$, $\pm2^\circ$, $\pm5^\circ$ or $\pm10^\circ$ on fixed reports. Rotating $10^\circ$ counterclockwise removed 797 forward gains and added 740, a net decrease of 57.
 
 Of 920 forward gains at zero, 59 persisted at all nine angles. Each pixel coordinate is a ratio of quadratics in $\tan(\alpha/2)$ for rotation $\alpha$. With positive depth coefficients, ratios of corresponding Bernstein coefficients bound each coordinate. We bisected the interval to bound the mean residual in~(\ref{eq:score}). Only 58 gains persisted throughout $\pm10^\circ$, compared with 732 throughout $\pm1^\circ$. All 10,346 rightward gains persisted throughout $\pm10^\circ$. Actual course errors remain unknown.
 
-\emph{Evaluation.} We will compare pooled rates per scheduled window with flight and session means. Gains and losses require identical reports. We will record time, pair count and $\hat d_\perp$ at each stream's first warning. We will assess sign separately for fixed and varying shifts. Estimates at different cutoffs need not differ by the imposed component.
+\emph{Evaluation.} We will compare pooled rates per scheduled window with flight and session means. Gains and losses require identical reports. We will record time, pair count and $\hat d_\perp$ at each stream's first warning, separating fixed and varying shifts. An unshifted warning requires independent review before we can call it a false alarm.
 
-Evaluating $d_\perp$ requires independently timed positions of the chosen aircraft point. On fixed bearings, simultaneous reference error bounds $\epsilon_i$ including timing contribute at most $\sum_i\epsilon_i/\|\mathbf B\|$ to the error by the triangle inequality. Without independent verification we cannot count every warning on the original reports as a false alarm.
+Evaluating $d_\perp$ requires independently timed positions of the chosen aircraft point. On fixed bearings, simultaneous horizontal bounds $\epsilon_i$ including timing give a reference interval of half width $E=\sum_i\epsilon_i/\|\mathbf B\|$. Its center can differ from $d_\perp$ by up to $E$.
+
+For the simulated 25~m forward shift, $\hat d_\perp$ was closer to $d_\perp$ than zero at 995 of 1,098 first warnings. With hypothetical bounds $\epsilon_i=1$~m, each reference center could lie anywhere within 1~m of the true position. The resulting intervals span $[d_\perp-2E,d_\perp+2E]$. The estimate was closer throughout in 591 cases. Zero was closer in 96. The other 411 comparisons were unresolved. All 1,002 estimates within 5~m still met that tolerance.

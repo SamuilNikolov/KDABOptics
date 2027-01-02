@@ -550,6 +550,29 @@ class Tables(unittest.TestCase):
         self.assertIn(f'The estimate was within 5~m at {within:,}, including all {ok} preceding '
                       'any observed control warning.', outline)
 
+    def test_reference_precision_at_first_warning(self):
+        from . import projection_reference_precision as p
+        totals, _ = p.summarize(p.read(p.TABLE))
+        exact, centered, all_centers = (totals['forward', k] for k in (0, 100, 200))
+        self.assertGreater(exact['measured'], centered['measured'])
+        self.assertGreater(centered['measured'], all_centers['measured'])
+        self.assertEqual(exact['within'], all_centers['within'])
+        self.assertEqual(all_centers['measured'], all_centers['both'])
+        self.assertEqual(all_centers['measured']+all_centers['zero']+all_centers['rank_open'], exact['warn'])
+        text = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        self.assertIn(r'reference interval of half width $E=\sum_i\epsilon_i/\|\mathbf B\|$', text)
+        self.assertIn(r'For the simulated 25~m forward shift, $\hat d_\perp$ was closer to $d_\perp$ than zero at '
+                      f"{exact['measured']:,} of {exact['warn']:,} first warnings.", text)
+        self.assertIn(r'With hypothetical bounds $\epsilon_i=1$~m', text)
+        self.assertIn(r'The resulting intervals span $[d_\perp-2E,d_\perp+2E]$. '
+                      f"The estimate was closer throughout in {all_centers['measured']} cases. "
+                      f"Zero was closer in {all_centers['zero']}. "
+                      f"The other {all_centers['rank_open']} comparisons were unresolved. "
+                      f"All {all_centers['within']:,} estimates within 5~m still met that tolerance.", text)
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn('Bound the uncertainty in independent positions at the report epochs '
+                      'before comparing the estimate with zero.', outline)
+
     def test_direction_at_warning_and_common_cutoffs(self):
         from .projection_vector_first import TABLE, GROUPS, TIMES, read, summarize
         cells, joint, _ = summarize(read(TABLE), read(GROUPS))
