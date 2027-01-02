@@ -57,6 +57,8 @@ Sections IV-H and V-J evaluate the cutoff for independent errors when the entire
 
 Sections IV-F and V-B use the [recording counts](../docs/PROJECTION_CONCENTRATION.md) to identify how much of the response came from a few recordings. The checks reconstruct the number needed for half the warnings, keep all ties at that boundary, and compare the selected share of events with its share of eligible windows on the original reports and 64 further draws.
 
+The [paired substitution analysis](../docs/PROJECTION_ANCHOR_GROUPS.md) keeps both selections fixed and replays the same comparisons with the projected aircraft origin. Run `python -B -S -m airwatch.projection_anchor_groups` to separate changes of control eligibility from changes to the forward decision.
+
 ## Other checks on the numerical results
 
 To verify all six numerical tables directly against the public summaries, run `python -B -S -m unittest airwatch.test_paper_tables`. Table I counts warnings over all 15,840 scheduled windows and over the usable subset. A missing comparison contributes to the first denominator only and has no warning decision. Table II retains the same windows when substituting the simulated reference point. Table III restricts displaced cases to windows with a common quiet control under all three calibrated rules. The [weighting comparison](../docs/PROJECTION_WEIGHT.md) gives the totals on each rule’s own support. The [margin replay](../docs/PROJECTION_WEIGHT_MARGIN.md) applies the proposed timing and alignment allowances. The same test command checks the two-component error and [uncertainty ellipse](../docs/PROJECTION_VECTOR_COVARIANCE.md) results in Section V.

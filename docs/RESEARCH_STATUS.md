@@ -8,6 +8,8 @@
 
 Section V-B shows that [five recordings](PROJECTION_CONCENTRATION.md) accounted for 51.72% of unshifted warnings from 11.86% of usable windows. Six accounted for 56.41% of new forward warnings from 13.94% of quiet windows. With the two sets fixed, they contributed 48.78% and 51.88% of those events over 64 further draws of the reports. All draws reused the same imagery.
 
+[Replacing the measured image point](PROJECTION_ANCHOR_GROUPS.md) reduced unshifted warnings from 391 to 197 in the five recordings and from 365 to 360 elsewhere. In the 10,312 windows quiet at both points, new forward warnings fell from 904 to 801. Six recordings still accounted for 462 of those 801 warnings. This comparison uses the simulated position at exposure and does not establish track identity.
+
 Section V-J reports [timing-only power](PROJECTION_AGE_DECISION.md). This calculation fixes the chance of mistaking a 100 ms delay for a speed-dependent rearward shift at 5% per nonempty sequence. For twelve scheduled updates and 100 ms standard deviation, the chance of identifying the shift when present was 93.32% with independent errors, 38.34% with half the variance shared and 25.95% with a common offset. These are conditional model probabilities. No independent timing device was evaluated.
 
 The [covariance sensitivity calculation](PROJECTION_AGE_CALIBRATION.md) in Section V-J shows why the 5% limit requires calibration. If the rule assumes independent errors but all reports share a single offset, it mistakes the delay for a displacement in 18.18% of nonempty four-update intervals and 30.16% of twelve-update sequences. These are model probabilities under delay, separate from the camera warning rate.
