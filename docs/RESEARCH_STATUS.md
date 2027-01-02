@@ -147,6 +147,8 @@ The [first-warning ellipse analysis](PROJECTION_VECTOR_ELLIPSE.md) found that al
 
 [Section V-G](../paper/manuscript.pdf#page=7) reports the [overlap in imagery](PROJECTION_SHARED_FRAMES.md) between two analyses. Of 188 large unshifted lateral estimates, 96 occurred at the first simultaneous warning and 92 later in the same histories. All 46 exposures used in the corresponding fits appeared among the 73 lateral exposures. The recording was the same in both analyses.
 
+The [planned comparison of axes](PROJECTION_VECTOR_AXES_PLAN.md) asks why the signed distance and fitted vector can disagree at the same warning. It separates the observations used, the estimator and the scoring direction. These are exploratory checks on the existing recordings.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.
