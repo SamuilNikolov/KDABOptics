@@ -298,14 +298,28 @@ class Tables(unittest.TestCase):
         self.assertIn('A discrepancy alone cannot establish spoofing', src)
         self.assertIn('projected simulated 1~Hz reports', src)
         self.assertIn('magnitude of the mean image residual in windows of four scheduled receipts', src)
-        self.assertIn(f"Of {int(control['windows']):,} windows,", src)
-        self.assertIn(f"{n:,} supported a comparison and {unshifted:,} produced a warning", src)
+        scheduled = int(control['windows'])
+        self.assertIn(f"Of {scheduled:,} windows, {n:,} supported a comparison.", src)
+        def percent(row):
+            return f"{100*int(row['warnings'])/scheduled:.1f}"+r'\%'
+        self.assertIn(f"Warnings occurred in {percent(control)} of all scheduled windows without displacement, "
+                      f"{percent(right)} with a 25~m shift to the aircraft's right and "
+                      f"{percent(ahead)} with an equal forward shift.", src)
+        body = src.split(r'\begin{abstract}')[1].split(r'\end{abstract}')[0].strip()
+        self.assertLessEqual(len(body.replace('~', ' ').split()), 250)
+        self.assertNotIn('\n\n', body)
+        methods = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
+        self.assertIn('Our primary outcome was the fraction of scheduled windows that warned.', methods)
+        self.assertIn('Unusable windows had no decision.', methods)
         for r in (right, ahead):
+            self.assertEqual(int(r['windows']), scheduled)
             self.assertEqual(int(r['matched']), n)
             self.assertEqual(int(r['matched_control']), unshifted)
+            self.assertEqual(unshifted+int(r['gained_alerts'])-int(r['lost_alerts']), int(r['warnings']))
         self.assertEqual(int(right['gained_alerts']), quiet)
-        self.assertIn(f"all {quiet:,} previously quiet windows", src)
-        self.assertIn(f"forward displacement triggered warnings in {int(ahead['gained_alerts']):,}", src)
+        self.assertIn(f"The rightward shift triggered warnings in all {quiet:,} previously quiet windows.", src)
+        self.assertIn(f"The forward shift introduced {int(ahead['gained_alerts']):,} warnings and cleared "
+                      f"{int(ahead['lost_alerts']):,} of the {unshifted:,} unshifted warnings.", src)
         conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
         self.assertGreater(quiet/int(ahead['gained_alerts']), 11.)
         self.assertIn('over eleven times as many warnings', conclusion)
@@ -366,9 +380,9 @@ class Tables(unittest.TestCase):
                       f"control warned at or before that decision. A warning with the correct sign occurred "
                       f"in {percent(0)} and {percent(1)} of all replays, respectively.", source('results'))
         self.assertEqual(round(rates[3][0]), round(rates[4][0]))
-        self.assertIn("The fitted displacement had the correct sign along the imposed shift at about "
-                      f"{round(rates[3][0])}" r"\% of first warnings for either direction. "
-                      f"Across all {c['scheduled']:,} three-window replays, this occurred in "
+        self.assertIn("The fitted component along the shift had the correct sign at about "
+                      f"{round(rates[3][0])}" r"\% of first warnings in either direction. "
+                      f"Across {c['scheduled']:,} replays, a warning with the correct sign occurred in "
                       f"{percent(1)} for the rightward shift and {percent(0)} for the forward shift.",
                       source('abstract'))
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
@@ -713,8 +727,10 @@ class Tables(unittest.TestCase):
         w = record('report_projection', axis='control', shift_m=0)
         c = record('projection_encounter', axis='control', shift_m=0)
         usable, warned = int(w['usable']), int(w['warnings'])
-        self.assertIn(f"Of {int(w['windows']):,} scheduled windows, {usable:,} were usable. "
-                      f"Unshifted reports triggered {warned} warnings ({100*warned/usable:.2f}"+r'\%)', outline)
+        scheduled = int(w['windows'])
+        self.assertIn(f"Of {scheduled:,} scheduled windows, {usable:,} were usable. "
+                      f"The {warned} unshifted warnings represent {100*warned/scheduled:.1f}"
+                      rf"\% of scheduled and {100*warned/usable:.1f}\% of usable windows.", outline)
         self.assertIn(f"Of {int(c['scheduled']):,} encounters, {c['any_warning']} warned without displacement "
                       f"and {int(c['unobserved']):,} lacked a usable window", outline)
         axes = ('along', 'right')
@@ -723,13 +739,16 @@ class Tables(unittest.TestCase):
         self.assertEqual(len({c['full_quiet_control'], *(r['full_quiet_control'] for r in encounters)}), 1)
         cells = [[s.strip() for s in line.removesuffix('\\\\').split('&')]
                  for line in outline.splitlines() if '&' in line]
-        self.assertEqual(len(cells), 6)
+        self.assertEqual(len(cells), 7)
         self.assertEqual(cells[0], ['Effect of a 25~m displacement', 'Forward', 'Rightward'])
-        self.assertEqual(cells[1], [f'New warnings in {usable-warned:,} quiet windows',
+        self.assertEqual(cells[1], [f'Warnings in {scheduled:,} scheduled windows',
+                                   *(rf"{x:,} ({100*x/scheduled:.1f}\%)"
+                                     for x in (int(r['warnings']) for r in windows))])
+        self.assertEqual(cells[2], [f'New warnings in {usable-warned:,} quiet windows',
                                    *(f"{int(r['gained_alerts']):,}" for r in windows)])
-        self.assertEqual(cells[2][0], 'Correct sign at first warning, among warned encounters')
-        self.assertEqual(cells[3][0], f"Correct sign at first warning, all {int(c['scheduled']):,} encounters")
-        self.assertEqual(cells[4], [f"New warnings in {int(c['full_quiet_control']):,} complete quiet encounters",
+        self.assertEqual(cells[3][0], 'Correct sign at first warning, among warned encounters')
+        self.assertEqual(cells[4][0], f"Correct sign at first warning, all {int(c['scheduled']):,} encounters")
+        self.assertEqual(cells[5], [f"New warnings in {int(c['full_quiet_control']):,} complete quiet encounters",
                                    *(f"{int(r['full_new']):,}" for r in encounters)])
         with (ROOT/'docs/metrics/projection_ideal.csv').open() as f:
             row, = [r for r in csv.DictReader(f) if (r['schedule'], r['coordinates'], r['contrast'],
@@ -1192,9 +1211,9 @@ class Tables(unittest.TestCase):
             if kind != 'at_70_mps':
                 self.assertIn(value, outline)
             if kind == 'velocity':
-                self.assertIn('An ideal observer knew the trajectory, nominal position epochs and error covariance. '
-                              'Using reported positions alone over twelve scheduled receipts, it distinguished '
-                              f'the two equally likely alternatives with probability {value}.', abstract)
+                self.assertIn('Given the trajectory, nominal epochs and error covariance, an ideal observer '
+                              'using positions alone distinguished these equally likely alternatives over '
+                              f'twelve scheduled receipts with probability {value}.', abstract)
                 low, high = [float(r['correct_pct_omit_passage_'+k]) for k in ('low', 'high')]
                 self.assertIn(f"{low:.2f}--{high:.2f}"+r'\%', ideal)
 
@@ -1379,7 +1398,7 @@ class Tables(unittest.TestCase):
                       f"giving at least {float(late['low']):.2f} points", body)
         self.assertIn(f"bounds on oblique control warnings were then {late['oblique']['control_always']} "
                       f"and {late['oblique']['control_possible']}", body)
-        self.assertIn(f"With a {px:.2f}-pixel error bound the gain was at least {float(early['low']):.2f} "
+        self.assertIn(f"A {px:.2f}-pixel error bound left a gain of at least {float(early['low']):.2f} "
                       f"percentage points over {early['near']['scheduled']:,} scheduled windows", outline)
 
     def test_shared_gaps_and_site_limits(self):

@@ -21,19 +21,20 @@ We selected a track from imagery alone and withheld a decision on ties. Each vie
 At 70~m/s on a straight approach, 100~ms of extra report age masks a 7~m forward shift.
 
 \parthead{III}{Simulation and paired comparisons}
-We simulated 55 recordings of nine nearly head-on passages at KDAB. All nine shared motion with detector development. We reused 864 simulated report histories. Stereo projections of other aircraft supplied 480 pooled age estimates.
+We reused 864 simulated report histories across 55 recordings of nine nearly head-on passages at KDAB. All nine shared motion with detector development. Analytical stereo projections of other aircraft supplied 480 pooled age estimates.
 
 \parthead{IV}{Statistical analysis}
 Each encounter had three windows of four scheduled 1~Hz receipts. New warnings required matched quiet controls.
 
 \parthead{V}{Results}
-\textbf{Coverage.} Of 15,840 scheduled windows, 11,102 were usable. Unshifted reports triggered 756 warnings (6.81\%). Of 5,280 encounters, 602 warned without displacement and 1,441 lacked a usable window.
+\textbf{Coverage.} Of 15,840 scheduled windows, 11,102 were usable. The 756 unshifted warnings represent 4.8\% of scheduled and 6.8\% of usable windows. Of 5,280 encounters, 602 warned without displacement and 1,441 lacked a usable window.
 
 \smallskip
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r r@{}}
 \toprule
 Effect of a 25~m displacement & Forward & Rightward\\
 \midrule
+Warnings in 15,840 scheduled windows & 1,625 (10.3\%) & 11,102 (70.1\%)\\
 New warnings in 10,346 quiet windows & 920 & 10,346\\
 Correct sign at first warning, among warned encounters & 691/1,098 (62.93\%) & 2,401/3,839 (62.54\%)\\
 Correct sign at first warning, all 5,280 encounters & 691 (13.09\%) & 2,401 (45.47\%)\\
@@ -43,7 +44,7 @@ Correct sign at 14~s, same 498 encounters with both warnings & 368 & 459\\
 \end{tabular*}
 \medskip
 
-\textbf{Detection.} The rightward shift produced more new warnings on all nine passages. The difference was 59.51 percentage points of scheduled windows (50.98--64.65 after single omissions). Over 64 repeats with new reports it averaged 59.74 points (standard deviation 0.36), or 51.40 points with equal passage weights. Five recordings supplied 391 of 756 unshifted warnings. Six supplied 519 of 920 new forward warnings.
+\textbf{New warnings.} The rightward shift introduced more warnings on all nine passages. The difference was 59.51 percentage points of scheduled windows (50.98--64.65 after single omissions). Over 64 repeats with new reports it averaged 59.74 points (standard deviation 0.36), or 51.40 points with equal passage weights.
 
 \textbf{Direction.} The rightward shift gave more correct signs per replay on eight passages and tied on one. Among warnings its fraction correct was lower on six. All 3,839 rightward fits had the correct sign across the mean bearing. Projecting them across the course reversed 1,438 signs. All 3,839 rightward warning ellipses excluded the origin, yet 3,630 spanned zero on the shift axis. One recording supplied 96 of 99 wholly negative rightward intervals. In 498 pairs, first warnings gave 402 correct forward and 286 correct rightward signs. The forward warning came later in 380.
 
@@ -54,7 +55,7 @@ Correct sign at 14~s, same 498 encounters with both warnings & 368 & 459\\
 With hypothetical age errors of 100~ms standard deviation, success rose to 94.29\% for independent errors and 69.16\% for a shared offset. At 5\% size, timing alone gave 93.32\% and 25.95\% power, respectively.
 
 \parthead{VI}{Interpretation and field validation}
-On ten paths, 25~m forward gave 160 new warnings near the course axis and 2,205 at an oblique site in 2,746 windows with quiet controls at both sites (exact points). With a 4.41-pixel error bound the gain was at least 40.90 percentage points over 2,880 scheduled windows. Allowing one gap per four requests lowered the bound to 921 windows.
+With exact projections on ten paths, 25~m forward gave 160 new warnings near the course axis and 2,205 at an oblique site in 2,746 windows with quiet controls at both sites. A 4.41-pixel error bound left a gain of at least 40.90 percentage points over 2,880 scheduled windows. Allowing one gap per four requests lowered the bound to 921 windows.
 
 For the proposed MicaPlex rooftop test, check pose, timing and identity. Bound the uncertainty in independent positions at the report epochs before comparing the estimate with zero.
 

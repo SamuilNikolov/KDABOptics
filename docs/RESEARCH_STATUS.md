@@ -2,7 +2,7 @@
 
 **Manuscript revision in progress.** The [paper](../paper/manuscript.pdf) separates three questions about a displacement in simulated reports. [All nine passages](TRAINING_PHASE.md) shared motion with detector development.
 
-* **Detection.** The [scheduled warning counts](PAPER_EVIDENCE.md#how-to-read-table-i) were 756 of 15,840 unshifted, 1,625 for 25 m forward and 11,102 for 25 m rightward. Among the 11,102 usable windows, the forward shift introduced 920 warnings and cleared 51. The rightward shift introduced 10,346 and cleared none.
+* **Detection.** The [abstract](../paper/manuscript.pdf#page=1) and [outline](../paper/outline.pdf) now report warnings per scheduled window. Of 15,840 windows, [756 warned without displacement](PAPER_EVIDENCE.md#how-to-read-table-i) (4.8%), 1,625 with 25 m forward (10.3%) and 11,102 with 25 m rightward (70.1%). Among the 11,102 usable windows, the forward shift introduced 920 warnings and cleared 51. The rightward shift introduced 10,346 and cleared none.
 * **Direction.** Among replays that warned, the [first fit](PROJECTION_VECTOR_SCHEDULE.md) recovered the sign on 691 of 1,098 forward trials (62.93%) and 2,401 of 3,839 rightward trials (62.54%). These are different samples. Even with exact bearings at the position epochs, the [median absolute error](PROJECTION_VECTOR_LIMITS.md) along the mean bearing on unshifted encounters was 71.58 m.
 * **Attribution.** The [50.56% probability](PROJECTION_IDEAL.md) applies to an ideal observer choosing between two equally likely explanations for twelve scheduled receipts. The alternatives were 100 ms of added age and a rearward shift proportional to speed. This calculation assumes a known trajectory and error model. A disagreement alone cannot establish spoofing.
 

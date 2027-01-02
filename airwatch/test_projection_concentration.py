@@ -50,7 +50,7 @@ class ConcentrationTests(unittest.TestCase):
     def test_manuscript_recording_shares(self):
         folder = HIST.parents[2]/'paper'
         results = (folder/'sections/results.tex').read_text(encoding='utf8')
-        outline = (folder/'outline.tex').read_text(encoding='utf8')
+        guide = (folder/'README.md').read_text(encoding='utf8')
         paragraph, = [s for s in results.split('\n\n') if s.startswith('Five recordings supplied')]
         rows = published()
         for endpoint, label in [('control', 'unshifted'), ('forward', 'new forward')]:
@@ -62,7 +62,7 @@ class ConcentrationTests(unittest.TestCase):
                           f"of {windows} windows but {events}", paragraph)
             self.assertIn(f"{r['repeat_opportunity_pct']:.2f}\\%", paragraph)
             self.assertIn(f"{r['repeat_event_pct']:.2f}\\%", paragraph)
-            self.assertIn(events, outline)
+            self.assertIn(f"{count} recordings supplied {events}", guide)
             self.assertIn(f"{r['event_pct']:.2f}%", (HIST.parents[1]/'PROJECTION_CONCENTRATION.md')
                           .read_text(encoding='utf8'))
 

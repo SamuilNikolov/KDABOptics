@@ -44,7 +44,7 @@ The twelve-page draft uses US Letter, two columns and the prescribed margins. Th
 
 ## Detailed checks on the reported results
 
-The [paper](main.tex) uses separate LaTeX files for each section. The [abstract](sections/abstract.tex) gives coverage and unshifted warnings before comparing displacements. The [conclusion](sections/conclusion.tex) distinguishes the sign across the mean camera bearing from the sign across the aircraft course. The author block is provisional.
+The [paper](main.tex) uses separate LaTeX files for each section. The [abstract](sections/abstract.tex) and [outline](outline.pdf) give the warning fraction over all 15,840 scheduled windows before separating gains from existing warnings. The [primary protocol](../docs/PROJECTION_PLAN.md) keeps the 4,738 unavailable windows in that denominator. Section IV-A defines the two rates in Table I. The [conclusion](sections/conclusion.tex) distinguishes the sign across the mean camera bearing from the sign across the aircraft course. The author block is provisional.
 
 ### Direction and distance at first warning
 
@@ -127,7 +127,7 @@ The [timing-only calculation](../docs/PROJECTION_AGE_DECISION.md) in Sections IV
 
 Sections IV-H and V-J evaluate the cutoff for independent errors when the entire timing error is shared. The [covariance check](../docs/PROJECTION_AGE_CALIBRATION.md) keeps the timing cutoff calibrated to one common variance fraction and evaluates it under another. Run `python -B -S -m airwatch.projection_age_calibration` for the 90 combinations of horizon, precision and assumed and actual common fractions. Each entry gives the rate under both hypotheses, conditional on receipt and per scheduled sequence.
 
-Sections IV-F and V-B use the [recording counts](../docs/PROJECTION_CONCENTRATION.md) to identify how much of the response came from a few recordings. The checks reconstruct the number needed for half the warnings, keep all ties at that boundary, and compare the selected share of events with its share of eligible windows on the original reports and 64 further draws.
+Sections IV-F and V-B use the [recording counts](../docs/PROJECTION_CONCENTRATION.md) to identify how much of the response came from a few recordings. Five recordings supplied 391 of 756 unshifted warnings. Six recordings supplied 519 of 920 new forward warnings. The checks reconstruct the number needed for half the warnings, keep all ties at that boundary, and compare the selected share of events with its share of eligible windows on the original reports and 64 further draws.
 
 The [paired substitution analysis](../docs/PROJECTION_ANCHOR_GROUPS.md) keeps both recording selections fixed. Panel A of Table II compares unshifted decisions on all 11,102 usable windows. Panel B compares forward decisions on the 10,312 windows quiet at both points. Its 904 measured warnings and the 904 in the separate timing comparison use different eligibility rules. Run `python -B -S -m airwatch.projection_anchor_groups` to separate changes of control eligibility from changes to the forward decision.
 
