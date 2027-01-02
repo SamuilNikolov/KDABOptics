@@ -1,12 +1,11 @@
 """Count timing opportunities on a private rooftop manifest, without reading any positions."""
-import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 import json
 from math import fsum
 from pathlib import Path
 
-from .rooftop_manifest import audit, require, unique_pairs
+from .rooftop_manifest import PrivateParser, audit, reject_constant, require, unique_pairs
 
 
 @dataclass(frozen=True)
@@ -93,15 +92,6 @@ def coverage(manifest):
     require(all(report['counts'][key] == value for key, value in totals.items()))
     # Do not release a split table when the same group appears on both sides.
     return dict(manifest=report, by_split=None if report['split_conflicts'] else summary)
-
-
-def reject_constant(_):
-    raise ValueError('invalid number')
-
-
-class PrivateParser(argparse.ArgumentParser):
-    def error(self, message):
-        self.exit(1, 'Invalid arguments. See --help for the required inputs.\n')
 
 
 def main(argv=None):

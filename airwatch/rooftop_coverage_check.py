@@ -7,8 +7,8 @@ from pathlib import Path
 import sqlite3
 import zlib
 
-from .rooftop_coverage import History, PrivateParser, summarize
-from .rooftop_manifest import require
+from .rooftop_coverage import History, summarize
+from .rooftop_manifest import PrivateParser, require
 
 
 def counts(mask, codes):

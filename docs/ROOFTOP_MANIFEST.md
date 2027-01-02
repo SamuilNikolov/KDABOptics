@@ -1,5 +1,7 @@
 # Checking a private rooftop session before analysis
 
+For the pilot use [version 2 with per-update timing evidence](ROOFTOP_EPOCH.md). It derives each position interval from a documented timestamp or a bound on age at first receipt. The version 1 format below remains supported for checking declared intervals and reproducing earlier tests.
+
 Run the [manifest check](../airwatch/rooftop_manifest.py) with Python 3.11 or later. This checks the timing and completeness of a proposed recording series under the [rooftop protocol](ROOFTOP_VALIDATION.md). No field records were used. The output cannot establish that the camera saw the intended aircraft or that the aircraft position was wrong.
 
 ```powershell

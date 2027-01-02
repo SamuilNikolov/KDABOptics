@@ -31,6 +31,8 @@ The [joint sensitivity analysis](PROJECTION_ALIGNMENT.md) applied both proposed 
 
 ## 3. Preserve the time represented by each report
 
+Use the [version 2 timing record](ROOFTOP_EPOCH.md) for the pilot. Preserve the clock conversion and timestamp allowances separately. Link each new position to an independently documented epoch or a bound on age at first receipt. If neither exists, retain the slot as undated. The [simulation audit](PROJECTION_CLOCK_AUDIT.md) shows why even a close match to the requested image time is insufficient.
+
 The U.S. ADS-B Out requirement specifies **at least** one position and velocity transmission per second in flight or moving on the surface. Its total measurement-to-transmission limit is 2.0 s, with compensation required for latency above 0.6 s. Those limits do not establish receiver or API delivery time. The simulated 1 Hz cadence, 500 ms common age, jitter and loss are experiment settings. [14 CFR § 91.227(e)](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-C/section-91.227#p-91.227(e))
 
 Prefer a local timestamped receiver log. Preserve every raw observation before making a 1 Hz subset. Separately record the represented position epoch or its bounds, transmission or receiver timestamp where available, source update, publication, local receipt and processing completion. Record the timestamp basis and precision for each. Preserve coordinate and altitude semantics, velocity, source type, integrity fields if available, duplication, gaps and association uncertainty. Do not populate unknown fields from a different clock.

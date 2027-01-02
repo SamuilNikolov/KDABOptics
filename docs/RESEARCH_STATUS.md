@@ -1,4 +1,4 @@
-# Research status · 1 January 2027
+# Research status · 2 January 2027
 
 **Manuscript revision in progress.** The ten-page simulation paper now traces the age correction from other aircraft to each requested frame. Section V-I distinguishes the timing of the chosen image from the epoch represented by the position. [Table V](VIEW_AGE_MARGIN.md) examines a separate analytical comparison. All changes in the oblique view under added age for the lateral shifts came from the four faster paths, which also had the longest midpoint ranges by design.
 
@@ -33,7 +33,7 @@ At the oblique site, 100 ms of unreported age also [changed warnings for lateral
 
 The [threshold margin check](VIEW_AGE_MARGIN.md) traced all these changes to the four paths with greater speed and longer midpoint range. For the opposed shift the nominal score had a median of 6.16 on those paths and 11.57 on the other six. The change in the residual vector had a median length of about 1.46 units in both groups.
 
-The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [example session](ROOFTOP_MANIFEST.md) is synthetic. An independent reference trajectory is necessary for absolute position errors.
+The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [version 2 timing example](ROOFTOP_EPOCH.md) derives a position interval per update from a separate timestamp or an independent bound on age at first receipt. All examples are synthetic. An independent reference trajectory is necessary for absolute position errors.
 
 ## Verification
 
@@ -44,6 +44,7 @@ python -B -S -m airwatch.paper_audit
 python -B -S -m unittest airwatch.test_paper_package airwatch.test_projection_figure airwatch.test_bearing_figure
 python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_onset_figure airwatch.test_projection_support_figure
 python -B -m unittest airwatch.test_rooftop_manifest airwatch.test_landmarks airwatch.test_align_exposures airwatch.test_image_session
+python -B -S -m unittest airwatch.test_rooftop_epoch airwatch.test_rooftop_boundary airwatch.test_rooftop_coverage airwatch.test_rooftop_interval
 python -B -m unittest airwatch.test_projection_clock_audit airwatch.test_lag_motion airwatch.test_lag_pool airwatch.test_pixel_clock airwatch.test_report_projection
 python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay airwatch.test_single_schedule airwatch.test_view_geometry
 python -B -m unittest airwatch.test_view_panel airwatch.test_view_panel_stats airwatch.test_view_bearing airwatch.test_view_onset
