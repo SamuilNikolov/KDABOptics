@@ -69,7 +69,8 @@ class RotationTests(unittest.TestCase):
     def test_public_table_and_weighting(self):
         totals, cells = course.summarize(self.rows, self.groups)
         doc = (course.ROOT.parent/'PROJECTION_COURSE.md').read_text(encoding='utf-8')
-        lines = [line for line in doc.splitlines() if line.startswith('| ')][1:]
+        section = doc.split('## Which windows changed', 1)[1].split('\n## ', 1)[0]
+        lines = [line for line in section.splitlines() if line.startswith('| ')][1:]
         self.assertEqual(len(lines), 9)
         for angle, line in zip(course.ANGLES, lines, strict=True):
             cell = cells[angle]
@@ -91,6 +92,38 @@ class RotationTests(unittest.TestCase):
             expected += [round(float(cell[k]), 2) for k in
                          ('scheduled_pp', 'quiet_pp', 'equal_pp', 'omit_min', 'omit_max')]
             self.assertEqual(numbers, expected)
+
+    def test_nested_angles_from_sets(self):
+        study = course.nested(self.rows)
+        doc = (course.ROOT.parent/'PROJECTION_COURSE.md').read_text(encoding='utf-8')
+        section = doc.split('## How much rotation', 1)[1].split('\n## ', 1)[0]
+        lines = [line for line in section.splitlines() if line.startswith('| ')][1:]
+        for arm in course.NAMES:
+            flags = [r[arm] for r in self.rows if r['control'] == 'Q' for _ in range(int(r['windows']))]
+            positives = [{j for j, v in enumerate(flags) if v[i] == 'W'} for i in range(9)]
+            keep = positives[4]
+            for k, (line, angle) in enumerate(zip(lines, [1, 2, 5, 10], strict=True), 1):
+                cell = study[arm][angle]
+                grid = positives[4-k:5+k]
+                left, right = grid[0], grid[-1]
+                joint = positives[4] & left & right
+                all_samples = set.intersection(*grid)
+                any_sample = set.union(*grid)
+                self.assertEqual(cell['endpoint_excess'], len(joint-all_samples))
+                self.assertEqual(cell['throughout'], len(all_samples))
+                self.assertEqual(cell['first_loss'], len(keep-all_samples))
+                self.assertEqual(cell['interior_only'], len(any_sample-left-right))
+                self.assertEqual(cell['any'], len(any_sample))
+                if arm == 'forward':
+                    numbers = [int(x.replace(',', '')) for x in line.strip('|').split('|')]
+                    self.assertEqual(numbers, [angle, len(joint), len(all_samples), len(keep-all_samples),
+                                               len(joint-all_samples), len(any_sample)])
+                else:
+                    self.assertEqual(len(all_samples), 10346)
+                keep = all_samples
+        outer = study['forward'][10]
+        self.assertEqual((outer['negative_return'], outer['positive_return']), (1, 2))
+        self.assertEqual(outer['endpoint_excess'], 3)
 
     def test_reject_inconsistent_totals_and_corrupt_masks(self):
         for key, bad in [('control', 'Q'), ('windows', '4449'), ('pairs', '1'), ('forward', '----Q----'),

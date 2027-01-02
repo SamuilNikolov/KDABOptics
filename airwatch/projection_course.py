@@ -126,6 +126,43 @@ def rotation(angle):
     return ((cos(a), sin(a)), (-sin(a), cos(a)))
 
 
+def nested(rows):
+    """Test both outer angles and every sampled interior angle on the original gain set."""
+    totals, per = pooled(rows)
+    require(ANGLES == tuple(-a for a in reversed(ANGLES)))
+    result = {}
+    for arm in NAMES:
+        cells = {}
+        previous = per[0][arm]
+        for offset, angle in enumerate(ANGLES[ZERO+1:], 1):
+            c = Counter()
+            for row in rows:
+                if row['control'] != 'Q' or not common(row['control'], row['forward'], row['right']):
+                    continue
+                v = row[arm][ZERO-offset:ZERO+offset+1]
+                n = int(row['windows'])
+                c['any'] += n*('W' in v)
+                c['interior_only'] += n*('W' in v and v[0] == v[-1] == 'Q')
+                if v[offset] != 'W':
+                    continue
+                c['endpoints_'+v[0]+v[-1]] += n
+                c['throughout'] += n*('Q' not in v)
+                c['negative_return'] += n*(v[0] == 'W' and 'Q' in v[:offset])
+                c['positive_return'] += n*(v[-1] == 'W' and 'Q' in v[offset+1:])
+                c['endpoint_excess'] += n*(v[0] == v[-1] == 'W' and 'Q' in v)
+            require(sum(c['endpoints_'+k] for k in ('QQ', 'QW', 'WQ', 'WW')) == per[0][arm])
+            require(c['endpoints_WW']+c['endpoints_WQ'] == per[-angle][arm+'_retained'])
+            require(c['endpoints_WW']+c['endpoints_QW'] == per[angle][arm+'_retained'])
+            require(c['endpoints_WW'] == c['throughout']+c['endpoint_excess'])
+            require(c['throughout'] <= previous and c['any'] >= per[0][arm])
+            c['first_loss'] = previous-c['throughout']
+            previous = c['throughout']
+            cells[angle] = c
+        require(previous == totals[arm+'_always'] and c['any'] == totals[arm+'_ever'])
+        result[arm] = cells
+    return result
+
+
 def projections(lens, reports, anchors):
     """Compare the original lens calculation with direct perspective division at every angle."""
     import numpy as np
@@ -255,6 +292,9 @@ def main():
     print(dict(totals))
     for k, cell in per.items():
         print(k, {name: round(float(v), 4) if isinstance(v, Fraction) else v for name, v in cell.items()})
+    for arm, nested_cells in nested(read(paths[0])).items():
+        for k, cell in nested_cells.items():
+            print(arm, 'through', k, dict(cell))
 
 
 if __name__ == '__main__':

@@ -30,6 +30,21 @@ At −10° the total fell by only 57, yet 797 of the original gains disappeared 
 
 These are paired comparisons on the original histories. The values at zero refer to that one set of histories, whereas the paper also reports averages over 64 sets. The omission ranges describe the mix of passages. They are not confidence intervals. The nine rotations impose no distribution on actual course error, and persistence on this grid gives no guarantee between angles. Changing the course of the offset leaves the simulated motion, measured images and camera pose unchanged.
 
+## How much rotation changes the warning set?
+
+Restrict the comparison first to zero and ±1°, then add the two signs of 2°, 5° and 10° in turn. At each step **both ends** counts original forward gains that warn at both new angles. **Throughout** requires a warning at every angle sampled so far. **First loss** counts original gains that fail the latter test for the first time at this step. **Excess** counts original gains that warn at both ends but fail at an intermediate angle. The final column includes all 10,346 quiet controls, even those with no forward warning at zero.
+
+| Outer angle (°) | Both ends | Throughout | First loss | Excess | Any sampled angle |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 732 | 732 | 188 | 0 | 1,146 |
+| 2 | 593 | 593 | 139 | 0 | 1,369 |
+| 5 | 318 | 318 | 275 | 0 | 2,095 |
+| 10 | 62 | 59 | 259 | 3 | 3,474 |
+
+Of the 920 original gains, 188 failed to warn at one sign of 1°. At −1° the warning disappeared in 160 windows and at +1° in 28, with no overlap. At the widest span three windows warned at zero and both endpoints but lost the warning at an intermediate angle. One regained the warning toward −10° and two toward +10°. Thus even a check at zero and both extremes can overstate persistence. All 10,346 rightward gains persisted on every grid.
+
+This breakdown uses only the [published frequencies](metrics/projection_course.csv) and was chosen after the nine-angle comparison. It does not show that the warning persisted between successive samples.
+
 ## Reproduction
 
 ~~~text

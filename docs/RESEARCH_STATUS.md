@@ -34,6 +34,8 @@ Section VI-D now specifies the [survey check](ROOFTOP_PROJECTION.md#checking-the
 
 In Section VI-D the [course sensitivity comparison](PROJECTION_COURSE.md) rotates the axes used to impose each 25 m shift. Of the original 920 forward gains, 59 persisted at all nine angles. At 10° counterclockwise the net decrease of 57 combined 797 losses and 740 additions. Rightward gains remained at 10,346 throughout. No report changed membership. This simulation does not measure actual course error.
 
+The [smaller offsets](PROJECTION_COURSE.md#how-much-rotation-changes-the-warning-set) retained 732 original forward gains at both signs of 1°. Checking only zero and both signs of 10° gave 62 persistent gains. Three of these failed at an intermediate sampled angle.
+
 The [score decomposition](PROJECTION_OMIT.md#how-exposure-choice-enters-the-warning-score) explains why the change in the unshifted score cannot account for all of the changes after displacement. The control score decreased in 33 of the 215 newly warned forward comparisons and increased in 23 of the 144 cleared rearward comparisons. In these cases the interaction between measured image motion and projected displacement reversed the sign of the change.
 
 [Reversing the 25 m displacement](PROJECTION_OMIT.md#reversing-the-direction-of-displacement) reversed which correction triggered a warning. The larger correction alone warned in all 215 forward disagreements. The smaller alone warned in all 144 rearward disagreements. The two sets overlapped in 11 windows. On the same 7,089 windows with distinct alignment errors and quiet controls, the more accurate exposure timing gave 37 more forward warnings and 52 fewer rearward warnings.
