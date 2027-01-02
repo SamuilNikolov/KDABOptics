@@ -45,6 +45,8 @@ The first two probability columns below use $s_t=100$ ms. The last column gives 
 
 Here “correct” means declaring displacement when the displacement alternative holds. At $c=1$ the conditional probability is identical at both horizons. The slight difference per schedule comes entirely from the three empty intervals. For $c=0$ the additional reports reduce the error of the mean, and the change from four to twelve scheduled updates is appreciable. Even indefinitely many reports cannot bring the mean's standard deviation below $s_t\sqrt c$. At 90% power with a 5% false declaration probability, the corresponding conditional limit for $s_n$ is $100/[\Phi^{-1}(0.95)+\Phi^{-1}(0.90)]$, about 34.17 ms.
 
+The [covariance sensitivity calculation](PROJECTION_AGE_CALIBRATION.md) asks what happens when the assumed and actual common fractions differ. Using an independence cutoff for a shared offset raised the conditional probability of declaring displacement under delay from 5% to 30.16% over twelve scheduled reports.
+
 ## Interpretation for the rooftop study
 
 The [equal-prior calculation](PROJECTION_TIME_INFORMATION.md) gives half credit on an empty interval and uses a midpoint cutoff for timing alone. It asks for the average probability of a correct choice across both explanations. Here the probability of mistaking a delay for a displacement is fixed conditional on each receipt count. The reported power concerns only the displacement alternative. Its 5% constraint is distinct from the rate of warnings on unshifted controls in Section VI-B.

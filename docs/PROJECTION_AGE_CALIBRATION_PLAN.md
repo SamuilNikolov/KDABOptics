@@ -1,0 +1,8 @@
+# Sensitivity to an incorrect timing covariance
+
+**KD-670.** The [5% calculation](PROJECTION_AGE_DECISION.md) used the same common variance fraction to choose the cutoff and to describe the measurement errors. Evaluate the rule when these fractions differ. This is a retrospective sensitivity calculation on the same simulated receipt counts.
+
+1. Keep the 100 ms delay, the two meanings of the timing observation, marginal error, Gaussian model and loss frequencies unchanged. Examine all combinations of assumed and actual common variance fractions 0, 0.5 and 1 at each of the five existing standard deviations and two horizons. Do not select by image coverage, position or warning.
+2. Compute the cutoff separately for each positive number received, using the assumed fraction. Hold this cutoff fixed while varying the actual fraction. Count a declaration under delay as a false displacement and one under displacement as a correct declaration. Report both probabilities per scheduled sequence and per nonempty sequence. An empty interval produces no declaration.
+3. Reconcile all 30 cases with correctly specified covariance against the previous study. Verify the one-report and fully shared limits, the ordering of false displacement probabilities and the result of holding the marginal error fixed across both hypotheses. Independently integrate the normal density using the original receipt counts.
+4. Report all results, including the loss of power from a conservative cutoff. Keep this modeled error probability distinct from optical warning rates and from the probability of a real interference event.

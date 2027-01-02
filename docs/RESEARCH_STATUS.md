@@ -8,6 +8,8 @@
 
 Section V-J reports [timing-only power](PROJECTION_AGE_DECISION.md). This calculation fixes the chance of mistaking a 100 ms delay for a speed-dependent rearward shift at 5% per nonempty sequence. For twelve scheduled updates and 100 ms standard deviation, the chance of identifying the shift when present was 93.32% with independent errors, 38.34% with half the variance shared and 25.95% with a common offset. These are conditional model probabilities. No independent timing device was evaluated.
 
+The [covariance sensitivity calculation](PROJECTION_AGE_CALIBRATION.md) shows why the 5% limit requires calibration. If the rule assumes independent errors but all reports share a single offset, it mistakes the delay for a displacement in 18.18% of nonempty four-update intervals and 30.16% of twelve-update sequences. These are model probabilities under delay, separate from the camera warning rate.
+
 Sections II-B and VI-D distinguish report applicability from the time at which coordinates were sampled. An accurate timestamp cannot by itself show that the position was current. If a timing source has the same distribution under delay and displacement, its power equals its false displacement probability. The [calculation](PROJECTION_AGE_DECISION.md) assumes the source actually responds to the added age.
 
 The [proposed rooftop audit](ROOFTOP_SOURCES.md) now checks which event each timestamp describes and records shared clock references. Removing six of twelve time bounds in the generated example leaves all three windows eligible because each retains two pairs. Three missing bounds in the same window instead reduce coverage to two windows. These are software checks only.
