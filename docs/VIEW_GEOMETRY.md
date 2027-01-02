@@ -6,6 +6,8 @@ These are analytical projections of points on [ten planned flight paths](VIEW_PA
 
 [Analysis plan](VIEW_GEOMETRY_PLAN.md) · [Window counts](metrics/view_geometry.csv) · [Paired view differences](metrics/view_geometry_contrast.csv) · [Timing changes by flight group](metrics/view_geometry_lag.csv)
 
+The [image localization analysis](VIEW_LOCALIZATION.md) relaxes the exact image assumption. With a one-unit bound on the error in the image point and nominal age correction, the oblique view gained at least 1,178 new warnings per 2,880 scheduled windows. The bound assumes correct association and availability.
+
 The [signed distance calculation](VIEW_BEARING.md) uses these same reports. An oblique camera increased the median absolute response of the distance from the bearing plane to a 25 m forward shift from 3.48 to 15.74 m.
 
 The [first-warning analysis](VIEW_ONSET.md) uses the same ten paths with the displacement starting six seconds into each history. By four seconds after a 25 m forward step, 693 of 960 histories had an incremental warning obliquely and 58 near the flight axis.

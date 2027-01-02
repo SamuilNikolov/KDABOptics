@@ -131,7 +131,7 @@ At the oblique site, 100 ms of unreported age also [changed warnings for lateral
 
 The [threshold margin check](VIEW_AGE_MARGIN.md) traced all these changes to the four paths with greater speed and longer midpoint range. For the opposed shift the nominal score had a median of 6.16 on those paths and 11.57 on the other six. The change in the residual vector had a median length of about 1.46 units in both groups.
 
-The [image localization plan](VIEW_LOCALIZATION_PLAN.md) asks whether the advantage of the oblique analytical view survives a bounded error in the image point. The [calculation](../airwatch/view_localization.py) tests whether the same perturbation can keep the original reports quiet and make the displaced reports warn. It assumes fixed observations and cannot establish tracking performance on the ten paths.
+An [image error of at most one scaled unit](VIEW_LOCALIZATION.md) leaves a lower limit of 40.90 percentage points on the oblique advantage for a 25 m forward shift. With 100 ms of extra report age this falls to 28.85 points, positive on seven of ten paths. At that age the bounds on unshifted warnings in the oblique view span 42 to 353. Neither the assumed error radius of about 4.414 pixels nor uninterrupted image availability has been established on these paths.
 
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [version 2 timing example](ROOFTOP_EPOCH.md) derives a position interval per update from a separate timestamp or an independent bound on age at first receipt. All examples are synthetic. An independent reference trajectory is necessary for absolute position errors.
 
@@ -198,6 +198,9 @@ python -B -S -m unittest airwatch.test_rooftop_epoch airwatch.test_rooftop_bound
 python -B -m unittest airwatch.test_projection_clock_audit airwatch.test_lag_motion airwatch.test_lag_pool airwatch.test_pixel_clock airwatch.test_report_projection
 python -B -S -m unittest airwatch.test_projection_true_time_summary airwatch.test_projection_true_time_joint airwatch.test_projection_true_time_repeats
 python -B -m unittest airwatch.test_projection_true_time airwatch.test_projection_repeats airwatch.test_projection_true_time_repeats_study
+python -B -S -m unittest airwatch.test_view_localization airwatch.test_view_localization_summary
+python -B -m unittest airwatch.test_view_localization_study
+
 python -B -m unittest airwatch.test_training_phase airwatch.test_single_replay airwatch.test_single_schedule airwatch.test_view_geometry
 python -B -m unittest airwatch.test_view_panel airwatch.test_view_panel_stats airwatch.test_view_bearing airwatch.test_view_onset
 python -B -m unittest airwatch.test_view_direction
