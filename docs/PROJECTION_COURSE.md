@@ -43,7 +43,7 @@ Restrict the comparison first to zero and ±1°, then add the two signs of 2°, 
 
 Of the 920 original gains, 188 failed to warn at one sign of 1°. At −1° the warning disappeared in 160 windows and at +1° in 28, with no overlap. At the widest span three windows warned at zero and both endpoints but lost the warning at an intermediate angle. One regained the warning toward −10° and two toward +10°. Thus even a check at zero and both extremes can overstate persistence. All 10,346 rightward gains persisted on every grid.
 
-This breakdown uses only the [published frequencies](metrics/projection_course.csv) and was chosen after the nine-angle comparison. It does not show that the warning persisted between successive samples.
+This breakdown uses only the [published frequencies](metrics/projection_course.csv) and was chosen after the nine-angle comparison. A [separate interval calculation](PROJECTION_COURSE_INTERVAL.md) found a quiet score between samples in one of the 59 forward gains retained on the full grid.
 
 ## Reproduction
 

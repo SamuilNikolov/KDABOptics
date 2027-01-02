@@ -12,7 +12,7 @@ CHECKS = (
     'projection_frame_support', 'projection_frame_phase', 'projection_clock_rules', 'projection_vector_sign',
     'projection_anchor_groups', 'projection_balance', 'rooftop_paired', 'rooftop_track', 'rooftop_score',
     'rooftop_projection', 'rooftop_landmarks', 'rooftop_direction',
-    'projection_course',
+    'projection_course', 'projection_course_interval',
     'projection_pick', 'projection_recorded', 'projection_donor', 'projection_omit', 'projection_omit_windows',
     'projection_omit_all', 'projection_omit_nearest', 'projection_omit_score', 'projection_omit_mix',
     'projection_age_decision', 'projection_age_calibration', 'rooftop_sources', 'projection_concentration',
