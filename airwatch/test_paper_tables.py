@@ -37,6 +37,25 @@ def table(stem):
 
 
 class Tables(unittest.TestCase):
+    def test_timing_control_selection(self):
+        from .projection_timing_selection import TABLE, check_selection, read
+        rows = check_selection(read(TABLE))
+        results = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        raw, new = [[-int(rows['along',scope,rule+'_change']['original']) for rule in ('estimated','exact')]
+                    for scope in ('raw','new')]
+        self.assertIn(f'total warnings fell by {raw[0]} and {raw[1]}, respectively', results)
+        self.assertIn(f'Counting only new warnings gave reductions of {new[0]} and {new[1]}', results)
+        avg = {scope: rows['along',scope,'pooled_pp']['average'] for scope in ('raw','new','quiet_minus_new')}
+        self.assertIn(f"averaged {avg['raw']:.2f} points for total forward warnings and "
+                      f"{avg['new']:.2f} for new warnings", results)
+        self.assertIn(f"increased the forward contrast for new warnings by {avg['quiet_minus_new']:.2f} "
+                      "percentage points", discussion)
+        for rule in ('estimated','exact'):
+            for time in ('before','after'):
+                self.assertEqual(rows['right','raw',rule+'_'+time], rows['right','raw','matched'])
+        self.assertIn('every matched window warned at both ages under both rules in all repeats', discussion)
+
     def test_paired_timing_repeat_contrast(self):
         from .projection_true_time_repeats import TABLE, read, verify
         data = verify(read(TABLE))

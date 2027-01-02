@@ -2,7 +2,9 @@
 
 **Manuscript revision in progress.** [Table IV](PROJECTION_TRUE_TIME.md) follows 9,992 simulated windows with four quiet controls. With an extra 100 ms of report age, a 25 m forward shift lost 241 warnings and gained none under estimated timing. Supplying the simulated position epochs for exposure selection gave 25 losses and 16 gains. Only ten windows lost a warning under both rules.
 
-The [64 further simulations](PROJECTION_TRUE_TIME_REPEATS.md) changed the target reports while preserving the original nine passages, optical tracks and donor clocks. The difference between the two changes in forward warning rate averaged 2.25 percentage points across repeats, with a standard deviation of 0.24. Giving the passages equal weight raised the mean to 3.99 points. Changes in unshifted warnings had no consistent sign. These comparisons cannot determine the cause of an observed discrepancy.
+The [64 further simulations](PROJECTION_TRUE_TIME_REPEATS.md) changed the target reports while preserving the original nine passages, optical tracks and donor clocks. With four quiet controls the difference between the changes in forward warning rate averaged 2.25 percentage points, with a standard deviation of 0.24. Giving the passages equal weight raised the mean to 3.99 points.
+
+The [control selection check](PROJECTION_TIMING_SELECTION.md) in Sections V-I and VI-A retains all matched reports. Counting every warning for 25 m forward gave a mean difference of 2.14 points. Counting only new warnings relative to each condition's control gave 1.90 points. All three comparisons gave positive differences in all repeats. For 25 m rightward, changes in new warnings came entirely from the controls. Changes in unshifted warnings had no consistent sign. These comparisons cannot determine the cause of a discrepancy.
 
 Section V-I also reports how often the images contributing to a warning fell within 50 ms of the simulated position epochs. Section VI-D proposes an independent [interval check](ROOFTOP_EPOCH.md) for the pilot. The synthetic timing records verify the procedure only.
 
@@ -49,8 +51,8 @@ All ten manuscript pages and the one-page outline were inspected after compilati
 python -B -S -m airwatch.paper_audit
 python -B -S -m airwatch.projection_epoch_support
 python -B -S -m unittest airwatch.test_projection_epoch_support
-python -B -S -m unittest airwatch.test_projection_true_time_summary
-python -B -m unittest airwatch.test_projection_true_time
+python -B -S -m unittest airwatch.test_projection_timing_selection
+python -B -m unittest airwatch.test_projection_timing_selection_study
 python -B -S -m unittest airwatch.test_paper_package airwatch.test_projection_figure airwatch.test_bearing_figure
 python -B -S -m unittest airwatch.test_paper_audit airwatch.test_projection_onset_figure airwatch.test_projection_support_figure
 python -B -m unittest airwatch.test_rooftop_manifest airwatch.test_landmarks airwatch.test_align_exposures airwatch.test_image_session

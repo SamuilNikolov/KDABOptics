@@ -3,7 +3,9 @@ In level flight at constant velocity, a delay and its equivalent rearward displa
 
 Cloete et al.\ estimated that their reference positions lagged the images by about 0.3~s and that calibration likely absorbed part of this delay~\cite{cloete}. We held camera pose fixed when varying report age.
 
-Table~\ref{tab:epoch} uses the simulated epoch to select an exposure. Table~\ref{tab:ageinfo} asks how well a separate age measurement could distinguish delay from displacement. Exposure and receipt times alone cannot supply it. In~(\ref{eq:ageinfo}), $V_n$ falls as $1/n$ for independent errors but stays constant for a shared offset.
+Requiring four quiet controls increased the forward contrast for new warnings by 0.36 percentage points on average. For 25~m rightward every matched window warned at both ages under both rules in all repeats. Any change in new warnings came entirely from the controls.
+
+Table~\ref{tab:epoch} uses the simulated epoch for exposure selection. Table~\ref{tab:ageinfo} asks whether an age measurement could distinguish delay from displacement. Exposure and receipt times alone cannot supply it. In~(\ref{eq:ageinfo}), $V_n$ falls as $1/n$ for independent errors but stays constant for a shared offset.
 
 The distance in~(\ref{eq:bearing}) uses the same image and report as the warning. It cannot confirm the warning independently. In the oblique view a purely forward shift changed this distance by a median magnitude of 15.74~m through the $d_F\sin\alpha_i$ term.
 
@@ -11,9 +13,9 @@ The sign of the delay term depends on aspect. For a northbound aircraft with a c
 
 Speed and range varied together. At each midpoint, horizontal travel in 100~ms divided by horizontal range was $0.1/43$. At equal aspect a 25~m shift subtended a smaller angle on the faster paths.
 
-Resolving ties raised coverage and control warnings. Independent labels could separate errors in track selection from errors in locating the aircraft in the image.
+Resolving ties raised coverage and control warnings. Independent labels could distinguish track selection errors from errors in image position.
 
-Differencing paired fits conceals uncertainty along the viewing ray. Adding a constant $\mathbf h$ on identical reports changes $\mathbf z$ by $A\mathbf h$. Since $GA=I$, the fitted difference recovers $\mathbf h$ regardless of initial error.
+Differencing paired fits conceals uncertainty along the viewing ray. For fixed $A$ of rank two, a constant report shift $\mathbf h$ changes the fit by $GA\mathbf h=\mathbf h$ regardless of initial error.
 
 At zero pitch and roll, $X_i$ and $Z_i$ in~(\ref{eq:projection}) are independent of height. Even with slight tilt the horizontal score missed nearly all height errors.
 

@@ -86,11 +86,11 @@ For actual age $\tau_i$ and requested image time $t_q=t_i-\hat{\tau}_i$, the int
 \[
  t_e-t_m=(t_e-t_q)+(\tau_i-\hat{\tau}_i).
 \]
-We measured $t_e-t_q$ and $t_e-t_m$ on the same matched requests before screening windows. A positive $t_e-t_m$ indicates an exposure later than the represented epoch. After scoring, we counted the contributing pairs satisfying $|t_e-t_m|\leq50$~ms in each usable window. This retrospective check left all decisions unchanged.
+We measured $t_e-t_q$ and $t_e-t_m$ before screening windows. After scoring, we counted pairs with $|t_e-t_m|\leq50$~ms in each usable window. This retrospective check left all decisions unchanged.
 
-In a separate replay we requested the exposure nearest $t_m$ instead of $t_q$. This supplied the exact simulated epoch, including jitter, while retaining the measured points on the original track. With 100~ms of added age, $t_m$ moved 100~ms earlier and $t_q$ stayed fixed. We required identical contributing reports under both rules at both ages.
+On the same optical track we then requested the exposure nearest the exact simulated epoch $t_m$, including jitter. With 100~ms of added age, $t_m$ moved 100~ms earlier while $t_q$ stayed fixed. We required identical contributing reports under both rules at both ages.
 
-Within each repeat we compared forward warning rates on windows with four quiet controls. For each timing rule we subtracted the rate at nominal age from that at increased age. We report the difference between these changes, exact minus estimated. We compared unshifted warnings on all matched windows.
+For each timing rule we subtracted the warning rate at nominal age from that at increased age. Within each repeat we took the difference between these changes, exact minus estimated. On all matched windows we counted unshifted warnings, displaced warnings and new warnings relative to each condition's own control. To compare the same initially quiet windows throughout, we also required all four controls to be quiet.
 
 We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested the grid and its midpoints and separately reversed the tie rule.
 
