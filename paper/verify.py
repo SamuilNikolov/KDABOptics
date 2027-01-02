@@ -8,7 +8,7 @@ CHECKS = (
     'paper_package', 'published_pages', 'paper_tables', 'paper_audit', 'paper_overview',
     'projection_figure', 'bearing_figure', 'projection_onset_figure', 'projection_support_figure',
     'projection_epoch_support', 'projection_true_time_summary', 'projection_true_time_joint',
-    'projection_true_time_repeats', 'projection_timing_selection', 'rooftop_nearest',
+    'projection_true_time_repeats', 'projection_timing_selection', 'rooftop_nearest', 'rooftop_phase',
     'projection_frame_support', 'projection_frame_phase', 'projection_clock_rules', 'projection_vector_sign',
     'projection_anchor_groups', 'projection_balance', 'rooftop_paired', 'rooftop_track', 'rooftop_score',
     'rooftop_projection', 'rooftop_landmarks', 'rooftop_direction', 'rooftop_first_sign', 'rooftop_warning',

@@ -147,6 +147,8 @@ The [threshold margin check](VIEW_AGE_MARGIN.md) traced all these changes to the
 
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [version 2 timing example](ROOFTOP_EPOCH.md) derives a position interval per update from a separate timestamp or an independent bound on age at first receipt. All examples are synthetic. An independent reference trajectory is necessary for absolute position errors.
 
+The [camera timing calculation](ROOFTOP_PHASE.md) for the pilot leaves a 15 ms allowance for separation of the two midpoints in the worked example. At exactly 30 frames/s with a complete track and perfectly periodic 1 Hz epochs, 90% of initial phases qualify in all three windows. With a fresh independent phase at each receipt the calculation would give 98.89%. These are ideal schedules. Field coverage and the stability of any warning require the measured timestamps.
+
 The [portable archive check](../paper/README.md#check-that-the-pdf-downloads-match-the-source-archive) reproduced the twelve manuscript pages and the outline from the published ZIP in a clean offline build. All thirteen page images matched at 120 dpi.
 
 The [rooftop sign protocol](ROOFTOP_FIRST_SIGN.md) defines the window cutoff, fit, numerical rank test and failure counts for Section VI-D. When the shifts applied to individual reports vary, the sign diagnostic is separate from the fixed-shift comparison in Fig. 3.
