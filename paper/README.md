@@ -199,6 +199,8 @@ To check a local rebuild, run `python -B paper/build.py Results/CheckA --source-
 
 ## What a new camera comparison would measure
 
+[Figure 4](manuscript.pdf#page=10) uses exact image points. The sensitivity analysis in [Section V-L](manuscript.pdf#page=11) allows one bounded image error in both comparisons. Subtract the near-axis upper count from the oblique lower count and divide by all 2,880 scheduled windows. The 2,746 windows with two quiet controls at zero error answer a different question. Section VI-C explains why the extremes need not occur together.
+
 The [bounded image calculation](../docs/VIEW_LOCALIZATION.md) varies the image point while keeping packet support and association fixed. Under a one-unit bound (about 4.414 pixels), the difference in new warnings between the oblique and near views is at least 40.90 percentage points nominally and 28.85 points with 100 ms of extra age. The [plan](../docs/VIEW_LOCALIZATION_PLAN.md) specifies how to apply the same image error to both report streams. Run `python -B -S -m airwatch.view_localization_summary` to recover the bounds from public counts or `python -B -m unittest airwatch.test_view_localization_study` to check all 90,976 supported cases with NumPy. No detector measurement on these ten paths is implied.
 
 Sections IV-I, V-L and VI-C distinguish two questions. The nine simulated passages compare a rightward and a forward shift in the same recorded view. The [analytical calculation](../docs/VIEW_GEOMETRY.md) holds the forward shift fixed and compares sites on ten different paths. The two percentage point differences use different samples and timing corrections. Subtracting them would have no direct interpretation.

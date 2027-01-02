@@ -263,30 +263,32 @@ With a common timing offset & 69.13 & 69.16\\
 \subsection{Information supplied by a separate age measurement}
 The ideal observer distinguished the delay from the original reports with probability 91.14\% over twelve scheduled receipts. Against the speed-dependent shift this fell to 50.56\% (50.49--50.62\% on omitting one passage). Against a fixed 7~m rearward shift it was 75.31\%.
 
-Table~\ref{tab:ageinfo} shows how age measurements changed the comparison with the speed-dependent shift. The schedules retained 8,744 of 10,368 positions. Over twelve receipts, timing alone came within 0.011 percentage points of the joint result at every listed variance fraction.
+With 8,744 of 10,368 positions retained, timing alone came within 0.011 percentage points of each joint result for twelve receipts (Table~\ref{tab:ageinfo}).
 
-At the 5\% limit on mistaking delay for displacement, we calculated power using timing alone ($s_t=100$~ms). Over twelve scheduled reports, power was 93.32\% with independent errors, 38.34\% with half the variance shared and 25.95\% with a common offset. Over four reports the probabilities were 57.01\%, 34.06\% and 25.92\%, including three empty intervals in 2,592. All 864 longer sequences contained reports.
+At the 5\% limit on mistaking delay for displacement, we tested timing alone ($s_t=100$~ms). Over twelve reports, power was 93.32\% with independent errors, 38.34\% with half the variance shared and 25.95\% with a common offset. Over four reports it was 57.01\%, 34.06\% and 25.92\%, counting three empty intervals in 2,592. All 864 longer sequences had reports.
 
-With a common offset but a cutoff set for independent errors, the probability of mistaking delay for displacement rose to 18.18\% over four scheduled reports and 30.16\% over twelve, conditional on at least one receipt. The corresponding powers were 53.31\% and 68.42\%.
+Assuming independence under a common offset raised the false displacement probability to 18.18\% over four scheduled reports and 30.16\% over twelve, conditional on at least one receipt. The corresponding powers were 53.31\% and 68.42\%.
 
 \subsection{Time to first warning}
 
 Of 5,280 histories, 1,512 lacked a baseline and 245 already warned. Of 3,523 quiet starts, 427 warned within 8~s without displacement. Within 4~s of a 25~m step, 268 forward and 3,375 rightward responses preceded the control. Ramp counts were 56 and 1,041.
 
-Over $[-125,+25]$~ms, 197 forward and 3,318 rightward step responses met the deadline at every offset. First warning times varied in 28 and 458 of these histories. In controls 171 of 187 warnings persisted by 4~s. Times exclude camera delivery and processing.
+Over $[-125,+25]$~ms, 197 forward and 3,318 rightward steps met the deadline throughout. First warning times varied in 28 and 458 of these histories. In controls 171 of 187 warnings persisted by 4~s. Times exclude delivery and processing.
 
-\subsection{Camera placement with exact image points}
-For 25~m forward, new warnings rose from 163 near the axis to 2,214 obliquely (Fig.~\ref{fig:ideal}). The gain was positive on all ten paths and averaged 71.2 percentage points over 2,880 windows (68.7--74.0 on single omissions). Packet loss precluded 37 comparisons. Unshifted counts were 82 and 88.
+\subsection{Camera placement and image error}
+With exact image points, new warnings for 25~m forward rose from 163 near the axis to 2,214 obliquely (Fig.~\ref{fig:ideal}). All paths gained, averaging 71.2 percentage points over 2,880 windows (68.7--74.0 on single omissions). Packet loss precluded 37 comparisons. Unshifted counts were 82 and 88.
 
 On 2,746 windows with identical reports and quiet controls at both sites, new forward warnings rose from 160 to 2,205. For 25~m rightward the count fell from 2,743 to 2,652. Of the 2,045 windows that gained a forward warning, 2,015 retained the rightward warning, 29 lost it and one had none at either site.
 
 Across all 2,843 usable windows, the median absolute change in~(\ref{eq:bearing}) for 25~m forward rose from 3.48 to 15.74~m. For 25~m rightward the median absolute error rose from 1.60 to 5.68~m.
 
-At the oblique site, 100~ms of extra age reduced new forward warnings to 1,622 of 2,880. Using receipt time alone gave 2,762 unshifted warnings.
+At the oblique site, 100~ms of extra age reduced new forward warnings to 1,622 of 2,880. Receipt time alone gave 2,762 unshifted warnings.
 
-By 4~s after a 25~m forward step, 58 of 960 histories had an incremental warning near the axis and 693 obliquely. The additional 100~ms reduced the latter count to 475.
+With $B=1$, the 25~m forward shift gave at least 1,664 new warnings in the oblique view and at most 486 near the axis. The difference was at least 40.90 percentage points. With the extra 100~ms these limits fell to 1,221 and 390, giving at least 28.85 points. The bounds on oblique control warnings were then 42 and 353.
 
-For the lateral comparison, 2,692 windows had four quiet controls. At the oblique site, extra age removed 636 of 2,612 warnings when the delay opposed the shift and added none. For the opposite shift it added 73 to the original 2,619 and removed none. All changes came from the four faster paths, two approaching and two receding. Near the axis one warning disappeared and one appeared.
+For a 25~m forward step with exact points, 58 of 960 histories warned before the control by 4~s near the axis and 693 obliquely. Extra age reduced the latter count to 475.
+
+For the lateral comparison, 2,692 windows had four quiet controls. At the oblique site extra age removed 636 of 2,612 warnings for the opposed shift and added 73 to the original 2,619 for the reinforced shift. All changes came from the four faster paths, two approaching and two receding. Near the axis one warning disappeared and one appeared.
 
 \begin{table}[t]
 \caption{Effect of 100~ms of additional report age on warnings for a 25~m lateral shift in the oblique view}
@@ -312,4 +314,4 @@ Each window contributes both shifts. A change is possible when $S-L<5\leq S+L$, 
 \end{minipage}
 \end{table}
 
-Median $L$ varied little with speed (Table~\ref{tab:margins}). Initial scores were higher on the slower paths, where only one decision could have changed. It did not.
+Median $L$ varied little by speed (Table~\ref{tab:margins}). No decision changed on the six slower paths.

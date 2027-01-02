@@ -1092,7 +1092,7 @@ class Tables(unittest.TestCase):
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         values = table('ageinfo')
         conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
-        self.assertIn(rf"{values['Positions alone'][1]}\% with equal priors. Adding hypothetical age "
+        self.assertIn(rf"{values['Positions alone'][1]}\% under equal priors. Adding hypothetical age "
                       rf"measurements with 100~ms standard deviation raised this probability to "
                       rf"{values['With independent timing errors'][1]}\% for independent errors but only "
                       rf"{values['With a common timing offset'][1]}\% for a shared offset", conclusion)
@@ -1194,7 +1194,7 @@ class Tables(unittest.TestCase):
 
     def test_camera_sites_and_same_reports(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        body = body.split(r'\subsection{Camera placement with exact image points}')[1]
+        body = body.split(r'\subsection{Camera placement and image error}')[1]
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         metrics = ROOT/'docs/metrics'
 
@@ -1243,9 +1243,35 @@ class Tables(unittest.TestCase):
         self.assertIn(f"{right['incremental_4s']} obliquely", body)
         self.assertIn(f"reduced the latter count to {older['incremental_4s']}", body)
 
+    def test_site_difference_with_bounded_image_error(self):
+        from math import radians, tan
+        from .view_localization_summary import TABLE, read, summarize
+
+        paper = ROOT/'paper'
+        methods = (paper/'sections/statistics.tex').read_text(encoding='utf8')
+        body = (paper/'sections/results.tex').read_text(encoding='utf8')
+        discussion = (paper/'sections/discussion.tex').read_text(encoding='utf8')
+        outline = (paper/'outline.tex').read_text(encoding='utf8')
+        px = 640/tan(radians(16.5/2))/1000
+        self.assertIn('With reports fixed, we translated both mean residuals together in each window', methods)
+        self.assertIn(f'$B=1$ ({px:.2f} pixels in a 1,280-pixel image)', methods)
+        self.assertIn('subtracting all possible near-axis gains from the guaranteed oblique gains', methods)
+        self.assertIn('assume correct association and no missed observations', discussion)
+        self.assertIn('All image positions in this figure are exact', body)
+        panel = summarize(read(TABLE))
+        early, late = (panel[c, 100] for c in ('nominal', 'late100'))
+        self.assertIn(f"at least {early['oblique']['new_always']:,} new warnings in the oblique view "
+                      f"and at most {early['near']['new_possible']} near the axis", body)
+        self.assertIn(f"at least {float(early['low']):.2f} percentage points", body)
+        self.assertIn(f"these limits fell to {late['oblique']['new_always']:,} and {late['near']['new_possible']}, "
+                      f"giving at least {float(late['low']):.2f} points", body)
+        self.assertIn(f"bounds on oblique control warnings were then {late['oblique']['control_always']} "
+                      f"and {late['oblique']['control_possible']}", body)
+        self.assertIn(f"With a {px:.2f}-pixel error bound the gain was at least {float(early['low']):.2f} "
+                      f"percentage points over {early['near']['scheduled']:,} scheduled windows", outline)
+
     def test_joint_site_changes(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
         folder = ROOT/'docs/metrics'
         with (folder/'view_direction.csv').open() as f:
             row, = [r for r in csv.DictReader(f) if (r['scope'], r['condition']) == ('within_age', 'nominal')]
@@ -1268,7 +1294,8 @@ class Tables(unittest.TestCase):
                   if (x['view'], x['axis'], x['shift_m'], x['condition']) == ('oblique', 'along', '25', 'nominal')]
         self.assertEqual(r['paired'], row['matched'])
         self.assertEqual((r['orientation_flips'], r['wrong_orientation']), ('0', '0'))
-        self.assertIn(f"median magnitude of {float(r['median_abs_change_m']):.2f}~m", discussion)
+        self.assertIn(r'median absolute change in~(\ref{eq:bearing}) for 25~m forward rose from ', body)
+        self.assertIn(f"to {float(r['median_abs_change_m']):.2f}~m", body)
 
     def test_lateral_shifts_at_two_ages(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')

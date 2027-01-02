@@ -127,28 +127,30 @@ We matched reports under both rules at both ages. Table~\ref{tab:epoch} requires
 
 \emph{Time to first warning.} For a step or 6~s ramp starting at 6~s we advanced the window at each receipt, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that receipt.
 
-With reports fixed we varied the common image request offset over $[-125,+25]$~ms, checking warnings and the 4~s deadline throughout.
+We checked the 4~s deadline for every common request offset in $[-125,+25]$~ms on fixed reports.
 
 \subsection{Distinguishing report age from displacement}
 For trajectory $\mathbf r(t)$, horizontal velocity $\mathbf v_H(t)$ and extra age $h=100$~ms we compared $\mathbf r(t_m-h)$ with $\mathbf r(t_m)-h\mathbf v_H(t_m)$. We also paired the earlier horizontal coordinates with height at $t_m$. Errors, exposures and losses were fixed.
 
 An ideal observer knew the trajectory, nominal epochs including jitter and Gaussian error covariance $\Sigma$. For mean difference $\boldsymbol\Delta$ at the received indices, $D_p^2=\boldsymbol\Delta^\mathsf{T}\Sigma^{-1}\boldsymbol\Delta$. With equal priors, projection onto the line joining the whitened means gives a midpoint rule~\cite{forney} with success probability $\Phi(D_p/2)$, where $\Phi$ is the standard normal distribution function.
 
-Hypothetical age increments had mean $h$ under delay and zero under displacement. Each timing error was the sum of a common offset and independent noise. Both were zero-mean Gaussian and independent of position errors. For standard deviation $s_t$ and shared variance fraction $c$, the variance of the mean over $n>0$ receipts and joint separation satisfy
+Hypothetical age increments had mean $h$ under delay and zero under displacement. Gaussian timing errors were independent of position errors. A common offset contributed a fraction $c$ of variance $s_t^2$ and independent noise the rest. For $n>0$ receipts the variance of the mean and joint separation satisfy
 \begin{equation}
  V_n=s_t^2\left(c+\frac{1-c}{n}\right),\qquad
  D^2=D_p^2+\frac{h^2}{V_n}.
  \label{eq:ageinfo}
 \end{equation}
-We averaged $\Phi(D/2)$ over 864 twelve-report schedules and separately over their 2,592 four-report windows regardless of image coverage (Table~\ref{tab:ageinfo}). An empty window contributed $1/2$.
+We averaged $\Phi(D/2)$ over 864 twelve-report schedules and 2,592 four-report windows regardless of image coverage (Table~\ref{tab:ageinfo}). Empty windows contributed $1/2$.
 
-For timing alone we declared displacement for a mean below $h-z\sqrt{V_n}$, $z=\Phi^{-1}(0.95)$. For $n>0$ this has probability 5\% under delay and $\Phi(h/\sqrt{V_n}-z)$ under displacement. Empty windows gave no decision. We also applied the $c=0$ cutoff at $c=1$.
+Using timing alone, we selected displacement for a mean below $h-z\sqrt{V_n}$, $z=\Phi^{-1}(0.95)$. For $n>0$ the test has size 5\% and power $\Phi(h/\sqrt{V_n}-z)$. We also applied the $c=0$ cutoff at $c=1$. Empty windows gave no decision.
 
 \subsection{Separate camera placement calculation}
-On ten other paths we projected exact positions from two sites at equal height. Midpoint horizontal range at both sites was 43~s times horizontal speed, giving 1,376--1,892~m on six paths at 32--44~m/s and 3,096--3,311~m on four at 72--77~m/s.
+On ten other paths we projected the aircraft origin from two sites at equal height. Midpoint range in the horizontal plane was 43~s times speed, or 1,376--1,892~m at 32--44~m/s (six paths) and 3,096--3,311~m at 72--77~m/s (four).
 
-The angle to the course axis was $5.4^\circ$--$13.6^\circ$ near the axis and $30.7^\circ$--$49.9^\circ$ obliquely. The sites shared a $16.5^\circ$ horizontal field and 96 histories per path. With a fixed 500~ms age correction we compared views for the same 25~m forward shift (Fig.~\ref{fig:ideal}).
+Angles to the course axis were $5.4^\circ$--$13.6^\circ$ and $30.7^\circ$--$49.9^\circ$. Both sites used a $16.5^\circ$ horizontal field, 96 histories per path and a 500~ms age correction for the 25~m forward shift (Fig.~\ref{fig:ideal}).
 
-At midpoint course and bearing, we classified 25~m lateral shifts as opposing or reinforcing the effect of 100~ms extra age on signed distance. We verified the sign against travel at each report and compared identical reports with quiet controls at both ages and sites.
+With reports fixed, we translated both mean residuals together in each window (Section IV-G). For $B=1$ (4.41 pixels in a 1,280-pixel image), we bounded the difference from below by subtracting all possible near-axis gains from the guaranteed oblique gains.
 
-Let $\mathbf{e}$ and $\mathbf{e}'$ be the scaled mean residual vectors in~(\ref{eq:score}) at nominal and increased age, with scores $S$ and $S'$. By the triangle inequality, $|S'-S|\leq L$, where $L=\|\mathbf{e}'-\mathbf{e}\|_2$. Hence a warning must persist if $S-L\geq5$ and a quiet decision must persist if $S+L<5$. We computed $L$ from both replays and compared possible and observed changes by speed group (Table~\ref{tab:margins}).
+For lateral shifts of 25~m we checked whether 100~ms of extra age opposed or reinforced the shift in signed distance at midpoint and at each report. We required matching reports and quiet controls at both ages and sites.
+
+For scaled mean residuals $\mathbf{e},\mathbf{e}'$ at the two ages, $|S'-S|\leq L=\|\mathbf{e}'-\mathbf{e}\|_2$ by the triangle inequality. Table~\ref{tab:margins} compares possible and observed changes by speed group.

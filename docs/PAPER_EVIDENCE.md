@@ -176,6 +176,8 @@ The [joint outcomes by direction and site](VIEW_DIRECTION.md) give the overlap b
 
 The [lateral timing comparison](VIEW_LATERAL_AGE.md) uses the same 2,692 windows. The [sign](../airwatch/view_aspect.py) is determined by the course relative to the bearing. Each path supplies both lateral shifts. The [counts](metrics/view_lateral_age.csv) report changes by left and right and by the sign relative to the added delay. Run `python -B -m airwatch.view_lateral_age` to repeat the calculation.
 
+[Section IV-I](../paper/manuscript.pdf#page=5) also treats the image point as uncertain. The [bounded calculation](VIEW_LOCALIZATION.md) uses the same translated image point for each control and its shifted copy. Under the one-unit bound, the difference in new forward warnings was at least (1,664 − 486) / 2,880, or 40.90 percentage points. At 100 ms of added age it was at least (1,221 − 390) / 2,880, or 28.85 points. [Section V-L](../paper/manuscript.pdf#page=11) gives both results separately from Fig. 4. The [320 aggregate rows](metrics/view_localization.csv) reproduce these bounds with `python -B -S -m airwatch.view_localization_summary`.
+
 The [margin diagnostic](VIEW_AGE_MARGIN.md) underlies Table VI. It compares each nominal score with the length of the residual change under added age. It uses the two previously defined speed groups and does not change the threshold. The [four oblique rows](metrics/view_age_margin.csv) group the same 2,692 windows twice, once per shift. The table tests reconcile gains and losses with the pooled lateral comparison for each sign. Recompute all twelve rows with `python -B -m airwatch.view_age_margin`.
 
 ```powershell
