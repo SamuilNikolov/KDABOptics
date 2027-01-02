@@ -90,6 +90,8 @@ The [rooftop distance protocol](../docs/ROOFTOP_DISTANCE.md) carries the signed 
 
 The [reference scoring rule](../docs/ROOFTOP_DISTANCE.md#scoring-a-bounded-reference) treats an interval spanning the 5 m limit as unresolved. Run `python -B -S -m unittest airwatch.test_rooftop_reference` for the [constructed examples](../airwatch/test_rooftop_reference.py). A missing independent position keeps the measured distance in the count of estimates but prevents a claim about its accuracy.
 
+The [precision analysis plan](../docs/PROJECTION_REFERENCE_PRECISION_PLAN.md) asks whether independent positions with bounded errors would establish that a measurement was within 5 m and closer to the transverse report discrepancy than zero. Run `python -B -S -m unittest airwatch.test_projection_reference_precision` to check the decisions against exact interval endpoints.
+
 The [optional reference review](../docs/ROOFTOP_DISTANCE.md#review-against-independent-positions) reads a separate file after scoring all streams. Run `python -B -S -m unittest airwatch.test_rooftop_review` to check the [constructed example](../docs/examples/synthetic_rooftop_reference.json). Changing the reference alters only the accuracy assessment. No rooftop observations entered the paper.
 
 In [Section VI-D](manuscript.pdf#page=12) the reference position applies at the report epoch. The [derivation](../docs/ROOFTOP_DISTANCE.md#what-independent-reference-positions-supply) shows how simultaneous bounds on reference errors propagate into the transverse component. It conditions on observed bearings and association. Validating the measured discrepancy requires an independent reference. To check the change in the estimate on fixed pairs, the imposed offset suffices.

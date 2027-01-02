@@ -163,6 +163,8 @@ The [paired rehearsal](ROOFTOP_DISTANCE.md#constructed-example) reports +9.96 m 
 
 The [proposed rooftop scoring rule](ROOFTOP_DISTANCE.md#scoring-a-bounded-reference) distinguishes measurements without an independent reference, unresolved error intervals and unavailable estimates. Seven [constructed checks](../airwatch/test_rooftop_reference.py) include all 625 combinations of four estimates across five outcome categories. The limits concern the recorded sample. No field data entered this calculation.
 
+The [reference precision plan](PROJECTION_REFERENCE_PRECISION_PLAN.md) distinguishes a reference centered on the simulated position from all allowed placements of that center. It sets out two comparisons on fixed observations. One asks whether the absolute error is within 5 m. The other asks whether the measurement is closer to the target than zero.
+
 The [private comparison](ROOFTOP_DISTANCE.md#review-against-independent-positions) can now apply these bounds after all warnings and measurements are fixed. The [integration checks](../airwatch/test_rooftop_review.py) cover missing observations, independent identities, a mismatched report epoch and changes to the reference trajectory. The supplied example is artificial.
 
 The [planned reference comparison](PROJECTION_NORMAL_REFERENCE_PLAN.md) evaluates both targets at the same simulated first warnings. It separates the distance of the aircraft origin from the measured ray at exposure, motion between epochs and the simulated position noise. The first calculation concerns the image measurement and can include an association error.
