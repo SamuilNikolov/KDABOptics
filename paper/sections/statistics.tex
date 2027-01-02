@@ -20,7 +20,7 @@ Across renderings we matched camera configuration, history and receipt indices. 
 \subsection{Sensitivity to track selection}
 We withheld a decision on ties, then tested every choice of one tied leader per recording, fixed across histories and displacements.
 
-We first required a common nearest exposure to isolate changes in image coordinates, then allowed each leader its own nearest exposure. The range of control warnings per usable window across assignments requires no assumption about which track followed the aircraft.
+We compared control warning rates across assignments on common exposures and with each leader's own nearest exposure. Neither comparison assumes a correct identity.
 
 \subsection{Alternative scores and thresholds}
 Exploratory scores used the horizontal and vertical components $x,y$ of the scaled mean residual. We tested $|x|$ and $\sqrt{x^2+(0.6y)^2}$. The weight 0.6 is the ratio of horizontal to vertical report error standard deviations. It neglects perspective and optical and timing errors.
@@ -71,9 +71,11 @@ With the bearings fixed, horizontal report errors contribute covariance $K$ to $
 Here $\sigma=3$~m and $\rho=0.9^5$. Indices retain gaps in the schedule. We tested the nominal 95\% ellipse, $\hat{\mathbf d}^\mathsf{T}C^{-1}\hat{\mathbf d}\leq-2\ln(0.05)$, and repeated the test with $\rho=0$. Both omit optical and timing errors.
 
 \subsection{Repeated measurements}
-Pooling gives greater weight to passages with more recordings or, for rates per usable window, more usable observations. We also averaged the nine passage rates equally and omitted each passage in turn. We drew 64 further sets of errors, losses and jitter, pairing the forward and rightward 25~m shifts. Omission ranges describe sensitivity to passage selection. Repeats retain the images and age estimates. Neither gives confidence limits for future flights.
+Each pooled rate weights passages by the number of windows in its denominator. We also weighted passages equally and omitted each in turn. We paired the 25~m shifts in 64 further sets of errors, losses and jitter, retaining the images and age estimates. Neither check gives confidence limits for new flights.
 
-For unshifted reports we used exact bearings at the simulated position epoch to compare $|\bar z|$ with $1.96s$, where $s^2=|I|^{-2}\sum_{i,j\in I}K_{ij}$. We retained the original image measurements for the warning and compared exceedance rates in warned and quiet windows.
+We ranked recordings by unshifted warnings and separately by new forward warnings at 25~m. In each ranking we retained recordings through the halfway point in cumulative warnings, including ties, and pooled their counts over the repeats.
+
+For unshifted reports we compared $|\bar z|$ from exact bearings at the position epochs with $1.96s$, where $s^2=|I|^{-2}\sum_{i,j\in I}K_{ij}$. We compared exceedances in warned and quiet windows, retaining the original image measurements for the warning.
 
 \subsection{Reference points and timing}
 We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain $\mathbf q(t)$. At exposure time $t_e$ and simulated position epoch $t_m$, the unshifted residual is

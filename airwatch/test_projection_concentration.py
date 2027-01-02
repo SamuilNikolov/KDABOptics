@@ -47,6 +47,25 @@ class ConcentrationTests(unittest.TestCase):
                 self.assertEqual(r['event_pct'], r['opportunity_pct'])
                 self.assertEqual(r['repeat_event_pct'], r['repeat_opportunity_pct'])
 
+    def test_manuscript_recording_shares(self):
+        folder = HIST.parents[2]/'paper'
+        results = (folder/'sections/results.tex').read_text(encoding='utf8')
+        outline = (folder/'outline.tex').read_text(encoding='utf8')
+        paragraph, = [s for s in results.split('\n\n') if s.startswith('Five recordings supplied')]
+        rows = published()
+        for endpoint, label in [('control', 'unshifted'), ('forward', 'new forward')]:
+            r = rows['recording', endpoint]
+            count = {5: 'Five', 6: 'Six'}[r['included']]
+            windows = 'usable' if endpoint == 'control' else 'quiet'
+            events = f"{r['selected']} of {r['total']} {label} warnings"
+            self.assertIn(f"{count} recordings supplied {r['opportunity_pct']:.2f}\\% "
+                          f"of {windows} windows but {events}", paragraph)
+            self.assertIn(f"{r['repeat_opportunity_pct']:.2f}\\%", paragraph)
+            self.assertIn(f"{r['repeat_event_pct']:.2f}\\%", paragraph)
+            self.assertIn(events, outline)
+            self.assertIn(f"{r['event_pct']:.2f}%", (HIST.parents[1]/'PROJECTION_CONCENTRATION.md')
+                          .read_text(encoding='utf8'))
+
     def test_supplement(self):
         text = (HIST.parents[1]/'PROJECTION_CONCENTRATION.md').read_text(encoding='utf8')
         for (u, e), r in published().items():

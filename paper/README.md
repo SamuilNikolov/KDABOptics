@@ -20,7 +20,7 @@ From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11
 
 The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.
 
-The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 6, 7, 9, 9 and 10. Figures 1–3 are introduced on pages 3, 3 and 6 and appear on pages 4, 5 and 8.
+The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 7, 7, 9, 9 and 10. Figures 1–3 are introduced on pages 3, 3 and 6 and appear on pages 4, 5 and 8.
 
 ## Build
 
@@ -55,7 +55,7 @@ The [timing-only calculation](../docs/PROJECTION_AGE_DECISION.md) in Sections IV
 
 Sections IV-H and V-J evaluate the cutoff for independent errors when the entire timing error is shared. The [covariance check](../docs/PROJECTION_AGE_CALIBRATION.md) keeps the timing cutoff calibrated to one common variance fraction and evaluates it under another. Run `python -B -S -m airwatch.projection_age_calibration` for the 90 combinations of horizon, precision and assumed and actual common fractions. Each entry gives the rate under both hypotheses, conditional on receipt and per scheduled sequence.
 
-The [recording counts](../docs/PROJECTION_CONCENTRATION.md) identify how much of the response came from a few recordings. The checks reconstruct the number needed for half the warnings, keep all ties at that boundary, and compare the selected share of events with its share of eligible windows on the original reports and 64 further draws.
+Sections IV-F and V-B use the [recording counts](../docs/PROJECTION_CONCENTRATION.md) to identify how much of the response came from a few recordings. The checks reconstruct the number needed for half the warnings, keep all ties at that boundary, and compare the selected share of events with its share of eligible windows on the original reports and 64 further draws.
 
 ## Other checks on the numerical results
 
