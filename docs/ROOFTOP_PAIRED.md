@@ -9,6 +9,8 @@ python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json 
 python -B -S -m unittest airwatch.test_rooftop_paired
 ~~~
 
+Use the [indexed outcomes](ROOFTOP_TRACK.md) for the pilot. The version 1 example below checks counts and masks only. Version 2 verifies the contributing exposure on the selected track as well.
+
 ## Inputs and ordering
 
 Use the version 2 manifest and timing source register for all splits, plus one private outcomes file in the form of the [constructed example](examples/synthetic_rooftop_paired.json). Keep field files under the ignored Results directory. The command reads the three files locally and prints only counts, rates and fixed categories. Do not publish small field groups without a separate disclosure review.
@@ -18,7 +20,7 @@ Use the version 2 manifest and timing source register for all splits, plus one p
 3. In each result, `mask` is the sum of 1, 2, 4 and 8 for included reports in chronological order within that four-slot window. For example, 5 retains the first and third slots. A missing comparison may use zero. Fewer than two reports requires a null score. Otherwise give a finite nonnegative score from Eq. (4) of the [paper](../paper/manuscript.pdf). The warning threshold includes five.
 4. The check reconstructs the bounded slots after timestamp screening. Only a subset of those slots may be scored. A failed geometry or clock check, missing timing provenance for the camera or receiver, an unresolved link, an unfrozen recording or a short optical selection prefix requires empty masks. An unsupported position epoch withholds that slot. The original timing inventory remains available separately.
 
-The comparison assumes the declared exposures and scores are correct. It cannot verify track identity, reconstruct the scores, or show that the nearest exposure for a detected track is the one in the recording inventory. Repeat the [interval check](ROOFTOP_INTERVAL.md) using the actual selected exposures. Count warning stability separately.
+The version 1 comparison accepts the declared exposures and scores. The [indexed version](ROOFTOP_TRACK.md) checks the selected frames. Both require separate checks of track identity, the scores and [warning stability](ROOFTOP_INTERVAL.md).
 
 ## Interpreting the constructed example
 

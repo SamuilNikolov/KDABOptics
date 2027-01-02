@@ -9,6 +9,7 @@ from .rooftop_manifest import (PrivateParser, camera_clock, fields, geometry, in
                                label, number, packets, receive, require)
 from .rooftop_schedule import SECOND, inventory
 from .rooftop_sources import load, screen_sources
+from .rooftop_track import METRICS, assignments, validate_indices
 
 
 CATEGORIES = ('neither_usable', 'control_only', 'forward_only', 'different_reports',
@@ -16,10 +17,12 @@ CATEGORIES = ('neither_usable', 'control_only', 'forward_only', 'different_repor
 MATCHED = CATEGORIES[4:]
 
 
-def decision(item, allowed):
-    fields(item, 'mask score')
+def decision(item, allowed, expected=None):
+    fields(item, 'mask score' + (' frames' if expected is not None else ''))
     mask = integer(item['mask'])
     require(0 <= mask < 16 and (mask & allowed) == mask)
+    if expected is not None:
+        validate_indices(item['frames'], mask, expected)
     if mask.bit_count() < 2:
         require(item['score'] is None)
         return None
@@ -28,10 +31,10 @@ def decision(item, allowed):
     return score >= 5
 
 
-def classify(window, allowed):
+def classify(window, allowed, expected=None):
     fields(window, 'control forward')
     control, forward = window['control'], window['forward']
-    c, f = decision(control, allowed), decision(forward, allowed)
+    c, f = decision(control, allowed, expected), decision(forward, allowed, expected)
     if c is None:
         category = 'neither_usable' if f is None else 'forward_only'
     elif f is None:
@@ -47,17 +50,34 @@ def classify(window, allowed):
                    matched=int(category in MATCHED))
 
 
-def available(segment, encounter, times, frame_error, radio, issues):
-    """Bounded pairs in the nominal recorded exposure inventory, before tracking."""
-    if (issues or encounter['link'] != 'independent' or segment['frozen'] is not True
-            or sum(encounter['entry_us'] <= t < encounter['entry_us']+2*SECOND for t in times) < 15):
-        return [0, 0, 0]
+def evaluate(segment, encounter, times, frame_error, radio, issues, row, version):
+    entry = encounter['entry_us']
+    eligible = (not issues and encounter['link'] == 'independent' and segment['frozen'] is True
+                and sum(entry <= t < entry+2*SECOND for t in times) >= 15)
     known, error, _ = radio
     reports = packets(encounter['updates'], evidence=Counter(), error=error)
-    slots = []
-    inventory(encounter['entry_us'], reports, times, frame_error, error, known,
-              observe_slots=slots.extend)
-    return [sum(1 << j for j in range(4) if slots[i+j] == 'bounded_pair') for i in (0, 4, 8)]
+    if version == 2:
+        indices = row['track_frames']
+        if not times and segment['clock'] is not None:
+            # A failed clock fit still leaves raw indices for the optical record.
+            raw = segment['clock']['exposures_us']
+            require(type(indices) is list and type(raw) is list)
+            for prev, i in zip([-1]+indices, indices):
+                require(prev < integer(i) < len(raw))
+            indices = []
+        counts, choices = assignments(entry, reports, times, frame_error, radio, indices, eligible)
+    else:
+        counts, slots = Counter(), []
+        inventory(entry, reports, times if eligible else [], frame_error, error, known,
+                  observe_slots=slots.extend)
+        choices = [(sum(1 << j for j in range(4) if slots[i+j] == 'bounded_pair'), None, 0)
+                   for i in (0, 4, 8)]
+    for window, (mask, expected, stable) in zip(row['windows'], choices, strict=True):
+        result = classify(window, mask, expected)
+        if version == 2 and result['matched'] and not (window['control']['mask'] & ~stable):
+            counts['stable_matched_windows'] += 1
+        counts.update(result)
+    return counts
 
 
 def summarize(rows, radio_only):
@@ -95,14 +115,15 @@ def summarize(rows, radio_only):
 def compare(manifest, sources, outcomes):
     private, info = screen_sources(manifest, sources)
     fields(outcomes, 'version condition fixed_track_and_exposures entries')
-    require(integer(outcomes['version']) == 1 and outcomes['condition'] == 'forward_25m'
+    version = integer(outcomes['version'])
+    require(version in (1, 2) and outcomes['condition'] == 'forward_25m'
             and outcomes['fixed_track_and_exposures'] is True and type(outcomes['entries']) is list)
     index = {}
     for row in outcomes['entries']:
-        fields(row, 'recording flight windows')
+        fields(row, 'recording flight windows' + (' track_frames' if version == 2 else ''))
         key = label(row['recording']), label(row['flight'])
         require(key not in index and type(row['windows']) is list and len(row['windows']) == 3)
-        index[key] = row['windows']
+        index[key] = row
 
     rows, radio_only = defaultdict(list), Counter()
     for segment in private['segments']:
@@ -115,11 +136,8 @@ def compare(manifest, sources, outcomes):
             if e['link'] == 'radio_only':
                 radio_only[split] += 1
                 continue
-            windows = index.pop((segment['recording'], e['flight']))
-            masks = available(segment, e, times, error, radio, issues)
-            counts = Counter()
-            for window, mask in zip(windows, masks, strict=True):
-                counts.update(classify(window, mask))
+            row = index.pop((segment['recording'], e['flight']))
+            counts = evaluate(segment, e, times, error, radio, issues, row, version)
             rows[split].append((e['flight'], segment['session'], counts))
     require(not index)
     coverage = info['screened']['by_split']
@@ -131,6 +149,12 @@ def compare(manifest, sources, outcomes):
         require(result['scheduled'] == support['scheduled_windows']
                 and result['radio_only'] == support['radio_only']
                 and result['counts']['matched'] <= support['bounded']['windows'])
+        if version == 2:
+            track = {k: sum(c[k] for _, _, c in rows[split]) for k in METRICS}
+            require(track['stable_matched_windows'] <= result['counts']['matched']
+                    <= track['eligible_windows'] <= track['recorded_windows'] <= support['bounded']['windows'])
+            require(track['eligible_pairs'] + track['recorded_only_pairs'] == track['recorded_pairs'])
+            result['track_support'] = track
         paired[split] = result
     return dict(timing=info, paired=paired)
 
@@ -144,7 +168,7 @@ def main(argv=None):
         answer = compare(load(args.manifest), load(args.register), load(args.outcomes))
         text = json.dumps(answer, indent=2, sort_keys=True, allow_nan=False)
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError, RecursionError):
-        print('Invalid comparison. Check local records, report membership and scores.')
+        print('Invalid comparison. Check local records, frame indices, report membership and scores.')
         return 1
     print(text)
     info = answer['timing']

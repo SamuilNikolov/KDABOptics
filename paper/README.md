@@ -153,6 +153,8 @@ Run `python -B -S -m airwatch.rooftop_manifest docs/examples/synthetic_rooftop_v
 
 Section VI-D defines the two denominators for the [paired pilot rehearsal](../docs/ROOFTOP_PAIRED.md). Gains and losses use all three scheduled windows per optical entry. The conditional gain rate uses only matched windows with a quiet original. For the scheduled rates, compare the pooled fraction with the average over flights and separately over sessions. The example uses constructed scores.
 
+The [indexed pilot rehearsal](../docs/ROOFTOP_TRACK.md) checks the exposure assigned to each declared report. The timing rule is applied to the recording and to the selected track. Frame indices and report membership are checked separately from the warning itself. The test data are synthetic.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.

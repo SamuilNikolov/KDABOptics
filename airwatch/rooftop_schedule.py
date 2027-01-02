@@ -93,7 +93,8 @@ def pair(times, lock, p, frame_error, receipt_error, stable):
     return 'bounded_pair'
 
 
-def inventory(entry, packets, times, frame_error, receipt_error, epoch_known, *, observe_slots=None):
+def inventory(entry, packets, times, frame_error, receipt_error, epoch_known, *,
+              observe_slots=None, observe_pair=None):
     updates = distinct(packets)
     counts = Counter(duplicates=len(packets) - len(updates))
     slots = []
@@ -116,6 +117,12 @@ def inventory(entry, packets, times, frame_error, receipt_error, epoch_known, *,
         slots.append(code)
         unchanged.append(code == 'bounded_pair' and
                          stable_nearest(times, lock, p, frame_error, receipt_error))
+        if observe_pair is not None:
+            index = None
+            if code == 'bounded_pair':
+                index = nearest_index(times, bisect_left(times, lock),
+                                      bisect_right(times, p.receipt), sum(p.state))
+            observe_pair(index, unchanged[-1])
     counts['stable_nearest_pairs'] = sum(unchanged)
     if observe_slots is not None:
         observe_slots(tuple(slots))
