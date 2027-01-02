@@ -18,7 +18,7 @@ The FAA defines total latency from measurement at the position source to transmi
 
 We define simulated age as $\tau_i=t_i-t_m$, from sampling the trajectory at $t_m$ to receipt at the ground monitor at $t_i$. We did not model individual stages of airborne processing.
 
-Given an estimated age $\hat{\tau}_i$, we used the exposure nearest $t_i-\hat{\tau}_i$ within 50~ms. We chose the earlier exposure on a tie and excluded images taken after receipt.
+For estimated age $\hat{\tau}_i$, we used the observation on the selected track nearest $t_i-\hat{\tau}_i$ within 50~ms. We excluded exposures after receipt and chose the earlier one on a tie.
 
 Suppose the actual report age exceeds the estimate by $\delta t$. Neglecting the difference between requested and selected exposure times, the apparent displacement along a straight segment at constant horizontal speed $v$ is
 \begin{equation}

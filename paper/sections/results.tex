@@ -157,9 +157,11 @@ All 480 age estimates were available. Relative to 500~ms, the signed mean error 
 
 Of the 15,840 scheduled windows, 4,451 had no pair and 287 had only one. The 11,102 usable windows contained 37,536 pairs. Every pair met the 50~ms tolerance relative to the request. Relative to the position epoch, all pairs met it in 3,053 windows, some in 4,854 and none in 3,195. The last group included 261 of 756 control warnings and 282 of 920 new forward warnings. With 100~ms of added age, 7,739 windows had no pair within tolerance.
 
-\emph{Sensitivity to frame choice.} Of 37,823 matched requests, 13,613 fell midway between exposures. These ties involved 1,491 distinct exposure pairs. Choosing the later image reduced new warnings for 25~m forward from 920 to 893 and increased those for 25~m behind from 809 to 822.
+\emph{Sensitivity to frame choice.} The nearest recorded frame lacked the selected track in 240 pairs across 200 usable windows. Omitting these pairs left 47 windows unusable, including three control warnings. Two of the 153 rescored controls acquired warnings. New warnings fell from 920 to 919 forward and from 10,346 to 10,300 rightward at 25~m.
 
-At the original alignment, 36 of 920 new forward warnings failed to persist over $\pm1$~ms. As the starting offset varied over one frame period, losses ranged from 0 to 44. The initial count averaged 909 and the loss averaged 3.54. The frequency of exact ties depends on the simulated clock schedule.
+Of 37,823 matched requests, 13,613 fell midway between observations on the track, involving 1,491 distinct exposure pairs. Choosing the later image reduced new warnings for 25~m forward from 920 to 893 and increased those for 25~m behind from 809 to 822.
+
+At the original alignment, 36 of 920 new forward warnings failed to persist over $\pm1$~ms. Across one frame period, losses ranged from 0 to 44. The initial count averaged 909 and the loss averaged 3.54. Tie frequency depends on the simulated clock schedule.
 
 Of 920 new forward warnings, 828 persisted over a common $\pm25$~ms offset. In 825 of these windows the reports stayed the same but no pair stayed fixed.
 

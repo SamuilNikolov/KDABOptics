@@ -20,7 +20,7 @@ From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11
 
 The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.
 
-The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 6, 7, 9, 9 and 10. Figures 1–3 are introduced on pages 3, 3 and 5 and appear on pages 4, 5 and 8.
+The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 7, 7, 9, 9 and 10. Figures 1–3 are introduced on pages 3, 3 and 5 and appear on pages 4, 5 and 8.
 
 ### Check that the PDF downloads match the source archive
 
@@ -153,7 +153,7 @@ Run `python -B -S -m airwatch.rooftop_manifest docs/examples/synthetic_rooftop_v
 
 Section VI-D defines the two denominators for the [paired pilot rehearsal](../docs/ROOFTOP_PAIRED.md). Gains and losses use all three scheduled windows per optical entry. The conditional gain rate uses only matched windows with a quiet original. For the scheduled rates, compare the pooled fraction with the average over flights and separately over sessions. The example uses constructed scores.
 
-A [second frame rule](../docs/PROJECTION_PICK.md#requiring-the-nearest-recorded-frame) excludes a report if the nearest recorded exposure lacks the selected observation. Run `python -B -S -m airwatch.projection_recorded` to check the [27 aggregate transitions](../docs/metrics/projection_recorded.csv). The 240 exclusions removed 47 windows and changed a decision in two of the other 153 affected windows. They concern missing detections, separate from reversing a tie between available measurements.
+Sections II-B and IV-G distinguish the nearest measurement on the track from the nearest recorded frame. Section V-I and the outline give the [results for both rules](../docs/PROJECTION_PICK.md#requiring-the-nearest-recorded-frame). Run `python -B -S -m airwatch.projection_recorded` to check the [27 aggregate transitions](../docs/metrics/projection_recorded.csv). The 240 exclusions removed 47 windows and changed a decision in two of the other 153 affected windows. They concern missing detections, separate from reversing a tie between available measurements.
 
 The [frame choice audit](../docs/PROJECTION_PICK.md) distinguishes a missing track observation from a different frame within tolerance. Of 37,823 matches, 240 used another frame and 23 of those were exact distance ties within the numerical allowance. The counts preserve the original decisions in Table I. Run `python -B -S -m airwatch.projection_pick` to reconcile the public totals.
 

@@ -96,9 +96,11 @@ The terms represent anchor error, motion and projected report error. We scored e
 \]
 We measured $t_e-t_q$ and $t_e-t_m$ before screening windows. After scoring, we counted pairs with $|t_e-t_m|\leq50$~ms in each usable window. This retrospective check left all decisions unchanged.
 
-\emph{Sensitivity to frame choice.} We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested each boundary and intervening interval and separately reversed the tie rule. A fixed pair used the same report and frame throughout.
+\emph{Sensitivity to frame choice.} We first omitted reports when the nearest recorded frame lacked a measurement on the selected track and recomputed~(\ref{eq:score}). Separately, we reversed the tie rule between available measurements.
 
-We shifted all requests together from $-1/60$ to $1/60$~s. At each starting offset we counted initial warnings that failed to persist over a further $\pm1$~ms. We averaged by interval length and included isolated boundaries in the range.
+We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, ties and eligibility limits lie on a $1/120$~s grid. We tested each boundary and intervening interval. A fixed pair used the same report and frame throughout.
+
+For starting offsets from $-1/60$ to $1/60$~s we counted warnings lost within a further $\pm1$~ms. We averaged by interval length and included isolated boundaries in the range.
 
 We modeled misalignment by translating both mean residuals equally before weighting. For control and displaced scores $S_0$ and $S_d$, a new warning persists for all translations of length at most $B$ exactly when $S_0<5-B$ and $S_d\geq5+B$. The bounds follow by maximizing the control norm and minimizing the displaced norm over the disk. We required matched reports at every exposure choice and used $B=1$.
 

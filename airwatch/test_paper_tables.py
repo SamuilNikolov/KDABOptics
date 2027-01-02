@@ -401,6 +401,28 @@ class Tables(unittest.TestCase):
         self.assertEqual(data['encounter_ok']['panels_true'], '0')
         self.assertIn(f'All {n} repeats met the limit per window and none per encounter', main)
 
+    def test_recorded_frame_requirement(self):
+        from .projection_recorded import TABLE, read, summarize
+        groups, totals = summarize(read(TABLE))
+        main = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        methods = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
+        self.assertIn('nearest recorded frame lacked a measurement on the selected track', methods)
+        para, = [p for p in main.split('\n\n') if p.startswith(r'\emph{Sensitivity to frame choice.}')]
+        lost = groups['dropped']['windows']
+        rescored = groups['rescored']['windows']
+        excluded = totals['original_pairs']-totals['retained_pairs']
+        self.assertIn(f'{excluded} pairs across {lost+rescored} usable windows', para)
+        self.assertIn(f'{lost} windows unusable, including three control warnings', para)
+        self.assertEqual(groups['dropped']['original_control'], 3)
+        self.assertEqual(groups['rescored']['added_control'], 2)
+        self.assertIn(f'Two of the {rescored} rescored controls acquired warnings', para)
+        self.assertIn(f'{lost} fewer windows', outline)
+        for axis in ('forward', 'right'):
+            a, b = [totals[k+'_'+axis+'_gain'] for k in ('original', 'retained')]
+            self.assertIn(f'{a:,} to {b:,} {axis}', para)
+            self.assertIn(f'{axis.capitalize()} {a:,} vs.\\ {b:,}', outline)
+
     def test_exposure_ties(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
