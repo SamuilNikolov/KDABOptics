@@ -19,11 +19,20 @@ def require(ok):
         raise ValueError('inconsistent follow-up after lateral warning')
 
 
+def verify_timing(control, right, left):
+    """Check history equivalence only where needed for the common follow-up clock."""
+    for code in (control, right, left):
+        require(isinstance(code, str) and len(code) == 3 and set(code) <= set('XSQW'))
+    require(control.replace('Q', 'W') == right == left.replace('Q', 'W'))
+    require(right.find('W') == left.find('W'))
+
+
 def evaluate(control, course, delay):
     """Classify a scheduled update. Ignore all outcomes after the requested cutoff.
 
-    X and S mean zero and one pair. Both lateral copies warned on Q and W,
-    which distinguish quiet and warned controls on windows with at least two pairs.
+    X and S mean zero and one pair. Q and W distinguish quiet and warned
+    controls. The trigger in both displaced copies was the first Q or W slot
+    of the control. Later updates do not require another warning.
     A course entry is the outcome of fitting all pairs to that point.
     """
     require(type(delay) is int and delay in DELAYS)

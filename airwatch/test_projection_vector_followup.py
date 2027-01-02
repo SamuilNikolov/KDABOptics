@@ -2,10 +2,18 @@
 from itertools import product
 import unittest
 
-from .projection_vector_followup import DELAYS, SIGNS, Check, evaluate
+from .projection_vector_followup import DELAYS, SIGNS, Check, evaluate, verify_timing
 
 
 class FollowUp(unittest.TestCase):
+    def test_first_warnings_can_match_despite_later_quiet_windows(self):
+        for suffix in 'SX':
+            verify_timing('QW'+suffix, 'WW'+suffix, 'WQ'+suffix)
+            self.assertEqual(evaluate('QW'+suffix, 'RBB', 4), Check('updated', 'B', True, 'multiple'))
+        for code in ('QWW', 'WWX', 'WSW', 'QQQ'):
+            with self.assertRaises(ValueError):
+                verify_timing('WQQ', 'WWW', code)
+
     def test_all_window_histories(self):
         for windows in product('XSQW', repeat=3):
             s = ''.join(windows)

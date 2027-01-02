@@ -5,10 +5,12 @@ The [fixed-count analysis](PROJECTION_VECTOR_SPAN.md) required observations in a
 ## Observation rule
 
 1. Use the original Guarded image track selected without the reported coordinates and the original shared correction for age. Keep packet losses, measurement errors, pairing, the order of the scheduled 1 Hz receipts and all unshifted warning decisions. A valid pair is a receipt matched to an optical measurement by the original rule.
-2. Keep the two separate copies displaced 25 m to the right and left. In these data both copies warned in every window with two or more pairs. Verify this equality before using a common first warning. Never use the control to trigger a fit.
+2. Keep the two separate copies displaced 25 m to the right and left. Verify that both copies have the same valid pairs and first warning. Only the rightward copy warned in every window with two or more pairs. A later update does not require either copy to warn again. Never use the control to trigger a fit.
 3. At the first warning and again 4 and 8 s later, fit the east and north displacement on each copy separately. The windows close at 6, 10 and 14 s. At each cutoff include every valid pair through that time, even a single pair from a window that could not issue its own warning. The fit receives neither the true course nor the imposed shift. Use the original rank test.
 4. Only the evaluator checks whether the fitted component across the course is strictly positive on the rightward copy and strictly negative on the leftward copy. Call this event **both signs correct**. At rank two check the event independently by testing whether the magnitude of the unshifted component is below 25 m. A zero component fails the corresponding sign test.
 5. For each cutoff, flag whether an unshifted warning occurred by that time. A later control warning cannot modify an earlier result. Control flags are for evaluation only.
+
+**Correction after the timing check.** The original plan incorrectly extended coincidence of the first warnings to every later decision. The full-history equality check failed before the comparison was tabulated. [Table I](../paper/manuscript.pdf#page=6) records 11,102 rightward warnings and 11,074 leftward warnings. For 28 histories the leftward copy was quiet in the second window after warning in the first. All 28 remained eligible for the scheduled fit. The common first warning, update times, observations and scoring rule are unchanged.
 
 ## Accounting
 
