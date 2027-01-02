@@ -37,6 +37,38 @@ def table(stem):
 
 
 class Tables(unittest.TestCase):
+    def test_paired_timing_repeat_contrast(self):
+        from .projection_true_time_repeats import TABLE, read, verify
+        data = verify(read(TABLE))
+        paragraph = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        r = data['along', 'pooled_pp']
+        sizes = data['along', 'matched']
+        ctr = data['control', 'pooled_pp']
+        self.assertEqual(r['higher'], 64)
+        self.assertIn(f"The {r['higher']} repeats retained {sizes['low']:,.0f} to {sizes['high']:,.0f} windows "
+                      "with four quiet controls", paragraph)
+        self.assertIn(f"positive in every repeat and averaged {r['average']:.2f} percentage points "
+                      f"(standard deviation {r['sd']:.2f}), or {data['along', 'equal_pp']['average']:.2f} "
+                      "points with equal passage weights", paragraph)
+        self.assertEqual(ctr['tied'], 7)
+        self.assertIn(f"negative in {ctr['lower']} repeats, zero in seven and positive in {ctr['higher']}", paragraph)
+        self.assertIn(f"exact minus estimated & {r['average']:.2f} points, 64 repeats & SD {r['sd']:.2f} points",
+                      outline)
+
+    def test_exposure_interval_age_support(self):
+        src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        with (ROOT/'docs/metrics/projection_age_pairs.csv').open(encoding='utf8') as f:
+            data = {int(r['shift_m']): r for r in csv.DictReader(f)
+                    if r['profile'] == 'guarded' and r['axis'] == 'along'}
+        fwd, rear = data[25], data[-25]
+        self.assertEqual(fwd['eligible'], rear['eligible'])
+        self.assertIn(f"{int(fwd['eligible']):,} remained usable throughout", src)
+        self.assertIn(f"from {fwd['original']} to {fwd['older']}, with {fwd['lost']} losses and "
+                      f"{fwd['gained']} gains", src)
+        self.assertIn(f"net reductions of {-int(fwd['varying_max'])} to {-int(fwd['varying_min'])} and "
+                      f"rearward increases of {rear['varying_min']} to {rear['varying_max']}", src)
+
     def test_age_transitions_on_the_same_windows(self):
         from .projection_true_time_joint import JOINT, STATES, check, read
         cells = check(read(JOINT))

@@ -88,7 +88,9 @@ For actual age $\tau_i$ and requested image time $t_q=t_i-\hat{\tau}_i$, the int
 \]
 We measured $t_e-t_q$ and $t_e-t_m$ on the same matched requests before screening windows. A positive $t_e-t_m$ indicates an exposure later than the represented epoch. After scoring, we counted the contributing pairs satisfying $|t_e-t_m|\leq50$~ms in each usable window. This retrospective check left all decisions unchanged.
 
-In a separate replay we requested the nearest exposure at $t_m$ instead of $t_q$. This supplied the exact simulated epoch, including jitter, but retained the measured points on the original optical track. We repeated both rules with 100~ms of extra report age. We required the same contributing reports in all four cases and compared forward warnings where all four controls were quiet.
+In a separate replay we requested the exposure nearest $t_m$ instead of $t_q$. This supplied the exact simulated epoch, including jitter, while retaining the measured points on the original track. With 100~ms of added age, $t_m$ moved 100~ms earlier and $t_q$ stayed fixed. We required identical contributing reports under both rules at both ages.
+
+Within each repeat we compared forward warning rates on windows with four quiet controls. For each timing rule we subtracted the rate at nominal age from that at increased age. We report the difference between these changes, exact minus estimated. We compared unshifted warnings on all matched windows.
 
 We varied image requests by $\pm25$~ms, jointly and per report. At 30~Hz with 25~ms age increments, exposure ties and eligibility limits lie on a $1/120$~s grid. We tested the grid and its midpoints and separately reversed the tie rule.
 
