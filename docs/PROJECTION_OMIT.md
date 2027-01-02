@@ -38,6 +38,36 @@ Of 456 complete pools, 126 had equal middle estimates. The other 330 gave 1,320 
 
 The symmetry depends on enumerating all omissions. It need not hold if one particular aircraft is consistently missing. Neither the 25 ms grid of the original median nor this omission experiment establishes camera timestamp accuracy.
 
+## Effect on the optical comparison
+
+We applied the four omissions to each of the 15,840 original simulated windows. This produces 63,360 comparisons, with **four copies of the original outcome per window**. A change in the correction can change which exposure is closest to the requested time. We kept each track, report stream, loss pattern, calibration and warning threshold fixed. We withheld a comparison when fewer than three calibration aircraft remained. We did not substitute a nominal age. All imposed shifts below are 25 m.
+
+The 72 missing corrections corresponded to 2,700 scheduled window comparisons because each estimate applied to every recording of its target at that draw index. Of these, 747 were already unusable. Among the 1,953 newly unavailable comparisons were 171 control warnings and 168 forward gains. With a correction still available, the new exposure choice removed another 48 usable comparisons and restored 24.
+
+| Support across corrections | Comparisons | Control warnings before | After | Forward gains before | After |
+|---|---:|---:|---:|---:|---:|
+| Neither usable | 18,928 | — | — | — | — |
+| Usable only before omission | 2,001 | 173 | — | 168 | — |
+| Usable only after omission | 24 | — | 2 | — | 4 |
+| Both usable on different reports | 490 | 78 | 80 | 8 | 0 |
+| Same reports, different frames | 28,506 | 1,832 | 1,850 | 2,410 | 2,434 |
+| Same reports and frames | 13,411 | 941 | 941 | 1,094 | 1,094 |
+| **Scheduled** | **63,360** | **3,024** | **2,873** | **3,680** | **3,532** |
+
+The usable count fell from 44,408 to 42,431. The decline of 148 forward gains on the schedule combines 168 lost with coverage, four recovered, eight fewer on changed report subsets and 24 more on identical reports. Rightward gains fell from 41,384 to 39,558. Every usable rightward shift warned, so the count of rightward gains equaled the number of quiet controls under each rule.
+
+Of 41,917 comparisons on identical reports, 39,082 had quiet controls under both corrections. The forward count increased from 3,470 to 3,496 in this subset, with 234 appearances and 208 disappearances. Under the original gain definition the control needs to be quiet only for its own rule. That explains why the change on identical reports is 24 while the change on common quiet controls is 26. The increase among matched quiet controls does not imply improved detection on the original schedule.
+
+The [aggregate transition counts](metrics/projection_omit_windows.csv) group the corrections as shorter, longer, unchanged or missing. A shorter age requests a later image. The three letters give the control, forward and rightward decisions in order. W means a warning, Q means quiet, and three dashes indicate an unavailable comparison. Each condition used the same report subset for all three decisions. The [calculation](../airwatch/projection_omit_windows.py) verifies the archived original exposure indices, report masks and two-component mean residuals before applying omissions. The [tests](../airwatch/test_projection_omit_windows.py) separate availability, report membership, frame selection and warning transitions.
+
+~~~text
+python -B -S -m airwatch.projection_omit_windows
+python -B -S -m unittest airwatch.test_projection_omit_windows
+python -B -m airwatch.projection_omit_windows --archives ARCHIVE_DIRECTORY
+~~~
+
+The last command requires the original simulation environment and all five [timing archives](PROJECTION_CLOCK_AUDIT.md#reproduction). All 63,360 comparisons reuse the nine simulated development passages. They describe the effects of the specified omissions under a shared nominal delay.
+
 ## Reproduction
 
 ~~~text
