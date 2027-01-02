@@ -32,7 +32,7 @@ The [rooftop rehearsal](ROOFTOP_PROJECTION.md) projects each original and a copy
 
 Section VI-D now specifies the [survey check](ROOFTOP_PROJECTION.md#checking-the-fixed-pose), including the sign and the proposed limit of one scaled unit at each landmark. A missing or excessive residual disqualifies a recording from precision comparison while retaining its scheduled windows. The [two-direction rehearsal](ROOFTOP_PROJECTION.md#comparing-directions) distinguishes gains on the reports available in each direction from gains on identical reports in all three conditions. The proposed field offsets use reported ground track.
 
-The [course sensitivity plan](PROJECTION_COURSE_PLAN.md) specifies how to test the difference between using the true course and an offset course to define displacement. The original report positions and optical measurements stay fixed.
+The [course sensitivity comparison](PROJECTION_COURSE.md) rotated the axes used to impose each 25 m shift. Of the original 920 forward gains, 59 persisted at all nine angles. Rightward gains remained at 10,346 throughout. No report changed membership. The angles describe alternative directions of displacement on the same simulated histories.
 
 The [score decomposition](PROJECTION_OMIT.md#how-exposure-choice-enters-the-warning-score) explains why the change in the unshifted score cannot account for all of the changes after displacement. The control score decreased in 33 of the 215 newly warned forward comparisons and increased in 23 of the 144 cleared rearward comparisons. In these cases the interaction between measured image motion and projected displacement reversed the sign of the change.
 
