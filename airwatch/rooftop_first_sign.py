@@ -83,7 +83,7 @@ def screen(link, frozen, issues, eligible, counts):
 
 def prefix(view, positions, blocks, arm):
     """Use only the slots in the screened windows up to the trigger."""
-    observations, shifts = [], []
+    observations, shifts, slots = [], [], []
     for j, pairs in enumerate(blocks):
         for bit, (projected, anchor) in pairs[arm].items():
             item = positions[4*j+bit]
@@ -95,10 +95,11 @@ def prefix(view, positions, blocks, arm):
                 shifts.append(shift)
             require(view.project((*report, z)) == projected)
             observations.append((anchor, report))
-    return observations, shifts
+            slots.append(4*j+bit)
+    return observations, shifts, tuple(slots)
 
 
-def audit(view, positions, windows, gate, counts):
+def audit(view, positions, windows, gate, counts, *, observe_measurement=None):
     """Attach one outcome per stream using the verified Eq. (4) memberships."""
     require(len(windows) == 3 and len(positions) == 12 and gate in GATES)
     result = Counter({('gate', gate): 1})
@@ -117,9 +118,11 @@ def audit(view, positions, windows, gate, counts):
             if first is None:
                 first = j
                 result[arm, 'warned'] = result[arm, CLOSES[j]] = 1
-                observations, shifts = prefix(view, positions, windows[:j+1], arm)
+                observations, shifts, slots = prefix(view, positions, windows[:j+1], arm)
                 measured = rooftop_distance.estimate(view, observations)
                 rooftop_distance.record(result, arm, measured, shifts)
+                if observe_measurement is not None and measured[1] is not None:
+                    observe_measurement((arm, measured[1], slots))
                 result[arm, 'pairs', len(observations)] = 1
                 if arm == 'control':
                     control = first

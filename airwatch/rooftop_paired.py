@@ -5,7 +5,8 @@ from math import fsum
 from pathlib import Path
 
 from .projection_balance import balance
-from . import rooftop_direction, rooftop_first_sign, rooftop_landmarks, rooftop_projection, rooftop_score
+from . import (rooftop_direction, rooftop_first_sign, rooftop_landmarks, rooftop_projection,
+               rooftop_reference, rooftop_score)
 from .rooftop_manifest import (PrivateParser, camera_clock, fields, geometry, integer,
                                label, number, packets, receive, require)
 from .rooftop_schedule import SECOND, inventory
@@ -51,7 +52,7 @@ def classify(window, allowed, expected=None):
                    matched=int(category in MATCHED))
 
 
-def evaluate(segment, encounter, times, frame_error, radio, issues, row, version, view=None):
+def evaluate(segment, encounter, times, frame_error, radio, issues, row, version, view=None, *, frozen=None):
     entry = encounter['entry_us']
     eligible = (not issues and encounter['link'] == 'independent' and segment['frozen'] is True
                 and sum(entry <= t < entry+2*SECOND for t in times) >= 15)
@@ -86,7 +87,12 @@ def evaluate(segment, encounter, times, frame_error, radio, issues, row, version
                                           observe_window=windows.append if version == 4 else None))
         if version == 4:
             gate = rooftop_first_sign.screen(encounter['link'], segment['frozen'], issues, eligible, counts)
-            counts.update(rooftop_first_sign.audit(view, row['positions'], windows, gate, counts))
+            measurements = []
+            counts.update(rooftop_first_sign.audit(
+                view, row['positions'], windows, gate, counts,
+                observe_measurement=measurements.append if frozen is not None else None))
+            if frozen is not None:
+                frozen.append(rooftop_reference.freeze(segment['split'], row, encounter, reports, measurements))
     return counts
 
 
@@ -122,7 +128,7 @@ def summarize(rows, radio_only):
     return report
 
 
-def compare(manifest, sources, outcomes, *, landmarks=None):
+def compare(manifest, sources, outcomes, *, landmarks=None, references=None):
     private, info = screen_sources(manifest, sources)
     version = integer(outcomes['version'])
     fields(outcomes, 'version condition fixed_track_and_exposures entries' + (' cameras' if version == 4 else ''))
@@ -135,6 +141,8 @@ def compare(manifest, sources, outcomes, *, landmarks=None):
     if landmarks is not None:
         require(version == 4)
         records = rooftop_landmarks.register(landmarks, private['segments'])
+    require(references is None or landmarks is not None)
+    frozen = [] if references is not None else None
     extra = {1: '', 2: ' track_frames', 3: ' track_frames anchors_px projections_px',
              4: ' track_frames anchors_px positions'}
     index = {}
@@ -161,7 +169,7 @@ def compare(manifest, sources, outcomes, *, landmarks=None):
                 radio_only[split] += 1
                 continue
             row = index.pop((segment['recording'], e['flight']))
-            counts = evaluate(segment, e, times, error, radio, issues, row, version, view)
+            counts = evaluate(segment, e, times, error, radio, issues, row, version, view, frozen=frozen)
             rows[split].append((e['flight'], segment['session'], counts))
     require(not index)
     coverage = info['screened']['by_split']
@@ -193,6 +201,12 @@ def compare(manifest, sources, outcomes, *, landmarks=None):
                     rows[split], result['counts'], track['eligible_pairs'], result['projection_support'])
                 result['first_sign'] = rooftop_first_sign.summarize(rows[split])
         paired[split] = result
+    if frozen is not None:
+        # Do not open the private reference file until all streams and splits have been scored.
+        document = load(references) if isinstance(references, Path) else references
+        accuracy = rooftop_reference.review(document, frozen, paired)
+        for split, result in paired.items():
+            result['reference_accuracy'] = accuracy[split]
     return dict(timing=info, paired=paired)
 
 
@@ -201,16 +215,19 @@ def main(argv=None):
     for name in ('manifest', 'register', 'outcomes'):
         parser.add_argument(name, type=Path)
     parser.add_argument('--landmarks', type=Path, help='Check a survey against the version 4 camera.')
+    parser.add_argument('--references', type=Path,
+                        help='Review fixed first warnings using independent positions. Requires --landmarks.')
     args = parser.parse_args(argv)
     try:
         survey = None
         if args.landmarks is not None:
             survey = load(args.landmarks)
             require(type(survey) is dict)
-        answer = compare(load(args.manifest), load(args.register), load(args.outcomes), landmarks=survey)
+        answer = compare(load(args.manifest), load(args.register), load(args.outcomes),
+                         landmarks=survey, references=args.references)
         text = json.dumps(answer, indent=2, sort_keys=True, allow_nan=False)
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError, RecursionError):
-        print('Invalid comparison. Check local records, geometry, frame indices, report membership and scores.')
+        print('Invalid comparison. Check local records, geometry, frame indices, report membership, scores and references.')
         return 1
     print(text)
     info = answer['timing']

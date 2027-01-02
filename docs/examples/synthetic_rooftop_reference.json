@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "recording": "test-camera",
+      "flight": "test-flight",
+      "aircraft": "test-aircraft",
+      "entry_us": 0,
+      "source": "constructed straight path",
+      "aircraft_point": "constructed point target",
+      "independent_association": true,
+      "independent_positions": true,
+      "independent_timing": true,
+      "registered_in_camera_frame": true,
+      "simultaneous_bounds": true,
+      "slots": [
+        {"key": "pos1", "epoch_us": [2490000, 2510000], "en_m": [336, 5020], "radius_m": 1},
+        {"key": "pos2", "epoch_us": [3490000, 3510000], "en_m": [361, 5020], "radius_m": 1},
+        {"key": "pos3", "epoch_us": [4490000, 4510000], "en_m": [386, 5020], "radius_m": 1},
+        null,
+        {"key": "pos5", "epoch_us": [6490000, 6510000], "en_m": [436, 5020], "radius_m": 1},
+        {"key": "pos6", "epoch_us": [7490000, 7510000], "en_m": [461, 5020], "radius_m": 1},
+        null,
+        null,
+        {"key": "pos9", "epoch_us": [10490000, 10510000], "en_m": [536, 5020], "radius_m": 1},
+        {"key": "pos10", "epoch_us": [11490000, 11510000], "en_m": [561, 5020], "radius_m": 1},
+        {"key": "pos11", "epoch_us": [12490000, 12510000], "en_m": [586, 5020], "radius_m": 1},
+        {"key": "pos12", "epoch_us": [13490000, 13510000], "en_m": [611, 5020], "radius_m": 1}
+      ]
+    }
+  ]
+}

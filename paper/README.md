@@ -90,6 +90,8 @@ The [rooftop distance protocol](../docs/ROOFTOP_DISTANCE.md) carries the signed 
 
 The [reference scoring rule](../docs/ROOFTOP_DISTANCE.md#scoring-a-bounded-reference) treats an interval spanning the 5 m limit as unresolved. Run `python -B -S -m unittest airwatch.test_rooftop_reference` for the [constructed examples](../airwatch/test_rooftop_reference.py). A missing independent position keeps the measured distance in the count of estimates but prevents a claim about its accuracy.
 
+The [optional reference review](../docs/ROOFTOP_DISTANCE.md#review-against-independent-positions) reads a separate file after scoring all streams. Run `python -B -S -m unittest airwatch.test_rooftop_review` to check the [constructed example](../docs/examples/synthetic_rooftop_reference.json). Changing the reference alters only the accuracy assessment. No rooftop observations entered the paper.
+
 In [Section VI-D](manuscript.pdf#page=12) the reference position applies at the report epoch. The [derivation](../docs/ROOFTOP_DISTANCE.md#what-independent-reference-positions-supply) shows how simultaneous bounds on reference errors propagate into the transverse component. It conditions on observed bearings and association. Validating the measured discrepancy requires an independent reference. To check the change in the estimate on fixed pairs, the imposed offset suffices.
 
 The [version 4 command](../docs/ROOFTOP_DISTANCE.md#read-the-pilot-output) reports signed distance counts under **transverse** for each original or displaced stream. In the constructed example, the original and forward measurements use five and three pairs, respectively. Their difference would confound a shift with a change of observations.

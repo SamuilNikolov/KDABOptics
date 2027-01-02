@@ -1,6 +1,6 @@
 # Signed distance at the first rooftop warning
 
-This is a proposed measurement procedure for [Section VI-D](../paper/manuscript.pdf#page=11). All examples below are constructed. The procedure separates a measurement that can be made from video and a report stream from two comparisons that require additional information.
+This is a proposed measurement procedure for [Section VI-D](../paper/manuscript.pdf#page=12). All examples below are constructed. The procedure separates a measurement that can be made from video and a report stream from two comparisons that require additional information.
 
 ## Freeze the observations
 
@@ -83,7 +83,7 @@ Read **paired**, the split, **first_sign**, the stream name, then **transverse**
 
 * **available** counts first warnings with a defined component. Together with the two **missing** categories, vertical rays and an unresolved horizontal axis, it accounts for every first warning. Entries with no usable window and usable entries without a warning stay outside this denominator.
 * **measured_m** counts the signed estimates. The suffixes 1 through 4 give absolute magnitudes in (0, 5], (5, 10], (10, 25] and above 25 m. A negative or positive prefix gives the sign. Exact zero has its own category. An arithmetic interval crossing a boundary contributes to **boundary**. These are counts of measurements, not counts of errors.
-* **imposed_change_m** uses the same bins for the known change on the displaced stream's own pairs. The fixed and varying counts together sum to **available**. The original reports have no such field. The command has no independent reference input and therefore gives no accuracy estimate. The separate reference calculation above requires private, aligned positions and documented bounds.
+* **imposed_change_m** uses the same bins for the known change on the displaced stream's own pairs. The fixed and varying counts together sum to **available**. The original reports have no such field. Without `--references` the command gives no accuracy estimate.
 
 ### Constructed example
 
@@ -98,6 +98,29 @@ The numbers in the table are calculated from the public artificial inputs and ro
 The [integration tests](../airwatch/test_rooftop_warning.py) independently reconstruct the angles from the camera intrinsics. They also move the original reports 50 m west, reversing the sign of the measured distance on the forward copy while keeping the imposed change negative. Later data cannot alter an earlier measurement on the same screened pairs. Missing course does not suppress the original estimate. Coincident rays can prevent the vector fit while leaving the signed component available.
 
     python -B -S -m unittest airwatch.test_rooftop_warning airwatch.test_rooftop_projection
+
+## Review against independent positions
+
+The optional fifth file is read only after every split has been scored. The [command](../airwatch/rooftop_paired.py) requires a version 4 comparison and the independent landmark check. A split conflict suppresses the paired results and leaves the reference file unopened. The [review](../airwatch/rooftop_reference.py) uses the frozen observations and the screened position epochs. It cannot change a track, a warning or a measurement.
+
+    python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json docs/examples/synthetic_timing_sources.json docs/examples/synthetic_rooftop_projection.json --landmarks docs/examples/synthetic_rooftop_landmarks.json --references docs/examples/synthetic_rooftop_reference.json
+
+Read **paired**, the split, **reference_accuracy**, then the stream. Each stream has five outcome counts, the count of warnings without a measurement, and [limits with four denominators](#scoring-a-bounded-reference). The output contains no trajectories. Keep even the counts private until disclosure review.
+
+The [constructed file](examples/synthetic_rooftop_reference.json) describes a point moving east at 25 m/s. At time $t$ seconds after entry, its coordinates in meters are $(273.5+25t,5020)$. Each reference center is evaluated at the midpoint of a 20 ms interval. Movement during the half interval accounts for 0.25 m of an illustrative 1 m radius. This is an example of a stipulated bound, not an instrument specification.
+
+At the 6 s forward warning the three observations give an error interval of [−1.998, 0.003] m, rounded outward. At the 10 s control warning the five observations give [7.961, 9.962] m. Thus one estimate is within tolerance and the other is outside. The rightward stream has one scheduled entry and no warning. Omitting the sixth slot leaves the forward result intact. The original warning and measurement stand, but their accuracy can no longer be assessed.
+
+### Prepare a private file
+
+1. Use version 1 with a list of entries. Record the private recording, flight and aircraft labels and the exact entry time in microseconds from the frozen manifest. Omit an entry when identity or reference provenance cannot be established. Do not copy the report trajectory into the reference.
+2. Name the independent source and the physical point on the aircraft. Document association, position and timing evidence, registration to the surveyed frame, and the basis for simultaneous uncertainty bounds. Mark each corresponding declaration true only when established. A declaration records the reviewer's decision. Software cannot verify physical independence.
+3. Keep twelve ordered slots. For each supplied position, give the selected report key and both endpoints of its screened position epoch in microseconds. Receipt time, the epoch midpoint alone and the exposure time are not interchangeable with that interval. Supply east and north in meters and a nonnegative horizontal radius valid over the entire interval.
+4. Use `null` for a missing position, an unqualified slot or an unsupported bound. An empty entry list marks all measurements as lacking references. Unknown entries, inconsistent labels, duplicate entries, unconfirmed declarations and mismatched slots invalidate the file, even for supplied slots after the last warning. Correct the records before interpreting the comparison.
+
+The [integration checks](../airwatch/test_rooftop_review.py) change the position, radius and availability of the reference. They verify the unchanged warning record and independently reconstruct the two error intervals from pixel coordinates.
+
+    python -B -S -m unittest airwatch.test_rooftop_review
 
 ## Reproduce the checks
 

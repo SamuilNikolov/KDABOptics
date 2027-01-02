@@ -81,7 +81,7 @@ Use the [first-warning protocol](ROOFTOP_FIRST_SIGN.md) to record the fitted sig
 
 For each first warning, retain the [signed distance across the observed bearing](ROOFTOP_DISTANCE.md). Keep three quantities separate. The observed discrepancy requires no known shift. The shift applied to a copy gives a known change only on fixed pairs. Absolute error requires an independently timed reference and an uncertainty bound for each included report.
 
-If independent references are available, [bound the number of transverse estimates within 5 m](ROOFTOP_DISTANCE.md#scoring-a-bounded-reference). Keep a separate count of unresolved intervals and missing references. Report the full schedule even when only a subset has a reference.
+If independent references are available, [bound the number of transverse estimates within 5 m](ROOFTOP_DISTANCE.md#scoring-a-bounded-reference). The [optional reference review](ROOFTOP_DISTANCE.md#review-against-independent-positions) requires checked landmarks and reads reference positions only after scoring the original and shifted streams. Keep a separate count of unresolved intervals and missing references. Report the full schedule even when only a subset has a reference.
 
 ## Existing software checks
 
