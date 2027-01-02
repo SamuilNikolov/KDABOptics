@@ -162,6 +162,24 @@ class PhaseLengths(unittest.TestCase):
         self.assertIn('1,076', body)
         self.assertIn('788/1001', body)
 
+    def test_paper_phase_is_shared_across_reports(self):
+        body = (Path(__file__).resolve().parents[1]/'paper/sections/discussion.tex').read_text(
+            encoding='utf8')
+        # Infer the position allowance from the same age and receipt example.
+        l, h = train(10_000)[1].state
+        self.assertEqual((l, h), (3_490_000, 3_510_000))
+        d = Design(30, 25_000, (h-l)//2)
+        p, _, zero, all_three, _, independent = d.summary()
+        self.assertEqual((p, zero), (all_three, 1-all_three))
+        self.assertNotEqual(all_three, independent)
+        self.assertTrue(Design(60, d.camera_us, d.epoch_us).guaranteed)
+        self.assertIn(f"These half widths allow {d.margin//1000}~ms between midpoints. "
+                      f"With a complete track at exactly {d.fps} frames/s, periodic 1~Hz epochs "
+                      "repeat the same phase. All twelve pairs meet the separation limit for "
+                      rf"$2({d.margin/SECOND:.3f})({d.fps})={100*float(p):.0f}\%$ of initial phases "
+                      "and all fail for the rest. At 60 frames/s every phase meets this limit.", body)
+        self.assertIn("Timing uncertainty must preserve the chosen update.", body)
+
 
 if __name__ == '__main__':
     unittest.main()

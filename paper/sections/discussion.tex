@@ -46,24 +46,26 @@ Cloete et al.\ estimated 0.3~s of reference lag~\cite{cloete}. We will document 
 
 We will freeze the track at 2~s and keep the last new position in $(k-1,k]$~s after entry, $k=3,\ldots,14$. Duplicates count once at first receipt. Missing slots stay empty.
 
-A documented applicability time or independent age bounds at first receipt must give the epoch interval $[l_m,u_m]$. The exposure interval $[l_e,u_e]$ qualifies if
+A documented epoch or independent bounds on age at receipt must give $[l_m,u_m]$. Exposure $[l_e,u_e]$ qualifies if
 \[
  \max\{u_e-l_m,\;u_m-l_e\}\leq 50~\mathrm{ms}.
 \]
-Both intervals must follow selection and end by the earliest possible receipt. Time uncertainty must leave the update unchanged.
+Both intervals must lie between track selection and earliest receipt. Timing uncertainty must preserve the chosen update.
 
 The nearest recorded frame and the nearest track observation to the epoch midpoint must both qualify. Ties favor earlier frames. Both report conditions use the track observation.
 
-Receipt at $3.800\pm0.002$~s and age 292 to 308~ms give $[3.490,3.510]$~s. An exposure at $3.515\pm0.025$~s qualifies. Moving its midpoint 1~ms later violates the bound. Adding a pair can reverse a warning. We will check the decision itself over the admissible times.
+Receipt at $3.800\pm0.002$~s and age 292 to 308~ms give $[3.490,3.510]$~s. An exposure at $3.515\pm0.025$~s qualifies. Moving its midpoint 1~ms later violates the bound.
+
+These half widths allow 15~ms between midpoints. With a complete track at exactly 30 frames/s, periodic 1~Hz epochs repeat the same phase. All twelve pairs meet the separation limit for $2(0.015)(30)=90\%$ of initial phases and all fail for the rest. At 60 frames/s every phase meets this limit. We will check the decision itself over the admissible times.
 
 \emph{Course.} Where ground track is reported, we will shift copies 25~m along and across it at fixed height.
 
 In simulation we rotated both axes by $0^\circ$, $\pm1^\circ$, $\pm2^\circ$, $\pm5^\circ$ or $\pm10^\circ$ on fixed reports. Rotating $10^\circ$ counterclockwise removed 797 forward gains and added 740, a net decrease of 57.
 
-Of 920 forward gains at zero, 59 persisted at all nine angles. Each pixel coordinate is a ratio of quadratics in $\tan(\alpha/2)$ for rotation $\alpha$. With positive depth coefficients, ratios of corresponding Bernstein coefficients bound each coordinate. We bisected the interval to bound the mean residual in~(\ref{eq:score}). Only 58 gains persisted throughout $\pm10^\circ$, compared with 732 throughout $\pm1^\circ$. All 10,346 rightward gains persisted throughout $\pm10^\circ$. Actual course errors remain unknown.
+Of 920 forward gains at zero, 59 persisted at all nine angles. Each pixel coordinate is a ratio of quadratics in $\tan(\alpha/2)$ for rotation $\alpha$. With positive depth coefficients, corresponding Bernstein coefficient ratios bound the coordinate. Bisection then bounds the mean residual in~(\ref{eq:score}). Only 58 gains persisted throughout $\pm10^\circ$, compared with 732 throughout $\pm1^\circ$. All 10,346 rightward gains persisted throughout $\pm10^\circ$. Actual course errors remain unknown.
 
 \emph{Evaluation.} We will compare pooled rates per scheduled window with flight and session means. Gains and losses require identical reports. For fixed and varying shifts we will record time, pair count and $\hat d_\perp$ at each stream's first warning. Unshifted warnings require independent review.
 
-To evaluate $d_\perp$ we need independently timed positions of the aircraft point. On fixed bearings simultaneous horizontal bounds $\epsilon_i$ including timing give a reference interval of half width $E=\sum_i\epsilon_i/\|\mathbf B\|$. Its center can differ from $d_\perp$ by up to $E$.
+We need independently timed positions of the aircraft point. On fixed bearings simultaneous horizontal bounds $\epsilon_i$ including timing give a reference interval of half width $E=\sum_i\epsilon_i/\|\mathbf B\|$. Its center can differ from $d_\perp$ by up to $E$.
 
-For the simulated 25~m forward shift, $\hat d_\perp$ was closer to $d_\perp$ than zero at 995 of 1,098 first warnings. With hypothetical bounds $\epsilon_i=1$~m, each reference center could lie anywhere within 1~m of the true position. The resulting intervals span $[d_\perp-2E,d_\perp+2E]$. The estimate was closer throughout in 591 cases. Zero was closer in 96. The other 411 comparisons were unresolved. All 1,002 estimates within 5~m still met that tolerance.
+For the simulated 25~m forward shift, $\hat d_\perp$ was closer to $d_\perp$ than zero at 995 of 1,098 first warnings. With hypothetical bounds $\epsilon_i=1$~m we allowed any admissible reference center. The resulting intervals span $[d_\perp-2E,d_\perp+2E]$. The estimate was closer throughout in 591 cases. Zero was closer in 96. The other 411 comparisons were unresolved. All 1,002 estimates within 5~m still met that tolerance.
