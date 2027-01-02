@@ -38,11 +38,11 @@ def check_score(result, pairs, focal_px):
     return True
 
 
-def audit(row, entry, reports, receipt_error, geometry, choices):
+def audit(row, entry, reports, receipt_error, geometry, choices, *, derived=None):
     """Call after validating every declared recording index and mask against the frozen track."""
     coords = row['anchors_px']
     frames = row['track_frames']
-    projections = row['projections_px']
+    projections = row['projections_px'] if derived is None else derived
     require(type(coords) is list and len(coords) == len(frames))
     require(type(projections) is list and len(projections) == 12)
     anchors = {i: pixel(xy) for i, xy in zip(frames, coords, strict=True)}
@@ -63,7 +63,8 @@ def audit(row, entry, reports, receipt_error, geometry, choices):
             require(stable and chosen is not None and label(supplied['key']) == chosen.key)
             for arm in ARMS:
                 if supplied[arm] is not None:
-                    pairs[arm][bit] = pixel(supplied[arm]), anchors[frame]
+                    projected = pixel(supplied[arm]) if derived is None else supplied[arm]
+                    pairs[arm][bit] = projected, anchors[frame]
         for arm in ARMS:
             counts[arm+'_pairs'] += len(pairs[arm])
             counts[arm+'_scores'] += check_score(window[arm], pairs[arm], focal)

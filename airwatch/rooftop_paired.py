@@ -5,7 +5,7 @@ from math import fsum
 from pathlib import Path
 
 from .projection_balance import balance
-from . import rooftop_score
+from . import rooftop_projection, rooftop_score
 from .rooftop_manifest import (PrivateParser, camera_clock, fields, geometry, integer,
                                label, number, packets, receive, require)
 from .rooftop_schedule import SECOND, inventory
@@ -51,7 +51,7 @@ def classify(window, allowed, expected=None):
                    matched=int(category in MATCHED))
 
 
-def evaluate(segment, encounter, times, frame_error, radio, issues, row, version):
+def evaluate(segment, encounter, times, frame_error, radio, issues, row, version, view=None):
     entry = encounter['entry_us']
     eligible = (not issues and encounter['link'] == 'independent' and segment['frozen'] is True
                 and sum(entry <= t < entry+2*SECOND for t in times) >= 15)
@@ -78,8 +78,10 @@ def evaluate(segment, encounter, times, frame_error, radio, issues, row, version
         if version >= 2 and result['matched'] and not (window['control']['mask'] & ~stable):
             counts['stable_matched_windows'] += 1
         counts.update(result)
-    if version == 3:
-        counts.update(rooftop_score.audit(row, entry, reports, error, segment['geometry'], choices))
+    if version >= 3:
+        derived = rooftop_projection.derive(row, view, counts) if version == 4 else None
+        counts.update(rooftop_score.audit(row, entry, reports, error, segment['geometry'], choices,
+                                          derived=derived))
     return counts
 
 
@@ -117,11 +119,15 @@ def summarize(rows, radio_only):
 
 def compare(manifest, sources, outcomes):
     private, info = screen_sources(manifest, sources)
-    fields(outcomes, 'version condition fixed_track_and_exposures entries')
     version = integer(outcomes['version'])
-    require(version in (1, 2, 3) and outcomes['condition'] == 'forward_25m'
+    fields(outcomes, 'version condition fixed_track_and_exposures entries' + (' cameras' if version == 4 else ''))
+    require(version in (1, 2, 3, 4) and outcomes['condition'] == 'forward_25m'
             and outcomes['fixed_track_and_exposures'] is True and type(outcomes['entries']) is list)
-    extra = {1: '', 2: ' track_frames', 3: ' track_frames anchors_px projections_px'}
+    if version == 4:
+        require(type(outcomes['cameras']) is dict and
+                outcomes['cameras'].keys() == {s['recording'] for s in private['segments']})
+    extra = {1: '', 2: ' track_frames', 3: ' track_frames anchors_px projections_px',
+             4: ' track_frames anchors_px positions'}
     index = {}
     for row in outcomes['entries']:
         fields(row, 'recording flight windows' + extra[version])
@@ -134,6 +140,8 @@ def compare(manifest, sources, outcomes):
         split = segment['split']
         issues = set()
         geometry(segment['geometry'], issues)
+        view = (rooftop_projection.camera(outcomes['cameras'][segment['recording']], segment['geometry'])
+                if version == 4 else None)
         times, error = camera_clock(segment['clock'], issues, documented=True)
         radio = receive(segment['radio'], issues, documented=True)
         for e in segment['encounters']:
@@ -141,7 +149,7 @@ def compare(manifest, sources, outcomes):
                 radio_only[split] += 1
                 continue
             row = index.pop((segment['recording'], e['flight']))
-            counts = evaluate(segment, e, times, error, radio, issues, row, version)
+            counts = evaluate(segment, e, times, error, radio, issues, row, version, view)
             rows[split].append((e['flight'], segment['session'], counts))
     require(not index)
     coverage = info['screened']['by_split']
@@ -159,12 +167,15 @@ def compare(manifest, sources, outcomes):
                     <= track['eligible_windows'] <= track['recorded_windows'] <= support['bounded']['windows'])
             require(track['eligible_pairs'] + track['recorded_only_pairs'] == track['recorded_pairs'])
             result['track_support'] = track
-        if version == 3:
+        if version >= 3:
             scores = {k: sum(c[k] for _, _, c in rows[split]) for k in rooftop_score.METRICS}
             for arm in rooftop_score.ARMS:
                 require(scores[arm+'_scores'] == result['counts'][arm+'_usable'])
                 require(scores['shared_pairs'] <= scores[arm+'_pairs'] <= track['eligible_pairs'])
             result['score_support'] = scores
+            if version == 4:
+                result['projection_support'] = rooftop_projection.support(rows[split], scores,
+                                                                         track['eligible_pairs'])
         paired[split] = result
     return dict(timing=info, paired=paired)
 

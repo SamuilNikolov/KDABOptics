@@ -4,6 +4,8 @@ The [version 3 rehearsal](examples/synthetic_rooftop_score.json) verifies the sc
 
 [Calculation](../airwatch/rooftop_score.py) · [Paired review](../airwatch/rooftop_paired.py) · [Tests](../airwatch/test_rooftop_score.py)
 
+For the [version 4 comparison](ROOFTOP_PROJECTION.md), enter the camera, report position and horizontal course. That check derives the two projected points and visibility before applying the same score calculation.
+
 ~~~text
 python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json docs/examples/synthetic_timing_sources.json docs/examples/synthetic_rooftop_score.json
 python -B -S -m unittest airwatch.test_rooftop_score airwatch.test_rooftop_track airwatch.test_rooftop_paired

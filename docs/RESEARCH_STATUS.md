@@ -28,7 +28,7 @@ Section V-I now reports all three weighting schemes. [The paper](../paper/manusc
 
 [Omitting each passage](PROJECTION_OMIT.md#sensitivity-to-the-mix-of-passages) left pooled changes of +0.14 to +0.72 percentage points forward and −1.03 to −0.61 rearward. The 7,089 matched quiet windows represented 44.75% of the schedule. Six passages showed an increase forward and eight a decrease rearward. The ranges describe the existing passages only.
 
-The proposed rooftop workflow now includes a [score rehearsal](ROOFTOP_SCORE.md). With constructed pixel coordinates the check reproduced six scores, one gain, one loss and one window with changed report membership. It checks which updates and frames enter Eq. (4), including the exact threshold. Field data and the geometry of the imposed shift remain unverified.
+The [rooftop rehearsal](ROOFTOP_PROJECTION.md) projects each original and a copy shifted 25 m along the reported ground track. The [score check](ROOFTOP_SCORE.md) verifies the warning on the same frozen optical track. In the constructed example the raw warning count increases by one while the matched count stays unchanged. Two shifted points leave the image. No field recording has qualified.
 
 The [score decomposition](PROJECTION_OMIT.md#how-exposure-choice-enters-the-warning-score) explains why the change in the unshifted score cannot account for all of the changes after displacement. The control score decreased in 33 of the 215 newly warned forward comparisons and increased in 23 of the 144 cleared rearward comparisons. In these cases the interaction between measured image motion and projected displacement reversed the sign of the change.
 

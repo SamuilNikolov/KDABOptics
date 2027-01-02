@@ -1,0 +1,128 @@
+{
+  "version": 4,
+  "condition": "forward_25m",
+  "fixed_track_and_exposures": true,
+  "cameras": {
+    "test-camera": {
+      "center_enu_m": [10, 20, 30],
+      "axes_enu": [
+        [1, 0, 0],
+        [0, 0, -1],
+        [0, 1, 0]
+      ],
+      "principal_px": [960, 540],
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "entries": [
+    {
+      "recording": "test-camera",
+      "flight": "test-flight",
+      "windows": [
+        {
+          "control": {
+            "mask": 7,
+            "score": 0,
+            "frames": [
+              25,
+              35,
+              45,
+              null
+            ]
+          },
+          "forward": {
+            "mask": 7,
+            "score": 5,
+            "frames": [
+              25,
+              35,
+              45,
+              null
+            ]
+          }
+        },
+        {
+          "control": {
+            "mask": 3,
+            "score": 5,
+            "frames": [
+              65,
+              75,
+              null,
+              null
+            ]
+          },
+          "forward": {
+            "mask": 3,
+            "score": 0,
+            "frames": [
+              65,
+              75,
+              null,
+              null
+            ]
+          }
+        },
+        {
+          "control": {
+            "mask": 15,
+            "score": 0,
+            "frames": [105, 115, 125, 135]
+          },
+          "forward": {
+            "mask": 3,
+            "score": 5,
+            "frames": [
+              105,
+              115,
+              null,
+              null
+            ]
+          }
+        }
+      ],
+      "track_frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 25, 35, 45, 65, 75, 105, 115, 125, 135],
+      "anchors_px": [
+        [1380, 500],
+        [1384, 500],
+        [1388, 500],
+        [1392, 500],
+        [1396, 500],
+        [1400, 500],
+        [1404, 500],
+        [1408, 500],
+        [1412, 500],
+        [1416, 500],
+        [1420, 500],
+        [1424, 500],
+        [1428, 500],
+        [1432, 500],
+        [1436, 500],
+        [1480, 500],
+        [1520, 500],
+        [1560, 500],
+        [1680, 500],
+        [1720, 500],
+        [1800, 500],
+        [1840, 500],
+        [1880, 500],
+        [1910, 500]
+      ],
+      "positions": [
+        {"key": "pos1", "enu_m": [335.0, 5020, 55], "course_en": [1, 0]},
+        {"key": "pos2", "enu_m": [360.0, 5020, 55], "course_en": [1, 0]},
+        {"key": "pos3", "enu_m": [385.0, 5020, 55], "course_en": [1, 0]},
+        null,
+        {"key": "pos5", "enu_m": [435.0, 5020, 55], "course_en": [1, 0]},
+        {"key": "pos6", "enu_m": [460.0, 5020, 55], "course_en": [1, 0]},
+        null,
+        null,
+        {"key": "pos9", "enu_m": [535.0, 5020, 55], "course_en": [1, 0]},
+        {"key": "pos10", "enu_m": [560.0, 5020, 55], "course_en": [1, 0]},
+        {"key": "pos11", "enu_m": [585.0, 5020, 55], "course_en": [1, 0]},
+        {"key": "pos12", "enu_m": [603.75, 5020, 55], "course_en": [1, 0]}
+      ]
+    }
+  ]
+}

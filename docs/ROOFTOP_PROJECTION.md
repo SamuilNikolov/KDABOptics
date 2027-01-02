@@ -1,0 +1,38 @@
+# Checking a 25 m shift in the rooftop replay
+
+The [constructed example](examples/synthetic_rooftop_projection.json) starts with a fixed camera, one reported position and a horizontal direction for each eligible observation. The [calculation](../airwatch/rooftop_projection.py) projects the original and a copy moved 25 m forward. It then checks visibility, report membership and the six declared scores. The example contains no field measurements.
+
+~~~text
+python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json docs/examples/synthetic_timing_sources.json docs/examples/synthetic_rooftop_projection.json
+python -B -S -m unittest airwatch.test_rooftop_projection airwatch.test_rooftop_score
+~~~
+
+## What stays fixed
+
+Use the [version 2 manifest](ROOFTOP_EPOCH.md) and [timestamp register](ROOFTOP_SOURCES.md). The **outcomes** file uses version 4. Freeze optical entry, frame indices and image measurements independently of all report coordinates. Preserve the [selection and timing rules](ROOFTOP_TRACK.md) and the [score definition](ROOFTOP_SCORE.md). Do not use the report positions to choose the camera calibration, track, correspondence or observation time.
+
+* **cameras** gives one camera per recording, shared by every entry. Use null if the manifest has no geometry. Record the optical center **center_enu_m** and report positions in the same east, north and up frame in metres, with a common height datum. **axes_enu** contains the right, down and forward unit vectors of the camera as rows. The rotation must preserve handedness. Its row dot products must agree with the identity to within $10^{-8}$.
+* Use one rectified, fully active rectangular image with square pixels. **width** and **height** count pixels. **principal_px** and the frozen **anchors_px** use the center of the upper left pixel as $(0,0)$. The focal length comes from the manifest. Crop out invalid borders and update the principal point before freezing the calibration. The rectangular check does not account for occlusion, lens distortion, stabilization or invalid regions inside a crop.
+* **positions** replaces both lists of projected points. Supply one item for each of the 12 slots in receipt order. Use null only when no frame qualifies under the track and timing checks. Otherwise preserve the selected update **key**, its **enu_m** position and the horizontal ground track **course_en** as east and north components. The squared length of that direction must be within $10^{-8}$ of one. If the course is unavailable, use null and keep the original position. If the position cannot be used, set both vectors to null and keep the key.
+
+## From metres to pixels
+
+For position $\mathbf p$ and course $(t_E,t_N)$ the copy is $\mathbf p+25(t_E,t_N,0)^\mathsf T$. Each point goes through Eqs. (1) and (2) of the [paper](../paper/manuscript.pdf) separately. A change in depth affects both image coordinates. A displacement along the line of sight can leave the projection unchanged.
+
+Keep a point only for positive depth and $-0.5 \le u < W-0.5$, $-0.5 \le v < H-0.5$. Check both points even if the original falls outside the frame. The calculation uses fractions formed from the decimal representations of the parsed numbers through projection, scoring and comparison with the squared threshold. This preserves arithmetic at the boundary. Survey and measurement uncertainties remain.
+
+## Worked example
+
+The camera faces north. The first report is 325 m east, 5,000 m north and 25 m above the camera. Its image coordinates are (1480, 500) pixels. With an eastward track and an 8,000 pixel focal length the copy moves $8000(25)/5000=40$ pixels to the right. The first three anchors coincide with the original projections. The next two coincide with the shifted projections. These anchors were constructed to exercise both directions of the decision.
+
+| Window | Original pairs | Shifted pairs | Original score | Shifted score | Comparison |
+|---|---:|---:|---:|---:|---|
+| First | 3 | 3 | 0 | 5 | Gain |
+| Second | 2 | 2 | 5 | 0 | Loss |
+| Third | 4 | 2 | 0 | 5 | Different reports |
+
+The last two shifted points project to horizontal coordinates 1920 and 1950. Both fall outside the 1920 pixel image. One more window warns after displacement, but the only net increase comes from the window with different reports. On matched reports the gain and loss cancel.
+
+The output separates **missing_position**, **missing_course**, **control_outside** and **forward_outside**. The first two are mutually exclusive. Outside counts include nonpositive depth and can overlap across conditions. The [tests](../airwatch/test_rooftop_projection.py) also cover a point entering the image, an oblique course and a radial course.
+
+This rehearsal tests the nominal projection given the recorded inputs. It cannot verify the origin of the coordinates, calibration accuracy, independence of the link or validity of a course estimate. Review those records privately under the [pilot protocol](ROOFTOP_VALIDATION.md). Check [timing sensitivity](ROOFTOP_INTERVAL.md) separately. Keep recording labels, survey data, trajectories and individual outcomes out of public releases.
