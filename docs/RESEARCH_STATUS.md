@@ -22,6 +22,8 @@ Sections IV-G and V-I of the [revised paper](../paper/manuscript.pdf) connect th
 
 The [manuscript](../paper/manuscript.pdf) and [outline](../paper/outline.pdf) now report the opposite changes in forward and rearward response when comparing timing corrections. Sections IV-G and V-I restrict this result to a retrospective comparison on matched reports. See the [denominators and paired counts](../paper/README.md#reading-the-signed-timing-result).
 
+Section V-I now reports all three weighting schemes. [The paper](../paper/manuscript.pdf) distinguishes the mean difference across the nine passages (+1.15 percentage points) from the mean across the two alignment groups (−0.16 points). The [outline](../paper/outline.pdf) carries the same qualification. Neither grouping estimates the timing accuracy of a field system.
+
 [Balancing which correction was closer](PROJECTION_OMIT.md#which-correction-was-closer-more-often) reversed the sign of the forward difference. The larger correction was closer in 4,328 of 7,089 matched quiet windows. With equal weight on the two groups the forward difference changed from +0.52 to −0.16 percentage points and the rearward difference from −0.73 to −0.30. The timing comparison is retrospective.
 
 [Omitting each passage](PROJECTION_OMIT.md#sensitivity-to-the-mix-of-passages) left pooled changes of +0.14 to +0.72 percentage points forward and −1.03 to −0.61 rearward. The 7,089 matched quiet windows represented 44.75% of the schedule. Six passages showed an increase forward and eight a decrease rearward. The ranges describe the existing passages only.

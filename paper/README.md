@@ -179,6 +179,8 @@ Sections IV-G and V-I compare the two extreme estimates obtained after one omiss
 
 The two [ways to weight the comparison](../docs/PROJECTION_OMIT.md#which-correction-was-closer-more-often) answer different questions. Omitting any one passage leaves the pooled forward difference positive. Giving equal weight to windows grouped by which age correction was closer changes the forward difference from +0.52 to −0.16 percentage points. The larger correction was closer in 61.05% of the matched quiet subset. This limits the interpretation of the net counts.
 
+Section V-I gives three forward rate differences. Per eligible window the difference was +0.52 percentage points. Averaging the nine passage differences gave +1.15. Averaging the two groups defined by which correction was closer gave −0.16. The last comparison changes the frequency with which each correction is closer. It leaves every paired decision unchanged. Section VI-C uses this result to qualify the pooled increase.
+
 ## Interpreting the calibration comparison
 
 Sections IV-G and V-I report the [calibration omissions](../docs/PROJECTION_OMIT.md) at two levels. Compare timing errors only on the 1,848 omissions for which an estimate remained available. The original signed error changes from −10.99 to −14.18 ms when weighted by usable omissions. The latter mean stays fixed after omission because the two middle estimates receive equal weight. Mean absolute error rises by 8.98 ms.

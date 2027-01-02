@@ -42,6 +42,22 @@ def table(stem, panel=None):
 
 
 class Tables(unittest.TestCase):
+    def test_alignment_group_weights(self):
+        from . import projection_omit_mix as mix
+        x = mix.by_alignment(mix.read(mix.timing.TABLE))['forward']
+        r = mix.summarize(mix.read(mix.TABLE))['forward']
+        self.assertEqual(x['pooled'], r['pooled'][0])
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn(f"upper correction was closer in {x['upper_n']:,} windows and the lower in "
+                      f"{x['lower_n']:,}", body)
+        def signed(v):
+            return '$'+format(float(100*v), '+.2f')+'$'
+        self.assertIn(f"{signed(x['pooled'])} percentage points pooled and "
+                      f"{signed(r['equal'][0])} with equal passage weights", body)
+        self.assertIn(f"alignment groups equal weight changed it to {signed(x['balanced'])} points", body)
+        self.assertIn(f"from {signed(x['pooled'])} to {signed(x['balanced'])} percentage points", outline)
+
     def test_timing_and_displacement_direction(self):
         from . import projection_omit_nearest as timing, projection_omit_score as score
         x, groups, _ = timing.summarize(timing.read(timing.TABLE))

@@ -7,17 +7,17 @@ Let $\mathbf{a}_i$ denote the selected anchor. For the set $I$ of valid report a
 \end{equation}
 We required at least two pairs. Opposing errors can cancel. Near the principal point, $S$ approximates the mean residual's angular magnitude in milliradians. We fixed the threshold at $S\geq5$ before replay.
 
-At depth $Z$, a displacement of length $d$ parallel to the image plane gives a scaled shift $1000d/Z$ by~(\ref{eq:projection}). Five units correspond to 5~m at 1~km depth and 15~m at 3~km. After scoring, we grouped windows by the exact projected shift at 4, 8 and 12~s in each recording.
+At depth $Z$ a shift $d$ parallel to the image plane gives $1000d/Z$ units by~(\ref{eq:projection}). Five units span 5~m at 1~km and 15~m at 3~km. We grouped windows by the exact projected shift at 4, 8 and 12~s.
 
-We reused each passage's 96 histories across its recordings. Applying the 864 distinct schedules to 55 recordings gave 5,280 replays. Three disjoint windows per replay gave 15,840 scheduled windows per displacement. Table~\ref{tab:response} gives warning rates per scheduled and per usable window. Unusable windows had no decision.
+The 96 histories per passage gave 864 distinct schedules. Reusing these across 55 recordings gave 5,280 replays. Three disjoint windows per replay gave 15,840 scheduled windows per displacement. Table~\ref{tab:response} gives rates per scheduled window and per usable window. Unusable windows had no decision.
 
 Unshifted reports retained timing and position errors. Their warnings were false alarms in simulation. We rescored the same exposures with the projected aircraft origin in place of the anchor (Table~\ref{tab:anchors}).
 
-On identical contributing reports, we counted a change from quiet to warned as a gain (\emph{new warning}) and the reverse as a loss. The total change in warnings also includes the difference in counts outside this matched set.
+On identical reports, a change from quiet to warned was a gain (\emph{new warning}) and the reverse a loss. The total change also includes the difference in unmatched warning counts.
 
 Any warning flagged the encounter (one recording and history). A new encounter warning required all three windows to match a quiet control.
 
-Across renderings we matched camera configuration, history and receipt indices. Repeated warnings required identical contributing reports and exposure times. New warnings also required quiet controls in every scene.
+Across scenes we matched camera, history, reports and exposures. A repeated new warning required quiet controls in every scene.
 
 \subsection{Sensitivity to track selection}
 After abstaining on ties we tested every assignment of one leader per tied recording, fixed across histories and shifts.
@@ -25,9 +25,9 @@ After abstaining on ties we tested every assignment of one leader per tied recor
 We compared control rates on common exposures and on each leader's nearest exposures without assuming correct identity.
 
 \subsection{Alternative scores and thresholds}
-Exploratory scores used the horizontal and vertical components $x,y$ of the scaled mean residual. We tested $|x|$ and $\sqrt{x^2+(0.6y)^2}$. The weight 0.6 is the ratio of horizontal to vertical report error standard deviations. It neglects perspective and optical and timing errors.
+For scaled mean residual $(x,y)$ we also tested $|x|$ and $\sqrt{x^2+(0.6y)^2}$. The ratio of horizontal to vertical report error standard deviations, 0.6, ignores perspective, optical and timing errors.
 
-For each aircraft model we set thresholds at the 95th percentile of usable controls from the other four models (Table~\ref{tab:scores}). For $S$ we also compared the 99th percentile with the fixed threshold (Fig.~\ref{fig:response}). We used rank $1+\lceil q(n-1)\rceil$ for quantile $q$ of $n$ scores. We rechecked visibility after height shifts of $\pm25$~m.
+For each aircraft model we used the 95th percentile of usable controls from the other four (Table~\ref{tab:scores}). For $S$ we also compared the 99th percentile with five (Fig.~\ref{fig:response}). Quantile $q$ of $n$ scores used rank $1+\lceil q(n-1)\rceil$. We rechecked visibility after $\pm25$~m height shifts.
 
 \begin{figure*}[t]
 \centering
@@ -90,7 +90,7 @@ We interpolated the 10~Hz trajectory and projected the aircraft origin to obtain
 \end{align}
 We scored anchor error, motion and projected report error separately and in combination. Substituting $\mathbf q(t_e)$ removes anchor error. For forward shifts we also required both controls quiet. We recomputed~(\ref{eq:bearing}) on the original warning windows.
 
-\emph{Calibration aircraft.} After excluding the target we omitted each other aircraft in turn, requiring three contributors. Persistence required identical reports, quiet controls and displaced scores of at least five throughout. After scoring, we compared the smallest and largest remaining medians by mean absolute exposure error relative to the simulated position epochs.
+\emph{Calibration aircraft.} We omitted each nontarget aircraft in turn, requiring three contributors. Persistence required identical reports, quiet controls and displaced scores of at least five throughout. After scoring, we grouped windows by which of the two extreme corrections minimized the mean absolute difference between exposure and simulated position times. We excluded ties when comparing the closer and farther alignments.
 
 \emph{Timing of an image.} For request time $t_q=t_i-\hat{\tau}_i$ and position epoch $t_m=t_i-\tau_i$,
 \[
