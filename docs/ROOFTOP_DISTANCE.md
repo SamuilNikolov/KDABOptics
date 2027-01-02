@@ -46,6 +46,29 @@ $$
 
 Each normal has unit length, so this statement requires no independence between the errors. It requires simultaneous bounds, which marginal standard deviations do not supply. It does not cover uncertainty in the observed axis itself. Withhold the absolute error comparison if the reference record, timing limits or independent association are missing. No independent rooftop trajectory is available here.
 
+## Scoring a bounded reference
+
+Keep every first warning, including a warning also present in the control. The [paired replay](PROJECTION_NORMAL_CONTROL.md) illustrates the bias that can result from removing these observations. Freeze the view, association, cutoff, measured component and membership of the pairs before opening the independent reference.
+
+For each defined estimate, compute the interval $[l,u]$ for **estimation error** using the simultaneous reference bounds above. Use the same descriptive tolerance of 5 m as in the simulation. The [scoring functions](../airwatch/rooftop_reference.py) make the following distinctions.
+
+* **Within** requires $l\geq-5$ and $u\leq5$. Equality counts.
+* **Outside** requires $u<-5$ or $l>5$. An interval such as $[5,7]$ m still includes an admissible value and remains unresolved.
+* **Unresolved** covers all other intervals. Count these separately with and without a positive reference radius. When all radii are zero, a numerical enclosure may still straddle a boundary. A positive radius can coexist with numerical uncertainty.
+* **Missing reference** applies if even one required pair lacks an independently timed and registered position or a defensible bound. Never drop a pair, change the warning time or fill the gap with a report position. A malformed record is an input error.
+
+An unavailable estimate is a separate outcome. A zero denominator gives no fraction. A mean, median or confidence level for the reference error cannot replace simultaneous bounds. No assumption of independence is needed for the following counts.
+
+For one stream, let $N$ be scheduled optical entries, $W$ first warnings, $M$ defined estimates and $R$ estimates with complete references. If $A$ estimates are within tolerance and $B$ are outside, then $A+B\leq R\leq M\leq W\leq N$. The number of defined estimates within tolerance lies between $A$ and $M-B$. All missing or unresolved references could conceal errors, or all could be within tolerance. Dependencies between the references can narrow these outer bounds.
+
+Divide both counts by $N$ for the joint outcome of a warning, a measurement and an error within tolerance. Divide by $W$ for the fraction of first warnings yielding such a measurement and by $M$ for the fraction among defined estimates. On the subset with complete references use $A/R$ and $(R-B)/R$. Report the counts and denominators together. These are bounds on a recorded sample, conditional on the camera geometry, observed axes and association. They do not predict performance on new flights.
+
+**Constructed check.** Eight entries yield six warnings, five defined estimates and four complete references. Two estimates are within tolerance, one is outside, one is unresolved and one lacks a reference. The possible count is two through four over the eight entries, six warnings or five estimates. Among the four complete references the possible count is two through three. The warning without an estimate cannot contribute a success under any of these definitions.
+
+    python -B -S -m unittest airwatch.test_rooftop_reference
+
+The [checks](../airwatch/test_rooftop_reference.py) enumerate all 625 assignments of the five outcomes to four estimates, including the two kinds of unresolved interval. They compare the bounds with every completion of the unknown outcomes. These examples use no field observations.
+
 ## A sign check
 
 Consider two northward bearings with the same horizontal direction. Both original reports lie 30 m west of the rays. The original measurement is +30 m. Adding 25 m east changes it by −25 m to +5 m. Now suppose an independent reference places the aircraft 2 m east of each ray. The displaced report is then 7 m west of the reference. The estimation error is $5-7=-2$ m. Reference radii of 1 m and 3 m widen the error bounds to $[-4,0]$ m. No reference positions were needed to measure +5 m.
