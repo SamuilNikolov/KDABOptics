@@ -42,7 +42,7 @@ Back-projecting the anchor gives a horizontal unit bearing $\mathbf b_i=(b_{E,i}
 \end{equation}
 where $H$ denotes the east and north components. We averaged $z_i$ over the same pairs used in~(\ref{eq:score}). We reversed the sign if the displacement from the first to the last included report had a negative projection on the mean bearing. A zero projection leaves the sign undefined.
 
-Let $\alpha_i$ be the clockwise horizontal angle from the bearing, reversed for approaching motion, to the course. With the same pairs and sign convention, an injected forward component $d_F$ and rightward component $d_R$ change the oriented distance by $d_F\sin\alpha_i+d_R\cos\alpha_i$ per pair. We compared the window estimate with $d_R$.
+Let $\alpha_i$ be the clockwise angle from the bearing, reversed on approach, to the horizontal course. With pairs and approach sign fixed, a shift $d_F$ forward and $d_R$ rightward changes each oriented distance by $d_F\sin\alpha_i+d_R\cos\alpha_i$. We compared the window mean with $d_R$.
 
 An uncorrected delay changes this distance even if the course is straight. Substituting~(\ref{eq:age}) for the forward component gives the approximate contribution
 \[
@@ -58,7 +58,9 @@ The delay term can add to or oppose the lateral term (Fig.~\ref{fig:bearing}). T
 \end{figure*}
 
 \subsection{Horizontal displacement over an encounter}
-To estimate a constant horizontal displacement $\mathbf d$ over a complete encounter, we formed $A$ with rows $\mathbf n_i=(b_{N,i},-b_{E,i})$ and stacked the distances in~(\ref{eq:bearing}) before sign reversal in $\mathbf z$. For rank two, the least-squares estimate is $\hat{\mathbf d}=G\mathbf z$, where $G=(A^\mathsf{T}A)^{-1}A^\mathsf{T}$. We repeated the fit on the same reports with exact bearings at measurement time.
+We fitted one constant horizontal displacement per complete encounter. Stacking the normals $\mathbf n_i=(b_{N,i},-b_{E,i})$ in $A$ and the distances~(\ref{eq:bearing}) before sign reversal in $\mathbf z$ gives the rank-two least-squares estimate $\hat{\mathbf d}=G\mathbf z$, where $G=(A^\mathsf{T}A)^{-1}A^\mathsf{T}$. We repeated the fit with exact bearings at the position epochs.
+
+We checked direction retrospectively on encounters with new warnings for both the forward and rightward 25~m shifts. We fitted each displaced stream separately. A positive dot product with its shift gave the correct sign.
 
 With the bearings fixed, horizontal report errors contribute covariance $K$ to $\mathbf z$ and $C$ to $\hat{\mathbf d}$, where
 \begin{equation}

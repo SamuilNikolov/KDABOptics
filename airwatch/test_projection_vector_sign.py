@@ -6,6 +6,21 @@ from .projection_vector_sign import FILES, PAIRED, calculate, paired, published,
 
 
 class EncounterSign(unittest.TestCase):
+    def test_direction_in_manuscript(self):
+        root = Path(__file__).resolve().parents[1]/'paper'
+        p = paired(read(PAIRED), published())
+        methods = (root/'sections/statistics.tex').read_text(encoding='utf8')
+        results = (root/'sections/results.tex').read_text(encoding='utf8')
+        outline = (root/'outline.tex').read_text(encoding='utf8')
+        self.assertIn("A positive dot product with its shift gave the correct sign", methods)
+        self.assertIn(f"{p['n']} encounters with new warnings under both shifts", results)
+        self.assertIn(f"{p['forward']} forward and {p['right']} rightward", results)
+        self.assertIn(f"both signs in {p['both']} encounters, the rightward sign alone in "
+                      f"{p['only_right']} and the forward sign alone in {p['only_forward']}", results)
+        self.assertIn("It missed both in one", results)
+        self.assertIn(f"same {p['n']} newly warned replays & {p['forward']} forward "
+                      f"& {p['right']} rightward", outline)
+
     def test_identical_warned_encounters(self):
         data, rows = published(), read(PAIRED)
         p = paired(rows, data)
