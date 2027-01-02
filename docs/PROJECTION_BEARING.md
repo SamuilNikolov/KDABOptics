@@ -18,6 +18,16 @@ where azimuth is measured clockwise from north. Both forms use the reported posi
 
 For a receding aircraft, a rightward change relative to near-radial travel gives a positive distance. For an approaching aircraft, the sign reverses. We therefore reversed the mean if the horizontal displacement between the first and last included reports projected negatively onto the average of the observed unit bearings. An undefined bearing or a zero projection precludes this estimate. The sign convention uses only the noisy reported positions and optical bearings. It can fail for a crossing, a turn, or an erroneous sequence of reports.
 
+The distinction matters when comparing displacements. Write $s$ for this sign, $\bar z$ for the original mean and primes for the displaced case. The difference is
+
+$$
+s'\bar z'-s\bar z = s'(\bar z'-\bar z)+(s'-s)\bar z.
+$$
+
+The projection formula in Section IV-D describes the first term for fixed pairs. It gives the entire change only when the second term vanishes. For the shared timing correction, all four 25 m comparisons retained the same reports on all 11,102 usable Guarded windows. Each inferred motion remained approaching. Hence none of the 188 incorrect leftward signs came from reversing the inferred direction of travel. The [numerical check](../airwatch/test_projection_bearing.py) also constructs a case in which the raw distances stay fixed but the sign reverses.
+
+The [two-component fit](PROJECTION_VECTOR.md) uses the raw distances before that reversal. It requires three usable windows and estimates one constant vector per replay. Its uncertainty axes in [the reference calculation](PROJECTION_VECTOR_LIMITS.md) follow the mean true bearing. The aircraft course can differ from either axis.
+
 ## Comparison with the injected cross-track component
 
 Guarded with the shared timing correction. Each row uses 11,102 windows. The lateral target is zero for a forward or backward change. Errors are relative to the injected component. They include the original simulated report errors, timing and optical errors and the difference between the normal to the camera bearing and the normal to the aircraft's course.

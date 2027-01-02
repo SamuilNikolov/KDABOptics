@@ -45,6 +45,8 @@ The 55 recordings repeat nine simulated passages. Each had some [overlap with th
 
 The [ten additional paths](VIEW_PANEL_STATUS.md) have analytical projections only. Storage constraints stopped the planned image acquisition before the first retained exposure. A [real landing](FLIGHT_RESEARCH.md) has uncertain timing and cannot validate absolute position error. The results do not identify spoofing or jamming as the cause of a discrepancy.
 
+The [signed-distance check](PROJECTION_BEARING.md) found no reversal of inferred approach direction under any 25 m shift. The 188 leftward sign errors concern distance from the bearing plane. A [separate comparison](PROJECTION_VECTOR_SIGN_PLAN.md) will test direction from the full horizontal fit when a warning occurs.
+
 With [exact image positions](VIEW_GEOMETRY.md), moving the camera from near the flight axis to an oblique site increased new warnings for 25 m forward from 163 to 2,214 per 2,880 scheduled windows. On the 2,746 windows with identical reports and quiet controls at both sites, the counts were 160 and 2,205. This calculation assumes a measurement is available at each required time.
 
 Of the 2,045 matched windows that gained a forward warning, 2,015 retained the warning for a separate 25 m rightward shift. Another 29 lost the rightward warning and one had none in either view. The [paired analysis](VIEW_DIRECTION.md) also checks whether the same windows gain a forward warning when report age increases by 100 ms.

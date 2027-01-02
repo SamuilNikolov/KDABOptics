@@ -10,6 +10,8 @@ The [abstract](sections/abstract.tex) separates two questions. The first asks ho
 
 The [optical methods supplement](../docs/OPTICAL_MEASUREMENT.md) gives the channel normalization, search thresholds and regression weights behind Section III-B. The [numerical examples](../airwatch/test_optical_measurement.py) use constructed inputs. A separate check repeats selection on archived detections with their type calls removed.
 
+The [signed distance](../docs/PROJECTION_BEARING.md) in Section IV-D is oriented using the reports. Section IV-E fits a [horizontal vector](../docs/PROJECTION_VECTOR.md) to the distances before that reversal. The [public checks](../airwatch/test_paper_tables.py) reconcile window membership, inferred direction, complete fits and report covariance with the published results. The [planned comparison](../docs/PROJECTION_VECTOR_SIGN_PLAN.md) keeps the end-of-encounter estimate separate from the first warning.
+
 From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11 or later. This command uses only the standard library. It checks all six numerical tables, the inputs and geometry of the three figures, the timing comparisons, citation order, internal references and agreement between the LaTeX files and the downloadable archive. Failed or skipped checks give a nonzero exit status.
 
 The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.

@@ -439,6 +439,54 @@ class Tables(unittest.TestCase):
             expected[label] = tuple(f'{int(n):,}' for n in counts)
         self.assertEqual(table('scores'), expected)
 
+    def test_oriented_distance_and_vector_populations(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        body = body.split(r'\subsection{Magnitude and sign of a lateral discrepancy}')[1].split(r'\subsection')[0]
+        reference = record('projection_bearing', axis='control', shift_m=0)
+        n = int(reference['usable'])
+        self.assertIn(f"{n:,} usable Guarded windows", body)
+        self.assertIn(f"{float(reference['p90_abs_m']):.2f}~m overall", body)
+        for axis, m in (('control', 0), ('right', 25), ('right', -25), ('along', 25), ('along', -25)):
+            r = record('projection_bearing', axis=axis, shift_m=m)
+            parent = record('report_projection', axis=axis, shift_m=m)
+            self.assertEqual(int(r['paired']), n)
+            self.assertEqual(int(r['usable']), n)
+            self.assertEqual(int(r['supported']), n)
+            self.assertEqual(r['paired'], parent['matched'])
+            self.assertEqual(r['usable'], parent['usable'])
+            self.assertEqual((r['receding'], r['orientation_flips']), ('0', '0'))
+            self.assertAlmostEqual(float(r['median_estimate_m'])-(m if axis == 'right' else 0),
+                                   float(r['median_error_m']), places=5)
+            if axis == 'right':
+                signs = record('projection_bearing_signs', shift_m=m)
+                self.assertEqual(int(r['correct_sign'])+int(signs['wrong_sign'])+int(signs['zero']), n)
+                self.assertIn(f"{float(r['median_estimate_m']):+.2f}", body)
+                for src in (outline, body):
+                    self.assertIn(f"{float(r['median_abs_m']):.2f}", src)
+                if m > 0:
+                    self.assertEqual(int(r['correct_sign']), n)
+                    for column in ('mae_m', 'equal_passage_mae_m', 'omit_min_m', 'omit_max_m'):
+                        self.assertIn(f"{float(r[column]):.2f}", body)
+                else:
+                    self.assertIn(f"{int(r['correct_sign']):,} leftward", body)
+            if axis == 'along' and m == 25:
+                self.assertIn(f"{float(r['median_change_m']):+.2f}", body)
+
+            fit = record('projection_vector', axis=axis, shift_m=m, fit='encounters')
+            encounter = record('projection_encounter', axis=axis, shift_m=m)
+            self.assertEqual(fit['histories'], encounter['scheduled'])
+            self.assertEqual(fit['complete'], encounter['matched_full'])
+            self.assertEqual(fit['estimated'], fit['complete'])
+            self.assertEqual(fit['matched'], fit['estimated'])
+            self.assertEqual(fit['singular'], '0')
+            self.assertEqual(float(fit['max_spread_m']), 0.)
+            if m == 0:
+                limits = record('projection_vector_limits', baseline='measured', stage='measured')
+                self.assertEqual(fit['error_median_m'], limits['error_median_m'])
+                self.assertEqual(fit['condition_median'], limits['condition_median'])
+                self.assertEqual(fit['complete'], limits['common'])
+
     def test_horizontal_vector_text(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         body = src.split(r'\subsection{Uncertainty in two horizontal components}')[1].split(r'\subsection')[0]
@@ -455,6 +503,11 @@ class Tables(unittest.TestCase):
             for method in ('ordinary', 'independent'):
                 r = record('projection_vector_covariance', stage=stage, method=method)
                 self.assertEqual(r['paired'], limits['common'])
+                self.assertEqual(r['median_error_m'], limits['error_median_m'])
+                self.assertEqual(r['tied'], r['paired'])
+                self.assertEqual(int(r['outside'])-int(r['new'])+int(r['cleared']),
+                                 int(record('projection_vector_covariance', stage=stage,
+                                            method='ordinary')['outside']))
                 n, k = int(r['paired']), int(r['outside'])
                 self.assertIn(f'{n:,}', body)
                 self.assertIn(f'{k:,}', body)

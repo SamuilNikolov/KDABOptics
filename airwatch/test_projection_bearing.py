@@ -41,6 +41,25 @@ class BearingTests(unittest.TestCase):
         np.testing.assert_array_equal(z, [[np.nan, 7., 9., np.nan]])
         self.assertTrue(np.isnan(estimate(self.b, self.p, self.full)[2]).all())
 
+    def test_course_projection_requires_unchanged_radial_sign(self):
+        # Azimuth clockwise from north. Both axes can affect the same distance.
+        alpha = np.radians(35.)
+        for sense in (1, -1):
+            forward = sense*np.array([np.sin(alpha), np.cos(alpha)])
+            right = forward[::-1]*[1., -1.]
+            points = np.array([4., 120.]) + np.arange(4)[None, :, None]*forward
+            start = estimate(self.b, points, self.full)[2].item()
+            delta = 9*forward-14*right
+            end = estimate(self.b, points+delta, self.full)[2].item()
+            self.assertAlmostEqual(end-start, 9*np.sin(alpha)-14*np.cos(alpha))
+        # Reverse the inferred travel sense without changing any raw distance.
+        changed = self.p.copy()
+        changed[0, -1, 1] = 90.
+        before = estimate(self.b, self.p, self.full)
+        after = estimate(self.b, changed, self.full)
+        np.testing.assert_array_equal(before[0], after[0])
+        self.assertEqual(before[2].item(), -after[2].item())
+
     def test_insufficient_or_undefined(self):
         for m in (0, 4):
             self.assertTrue(np.isnan(estimate(self.b, self.p, np.array([m], 'u1'))[2]).all())
