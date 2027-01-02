@@ -86,6 +86,8 @@ The [encounter analysis](PROJECTION_ENCOUNTER.md) groups the three disjoint bloc
 
 ## Verify the public evidence
 
+For the [three questions in the manuscript](../paper/README.md#three-questions-in-the-paper), run `python -B -S -m airwatch.paper_overview` from the repository root. This [summary](../airwatch/paper_overview.py) reconciles the three-window frequencies against the original warning counts. It reports both denominators for the first sign. For the timing comparison it checks the number of differing decisions against the paired table and the ideal observer probability against both the mean error and the positions-only baseline for every timing correlation in Table V. The full public verification prints these results after the tests pass.
+
 From the repository root, run the [public arithmetic audit](../airwatch/paper_audit.py) with Python 3.11 or later. It needs no installed packages, graphics hardware, network, model weights or raw recordings.
 
 ```powershell

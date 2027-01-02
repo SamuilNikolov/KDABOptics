@@ -2,11 +2,53 @@
 
 [Manuscript PDF](manuscript.pdf) · [Outline PDF](outline.pdf) · [Portable LaTeX package](PLANS-LaTeX.zip) · [Research status](../docs/RESEARCH_STATUS.md)
 
-Start with the [one-page outline](outline.pdf). Its table holds the direction of the imposed shift fixed within each column. Each row gives the relevant sample. The [numerical checks](../airwatch/test_paper_tables.py) verify coverage, column order and counts against the public evidence. Secondary comparisons appear in the manuscript. The [paper](main.tex) uses the submitted title and separate LaTeX files for each section. The author block is provisional. The conference portal and personal information are outside this repository.
+The [one-page outline](outline.pdf) summarizes a simulation at Daytona Beach International Airport. The 55 recordings cover nine passages. All nine [shared motion with detector development](../docs/TRAINING_PHASE.md). We compared displaced reports with unshifted copies against the same independently selected optical track. Replaying a recording with new reports does not supply another flight.
 
-The [introduction](sections/introduction.tex) asks when a shift produces a new warning, how well the bearings constrain displacement, and whether reported positions alone distinguish additional age from a rearward shift. The [abstract](sections/abstract.tex) gives coverage and warnings on unshifted reports before comparing displacements. The [conclusion](sections/conclusion.tex) distinguishes the sign across the mean camera bearing from the sign across the aircraft course. All nine simulated passages [share motion with detector development](../docs/TRAINING_PHASE.md).
+## Three questions in the paper
 
-The approximately 63% in the abstract uses a different set of first warnings for each imposed shift. The [checks](../airwatch/test_paper_tables.py) verify both fractions against the [full schedule](../docs/metrics/projection_vector_schedule.csv), including warnings also observed in the control. The [paired first warnings](../docs/PROJECTION_VECTOR_FIRST.md) and [paired final estimates](../docs/metrics/projection_vector_sign_paired.csv) use the same 498 complete encounters with new warnings in both directions. The 50.56% figure is a [calculated probability](../docs/PROJECTION_IDEAL.md) for two equally likely explanations under a specified error model. It uses no classifier output.
+1. **Did the shift trigger a new warning?** Of 15,840 scheduled windows, 11,102 were usable and 756 warned without a shift. Of the 10,346 quiet windows, 920 newly warned for 25 m forward and all 10,346 for 25 m rightward. [Table I](manuscript.pdf#page=6) also counts warnings that disappeared. The [window counts](../docs/metrics/report_projection.csv) use the `guarded` profile and `shared` timing.
+2. **Did the fit recover the direction?** At the first warning the sign was correct in 691/1,098 forward and 2,401/3,839 rightward cases. Across the full schedule, a warning with the correct sign occurred in 691/5,280 and 2,401/5,280 encounters, respectively. [Figure 3](manuscript.pdf#page=8) shows why the denominator matters. The [joint frequencies](../docs/metrics/projection_vector_schedule.csv) include encounters that also warned without a shift.
+3. **Could the reports establish the cause?** With image times fixed, replacing 100 ms of added age by a rearward shift proportional to speed changed [5/11,102 warning decisions](../docs/metrics/projection_age_equivalence.csv). With positions alone and equal priors, the ideal observer's [probability of a correct decision](../docs/metrics/projection_ideal.csv) averaged 50.56% over 864 twelve-report schedules. [Section IV-H](manuscript.pdf#page=5) specifies what this observer knew. This is a model probability. A discrepancy alone cannot establish spoofing.
+
+The [ten other paths](#what-a-new-camera-comparison-would-measure) have analytical projections only. The [rooftop trial](#proposed-rooftop-trial) remains a proposal.
+
+## Verify the published evidence
+
+From the repository root, run the following command with Python 3.11 or later. It uses only the standard library.
+
+    python -I -S -B paper/verify.py
+
+The [checks](verify.py) cover all six numerical tables, the inputs and geometry of four figures, timing comparisons, citation order, internal references and the LaTeX archive. Failed or skipped checks give a nonzero exit status. On success the [summary](../airwatch/paper_overview.py) prints the comparisons above. Run `python -B -S -m airwatch.paper_overview` to see those results alone.
+
+The checks reconcile published aggregates. Repeating optical selection or tracing individual decisions requires private recordings, detector weights and replay archives. The ideal observer check reconciles published probabilities with mean errors and the positions-only baseline in [Table V](manuscript.pdf#page=10). Reconstructing the underlying simulated trajectories is a separate step.
+
+The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 6, 8, 9, 10 and 11. Figures 1–4 are introduced on pages 3, 3, 4 and 5 and appear on pages 4, 5, 8 and 10. The reference list begins in the second column of page 12. Check the last column after edits that change pagination.
+
+### Check that the PDF downloads match the source archive
+
+For an offline [page comparison](verify_release.py), run `python -B -S -m paper.verify_release` from the repository root with Tectonic, Poppler's `pdfinfo` and `pdftoppm` on the command path. First populate the TeX cache using the build procedure below. The check uses the local cache only. It verifies the archive file list and source bytes, compiles both entry points from a fresh temporary directory, checks upright US Letter pages and compares each rendered RGB page at 120 dpi against its published counterpart.
+
+On the preparation system, Tectonic 0.17.0 and Poppler 26.11.0 reproduced all twelve manuscript pages and the one-page outline. Differences in the TeX environment can affect layout. A mismatch calls for inspection. Pixel agreement at this resolution does not verify PDF metadata, embedded fonts, conference compliance or the underlying measurements. Inspect the pages visually after each revision.
+
+## Build
+
+Run from the repository root with Python, Matplotlib, and Tectonic. Choose a new output directory each time. The first compilation may download public TeX dependencies.
+
+```powershell
+python -B paper/build.py Results/PlansReview
+```
+
+Open `outline.pdf` and `main.pdf` in the output directory. The accompanying `PLANS-LaTeX.zip` contains both LaTeX entry points, section files, references and four vector figures. It can be opened as an independent LaTeX project. Select `main.tex` for the paper. To build just the portable package, add `--source-only`. To compile offline after caching TeX resources, use `--cached`.
+
+The twelve-page draft uses US Letter, two columns and the prescribed margins. The [IEEE/ION PLANS preparation instructions](https://www.ion.org/plans/author-resource-center-preparation.cfm) allow up to twelve pages. The author block remains a placeholder. This is a working copy.
+
+## Detailed checks on the reported results
+
+The [paper](main.tex) uses separate LaTeX files for each section. The [abstract](sections/abstract.tex) gives coverage and unshifted warnings before comparing displacements. The [conclusion](sections/conclusion.tex) distinguishes the sign across the mean camera bearing from the sign across the aircraft course. The author block is provisional.
+
+### Direction and distance at first warning
+
+The percentages in the abstract use a different set of first warnings for each imposed shift. The [paired first warnings](../docs/PROJECTION_VECTOR_FIRST.md) and [paired final estimates](../docs/metrics/projection_vector_sign_paired.csv) use the same 498 complete encounters with new warnings in both directions. The [ideal observer](../docs/PROJECTION_IDEAL.md) uses no classifier output.
 
 The [cutoff plan](../docs/PROJECTION_VECTOR_FIRST_PLAN.md) distinguishes a constant shift from the first report onward from a [change during the encounter](../docs/PROJECTION_ONSET.md). For constant shifts, the three windows end at 6, 10 and 14 s. The step and ramp comparisons use a different decision schedule.
 
@@ -36,7 +78,7 @@ The [reference comparison](../docs/PROJECTION_NORMAL_REFERENCE.md) evaluates eac
 
 The [constant-zero comparison](../docs/PROJECTION_NORMAL.md#would-reporting-zero-also-meet-the-criterion) keeps the first warning fixed and changes only the reported distance. Run `python -B -S -m airwatch.projection_normal_zero` for [paired counts](../docs/metrics/projection_normal_zero.csv) within 5 m and the number of smaller absolute errors. Both comparisons use the component perpendicular to the observed bearing.
 
-## Verify the published evidence
+### Calibration and optical measurements
 
 Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.
 
@@ -56,57 +98,9 @@ The [paired sign table](../docs/metrics/projection_vector_sign_paired.csv) retai
 
 Section VI relates these results to the proposed [rooftop protocol](../docs/ROOFTOP_VALIDATION.md). The [timing example](../docs/ROOFTOP_EPOCH.md) derives the interval from age and receipt bounds. The public checks evaluate the limiting 50 ms separation and a shift that exceeds it. All input times in that example are constructed.
 
-From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11 or later. This command uses only the standard library. It checks all six numerical tables, the inputs and geometry of the four figures, the timing comparisons, citation order, internal references and agreement between the LaTeX files and the downloadable archive. Failed or skipped checks give a nonzero exit status.
-
-The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.
-
-The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 6, 8, 9, 10 and 11. Figures 1–4 are introduced on pages 3, 3, 4 and 5 and appear on pages 4, 5, 8 and 10. The reference list begins in the second column of page 12. Check the last column after edits that change pagination.
-
-### Check that the PDF downloads match the source archive
-
-For an offline [page comparison](verify_release.py), run `python -B -S -m paper.verify_release` from the repository root with Tectonic, Poppler's `pdfinfo` and `pdftoppm` on the command path. First populate the TeX cache using the build procedure below. The check uses the local cache only. It verifies the archive file list and source bytes, compiles both entry points from a fresh temporary directory, checks upright US Letter pages and compares each rendered RGB page at 120 dpi against its published counterpart.
-
-On the preparation system, Tectonic 0.17.0 and Poppler 26.11.0 reproduced all twelve manuscript pages and the one-page outline. Differences in the TeX environment can affect layout. A mismatch calls for inspection. Pixel agreement at this resolution does not verify PDF metadata, embedded fonts, conference compliance or the underlying measurements. Inspect the pages visually after each revision.
-
-## Build
-
-Run from the repository root with Python, Matplotlib, and Tectonic. Choose a new output directory each time. The first compilation may download public TeX dependencies.
-
-```powershell
-python -B paper/build.py Results/PlansReview
-```
-
-Open `outline.pdf` and `main.pdf` in the output directory. The accompanying `PLANS-LaTeX.zip` contains both LaTeX entry points, section files, references and four vector figures. It can be opened as an independent LaTeX project. Select `main.tex` for the paper. To build just the portable package, add `--source-only`. To compile offline after caching TeX resources, use `--cached`.
-
-The twelve-page draft uses US Letter, two columns and the prescribed margins. The [IEEE/ION PLANS preparation instructions](https://www.ion.org/plans/author-resource-center-preparation.cfm) allow up to twelve pages. The author block remains a placeholder. This is a working copy.
+## Timing comparisons in Sections IV and V
 
 Sections III-E, IV-G and V-I describe and evaluate the [report age estimate](../docs/PROJECTION_CLOCK_AUDIT.md). Its calibration uses separate analytical stereo turns of the other aircraft. The target camera selects a track from imagery alone. Of 37,823 matched requests, 37,630 selected an exposure within 25 ms of the request and 10,100 within 25 ms of the position epoch. These repeated comparisons precede window screening. The [public timing summaries](../docs/metrics/projection_clock_audit.csv) distinguish the 480 estimates from their reuse across histories and recordings.
-
-For the proposed rooftop procedure, run the [source review](../docs/ROOFTOP_SOURCES.md) on the generated manifest and register. It compares timestamp meanings before repeating the interval check. The [examples](../airwatch/test_rooftop_sources.py) include a receiver timestamp used as a position epoch, missing age evidence and clock dependencies shared by the camera and receiver.
-
-The [rooftop first-warning protocol](../docs/ROOFTOP_FIRST_SIGN.md) specifies how Section VI-D will evaluate direction using only the reports through the first warning on the frozen track. It distinguishes a constant horizontal shift from changes in course during a replay. Later clock checks can still affect eligibility for the offline review. No rooftop results are reported.
-
-The [rooftop distance protocol](../docs/ROOFTOP_DISTANCE.md) carries the signed component in Section IV-E into the proposed pilot. A known shift gives a change on the same pairs. Independent positions at the report epochs are needed to measure absolute error. The [constructed examples](../airwatch/test_rooftop_distance.py) exercise the sign convention and the reference error bound.
-
-The [reference scoring rule](../docs/ROOFTOP_DISTANCE.md#scoring-a-bounded-reference) treats an interval spanning the 5 m limit as unresolved. Run `python -B -S -m unittest airwatch.test_rooftop_reference` for the [constructed examples](../airwatch/test_rooftop_reference.py). A missing independent position keeps the measured distance in the count of estimates but prevents a claim about its accuracy.
-
-The [precision analysis plan](../docs/PROJECTION_REFERENCE_PRECISION_PLAN.md) asks whether independent positions with bounded errors would establish that a measurement was within 5 m and closer to the transverse report discrepancy than zero. Run `python -B -S -m unittest airwatch.test_projection_reference_precision` to check the decisions against exact interval endpoints.
-
-[Section VI-D](manuscript.pdf#page=12) distinguishes the interval for a recorded reference from the union over all possible centers. Under the [hypothetical 1 m bounds](../docs/PROJECTION_REFERENCE_PRECISION.md), 591 of 1,098 forward warnings favored the measured component over zero throughout that union. The corresponding count with exact simulated positions was 995. Run `python -B -S -m airwatch.projection_reference_precision` to reproduce the [passage counts](../docs/metrics/projection_reference_precision.csv) and omission ranges.
-
-The [optional reference review](../docs/ROOFTOP_DISTANCE.md#review-against-independent-positions) reads a separate file after scoring all streams. Run `python -B -S -m unittest airwatch.test_rooftop_review` to check the [constructed example](../docs/examples/synthetic_rooftop_reference.json). Changing the reference alters only the accuracy assessment. No rooftop observations entered the paper.
-
-The [field comparison with zero](../docs/ROOFTOP_DISTANCE.md#compare-the-measurement-with-zero) uses each measured reference interval once. The [constructed checks](../airwatch/test_rooftop_ranking.py) cover strict comparisons, ties and the number of observations satisfying both criteria.
-
-In [Section VI-D](manuscript.pdf#page=12) the reference position applies at the report epoch. The [derivation](../docs/ROOFTOP_DISTANCE.md#what-independent-reference-positions-supply) shows how simultaneous bounds on reference errors propagate into the transverse component. It conditions on observed bearings and association. Validating the measured discrepancy requires an independent reference. To check the change in the estimate on fixed pairs, the imposed offset suffices.
-
-The [version 4 command](../docs/ROOFTOP_DISTANCE.md#read-the-pilot-output) reports signed distance counts under **transverse** for each original or displaced stream. In the constructed example, the original and forward measurements use five and three pairs, respectively. Their difference would confound a shift with a change of observations.
-
-The [exact estimator check](../docs/ROOFTOP_FIRST_SIGN.md#reproduce-the-estimator-checks) covers the numerical rank cutoff for the fit in Section IV-E and changing directions. The optional numerical check compares the horizontal estimates on 176 constructed prefixes. It is separate from the public checks that require only the standard library.
-
-Run the [constructed version 4 comparison](../docs/ROOFTOP_FIRST_SIGN.md#run-the-constructed-rehearsal) to exercise Section VI-D from frame selection to the sign at the first warning. The output separates a silent replay, absent coverage and a warning with no fit. A changing course is scored separately. The [examples](../airwatch/test_rooftop_warning.py) verify that changes to later positions cannot alter an earlier fit on a frozen prefix.
-
-## Timing comparisons in Sections IV and V
 
 The [timing of contributing pairs](../docs/PROJECTION_EPOCH_SUPPORT.md) in Section V-I describes the original decisions after scoring. Of 37,823 matches, 287 were isolated in windows with no other pair. In 3,195 of 11,102 usable windows, no pair met the 50 ms tolerance against the simulated position epoch. Verify the 40 aggregate rows with `python -B -S -m airwatch.projection_epoch_support`. Section VI-D proposes a separate [field check](../docs/ROOFTOP_EPOCH.md) requiring time bounds derived independently of the observed discrepancy. No field results enter these counts.
 
@@ -236,6 +230,32 @@ Include the [survey record](../docs/ROOFTOP_PROJECTION.md#checking-the-fixed-pos
 The proposed field study uses the reported ground track to define the forward and transverse directions. The simulation used known motion. The [direction comparison](../docs/ROOFTOP_PROJECTION.md#comparing-directions) derives both shifts from one position and course. A missing course preserves the original. The example has two matched quiet windows rightward, one forward and one common to both.
 
 Section VI-D uses the [course sensitivity analysis](../docs/PROJECTION_COURSE.md) to relate the true course in Section III to the proposed use of reported course. The [plan](../docs/PROJECTION_COURSE_PLAN.md) fixed nine rotations of both displacement axes. The same 10,346 quiet controls qualified throughout. Of 920 forward gains, 59 persisted at all nine rotations. Run `python -B -S -m airwatch.projection_course` to reconstruct the totals, changes and passage comparisons from aggregate counts.
+
+### Timing sources, distance and independent references
+
+For the proposed rooftop procedure, run the [source review](../docs/ROOFTOP_SOURCES.md) on the generated manifest and register. It compares timestamp meanings before repeating the interval check. The [examples](../airwatch/test_rooftop_sources.py) include a receiver timestamp used as a position epoch, missing age evidence and clock dependencies shared by the camera and receiver.
+
+The [rooftop first-warning protocol](../docs/ROOFTOP_FIRST_SIGN.md) specifies how Section VI-D will evaluate direction using only the reports through the first warning on the frozen track. It distinguishes a constant horizontal shift from changes in course during a replay. Later clock checks can still affect eligibility for the offline review. No rooftop results are reported.
+
+The [rooftop distance protocol](../docs/ROOFTOP_DISTANCE.md) carries the signed component in Section IV-E into the proposed pilot. A known shift gives a change on the same pairs. Independent positions at the report epochs are needed to measure absolute error. The [constructed examples](../airwatch/test_rooftop_distance.py) exercise the sign convention and the reference error bound.
+
+The [reference scoring rule](../docs/ROOFTOP_DISTANCE.md#scoring-a-bounded-reference) treats an interval spanning the 5 m limit as unresolved. Run `python -B -S -m unittest airwatch.test_rooftop_reference` for the [constructed examples](../airwatch/test_rooftop_reference.py). A missing independent position keeps the measured distance in the count of estimates but prevents a claim about its accuracy.
+
+The [precision analysis plan](../docs/PROJECTION_REFERENCE_PRECISION_PLAN.md) asks whether independent positions with bounded errors would establish that a measurement was within 5 m and closer to the transverse report discrepancy than zero. Run `python -B -S -m unittest airwatch.test_projection_reference_precision` to check the decisions against exact interval endpoints.
+
+[Section VI-D](manuscript.pdf#page=12) distinguishes the interval for a recorded reference from the union over all possible centers. Under the [hypothetical 1 m bounds](../docs/PROJECTION_REFERENCE_PRECISION.md), 591 of 1,098 forward warnings favored the measured component over zero throughout that union. The corresponding count with exact simulated positions was 995. Run `python -B -S -m airwatch.projection_reference_precision` to reproduce the [passage counts](../docs/metrics/projection_reference_precision.csv) and omission ranges.
+
+The [optional reference review](../docs/ROOFTOP_DISTANCE.md#review-against-independent-positions) reads a separate file after scoring all streams. Run `python -B -S -m unittest airwatch.test_rooftop_review` to check the [constructed example](../docs/examples/synthetic_rooftop_reference.json). Changing the reference alters only the accuracy assessment. No rooftop observations entered the paper.
+
+The [field comparison with zero](../docs/ROOFTOP_DISTANCE.md#compare-the-measurement-with-zero) uses each measured reference interval once. The [constructed checks](../airwatch/test_rooftop_ranking.py) cover strict comparisons, ties and the number of observations satisfying both criteria.
+
+In [Section VI-D](manuscript.pdf#page=12) the reference position applies at the report epoch. The [derivation](../docs/ROOFTOP_DISTANCE.md#what-independent-reference-positions-supply) shows how simultaneous bounds on reference errors propagate into the transverse component. It conditions on observed bearings and association. Validating the measured discrepancy requires an independent reference. To check the change in the estimate on fixed pairs, the imposed offset suffices.
+
+The [version 4 command](../docs/ROOFTOP_DISTANCE.md#read-the-pilot-output) reports signed distance counts under **transverse** for each original or displaced stream. In the constructed example, the original and forward measurements use five and three pairs, respectively. Their difference would confound a shift with a change of observations.
+
+The [exact estimator check](../docs/ROOFTOP_FIRST_SIGN.md#reproduce-the-estimator-checks) covers the numerical rank cutoff for the fit in Section IV-E and changing directions. The optional numerical check compares the horizontal estimates on 176 constructed prefixes. It is separate from the public checks that require only the standard library.
+
+Run the [constructed version 4 comparison](../docs/ROOFTOP_FIRST_SIGN.md#run-the-constructed-rehearsal) to exercise Section VI-D from frame selection to the sign at the first warning. The output separates a silent replay, absent coverage and a warning with no fit. A changing course is scored separately. The [examples](../airwatch/test_rooftop_warning.py) verify that changes to later positions cannot alter an earlier fit on a frozen prefix.
 
 ## Reading the signed timing result
 

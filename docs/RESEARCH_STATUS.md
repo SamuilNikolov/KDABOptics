@@ -181,7 +181,7 @@ The [paired reference comparison](PROJECTION_NORMAL_REFERENCE.md) held the estim
 
 ## Verification
 
-Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.
+Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). On success they print the [three main comparisons](../paper/README.md#three-questions-in-the-paper) using only standard Python. Run `python -B -S -m airwatch.paper_overview` for the comparisons alone. The longer list below also exercises calculations that use numerical libraries.
 
 All twelve manuscript pages and the one-page outline were inspected after compilation. The source package includes four vector figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,143 aggregate rows across 15 tables and three original evidence plot inputs. Separate [figure tests](../airwatch/test_projection_figure.py) check the nine passage contrasts and summary rows in Fig. 3. Replaying individual optical observations requires the private archives.
 
