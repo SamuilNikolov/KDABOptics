@@ -18,6 +18,8 @@ In [Fig. 3](../airwatch/projection_sign_figure.py), each horizontal row gives on
 
 The [first-warning ellipse analysis](../docs/PROJECTION_VECTOR_ELLIPSE.md) supplies the interval counts in the abstract, [Section V-G](manuscript.pdf#page=7) and the outline. Section IV-E gives the endpoints. Section VI-A explains how the ellipse can exclude zero displacement and still cross zero on the shift axis. Run `python -B -S -m airwatch.projection_vector_ellipse` to compare the original error model, a wider boundary for three cutoffs and an independence assumption from [decision counts](../docs/metrics/projection_vector_ellipse.csv) and [passage totals](../docs/metrics/projection_vector_ellipse_groups.csv). These results use each stream's first warning. The separate comparison of 3,445 complete controls uses the final cutoff.
 
+The three counts of 96 in Section V-G are passage totals. The [matched comparison plan](../docs/PROJECTION_VECTOR_OVERLAP_PLAN.md) defines how to check for shared replays and how to substitute a simulated reference point at fixed exposure times.
+
 ## Verify the published evidence
 
 Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.
