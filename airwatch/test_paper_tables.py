@@ -480,14 +480,32 @@ class Tables(unittest.TestCase):
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         self.assertIn('both lateral shifts of 25~m exactly when the unshifted component '
                       'has magnitude below 25~m', discussion)
-        self.assertIn(f"In all {c['n']:,} complete encounters both shifts first warned at 6~s. "
-                      f"Both signs were correct in {c[0, 'B']:,} encounters at 6~s, {c[1, 'B']:,} at 10~s "
-                      f"and {c[2, 'B']:,} at 14~s. Between 6 and 14~s, {c[2, 'gain']:,} met this criterion "
-                      f"only at the later cutoff and {c[2, 'loss']} only at the earlier one. "
+        self.assertIn(f"Both shifts first warned at 6~s in all {c['n']:,} complete encounters. "
+                      f"Both signs were correct in {c[0, 'B']:,} at 6~s, {c[1, 'B']:,} at 10~s "
+                      f"and {c[2, 'B']:,} at 14~s. From 6 to 14~s we gained {c[2, 'gain']:,} successes "
+                      f"and lost {c[2, 'loss']}. "
                       "Completeness was known only in retrospect.", discussion)
         self.assertIn(f"In {c['n']:,} complete encounters both lateral shifts first warned at 6~s. "
                       f"Both signs were correct in {c[0, 'B']:,} encounters at 6~s and "
                       f"{c[2, 'B']:,} at 14~s.", outline)
+
+    def test_lateral_signs_at_fixed_pair_count(self):
+        from .projection_vector_span import CHOICES, TABLE, read, summarize
+
+        c, _, _, groups, _ = summarize(read(TABLE), read(CHOICES))
+        discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertGreater(c['spread'], c['all'])
+        without_last = c-groups[-1]
+        self.assertLess(without_last['spread'], without_last['all'])
+        self.assertIn("Let $k$ count valid pairs at 6~s. At 14~s the last $k$ pairs gave both signs "
+                      f"correctly in {c['late']:,} encounters. Spacing $k$ pairs evenly by rank from "
+                      f"first to last (nearest rank, ties earlier) gave {c['spread']:,}. "
+                      "The mean interval from first to last receipt rose from "
+                      f"{c['early_s']/c['count']:.2f}~s for the first $k$ pairs to "
+                      f"{c['span_s']/c['count']:.2f}~s. Omitting the last passage reversed the small "
+                      "advantage over using all pairs.", discussion)
+        self.assertIn(f"At the initial pair count, wider spacing gave {c['spread']:,}.", outline)
 
     def test_bearing_normal_distance(self):
         from . import projection_normal as p
