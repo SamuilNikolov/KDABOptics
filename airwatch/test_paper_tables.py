@@ -49,12 +49,20 @@ class Tables(unittest.TestCase):
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         original, retained = cells[0]['forward'], totals['forward_always']
         self.assertIn(f"Of {original} forward gains at zero, {retained} persisted at all nine angles", discussion)
-        self.assertIn(f"{retained} of {original} forward gains persisted at all nine angles", outline)
+        from . import projection_course_interval as intervals
+        span = intervals.summarize(intervals.read(intervals.TABLE))
+        large, small = span['forward'][10], span['forward'][1]
+        self.assertEqual(large['sampled'], retained)
+        self.assertEqual(span['right'][10]['W'], totals['quiet'])
+        self.assertIn(f"Of {original} forward gains, {retained} persisted at all nine angles and "
+                      rf"{large['W']} throughout $\pm10^\circ$", outline)
+        self.assertIn(rf"Only {large['W']} gains persisted throughout $\pm10^\circ$, "
+                      rf"compared with {small['W']} throughout $\pm1^\circ$", discussion)
         self.assertEqual(totals['right_always'], totals['quiet'])
-        self.assertIn(f"All {totals['quiet']:,} quiet controls warned for every rightward shift", discussion)
-        self.assertIn(r"$0^\circ$, $\pm1^\circ$, $\pm2^\circ$, $\pm5^\circ$ and $\pm10^\circ$", discussion)
+        self.assertIn(rf"All {totals['quiet']:,} rightward gains persisted throughout $\pm10^\circ$", discussion)
+        self.assertIn(r"$0^\circ$, $\pm1^\circ$, $\pm2^\circ$, $\pm5^\circ$ or $\pm10^\circ$", discussion)
         lost, added = cells[-10]['forward_lost'], cells[-10]['forward_added']
-        self.assertIn(f"counterclockwise removed {lost} gains and added {added}, a net decrease of {lost-added}",
+        self.assertIn(f"counterclockwise removed {lost} forward gains and added {added}, a net decrease of {lost-added}",
                       discussion)
 
     def test_alignment_group_weights(self):

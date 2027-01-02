@@ -205,7 +205,7 @@ The [timing comparison](../docs/PROJECTION_OMIT.md#does-better-timing-imply-more
 
 The [nested course comparison](../docs/PROJECTION_COURSE.md#how-much-rotation-changes-the-warning-set) uses the same public frequencies to show which gains persisted at smaller rotations. Three of the original forward gains warned at both extremes but failed at an intermediate sample.
 
-The [continuous rotation comparison](../docs/PROJECTION_COURSE_INTERVAL.md) applies the [projection bound](../docs/PROJECTION_COURSE_INTERVAL_PLAN.md) to Eq. (4). It distinguishes 59 forward gains that persisted at nine angles from 58 that persisted throughout ±10°. The 10,346 original rightward gains held throughout the interval. The public checks reproduce the totals from the frequencies. Verifying every projection requires the original archives.
+In Section VI-D the [continuous rotation comparison](../docs/PROJECTION_COURSE_INTERVAL.md) applies the [projection bound](../docs/PROJECTION_COURSE_INTERVAL_PLAN.md) to Eq. (4). It distinguishes 59 forward gains that persisted at nine angles from 58 that persisted throughout ±10°. The 10,346 original rightward gains held throughout the interval. The public checks reproduce the totals from the frequencies. Verifying every projection requires the original archives.
 
 ## Review priorities
 

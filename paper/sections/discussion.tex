@@ -28,28 +28,30 @@ All nine passages shared motion with detector development. We will render both v
 \subsection{Proposed rooftop measurements}
 We propose continuous fixed-lens video and passive ADS-B reception at MicaPlex. Field validation is pending.
 
-\emph{Geometry and timing.} We will survey the optical center and landmarks in one reference frame. Using the same pose as for aircraft, we will subtract measured from projected coordinates at withheld center and edge points before and after recording. Missing residuals or norms above $f/1000$ pixels preclude precision analysis. This check cannot bound aircraft location error.
+\emph{Geometry and timing.} We will survey the optical center and landmarks in one reference frame. Using the same pose as for aircraft, we will subtract measured from projected coordinates at withheld center and edge points before and after recording. Missing residuals or norms above $f/1000$ pixels preclude precision analysis. This test cannot bound aircraft position error.
 
 Cloete et al.\ estimated a 0.3~s reference lag that may have affected calibration~\cite{cloete}. We will calibrate pointing and time independently of aircraft. Timed transitions will bracket each recording with at least two interior checks. Our proposed 25~ms allowance includes row timing. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
 
-\emph{Selection and pairing.} A reviewer blinded to reports will mark entries into a fixed region. Each schedules three windows in 15~s even if calibration or tracking fails. A second reviewer will assess identity independently of residuals. We will retain unresolved cases and count radio-only encounters separately.
+\emph{Selection and pairing.} A reviewer blinded to reports will mark each entry into a fixed region. All entries contribute three scheduled windows in 15~s. A second reviewer will assess identity independently of residuals. We will retain unresolved cases and count radio-only encounters separately.
 
 For 1~Hz replay, we will select the track from the first 2~s and retain its frame indices. For $(k-1,k]$~s after entry, $k=3,\ldots,14$, we will keep the last new position. Duplicates count once at first receipt. Missing slots stay empty.
 
-We will document timestamp definitions and shared clocks. For identical timing distributions under delay and displacement, a timing test has power equal to its false displacement probability.
+We will document timestamp definitions and shared clocks. If delay and displacement yield identical timing distributions, a timing test has power equal to its false displacement probability.
 
-A documented time of applicability or independent bounds on age at first receipt must give an epoch interval $[l_m,u_m]$. Receipt alone is insufficient. The exposure interval $[l_e,u_e]$ qualifies if
+A documented applicability time or independent age bounds at first receipt must give the epoch interval $[l_m,u_m]$. The exposure interval $[l_e,u_e]$ qualifies if
 \[
  \max\{u_e-l_m,\;u_m-l_e\}\leq 50~\mathrm{ms}.
 \]
 Both intervals must lie between the end of track selection and the earliest possible receipt. Receipt uncertainty must preserve the choice of update.
 
-We will test the recorded frame nearest the epoch midpoint and the nearest on the selected track, choosing earlier frames on ties. Both must pass. Both report conditions will use the track observation.
+We will test the recorded frame nearest the epoch midpoint and the nearest on the selected track. Ties favor earlier frames. Both must pass. Both report conditions will use the track observation.
 
-For receipt at $3.800\pm0.002$~s and age 292 to 308~ms, the epoch lies in $[3.490,3.510]$~s. Exposure at $3.515\pm0.025$~s just qualifies. Moving its midpoint 1~ms later violates the bound. Two qualifying pairs establish coverage, but a third can reverse the warning. We will check the decision itself over the admissible times.
+For receipt at $3.800\pm0.002$~s and age 292 to 308~ms the epoch is in $[3.490,3.510]$~s. An exposure at $3.515\pm0.025$~s qualifies. Moving its midpoint 1~ms later violates the bound. A third pair can reverse a warning based on two. We will check the decision itself over the admissible times.
 
 \emph{Choice of course.} We will shift report copies 25~m along and across the reported ground track at fixed height. Without a course we will retain only the original.
 
-To assess sensitivity to the choice of course, we rotated both displacement axes in the original simulations by $0^\circ$, $\pm1^\circ$, $\pm2^\circ$, $\pm5^\circ$ and $\pm10^\circ$. Report membership stayed fixed. All 10,346 quiet controls warned for every rightward shift. Of 920 forward gains at zero, 59 persisted at all nine angles. Rotating $10^\circ$ counterclockwise removed 797 gains and added 740, a net decrease of 57. The experiment gives no estimate of actual course error.
+In simulation we rotated both displacement axes by a common angle of $0^\circ$, $\pm1^\circ$, $\pm2^\circ$, $\pm5^\circ$ or $\pm10^\circ$. Report membership stayed fixed. Rotating $10^\circ$ counterclockwise removed 797 forward gains and added 740, a net decrease of 57.
 
-\emph{Evaluation.} Gains and losses require identical reports in view. We will compare pooled rates per scheduled window with means by flight and session and report gains on common quiet controls. Absolute error and false alarm rates require independently timed reference trajectories of known accuracy.
+Of 920 forward gains at zero, 59 persisted at all nine angles. Each pixel coordinate is a ratio of quadratics in $\tan(\alpha/2)$ for rotation $\alpha$. With positive depth coefficients, ratios of corresponding Bernstein coefficients bound each coordinate. We bisected the interval to bound the mean residual in~(\ref{eq:score}). Only 58 gains persisted throughout $\pm10^\circ$, compared with 732 throughout $\pm1^\circ$. All 10,346 rightward gains persisted throughout $\pm10^\circ$. Actual course errors remain unknown.
+
+\emph{Evaluation.} Gains and losses require identical reports. We will compare pooled rates per scheduled window with flight and session means and report gains on common quiet controls. Estimating absolute errors and false alarm rates requires independently timed reference trajectories of known accuracy.

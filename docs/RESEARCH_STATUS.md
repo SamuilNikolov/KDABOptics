@@ -36,7 +36,7 @@ In Section VI-D the [course sensitivity comparison](PROJECTION_COURSE.md) rotate
 
 The [smaller offsets](PROJECTION_COURSE.md#how-much-rotation-changes-the-warning-set) retained 732 original forward gains at both signs of 1°. Checking only zero and both signs of 10° gave 62 persistent gains. Three of these failed at an intermediate sampled angle.
 
-The [continuous rotation comparison](PROJECTION_COURSE_INTERVAL.md) retained 732 of 920 original forward gains throughout ±1° and 58 throughout ±10°. One window warned at all nine sampled angles but had a quiet score between them. The 10,346 original rightward gains persisted throughout ±10°. Each rotation was common to all reports within a window.
+The [continuous rotation comparison](PROJECTION_COURSE_INTERVAL.md) in Section VI-D retained 732 of 920 original forward gains throughout ±1° and 58 throughout ±10°. One window warned at all nine sampled angles but had a quiet score between them. The 10,346 original rightward gains persisted throughout ±10°. Each rotation was common to all reports within a window.
 
 The [score decomposition](PROJECTION_OMIT.md#how-exposure-choice-enters-the-warning-score) explains why the change in the unshifted score cannot account for all of the changes after displacement. The control score decreased in 33 of the 215 newly warned forward comparisons and increased in 23 of the 144 cleared rearward comparisons. In these cases the interaction between measured image motion and projected displacement reversed the sign of the change.
 
