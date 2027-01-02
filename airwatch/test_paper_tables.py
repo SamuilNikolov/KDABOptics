@@ -477,14 +477,28 @@ class Tables(unittest.TestCase):
 
         _, c, _, _, _ = summarize(read(TABLE))
         discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
-        self.assertIn('Both lateral shifts of 25~m give the correct sign across the course '
-                      'exactly when the unshifted component '
-                      'has magnitude below 25~m', discussion)
-        self.assertIn(f"In {c['n']:,} complete encounters both shifts first warned at 6~s. "
-                      f"Both signs were correct in {c[0, 'B']:,} at 6~s, {c[1, 'B']:,} at 10~s "
-                      f"and {c[2, 'B']:,} at 14~s. From 6 to 14~s we gained {c[2, 'gain']:,} successes "
-                      f"and lost {c[2, 'loss']}. "
-                      "Completeness was known only in retrospect.", discussion)
+        self.assertIn(r'Shifts of $\pm25$~m give $e\pm25$, so both signs are correct '
+                      r'exactly when $|e|<25$.', discussion)
+        self.assertEqual(c[0, 'B']+c[2, 'gain']-c[2, 'loss'], c[2, 'B'])
+        self.assertIn(f"Of {c['n']:,} encounters identified as complete in retrospect, "
+                      f"{c[0, 'B']:,} gave both signs correctly at 6~s and "
+                      f"{c[2, 'B']:,} at 14~s.", discussion)
+
+    def test_lateral_interval_support_at_update(self):
+        from .projection_vector_support import TABLE, WIDTHS, read, summarize, widths
+
+        pooled, _, _ = summarize(read(TABLE))
+        low, mid = widths(read(WIDTHS), pooled)[8, 'nominal']
+        c = pooled[8, 'nominal']
+        self.assertGreater(low, 25)
+        self.assertEqual((c['n'], c['point'], c['wide'], c['both']), (3657, 3208, 3657, 0))
+        discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn("Both projected intervals exclude zero on their respective sides only "
+                      "if $|e|+w<25$. No update qualified. The common half width $w$ was "
+                      f"at least {low:.2f}~m (median {mid:.2f}~m).", discussion)
+        self.assertIn("No update placed both projected intervals wholly on their correct "
+                      f"sides of zero (minimum half width {low:.2f}~m).", outline)
 
     def test_follow_up_without_complete_encounters_required(self):
         from .projection_vector_followup import TABLE, rate, read, summarize
@@ -517,11 +531,11 @@ class Tables(unittest.TestCase):
         self.assertGreater(c['spread'], c['all'])
         without_last = c-groups[-1]
         self.assertLess(without_last['spread'], without_last['all'])
-        self.assertIn("With $k$ pairs at 6~s, using the last $k$ at 14~s gave both signs "
+        self.assertIn("With $k$ pairs at 6~s, the last $k$ at 14~s gave both signs "
                       f"correctly in {c['late']:,} cases. Spacing $k$ pairs evenly by rank from "
                       f"first to last (nearest rank, ties earlier) gave {c['spread']:,}. "
-                      "The first and last receipts then averaged "
-                      f"{c['span_s']/c['count']:.2f}~s apart, up from {c['early_s']/c['count']:.2f}~s. "
+                      f"The mean span rose from {c['early_s']/c['count']:.2f} to "
+                      f"{c['span_s']/c['count']:.2f}~s. "
                       "Omitting the last passage reversed the advantage over all pairs.", discussion)
 
     def test_bearing_normal_distance(self):
@@ -653,9 +667,9 @@ class Tables(unittest.TestCase):
         self.assertGreater(f['first'], r['first'])
         self.assertLess(f['final'], r['final'])
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
-        self.assertIn(f"In the {n} paired encounters the first fit at a warning gave {f['first']} correct "
-                      f"forward and {r['first']} correct rightward signs. The forward warning came later "
-                      f"in {b+c} encounters.", outline)
+        self.assertIn(f"In {n} pairs, first warnings gave {f['first']} correct forward and "
+                      f"{r['first']} correct rightward signs. The forward warning came later "
+                      f"in {b+c}.", outline)
 
     def test_outline_populations_and_column_order(self):
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
