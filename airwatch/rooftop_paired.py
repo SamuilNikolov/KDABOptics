@@ -5,7 +5,7 @@ from math import fsum
 from pathlib import Path
 
 from .projection_balance import balance
-from . import rooftop_direction, rooftop_landmarks, rooftop_projection, rooftop_score
+from . import rooftop_direction, rooftop_first_sign, rooftop_landmarks, rooftop_projection, rooftop_score
 from .rooftop_manifest import (PrivateParser, camera_clock, fields, geometry, integer,
                                label, number, packets, receive, require)
 from .rooftop_schedule import SECOND, inventory
@@ -80,8 +80,13 @@ def evaluate(segment, encounter, times, frame_error, radio, issues, row, version
         counts.update(result)
     if version >= 3:
         derived = rooftop_projection.derive(row, view, counts, include_right=True) if version == 4 else None
+        windows = []
         counts.update(rooftop_score.audit(row, entry, reports, error, segment['geometry'], choices,
-                                          derived=derived, direction=rooftop_direction.window if version == 4 else None))
+                                          derived=derived, direction=rooftop_direction.window if version == 4 else None,
+                                          observe_window=windows.append if version == 4 else None))
+        if version == 4:
+            gate = rooftop_first_sign.screen(encounter['link'], segment['frozen'], issues, eligible, counts)
+            counts.update(rooftop_first_sign.audit(view, row['positions'], windows, gate, counts))
     return counts
 
 
@@ -186,6 +191,7 @@ def compare(manifest, sources, outcomes, *, landmarks=None):
                 result['landmark_check'] = dict(surveyed[split]) if landmarks is not None else None
                 result['direction'] = rooftop_direction.summarize(
                     rows[split], result['counts'], track['eligible_pairs'], result['projection_support'])
+                result['first_sign'] = rooftop_first_sign.summarize(rows[split])
         paired[split] = result
     return dict(timing=info, paired=paired)
 

@@ -68,6 +68,8 @@ The [rooftop first-warning protocol](../docs/ROOFTOP_FIRST_SIGN.md) specifies ho
 
 The [exact estimator check](../docs/ROOFTOP_FIRST_SIGN.md#reproduce-the-estimator-checks) covers the numerical rank cutoff for the fit in Section IV-E and changing directions. The optional numerical check compares the horizontal estimates on 176 constructed prefixes. It is separate from the public checks that require only the standard library.
 
+Run the [constructed version 4 comparison](../docs/ROOFTOP_FIRST_SIGN.md#run-the-constructed-rehearsal) to exercise Section VI-D from frame selection to the sign at the first warning. The output separates a silent replay, absent coverage and a warning with no fit. A changing course is scored separately. The [examples](../airwatch/test_rooftop_warning.py) verify that changes to later positions cannot alter an earlier fit on a frozen prefix.
+
 ## Timing comparisons in Sections IV and V
 
 The [timing of contributing pairs](../docs/PROJECTION_EPOCH_SUPPORT.md) in Section V-I describes the original decisions after scoring. Of 37,823 matches, 287 were isolated in windows with no other pair. In 3,195 of 11,102 usable windows, no pair met the 50 ms tolerance against the simulated position epoch. Verify the 40 aggregate rows with `python -B -S -m airwatch.projection_epoch_support`. Section VI-D proposes a separate [field check](../docs/ROOFTOP_EPOCH.md) requiring time bounds derived independently of the observed discrepancy. No field results enter these counts.

@@ -47,6 +47,25 @@ Use two denominators for the count of warnings with a positive sign under a fixe
 
 Summarize by split. Give equal-flight and equal-session means for the scheduled outcome alongside the pooled rate. Keep only aggregate counts, fixed categories and rates in the command output. Retain private audit inputs locally and apply a separate disclosure review before releasing small groups.
 
+## Run the constructed rehearsal
+
+The [version 4 comparison](../airwatch/rooftop_paired.py) now passes the verified members of each window to the [first-warning calculation](../airwatch/rooftop_first_sign.py). No additional input or sign labels are required. The files below contain only the constructed example. Versions 1 through 3 lack the necessary geometry and omit this result.
+
+    python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json docs/examples/synthetic_timing_sources.json docs/examples/synthetic_rooftop_projection.json --landmarks docs/examples/synthetic_rooftop_landmarks.json
+    python -B -S -m unittest airwatch.test_rooftop_warning airwatch.test_rooftop_first_sign airwatch.test_rooftop_projection airwatch.test_rooftop_landmarks
+
+Read **first_sign** within each split under **paired**. Look first at the timestamp review and the landmark check. A missing survey file leaves the latter unchecked. The procedure does not certify the inputs or prove that track selection was independent. Preserve the audit record even if part of the recording failed the screen.
+
+* **entries** counts optical encounters. **screening** assigns each one to the first applicable category in this order. An ambiguous or unlinked association takes precedence over an unfrozen selection, a failed recording check, too few frames in the first two seconds, no window with two bounded frame pairs, and no such window on the frozen track. Eligibility precedes visibility, so even an eligible recording can have no usable window for a particular shift. The timing inventory retains the more detailed reasons.
+* The original and each displaced stream have three outcomes. **no_usable** means no window reached two pairs. **quiet** requires at least one usable window and no observed warning. **warned** counts the encounter once even if two windows warned. **first_close_s** gives the distribution over nominal window closes. None of these counts requires a usable fit.
+* For a displaced warning, **prefix_pairs** counts observations through its own cutoff. **control_order** compares the first original warning with this cutoff. The category **none_through_warning** includes later control warnings and missing control evidence. It does not imply a gain.
+* **shifts_at_warning** counts whether the applied displacements were identical through the cutoff, including cases with no fit. **sign** separates both failure reasons, both fixed outcomes and all three varying outcomes. **fixed_fits** excludes unavailable estimates and varying shifts.
+* All five rates under **fixed_positive_pct** have the same event, a warning with a defined estimate on the positive side of a fixed shift. **per_entry**, **per_warning** and **per_fixed_fit** use the three denominators above. The two remaining rates first compute **per_entry** within each flight or session, then average the resulting percentages. Empty denominators give null. Treat the event as joint when field courses vary.
+
+The example gives a forward warning at 6 s from three pairs. Two forward windows warn in total. The first control warning comes at 10 s and the rightward copy never warns. The fixed forward estimate has a positive sign. For the rightward copy, the event count per entry is zero and both conditional rates are undefined. These outcomes check arithmetic on one artificial encounter. They provide no field accuracy estimate.
+
+The [integration tests](../airwatch/test_rooftop_warning.py) change later positions and membership without changing the forward prefix. They also move the first forward warning to 14 s. A single pair in the first window then increases the fit count from four to five without changing the first warning time. Other tests change the direction during the fit, retain rank failures and compare pooled, flight and session means.
+
 ## Reproduce the estimator checks
 
 The [horizontal fit](../airwatch/rooftop_first_sign.py) uses the inverse of the declared camera axes. The common determinant cancels when the horizontal normal is normalized. This handles rounded axes accepted by the [projection check](ROOFTOP_PROJECTION.md) without treating the transpose as an exact inverse.

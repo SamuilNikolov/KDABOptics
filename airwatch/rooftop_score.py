@@ -18,7 +18,7 @@ def pixel(xy):
 
 def squared(pairs, focal_px):
     """Keep the threshold comparison exact for the decimal representation of parsed inputs."""
-    f = Fraction(str(number(focal_px)))
+    f = focal_px if isinstance(focal_px, Fraction) else Fraction(str(number(focal_px)))
     require(f > 0 and 2 <= len(pairs) <= 4)
     dx, dy = [sum(projected[k]-anchor[k] for projected, anchor in pairs) for k in (0, 1)]
     return (dx*dx + dy*dy) * (1000/(len(pairs)*f))**2
@@ -38,7 +38,8 @@ def check_score(result, pairs, focal_px):
     return True
 
 
-def audit(row, entry, reports, receipt_error, geometry, choices, *, derived=None, direction=None):
+def audit(row, entry, reports, receipt_error, geometry, choices, *, derived=None, direction=None,
+          observe_window=None):
     """Call after validating every declared recording index and mask against the frozen track."""
     coords = row['anchors_px']
     frames = row['track_frames']
@@ -73,4 +74,6 @@ def audit(row, entry, reports, receipt_error, geometry, choices, *, derived=None
         counts['shared_pairs'] += len(pairs['control'].keys() & pairs['forward'].keys())
         if direction is not None:
             counts.update(direction(pairs, focal))
+            if observe_window is not None:
+                observe_window(pairs)
     return counts

@@ -139,6 +139,8 @@ The [rooftop sign protocol](ROOFTOP_FIRST_SIGN.md) defines the window cutoff, fi
 
 The [exact rooftop estimator](ROOFTOP_FIRST_SIGN.md#reproduce-the-estimator-checks) matched both components of the simulation fit within 10⁻⁹ m on 176 constructed, well-separated sets of rays. This is a numerical consistency check only. Hand examples cover vertical and parallel bearings and put a singular value ratio exactly on the acceptance boundary.
 
+The [constructed version 4 rehearsal](ROOFTOP_FIRST_SIGN.md#run-the-constructed-rehearsal) now carries the first three validated pairs through a forward warning at 6 s and a positive fitted sign. The original first warns at 10 s and the rightward copy stays quiet. These are checks on a constructed example. A shift applied to the reports preserves their original unknown errors.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.

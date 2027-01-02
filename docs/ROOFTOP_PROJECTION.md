@@ -8,6 +8,8 @@ python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json 
 python -B -S -m unittest airwatch.test_rooftop_projection airwatch.test_rooftop_score airwatch.test_rooftop_landmarks airwatch.test_rooftop_direction
 ~~~
 
+The same commands now include the [first warning and fitted sign](ROOFTOP_FIRST_SIGN.md#run-the-constructed-rehearsal) for each displaced stream. Count one first warning per entry, separately from the three window outcomes. Missing coverage remains in the scheduled denominator.
+
 ## What stays fixed
 
 Use the [version 2 manifest](ROOFTOP_EPOCH.md) and [timestamp register](ROOFTOP_SOURCES.md). The **outcomes** file uses version 4. Freeze optical entry, frame indices and image measurements independently of all report coordinates. Preserve the [selection and timing rules](ROOFTOP_TRACK.md) and the [score definition](ROOFTOP_SCORE.md). Do not use the report positions to choose the camera calibration, track, correspondence or observation time.
