@@ -153,6 +153,8 @@ Run `python -B -S -m airwatch.rooftop_manifest docs/examples/synthetic_rooftop_v
 
 Section VI-D defines the two denominators for the [paired pilot rehearsal](../docs/ROOFTOP_PAIRED.md). Gains and losses use all three scheduled windows per optical entry. The conditional gain rate uses only matched windows with a quiet original. For the scheduled rates, compare the pooled fraction with the average over flights and separately over sessions. The example uses constructed scores.
 
+A [second frame rule](../docs/PROJECTION_PICK.md#requiring-the-nearest-recorded-frame) excludes a report if the nearest recorded exposure lacks the selected observation. Run `python -B -S -m airwatch.projection_recorded` to check the [27 aggregate transitions](../docs/metrics/projection_recorded.csv). The 240 exclusions removed 47 windows and changed a decision in two of the other 153 affected windows. They concern missing detections, separate from reversing a tie between available measurements.
+
 The [frame choice audit](../docs/PROJECTION_PICK.md) distinguishes a missing track observation from a different frame within tolerance. Of 37,823 matches, 240 used another frame and 23 of those were exact distance ties within the numerical allowance. The counts preserve the original decisions in Table I. Run `python -B -S -m airwatch.projection_pick` to reconcile the public totals.
 
 For the [unavailable controls](../docs/PROJECTION_SUPPORT.md) in Section V-A, [the numerical checks](../airwatch/test_paper_tables.py) verify that 4,320 + 205 + 9 + 204 = 4,738 and that the 11,102 remaining windows agree with Table I. Each window is counted at its first failed step. Section VI-D specifies a separate, prospective timing check for the pilot.
