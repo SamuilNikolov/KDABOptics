@@ -4,6 +4,12 @@
 
 Start with the [one-page outline](outline.tex). The [paper](main.tex) uses the submitted title and separate LaTeX files for each section. The author block is provisional. The conference portal and personal information are outside this repository.
 
+## Verify the published evidence
+
+From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11 or later. This command uses only the standard library. It checks all six numerical tables, the inputs and geometry of the three figures, the timing comparisons, citation order, internal references and agreement between the LaTeX files and the downloadable archive. Failed or skipped checks give a nonzero exit status.
+
+The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.
+
 ## Build
 
 Run from the repository root with Python, Matplotlib, and Tectonic. Choose a new output directory each time. The first compilation may download public TeX dependencies.

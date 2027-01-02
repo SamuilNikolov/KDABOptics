@@ -45,6 +45,8 @@ The next evaluation needs unseen rendered paths and a [synchronized rooftop pilo
 
 ## Verification
 
+Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.
+
 All ten manuscript pages and the one-page outline were inspected after compilation. The source package includes all three vector figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,143 aggregate rows across 15 tables and three evidence plot inputs. The following focused checks cover the paper, recording schedule and track-selection analyses. Replaying individual optical observations requires the private archives.
 
 ~~~powershell

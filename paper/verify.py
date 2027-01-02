@@ -1,0 +1,33 @@
+"""Exercise the public manuscript checks without TeX, numerical packages or private archives."""
+from pathlib import Path
+import sys
+import unittest
+
+
+CHECKS = (
+    'paper_package', 'paper_tables', 'paper_audit',
+    'projection_figure', 'bearing_figure', 'projection_onset_figure', 'projection_support_figure',
+    'projection_epoch_support', 'projection_true_time_summary', 'projection_true_time_joint',
+    'projection_true_time_repeats', 'projection_timing_selection',
+)
+
+
+def main():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    loader = unittest.TestLoader()
+    tests = unittest.TestSuite()
+    for name in CHECKS:
+        group = loader.loadTestsFromName('airwatch.test_'+name)
+        if not group.countTestCases():
+            raise RuntimeError('No checks found for '+name)
+        tests.addTests(group)
+    result = unittest.TextTestRunner().run(tests)
+    if not result.wasSuccessful() or result.skipped:
+        return 1
+    print('Public checks passed for the published comparisons, figure inputs and LaTeX package.')
+    print('Private observations were not replayed. The PDFs were not recompiled.')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
