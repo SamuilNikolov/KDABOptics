@@ -23,8 +23,8 @@ class EncounterSign(unittest.TestCase):
         self.assertIn(f"both signs in {p['both']} encounters, the rightward sign alone in "
                       f"{p['only_right']} and the forward sign alone in {p['only_forward']}", results)
         self.assertIn("It missed both in one", results)
-        self.assertIn(f"same {p['n']} newly warned replays & {p['forward']} forward "
-                      f"& {p['right']} rightward", outline)
+        self.assertIn(f"same {p['n']} encounters that warned under both shifts "
+                      f"& {p['forward']} & {p['right']}", outline)
 
     def test_identical_warned_encounters(self):
         data, rows = published(), read(PAIRED)

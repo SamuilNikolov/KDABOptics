@@ -12,64 +12,48 @@
 \vspace{8pt}
 {\LARGE Vision-Based Integrity Monitoring of ADS-B\\Position Reports Under GNSS Spoofing\par}
 \vspace{4pt}
-\textbf{Research question.} Which reported position errors can a camera detect, and when can report age mimic them?
+\textbf{Research question.} Which errors in a reported aircraft position can a ground camera reveal?
 
 \parthead{I}{Introduction}
-Explain why selecting the optical track by proximity to the reported position can hide the discrepancy under test.
+Selecting a track near the reported position could hide the error under investigation. We selected one track from imagery alone and withheld a decision on ties. The camera framed one intended aircraft.
 
 \parthead{II}{Observation model}
-At 70~m/s, 100~ms of extra age moves the report 7~m aft. Its bearing can move toward or away from the aircraft image.
+Motion along the viewing ray leaves the image position unchanged. Report age can also mask a displacement. On a straight approach at 70~m/s, an unaccounted delay of 100~ms offsets a 7~m forward shift.
 
 \parthead{III}{Simulation and paired comparisons}
-Nine development passages used 480 pooled age estimates. Of 1,920 omissions, 72 left fewer than three contributors.
+A simulated rooftop camera at Daytona Beach International Airport supplied 55 recordings of nine nearly head-on passages. All nine shared motion with detector development. We reused 864 simulated report histories across the recordings. Stereo projections of other aircraft supplied 480 pooled age estimates.
 
 \parthead{IV}{Statistical analysis}
-Test 110,592 track assignments and 13,613 exact ties involving 1,491 distinct exposure pairs. Omit each passage in turn.
+Each encounter paired one recording with twelve scheduled receipts at 1~Hz. Each of three disjoint windows required at least two report and image pairs. We compared the magnitude of the mean image residual with a fixed threshold. A new warning required a quiet control on the same reports.
 
 \parthead{V}{Results}
+\textbf{Coverage.} Of 15,840 scheduled windows, 11,102 were usable. Unshifted reports triggered 756 warnings (6.81\%). Of 5,280 encounters, 3,445 had three usable windows and 474 of these warned before displacement.
+
+\medskip
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r r@{}}
 \toprule
-Comparison & \multicolumn{2}{r}{Paired results}\\
+Effect of a 25~m displacement & Forward & Rightward\\
 \midrule
-25~m gains, nearest tracked vs.\ recorded frame (47 fewer windows) & Forward 920 vs.\ 919 & Right 10,346 vs.\ 10,300\\
-Net 25~m forward losses with 100~ms extra age, 9,992 windows & 241 with estimates & 9 with exact times\\
-Forward rate change, four quiet controls, exact minus estimated & 2.25 points, 64 repeats & SD 0.24 points\\
-Right warns, forward quiet in all five scenes at 25~m & 878 of 894 eligible & 3,168 scheduled\\
-New warnings in 2,971 complete quiet replays & 498 forward & 2,971 rightward\\
-Final sign correct in the same 498 newly warned replays & 368 forward & 459 rightward\\
-Median absolute error at 25~m, bearing plane & 1.69~m left & 1.68~m right\\
-100~m rightward, change in warnings & 7,138 overall & 5,973 on same reports\\
-Unshifted warnings on the same 11,102 windows & 756 measured & 557 reference\\
-25~m forward, 10,312 controls quiet at both image points & 904 measured & 801 reference\\
-90th percentile absolute distance, same 756 warnings & 74.21~m measured & 5.08~m reference\\
-Outside 95\% limits, exact bearings, mean of 64 repeats & 13.02\% warned & 4.54\% quiet\\
-25~m forward, exact image points, all 2,880 windows & 163 near axis & 2,214 oblique\\
-Same shift, 2,746 windows quiet at both sites & 160 near axis & 2,205 oblique\\
+New warnings in 10,346 quiet windows & 920 & 10,346\\
+New warnings in 2,971 complete quiet encounters & 498 & 2,971\\
+Correct sign in the same 498 encounters that warned under both shifts & 368 & 459\\
 \bottomrule
 \end{tabular*}
+\medskip
 
-Resolving ties raised control rates from 6.81\% to at least 8.07\% on common exposures and 8.55\% on each track's own.
+\textbf{Detection.} The rightward shift produced more new warnings on all nine passages. The difference was 59.51 percentage points of scheduled windows (50.98--64.65 after single omissions). Over 64 repeats with new reports it averaged 59.74 points (standard deviation 0.36), or 51.40 points with equal passage weights. Five recordings supplied 391 of 756 unshifted warnings. Six supplied 519 of 920 new forward warnings.
 
-Of 37,823 matches, 37,630 fell within 25~ms of the request and 10,100 within 25~ms of the simulated position epoch. The 287 isolated pairs did not contribute to a score. The remaining 37,536 pairs entered 11,102 usable windows.
+\textbf{Direction.} We fitted the displacement at the end of each encounter. Even with exact bearings, median absolute errors on unshifted encounters were 71.58~m along the mean bearing and 1.09~m across it.
 
-Rightward shifts led on all nine passages. The gap was 59.51 percentage points of scheduled windows (50.98--64.65 after single omissions). It averaged 59.74 points (standard deviation 0.36) over 64 repeats, or 51.40 points by passage.
+\textbf{Attribution.} An ideal observer knew the trajectory, nominal position epochs and error covariance. Over twelve scheduled receipts, the probability of distinguishing 100~ms of extra age from nominal timing was 91.14\%. Against a rearward shift proportional to horizontal speed it was 50.56\%. Each comparison assumed equal prior probabilities.
 
-Five recordings supplied 391 of 756 unshifted warnings. Six supplied 519 of 920 new forward warnings.
-
-By 4~s, 268 forward and 3,375 rightward warnings preceded controls. At all offsets, 197 and 3,318 met the deadline.
-
-Over twelve scheduled reports an ideal observer distinguished delay from nominal timing with 91.14\% probability and from a speed-dependent shift with 50.56\%. Age data (100~ms SD) raised the latter to 94.29\% with independent errors and 69.16\% with a common offset. At 5\% false displacement probability, timing alone gave 93.32\% and 25.95\% power.
-
-With exact bearings, median absolute errors were 71.58~m along the mean bearing and 1.09~m across it. Allowing for report correlation reduced estimates outside the 95\% ellipse from 1,014 to 157 of 3,445.
+Hypothetical age measurements with 100~ms standard deviation raised the latter probability to 94.29\% with independent errors and 69.16\% with a common offset. At a 5\% probability of mistaking delay for displacement, timing alone gave 93.32\% and 25.95\% power, respectively.
 
 \parthead{VI}{Interpretation and field validation}
-A 5\% control limit allowed at most 1,196 forward warnings at 25~m. Control rates averaged 4.65\% pooled and 9.67\% by passage. Complete encounters gave 3.09\% per window and 8.25\% per encounter.
+On ten additional paths with exact image points, a 25~m forward shift triggered 160 new warnings near the course axis and 2,205 at an oblique site in 2,746 windows with quiet controls at both sites. Testing this geometric advantage with measured tracks requires new observations.
+
+For the proposed MicaPlex rooftop test, survey the camera, bound the exposure and report times independently and verify aircraft identity without using the discrepancy. Retain unmatched observations in the coverage counts.
 
 \parthead{VII}{Conclusion}
-In 7,089 paired windows, closer timing gave 37 more forward warnings and 52 fewer rearward warnings. Giving each correction equal weight when it was closer changed the forward difference from $+0.52$ to $-0.16$ percentage points.
-
-\vfill
-\hrule
-\vspace{4pt}
-\textbf{Course sensitivity.} Of 920 forward gains, 59 persisted at all nine angles and 58 throughout $\pm10^\circ$.
+The camera was more sensitive to shifts across the course than along it on these approaches. A discrepancy alone cannot establish spoofing.
 \end{document}

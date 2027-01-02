@@ -46,7 +46,6 @@ class Tables(unittest.TestCase):
         from . import projection_course as course
         totals, cells = course.summarize(course.read(course.TABLE), course.read(course.GROUPS))
         discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         original, retained = cells[0]['forward'], totals['forward_always']
         self.assertIn(f"Of {original} forward gains at zero, {retained} persisted at all nine angles", discussion)
         from . import projection_course_interval as intervals
@@ -54,8 +53,6 @@ class Tables(unittest.TestCase):
         large, small = span['forward'][10], span['forward'][1]
         self.assertEqual(large['sampled'], retained)
         self.assertEqual(span['right'][10]['W'], totals['quiet'])
-        self.assertIn(f"Of {original} forward gains, {retained} persisted at all nine angles and "
-                      rf"{large['W']} throughout $\pm10^\circ$", outline)
         self.assertIn(rf"Only {large['W']} gains persisted throughout $\pm10^\circ$, "
                       rf"compared with {small['W']} throughout $\pm1^\circ$", discussion)
         self.assertEqual(totals['right_always'], totals['quiet'])
@@ -71,7 +68,6 @@ class Tables(unittest.TestCase):
         r = mix.summarize(mix.read(mix.TABLE))['forward']
         self.assertEqual(x['pooled'], r['pooled'][0])
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         self.assertIn(f"upper correction was closer in {x['upper_n']:,} windows and the lower in "
                       f"{x['lower_n']:,}", body)
         def signed(v):
@@ -79,7 +75,6 @@ class Tables(unittest.TestCase):
         self.assertIn(f"{signed(x['pooled'])} percentage points pooled and "
                       f"{signed(r['equal'][0])} with equal passage weights", body)
         self.assertIn(f"alignment groups equal weight changed it to {signed(x['balanced'])} points", body)
-        self.assertIn(f"from {signed(x['pooled'])} to {signed(x['balanced'])} percentage points", outline)
 
     def test_timing_and_displacement_direction(self):
         from . import projection_omit_nearest as timing, projection_omit_score as score
@@ -87,25 +82,21 @@ class Tables(unittest.TestCase):
         y = timing.ordered(groups['exposure'])
         changes = score.summarize(score.read(score.TABLE))
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         self.assertIn(f"{x['lower_rear']}, {x['original_rear']} and {x['upper_rear']} at 25~m behind", body)
         self.assertEqual(changes['forward']['WQ'], 0)
         self.assertEqual(changes['rear']['QW'], 0)
         self.assertIn(f"upper correction warned in all {changes['forward']['QW']} forward disagreements", body)
         self.assertIn(f"only the lower in all {changes['rear']['WQ']} rearward disagreements", body)
-        for doc in (body, outline):
-            self.assertIn(f"In {y['common_quiet']:,} ", doc)
-            self.assertIn(f"{y['closer_forward']-y['farther_forward']} more forward warnings and "
-                          f"{y['farther_rear']-y['closer_rear']} fewer rearward warnings", doc)
+        self.assertIn(f"In {y['common_quiet']:,} ", body)
+        self.assertIn(f"{y['closer_forward']-y['farther_forward']} more forward warnings and "
+                      f"{y['farther_rear']-y['closer_rear']} fewer rearward warnings", body)
 
     def test_paired_calibration_omissions(self):
         from . import projection_omit as age, projection_omit_all as joint
         x = age.summarize(age.read(age.TABLE))
         y = joint.summarize(joint.read(joint.TABLE))
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
-        for doc in (body, outline):
-            self.assertIn(f"{x['scheduled']:,} omissions, {x['missing']} left fewer than three contributors", doc)
+        self.assertIn(f"{x['scheduled']:,} omissions, {x['missing']} left fewer than three contributors", body)
         self.assertIn(f"{x['paired']['n']:,} comparisons", body)
         self.assertIn(f"{x['paired']['mae_ms']:.2f} to {x['omitted']['mae_ms']:.2f}~ms", body)
         self.assertEqual(x['paired']['mean_ms'], x['omitted']['mean_ms'])
@@ -150,7 +141,6 @@ class Tables(unittest.TestCase):
         from .projection_true_time_repeats import TABLE, read, verify
         data = verify(read(TABLE))
         paragraph = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         r = data['along', 'pooled_pp']
         sizes = data['along', 'matched']
         ctr = data['control', 'pooled_pp']
@@ -162,8 +152,6 @@ class Tables(unittest.TestCase):
                       "points with equal passage weights", paragraph)
         self.assertEqual(ctr['tied'], 7)
         self.assertIn(f"negative in {ctr['lower']} repeats, zero in seven and positive in {ctr['higher']}", paragraph)
-        self.assertIn(f"exact minus estimated & {r['average']:.2f} points, 64 repeats & SD {r['sd']:.2f} points",
-                      outline)
 
     def test_exposure_interval_age_support(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
@@ -191,7 +179,6 @@ class Tables(unittest.TestCase):
         self.assertEqual(table('epoch'), {k: tuple(f'{n:,}' for n in row)
                                           for k, row in counts.items()})
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         data = read(ROOT/'docs/metrics/projection_true_time_age.csv')
         ctrl, = [r for r in data if r['axis'] == 'control']
         self.assertIn(f"both ages left {int(ctrl['estimated_n']):,} windows", body)
@@ -210,8 +197,6 @@ class Tables(unittest.TestCase):
             self.assertIn(f"from {ctrl[rule+'_before']} to {ctrl[rule+'_after']} using {rule}", body)
             _, gained, lost, both = totals
             self.assertIn(f'from {lost+both} to {gained+both} with {rule}', body)
-        self.assertIn(f"{n:,} windows & {counts['Lost'][-1]-counts['Gained'][-1]} with estimates "
-                      f"& {counts['Total'][2]-counts['Total'][1]} with exact times", outline)
 
     def test_replication_and_motion_overlap(self):
         design = (ROOT/'paper/sections/design.tex').read_text(encoding='utf8')
@@ -356,6 +341,38 @@ class Tables(unittest.TestCase):
         self.assertIn(f'In the {n} encounters with new warnings under both shifts, the final fit '
                       f'gave the correct sign in {forward} forward and {lateral} rightward trials', results)
 
+    def test_outline_populations_and_column_order(self):
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        w = record('report_projection', axis='control', shift_m=0)
+        c = record('projection_encounter', axis='control', shift_m=0)
+        usable, warned = int(w['usable']), int(w['warnings'])
+        self.assertIn(f"Of {int(w['windows']):,} scheduled windows, {usable:,} were usable. "
+                      f"Unshifted reports triggered {warned} warnings ({100*warned/usable:.2f}"+r'\%)', outline)
+        self.assertIn(f"Of {int(c['scheduled']):,} encounters, {int(c['complete']):,} had three usable windows "
+                      f"and {c['complete_warning']} of these warned before displacement", outline)
+        axes = ('along', 'right')
+        windows = [record('report_projection', axis=a, shift_m=25) for a in axes]
+        encounters = [record('projection_encounter', axis=a, shift_m=25) for a in axes]
+        self.assertEqual(len({c['full_quiet_control'], *(r['full_quiet_control'] for r in encounters)}), 1)
+        cells = [[s.strip() for s in line.removesuffix('\\\\').split('&')]
+                 for line in outline.splitlines() if '&' in line]
+        self.assertEqual(len(cells), 4)
+        self.assertEqual(cells[0], ['Effect of a 25~m displacement', 'Forward', 'Rightward'])
+        self.assertEqual(cells[1], [f'New warnings in {usable-warned:,} quiet windows',
+                                   *(f"{int(r['gained_alerts']):,}" for r in windows)])
+        self.assertEqual(cells[2], [f"New warnings in {int(c['full_quiet_control']):,} complete quiet encounters",
+                                   *(f"{int(r['full_new']):,}" for r in encounters)])
+        with (ROOT/'docs/metrics/projection_ideal.csv').open() as f:
+            row, = [r for r in csv.DictReader(f) if (r['schedule'], r['coordinates'], r['contrast'],
+                    r['receipts'], r['lag_ms']) == ('received', 'xyz', 'velocity', '12', '100')]
+        self.assertEqual(int(row['passages'])*int(row['draws']), int(row['sequences']))
+        self.assertEqual(int(w['recordings'])*int(row['draws']), int(c['scheduled']))
+        self.assertIn(f"{w['recordings']} recordings of nine nearly head-on passages", outline)
+        self.assertIn(f"{row['sequences']} simulated report histories", outline)
+        self.assertIn('Each comparison assumed equal prior probabilities', outline)
+        self.assertIn('For the proposed MicaPlex rooftop test', outline)
+        self.assertIn('A discrepancy alone cannot establish spoofing', outline)
+
     def test_paired_repeat_contrasts(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         para = src.split(r'\subsection{Direction and magnitude of the displacement}')[1].split(r'\subsection')[0]
@@ -420,7 +437,6 @@ class Tables(unittest.TestCase):
     def test_signed_distances_on_control_warnings(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         body = src.split(r'\subsection{Magnitude and sign of a lateral discrepancy}')[1].split(r'\begin{figure*}')[0]
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         q = dict(axis='control', shift_m=0)
         all_rows = record('projection_display_reference', subset='all', **q)
         warned = record('projection_display_reference', subset='warned', **q)
@@ -447,10 +463,9 @@ class Tables(unittest.TestCase):
         self.assertIn(f"{float(all_rows['measured_p90_abs_m']):.2f}~m overall", body)
         self.assertEqual(warned['paired'], all_rows['measured'])
         self.assertEqual(warned['paired'], record('report_projection', **q)['warnings'])
-        for text in (body, outline):
-            self.assertIn(f"{warned['paired']} warnings", text)
-            for k in ('measured_p90_abs_m', 'reference_p90_abs_m'):
-                self.assertIn(f"{float(warned[k]):.2f}~m", text)
+        self.assertIn(f"{warned['paired']} warnings", body)
+        for k in ('measured_p90_abs_m', 'reference_p90_abs_m'):
+            self.assertIn(f"{float(warned[k]):.2f}~m", body)
 
     def test_primary(self):
         from .projection_balance import published
@@ -470,7 +485,6 @@ class Tables(unittest.TestCase):
                                *(f'{x:,}' if m else '---' for x in counts))
         self.assertEqual(actual, expected)
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         v = paired['guarded', 'shared', 'along', 25]
         self.assertIn(f"introduced {v['gain']} and cleared {v['loss']}, a net increase of {v['raw_change']}", body)
         v = paired['guarded', 'shared', 'right', 100]
@@ -480,11 +494,9 @@ class Tables(unittest.TestCase):
                       f"{v['matched_change']:,}", body)
         self.assertIn(f"difference of {v['unmatched_change']:,} came from {v['unmatched_displaced']:,} displaced "
                       f"and {v['unmatched_original']:,} original warnings", body)
-        self.assertIn(f"{v['raw_change']:,} overall & {v['matched_change']:,} on same reports", outline)
 
     def test_control_bound_and_transfer(self):
         discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         base = record('projection_common_threshold', axis='control', shift_m=0)
         ahead, right = [record('projection_common_threshold', axis=s, shift_m=25) for s in ('along', 'right')]
         budget = int(base['controls'])//20
@@ -498,21 +510,17 @@ class Tables(unittest.TestCase):
                  == ('shared', 'original', 'full')}
         pooled = w['pooled_pct']
         self.assertIn(f"{pooled['passed']} of {pooled['repeats']} repeats", discussion)
-        for doc in (discussion, outline):
-            self.assertIn(f"{int(ahead['warnings']):,}", doc)
-            for value in (pooled, w['passage_mean_pct']):
-                self.assertIn(f"{float(value['average']):.2f}"+r'\%', doc)
+        for value in (pooled, w['passage_mean_pct']):
+            self.assertIn(f"{float(value['average']):.2f}"+r'\%', discussion)
 
     def test_warning_unit(self):
         main = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         with (ROOT/'docs/metrics/projection_common_encounter.csv').open(encoding='utf8') as f:
             data = {r['measure']: r for r in csv.DictReader(f) if
                     (r['clock'], r['rule'], r['axis']) == ('shared', 'original', 'control')}
         for field, unit in [('complete_window_pct', 'window'), ('encounter_pct', 'encounter')]:
             value = float(data[field]['average'])
-            for doc in (main, outline):
-                self.assertIn(f'{value:.2f}'+r'\% per '+unit, doc)
+            self.assertIn(f'{value:.2f}'+r'\% per '+unit, main)
         n = data['complete_window_ok']['panels_true']
         self.assertEqual(n, data['complete']['repeats'])
         self.assertEqual(n, data['lost_at_encounter']['panels_true'])
@@ -523,7 +531,6 @@ class Tables(unittest.TestCase):
         from .projection_recorded import TABLE, read, summarize
         groups, totals = summarize(read(TABLE))
         main = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         methods = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
         self.assertIn('nearest recorded frame lacked a measurement on the selected track', methods)
         para, = [p for p in main.split('\n\n') if p.startswith(r'\emph{Sensitivity to frame choice.}')]
@@ -535,30 +542,25 @@ class Tables(unittest.TestCase):
         self.assertEqual(groups['dropped']['original_control'], 3)
         self.assertEqual(groups['rescored']['added_control'], 2)
         self.assertIn(f'Two of the {rescored} rescored controls acquired warnings', para)
-        self.assertIn(f'{lost} fewer windows', outline)
         for axis in ('forward', 'right'):
             a, b = [totals[k+'_'+axis+'_gain'] for k in ('original', 'retained')]
             self.assertIn(f'{a:,} to {b:,} {axis}', para)
-            self.assertIn(f'{axis.capitalize()} {a:,} vs.\\ {b:,}', outline)
 
     def test_exposure_ties(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         with (ROOT/'docs/metrics/projection_frame_tie.csv').open(encoding='utf8') as f:
             data = {(x['axis'], int(x['shift_m'])): x for x in csv.DictReader(f) if x['clock'] == 'shared'}
         control = data['control', 0]
         n = int(control['ties'])
         self.assertEqual(n, sum(int(control[key]) for key in ('gap_one', 'gap_two', 'gap_three')))
         self.assertIn(f"{int(control['matched_slots']):,} matched requests, {n:,} fell midway", body)
-        self.assertIn(f"{n:,} exact ties", outline)
         with (ROOT/'docs/metrics/projection_midpoint.csv').open(encoding='utf8') as f:
             repeated = list(csv.DictReader(f))
         self.assertEqual(len(repeated), 9)
         for r in repeated:
             self.assertEqual(int(r['slots']), n)
             self.assertEqual(int(r['pairs']), int(r['once'])+int(r['reused']))
-            for doc in (body, outline):
-                self.assertIn(f"{int(r['pairs']):,} distinct exposure pairs", doc)
+            self.assertIn(f"{int(r['pairs']):,} distinct exposure pairs", body)
         for m, label in ((25, 'forward'), (-25, 'behind')):
             result = data['along', m]
             old = record('report_projection', axis='along', shift_m=m)
@@ -568,7 +570,6 @@ class Tables(unittest.TestCase):
 
     def test_selected_distance_limits(self):
         main = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         methods = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
         self.assertIn(r's^2=|I|^{-2}\sum_{i,j\in I}K_{ij}', methods)
         with (ROOT/'docs/metrics/projection_display_repeats.csv').open(encoding='utf8') as f:
@@ -577,8 +578,7 @@ class Tables(unittest.TestCase):
             r = record('projection_display_uncertainty', subset=key, stage='epoch', method='correlated', sample='full')
             self.assertIn(f"{r['outside']} of {int(r['paired']):,}", main)
             self.assertAlmostEqual(float(r['pooled_pct']), float(repeats[key]['original']), delta=6e-7)
-            for doc in (main, outline):
-                self.assertIn(f"{float(repeats[key]['average']):.2f}"+r'\%', doc)
+            self.assertIn(f"{float(repeats[key]['average']):.2f}"+r'\%', main)
         diff = repeats['warned_minus_quiet']
         self.assertIn(f"from {float(diff['low']):.2f} to {float(diff['high']):.2f} percentage points", main)
 
@@ -612,8 +612,6 @@ class Tables(unittest.TestCase):
         self.assertIn(f"added {total['measured_extra']} and {total['reference_extra']} warnings", body)
         self.assertIn(f"original {total['new_measured']} new forward warnings, {both} persisted", body)
         self.assertIn(f"With {total['new_reference']-both} gains, the total fell to {total['new_reference']}", body)
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
-        self.assertIn(f"{n:,} controls quiet at both image points & {lost+both} measured & {gained+both} reference", outline)
 
     def test_scores_common_support(self):
         expected = {}
@@ -638,7 +636,6 @@ class Tables(unittest.TestCase):
 
     def test_oriented_distance_and_vector_populations(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         body = body.split(r'\subsection{Magnitude and sign of a lateral discrepancy}')[1].split(r'\subsection')[0]
         reference = record('projection_bearing', axis='control', shift_m=0)
         n = int(reference['usable'])
@@ -659,8 +656,7 @@ class Tables(unittest.TestCase):
                 signs = record('projection_bearing_signs', shift_m=m)
                 self.assertEqual(int(r['correct_sign'])+int(signs['wrong_sign'])+int(signs['zero']), n)
                 self.assertIn(f"{float(r['median_estimate_m']):+.2f}", body)
-                for src in (outline, body):
-                    self.assertIn(f"{float(r['median_abs_m']):.2f}", src)
+                self.assertIn(f"{float(r['median_abs_m']):.2f}", body)
                 if m > 0:
                     self.assertEqual(int(r['correct_sign']), n)
                     for column in ('mae_m', 'equal_passage_mae_m', 'omit_min_m', 'omit_max_m'):
@@ -712,9 +708,7 @@ class Tables(unittest.TestCase):
                 self.assertIn(f'{n:,}', body)
                 self.assertIn(f'{k:,}', body)
                 self.assertIn(f'({100*k/n:.2f}'+r'\%)', body)
-                if stage == 'epoch':
-                    self.assertIn(f'{k:,}', outline)
-                else:
+                if stage != 'epoch':
                     low, high = (float(r['passage_'+s+'_outside_pct']) for s in ('min', 'max'))
                     self.assertIn(f'{low:.2f}--{high:.2f}'+r'\%', body)
 
@@ -761,7 +755,6 @@ class Tables(unittest.TestCase):
 
     def test_fixed_assignment_bounds(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         prefix = record('projection_prefix', category='tied', axis='control', shift_m=0)
         primary = record('report_projection', axis='control', shift_m=0)
         tied = record('projection_set', sky='all', axis='control', shift_m=0)
@@ -778,7 +771,6 @@ class Tables(unittest.TestCase):
 
         shared = fixed('projection_selection')
         own = fixed('projection_selection_support')
-        self.assertIn(f"{choices:,} track assignments", outline)
         a, b = shared['control'], own['control']
         self.assertEqual(int(a['usable']), int(primary['usable']) + int(tied['common_usable']))
         self.assertEqual(a['usable'], b['common_usable'])
@@ -795,7 +787,6 @@ class Tables(unittest.TestCase):
             rate = f'{100*int(w)/int(u):.2f}' + r'\%'
             self.assertIn(f'{int(w):,} of {int(u):,} ({rate})' if w != primary['warnings']
                           else f'{int(w):,} of {int(u):,} usable controls warned ({rate})', body)
-            self.assertIn(rate, outline)
 
     def test_age_and_displacement(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
@@ -956,10 +947,12 @@ class Tables(unittest.TestCase):
         self.assertIn(f"{float(pair['omit_flight_low_pp']):.1f}--{float(pair['omit_flight_high_pp']):.1f}", body)
         self.assertIn(f"Packet loss precluded {near['neither']}", body)
         self.assertIn(f"Unshifted counts were {near['control_warning']} and {oblique['control_warning']}", body)
-        self.assertIn(f"all {n:,} windows & {int(near['new']):,} near axis & {int(oblique['new']):,}", outline)
+        self.assertIn(f"new forward warnings rose from {int(pair['common_near']):,} to "
+                      f"{int(pair['common_oblique']):,}", body)
         self.assertIn(f"On {common:,} windows with identical reports and quiet controls", body)
-        self.assertIn(f"{common:,} windows quiet at both sites & {int(pair['common_near']):,} near axis "
-                      f"& {int(pair['common_oblique']):,} oblique", outline)
+        self.assertIn(f"{int(pair['common_near']):,} new warnings near the course axis and "
+                      f"{int(pair['common_oblique']):,} at an oblique site in {common:,} windows "
+                      "with quiet controls at both sites", outline)
         for axis, field in [('along', 'median_abs_change_m'), ('right', 'median_abs_m')]:
             r = find('geometry_contrast', axis=axis)
             self.assertEqual(int(r['common']), common)
@@ -1054,7 +1047,6 @@ class Tables(unittest.TestCase):
 
     def test_epoch_and_request_have_different_errors(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
         with (ROOT/'docs/metrics/projection_clock_audit.csv').open() as f:
             data = {x['scope']: x for x in csv.DictReader(f)}
@@ -1066,9 +1058,8 @@ class Tables(unittest.TestCase):
         self.assertIn(f"95th percentile of absolute error was {float(fit['abs_p95_ms']):.0f}~ms", body)
         a, b, c = [data['exposure_minus_'+s] for s in ('requested', 'epoch', 'older_epoch')]
         self.assertEqual({x['measured'] for x in (a, b, c)}, {a['measured']})
-        for doc in (body, outline):
-            for n in (a['measured'], a['within_25ms'], b['within_25ms']):
-                self.assertIn(f'{int(n):,}', doc)
+        for n in (a['measured'], a['within_25ms'], b['within_25ms']):
+            self.assertIn(f'{int(n):,}', body)
         self.assertIn(f"were {float(a['mae_ms']):.2f} and {float(b['mae_ms']):.2f}~ms", body)
         self.assertIn(f"rose to {float(c['mae_ms']):.2f}~ms on the same exposures", body)
         rate = 100*int(b['within_25ms'])/int(b['measured'])
@@ -1076,7 +1067,6 @@ class Tables(unittest.TestCase):
 
     def test_pair_counts_before_and_after_screening(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         with (ROOT/'docs/metrics/projection_epoch_support.csv').open() as f:
             cells = [x for x in csv.DictReader(f) if x['group'] == 'cell' and x['clock'] == 'shared']
         windows = [sum(int(x['windows']) for x in cells if int(x['pairs']) == k) for k in range(5)]
@@ -1088,8 +1078,7 @@ class Tables(unittest.TestCase):
         self.assertEqual(sum(windows[2:]), int(control['usable']))
         self.assertEqual(requests, scored + windows[1])
         self.assertIn(f"{windows[0]:,} had no pair and {windows[1]:,} had only one", body)
-        self.assertIn(f"{windows[1]:,} isolated pairs", outline)
-        self.assertIn(f"{scored:,} pairs entered {sum(windows[2:]):,} usable windows", outline)
+        self.assertIn(f"The {sum(windows[2:]):,} usable windows contained {scored:,} pairs", body)
 
     def test_position_epoch_agreement_within_windows(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
@@ -1116,7 +1105,6 @@ class Tables(unittest.TestCase):
 
     def test_repeated_renderings(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         para, = [p for p in src.split('\n\n') if p.startswith('Across all five scenes,')]
         stem = 'projection_sky_overlap'
         controls = record(stem, axis='control', shift_m=0)
@@ -1134,7 +1122,6 @@ class Tables(unittest.TestCase):
         self.assertIn(f'{100*every/total:.1f}'+r'\% of the schedule', para)
         self.assertIn(f"The {forward['occurrences']} forward warnings occurred in the other "
                       f"{kept-every} windows", para)
-        self.assertIn(f'{every} of {kept} eligible & {total:,} scheduled', outline)
 
     def test_correlation_transfer_text(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
@@ -1155,7 +1142,6 @@ class Tables(unittest.TestCase):
 
     def test_timing_intervals(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         block = src.split(r'\subsection{Warnings per encounter}')[1].split(r'\subsection')[0]
         onset = src.split(r'\subsection{Time to first warning}')[1].split(r'\subsection')[0]
         common = dict(start_ms=-125, end_ms=25)
@@ -1170,11 +1156,9 @@ class Tables(unittest.TestCase):
         self.assertIn(pair(step, 'event_all')+' rightward', onset.replace(' forward and', ' and'))
         self.assertIn(pair(step, 'moved')+' of these histories', onset)
         self.assertIn(f"{control['event_all']} of {control['event_zero']} warnings", onset)
-        for document in (onset, outline):
-            for r in step:
-                self.assertIn(f"{int(r['event_zero']):,}", document)
-                self.assertIn(f"{int(r['event_all']):,}", document)
-        self.assertIn(pair(step, 'event_all')+' met the deadline', outline)
+        for r in step:
+            self.assertIn(f"{int(r['event_zero']):,}", onset)
+            self.assertIn(f"{int(r['event_all']):,}", onset)
         for r in fixed:
             self.assertIn(f"{int(r['nominal']):,}", block)
         self.assertIn('$[-125,+25]$~ms', onset)
