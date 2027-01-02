@@ -61,6 +61,8 @@ Use the [timing inventory](ROOFTOP_COVERAGE.md) before optical scoring. Present 
 
 For each paired shift, report gains and losses with identical packet inclusion, shifted-only loss of support, first decision time, prior warnings and last supported follow-up. Summarize by flight and acquisition session, with pooled window counts for transparency. Do not construct independent-binomial intervals from repeated frames, views or packet draws. Dependence within groups and a small number of groups can produce misleading precision. [Cameron and Miller, 2015](https://cameron.econ.ucdavis.edu/research/Cameron_Miller_JHR_2015.pdf)
 
+For the offline 25 m forward condition, use the [paired outcome check](ROOFTOP_PAIRED.md) after timing review. Keep the selected optical track and exposure for each contributing update fixed. Record the four report slots in each condition. If both comparisons are usable but the slots differ, count that separately from a gain or loss on identical reports.
+
 Keep the first visit descriptive. Estimate between-session variation and missingness before fixing the size and precision target for a later independent evaluation. Flight-level effects, temporal uncertainty and failure counts should remain recoverable from the private analysis records.
 
 ## Existing software checks

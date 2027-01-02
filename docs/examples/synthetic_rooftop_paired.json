@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "condition": "forward_25m",
+  "fixed_track_and_exposures": true,
+  "entries": [
+    {
+      "recording": "test-camera",
+      "flight": "test-flight",
+      "windows": [
+        {
+          "control": {
+            "mask": 15,
+            "score": 4
+          },
+          "forward": {
+            "mask": 15,
+            "score": 5
+          }
+        },
+        {
+          "control": {
+            "mask": 3,
+            "score": 5
+          },
+          "forward": {
+            "mask": 3,
+            "score": 4
+          }
+        },
+        {
+          "control": {
+            "mask": 7,
+            "score": 4
+          },
+          "forward": {
+            "mask": 11,
+            "score": 6
+          }
+        }
+      ]
+    }
+  ]
+}

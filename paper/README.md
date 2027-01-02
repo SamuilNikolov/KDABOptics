@@ -143,6 +143,8 @@ An independent video review establishes the start of a field encounter. Retain a
 
 Run `python -B -S -m airwatch.rooftop_manifest docs/examples/synthetic_rooftop_v2.json` to check the example. Its twelve bounded pairs also pass the [nearest exposure check](../docs/ROOFTOP_EPOCH.md#does-the-nearest-exposure-stay-the-same) in three scheduled windows. The public verification command tests the [three-report example](../docs/ROOFTOP_EPOCH.md#two-stable-pairs-can-accompany-a-change-in-the-warning) behind Section VI-D. Even with two fixed exposures, changing the third moves the score from 14/3 to 16/3. Passing the [manifest checks](../docs/ROOFTOP_MANIFEST.md) establishes completeness for review only. No rooftop trial results enter the paper.
 
+The [paired pilot rehearsal](../docs/ROOFTOP_PAIRED.md) checks membership and counts gains and losses with three windows per optical entry. The constructed example shows why the difference in total warnings may disagree with the paired change. It supplies no field evidence.
+
 ## Review priorities
 
 1. **Scientific scope.** The simulated perturbation represents an error at the report output. No GNSS radio signals or receiver behavior were simulated. Field validation, dense-traffic identity assignment and fault attribution remain open.

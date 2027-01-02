@@ -16,6 +16,8 @@ The [covariance sensitivity calculation](PROJECTION_AGE_CALIBRATION.md) in Secti
 
 Sections II-B and VI-D distinguish report applicability from the time at which coordinates were sampled. An accurate timestamp cannot by itself show that the position was current. If a timing source has the same distribution under delay and displacement, its power equals its false displacement probability. The [calculation](PROJECTION_AGE_DECISION.md) assumes the source actually responds to the added age.
 
+The [rooftop pairing check](ROOFTOP_PAIRED.md) retains unanswered comparisons and repeated recordings. In a constructed example the total warnings rise from one to two, yet on identical reports there is one gain and one loss. The remaining comparison used different reports. No field data entered this rehearsal.
+
 The [proposed rooftop audit](ROOFTOP_SOURCES.md) now checks which event each timestamp describes and records shared clock references. Removing six of twelve time bounds in the generated example leaves all three windows eligible because each retains two pairs. Three missing bounds in the same window instead reduce coverage to two windows. These are software checks only.
 
 [Section V-I](../paper/README.md#timing-comparisons-in-sections-iv-and-v) follows the comparisons from 37,823 matched pairs to 37,536 pairs used in a score. The 11,092 windows usable under all allowed frame choices and the 10,710 matched by report index across timing rules answer different questions.

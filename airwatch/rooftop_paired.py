@@ -1,0 +1,146 @@
+"""Audit one offline 25 m forward comparison per optical entry in a private pilot."""
+from collections import Counter, defaultdict
+import json
+from math import fsum
+from pathlib import Path
+
+from .rooftop_manifest import (PrivateParser, camera_clock, fields, geometry, integer,
+                               label, number, packets, receive, require)
+from .rooftop_schedule import SECOND, inventory
+from .rooftop_sources import load, screen_sources
+
+
+CATEGORIES = ('neither_usable', 'control_only', 'forward_only', 'different_reports',
+              'both_quiet', 'gain', 'loss', 'both_warned')
+MATCHED = CATEGORIES[4:]
+
+
+def decision(item, allowed):
+    fields(item, 'mask score')
+    mask = integer(item['mask'])
+    require(0 <= mask < 16 and (mask & allowed) == mask)
+    if mask.bit_count() < 2:
+        require(item['score'] is None)
+        return None
+    score = number(item['score'])
+    require(score >= 0)
+    return score >= 5
+
+
+def classify(window, allowed):
+    fields(window, 'control forward')
+    control, forward = window['control'], window['forward']
+    c, f = decision(control, allowed), decision(forward, allowed)
+    if c is None:
+        category = 'neither_usable' if f is None else 'forward_only'
+    elif f is None:
+        category = 'control_only'
+    elif control['mask'] != forward['mask']:
+        category = 'different_reports'
+    else:
+        category = MATCHED[2*int(c)+int(f)]
+    return Counter({category: 1}, control_usable=int(c is not None), forward_usable=int(f is not None),
+                   control_warnings=int(c is True), forward_warnings=int(f is True),
+                   matched=int(category in MATCHED))
+
+
+def available(segment, encounter, times, frame_error, radio, issues):
+    """Bounded pairs in the nominal recorded exposure inventory, before tracking."""
+    if (issues or encounter['link'] != 'independent' or segment['frozen'] is not True
+            or sum(encounter['entry_us'] <= t < encounter['entry_us']+2*SECOND for t in times) < 15):
+        return [0, 0, 0]
+    known, error, _ = radio
+    reports = packets(encounter['updates'], evidence=Counter(), error=error)
+    slots = []
+    inventory(encounter['entry_us'], reports, times, frame_error, error, known,
+              observe_slots=slots.extend)
+    return [sum(1 << j for j in range(4) if slots[i+j] == 'bounded_pair') for i in (0, 4, 8)]
+
+
+def summarize(rows, radio_only):
+    total = Counter()
+    flights, sessions = defaultdict(list), defaultdict(list)
+    for flight, session, counts in rows:
+        total.update(counts)
+        flights[flight].append(counts)
+        sessions[session].append(counts)
+    n = 3*len(rows)
+    require(sum(total[k] for k in CATEGORIES) == n)
+    require(sum(total[k] for k in MATCHED) == total['matched'])
+    report = dict(optical_entries=len(rows), radio_only=radio_only, scheduled=n,
+                  flights=len(flights), sessions=len(sessions),
+                  by_matched_windows=[sum(c['matched'] == k for _, _, c in rows) for k in range(4)],
+                  counts={k: total[k] for k in CATEGORIES + ('control_usable', 'forward_usable',
+                                                           'control_warnings', 'forward_warnings', 'matched')})
+    for metric in ('matched', 'gain', 'loss'):
+        def equal(groups):
+            return (100*fsum(sum(c[metric] for c in group)/(3*len(group))
+                             for group in groups.values())/len(groups) if groups else None)
+        report[metric+'_pct_scheduled'] = dict(pooled=100*total[metric]/n if n else None,
+                                              equal_flight=equal(flights), equal_session=equal(sessions))
+    quiet = total['gain']+total['both_quiet']
+    report['gain_pct_matched_quiet'] = 100*total['gain']/quiet if quiet else None
+    return report
+
+
+def compare(manifest, sources, outcomes):
+    private, info = screen_sources(manifest, sources)
+    fields(outcomes, 'version condition fixed_track_and_exposures entries')
+    require(integer(outcomes['version']) == 1 and outcomes['condition'] == 'forward_25m'
+            and outcomes['fixed_track_and_exposures'] is True and type(outcomes['entries']) is list)
+    index = {}
+    for row in outcomes['entries']:
+        fields(row, 'recording flight windows')
+        key = label(row['recording']), label(row['flight'])
+        require(key not in index and type(row['windows']) is list and len(row['windows']) == 3)
+        index[key] = row['windows']
+
+    rows, radio_only = defaultdict(list), Counter()
+    for segment in private['segments']:
+        split = segment['split']
+        issues = set()
+        geometry(segment['geometry'], issues)
+        times, error = camera_clock(segment['clock'], issues, documented=True)
+        radio = receive(segment['radio'], issues, documented=True)
+        for e in segment['encounters']:
+            if e['link'] == 'radio_only':
+                radio_only[split] += 1
+                continue
+            windows = index.pop((segment['recording'], e['flight']))
+            masks = available(segment, e, times, error, radio, issues)
+            counts = Counter()
+            for window, mask in zip(windows, masks, strict=True):
+                counts.update(classify(window, mask))
+            rows[split].append((e['flight'], segment['session'], counts))
+    require(not index)
+    coverage = info['screened']['by_split']
+    if coverage is None:
+        return dict(timing=info, paired=None)
+    paired = {}
+    for split, support in coverage.items():
+        result = summarize(rows[split], radio_only[split])
+        require(result['scheduled'] == support['scheduled_windows']
+                and result['radio_only'] == support['radio_only']
+                and result['counts']['matched'] <= support['bounded']['windows'])
+        paired[split] = result
+    return dict(timing=info, paired=paired)
+
+
+def main(argv=None):
+    parser = PrivateParser(description=__doc__)
+    for name in ('manifest', 'register', 'outcomes'):
+        parser.add_argument(name, type=Path)
+    args = parser.parse_args(argv)
+    try:
+        answer = compare(load(args.manifest), load(args.register), load(args.outcomes))
+        text = json.dumps(answer, indent=2, sort_keys=True, allow_nan=False)
+    except (OSError, ValueError, TypeError, KeyError, ArithmeticError, RecursionError):
+        print('Invalid comparison. Check local records, report membership and scores.')
+        return 1
+    print(text)
+    info = answer['timing']
+    return 0 if not info['withheld'] and info['screened']['manifest']['complete_for_review'] else 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

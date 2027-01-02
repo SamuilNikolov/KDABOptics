@@ -48,7 +48,8 @@ def reason(source, expected):
     return None
 
 
-def source_audit(manifest, register):
+def screen_sources(manifest, register):
+    """Return a private copy with unsupported timing evidence withheld, plus public counts."""
     require(integer(manifest['version']) == 2)
     # Reject malformed inputs before any record can be withheld.
     baseline = audit(manifest)
@@ -88,8 +89,12 @@ def source_audit(manifest, register):
     require(before['windows'] == after['windows'] and before.get('duplicates', 0) == after.get('duplicates', 0))
     for k in ('nominal_windows', 'bounded_windows', 'two_stable_windows'):
         require(before[k] >= after[k])
-    return dict(checked=dict(checked), withheld=dict(rejected), shared_clock_segments=dict(shared),
-                original_bounded_windows=before['bounded_windows'], screened=report)
+    return screened, dict(checked=dict(checked), withheld=dict(rejected), shared_clock_segments=dict(shared),
+                          original_bounded_windows=before['bounded_windows'], screened=report)
+
+
+def source_audit(manifest, register):
+    return screen_sources(manifest, register)[1]
 
 
 def load(path):
