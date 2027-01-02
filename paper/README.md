@@ -179,6 +179,8 @@ Include the [survey record](../docs/ROOFTOP_PROJECTION.md#checking-the-fixed-pos
 
 The proposed field study uses the reported ground track to define the forward and transverse directions. The simulation used known motion. The [direction comparison](../docs/ROOFTOP_PROJECTION.md#comparing-directions) derives both shifts from one position and course. A missing course preserves the original. The example has two matched quiet windows rightward, one forward and one common to both.
 
+The [course sensitivity plan](../docs/PROJECTION_COURSE_PLAN.md) links the true course in Section III to the proposed use of reported course in Section VI-D. It specifies nine rotations of the imposed displacements and a comparison using identical reports across that grid.
+
 ## Reading the signed timing result
 
 Sections IV-G and V-I compare the two extreme estimates obtained after one omission. The [outline](outline.pdf) reports net differences among 7,089 windows with the same reports, quiet controls and unequal timing errors. For each window we compared the mean absolute interval from simulated position time to selected exposure across its contributing reports. We made the timing comparison after fixing both sets of decisions. In the [paired results](../docs/PROJECTION_OMIT.md#reversing-the-direction-of-displacement) the closer alternative alone warned in 126 forward and 46 rearward comparisons. The farther alone warned in 89 and 98, respectively. Section VI-C relates these counts to the earlier image requested by a larger correction.
