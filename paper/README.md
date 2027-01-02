@@ -153,6 +153,8 @@ Run `python -B -S -m airwatch.rooftop_manifest docs/examples/synthetic_rooftop_v
 
 Section VI-D defines the two denominators for the [paired pilot rehearsal](../docs/ROOFTOP_PAIRED.md). Gains and losses use all three scheduled windows per optical entry. The conditional gain rate uses only matched windows with a quiet original. For the scheduled rates, compare the pooled fraction with the average over flights and separately over sessions. The example uses constructed scores.
 
+For the [unavailable controls](../docs/PROJECTION_SUPPORT.md) in Section V-A, [the numerical checks](../airwatch/test_paper_tables.py) verify that 4,320 + 205 + 9 + 204 = 4,738 and that the 11,102 remaining windows agree with Table I. Each window is counted at its first failed step. Section VI-D specifies a separate, prospective timing check for the pilot.
+
 The [indexed pilot rehearsal](../docs/ROOFTOP_TRACK.md) checks the exposure assigned to each declared report. The timing rule is applied to the recording and to the selected track. Frame indices and report membership are checked separately from the warning itself. The test data are synthetic.
 
 ## Review priorities

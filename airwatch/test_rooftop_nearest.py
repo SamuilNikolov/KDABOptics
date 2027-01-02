@@ -34,8 +34,11 @@ class NearestTest(unittest.TestCase):
             span = max(abs(frame+d-t) for d, t in product((-25_000, 25_000), corners))
             self.assertEqual(span, TOLERANCE+dt)
             self.assertEqual(pair([frame], 2_000_000, p, 25_000, error, True), expected)
-        for phrase in (r'3.800\pm0.002', '292 and 308~ms', '[3.490,3.510]', r'3.515\pm0.025',
+        for phrase in (r'3.800\pm0.002', '292 to 308~ms', '[3.490,3.510]', r'3.515\pm0.025',
                        'Moving its midpoint 1~ms later violates the bound', r'$(k-1,k]$~s',
+                       'the nearest on the selected track', 'Both must pass.',
+                       'Both report conditions will use the track observation.',
+                       'check the decision itself over the admissible times',
                        r'$k=3,\ldots,14$'):
             self.assertIn(phrase, body)
 

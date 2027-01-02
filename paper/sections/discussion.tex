@@ -26,15 +26,15 @@ The same six recordings supplied over half the new forward warnings even with pr
 We plan to render both views in Fig.~\ref{fig:ideal} for the ten additional paths and select tracks separately. For 25~m forward we will compare new warnings over 96 matched histories per path, both per scheduled window and on identical reports with quiet controls at both sites.
 
 \subsection{Proposed rooftop measurements}
-No field recording has qualified. We propose continuous fixed-lens video and passive ADS-B reception at MicaPlex during predetermined periods. Report-triggered recording would miss aircraft when the feed is silent.
+No field recording has qualified. We propose continuous fixed-lens video and passive ADS-B reception at MicaPlex. Report-triggered recording would miss aircraft during outages.
 
-\emph{Geometry and timing.} We will survey the optical center and fixed landmarks in a common coordinate and height system. After lens calibration and rectification, withheld landmarks near the image center and edges must project within one scaled unit before and after each recording. This proposed tolerance is one fifth of the warning threshold. It cannot bound the error in locating an aircraft.
+\emph{Geometry and timing.} We will survey the optical center and landmarks in a common coordinate and height system. After rectification, withheld landmarks near the image center and edges must project within one scaled unit before and after each recording. This proposed tolerance cannot bound the error in locating an aircraft.
 
-Cloete et al.\ estimated that their reference positions lagged the images by about 0.3~s and that calibration likely absorbed part of this delay~\cite{cloete}. We will determine pointing and clock alignment independently of the aircraft under test. Timed visible transitions will bracket each recording, with at least two interior checks. The proposed 25~ms camera allowance includes uncertainty in exposure time at the sensor row of interest. At 60~m/s this represents 1.5~m of travel. Even with exact simulated frame times, only 26.7\% of matched exposures lay within 25~ms of the position epoch.
+Cloete et al.\ estimated that their reference positions lagged the images by about 0.3~s and that calibration likely absorbed part of this delay~\cite{cloete}. We will determine pointing and clock alignment independently of the aircraft. Timed transitions will bracket each recording, with at least two interior checks. The proposed 25~ms camera allowance includes sensor row timing. At 60~m/s this represents 1.5~m of travel. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
 
-\emph{Selection and pairing.} A reviewer without access to the reports will mark entry into a fixed region. Each entry starts a 15~s interval and contributes three scheduled windows even if tracking or association fails. We will count radio-only encounters separately. A second reviewer will assess identity independently of the residual. Where simultaneous aircraft cannot be distinguished, the comparison will remain unresolved.
+\emph{Selection and pairing.} A reviewer blinded to the reports will mark entry into a fixed region. Each entry contributes three windows in 15~s even if tracking or association fails. A second reviewer will assess identity independently of the residual. We will retain ambiguous cases as unresolved and count radio-only encounters separately.
 
-We will retain the original reports. In the 1~Hz replay, the first 2~s determine the track. For each $(k-1,k]$~s after entry, $k=3,\ldots,14$, we will keep the last new position, counting duplicates only at first receipt. Missing slots remain empty.
+For the 1~Hz replay, we will select the track from the first 2~s of imagery and retain its frame indices. For each $(k-1,k]$~s after entry, $k=3,\ldots,14$, we will keep the last new position, counting duplicates only at first receipt. Missing slots remain empty.
 
 We will record what each timestamp represents and which clocks share a reference. Time of applicability alone cannot show whether the source used current data. If timing observations have the same joint distribution under delay and displacement, a timing-only test has power equal to its false displacement probability.
 
@@ -44,10 +44,12 @@ A documented time of applicability or an independent bound on age at first recei
 \]
 Both intervals must lie between the end of track selection and the earliest possible receipt. Receipt uncertainty must preserve the choice of update.
 
-For example, consider a receipt at $3.800\pm0.002$~s and an age bounded between 292 and 308~ms. The position epoch lies in $[3.490,3.510]$~s. An exposure at $3.515\pm0.025$~s just meets the 50~ms criterion. Moving its midpoint 1~ms later violates the bound. Two qualifying pairs suffice for timing coverage. Even if both remain nearest, a change in the third exposure can reverse the warning. We will therefore check the decision itself over the admissible times.
+The frame nearest the epoch midpoint may lack a detection. We will test the nearest frame in the recording and the nearest on the selected track, choosing the earlier frame on a tie. Both must pass. Both report conditions will use the track observation.
 
-\emph{Evaluation.} We will hold the association and images fixed and displace copies of reports along and across the recorded ground track. As in Table~\ref{tab:response}, we will count gains and losses only on identical reports. We will distinguish changes in report membership from missing comparisons.
+For a receipt at $3.800\pm0.002$~s and an age of 292 to 308~ms, the epoch lies in $[3.490,3.510]$~s. An exposure at $3.515\pm0.025$~s just meets the criterion. Moving its midpoint 1~ms later violates the bound. Two qualifying pairs suffice for timing coverage. Even if both remain nearest, a change in the third exposure can reverse the warning. We will check the decision itself over the admissible times.
 
-For each shift we will express gains and losses per scheduled window. We will also report gains per matched window with a quiet original. To assess the influence of repeated views, we will compare pooled rates per scheduled window with the mean of the rates by flight and, separately, by session.
+\emph{Evaluation.} We will displace copies of reports along and across the recorded ground track. As in Table~\ref{tab:response}, gains and losses require identical reports. We will distinguish changes in membership from missing comparisons.
 
-The first visit will be descriptive. Calling a warning on an original report a false alarm or estimating absolute error requires an independently timed reference trajectory of known accuracy. Variation among flights and sessions will guide the size of a subsequent study with separate development and evaluation flights and sessions.
+We will report gains and losses per scheduled window, comparing pooled rates with the mean rates by flight and by session. We will also report gains per matched window with a quiet original.
+
+The first visit will inform sample size for separate development and evaluation sets. Estimating absolute error or labeling a warning a false alarm requires an independently timed reference trajectory of known accuracy.

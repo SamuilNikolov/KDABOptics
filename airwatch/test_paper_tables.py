@@ -590,11 +590,29 @@ class Tables(unittest.TestCase):
         self.assertEqual(r['disjoint'], r['simultaneous'])
         self.assertEqual(r['disjoint'], r['union'])
         self.assertIn(f"all {r['disjoint']} such frames", para)
-        self.assertIn(f"{int(r['scheduled']):,}", para)
+        self.assertIn(f"Ties excluded {int(r['scheduled']):,}", src.split('\n\n')[1])
+
+    def test_control_window_attrition(self):
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        para, = [p for p in body.split('\n\n') if p.startswith('Ties excluded')]
+        r = record('projection_support', axis='control', shift_m=0)
+        base = record('report_projection', axis='control', shift_m=0)
+        self.assertEqual(r['window_usable'], base['usable'])
+        lost = int(r['scheduled']) - int(r['window_usable'])
+        ties, packets, frames, track = (int(r['window_'+k]) for k in
+                                        ('ambiguous', 'lost_report', 'no_exposure', 'no_track'))
+        self.assertEqual(ties + packets + frames + track, lost)
+        self.assertIn(f'Ties excluded {ties:,} of {lost:,} unavailable control windows', para)
+        self.assertIn(f'packet loss in {packets} windows', para)
+        self.assertEqual(frames, 9)
+        self.assertIn(f'missing exposures in nine and missing track observations in {track}', para)
+        pooled = 100*int(r['window_usable'])/int(r['scheduled'])
+        balanced = 100*float(r['balanced_coverage'])
+        self.assertIn(f'Coverage was {pooled:.1f}'+r'\% overall and '+f'{balanced:.1f}'+r'\%', para)
 
     def test_common_candidates(self):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
-        para, = [p for p in src.split('\n\n') if p.startswith('We examined the ties separately.')]
+        para, = [p for p in src.split('\n\n') if 'the tied leaders shared exposures' in p]
         r = record('projection_set', sky='all', axis='along', shift_m=25)
         self.assertEqual(r['control_quiet'], '0')
         self.assertEqual(r['set_event'], r['from_mixed'])
@@ -914,7 +932,7 @@ class Tables(unittest.TestCase):
         self.assertIn(f"were {float(a['mae_ms']):.2f} and {float(b['mae_ms']):.2f}~ms", body)
         self.assertIn(f"rose to {float(c['mae_ms']):.2f}~ms on the same exposures", body)
         rate = 100*int(b['within_25ms'])/int(b['measured'])
-        self.assertIn(f'{rate:.1f}'+r'\% of matched exposures', discussion)
+        self.assertIn(f'{rate:.1f}'+r'\% of simulated matches fell within 25~ms of the position epoch', discussion)
 
     def test_pair_counts_before_and_after_screening(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
