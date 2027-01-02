@@ -4,7 +4,7 @@
 
 Start with the [one-page outline](outline.tex). The [paper](main.tex) uses the submitted title and separate LaTeX files for each section. The author block is provisional. The conference portal and personal information are outside this repository.
 
-The [abstract](sections/abstract.tex) separates two questions. The first asks how often a displacement introduces a warning on the same images. All nine passages [share motion with detector development](../docs/TRAINING_PHASE.md). The second asks whether the received positions themselves distinguish extra age from a shift proportional to speed. The 50.56% result is an [analytical probability](../docs/PROJECTION_IDEAL.md) with the trajectory and error model supplied. The [conclusion](sections/conclusion.tex) identifies the concentration of [large apparent errors](../docs/PROJECTION_DISPLAY_REFERENCE.md) in one recording. The 188 affected windows drew on 73 distinct exposures.
+The [introduction](sections/introduction.tex) asks three questions. How often does a shift produce a new warning? Can a fit to the complete encounter recover the sign of the shift? Can an observer distinguish a delay from a displacement using the reported positions alone? The [abstract](sections/abstract.tex) gives the comparison population for each result. The [conclusion](sections/conclusion.tex) explains why a warning can coexist with substantial error along the viewing direction. All nine simulated passages [share motion with detector development](../docs/TRAINING_PHASE.md).
 
 ## Verify the published evidence
 
@@ -20,7 +20,7 @@ From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11
 
 The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.
 
-The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 4, 5 and 5, with the tables on pages 6, 6, 7, 8, 9 and 9. Figures 1–3 are introduced on pages 3, 3 and 5 and appear on pages 4, 5 and 8.
+The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 4, 5 and 6, with the tables on pages 6, 6, 7, 9, 9 and 9. Figures 1–3 are introduced on pages 3, 3 and 5 and appear on pages 4, 5 and 8.
 
 ## Build
 

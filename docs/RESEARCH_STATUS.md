@@ -1,6 +1,10 @@
 # Research status · 2 January 2027
 
-**Manuscript revision in progress.** The [opening](../paper/sections/abstract.tex) now gives the comparison population before the directional results. Of 15,840 scheduled windows, 11,102 were usable and 10,346 were initially quiet. A 25 m displacement introduced 10,346 warnings to the right and 920 forward. [All nine passages](TRAINING_PHASE.md) shared motion with detector development. The [50.56% probability](PROJECTION_IDEAL.md) concerns a separate choice between extra age and a speed-dependent rearward shift under the simulated error model.
+**Manuscript revision in progress.** The [paper](../paper/manuscript.pdf) separates three questions about a displacement in simulated reports. [All nine passages](TRAINING_PHASE.md) shared motion with detector development.
+
+* **Detection.** Of 15,840 scheduled windows, 11,102 were usable and 756 warned without a shift. A 25 m shift triggered new warnings in all 10,346 quiet windows to the right and in 920 forward.
+* **Direction.** Among the [498 complete encounters](PROJECTION_VECTOR_SIGN.md) with new warnings under both shifts, the final fit recovered the sign on 459 rightward and 368 forward trials. These results use the entire encounter. Even with exact bearings at the position epochs, the [median absolute error](PROJECTION_VECTOR_LIMITS.md) along the mean bearing on unshifted encounters was 71.58 m.
+* **Attribution.** The [50.56% probability](PROJECTION_IDEAL.md) applies to an ideal observer choosing between two equally likely explanations for twelve scheduled receipts. The alternatives were 100 ms of added age and a rearward shift proportional to speed. This calculation assumes a known trajectory and error model. A disagreement alone cannot establish spoofing.
 
 [Table IV](PROJECTION_TRUE_TIME.md) follows 9,992 simulated windows with four quiet controls. With an extra 100 ms of report age, a 25 m forward shift lost 241 warnings and gained none under estimated timing. Supplying the simulated position epochs for exposure selection gave 25 losses and 16 gains. Only ten windows lost a warning under both rules.
 

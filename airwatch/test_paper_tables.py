@@ -495,6 +495,9 @@ class Tables(unittest.TestCase):
             limits = record('projection_vector_limits', baseline='measured', stage=stage)
             self.assertIn(f"{float(limits['error_median_m']):.2f}~m", body)
             if stage == 'epoch':
+                conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
+                self.assertIn(f"median absolute error along the mean bearing was "
+                              f"{float(limits['parallel_median_m']):.2f}~m on unshifted encounters", conclusion)
                 for field in ('parallel_median_m', 'perpendicular_median_m'):
                     for document in (body, outline):
                         self.assertIn(f"{float(limits[field]):.2f}", document)
