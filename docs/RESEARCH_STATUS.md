@@ -79,6 +79,8 @@ The [threshold margin check](VIEW_AGE_MARGIN.md) traced all these changes to the
 
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [version 2 timing example](ROOFTOP_EPOCH.md) derives a position interval per update from a separate timestamp or an independent bound on age at first receipt. All examples are synthetic. An independent reference trajectory is necessary for absolute position errors.
 
+The [portable archive check](../paper/README.md#check-that-the-pdf-downloads-match-the-source-archive) reproduced the eleven manuscript pages and the outline from the published ZIP in a clean offline build. All twelve page images matched at 120 dpi. An older revision with the same page counts failed the comparison.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.

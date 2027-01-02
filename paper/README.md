@@ -22,6 +22,12 @@ The checks reconcile published aggregates. They cannot establish optical identit
 
 The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 6, 7, 9, 9 and 10. Figures 1–3 are introduced on pages 3, 3 and 5 and appear on pages 4, 5 and 8.
 
+### Check that the PDF downloads match the source archive
+
+For an offline [page comparison](verify_release.py), run `python -B -S -m paper.verify_release` from the repository root with Tectonic, Poppler's `pdfinfo` and `pdftoppm` on the command path. First populate the TeX cache using the build procedure below. The check uses the local cache only. It verifies the archive file list and source bytes, compiles both entry points from a fresh temporary directory, checks upright US Letter pages and compares each rendered RGB page at 120 dpi against its published counterpart.
+
+On the preparation system, Tectonic 0.17.0 and Poppler 26.11.0 reproduced all eleven manuscript pages and the one-page outline. An earlier revision with the same page counts failed at the first changed page in each document. Differences in the TeX environment can affect layout. A mismatch calls for inspection. Pixel agreement at this resolution does not verify PDF metadata, embedded fonts, conference compliance or the underlying measurements. Inspect the pages visually after each revision.
+
 ## Build
 
 Run from the repository root with Python, Matplotlib, and Tectonic. Choose a new output directory each time. The first compilation may download public TeX dependencies.
