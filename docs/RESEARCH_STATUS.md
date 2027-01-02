@@ -169,6 +169,8 @@ The [reference precision plan](PROJECTION_REFERENCE_PRECISION_PLAN.md) distingui
 
 The [private comparison](ROOFTOP_DISTANCE.md#review-against-independent-positions) can now apply these bounds after all warnings and measurements are fixed. The [integration checks](../airwatch/test_rooftop_review.py) cover missing observations, independent identities, a mismatched report epoch and changes to the reference trajectory. The supplied example is artificial.
 
+The [comparison with zero](ROOFTOP_DISTANCE.md#compare-the-measurement-with-zero) gives lower and upper counts for the two criteria on the same estimates. The actual field calculation uses the documented uncertainty once. The [tests](../airwatch/test_rooftop_ranking.py) include 1,848 constructed combinations of measurement and error intervals.
+
 The [planned reference comparison](PROJECTION_NORMAL_REFERENCE_PLAN.md) evaluates both targets at the same simulated first warnings. It separates the distance of the aircraft origin from the measured ray at exposure, motion between epochs and the simulated position noise. The first calculation concerns the image measurement and can include an association error.
 
 [Section VI-A](../paper/manuscript.pdf#page=11) interprets the [control comparison](PROJECTION_NORMAL_CONTROL.md) under the [exploratory plan](PROJECTION_NORMAL_CONTROL_PLAN.md). For 25 m forward, restricting the evaluation to warnings preceding any observed control warning increased the fraction within 5 m of the transverse report discrepancy from 91.26% to 100%. The fraction of scheduled replays with a retained measurement within 5 m fell from 18.98% to 11.74%. Each measurement stayed fixed. The second sample excludes all 96 large errors and 382 qualifying measurements.

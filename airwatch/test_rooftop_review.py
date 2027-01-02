@@ -63,10 +63,17 @@ class Review(unittest.TestCase):
             display = f'[{floor(1000*lo)/1000:.3f}, {ceil(1000*hi)/1000:.3f}]'.replace('-', '−')
             self.assertIn(display, printed)
             self.assertEqual(result[arm]['counts'][expected], 1)
+            ranking = result[arm]['closer_than_zero']
+            winner = 'zero' if arm == 'control' else 'measured'
+            self.assertEqual(ranking['counts'][winner], 1)
             n = int(expected == 'within')
             for key in ('per_entry', 'per_warning', 'per_estimate', 'per_complete_reference'):
                 self.assertEqual(result[arm][key], dict(lower_count=n, upper_count=n, denominator=1))
+                self.assertEqual(ranking[key], result[arm][key])
+                self.assertEqual(result[arm]['within_and_closer'][key], result[arm][key])
         self.assertIsNone(result['right']['per_warning'])
+        self.assertIsNone(result['right']['closer_than_zero']['per_estimate'])
+        self.assertIsNone(result['right']['within_and_closer']['per_warning'])
         self.assertEqual(result['right']['per_entry'], dict(lower_count=0, upper_count=0, denominator=1))
 
     def test_changes_cannot_affect_warnings_or_estimates(self):
@@ -78,6 +85,7 @@ class Review(unittest.TestCase):
         for arm in ('control', 'forward'):
             result = self.review()[arm]
             self.assertEqual(result['counts']['boundary_with_radius'], 1)
+            self.assertEqual(result['closer_than_zero']['counts']['unresolved_with_radius'], 1)
             self.assertEqual(result['per_estimate'], dict(lower_count=0, upper_count=1, denominator=1))
 
     def test_missing_positions_keep_the_original_prefix(self):
@@ -94,6 +102,10 @@ class Review(unittest.TestCase):
         for arm in ('control', 'forward'):
             self.assertEqual(missing[arm]['per_entry'], dict(lower_count=0, upper_count=1, denominator=1))
             self.assertIsNone(missing[arm]['per_complete_reference'])
+            ranking = missing[arm]['closer_than_zero']
+            self.assertEqual(ranking['counts']['missing_reference'], 1)
+            self.assertIsNone(ranking['per_complete_reference'])
+            self.assertEqual(missing[arm]['within_and_closer']['per_entry'], missing[arm]['per_entry'])
 
     def test_earlier_singleton_and_right_turn(self):
         for p in self.case.pos[1:3]:

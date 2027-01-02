@@ -71,6 +71,26 @@ The [checks](../airwatch/test_rooftop_reference.py) enumerate all 625 assignment
 
 The [simulation sensitivity analysis](PROJECTION_REFERENCE_PRECISION.md) asks how often a reference would establish both the 5 m criterion and an advantage over zero. Its comparison over all possible centers is a design calculation. For a known center in the field use the documented bound once.
 
+## Compare the measurement with zero
+
+The comparison uses the same uncertain target for both estimates. Let $D$ be the signed measurement and let $e$ be its error relative to the report discrepancy at the represented epochs. The target is $D-e$. The difference between the squared error of zero and that of the measurement is
+
+$$
+(D-e)^2-e^2 = D(D-2e).
+$$
+
+A positive value favors the measurement. Evaluate this expression over the error interval from the **recorded** reference. The reference radii already enter the interval. Use them once. The wider union in the [simulated sensitivity calculation](PROJECTION_REFERENCE_PRECISION.md) asks what conclusions would hold before observing the centers.
+
+The numerical calculation encloses $D$ in $[a,b]$ and $e$ in $[l,u]$. If $a>0$, the measurement is closer throughout when $a>2u$. If $b<0$, it is closer throughout when $b<2l$. Reversing the comparison requires $b<2l$ for a positive measurement or $a>2u$ for a negative one. A measurement identically zero ties zero. An exact point on the bisector also gives a tie. Otherwise, when equality or a change of ranking is possible, record the comparison as unresolved. Treating the numerical enclosures as a rectangle can widen these limits.
+
+For example, a measurement of $-25$ m and an error interval of $[-12,-8]$ m put the target between $-17$ and $-13$ m. The measurement is closer than zero throughout, although the measurement error exceeds 5 m throughout. Conversely, for $D=10$ m and $e$ in $[5,6]$ m, equality at 5 m prevents a strict decision for zero. No admissible value favors the measurement.
+
+Report the number of strict wins and the number that also meet the 5 m tolerance. For the lower count require the criterion throughout. For the upper count test whether a strict win is possible anywhere. For the joint upper count, first intersect the error interval with $[-5,5]$ m and then test for a possible win on the intersection. Counting separate successes and taking the smaller total need not give the joint count.
+
+Retain an incomplete reference as missing. It contributes no confirmed win and may still conceal one unless the estimate is exactly zero. A missing measurement cannot contribute to either count. The [checks](../airwatch/test_rooftop_ranking.py) compare the interval decisions with direct absolute errors on 1,848 constructed combinations. They include both signs, thresholds, exact ties and intervals crossing zero.
+
+    python -B -S -m unittest airwatch.test_rooftop_ranking
+
 ## A sign check
 
 Consider two northward bearings with the same horizontal direction. Both original reports lie 30 m west of the rays. The original measurement is +30 m. Adding 25 m east changes it by −25 m to +5 m. Now suppose an independent reference places the aircraft 2 m east of each ray. The displaced report is then 7 m west of the reference. The estimation error is $5-7=-2$ m. Reference radii of 1 m and 3 m widen the error bounds to $[-4,0]$ m. No reference positions were needed to measure +5 m.
@@ -109,9 +129,13 @@ The optional fifth file is read only after every split has been scored. The [com
 
 Read **paired**, the split, **reference_accuracy**, then the stream. Each stream has five outcome counts, the count of warnings without a measurement, and [limits with four denominators](#scoring-a-bounded-reference). The output contains no trajectories. Keep even the counts private until disclosure review.
 
+Under **closer_than_zero**, the six counts distinguish strict wins by the measurement or by zero, exact ties, unresolved rankings with or without a positive radius, and missing references. **within_and_closer** gives the joint count limits. Both retain all four denominators. A zero denominator yields no fraction.
+
 The [constructed file](examples/synthetic_rooftop_reference.json) describes a point moving east at 25 m/s. At time $t$ seconds after entry, its coordinates in meters are $(273.5+25t,5020)$. Each reference center is evaluated at the midpoint of a 20 ms interval. Movement during the half interval accounts for 0.25 m of an illustrative 1 m radius. This is an example of a stipulated bound, not an instrument specification.
 
 At the 6 s forward warning the three observations give an error interval of [−1.998, 0.003] m, rounded outward. At the 10 s control warning the five observations give [7.961, 9.962] m. Thus one estimate is within tolerance and the other is outside. The rightward stream has one scheduled entry and no warning. Omitting the sixth slot leaves the forward result intact. The original warning and measurement stand, but their accuracy can no longer be assessed.
+
+The measured forward component of −24.94 m is closer than zero throughout the first interval. Zero is closer than the original measurement of +9.96 m throughout the second. The joint counts per scheduled entry are therefore one of one forward and zero of one for both the original and the rightward streams. The rightward fraction per warning is undefined.
 
 ### Prepare a private file
 

@@ -11,6 +11,7 @@ from .rooftop_projection import vector
 
 LIMIT_M = 5
 STATES = ('within', 'outside', 'boundary_with_radius', 'boundary_without_radius', 'missing_reference')
+RANKS = ('measured', 'zero', 'tie', 'unresolved_with_radius', 'unresolved_without_radius', 'missing_reference')
 
 
 def resolve(interval):
@@ -24,11 +25,49 @@ def resolve(interval):
     return None
 
 
-def assess(measurement, references):
+@dataclass(frozen=True)
+class Decision:
+    """Only categorical results are needed to bound the number of strict wins."""
+    tolerance: str
+    rank: str
+    possible_win: bool
+    possible_joint: bool
+
+
+def decide(distance, error, *, has_radius):
+    """Compare D and zero to the same target D-e. The supplied radius is already in e."""
+    a, b = distance
+    require(exact(a) and exact(b) and a <= b and type(has_radius) is bool)
+    if error is None:
+        # Withhold the comparison. An exactly zero estimate can never beat itself.
+        possible = a != 0 or b != 0
+        return Decision('missing_reference', 'missing_reference', possible, possible)
+    tolerance = resolve(error)
+    if tolerance is None:
+        tolerance = 'boundary_with_radius' if has_radius else 'boundary_without_radius'
+    lo, hi = error
+
+    # Squared error of zero minus squared error of the measurement is D(D-2e).
+    if a == b == 0 or a == b == 2*lo == 2*hi:
+        rank = 'tie'
+    elif (a > 0 and a > 2*hi) or (b < 0 and b < 2*lo):
+        rank = 'measured'
+    elif (a > 0 and b < 2*lo) or (b < 0 and a > 2*hi):
+        rank = 'zero'
+    else:
+        rank = 'unresolved_with_radius' if has_radius else 'unresolved_without_radius'
+
+    def possible(low, high):
+        return low <= high and ((b > 0 and b > 2*low) or (a < 0 and a < 2*high))
+
+    return Decision(tolerance, rank, possible(lo, hi), possible(max(lo, -LIMIT_M), min(hi, LIMIT_M)))
+
+
+def compare(measurement, references):
     """Use one independent horizontal position and simultaneous radius per original pair.
 
     Pass None for a missing reference. Never drop a pair in order to score the rest.
-    Reported positions and imposed changes have no role in this error calculation.
+    Reported positions enter the ranking only through the frozen measurement.
     """
     require(isinstance(measurement, Measurement))
     n = len(measurement.normals)
@@ -43,11 +82,28 @@ def assess(measurement, references):
         positions.append(point)
         radii.append(radius)
     if len(positions) != n:
-        return 'missing_reference'
-    result = resolve(measurement.reference_error(positions, radii))
-    if result is not None:
-        return result
-    return 'boundary_with_radius' if any(radii) else 'boundary_without_radius'
+        return decide(measurement.distance, None, has_radius=False)
+    interval = measurement.reference_error(positions, radii)
+    return decide(measurement.distance, interval, has_radius=any(radii))
+
+
+def assess(measurement, references):
+    """Retain the original tolerance-only interface."""
+    return compare(measurement, references).tolerance
+
+
+def denominators(lower, upper, qualified_upper, *, entries, warnings, measurements, qualified):
+    """Keep warnings without a defined estimate separate from missing references."""
+    require(0 <= qualified <= measurements <= warnings <= entries)
+    require(0 <= upper-qualified_upper <= measurements-qualified)
+
+    def limits(n, top):
+        require(0 <= lower <= top <= n)
+        return dict(lower_count=lower, upper_count=top, denominator=n) if n else None
+
+    return dict(per_entry=limits(entries, upper), per_warning=limits(warnings, upper),
+                per_estimate=limits(measurements, upper),
+                per_complete_reference=limits(qualified, qualified_upper))
 
 
 def bounds(counts, *, entries, warnings, measurements):
@@ -57,17 +113,40 @@ def bounds(counts, *, entries, warnings, measurements):
     require(all(type(x) is int and x >= 0 for x in (entries, warnings, measurements, *values.values())))
     require(entries >= warnings >= measurements == sum(values.values()))
     qualified = measurements-values['missing_reference']
-    lower = values['within']
-    upper = measurements-values['outside']
+    rates = denominators(values['within'], measurements-values['outside'], qualified-values['outside'],
+                         entries=entries, warnings=warnings, measurements=measurements, qualified=qualified)
+    return dict(counts=values, missing_estimate=warnings-measurements, **rates)
 
-    def limits(n, top):
-        require(0 <= lower <= top <= n)
-        return dict(lower_count=lower, upper_count=top, denominator=n) if n else None
 
-    return dict(counts=values, missing_estimate=warnings-measurements,
-                per_entry=limits(entries, upper), per_warning=limits(warnings, upper),
-                per_estimate=limits(measurements, upper),
-                per_complete_reference=limits(qualified, qualified-values['outside']))
+def summarize(decisions, *, entries, warnings, measurements):
+    """Give limits for each criterion and the intersection on the same estimates."""
+    tolerance, ranking = Counter(), Counter()
+    win = joint = both = missing_possible = 0
+    for d, n in decisions.items():
+        require(isinstance(d, Decision) and type(n) is int and n >= 0)
+        require(d.tolerance in STATES and d.rank in RANKS)
+        missing = d.rank == 'missing_reference'
+        require(missing == (d.tolerance == 'missing_reference'))
+        require(type(d.possible_joint) is bool and type(d.possible_win) is bool)
+        if d.rank in ('measured', 'zero', 'tie'):
+            require(d.possible_win == (d.rank == 'measured'))
+        if d.possible_joint:
+            require(d.possible_win and d.tolerance != 'outside')
+        if missing or d.tolerance == 'within':
+            require(d.possible_joint == d.possible_win)
+        tolerance[d.tolerance] += n
+        ranking[d.rank] += n
+        win += n*d.possible_win
+        joint += n*d.possible_joint
+        both += n*(d.tolerance == 'within' and d.rank == 'measured')
+        missing_possible += n*(missing and d.possible_win)
+    result = bounds(tolerance, entries=entries, warnings=warnings, measurements=measurements)
+    sizes = dict(entries=entries, warnings=warnings, measurements=measurements,
+                 qualified=measurements-ranking['missing_reference'])
+    result['closer_than_zero'] = dict(counts={k: ranking[k] for k in RANKS},
+                                      **denominators(ranking['measured'], win, win-missing_possible, **sizes))
+    result['within_and_closer'] = denominators(both, joint, joint-missing_possible, **sizes)
+    return result
 
 
 @dataclass(frozen=True, repr=False)
@@ -142,7 +221,7 @@ def review(document, frozen, paired):
         sizes[trial.split] += 1
         aligned = align(index.pop(trial.identity, None), trial)
         for arm, measurement, slots in trial.measurements:
-            state = assess(measurement, [aligned[i] for i in slots])
+            state = compare(measurement, [aligned[i] for i in slots])
             totals[trial.split, arm][state] += 1
     require(not index)
     result = {}
@@ -150,7 +229,7 @@ def review(document, frozen, paired):
         first = data['first_sign']
         require(sizes[split] == first['entries'])
         result[split] = {
-            arm: bounds(totals[split, arm], entries=first['entries'], warnings=first[arm]['warned'],
-                        measurements=first[arm]['transverse']['available'])
+            arm: summarize(totals[split, arm], entries=first['entries'], warnings=first[arm]['warned'],
+                           measurements=first[arm]['transverse']['available'])
             for arm in ('control', *ARMS)}
     return result

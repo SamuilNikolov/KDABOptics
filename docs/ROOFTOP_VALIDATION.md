@@ -83,6 +83,8 @@ For each first warning, retain the [signed distance across the observed bearing]
 
 If independent references are available, [bound the number of transverse estimates within 5 m](ROOFTOP_DISTANCE.md#scoring-a-bounded-reference). The [optional reference review](ROOFTOP_DISTANCE.md#review-against-independent-positions) requires checked landmarks and reads reference positions only after scoring the original and shifted streams. Keep a separate count of unresolved intervals and missing references. Report the full schedule even when only a subset has a reference.
 
+[Compare each estimate with zero](ROOFTOP_DISTANCE.md#compare-the-measurement-with-zero) against the same target. Use the uncertainty of the recorded reference once. Give the number of strict wins, unresolved comparisons and measurements that both improve on zero and meet the 5 m tolerance.
+
 ## Existing software checks
 
 ```powershell
