@@ -7,9 +7,9 @@ For the forward shift, 620 of 1,098 first warnings preceded any observed control
 
 At rank two $GA=I$. Let $e$ denote the unshifted estimate across the course in meters. Shifts of $\pm25$~m give $e\pm25$, so both signs are correct exactly when $|e|<25$.
 
-The two shifts first warned together in 3,839 replays. Both signs were correct in 1,269. Eight seconds later 71 replays had ended and 111 lacked a new pair in the preceding 4~s. Of 3,657 updates, 566 coincided with or followed a control warning. Refitting all pairs through that time gave both signs correctly in 3,208 cases (60.76\% of 5,280 replays).
+The shifts first warned together in 3,839 replays. Both signs were correct in 1,269. After 8~s, 71 replays had ended and 111 lacked a new pair in the last 4~s. Of 3,657 updates, 566 had a control warning by then. Fitting all pairs to date gave both signs correctly in 3,208 (60.76\% of 5,280 replays).
 
-Both projected intervals exclude zero on their respective sides only if $|e|+w<25$. No update qualified. The common half width $w$ was at least 27.98~m (median 36.61~m). Warning selection gives no guarantee of nominal coverage.
+Both projected intervals exclude zero on their respective sides only if $|e|+w<25$. No update qualified. The common half width $w$ was at least 27.98~m (median 36.61~m). Replacing $\sqrt{\lambda}$ by $\Phi^{-1}(0.975)$ for this component alone gave 49 qualifying pairs. The intervals missed the imposed values in 257 updates, up from 126. Warning selection gives no guarantee of nominal coverage.
 
 Of 3,445 encounters identified as complete in retrospect, 1,135 gave both signs correctly at 6~s and 3,105 at 14~s.
 
@@ -22,7 +22,7 @@ At zero pitch and roll, height leaves $X_i/Z_i$ unchanged. With small tilts the 
 \subsection{Limits on a detectable displacement}
 We chose two-thirds coverage after inspecting the curves, excluding 100~m rightward. Could one threshold warn in 90\% of usable windows at 25~m with at most 5\% control warnings?
 
-The limit permits 555 warnings in 11,102 controls, so the threshold must exceed the 556th largest control score. At 25~m this allowed at most 1,196 forward (10.77\%) and 11,102 rightward, including existing warnings.
+The limit permits 555 warnings in 11,102 controls. Above the 556th largest score we obtained at most 1,196 forward (10.77\%) and 11,102 rightward, including existing warnings.
 
 At this cutoff 57 of 64 repeats met the limit (means of 4.65\% pooled and 9.67\% by passage). Complete encounters averaged 3.09\% per window and 8.25\% per encounter. All 64 repeats met the limit per window and none per encounter.
 
@@ -36,11 +36,11 @@ With the camera east of a northbound flight, delay opposes a left shift on appro
 The $B=1$ bounds assume correct association. Since histories share images, the limits need not be attainable together. Acquisition remains to be tested in both views (Fig.~\ref{fig:ideal}).
 
 \subsection{Proposed rooftop measurements}
-We propose fixed-lens video and passive ADS-B reception at MicaPlex. Field validation is pending.
+We propose a fixed camera and passive ADS-B at MicaPlex.
 
 \emph{Geometry and timing.} We will survey the optical center and landmarks together. Withheld center and edge points must project within $f/1000$ pixels before and after recording. This check cannot bound aircraft position error.
 
-Cloete et al.\ estimated a 0.3~s reference lag~\cite{cloete}. We will document shared clocks and time each recording independently of aircraft with bracketing transitions and two or more interior checks. The 25~ms allowance includes row timing. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
+Cloete et al.\ estimated 0.3~s of reference lag~\cite{cloete}. We will document shared clocks and time recordings independently of aircraft using bracketing transitions and two or more interior checks. The 25~ms allowance includes row timing. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
 
 \emph{Selection and pairing.} A reviewer blinded to reports will mark entries into a fixed region (three windows in 15~s). Another will check identity independently of residuals. We will retain unresolved cases and count radio-only encounters.
 
@@ -50,7 +50,7 @@ A documented applicability time or independent age bounds at first receipt must 
 \[
  \max\{u_e-l_m,\;u_m-l_e\}\leq 50~\mathrm{ms}.
 \]
-Both intervals must follow selection and end by the earliest possible receipt. Timing uncertainty must preserve the choice of update.
+Both intervals must follow selection and end by the earliest possible receipt. Time uncertainty must leave the update unchanged.
 
 The nearest recorded frame and the nearest track observation to the epoch midpoint must both qualify. Ties favor earlier frames. Both report conditions use the track observation.
 

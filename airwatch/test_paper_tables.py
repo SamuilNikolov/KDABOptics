@@ -497,8 +497,26 @@ class Tables(unittest.TestCase):
         self.assertIn("Both projected intervals exclude zero on their respective sides only "
                       "if $|e|+w<25$. No update qualified. The common half width $w$ was "
                       f"at least {low:.2f}~m (median {mid:.2f}~m).", discussion)
-        self.assertIn("No update placed both projected intervals wholly on their correct "
-                      f"sides of zero (minimum half width {low:.2f}~m).", outline)
+        self.assertIn("No pair of projected intervals supported both signs "
+                      f"(minimum half width {low:.2f}~m).", outline)
+
+    def test_specified_component_after_eight_seconds(self):
+        from .projection_vector_component import TABLE, WIDTHS, read, summarize
+
+        pooled, _, _, _, _ = summarize(read(TABLE), read(WIDTHS))
+        ellipse, component = [pooled['ordinary', r] for r in ('ellipse', 'component')]
+        for key in ('n', 'point'):
+            self.assertEqual(ellipse[key], component[key])
+        self.assertGreater(component['both'], ellipse['both'])
+        self.assertGreater(component['miss'], ellipse['miss'])
+        discussion = (ROOT/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn(r"Replacing $\sqrt{\lambda}$ by $\Phi^{-1}(0.975)$ for this component "
+                      f"alone gave {component['both']} qualifying pairs. The intervals missed "
+                      f"the imposed values in {component['miss']} updates, up from "
+                      f"{ellipse['miss']}.", discussion)
+        self.assertIn(f"Intervals for the lateral component alone did so in {component['both']}.",
+                      outline)
 
     def test_follow_up_without_complete_encounters_required(self):
         from .projection_vector_followup import TABLE, rate, read, summarize
@@ -511,12 +529,12 @@ class Tables(unittest.TestCase):
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         scheduled = rate(update['both'], update['n'])
         conditional = rate(update['both'], update['updated'])
-        self.assertIn(f"The two shifts first warned together in {initial['updated']:,} replays. "
-                      f"Both signs were correct in {initial['both']:,}. Eight seconds later "
+        self.assertIn(f"The shifts first warned together in {initial['updated']:,} replays. "
+                      f"Both signs were correct in {initial['both']:,}. After 8~s, "
                       f"{update['past_end']} replays had ended and {update['held']} lacked a new pair "
-                      f"in the preceding 4~s. Of {update['updated']:,} updates, {update['control']} "
-                      "coincided with or followed a control warning. Refitting all pairs through that "
-                      f"time gave both signs correctly in {update['both']:,} cases "
+                      f"in the last 4~s. Of {update['updated']:,} updates, {update['control']} "
+                      "had a control warning by then. Fitting all pairs to date gave both signs "
+                      f"correctly in {update['both']:,} "
                       rf"({scheduled}\% of {update['n']:,} replays).", discussion)
         self.assertIn(f"Both lateral signs were correct at {initial['both']:,} of {initial['updated']:,} "
                       f"first warnings. Eight seconds later both were correct in {update['both']:,} "
