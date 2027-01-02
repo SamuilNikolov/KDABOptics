@@ -135,6 +135,8 @@ The next evaluation needs unseen rendered paths and a [synchronized rooftop pilo
 
 The [portable archive check](../paper/README.md#check-that-the-pdf-downloads-match-the-source-archive) reproduced the twelve manuscript pages and the outline from the published ZIP in a clean offline build. All thirteen page images matched at 120 dpi.
 
+The [rooftop sign protocol](ROOFTOP_FIRST_SIGN.md) defines the window cutoff, fit, numerical rank test and failure counts for Section VI-D. When the shifts applied to individual reports vary, the sign diagnostic is separate from the fixed-shift comparison in Fig. 3.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.

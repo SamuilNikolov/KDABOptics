@@ -64,6 +64,8 @@ Sections III-E, IV-G and V-I describe and evaluate the [report age estimate](../
 
 For the proposed rooftop procedure, run the [source review](../docs/ROOFTOP_SOURCES.md) on the generated manifest and register. It compares timestamp meanings before repeating the interval check. The [examples](../airwatch/test_rooftop_sources.py) include a receiver timestamp used as a position epoch, missing age evidence and clock dependencies shared by the camera and receiver.
 
+The [rooftop first-warning protocol](../docs/ROOFTOP_FIRST_SIGN.md) specifies how Section VI-D will evaluate direction using only the reports through the first warning on the frozen track. It distinguishes a constant horizontal shift from changes in course during a replay. Later clock checks can still affect eligibility for the offline review. No rooftop results are reported.
+
 ## Timing comparisons in Sections IV and V
 
 The [timing of contributing pairs](../docs/PROJECTION_EPOCH_SUPPORT.md) in Section V-I describes the original decisions after scoring. Of 37,823 matches, 287 were isolated in windows with no other pair. In 3,195 of 11,102 usable windows, no pair met the 50 ms tolerance against the simulated position epoch. Verify the 40 aggregate rows with `python -B -S -m airwatch.projection_epoch_support`. Section VI-D proposes a separate [field check](../docs/ROOFTOP_EPOCH.md) requiring time bounds derived independently of the observed discrepancy. No field results enter these counts.

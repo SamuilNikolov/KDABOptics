@@ -77,6 +77,8 @@ For each rate per scheduled window, show the pooled fraction, the mean of the fr
 
 Keep the first visit descriptive. Estimate between-session variation and missingness before fixing the size and precision target for a later independent evaluation. Flight-level effects, temporal uncertainty and failure counts should remain recoverable from the private analysis records.
 
+Use the [first-warning protocol](ROOFTOP_FIRST_SIGN.md) to record the fitted sign at each displaced stream's own first warning. Keep missing coverage, a quiet replay, an unavailable fit and a nonpositive sign separate. Changing reported courses have their own diagnostic. The nominal decision time excludes data delivery and processing.
+
 ## Existing software checks
 
 ```powershell
