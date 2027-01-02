@@ -19,6 +19,10 @@ def dot(a, b):
     return sum(x*y for x, y in zip(a, b, strict=True))
 
 
+def cross(a, b):
+    return a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]
+
+
 @dataclass(frozen=True)
 class Camera:
     center: tuple
@@ -56,9 +60,14 @@ def camera(item, geometry):
         for j, b in enumerate(axes):
             require(abs(dot(a, b)-int(i == j)) <= TOL)
     a, b, forward = axes
-    cross = (a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0])
-    require(dot(cross, forward) > 0)
+    require(dot(cross(a, b), forward) > 0)
     return Camera(center, axes, principal, size, focal)
+
+
+def displacement(course, arm):
+    require(arm in ('forward', 'right') and abs(dot(course, course)-1) <= TOL)
+    e, n = course
+    return (25*e, 25*n) if arm == 'forward' else (25*n, -25*e)
 
 
 def project_pair(item, view, counts, *, include_right=False):
@@ -77,14 +86,10 @@ def project_pair(item, view, counts, *, include_right=False):
         counts['missing_course'] += 1
         return result
     course = vector(item['course_en'], 2)
-    require(abs(dot(course, course)-1) <= TOL)
-    shifted = (p[0]+25*course[0], p[1]+25*course[1], p[2])
-    result['forward'] = view.project(shifted)
-    counts['forward_outside'] += result['forward'] is None
-    if include_right:
-        right = (p[0]+25*course[1], p[1]-25*course[0], p[2])
-        result['right'] = view.project(right)
-        counts['right_outside'] += result['right'] is None
+    for arm in (('forward', 'right') if include_right else ('forward',)):
+        e, n = displacement(course, arm)
+        result[arm] = view.project((p[0]+e, p[1]+n, p[2]))
+        counts[arm+'_outside'] += result[arm] is None
     return result
 
 

@@ -47,6 +47,19 @@ Use two denominators for the count of warnings with a positive sign under a fixe
 
 Summarize by split. Give equal-flight and equal-session means for the scheduled outcome alongside the pooled rate. Keep only aggregate counts, fixed categories and rates in the command output. Retain private audit inputs locally and apply a separate disclosure review before releasing small groups.
 
+## Reproduce the estimator checks
+
+The [horizontal fit](../airwatch/rooftop_first_sign.py) uses the inverse of the declared camera axes. The common determinant cancels when the horizontal normal is normalized. This handles rounded axes accepted by the [projection check](ROOFTOP_PROJECTION.md) without treating the transpose as an exact inverse.
+
+Run the [hand examples](../airwatch/test_rooftop_first_sign.py) with the standard library. The second command also requires NumPy and compares the same calculation with the [simulation estimator](../airwatch/projection_vector.py).
+
+    python -B -S -m unittest airwatch.test_rooftop_first_sign
+    python -B -m unittest airwatch.test_rooftop_first_sign_numeric
+
+The exact test uses two symmetric rays whose singular value ratio is the magnitude of their horizontal slope. It checks half the numerical cutoff, equality and twice the cutoff. Only the last fit qualifies. The [numerical comparison](../airwatch/test_rooftop_first_sign_numeric.py) uses two cameras, eleven pair counts from 2 through 12 and eight generated prefixes per combination. Both horizontal components agreed within $10^{-9}$ m in all 176 constructed prefixes. The smaller singular value exceeded 0.1 throughout this comparison. The error limit tests agreement between calculations on artificial inputs. It gives no bound on a measured position.
+
+In the original-error example the control fit is 30 m west. Adding 25 m east to each position yields a fit 5 m west. The change between fits is exactly the imposed shift, yet the displaced fit fails the positive sign check. The original observation error would be unknown on the roof.
+
 ## Acceptance checks
 
 * In the constructed eastbound passage the first three original projections coincide with the anchors. The forward copy adds 40 horizontal pixels at focal length 8,000 pixels, so the first score is exactly five. The horizontal estimate must be 25 m east and zero north at 6 s. The control first warns at 10 s and the rightward copy stays quiet.

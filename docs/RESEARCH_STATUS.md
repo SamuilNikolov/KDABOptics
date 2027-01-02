@@ -137,6 +137,8 @@ The [portable archive check](../paper/README.md#check-that-the-pdf-downloads-mat
 
 The [rooftop sign protocol](ROOFTOP_FIRST_SIGN.md) defines the window cutoff, fit, numerical rank test and failure counts for Section VI-D. When the shifts applied to individual reports vary, the sign diagnostic is separate from the fixed-shift comparison in Fig. 3.
 
+The [exact rooftop estimator](ROOFTOP_FIRST_SIGN.md#reproduce-the-estimator-checks) matched both components of the simulation fit within 10⁻⁹ m on 176 constructed, well-separated sets of rays. This is a numerical consistency check only. Hand examples cover vertical and parallel bearings and put a singular value ratio exactly on the acceptance boundary.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.
