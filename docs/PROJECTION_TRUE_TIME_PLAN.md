@@ -1,0 +1,16 @@
+# What would an independent position timestamp change?
+
+**KD-638.** This retrospective simulation uses the same nine development passages. The [timing audit](PROJECTION_EPOCH_SUPPORT.md) measured how close the images already selected were to the simulated position times. Now use those times to request images from the existing optical tracks. The original warning totals and timing labels are known. No threshold, detector, association or track selection will be fitted.
+
+## Comparisons
+
+* Use all 55 Guarded recordings and all 96 histories of twelve scheduled 1 Hz receipts per recording. Test the original reports and copies displaced by 25 m forward, behind, right and left. Keep the 15 unresolved recordings, lost reports and other missing observations in the scheduled totals.
+* Use both the nominal and the 100 ms older target reports. At each age compare the original delay estimate with a hypothetical timestamp at the exact simulated epoch, including the individual jitter. The [500 ms timing baseline](REPORT_PROJECTION.md) omits jitter. The [interpolation study](PROJECTION_INTERPOLATE.md) uses the original request time. The [reference point calculation](PROJECTION_TERMS.md) changes the image point. None supplies the comparison proposed here.
+* Select the nearest observed exposure from the same track within 50 ms, using the earlier exposure on a tie. Require both the request and observation to be at or after the two-second lock and no later than receipt. Use only the timestamps and the list of available exposures for this selection. Score the measured anchor with the original five-unit rule. Check the original frames, missing codes, masks and scores against the archive before interpreting any changes.
+
+## Reporting
+
+1. Retain all 15,840 scheduled windows. Count windows usable only before or only after replacing the estimated time, windows usable at both times with changed contributing reports and those with identical reports. Separate a change of exposure on the same reports from a change of report membership.
+2. Count unshifted warnings and new warnings under each timing rule on its own support. For each displacement a new warning requires a quiet control with matching reports. Compare the same control and displaced reports across the two rules. Count paired gains and losses of each outcome. Repeat displaced comparisons requiring both controls to be quiet.
+3. For the age comparison require identical contributing reports at both ages and under both timing rules. Give unshifted warnings, then restrict to four quiet controls for a direct comparison of new warnings. Report gains and losses with additional age, the change in this difference between timing rules, equal-passage summaries and the range on omitting each contributing passage. The ten analytical paths are outside this calculation.
+4. Verify decisions independently from measured anchor coordinates and camera calibration. Release only summaries and tests, without individual observations. Describe missing support, shifts in either direction and residual control warnings. Treat this as a test of what the timestamp could change in simulation. It provides neither a field performance estimate nor evidence for the cause of an observed discrepancy.
