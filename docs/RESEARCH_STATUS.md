@@ -155,6 +155,8 @@ The [planned comparison of axes](PROJECTION_VECTOR_AXES_PLAN.md) asks why the si
 
 In the [exploratory zero comparison](PROJECTION_NORMAL.md#would-reporting-zero-also-meet-the-criterion), a constant estimate of zero was within 5 m of the projected target at all 1,098 forward warnings and at none of the 3,839 warnings for either lateral shift. The scalar estimate was closer at 867 forward warnings and 3,743 warnings for each lateral shift. The tolerance alone cannot establish sensitivity to a 25 m forward displacement.
 
+The [rooftop distance protocol](ROOFTOP_DISTANCE.md) separates the measurement from the known change on a shifted copy and error against independently timed reference positions. On fixed pairs the reference error bound depends on the sum of the reference radii and the observed bearings. Hand examples and 176 generated sets verify the calculation. There are no measured rooftop trajectories in this comparison.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.

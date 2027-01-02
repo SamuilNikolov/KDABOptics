@@ -79,6 +79,8 @@ Keep the first visit descriptive. Estimate between-session variation and missing
 
 Use the [first-warning protocol](ROOFTOP_FIRST_SIGN.md) to record the fitted sign at each displaced stream's own first warning. Keep missing coverage, a quiet replay, an unavailable fit and a nonpositive sign separate. Changing reported courses have their own diagnostic. The nominal decision time excludes data delivery and processing.
 
+For each first warning, retain the [signed distance across the observed bearing](ROOFTOP_DISTANCE.md). Keep three quantities separate. The observed discrepancy requires no known shift. The shift applied to a copy gives a known change only on fixed pairs. Absolute error requires an independently timed reference and an uncertainty bound for each included report.
+
 ## Existing software checks
 
 ```powershell

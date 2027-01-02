@@ -78,6 +78,8 @@ For the proposed rooftop procedure, run the [source review](../docs/ROOFTOP_SOUR
 
 The [rooftop first-warning protocol](../docs/ROOFTOP_FIRST_SIGN.md) specifies how Section VI-D will evaluate direction using only the reports through the first warning on the frozen track. It distinguishes a constant horizontal shift from changes in course during a replay. Later clock checks can still affect eligibility for the offline review. No rooftop results are reported.
 
+The [rooftop distance protocol](../docs/ROOFTOP_DISTANCE.md) carries the signed component in Section IV-E into the proposed pilot. A known shift gives a change on the same pairs. Independent positions at the report epochs are needed to measure absolute error. The [constructed examples](../airwatch/test_rooftop_distance.py) exercise the sign convention and the reference error bound.
+
 The [exact estimator check](../docs/ROOFTOP_FIRST_SIGN.md#reproduce-the-estimator-checks) covers the numerical rank cutoff for the fit in Section IV-E and changing directions. The optional numerical check compares the horizontal estimates on 176 constructed prefixes. It is separate from the public checks that require only the standard library.
 
 Run the [constructed version 4 comparison](../docs/ROOFTOP_FIRST_SIGN.md#run-the-constructed-rehearsal) to exercise Section VI-D from frame selection to the sign at the first warning. The output separates a silent replay, absent coverage and a warning with no fit. A changing course is scored separately. The [examples](../airwatch/test_rooftop_warning.py) verify that changes to later positions cannot alter an earlier fit on a frozen prefix.
