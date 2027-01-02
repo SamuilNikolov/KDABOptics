@@ -370,7 +370,7 @@ Sprint of 27 December 2026, 18:08:21–21:08:21 UTC. Work is local and offline e
 | KD-652 | P0 | Done | How should the paper distinguish persistent decisions from stable frame selection? | Sections IV-G and V-I now define a fixed pair and report [two common offset ranges](PROJECTION_FRAME_SUPPORT.md). A [test](../airwatch/test_projection_frame_support.py) checks the results text against the exposure counts. |
 | KD-653 | P0 | Done | How sensitive is the ±1 ms result to the alignment of the simulated clocks? | The [phase comparison](PROJECTION_FRAME_PHASE.md) found 36 losses from 920 initial forward warnings at zero offset. Across one frame period the mean loss was 3.54 from 909 initial warnings. The range was 0–44. |
 | KD-654 | P0 | Done | How should the paper qualify changes caused by a 1 ms offset? | Sections IV-G and V-I explain the common request offset, averaging by interval length and observed loss range. The [checks](../airwatch/test_projection_frame_phase.py) tie the text to both baselines and the exact boundary counts. |
-| KD-655 | P0 | Ready | Does the directional result depend on the separate stereo calculation for report age? | Compare timing estimated from other aircraft with a fixed 500 ms correction and receipt time on the same target images. Show coverage, unshifted warnings, common report membership and paired new warnings. Distinguish a known simulator setting from a measured field delay. |
+| KD-655 | P0 | Active | Does the directional result depend on the separate stereo calculation for report age? | [Paired reanalysis plan](PROJECTION_CLOCK_RULES_PLAN.md) specifies common report membership and quiet controls for estimated age, a known 500 ms setting and receipt time. |
 
 ## How to use this board
 
