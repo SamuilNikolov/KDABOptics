@@ -34,11 +34,11 @@ We propose fixed-lens video and passive ADS-B reception at MicaPlex. Field valid
 
 \emph{Geometry and timing.} We will survey the optical center and landmarks in one frame. Missing residuals or errors above $f/1000$ pixels at withheld center or edge points before or after recording preclude precision analysis. This check cannot bound aircraft position error.
 
-Cloete et al.\ estimated a 0.3~s reference lag~\cite{cloete}. We will calibrate pointing and time independently of aircraft, with timed transitions at both ends and at least twice within each recording. Our 25~ms allowance includes row timing. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
+Cloete et al.\ estimated a 0.3~s reference lag~\cite{cloete}. We will calibrate pointing and time independently of aircraft. Timed transitions will bracket each recording with at least two interior checks. Our 25~ms allowance includes row timing. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
 
-\emph{Selection and pairing.} One reviewer blinded to reports will mark entries into a fixed region. Each entry contributes three scheduled windows in 15~s. Another will check identity independently of residuals. We will retain unresolved cases and count radio-only encounters.
+\emph{Selection and pairing.} A reviewer blinded to reports will mark entries into a fixed region, each with three windows in 15~s. Another will check identity independently of residuals. We will retain unresolved cases and count radio-only encounters.
 
-We will select a track from the first 2~s, retain its frame indices and keep the last new position in $(k-1,k]$~s after entry, $k=3,\ldots,14$. Duplicates count once at first receipt. Missing slots stay empty.
+We will freeze the track selected at 2~s and keep the last new position in $(k-1,k]$~s after entry, $k=3,\ldots,14$. Duplicates count once at first receipt. Missing slots stay empty.
 
 We will document timestamp definitions and shared clocks. If delay and displacement yield identical timing distributions, a timing test has power equal to its false displacement probability.
 
@@ -58,6 +58,8 @@ In simulation we rotated both displacement axes by a common angle of $0^\circ$, 
 
 Of 920 forward gains at zero, 59 persisted at all nine angles. Each pixel coordinate is a ratio of quadratics in $\tan(\alpha/2)$ for rotation $\alpha$. With positive depth coefficients, ratios of corresponding Bernstein coefficients bound each coordinate. We bisected the interval to bound the mean residual in~(\ref{eq:score}). Only 58 gains persisted throughout $\pm10^\circ$, compared with 732 throughout $\pm1^\circ$. All 10,346 rightward gains persisted throughout $\pm10^\circ$. Actual course errors remain unknown.
 
-\emph{Evaluation.} We will compare pooled rates per scheduled window with flight and session means. Gains and losses require identical reports. We will record first warning time, pair count and fitted sign for each shift, separating missing coverage, quiet decisions and sign errors.
+\emph{Evaluation.} We will compare pooled rates per scheduled window with flight and session means. Gains and losses require identical reports. We will record time, pair count and $\hat d_\perp$ at each stream's first warning. We will assess sign separately for fixed and varying shifts. Estimates at different cutoffs need not differ by the imposed component.
 
-Shifting a received report leaves its original errors unknown. Estimating absolute errors and false alarm rates requires independently timed reference trajectories of known accuracy.
+Let $\mathbf r_{H,i}$ denote the true horizontal position of the chosen aircraft point at report epoch $i$. On fixed bearings the target is $d_\perp=-\sum_i\mathbf n_i(\mathbf p_{H,i}-\mathbf r_{H,i})/\|\mathbf B\|$. This includes the original report error as well as any imposed shift.
+
+If independent reference positions have simultaneous error bounds $\epsilon_i$ including timing, the triangle inequality bounds their contribution to $\hat d_\perp-d_\perp$ by $\sum_i\epsilon_i/\|\mathbf B\|$. Without independent verification we cannot count every warning on the original reports as a false alarm.

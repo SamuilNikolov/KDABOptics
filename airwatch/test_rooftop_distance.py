@@ -1,6 +1,7 @@
 """Independent hand calculations of a signed rooftop discrepancy and its reference error."""
 from decimal import Decimal as D, localcontext
 from fractions import Fraction as Q
+from pathlib import Path
 from random import Random
 import unittest
 
@@ -27,6 +28,25 @@ class DistanceTests(unittest.TestCase):
         data = [(uv, (10+n-20, 20-e+10)) for uv, (e, n) in NORTH]
         self.assertEqual(self.measure(east, data).distance, a.distance)
         self.assertEqual(a.effect([(25, 0), (-25, 0)]), (0, 0))
+
+    def test_paper_report_epoch_target_and_bound(self):
+        paper = Path(__file__).resolve().parents[1]/'paper'
+        text = (paper/'sections/discussion.tex').read_text(encoding='utf8')
+        self.assertIn(r'd_\perp=-\sum_i\mathbf n_i(\mathbf p_{H,i}-\mathbf r_{H,i})/\|\mathbf B\|', text)
+        self.assertIn(r'\sum_i\epsilon_i/\|\mathbf B\|', text)
+        self.assertIn('independent positions at the report epochs',
+                      (paper/'outline.tex').read_text(encoding='utf8'))
+        # Two rays with bearings (+/-3/5, 4/5). Compare with the paper's
+        # clockwise normals and report-minus-reference convention directly.
+        pairs = [((1850, 1100), (93, 120)), ((350, 1100), (-60, 120))]
+        m = self.measure(view(), pairs)
+        r = [(85, 121), (-64, 119)]
+        target = -Q(4*8-3*(-1)+4*4+3*1, 8)
+        self.assertEqual(m.distance, (Q(-13, 2),)*2)
+        error = m.distance[0]-target
+        self.assertEqual(m.reference_error(r, [0, 0]), (error, error))
+        slack = Q(1+2, 1)/Q(8, 5)
+        self.assertEqual(m.reference_error(r, [1, 2]), (error-slack, error+slack))
 
     def test_unequal_ray_scales_and_variable_course(self):
         # Unit normals are (-1,0) and (-4/5,3/5). Length sqrt(18/5).

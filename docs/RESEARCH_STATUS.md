@@ -159,6 +159,8 @@ The [rooftop distance protocol](ROOFTOP_DISTANCE.md) separates the measurement f
 
 The [paired rehearsal](ROOFTOP_DISTANCE.md#constructed-example) reports +9.96 m at the original warning and −24.94 m on the forward copy of the constructed encounter. Different warning times give five and three pairs, respectively. The [command](../airwatch/rooftop_paired.py) keeps counts in fixed categories and makes no field accuracy claim.
 
+[Section VI-D](../paper/manuscript.pdf#page=12) now defines the component to evaluate if a rooftop flight has independently timed reference positions. This target includes the original position error. The simulated first-warning results in Section V-G use only the imposed shift as their target. The two comparisons answer different questions.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.
