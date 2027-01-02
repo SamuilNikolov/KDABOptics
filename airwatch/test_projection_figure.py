@@ -56,9 +56,8 @@ class ProjectionFigure(unittest.TestCase):
         self.assertIn('1/99', [r[1] for r in data[:-2]])
         self.assertIn('one of 99 warnings on one passage and ten of ten on another', body)
         self.assertEqual(data[-3][:3], ('960', '10/10', '706/960'))
-        self.assertIn('all ten forward warnings gave the correct sign. The other 950 replays gave no '
-                      'forward warning', discussion)
-        self.assertIn('all 960 replays and the fit gave 706 correct signs', discussion)
+        self.assertIn('all ten forward warnings gave the correct sign, but 950 replays never warned.', discussion)
+        self.assertIn('The rightward shift warned in all 960 and gave 706 correct signs.', discussion)
         self.assertIn('In eight of the nine passages the rightward shift more often yielded both', conclusion)
         self.assertIn('on eight passages and tied on one. Among warnings its fraction correct was lower on six',
                       outline)
