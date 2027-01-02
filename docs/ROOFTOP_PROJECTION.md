@@ -4,7 +4,8 @@ The [constructed example](examples/synthetic_rooftop_projection.json) starts wit
 
 ~~~text
 python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json docs/examples/synthetic_timing_sources.json docs/examples/synthetic_rooftop_projection.json
-python -B -S -m unittest airwatch.test_rooftop_projection airwatch.test_rooftop_score
+python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json docs/examples/synthetic_timing_sources.json docs/examples/synthetic_rooftop_projection.json --landmarks docs/examples/synthetic_rooftop_landmarks.json
+python -B -S -m unittest airwatch.test_rooftop_projection airwatch.test_rooftop_score airwatch.test_rooftop_landmarks
 ~~~
 
 ## What stays fixed
@@ -14,6 +15,18 @@ Use the [version 2 manifest](ROOFTOP_EPOCH.md) and [timestamp register](ROOFTOP_
 * **cameras** gives one camera per recording, shared by every entry. Use null if the manifest has no geometry. Record the optical center **center_enu_m** and report positions in the same east, north and up frame in metres, with a common height datum. **axes_enu** contains the right, down and forward unit vectors of the camera as rows. The rotation must preserve handedness. Its row dot products must agree with the identity to within $10^{-8}$.
 * Use one rectified, fully active rectangular image with square pixels. **width** and **height** count pixels. **principal_px** and the frozen **anchors_px** use the center of the upper left pixel as $(0,0)$. The focal length comes from the manifest. Crop out invalid borders and update the principal point before freezing the calibration. The rectangular check does not account for occlusion, lens distortion, stabilization or invalid regions inside a crop.
 * **positions** replaces both lists of projected points. Supply one item for each of the 12 slots in receipt order. Use null only when no frame qualifies under the track and timing checks. Otherwise preserve the selected update **key**, its **enu_m** position and the horizontal ground track **course_en** as east and north components. The squared length of that direction must be within $10^{-8}$ of one. If the course is unavailable, use null and keep the original position. If the position cannot be used, set both vectors to null and keep the key.
+
+## Checking the fixed pose
+
+The second command includes a separate [survey record](examples/synthetic_rooftop_landmarks.json). The [check](../airwatch/rooftop_landmarks.py) applies the aircraft camera to each withheld landmark before any aircraft comparison. Without the survey file the output **landmark_check** is null. Use the full command for a pilot.
+
+Enter the surveyed locations of all fit landmarks in **fit_enu_m**. For each withheld landmark in **held**, supply one surveyed position **enu_m** and the two independent image measurements **before_px** and **after_px**. Keep the same keys and center or edge assignments in the [manifest](ROOFTOP_MANIFEST.md) throughout. The fit and check sets must be disjoint in both labels and coordinates. Use null for an unseen observation. Preserve measurements even if an incorrect camera projects the point outside the frame.
+
+In the constructed example the center projects to (960, 540). The first measurement is (959, 541), so the signed residual is (1, −1). The edge projects to (1840, 460). The four residual lengths are $\sqrt{2}$, $\sqrt{8}$, $\sqrt{5}$ and $\sqrt{13}$ pixels in the order center then edge, before then after. All four are below the proposed limit of $f/1000=8$ pixels.
+
+The checker verifies projected minus measured coordinates to $10^{-8}$ pixel per component. It also checks the budget decision directly from the squared length before rounding. Equality qualifies. An inconsistency rejects the input. A consistent residual above the limit, an unmeasured point or an outside projection disqualifies the recording from precision comparison. Keep the three scheduled windows per optical entry and leave all position slots empty for that recording.
+
+The output counts recordings once, regardless of aircraft count. Each withheld point contributes two checks. Outside projections take precedence over missing measurements. The **over_budget** count is a subset of **checked**. These [tests](../airwatch/test_rooftop_landmarks.py) cannot establish survey accuracy or verify that the pose was estimated without the withheld points. Preserve the [fit records](PHONE_PILOT.md#fit-the-pointing-direction-and-check-independent-landmarks) for independent review.
 
 ## From metres to pixels
 

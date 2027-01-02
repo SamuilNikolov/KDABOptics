@@ -175,6 +175,8 @@ The [score rehearsal](../docs/ROOFTOP_SCORE.md) checks Eq. (4) on the frames and
 
 The [version 4 rehearsal](../docs/ROOFTOP_PROJECTION.md) calculates both projections from one position, ground track and fixed rectified camera using Eqs. (1) and (2). In this constructed example the matched gain and loss cancel. Two displaced points leave the image, accounting for the difference between the raw and matched counts.
 
+Include the [survey record](../docs/ROOFTOP_PROJECTION.md#checking-the-fixed-pose) to verify the four signed landmark residuals against that camera. The check covers the proposed one-unit limit in Section VI-D and preserves the scheduled windows of recordings that fail it. The constructed points provide no estimate of attainable field accuracy.
+
 ## Reading the signed timing result
 
 Sections IV-G and V-I compare the two extreme estimates obtained after one omission. The [outline](outline.pdf) reports net differences among 7,089 windows with the same reports, quiet controls and unequal timing errors. For each window we compared the mean absolute interval from simulated position time to selected exposure across its contributing reports. We made the timing comparison after fixing both sets of decisions. In the [paired results](../docs/PROJECTION_OMIT.md#reversing-the-direction-of-displacement) the closer alternative alone warned in 126 forward and 46 rearward comparisons. The farther alone warned in 89 and 98, respectively. Section VI-C relates these counts to the earlier image requested by a larger correction.

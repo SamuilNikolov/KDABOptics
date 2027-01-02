@@ -5,7 +5,7 @@ from math import fsum
 from pathlib import Path
 
 from .projection_balance import balance
-from . import rooftop_projection, rooftop_score
+from . import rooftop_landmarks, rooftop_projection, rooftop_score
 from .rooftop_manifest import (PrivateParser, camera_clock, fields, geometry, integer,
                                label, number, packets, receive, require)
 from .rooftop_schedule import SECOND, inventory
@@ -117,7 +117,7 @@ def summarize(rows, radio_only):
     return report
 
 
-def compare(manifest, sources, outcomes):
+def compare(manifest, sources, outcomes, *, landmarks=None):
     private, info = screen_sources(manifest, sources)
     version = integer(outcomes['version'])
     fields(outcomes, 'version condition fixed_track_and_exposures entries' + (' cameras' if version == 4 else ''))
@@ -126,6 +126,10 @@ def compare(manifest, sources, outcomes):
     if version == 4:
         require(type(outcomes['cameras']) is dict and
                 outcomes['cameras'].keys() == {s['recording'] for s in private['segments']})
+    surveyed = defaultdict(Counter)
+    if landmarks is not None:
+        require(version == 4)
+        records = rooftop_landmarks.register(landmarks, private['segments'])
     extra = {1: '', 2: ' track_frames', 3: ' track_frames anchors_px projections_px',
              4: ' track_frames anchors_px positions'}
     index = {}
@@ -142,6 +146,9 @@ def compare(manifest, sources, outcomes):
         geometry(segment['geometry'], issues)
         view = (rooftop_projection.camera(outcomes['cameras'][segment['recording']], segment['geometry'])
                 if version == 4 else None)
+        if landmarks is not None:
+            surveyed[split].update(rooftop_landmarks.review(records[segment['recording']],
+                                                           segment['geometry'], view))
         times, error = camera_clock(segment['clock'], issues, documented=True)
         radio = receive(segment['radio'], issues, documented=True)
         for e in segment['encounters']:
@@ -176,6 +183,7 @@ def compare(manifest, sources, outcomes):
             if version == 4:
                 result['projection_support'] = rooftop_projection.support(rows[split], scores,
                                                                          track['eligible_pairs'])
+                result['landmark_check'] = dict(surveyed[split]) if landmarks is not None else None
         paired[split] = result
     return dict(timing=info, paired=paired)
 
@@ -184,12 +192,17 @@ def main(argv=None):
     parser = PrivateParser(description=__doc__)
     for name in ('manifest', 'register', 'outcomes'):
         parser.add_argument(name, type=Path)
+    parser.add_argument('--landmarks', type=Path, help='Check a survey against the version 4 camera.')
     args = parser.parse_args(argv)
     try:
-        answer = compare(load(args.manifest), load(args.register), load(args.outcomes))
+        survey = None
+        if args.landmarks is not None:
+            survey = load(args.landmarks)
+            require(type(survey) is dict)
+        answer = compare(load(args.manifest), load(args.register), load(args.outcomes), landmarks=survey)
         text = json.dumps(answer, indent=2, sort_keys=True, allow_nan=False)
     except (OSError, ValueError, TypeError, KeyError, ArithmeticError, RecursionError):
-        print('Invalid comparison. Check local records, frame indices, report membership and scores.')
+        print('Invalid comparison. Check local records, geometry, frame indices, report membership and scores.')
         return 1
     print(text)
     info = answer['timing']
