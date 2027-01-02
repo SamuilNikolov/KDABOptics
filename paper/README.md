@@ -24,6 +24,8 @@ The [matched replay](../docs/PROJECTION_VECTOR_OVERLAP.md) in [Section V-G](manu
 
 [Section V-G](manuscript.pdf#page=8) compares signs across the camera bearing and aircraft course. [Section VI-A](manuscript.pdf#page=11) illustrates how 25 m across the bearing and 150 m toward the camera can project to −1.43 m after a 10° rotation. Run `python -B -S -m airwatch.projection_vector_axes` to reproduce the [paired comparison](../docs/PROJECTION_VECTOR_AXES.md). The [frequencies](../docs/metrics/projection_vector_axes.csv) include controls and replays without a usable window.
 
+The [distance analysis](../docs/PROJECTION_NORMAL.md) compares a scalar estimate with the fitted vector projected across the observed bearing. Run `python -B -S -m airwatch.projection_normal` to recover the [paired error counts](../docs/metrics/projection_normal.csv) and check the [published quantiles](../docs/metrics/projection_normal_summary.csv) against their bins. Neither estimate requires the imposed direction. Full position error is outside this comparison.
+
 ## Verify the published evidence
 
 Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.

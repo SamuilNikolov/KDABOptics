@@ -151,7 +151,7 @@ The [planned comparison of axes](PROJECTION_VECTOR_AXES_PLAN.md) asks why the si
 
 [Section V-G](../paper/manuscript.pdf#page=8) now compares [two projections of the same fit](PROJECTION_VECTOR_AXES.md). For a 25 m rightward shift, all 3,839 first-warning fits had the correct sign across the mean camera bearing. Projecting each fit onto the imposed shift reversed 1,438 signs. For a 25 m leftward shift it reversed 1,132 correct signs and corrected 96. The interval across the bearing excluded zero at 123 of 602 unshifted warnings. Its nominal level does not describe coverage following selection.
 
-The [distance analysis plan](PROJECTION_NORMAL_PLAN.md) specifies how to quantify a discrepancy in meters across the mean camera bearing at the first warning. Only the evaluator sees the imposed shift. The plan compares two estimates of the same component, including on the controls.
+The [distance across the camera bearing](PROJECTION_NORMAL.md) was within 5 m of the projected target in 3,574 of 3,839 first warnings for either 25 m lateral shift, or 67.69% of all 5,280 replays. Both shifts used the same observations. The forward projection had a median magnitude of 3.79 m, below the 5 m comparison threshold. In controls the median absolute error was 1.82 m and the 90th percentile was 75.65 m.
 
 ## Verification
 
