@@ -71,6 +71,8 @@ For the offline 25 m forward condition, use the [paired outcome check](ROOFTOP_P
 
 The primary descriptive rates divide gains and losses separately by three times the number of optical entries, including entries without a usable comparison. Report the matched fraction with this same denominator. For the conditional response divide gains by the number of matched windows with a quiet original. Record this fraction as undefined if there were none.
 
+For the [comparison of directions](ROOFTOP_PROJECTION.md#comparing-directions), restrict the numerator to quiet originals with identical report membership in the original, forward and rightward conditions. Report the difference between rightward and forward gains both per scheduled window and per common quiet window. Retain the gains on each direction's own set separately.
+
 For each rate per scheduled window, show the pooled fraction, the mean of the fractions within flights and the mean of the fractions within acquisition sessions. A flight observed in several recordings contributes all its windows to its own fraction and one term to the flight mean. A session with optical entries and no usable comparisons contributes zero to the mean matched fraction. A session with no optical entry contributes only to the separate acquisition inventory. Retain the counts behind all three summaries.
 
 Keep the first visit descriptive. Estimate between-session variation and missingness before fixing the size and precision target for a later independent evaluation. Flight-level effects, temporal uncertainty and failure counts should remain recoverable from the private analysis records.

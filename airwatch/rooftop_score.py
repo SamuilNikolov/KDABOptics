@@ -38,7 +38,7 @@ def check_score(result, pairs, focal_px):
     return True
 
 
-def audit(row, entry, reports, receipt_error, geometry, choices, *, derived=None):
+def audit(row, entry, reports, receipt_error, geometry, choices, *, derived=None, direction=None):
     """Call after validating every declared recording index and mask against the frozen track."""
     coords = row['anchors_px']
     frames = row['track_frames']
@@ -49,19 +49,21 @@ def audit(row, entry, reports, receipt_error, geometry, choices, *, derived=None
     focal = geometry['focal_px'] if geometry is not None else None
     updates = distinct(reports)
     counts = Counter()
+    require(direction is None or derived is not None)
+    arms = ARMS if direction is None else (*ARMS, 'right')
     for w, (window, (_, expected, _)) in enumerate(zip(row['windows'], choices, strict=True)):
-        pairs = {arm: {} for arm in ARMS}
+        pairs = {arm: {} for arm in arms}
         for bit, frame in enumerate(expected):
             slot = 4*w+bit
             supplied = projections[slot]
             if frame is None:
                 require(supplied is None)
                 continue
-            fields(supplied, 'key control forward')
+            fields(supplied, 'key '+' '.join(arms))
             end = entry+(slot+3)*SECOND
             chosen, stable = select(updates, end-SECOND, end, receipt_error)
             require(stable and chosen is not None and label(supplied['key']) == chosen.key)
-            for arm in ARMS:
+            for arm in arms:
                 if supplied[arm] is not None:
                     projected = pixel(supplied[arm]) if derived is None else supplied[arm]
                     pairs[arm][bit] = projected, anchors[frame]
@@ -69,4 +71,6 @@ def audit(row, entry, reports, receipt_error, geometry, choices, *, derived=None
             counts[arm+'_pairs'] += len(pairs[arm])
             counts[arm+'_scores'] += check_score(window[arm], pairs[arm], focal)
         counts['shared_pairs'] += len(pairs['control'].keys() & pairs['forward'].keys())
+        if direction is not None:
+            counts.update(direction(pairs, focal))
     return counts

@@ -61,9 +61,11 @@ def camera(item, geometry):
     return Camera(center, axes, principal, size, focal)
 
 
-def project_pair(item, view, counts):
+def project_pair(item, view, counts, *, include_right=False):
     fields(item, 'key enu_m course_en')
     result = dict(key=label(item['key']), control=None, forward=None)
+    if include_right:
+        result['right'] = None
     if item['enu_m'] is None:
         require(item['course_en'] is None)
         counts['missing_position'] += 1
@@ -79,10 +81,14 @@ def project_pair(item, view, counts):
     shifted = (p[0]+25*course[0], p[1]+25*course[1], p[2])
     result['forward'] = view.project(shifted)
     counts['forward_outside'] += result['forward'] is None
+    if include_right:
+        right = (p[0]+25*course[1], p[1]-25*course[0], p[2])
+        result['right'] = view.project(right)
+        counts['right_outside'] += result['right'] is None
     return result
 
 
-def derive(row, view, counts):
+def derive(row, view, counts, *, include_right=False):
     """Keep the original slot, including when a shift crosses the image boundary."""
     data = row['positions']
     require(type(data) is list and len(data) == 12 and type(row['anchors_px']) is list)
@@ -91,7 +97,8 @@ def derive(row, view, counts):
     else:
         for xy in row['anchors_px']:
             require(view.inside(vector(xy, 2)))
-    return [None if item is None else project_pair(item, view, counts) for item in data]
+    return [None if item is None else project_pair(item, view, counts, include_right=include_right)
+            for item in data]
 
 
 def support(rows, scores, eligible):

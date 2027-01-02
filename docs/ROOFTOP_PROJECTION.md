@@ -1,11 +1,11 @@
 # Checking a 25 m shift in the rooftop replay
 
-The [constructed example](examples/synthetic_rooftop_projection.json) starts with a fixed camera, one reported position and a horizontal direction for each eligible observation. The [calculation](../airwatch/rooftop_projection.py) projects the original and a copy moved 25 m forward. It then checks visibility, report membership and the six declared scores. The example contains no field measurements.
+The [constructed example](examples/synthetic_rooftop_projection.json) starts with a fixed camera, one reported position and a horizontal direction for each eligible observation. The [calculation](../airwatch/rooftop_projection.py) projects the original and two copies moved 25 m forward and 25 m to the right, respectively. It checks the six declared scores for the original and forward copy, then scores the rightward copy on the same frozen track. The example contains no field measurements.
 
 ~~~text
 python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json docs/examples/synthetic_timing_sources.json docs/examples/synthetic_rooftop_projection.json
 python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json docs/examples/synthetic_timing_sources.json docs/examples/synthetic_rooftop_projection.json --landmarks docs/examples/synthetic_rooftop_landmarks.json
-python -B -S -m unittest airwatch.test_rooftop_projection airwatch.test_rooftop_score airwatch.test_rooftop_landmarks
+python -B -S -m unittest airwatch.test_rooftop_projection airwatch.test_rooftop_score airwatch.test_rooftop_landmarks airwatch.test_rooftop_direction
 ~~~
 
 ## What stays fixed
@@ -30,9 +30,9 @@ The output counts recordings once, regardless of aircraft count. Each withheld p
 
 ## From metres to pixels
 
-For position $\mathbf p$ and course $(t_E,t_N)$ the copy is $\mathbf p+25(t_E,t_N,0)^\mathsf T$. Each point goes through Eqs. (1) and (2) of the [paper](../paper/manuscript.pdf) separately. A change in depth affects both image coordinates. A displacement along the line of sight can leave the projection unchanged.
+For position $\mathbf p$ and horizontal course $(t_E,t_N)$, the forward copy is $\mathbf p+25(t_E,t_N,0)^\mathsf T$. The rightward copy is $\mathbf p+25(t_N,-t_E,0)^\mathsf T$. For a northbound aircraft the second shift is eastward. For an eastbound aircraft it is southward. Each point goes through Eqs. (1) and (2) of the [paper](../paper/manuscript.pdf) separately. A change in depth affects both image coordinates. A displacement along the line of sight can leave the projection unchanged.
 
-Keep a point only for positive depth and $-0.5 \le u < W-0.5$, $-0.5 \le v < H-0.5$. Check both points even if the original falls outside the frame. The calculation uses fractions formed from the decimal representations of the parsed numbers through projection, scoring and comparison with the squared threshold. This preserves arithmetic at the boundary. Survey and measurement uncertainties remain.
+Keep a point only for positive depth and $-0.5 \le u < W-0.5$, $-0.5 \le v < H-0.5$. Check each copy even if the original falls outside the frame. The calculation uses fractions formed from the decimal representations of the parsed numbers through projection, scoring and comparison with the squared threshold. This preserves arithmetic at the boundary. Survey and measurement uncertainties remain.
 
 ## Worked example
 
@@ -49,3 +49,21 @@ The last two shifted points project to horizontal coordinates 1920 and 1950. Bot
 The output separates **missing_position**, **missing_course**, **control_outside** and **forward_outside**. The first two are mutually exclusive. Outside counts include nonpositive depth and can overlap across conditions. The [tests](../airwatch/test_rooftop_projection.py) also cover a point entering the image, an oblique course and a radial course.
 
 This rehearsal tests the nominal projection given the recorded inputs. It cannot verify the origin of the coordinates, calibration accuracy, independence of the link or validity of a course estimate. Review those records privately under the [pilot protocol](ROOFTOP_VALIDATION.md). Check [timing sensitivity](ROOFTOP_INTERVAL.md) separately. Keep recording labels, survey data, trajectories and individual outcomes out of public releases.
+
+## Comparing directions
+
+The [direction comparison](../airwatch/rooftop_direction.py) uses the same version 4 file. The condition field **forward_25m** identifies the supplied pair of results. No second track, second course, rightward score or separate report position is accepted. The program computes the additional score directly. Missing course withholds both shifts. The input labels, selections, receipt order and control score are unchanged.
+
+The example follows an eastbound aircraft. Moving the report to its right shortens the depth from 5,000 to 4,975 m. All nine projections remain in view and no rightward score reaches five. The example illustrates how the available observations can differ between directions.
+
+| Window | Original | Forward | Right | Same reports in all three | Common quiet outcome |
+|---|---|---|---|---|---|
+| First | Quiet | Warn | Quiet | Yes | Forward alone |
+| Second | Warn | Quiet | Quiet | Yes | Control warned |
+| Third | Quiet | Warn | Quiet | No | Changed membership |
+
+Under **direction**, **by_direction** compares each shift with the original on its own matched reports. There is one matched quiet window forward and two rightward. The third window qualifies only for the rightward comparison. **gain_outside_common** records any gains that would disappear when both directions must use the same reports.
+
+For the joint comparison, require at least two reports and exactly the same slots in all three conditions. Split **common_matched** into **common_warned** and **common_quiet** using the original score. Among quiet originals, count gains in both directions, neither, forward alone and right alone. Subtract the forward-alone count from the right-alone count. Divide this difference by the number of scheduled windows, then separately by the number of common quiet windows. The latter is undefined when there are none. Also average scheduled rates within flights and within sessions before giving each group equal weight.
+
+In this example one forward-only gain gives a right-minus-forward difference of −33.33 percentage points over three scheduled windows and −100 points over a single common quiet window. These values exercise the calculation only. The [tests](../airwatch/test_rooftop_direction.py) cover all 4,096 combinations of three four-slot masks and all eight decision patterns when membership agrees.

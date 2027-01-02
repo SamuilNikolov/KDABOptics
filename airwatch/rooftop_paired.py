@@ -1,11 +1,11 @@
-"""Audit one offline 25 m forward comparison per optical entry in a private pilot."""
+"""Audit offline 25 m shifts against the same optical observations in a private pilot."""
 from collections import Counter, defaultdict
 import json
 from math import fsum
 from pathlib import Path
 
 from .projection_balance import balance
-from . import rooftop_landmarks, rooftop_projection, rooftop_score
+from . import rooftop_direction, rooftop_landmarks, rooftop_projection, rooftop_score
 from .rooftop_manifest import (PrivateParser, camera_clock, fields, geometry, integer,
                                label, number, packets, receive, require)
 from .rooftop_schedule import SECOND, inventory
@@ -79,9 +79,9 @@ def evaluate(segment, encounter, times, frame_error, radio, issues, row, version
             counts['stable_matched_windows'] += 1
         counts.update(result)
     if version >= 3:
-        derived = rooftop_projection.derive(row, view, counts) if version == 4 else None
+        derived = rooftop_projection.derive(row, view, counts, include_right=True) if version == 4 else None
         counts.update(rooftop_score.audit(row, entry, reports, error, segment['geometry'], choices,
-                                          derived=derived))
+                                          derived=derived, direction=rooftop_direction.window if version == 4 else None))
     return counts
 
 
@@ -184,6 +184,8 @@ def compare(manifest, sources, outcomes, *, landmarks=None):
                 result['projection_support'] = rooftop_projection.support(rows[split], scores,
                                                                          track['eligible_pairs'])
                 result['landmark_check'] = dict(surveyed[split]) if landmarks is not None else None
+                result['direction'] = rooftop_direction.summarize(
+                    rows[split], result['counts'], track['eligible_pairs'], result['projection_support'])
         paired[split] = result
     return dict(timing=info, paired=paired)
 

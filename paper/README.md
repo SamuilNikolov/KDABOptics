@@ -177,7 +177,7 @@ The [version 4 rehearsal](../docs/ROOFTOP_PROJECTION.md) calculates both project
 
 Include the [survey record](../docs/ROOFTOP_PROJECTION.md#checking-the-fixed-pose) to verify the four signed landmark residuals against that camera. Section VI-D specifies the proposed limit of one scaled unit per landmark, equivalent to eight pixels in the example. All scheduled windows remain in the denominator after a failed check. The constructed points provide no estimate of attainable field accuracy.
 
-The proposed field study uses the reported ground track to define the forward and transverse directions. The simulation used known motion. The example currently checks only the forward displacement. It preserves the original when course is missing and counts any change in report membership separately from a gain or loss.
+The proposed field study uses the reported ground track to define the forward and transverse directions. The simulation used known motion. The [direction comparison](../docs/ROOFTOP_PROJECTION.md#comparing-directions) derives both shifts from one position and course. A missing course preserves the original. The example has two matched quiet windows rightward, one forward and one common to both.
 
 ## Reading the signed timing result
 
