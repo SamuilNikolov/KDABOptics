@@ -133,6 +133,8 @@ The [threshold margin check](VIEW_AGE_MARGIN.md) traced all these changes to the
 
 [Sections IV-I](../paper/manuscript.pdf#page=5) and [V-L](../paper/manuscript.pdf#page=11) now bound the result under an [image error of at most one scaled unit](VIEW_LOCALIZATION.md). The oblique advantage for a 25 m forward shift was at least 40.90 percentage points. With 100 ms of extra report age this falls to 28.85 points, positive on seven of ten paths. At that age the bounds on unshifted warnings in the oblique view span 42 to 353. Neither the assumed error radius of about 4.414 pixels nor uninterrupted image availability has been established on these paths.
 
+The [missing observation plan](VIEW_GAPS_PLAN.md) asks what happens when the tracker supplies no measurement near one or two of the four requests. The same image times are absent across 96 histories of a path. This is a proposed analytical check on the coverage assumption in Section VI-C.
+
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [version 2 timing example](ROOFTOP_EPOCH.md) derives a position interval per update from a separate timestamp or an independent bound on age at first receipt. All examples are synthetic. An independent reference trajectory is necessary for absolute position errors.
 
 The [portable archive check](../paper/README.md#check-that-the-pdf-downloads-match-the-source-archive) reproduced the twelve manuscript pages and the outline from the published ZIP in a clean offline build. All thirteen page images matched at 120 dpi.
