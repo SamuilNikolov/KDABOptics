@@ -9,7 +9,7 @@ CHECKS = (
     'projection_figure', 'bearing_figure', 'projection_onset_figure', 'projection_support_figure',
     'projection_epoch_support', 'projection_true_time_summary', 'projection_true_time_joint',
     'projection_true_time_repeats', 'projection_timing_selection', 'rooftop_nearest',
-    'projection_frame_support', 'projection_frame_phase', 'projection_clock_rules',
+    'projection_frame_support', 'projection_frame_phase', 'projection_clock_rules', 'projection_vector_sign',
 )
 
 

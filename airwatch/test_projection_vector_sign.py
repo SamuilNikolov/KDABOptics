@@ -1,0 +1,53 @@
+"""Verify sign and decision counts without private observations or numerical packages."""
+from pathlib import Path
+import unittest
+
+from .projection_vector_sign import FILES, calculate, published, read
+
+
+class EncounterSign(unittest.TestCase):
+    def test_denominators(self):
+        data = published()
+        for key, new, correct, pooled, both, both_quiet, both_new, groups in (
+                (('along', 25), 498, 368, 2100, 653, 566, 107, 9),
+                (('along', -25), 433, 288, 1998, 653, 566, 98, 8),
+                (('right', 25), 2971, 2809, 3259, 3105, 2680, 2680, 9),
+                (('right', -25), 2971, 2842, 3291, 3105, 2680, 2680, 9)):
+            row = data[key]
+            self.assertEqual((row['complete'], row['quiet']), (3445, 2971))
+            self.assertEqual((row['new'], row['correct_new'], row['correct']), (new, correct, pooled))
+            self.assertEqual((row['both'], row['both_quiet'], row['both_new']), (both, both_quiet, both_new))
+            self.assertEqual(row['contributing'], groups)
+            self.assertLessEqual(both_new, correct)
+            self.assertLessEqual(correct, new)
+            self.assertLessEqual(row['low'], correct/new)
+            self.assertGreaterEqual(row['high'], correct/new)
+
+    def test_document(self):
+        text = (Path(__file__).resolve().parents[1]/'docs/PROJECTION_VECTOR_SIGN.md').read_text(encoding='utf8')
+        for r in published().values():
+            rate = 100*r['correct_new']/r['new']
+            self.assertIn(f"| {r['new']:,} | {r['correct_new']:,} | {rate:.2f}% | {r['contributing']} "
+                          f"| {100*r['low']:.2f}–{100*r['high']:.2f}% |", text)
+            self.assertIn(f"{r['both']:,} of {r['complete']:,}", text)
+
+    def test_impossible_or_incomplete_histogram(self):
+        rows, groups = map(read, FILES)
+        enc = read('projection_encounter')
+        fits = [r for r in read('projection_vector') if r['fit'] == 'encounters']
+        for bad in (rows[1:], rows+[rows[0]], [dict(rows[0], encounters=1)]+rows[1:]):
+            with self.assertRaises(ValueError):
+                calculate(bad, groups, enc, fits)
+        for bad in (groups[:-1], [dict(groups[0], correct=999)]+groups[1:],
+                    [dict(groups[0], multiplicity=2)]+groups[1:]):
+            with self.assertRaises(ValueError):
+                calculate(rows, bad, enc, fits)
+
+    def test_inconsistent_archive_total(self):
+        rows, groups = map(read, FILES)
+        fits = [r for r in read('projection_vector') if r['fit'] == 'encounters']
+        item = next(r for r in fits if (r['profile'], r['clock'], r['axis'], r['shift_m'])
+                    == ('guarded', 'shared', 'along', '25'))
+        item['correct_half'] = str(int(item['correct_half'])-1)
+        with self.assertRaises(ValueError):
+            calculate(rows, groups, read('projection_encounter'), fits)
