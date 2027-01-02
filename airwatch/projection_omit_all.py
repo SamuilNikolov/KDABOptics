@@ -170,6 +170,12 @@ def classify(track, cam, kept, xyz, heading, w, correction, *, rear=False):
 
 def windows(root, *, rear=False):
     """Replay the original and both omission endpoints, retaining timing for paired audits."""
+    for _, row in grouped_windows(root, rear=rear):
+        yield row
+
+
+def grouped_windows(root, *, rear=False):
+    """The passage key is used only to accumulate counts inside the private replay."""
     with ExitStack() as stack:
         def db(name):
             path = (root/(name+'-v1.sqlite')).resolve(strict=True)
@@ -204,7 +210,7 @@ def windows(root, *, rear=False):
                     frames.append(alt)
                     vectors.append(means)
                 epoch = [3+j%12-.5+offsets[j] for j in range(4*w, 4*w+4)]
-                yield (pool, orig, *variants), e, h, frames, epoch, vectors
+                yield p, ((pool, orig, *variants), e, h, frames, epoch, vectors)
 
 
 def reconstruct(root):

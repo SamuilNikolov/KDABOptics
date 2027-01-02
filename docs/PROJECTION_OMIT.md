@@ -205,6 +205,34 @@ python -B -S -m unittest airwatch.test_projection_omit_score
 python -B -S -m airwatch.projection_omit_score --archives ARCHIVE_DIRECTORY
 ~~~
 
+## Sensitivity to the mix of passages
+
+The endpoint with the smaller mean absolute exposure error produced 37 more forward and 52 fewer rearward warnings. **These pooled directions survived every single passage omission, although individual passages differed.** The nine passages contributed between 124 and 2,048 matched quiet windows each. Two passages supplied 4,011 of the 7,089 windows.
+
+[Frequency counts](metrics/projection_omit_mix.csv) · [Calculation](../airwatch/projection_omit_mix.py) · [Checks](../airwatch/test_projection_omit_mix.py)
+
+For each passage let $s$ count scheduled windows and $n$ count eligible windows. Let $d$ be the number warned only at the closer alignment minus the number warned only at the farther alignment. A positive contrast means more warnings at the closer alignment. Control comparisons require the same reports and strictly different mean absolute exposure errors. Both displacement comparisons additionally require quiet controls throughout. All contrasts below are differences in percentage points.
+
+| Outcome | Eligible | Passages positive / tied / negative | Pooled | Pooled, omit one | Mean by passage | Mean, omit one |
+|---|---:|---:|---:|---:|---:|---:|
+| Unshifted | 7,597 | 1 / 4 / 4 | −0.28 | −0.37 to −0.13 | −0.38 | −0.45 to −0.19 |
+| 25 m forward | 7,089 | 6 / 1 / 2 | +0.52 | +0.14 to +0.72 | +1.15 | +0.59 to +1.59 |
+| 25 m rearward | 7,089 | 1 / 0 / 8 | −0.73 | −1.03 to −0.61 | −1.26 | −1.43 to −1.12 |
+
+Pooling computes $\sum d/\sum n$. The passage mean averages the nine ratios $d/n$ with equal weights. A third calculation, $\sum(d/s)/\sum(n/s)$, first gives each passage equal weight on the schedule, then conditions on eligibility, as in the [directional comparison](PROJECTION_MIX.md). This gives −0.36, +0.67 and −0.95 points in row order. It retains more weight for passages with a higher eligible fraction than the simple mean by passage.
+
+The 7,089 windows represent 44.75% of the 15,840 scheduled windows. The mean eligible fraction by passage was 39.22%. The unshifted comparison retained 47.96% overall and 42.93% by passage. A tie in the table denotes equal warning counts, including passages without any discordant decisions. Timing ties were excluded before computing the counts.
+
+Each omission removes all recordings and histories of one target passage from the summary. It leaves the age corrections unchanged. This differs from omitting a calibration aircraft. The ranges measure sensitivity to the observed sample. Reusing the same images and report histories cannot establish performance on independent flights.
+
+~~~text
+python -B -S -m airwatch.projection_omit_mix
+python -B -S -m unittest airwatch.test_projection_omit_mix
+python -B -S -m airwatch.projection_omit_mix --archives ARCHIVE_DIRECTORY
+~~~
+
+The frequency table contains counts grouped separately by outcome without identifiers. The checks reconcile the denominators and both discordant counts with the [joint timing categories](metrics/projection_omit_nearest.csv). The optional reconstruction reuses the same four private archives as the joint replay.
+
 ## Reproduction
 
 ~~~text
