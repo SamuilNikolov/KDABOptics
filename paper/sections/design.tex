@@ -18,7 +18,7 @@ At 2~s we selected the most frequent track in slots 0 through 59, requiring at l
 We compared the evaluation passages with the cached examples for the Guarded proposal network. For each passage we sampled 131 instants at 10~Hz from 1.5 through 14.5~s. At 1,090 of the 1,179 instants, the cache contained an example of the same aircraft within 50~ms of the same point in its circuit. All nine passages overlapped. This check measures repeated motion across the recorded training and evaluation schedules. It cannot establish pixel duplication or verify which examples contributed to the final weights.
 
 \subsection{Simulated reports}
-For each passage we generated 96 histories of 12 scheduled receipts at 1~Hz from 3 through 14~s. We imposed independent 15\% loss and sampled positions 500~ms before receipt with uniform $\pm50$~ms jitter. Gaussian errors east, north and up had standard deviations of 3, 3 and 5~m and lag-one correlation $\rho=0.9^5$. We also tested $\rho=0$ and 0.9 with the same initial errors and standardized innovations.
+For each passage we generated 96 histories of 12 scheduled receipts at 1~Hz from 3 through 14~s. Loss was independent with probability 15\%. The simulated age was 500~ms with uniform $\pm50$~ms jitter. Rate and age were experimental settings. Gaussian errors east, north and up had standard deviations of 3, 3 and 5~m and lag-one correlation $\rho=0.9^5$. We also tested $\rho=0$ and 0.9 with the same initial errors and standardized innovations.
 
 We shifted only the reports by 5, 10, 15, 20, 25, 40, 60 and 100~m along and across the true horizontal course. The primary comparison used $\pm25$~m, positive forward and to the right.
 

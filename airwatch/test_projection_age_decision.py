@@ -49,6 +49,23 @@ class AgeDecisionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             sd_limit((1, 9), 0)
 
+    def test_equal_response_under_both_explanations(self):
+        discussion = (DATA.parents[1]/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        self.assertIn("power equal to its false displacement probability", discussion)
+        # A timestamp independent of the additional delay can have the same mean
+        # under both explanations. Keep the nominal rule, even when miscalibrated.
+        for n in (1, 4, 12):
+            sigma = 100/math.sqrt(n)
+            cutoff = DELAY_MS-Z*sigma
+            for same_mean in (0., DELAY_MS):
+                false = NORMAL.cdf((cutoff-same_mean)/sigma)
+                power = .5*math.erfc((same_mean-cutoff)/(sigma*math.sqrt(2)))
+                self.assertAlmostEqual(power, false)
+                if same_mean == 0:
+                    self.assertGreater(false, ALPHA)
+                else:
+                    self.assertAlmostEqual(false, ALPHA)
+
     def test_limits(self):
         data = histograms(read(COUNTS))
         for freq in data.values():

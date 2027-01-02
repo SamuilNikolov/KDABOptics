@@ -51,6 +51,8 @@ The [equal-prior calculation](PROJECTION_TIME_INFORMATION.md) gives half credit 
 
 These calculations assume a specific added delay and a calibrated, independent source of age information. They do not address a correct report, missing optical association or unmodeled timing biases. The [proposed rooftop procedure](ROOFTOP_EPOCH.md) uses bounded errors and requires an independent source for the represented time. Its 25 ms camera allowance is an exposure tolerance. It cannot be substituted for $s_t$. A disagreement by itself cannot establish spoofing.
 
+An accurately logged timestamp can still be insensitive to the delay of interest. For example, an update prepared at its usual time could contain an older position. If the measured timing variable has the same distribution in both cases, every timing-only decision region has equal probability in the two cases. Its power then equals its probability of mistaking delay for displacement. This equality alone gives no assurance that either probability is 5%.
+
 ## Reproduction
 
 Run the following from the repository root with the Python standard library.
