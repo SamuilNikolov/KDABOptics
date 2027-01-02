@@ -22,7 +22,9 @@ The [checks](verify.py) cover all six numerical tables, the inputs and geometry 
 
 The checks reconcile published aggregates. Repeating optical selection or tracing individual decisions requires private recordings, detector weights and replay archives. The ideal observer check reconciles published probabilities with mean errors and the positions-only baseline in [Table V](manuscript.pdf#page=10). Reconstructing the underlying simulated trajectories is a separate step.
 
-The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 6, 8, 9, 10 and 11. Figures 1–4 are introduced on pages 3, 3, 4 and 5 and appear on pages 4, 5, 8 and 10. The reference list begins in the second column of page 12. Check the last column after edits that change pagination.
+The [source check](../airwatch/test_paper_package.py) verifies the order of the first references in LaTeX. The first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 5, with the tables on pages 6, 6, 8, 9, 10 and 11. Figures 1–4 are introduced on pages 3, 3, 4 and 5 and appear on pages 4, 5, 8 and 10. The reference list begins in the second column of page 12.
+
+After a layout change, run `python -B -m paper.verify_navigation` with pypdf installed (tested with 6.21.4). This [optional check](verify_navigation.py) reads the published PDF, compares the page numbers above and checks manuscript links in the root, paper and docs Markdown files. It checks the page range for all such links, the caption page for a named table or figure and the span of a numbered subsection. A shared page can contain the end of one subsection and the start of another. Inspect the target paragraph visually. A caption on the same page as its first reference also requires a visual check of column order.
 
 ### Check that the PDF downloads match the source archive
 

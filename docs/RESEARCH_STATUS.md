@@ -199,6 +199,8 @@ The [paired reference comparison](PROJECTION_NORMAL_REFERENCE.md) held the estim
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). On success they print the [three main comparisons](../paper/README.md#three-questions-in-the-paper) using only standard Python. Run `python -B -S -m airwatch.paper_overview` for the comparisons alone. The longer list below also exercises calculations that use numerical libraries.
 
+The optional [navigation check](../paper/verify_navigation.py) uses pypdf to locate references and captions in the published PDF and to check Markdown links to manuscript pages. The [reading guide](../paper/README.md#verify-the-published-evidence) records the current page numbers. Table VI is first mentioned in Section IV-I on page 5 and appears on page 11.
+
 All twelve manuscript pages and the one-page outline were inspected after compilation. The source package includes four vector figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,143 aggregate rows across 15 tables and three original evidence plot inputs. Separate [figure tests](../airwatch/test_projection_figure.py) check the nine passage contrasts and summary rows in Fig. 3. Replaying individual optical observations requires the private archives.
 
 ~~~powershell
