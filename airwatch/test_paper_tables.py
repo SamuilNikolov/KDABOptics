@@ -296,7 +296,8 @@ class Tables(unittest.TestCase):
         self.assertIn('Portions of all nine trajectories appeared in the detector development data', src)
         self.assertIn('selected tracks from imagery alone', src)
         self.assertIn('A discrepancy alone cannot establish spoofing', src)
-        self.assertIn('Each window covered four scheduled receipts', src)
+        self.assertIn('projected simulated 1~Hz reports', src)
+        self.assertIn('magnitude of the mean image residual in windows of four scheduled receipts', src)
         self.assertIn(f"Of {int(control['windows']):,} windows,", src)
         self.assertIn(f"{n:,} supported a comparison and {unshifted:,} produced a warning", src)
         for r in (right, ahead):
@@ -347,10 +348,11 @@ class Tables(unittest.TestCase):
             return f"{row['C']:,} of {row['any_warning']:,}"
         def percent(i):
             return f"{float(rates[i][0]):.2f}"+r"\%"
-        self.assertIn(f"Of {c['scheduled']:,} three-window encounters, {c['any_warning']} warned without "
-                      f"displacement. At the first warning the fitted displacement had the correct sign in "
-                      f"{ratio(f)} warned encounters for the forward shift and {ratio(r)} for the rightward shift",
-                      source('abstract'))
+        self.assertIn(f"Of {c['scheduled']:,} encounters, {c['any_warning']} warned without displacement",
+                      (ROOT/'paper/outline.tex').read_text(encoding='utf8'))
+        self.assertIn('Among encounters with a warning, the fitted component along the imposed shift '
+                      f'had the correct sign at the first warning in {ratio(r)} rightward trials and '
+                      f'{ratio(f)} forward trials.', source('conclusion'))
         self.assertIn('even in partial encounters', source('statistics'))
         self.assertIn(f"Of {c['scheduled']:,} replays, {c['complete']:,} were complete, {c['incomplete']} "
                       f"partial and {c['unobserved']:,} lacked a usable window. Unshifted reports triggered "
@@ -362,8 +364,9 @@ class Tables(unittest.TestCase):
                       f"control warned at or before that decision. A warning with the correct sign occurred "
                       f"in {percent(0)} and {percent(1)} of all replays, respectively.", source('results'))
         self.assertEqual(round(rates[3][0]), round(rates[4][0]))
-        self.assertIn(f"about {round(rates[3][0])}"+r"\% for either shift at the first warning. "
-                      "The two samples differed.", source('conclusion'))
+        self.assertIn("Among three-window encounters with a warning, the fitted component along the imposed "
+                      f"shift had the correct sign at the first warning in about {round(rates[3][0])}"+
+                      r"\% of cases for either direction.", source('abstract'))
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         self.assertIn(f"Correct sign at first warning, all {c['scheduled']:,} encounters & "
                       f"{ratio(f)} warned & {ratio(r)} warned", outline)
@@ -374,7 +377,6 @@ class Tables(unittest.TestCase):
         data, _ = passages(read(GROUPS), counts)
         c, f, r = (counts[k] for k in ('control', 'forward', 'right'))
         main = ROOT/'paper/sections'
-        abstract = (main/'abstract.tex').read_text(encoding='utf8')
         method = (main/'statistics.tex').read_text(encoding='utf8')
         results = (main/'results.tex').read_text(encoding='utf8')
         discussion = (main/'discussion.tex').read_text(encoding='utf8')
@@ -385,7 +387,8 @@ class Tables(unittest.TestCase):
         self.assertIn('no guarantee of nominal coverage', discussion)
         rule = RULES[0]
         self.assertEqual(r[rule, 'origin'], r['warn'])
-        self.assertIn(f"spanned zero in {f[rule, 'Z']:,} and {r[rule, 'Z']:,} warnings, respectively.", abstract)
+        self.assertEqual((f['warn'], r['warn']), tuple(int(record('projection_encounter',
+                         axis=a, shift_m=25)['any_warning']) for a in ('along', 'right')))
         self.assertIn(f"All {r['warn']:,} rightward warning ellipses excluded the origin, yet "
                       f"{r[rule, 'Z']:,} spanned zero on the shift axis.", outline)
         peak = max(data, key=lambda row: row[8])
@@ -447,6 +450,10 @@ class Tables(unittest.TestCase):
                 self.assertEqual(arm['lost', step]+arm['gained', step], 0)
         self.assertEqual(r['normal', 'P'], r['warn'])
         self.assertEqual(r['course', 'P'], r['warn']-r['lost', 'course'])
+        conclusion = (sections/'conclusion.tex').read_text(encoding='utf8')
+        self.assertIn(f"At all {r['warn']:,} first warnings for the rightward shift, the component across "
+                      "the mean bearing had the correct sign. Projecting the same estimates across the course "
+                      f"reversed {r['lost','course']:,} signs.", conclusion)
         self.assertIn(f"correct at all {r['warn']:,} rightward and {lft['normal','P']:,} of "
                       f"{lft['warn']:,} leftward warnings. Projecting the same fits across the aircraft "
                       f"course reversed {r['lost','course']:,} correct signs for rightward shifts and "
@@ -659,6 +666,8 @@ class Tables(unittest.TestCase):
         conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
         self.assertIn(f'A single recording accounted for all {claim}', conclusion)
         self.assertIn(f"These windows drew on {overlap['large_distinct_exposures']} distinct exposures", conclusion)
+        self.assertIn(f"Replacing the measured image points by the projected aircraft origin cleared "
+                      f"all {n} warnings.", conclusion)
         self.assertIn(f'{n} estimates of magnitude at least 25~m', body)
         self.assertIn(f"{overlap['large_distinct_exposures']} distinct exposures from one recording", body)
         self.assertIn(f'cleared all {n} warnings', body)
@@ -891,8 +900,11 @@ class Tables(unittest.TestCase):
             self.assertIn(f"{float(limits['error_median_m']):.2f}~m", body)
             if stage == 'epoch':
                 conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
-                self.assertIn(f"median absolute error along the mean bearing was "
-                              f"{float(limits['parallel_median_m']):.2f}~m on unshifted encounters", conclusion)
+                self.assertEqual(limits['common'], record('projection_encounter', axis='control', shift_m=0)['complete'])
+                self.assertIn(f"exact bearings at the position epochs, median absolute errors on "
+                              f"{int(limits['common']):,} complete unshifted encounters were "
+                              f"{float(limits['parallel_median_m']):.2f}~m along the mean bearing and "
+                              f"{float(limits['perpendicular_median_m']):.2f}~m across it.", conclusion)
                 for field in ('parallel_median_m', 'perpendicular_median_m'):
                     for document in (body, outline):
                         self.assertIn(f"{float(limits[field]):.2f}", document)
@@ -1020,9 +1032,9 @@ class Tables(unittest.TestCase):
             if kind != 'at_70_mps':
                 self.assertIn(value, outline)
             if kind == 'velocity':
-                self.assertIn('an ideal observer', abstract)
-                self.assertIn(f'{value} probability of choosing correctly between these equally likely '
-                              'alternatives over twelve scheduled receipts', abstract)
+                self.assertIn('An ideal observer knew the trajectory, nominal position epochs and error covariance. '
+                              'Using reported positions alone over twelve scheduled receipts, it distinguished '
+                              f'the two equally likely alternatives with probability {value}.', abstract)
                 low, high = [float(r['correct_pct_omit_passage_'+k]) for k in ('low', 'high')]
                 self.assertIn(f"{low:.2f}--{high:.2f}"+r'\%', ideal)
 
@@ -1146,6 +1158,11 @@ class Tables(unittest.TestCase):
         pair = find('geometry_contrast')
         flights, n, common = (int(pair[k]) for k in ('flights', 'scheduled', 'common'))
         self.assertEqual((flights, n, int(pair['improved'])), (10, 10*96*3, 10))
+        conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
+        self.assertIn('On ten other paths, an oblique view improved detection of forward displacement '
+                      'in analytical projections.', conclusion)
+        self.assertIn('unseen approaches', conclusion)
+        self.assertIn('independent positions at the report epochs', conclusion)
         self.assertEqual(int(pair['common_flights']), flights)
         near, oblique = (find('geometry', view=v) for v in ('near', 'oblique'))
         self.assertEqual({int(x['neither']) for x in (near, oblique)}, {37})
