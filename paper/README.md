@@ -6,6 +6,8 @@ Start with the [one-page outline](outline.pdf). Its table holds the direction of
 
 The [introduction](sections/introduction.tex) asks three questions. How often does a shift produce a new warning? Can a fit to the complete encounter recover the sign of the shift? Can an observer who knows the trajectory distinguish delay from displacement using reported positions alone? The [abstract](sections/abstract.tex) identifies the comparison population for each result. The [checks](../airwatch/test_paper_tables.py) reconcile the [encounter totals](../docs/metrics/projection_encounter.csv) with the [paired signs](../docs/metrics/projection_vector_sign_paired.csv). The [conclusion](sections/conclusion.tex) explains why a warning can coexist with substantial error along the viewing direction. All nine simulated passages [share motion with detector development](../docs/TRAINING_PHASE.md).
 
+The [cutoff plan](../docs/PROJECTION_VECTOR_FIRST_PLAN.md) distinguishes a constant shift from the first report onward from a [change during the encounter](../docs/PROJECTION_ONSET.md). For constant shifts, the three windows end at 6, 10 and 14 s. The step and ramp comparisons use a different decision schedule.
+
 ## Verify the published evidence
 
 Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.
