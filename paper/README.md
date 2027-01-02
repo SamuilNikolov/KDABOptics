@@ -4,6 +4,8 @@
 
 Start with the [one-page outline](outline.tex). The [paper](main.tex) uses the submitted title and separate LaTeX files for each section. The author block is provisional. The conference portal and personal information are outside this repository.
 
+The [abstract](sections/abstract.tex) separates two questions. The first asks how often a displacement introduces a warning on the same images. All nine passages [share motion with detector development](../docs/TRAINING_PHASE.md). The second asks whether the received positions themselves distinguish extra age from a shift proportional to speed. The 50.56% result is an [analytical probability](../docs/PROJECTION_IDEAL.md) with the trajectory and error model supplied. The [conclusion](sections/conclusion.tex) identifies the concentration of [large apparent errors](../docs/PROJECTION_DISPLAY_REFERENCE.md) in one recording. The 188 affected windows drew on 73 distinct exposures.
+
 ## Verify the published evidence
 
 From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11 or later. This command uses only the standard library. It checks all six numerical tables, the inputs and geometry of the three figures, the timing comparisons, citation order, internal references and agreement between the LaTeX files and the downloadable archive. Failed or skipped checks give a nonzero exit status.

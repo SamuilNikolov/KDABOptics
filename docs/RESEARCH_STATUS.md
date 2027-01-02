@@ -1,6 +1,8 @@
 # Research status · 2 January 2027
 
-**Manuscript revision in progress.** [Table IV](PROJECTION_TRUE_TIME.md) follows 9,992 simulated windows with four quiet controls. With an extra 100 ms of report age, a 25 m forward shift lost 241 warnings and gained none under estimated timing. Supplying the simulated position epochs for exposure selection gave 25 losses and 16 gains. Only ten windows lost a warning under both rules.
+**Manuscript revision in progress.** The [opening](../paper/sections/abstract.tex) now gives the comparison population before the directional results. Of 15,840 scheduled windows, 11,102 were usable and 10,346 were initially quiet. A 25 m displacement introduced 10,346 warnings to the right and 920 forward. [All nine passages](TRAINING_PHASE.md) shared motion with detector development. The [50.56% probability](PROJECTION_IDEAL.md) concerns a separate choice between extra age and a speed-dependent rearward shift under the simulated error model.
+
+[Table IV](PROJECTION_TRUE_TIME.md) follows 9,992 simulated windows with four quiet controls. With an extra 100 ms of report age, a 25 m forward shift lost 241 warnings and gained none under estimated timing. Supplying the simulated position epochs for exposure selection gave 25 losses and 16 gains. Only ten windows lost a warning under both rules.
 
 The [64 further simulations](PROJECTION_TRUE_TIME_REPEATS.md) changed the target reports while preserving the original nine passages, optical tracks and donor clocks. With four quiet controls the difference between the changes in forward warning rate averaged 2.25 percentage points, with a standard deviation of 0.24. Giving the passages equal weight raised the mean to 3.99 points.
 

@@ -12,16 +12,16 @@
 \vspace{8pt}
 {\LARGE Vision-Based Integrity Monitoring of ADS-B\\Position Reports Under GNSS Spoofing\par}
 \vspace{4pt}
-\textbf{Research question.} How do viewing geometry and report age affect a camera's sensitivity to position errors?
+\textbf{Research question.} Which reported position errors can a camera detect, and when can report age mimic them?
 
 \parthead{I}{Introduction}
-Compare radio and optical bearings. Explain why selecting a track by proximity to the report can hide a discrepancy.
+Explain why selecting the optical track by proximity to the reported position can hide the discrepancy under test.
 
 \parthead{II}{Observation model}
 At 70~m/s, 100~ms of extra age moves the report 7~m aft. Its bearing can move toward or away from the aircraft image.
 
 \parthead{III}{Simulation and paired comparisons}
-Replay 96 histories per passage. Separate nine development passages from ten paths with range proportional to speed.
+Replay 96 histories per passage. Distinguish nine development passages from ten paths with exact image points.
 
 \parthead{IV}{Statistical analysis}
 Vary 15 track choices. Check 13,613 exact ties involving 1,491 distinct exposure pairs. Omit each passage in turn.
@@ -63,7 +63,7 @@ With exact bearings, median absolute errors were 71.58~m along the mean bearing 
 At a 5\% control limit, at most 1,196 windows warned for 25~m forward. Repeated control rates averaged 4.65\% pooled and 9.67\% by passage. Complete encounters gave 3.09\% per window and 8.25\% per encounter.
 
 \parthead{VII}{Conclusion}
-Lateral shifts were easier to detect on the nine rendered passages. A discrepancy alone cannot establish spoofing.
+A rightward shift was easier to detect than an equal forward shift. A discrepancy alone cannot establish spoofing.
 
 \vfill
 \hrule

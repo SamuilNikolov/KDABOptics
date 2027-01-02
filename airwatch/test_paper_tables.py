@@ -185,6 +185,13 @@ class Tables(unittest.TestCase):
         quiet = n-unshifted
         self.assertIn(f"{control['recordings']} image sequences of nine simulated aircraft passages", src)
         self.assertEqual(int(control['passages']), 9)
+        with (ROOT/'docs/metrics/training_phase.csv').open(encoding='utf8') as f:
+            phase = {r['group']: r for r in csv.DictReader(f)}
+        self.assertEqual(phase['overlap']['passages'], control['passages'])
+        self.assertEqual(phase['no_overlap']['passages'], '0')
+        self.assertIn('All nine passages shared portions of their flight paths with the detector development data', src)
+        self.assertIn('selected tracks from imagery alone', src)
+        self.assertIn('A discrepancy alone cannot establish spoofing', src)
         self.assertIn(f"{int(control['windows']):,} scheduled four-report windows", src)
         self.assertIn(f"{n:,} supported a comparison and {unshifted:,} produced a warning", src)
         for r in (right, ahead):
@@ -262,7 +269,6 @@ class Tables(unittest.TestCase):
         src = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         body = src.split(r'\subsection{Magnitude and sign of a lateral discrepancy}')[1].split(r'\begin{figure*}')[0]
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
-        abstract = (ROOT/'paper/sections/abstract.tex').read_text(encoding='utf8')
         q = dict(axis='control', shift_m=0)
         all_rows = record('projection_display_reference', subset='all', **q)
         warned = record('projection_display_reference', subset='warned', **q)
@@ -280,9 +286,9 @@ class Tables(unittest.TestCase):
             self.assertEqual(overlap[k], overlap['large'])
         n = int(overlap['large'])
         claim = f'{n} unshifted warnings with an apparent lateral discrepancy of at least 25~m'
-        self.assertIn(f'All {claim} came from one recording', abstract)
         conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
         self.assertIn(f'A single recording accounted for all {claim}', conclusion)
+        self.assertIn(f"These windows drew on {overlap['large_distinct_exposures']} distinct exposures", conclusion)
         self.assertIn(f'{n} estimates of magnitude at least 25~m', body)
         self.assertIn(f"{overlap['large_distinct_exposures']} distinct exposures from one recording", body)
         self.assertIn(f'cleared all {n} warnings', body)
@@ -507,6 +513,7 @@ class Tables(unittest.TestCase):
         self.assertIn(f"{timing['older_new']} warnings, {timing['shared_new']} in common", para)
         self.assertIn(f"{float(timing['offset_m_median']):.2f}~m over {int(timing['contributing_pairs']):,}", para)
         abstract = (ROOT/'paper/sections/abstract.tex').read_text(encoding='utf8')
+        self.assertIn('At fixed image times', abstract)
         self.assertIn(f"{timing['lag_ms']}~ms of additional report age", abstract)
         self.assertIn(f"{timing['changed']} of {int(timing['matched']):,} decisions", abstract)
         ideal, = [p for p in src.split('\n\n') if 'The ideal observer distinguished' in p]
@@ -520,6 +527,9 @@ class Tables(unittest.TestCase):
             if kind != 'at_70_mps':
                 self.assertIn(value, outline)
             if kind == 'velocity':
+                self.assertIn('an ideal observer', abstract)
+                self.assertIn(f'{value} probability of choosing correctly between these equally likely '
+                              'alternatives over twelve scheduled receipts', abstract)
                 low, high = [float(r['correct_pct_omit_passage_'+k]) for k in ('low', 'high')]
                 self.assertIn(f"{low:.2f}--{high:.2f}"+r'\%', ideal)
 
