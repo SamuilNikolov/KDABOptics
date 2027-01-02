@@ -8,6 +8,8 @@ The [introduction](sections/introduction.tex) asks three questions. How often do
 
 ## Verify the published evidence
 
+The [calibration supplement](../docs/PROJECTION_CLOCK_AUDIT.md#from-analytical-stereo-observations-to-480-corrections) traces the analytical stereo observations, quadratic fits, radio errors and available turns behind the age estimates. Run `python -B -S -m airwatch.projection_donor` to reconcile the [stage counts](../docs/metrics/projection_donor.csv). The optional reconstruction also requires the original simulation environment and private archives.
+
 The [optical methods supplement](../docs/OPTICAL_MEASUREMENT.md) gives the channel normalization, search thresholds and regression weights behind Section III-B. The [numerical examples](../airwatch/test_optical_measurement.py) use constructed inputs. A separate check repeats selection on archived detections with their type calls removed.
 
 The [signed distance](../docs/PROJECTION_BEARING.md) in Section IV-D is oriented using the reports. Section IV-E fits a [horizontal vector](../docs/PROJECTION_VECTOR.md) to the distances before that reversal. The [public checks](../airwatch/test_paper_tables.py) reconcile window membership, inferred direction, complete fits and report covariance with the published results. The [direction comparison](../docs/PROJECTION_VECTOR_SIGN.md) distinguishes sign at the end of an encounter from detection at the first warning. Run `python -B -S -m airwatch.projection_vector_sign` to reconstruct the counts.

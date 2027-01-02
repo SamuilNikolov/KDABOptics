@@ -14,6 +14,36 @@ For each candidate, subtract the mean horizontal position residual within the tu
 
 Each turn paired six optical noise realizations with 16 simulated report histories. The same 96 indices were used across turns. Donor pools overlap across target exclusions. Repeated passages of an aircraft use the same correction at a given index. Their packet errors, losses and jitter have separate draws. All recordings of a passage reuse its report histories.
 
+## From analytical stereo observations to 480 corrections
+
+The calibration used ten turns of the five simulated aircraft, separate from the 55 target recordings. Each turn supplied a 20 s interval sampled at 30 Hz including both endpoints. Two fixed rectilinear cameras, each 3840 × 2160 with a horizontal field of view of 24°, were separated by 250 m horizontally and 60 m vertically. Both pointed at the simulated aircraft position at the turn midpoint. This framing and the correspondence of observations between cameras were given. No detector, image degradation or competing aircraft entered the calibration.
+
+For each projected point we added independent zero-mean Gaussian errors with a standard deviation of 0.5 pixel per coordinate at both cameras. Both exposures had the same time and the calibration was exact. We intersected the two [rays](../airwatch/pair_motion.py) by taking the midpoint of the shortest segment between them. The closest points had to lie forward of both cameras. The acute angle between the lines had to reach 1°. Their separation could be at most the greater of 3 m and 0.002 times the shorter distance from camera to closest point. Both ideal and perturbed projections had to be visible.
+
+At 10 Hz from 8 s before to 8 s after the midpoint, we fitted a [quadratic](../airwatch/turn_fit.py) in each spatial coordinate to the preceding 4 s including the current observation. Of 121 possible times at least 48 had to supply positions, including the current one and at least one 2 s or more in the past. We used the fitted position and derivative at the right endpoint. The 90th percentile of three-dimensional residual length could not exceed 15 m, speed could not exceed 110 m/s and absolute vertical speed could not exceed 12 m/s. Only the horizontal components entered the time comparison.
+
+The [calibration reports](../airwatch/lag_simulation.py) used a nominal 500 ms age. We perturbed the represented time uniformly by up to 50 ms in either direction and interpolated simulated position and velocity on the 10 Hz grid. Position errors were Gaussian with 3 m standard deviation on each horizontal axis and lag-one correlation 0.9 to the fifth power. Velocity errors were independent Gaussian draws with 1 m/s standard deviation on each axis. Loss was independent with probability 0.15. The first eight scheduled receipts were 1 s apart, starting 6 s before the turn midpoint. Only these eight entered the search. No imposed displacement entered the calibration.
+
+| Stage | Opportunities | Retained | Exclusions |
+|---|---:|---:|---|
+| Stereo observations, 10 turns × 6 draws × 601 times | 36,060 | 32,267 | 3,793 outside the joint image support |
+| Quadratic fits, 10 × 6 × 161 | 9,660 | 6,834 | 534 missing current observations, 276 too few points, 84 too short a span, 1,932 excessive residuals |
+| Turn estimates, 10 × 6 × 16 | 960 | 642 | 300 too few common receipts and 18 too short a span |
+| Aircraft with at least one turn estimate, 5 × 96 | 480 | 474 | 6 without either turn |
+| Corrections after excluding each target, 5 × 96 | 480 | 480 | None |
+
+Of the 474 available aircraft estimates, 306 used one turn and 168 used both. The six missing aircraft estimates each removed one contributor in four target exclusions. Thus 24 corrections used three aircraft and 456 used four. The complete set of 480 corrections depended on pooling incomplete observations. It gives no assurance that other aircraft in a field session will share a delay, make suitable turns or be observable by two synchronized cameras.
+
+[Counts](metrics/projection_donor.csv) · [Input reconstruction](../airwatch/projection_donor.py) · [Checks](../airwatch/test_projection_donor.py) · [Stereo fits](metrics/turns.csv) · [Turn eligibility](metrics/lag_motion.csv) · [Pooling](metrics/lag_pool.csv)
+
+~~~text
+python -B -S -m airwatch.projection_donor
+python -B -S -m unittest airwatch.test_projection_donor
+python -B -m airwatch.projection_donor --archives ARCHIVE_DIRECTORY
+~~~
+
+The first two commands use only public aggregate files. The optional last command needs the original circuits, project dependencies and five private archives listed below. It checks source and trajectory file hashes, regenerates the noisy observations and calibration reports, verifies the stored fit states and delay choices, then traces the assigned corrections to the eight public timing rows. The [ten additional paths](VIEW_GEOMETRY.md) have a separate purpose and use no estimates from these turns.
+
 ## Three ways of counting the estimates
 
 The error in this table is the estimated age minus 500 ms. No correction was missing. The first row counts each target exclusion and draw once. The last two change the weights on the same estimates.
