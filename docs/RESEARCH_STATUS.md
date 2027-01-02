@@ -30,7 +30,7 @@ Section V-I now reports all three weighting schemes. [The paper](../paper/manusc
 
 The [rooftop rehearsal](ROOFTOP_PROJECTION.md) projects each original and a copy shifted 25 m along the reported ground track. The [score check](ROOFTOP_SCORE.md) verifies the warning on the same frozen optical track. In the constructed example the raw warning count increases by one while the matched count stays unchanged. Two shifted points leave the image. No field recording has qualified.
 
-The [survey check](ROOFTOP_PROJECTION.md#checking-the-fixed-pose) recomputes signed landmark errors with the aircraft camera. A missing or excessive residual disqualifies a recording from precision comparison while retaining its scheduled windows. The example uses two constructed landmarks measured before and after the recording.
+Section VI-D now specifies the [survey check](ROOFTOP_PROJECTION.md#checking-the-fixed-pose), including the sign and the proposed limit of one scaled unit at each landmark. A missing or excessive residual disqualifies a recording from precision comparison while retaining its scheduled windows. The proposed field offsets use reported ground track. The example covers the forward condition only.
 
 The [score decomposition](PROJECTION_OMIT.md#how-exposure-choice-enters-the-warning-score) explains why the change in the unshifted score cannot account for all of the changes after displacement. The control score decreased in 33 of the 215 newly warned forward comparisons and increased in 23 of the 144 cleared rearward comparisons. In these cases the interaction between measured image motion and projected displacement reversed the sign of the change.
 

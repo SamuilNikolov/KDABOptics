@@ -175,7 +175,9 @@ The [score rehearsal](../docs/ROOFTOP_SCORE.md) checks Eq. (4) on the frames and
 
 The [version 4 rehearsal](../docs/ROOFTOP_PROJECTION.md) calculates both projections from one position, ground track and fixed rectified camera using Eqs. (1) and (2). In this constructed example the matched gain and loss cancel. Two displaced points leave the image, accounting for the difference between the raw and matched counts.
 
-Include the [survey record](../docs/ROOFTOP_PROJECTION.md#checking-the-fixed-pose) to verify the four signed landmark residuals against that camera. The check covers the proposed one-unit limit in Section VI-D and preserves the scheduled windows of recordings that fail it. The constructed points provide no estimate of attainable field accuracy.
+Include the [survey record](../docs/ROOFTOP_PROJECTION.md#checking-the-fixed-pose) to verify the four signed landmark residuals against that camera. Section VI-D specifies the proposed limit of one scaled unit per landmark, equivalent to eight pixels in the example. All scheduled windows remain in the denominator after a failed check. The constructed points provide no estimate of attainable field accuracy.
+
+The proposed field study uses the reported ground track to define the forward and transverse directions. The simulation used known motion. The example currently checks only the forward displacement. It preserves the original when course is missing and counts any change in report membership separately from a gain or loss.
 
 ## Reading the signed timing result
 
