@@ -2,7 +2,7 @@
 
 **Tied optical tracks accounted for 4,320 of 4,738 unsupported Guarded control windows (91.2%).** Only nine windows failed at the recorded-exposure stage. At 100 m of simulated lateral displacement a different limit dominated the additional losses. Enough projected reports left the camera image to remove 3,208 previously usable windows to the right or 4,677 to the left.
 
-[Audit plan](PROJECTION_SUPPORT_PLAN.md) · [All 264 groups](metrics/projection_support.csv) · [Calculation](../airwatch/projection_support.py) · [Archive builder](../airwatch/projection_support_study.py) · [Figure 3](PAPER_EVIDENCE.md#figure-3)
+[Audit plan](PROJECTION_SUPPORT_PLAN.md) · [All 264 groups](metrics/projection_support.csv) · [Calculation](../airwatch/projection_support.py) · [Archive builder](../airwatch/projection_support_study.py) · [supplementary availability plot](PAPER_EVIDENCE.md#supplementary-plot-of-availability)
 
 ## Missing evidence under the unchanged control
 

@@ -28,6 +28,30 @@ def windows(rows, counts):
             require(frequency(row[source]) == counter[key])
 
 
+def scheduled_response(rows):
+    """Reconstruct Table I at both signs from gains and losses on unchanged reports."""
+    def at(axis, shift):
+        return one(rows, profile='guarded', clock='shared', axis=axis, shift_m=shift)
+
+    control = at('control', 0)
+    n, usable, baseline = (frequency(control[key]) for key in ('windows', 'usable', 'warnings'))
+    require(0 < usable <= n and baseline <= usable)
+    rates = []
+    for label, axis, shift in (('unshifted', 'control', 0), ('ahead', 'along', 25),
+                               ('behind', 'along', -25), ('right', 'right', 25), ('left', 'right', -25)):
+        row = at(axis, shift)
+        require(frequency(row['windows']) == n)
+        require(frequency(row['usable']) == frequency(row['matched']) == usable)
+        require(frequency(row['matched_control']) == baseline)
+        gains, losses = (frequency(row[k]) for k in ('gained_alerts', 'lost_alerts'))
+        require(gains <= usable-baseline and losses <= baseline)
+        require(shift or (gains == losses == 0))
+        total = baseline + gains - losses
+        require(total == frequency(row['warnings']) == frequency(row['matched_warnings']))
+        rates.append(f'{label} {total:,}/{n:,} ({100*total/n:.1f}%)')
+    return 'Warnings per scheduled window, control and 25 m shifts\n'+', '.join(rates)+'.'
+
+
 def compare_age(rows, control):
     row = one(rows, profile='guarded', clock='shared', lag_ms=100)
     matched, both = frequency(row['matched']), frequency(row['both'])
@@ -59,7 +83,8 @@ def model(ideal, timing):
 
 def overview():
     counts, *_ = schedule.summarize(read(schedule.TABLE), read(schedule.GROUPS))
-    windows(read('report_projection'), counts)
+    rows = read('report_projection')
+    windows(rows, counts)
     c, f, r = counts
     n, usable, warned = c['scheduled'], c['blocks_usable'], c['blocks_warned']
     changed = compare_age(read('projection_age_equivalence'), c)
@@ -73,8 +98,10 @@ def overview():
     return '\n'.join([
         'Nine simulated development passages with repeated report histories',
         f'Of {3*n:,} windows, {usable:,} were usable and {warned:,} warned without a shift.',
+        scheduled_response(rows),
         f"Among {usable-warned:,} quiet windows, a 25 m shift triggered {f['blocks_new']:,} new warnings "
         f"forward and {r['blocks_new']:,} rightward.",
+        f"The forward shift also cleared {f['blocks_cleared']:,} control warnings.",
         signs('Forward', f), signs('Rightward', r),
         '\n100 ms of added age versus a rearward shift proportional to speed',
         f'At fixed exposures, {changed}/{usable:,} warning decisions differed.',

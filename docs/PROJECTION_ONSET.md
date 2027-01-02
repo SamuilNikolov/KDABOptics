@@ -2,7 +2,7 @@
 
 **Four seconds after a 25 m rightward step, 3,375 of 5,280 histories had a new warning ahead of the matched control. Only 268 did so for a forward step.** For a six-second ramp to the same displacement, the corresponding counts were 1,041 and 56. This is a second analysis of the [same simulated camera A recordings](REPORT_PROJECTION.md), with an initially unshifted interval.
 
-[Protocol specified before transient replay](PROJECTION_ONSET_PLAN.md) · [272 aggregate groups](metrics/projection_onset.csv) · [Scoring](../airwatch/projection_onset.py) · [Archive builder](../airwatch/projection_onset_study.py) · [Figure 2](PAPER_EVIDENCE.md#figure-2)
+[Protocol specified before transient replay](PROJECTION_ONSET_PLAN.md) · [272 aggregate groups](metrics/projection_onset.csv) · [Scoring](../airwatch/projection_onset.py) · [Archive builder](../airwatch/projection_onset_study.py) · [supplementary onset plot](PAPER_EVIDENCE.md#supplementary-plot-of-onset)
 
 ## Count the histories that never got a fair comparison
 

@@ -77,7 +77,7 @@ In a [retrospective geometry audit](PROJECTION_GEOMETRY.md), the angle between t
 
 An additional hidden 100 ms reduced the number of forward 25 m warnings from 1,625 to 1,380 and raised backward warnings from 1,512 to 1,720. Using receipt time alone yielded 893 and 3,426 respectively, with 1,189 unshifted warnings. An age error can partially cancel a forward displacement or reinforce a backward displacement.
 
-For the [transient replay](PROJECTION_ONSET_PLAN.md) we began with four unshifted reports and then tested sliding four-report windows for eight seconds, requiring support from the newest report. A first incremental warning required a quiet baseline, no earlier or simultaneous control warning, and equal report inclusion at that decision. Of 5,280 histories, 3,523 began with a supported quiet baseline. In the unchanged stream, 427 of those subsequently warned. At four seconds after a 25 m step, 3,375 of all 5,280 histories produced an incremental warning rightward and 268 forward. For a six-second ramp, the corresponding counts were 1,041 and 56 [Figure 2](PAPER_EVIDENCE.md#figure-2). Times refer to simulated receipt and exclude camera delivery and computation.
+For the [transient replay](PROJECTION_ONSET_PLAN.md) we began with four unshifted reports and then tested sliding four-report windows for eight seconds, requiring support from the newest report. A first incremental warning required a quiet baseline, no earlier or simultaneous control warning, and equal report inclusion at that decision. Of 5,280 histories, 3,523 began with a supported quiet baseline. In the unchanged stream, 427 of those subsequently warned. At four seconds after a 25 m step, 3,375 of all 5,280 histories produced an incremental warning rightward and 268 forward. For a six-second ramp, the corresponding counts were 1,041 and 56 (see the [supplementary onset plot](PAPER_EVIDENCE.md#supplementary-plot-of-onset)). Times refer to simulated receipt and exclude camera delivery and computation.
 
 ### C. Calibration and selection
 
@@ -89,7 +89,7 @@ On the ten new paths, a forward 25 m displacement produced a new warning in 163 
 
 ## IV. Discussion and limitations
 
-At 100 m rightward displacement, 3,208 previously usable windows lost support as reports left the camera image. Another 1,607 changed their included reports. The 5,973 new warnings on unchanged reports therefore represent 53.8% of usable controls or 37.7% of all scheduled windows [Figure 3](PAPER_EVIDENCE.md#figure-3). An apparently perfect conditional response can coexist with substantial loss of evidence.
+At 100 m rightward displacement, 3,208 previously usable windows lost support as reports left the camera image. Another 1,607 changed their included reports. The 5,973 new warnings on unchanged reports therefore represent 53.8% of usable controls or 37.7% of all scheduled windows (see the [supplementary availability plot](PAPER_EVIDENCE.md#supplementary-plot-of-availability)). An apparently perfect conditional response can coexist with substantial loss of evidence.
 
 The analytical comparison suggests a practical tradeoff for camera placement. More transverse motion exposes both a forward position error and any difference between image and report epochs. At horizontal speed $v$, an unmodeled age $\delta t$ changes the apparent forward offset $d$ to approximately $d-v\delta t$ over a locally straight segment. A more oblique view cannot distinguish these two contributions without additional timing evidence.
 

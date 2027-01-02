@@ -8,7 +8,7 @@
 
 A [KAGC catalog audit](TARTAN_CATALOG.md) found seven rain dates among 550 videos. An independent optical replay still requires raw footage and checked timing. The audit measures sampling opportunities only.
 
-The [paper evidence summary](PAPER_EVIDENCE.md) links the three reproducible figures to the experimental protocols. It separates optical coverage from warning rates and includes the sensitivity of the calibrated threshold to a single training recording.
+The [paper evidence summary](PAPER_EVIDENCE.md) links the four manuscript figures to their inputs and identifies two supplementary plots. It separates optical coverage from warning rates and includes the sensitivity of the calibrated threshold to a single training recording.
 
 The [single-camera projection test](REPORT_PROJECTION.md) compared a projected 1 Hz report with the independently selected visual track. In this geometry a 25 m rightward shift triggered 11,102 warnings and a forward shift just 1,625 over the same usable windows. Without a shift there were 756 warnings. Another 4,738 scheduled windows lacked usable evidence.
 
