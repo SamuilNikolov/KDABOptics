@@ -518,6 +518,25 @@ class Tables(unittest.TestCase):
         self.assertIn(f"Intervals for the lateral component alone did so in {component['both']}.",
                       outline)
 
+    def test_exploratory_update_method_and_pair_selection(self):
+        from .projection_vector_followup import DELAYS, TABLE, read, summarize
+
+        total, _ = summarize(read(TABLE))
+        _, window, delay = DELAYS
+        method = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
+        section = method.split(r'\subsection{Horizontal displacement over an encounter}')[1]
+        section = section.split(r'\emph{Distance.}')[0]
+        self.assertIn("For each complete encounter we fitted a constant horizontal displacement",
+                      section)
+        self.assertIn("all pairs through that window, including isolated earlier pairs", section)
+        self.assertIn(r"The fit did not use $\mathbf u$.", section)
+        self.assertIn("We added 25~m leftward shifts for an exploratory comparison with rightward "
+                      f"shifts. We refitted each stream {delay}~s after their common first warning "
+                      f"using all pairs to date. An update required a new pair in the last {window}~s "
+                      "but no repeat warning.", section)
+        self.assertEqual(total[delay]['updated']+total[delay]['held']+total[delay]['past_end'],
+                         total[0]['updated'])
+
     def test_follow_up_without_complete_encounters_required(self):
         from .projection_vector_followup import TABLE, rate, read, summarize
 
