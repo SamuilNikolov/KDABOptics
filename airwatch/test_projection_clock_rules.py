@@ -38,6 +38,20 @@ class ClockRulesTest(unittest.TestCase):
         self.assertIn(f"{15840-r['complete']:,} windows", body)
         self.assertIn(f"{r['complete']-r['matched']} differed", body)
 
+    def test_manuscript(self):
+        root = Path(__file__).resolve().parents[1]/'paper/sections'
+        abstract = (root/'abstract.tex').read_text(encoding='utf8')
+        body = (root/'results.tex').read_text(encoding='utf8')
+        data = published()
+        a, b, c = (data[k] for k in RULES)
+        self.assertIn("simulated stereo observations of other aircraft", abstract)
+        self.assertIn(f"identical reports in {a['matched']:,} usable windows", body)
+        self.assertIn(f"gave {a['controls']}, {b['controls']} and {c['controls']:,} control warnings", body)
+        self.assertIn(f"{a['quiet']:,} had quiet controls under all three rules", body)
+        self.assertIn(f"counts were {a['forward']}, {b['forward']} and {c['forward']}", body)
+        self.assertIn(f"lost {b['lost']} warnings and gained {b['gained']}", body)
+        self.assertIn(f"All {a['right']:,} warned for 25~m rightward under every rule", body)
+
     def test_invalid_frequencies(self):
         rows = read('projection_clock_rules')
         groups = read('projection_clock_direction')

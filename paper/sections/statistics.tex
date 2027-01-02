@@ -100,10 +100,6 @@ We shifted all requests together from $-1/60$ to $1/60$~s. At each starting offs
 
 We modeled misalignment by translating both mean residuals equally before weighting. For control and displaced scores $S_0$ and $S_d$, a new warning persists for all translations of length at most $B$ exactly when $S_0<5-B$ and $S_d\geq5+B$. The bounds follow by maximizing the control norm and minimizing the displaced norm over the disk. We required matched reports at every exposure choice and used $B=1$.
 
-At nominal exposure times we also applied one fixed translation of length one per recording. We tested all directions at which either norm reached five and one direction between successive crossings, then summed the recording minima.
-
-To assess 100~ms of added age we matched reports and frames and summed the minimum and maximum changes in new warnings per window.
-
 For a step or 6~s ramp starting at 6~s we advanced the window at each receipt, requiring a valid newest pair. An incremental first warning required a quiet baseline, matching reports at the decision and no control warning through that receipt.
 
 With reports fixed we varied the image request time by a common offset in $[-125,+25]$~ms. This extends the timing test to 100~ms of extra age. We checked encounter warnings and the 4~s deadline at every offset.

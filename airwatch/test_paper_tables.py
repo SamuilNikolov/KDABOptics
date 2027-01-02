@@ -85,8 +85,9 @@ class Tables(unittest.TestCase):
         self.assertIn(f"{int(fwd['eligible']):,} remained usable throughout", src)
         self.assertIn(f"from {fwd['original']} to {fwd['older']}, with {fwd['lost']} losses and "
                       f"{fwd['gained']} gains", src)
+        notes = (ROOT/'paper/README.md').read_text(encoding='utf8')
         self.assertIn(f"net reductions of {-int(fwd['varying_max'])} to {-int(fwd['varying_min'])} and "
-                      f"rearward increases of {rear['varying_min']} to {rear['varying_max']}", src)
+                      f"rearward increases of {rear['varying_min']} to {rear['varying_max']}", notes)
 
     def test_age_transitions_on_the_same_windows(self):
         from .projection_true_time_joint import JOINT, STATES, check, read
@@ -189,7 +190,7 @@ class Tables(unittest.TestCase):
             phase = {r['group']: r for r in csv.DictReader(f)}
         self.assertEqual(phase['overlap']['passages'], control['passages'])
         self.assertEqual(phase['no_overlap']['passages'], '0')
-        self.assertIn('All nine passages shared portions of their flight paths with the detector development data', src)
+        self.assertIn('Portions of all nine trajectories appeared in the detector development data', src)
         self.assertIn('selected tracks from imagery alone', src)
         self.assertIn('A discrepancy alone cannot establish spoofing', src)
         self.assertIn(f"{int(control['windows']):,} scheduled four-report windows", src)
@@ -592,9 +593,10 @@ class Tables(unittest.TestCase):
         self.assertLess(int(kept['min']) + int(added['min']), int(total['min']))
         for direction in ('left', 'right', 'up', 'down'):
             self.assertEqual(int(kept[direction]) + int(added[direction]), int(total[direction]))
-        self.assertIn(f"{kept['invariant']} of the {kept['original']} forward responses", body)
-        self.assertIn(f"at least {kept['min']} of the original responses", body)
-        self.assertIn(f"minimum count was {total['min']}", body)
+        notes = (ROOT/'paper/README.md').read_text(encoding='utf8')
+        self.assertIn(f"{kept['invariant']} of the {kept['original']} forward responses", notes)
+        self.assertIn(f"at least {kept['min']} of the original responses", notes)
+        self.assertIn(f"minimum count was {total['min']}", notes)
 
     def test_reference_instants_and_window_counts(self):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
