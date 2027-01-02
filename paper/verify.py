@@ -15,7 +15,7 @@ CHECKS = (
     'projection_course', 'projection_course_interval', 'projection_vector_first', 'projection_vector_schedule',
     'projection_vector_ellipse', 'projection_vector_overlap', 'projection_shared_frames', 'projection_vector_axes',
     'projection_vector_reversal', 'projection_vector_span', 'projection_vector_followup',
-    'projection_normal', 'projection_normal_zero',
+    'projection_vector_support', 'projection_normal', 'projection_normal_zero',
     'projection_normal_reference', 'projection_normal_control',
     'rooftop_distance', 'rooftop_reference', 'rooftop_review', 'rooftop_ranking',
     'projection_reference_precision', 'view_localization', 'view_localization_summary', 'view_gaps',
