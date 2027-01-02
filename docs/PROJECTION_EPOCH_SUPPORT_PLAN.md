@@ -1,0 +1,12 @@
+# Did the contributing images fall within 50 ms of the represented positions?
+
+**KD-636.** The [clock reconstruction](PROJECTION_CLOCK_AUDIT.md) measured timing on 37,823 matched requests. The [primary results](REPORT_PROJECTION.md) counted warnings on 11,102 usable windows. A window may contain two, three or four pairs. The request time was known to the monitor. The simulated position epoch was not.
+
+## Retrospective comparison
+
+1. Retain the Guarded track, images, archived scores, fixed threshold, packet membership, and all 15,840 scheduled windows at nominal timing and with 100 ms of added age. Compare controls and 25 m forward and rightward shifts. Reconcile all usable masks and warning counts against the published totals. Use the original requests without retiming. Keep this sample separate from the [11,092 windows](PROJECTION_AGE_PAIRS.md) that remain usable throughout a retiming interval.
+2. After scoring, mark an original pair if the absolute difference between its selected exposure and its simulated position epoch is at most 50 ms. Use the original tolerance with a different time reference. In each usable window count marked pairs and all contributing pairs. Group by those two counts and by age. Distinguish all, some and none within tolerance. Also count windows with at least two such pairs. These flags cannot change a score, the samples entering a score or an association.
+3. Give numbers of original unshifted warnings, quiet controls and new warnings for each direction by group. Retain windows with no warning. Give numbers of contributing passages and the range of the fraction with every pair in tolerance on omitting each passage. The nine simulated passages repeat across histories and views. The two age conditions can put the same window in different groups.
+4. Check the relationship between the two timing labels on identical reports. An exposure can lie within 50 ms of two epochs separated by 100 ms only at their exact midpoint. Test both closed boundaries, missing pairs, a single unusable report and the union of memberships. Independently recompute from the private archives and release aggregate counts and checks only.
+
+The comparison is descriptive. Keeping only pairs that meet a criterion based on simulation truth would require information unavailable during operation. The analysis does not measure a field acceptance rate or identify the cause of any warning.
