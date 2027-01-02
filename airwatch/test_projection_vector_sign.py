@@ -2,10 +2,26 @@
 from pathlib import Path
 import unittest
 
-from .projection_vector_sign import FILES, calculate, published, read
+from .projection_vector_sign import FILES, PAIRED, calculate, paired, published, read
 
 
 class EncounterSign(unittest.TestCase):
+    def test_identical_warned_encounters(self):
+        data, rows = published(), read(PAIRED)
+        p = paired(rows, data)
+        self.assertEqual(p, dict(n=498, forward=368, right=459, both=330, only_forward=38,
+                                 only_right=129, neither=1))
+        self.assertEqual(p['right']-p['forward'], p['only_right']-p['only_forward'])
+        text = (Path(__file__).resolve().parents[1]/'docs/PROJECTION_VECTOR_SIGN.md').read_text(encoding='utf8')
+        self.assertIn(f"{p['both']} encounters, for the rightward shift alone in {p['only_right']}, "
+                      f"for the forward shift alone in {p['only_forward']}", text)
+        for bad in (rows[1:], rows+[rows[0]], [dict(rows[0], encounters=101)]+rows[1:]):
+            with self.assertRaises(ValueError):
+                paired(bad, data)
+        data['right', 25]['new'] -= 1
+        with self.assertRaises(ValueError):
+            paired(rows, data)
+
     def test_denominators(self):
         data = published()
         for key, new, correct, pooled, both, both_quiet, both_new, groups in (

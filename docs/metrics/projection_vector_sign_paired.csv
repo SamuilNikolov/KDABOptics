@@ -1,0 +1,9 @@
+forward_warn,forward_correct,right_correct,encounters
+0,0,0,116
+0,0,1,876
+0,1,0,7
+0,1,1,1474
+1,0,0,1
+1,0,1,129
+1,1,0,38
+1,1,1,330

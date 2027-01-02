@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from contextlib import ExitStack, closing
 import csv
 from hashlib import file_digest
+from itertools import product
 import json
 from math import hypot
 from pathlib import Path
@@ -12,7 +13,7 @@ import sqlite3
 import numpy as np
 
 from .projection_frame_support_study import unpack
-from .projection_vector_sign import AXES, BITS, FILES, KEYS, calculate, read, require
+from .projection_vector_sign import AXES, BITS, FILES, KEYS, PAIRED, calculate, paired, read, require
 
 
 def cases(origin, blocks, vectors, view, axis, shift):
@@ -83,6 +84,7 @@ def study(origin, blocks, vectors, source_hash, stop):
         require(found == views)
     require(len(views) == len({row[3] for row in views}) == 55)
     counts = defaultdict(Counter)
+    joint = Counter()
     tallies = defaultdict(Counter)
     total = Counter()
     for view, passage, *_ in views:
@@ -91,17 +93,24 @@ def study(origin, blocks, vectors, source_hash, stop):
         masks, base, warned = cases(*args, 'control', 0)
         valid = np.array([v.bit_count() >= 2 for v in range(16)])[masks].sum(1)
         total.update(map(int, valid))
+        positive_outcomes = {}
         for axis in AXES:
             m1, positive, p = cases(*args, axis, 25)
             m2, negative, n = cases(*args, axis, -25)
             require(np.array_equal(m1, masks) and np.array_equal(m2, masks))
             plus, minus = signs(base, positive, negative)
+            positive_outcomes[axis] = p, plus
             for record in zip(warned, p, n, plus, minus, strict=True):
                 counts[axis][tuple(map(int, record))] += 1
             for shift, flags, correct in ((25, p, plus), (-25, n, minus)):
                 new = ~warned & flags
                 tallies[axis, shift, passage].update(quiet=int((~warned).sum()), new=int(new.sum()),
                                                      correct=int((new & correct).sum()))
+        fw, fc = positive_outcomes['along']
+        rw, rc = positive_outcomes['right']
+        require(rw[~warned].all())
+        joint.update((int(a), int(b), int(c)) for a, b, c in zip(fw[~warned], fc[~warned], rc[~warned],
+                                                                   strict=True))
     require(total[0] == 1441 and total[1]+total[2] == 394 and total[3] == 3445)
     rows = [dict(axis=axis, **dict(zip(BITS, k, strict=True)), encounters=counts[axis][k])
             for axis in AXES for k in KEYS]
@@ -114,9 +123,13 @@ def study(origin, blocks, vectors, source_hash, stop):
                 groups.append(dict(axis=axis, shift_m=shift, quiet_controls=q, new_warnings=n,
                                    correct=c, multiplicity=m))
     fits = [r for r in read('projection_vector') if r['fit'] == 'encounters']
-    for key, stats in calculate(rows, groups, read('projection_encounter'), fits).items():
+    data = calculate(rows, groups, read('projection_encounter'), fits)
+    for key, stats in data.items():
         print(*key, stats)
-    return rows, groups
+    cross = [dict(forward_warn=a, forward_correct=b, right_correct=c, encounters=joint[a, b, c])
+             for a, b, c in product((0, 1), repeat=3)]
+    print('Common warnings', paired(cross, data))
+    return rows, groups, cross
 
 
 def main():
@@ -141,7 +154,7 @@ def main():
         tables = study(*dbs, source_hash, stop)
     stop()
     args.output.mkdir()
-    for name, rows in zip(FILES, tables, strict=True):
+    for name, rows in zip((*FILES, PAIRED), tables, strict=True):
         with (args.output/(name+'.csv')).open('x', encoding='utf8', newline='') as f:
             writer = csv.DictWriter(f, fieldnames=rows[0], lineterminator='\n')
             writer.writeheader()

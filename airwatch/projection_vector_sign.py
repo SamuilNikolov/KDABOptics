@@ -8,6 +8,7 @@ AXES = ('along', 'right')
 BITS = ('control_warn', 'positive_warn', 'negative_warn', 'positive_correct', 'negative_correct')
 KEYS = tuple(product((0, 1), repeat=len(BITS)))
 FILES = ('projection_vector_sign', 'projection_vector_sign_groups')
+PAIRED = 'projection_vector_sign_paired'
 
 
 def require(ok):
@@ -102,6 +103,27 @@ def published():
     return calculate(*(read(k) for k in FILES), read('projection_encounter'), fits)
 
 
+def paired(rows, data):
+    """Same initial control, same two positive shifts. Require all rightward trials to warn."""
+    f, r = data['along', 25], data['right', 25]
+    require(f['quiet'] == r['quiet'] == r['new'])
+    counts = {}
+    for row in rows:
+        key = tuple(int(row[k]) for k in ('forward_warn', 'forward_correct', 'right_correct'))
+        require(key not in counts and int(row['encounters']) >= 0)
+        counts[key] = int(row['encounters'])
+    require(set(counts) == set(product((0, 1), repeat=3)))
+    require(sum(counts.values()) == f['quiet'])
+    require(sum(n*a for (_, a, _), n in counts.items()) == f['correct_quiet'])
+    require(sum(n*b for (_, _, b), n in counts.items()) == r['correct_quiet'])
+    neither, only_r, only_f, both = (counts[1, a, b] for a, b in product((0, 1), repeat=2))
+    require(neither+only_r+only_f+both == f['new'] and only_f+both == f['correct_new'])
+    return dict(n=f['new'], forward=only_f+both, right=only_r+both, both=both,
+                only_forward=only_f, only_right=only_r, neither=neither)
+
+
 if __name__ == '__main__':
-    for key, stats in published().items():
+    data = published()
+    for key, stats in data.items():
         print(*key, stats)
+    print('Common warnings', paired(read(PAIRED), data))

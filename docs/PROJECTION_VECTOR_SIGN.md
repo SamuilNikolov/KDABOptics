@@ -19,6 +19,14 @@ An encounter acquired a warning if any of its three windows warned after displac
 
 Using the same 2,971 quiet controls as the denominator, 12.39% both warned and gave the correct forward sign. For the rightward shift the corresponding fraction was 94.55%. The first fraction includes 2,473 encounters without a new forward warning in its denominator. The omission ranges describe sensitivity to the nine development passages. They are not confidence intervals.
 
+## The same warned encounters
+
+After comparing the two warning sets, we restricted the analysis to cases in which **both** separate shifts produced a new encounter warning. All 498 forward warnings qualified, because every rightward trial with a quiet control warned. Each encounter therefore supplied two estimates based on separate copies of the reports.
+
+The estimated sign was correct for both shifts in 330 encounters, for the rightward shift alone in 129, for the forward shift alone in 38 and for neither in one. This gives 459 of 498 (92.17%) for the rightward shift and 368 of 498 (73.90%) for the forward shift. The paired difference is 91 of 498, or 18.27 percentage points. This restricted comparison says nothing about direction in the 2,473 initially quiet encounters without a forward warning.
+
+The [paired counts](metrics/projection_vector_sign_paired.csv) retain all 2,971 quiet controls, including those without a forward warning. We checked all eight cells by refitting the unshifted distances and projecting the result onto the original simulated course and its rightward normal. The pairing is retrospective and conditions on the decisions under study.
+
 ## Would the estimate recover the opposite sign?
 
 Let $u$ be a unit vector along the true course or to its right. Let $e$ denote the unshifted fit projected on $u$ in meters. On the fixed rank-two design the projections after opposite 25 m shifts are $e+25$ and $e-25$. Both signs are correct if and only if $-25 < e < 25$. At least one sign must be correct. The number correct for both signs therefore equals the sum of the two correct counts less the total number of complete fits.
@@ -30,7 +38,7 @@ Of the 498 encounters that acquired a forward warning, just 107 would give the c
 
 ## Verification
 
-The [public calculation](../airwatch/projection_vector_sign.py) reads two tables. Each row of the first gives an axis, three binary warning indicators (control, positive shift, negative shift), two binary direction decisions and a count. Positive means forward or rightward. Every combination is retained, including zeros. The second table groups passages by their counts of quiet controls, new warnings and correct signs among those warnings. The calculation checks all marginal warning transitions and direction counts against the published encounter and vector tables.
+The [public calculation](../airwatch/projection_vector_sign.py) reads three tables. Each row of the first gives an axis, three binary warning indicators (control, positive shift, negative shift), two binary direction decisions and a count. Positive means forward or rightward. Every combination is retained, including zeros. The second table groups passages by their counts of quiet controls, new warnings and correct signs among those warnings. The third pairs the two positive shifts. The calculation checks all marginal warning transitions and direction counts against the published encounter and vector tables.
 
     python -B -S -m airwatch.projection_vector_sign
     python -B -S -m unittest airwatch.test_projection_vector_sign
