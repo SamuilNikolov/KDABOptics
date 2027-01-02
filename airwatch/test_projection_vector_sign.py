@@ -13,7 +13,7 @@ class EncounterSign(unittest.TestCase):
         abstract = (root/'sections/abstract.tex').read_text(encoding='utf8')
         self.assertIn(f"{data['right', 25]['quiet']:,} complete three-window encounters with quiet controls, "
                       f"{p['n']} acquired warnings under both shifts", abstract)
-        self.assertIn(f"{p['right']} rightward and {p['forward']} forward trials", abstract)
+        self.assertIn(f"At 14~s the counts were {p['forward']} and {p['right']}", abstract)
         methods = (root/'sections/statistics.tex').read_text(encoding='utf8')
         results = (root/'sections/results.tex').read_text(encoding='utf8')
         outline = (root/'outline.tex').read_text(encoding='utf8')
@@ -23,7 +23,7 @@ class EncounterSign(unittest.TestCase):
         self.assertIn(f"both signs in {p['both']} encounters, the rightward sign alone in "
                       f"{p['only_right']} and the forward sign alone in {p['only_forward']}", results)
         self.assertIn("It missed both in one", results)
-        self.assertIn(f"same {p['n']} encounters that warned under both shifts "
+        self.assertIn(f"Correct sign at 14~s in the same {p['n']} encounters that warned under both shifts "
                       f"& {p['forward']} & {p['right']}", outline)
 
     def test_identical_warned_encounters(self):

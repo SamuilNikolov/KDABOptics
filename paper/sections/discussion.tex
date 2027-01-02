@@ -1,34 +1,34 @@
 \subsection{What a warning establishes}
 At 25~m rightward every usable window warned, yet nearly three in ten windows lacked a comparison. Larger shifts can move reports outside the image (Fig.~\ref{fig:response}C).
 
-The final sign comparison used all three windows in 498 of 2,971 complete quiet encounters.
+The forward warning came later in 380 of the 498 pairs. Comparing both fits at 6~s reduced the forward advantage from 116 correct signs to 12. Inclusion still depended on later observations.
 
-For fixed rank-two $A$, a shift $\mathbf h$ changes $\mathbf z$ by $A\mathbf h$ and the estimate by $GA\mathbf h=\mathbf h$. Yet nearly parallel bearing planes left substantial uncertainty even with exact bearings.
+For fixed rank-two $A$, a shift $\mathbf h$ changes the estimate by $GA\mathbf h=\mathbf h$. Nearly parallel bearings can still leave large errors.
 
-Equation~(\ref{eq:bearing}) measures one horizontal component. In the oblique view a forward shift changed it by a median magnitude of 15.74~m. At zero pitch and roll, height leaves $X_i/Z_i$ unchanged. With small tilts the horizontal score missed nearly all height errors.
+In the oblique view a 25~m forward shift changed~(\ref{eq:bearing}) by a median magnitude of 15.74~m. At zero pitch and roll, height leaves $X_i/Z_i$ unchanged. With small tilts the horizontal score missed nearly all height errors.
 
 \subsection{Limits on a detectable displacement}
-After inspecting the curves we required two-thirds coverage, excluding 100~m rightward at any threshold. Could a single threshold flag at least 90\% of usable windows at 25~m while warning on at most 5\% of usable controls?
+We required two-thirds coverage after inspecting the curves. This excluded 100~m rightward. Could one threshold flag 90\% of usable windows at 25~m with at most 5\% control warnings?
 
 The 5\% limit permits 555 warnings in 11,102 controls. The threshold must exceed the 556th largest control score. At 25~m the maximum warning counts were 1,196 forward (10.77\%) and 11,102 rightward, including existing warnings. These bounds depend on the observed control scores.
 
 With the boundary fixed, 57 of 64 repeats met the pooled 5\% limit. Mean control rates were 4.65\% pooled and 9.67\% by passage. On complete encounters the rates averaged 3.09\% per window and 8.25\% per encounter. All 64 repeats met the limit per window and none per encounter.
 
 \subsection{Report age and viewing geometry}
-In level flight at constant velocity, delay and an equivalent rearward displacement agree from every viewpoint. Table~\ref{tab:epoch} compares known and estimated epochs. Table~\ref{tab:ageinfo} concerns age measurements. In~(\ref{eq:ageinfo}) independent variance decreases as $1/n$ but a common offset persists. Ignoring it understates uncertainty. The 5\% timing limit does not constrain camera warnings.
+In level flight at constant velocity, delay and an equivalent rearward displacement agree from every viewpoint. In~(\ref{eq:ageinfo}) independent variance decreases as $1/n$ but a common offset persists. The 5\% timing limit does not constrain camera warnings.
 
 Requiring four quiet controls increased the forward contrast for new warnings by 0.36 percentage points on average. For 25~m rightward every matched window warned at both ages under both rules in all repeats. Only the controls changed the count of new rightward warnings.
 
 With the camera east of a northbound flight, delay opposes a leftward shift on approach and a rightward shift on recession (Fig.~\ref{fig:bearing}). Travel in 100~ms divided by midpoint range was $0.1/43$. At equal aspect 25~m subtended a smaller angle on faster paths. Table~\ref{tab:margins} cannot isolate an effect of speed.
 
-The larger correction requested an earlier image, favoring forward warnings. It also gave the closer alignment more often. The pooled increase in forward warnings thus depended on the relative sizes of the two groups.
+The larger correction more often gave the closer alignment. It requested an earlier image, favoring forward warnings.
 
-All nine passages shared motion with detector development. We will render both views in Fig.~\ref{fig:ideal}, select tracks independently and compare forward gains on matched quiet controls.
+We will render both views in Fig.~\ref{fig:ideal}, select tracks independently and compare forward gains on matched quiet controls.
 
 \subsection{Proposed rooftop measurements}
-We propose continuous fixed-lens video and passive ADS-B reception at MicaPlex. Field validation is pending.
+We propose fixed-lens video and passive ADS-B reception at MicaPlex. Field validation is pending.
 
-\emph{Geometry and timing.} We will survey the optical center and landmarks in one reference frame. Using the same pose as for aircraft, we will subtract measured from projected coordinates at withheld center and edge points before and after recording. Missing residuals or norms above $f/1000$ pixels preclude precision analysis. This test cannot bound aircraft position error.
+\emph{Geometry and timing.} We will survey the optical center and landmarks in one frame. Using the fixed rooftop camera pose, we will compare projected and measured positions of withheld center and edge points before and after recording. Missing residuals or norms above $f/1000$ pixels preclude precision analysis. This check cannot bound aircraft position error.
 
 Cloete et al.\ estimated a 0.3~s reference lag that may have affected calibration~\cite{cloete}. We will calibrate pointing and time independently of aircraft. Timed transitions will bracket each recording with at least two interior checks. Our proposed 25~ms allowance includes row timing. Only 26.7\% of simulated matches fell within 25~ms of the position epoch.
 
@@ -44,7 +44,7 @@ A documented applicability time or independent age bounds at first receipt must 
 \]
 Both intervals must lie between the end of track selection and the earliest possible receipt. Receipt uncertainty must preserve the choice of update.
 
-We will test the recorded frame nearest the epoch midpoint and the nearest on the selected track. Ties favor earlier frames. Both must pass. Both report conditions will use the track observation.
+The nearest recorded frame and the nearest track observation to the epoch midpoint must both qualify. Ties favor earlier frames. Both report conditions use the track observation.
 
 For receipt at $3.800\pm0.002$~s and age 292 to 308~ms the epoch is in $[3.490,3.510]$~s. An exposure at $3.515\pm0.025$~s qualifies. Moving its midpoint 1~ms later violates the bound. A third pair can reverse a warning based on two. We will check the decision itself over the admissible times.
 

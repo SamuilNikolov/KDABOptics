@@ -336,10 +336,36 @@ class Tables(unittest.TestCase):
                             for k in ('forward_correct', 'right_correct'))
         self.assertIn(f'Of {total:,} complete three-window encounters with quiet controls, '
                       f'{n} acquired warnings under both shifts', abstract)
-        self.assertIn(f'Separate fits to the full encounters recovered the sign in '
-                      f'{lateral} rightward and {forward} forward trials', abstract)
+        self.assertIn(f'At 14~s the counts were {forward} and {lateral}', abstract)
         self.assertIn(f'In the {n} encounters with new warnings under both shifts, the final fit '
                       f'gave the correct sign in {forward} forward and {lateral} rightward trials', results)
+
+    def test_direction_at_warning_and_common_cutoffs(self):
+        from .projection_vector_first import TABLE, GROUPS, TIMES, read, summarize
+        cells, joint, _ = summarize(read(TABLE), read(GROUPS))
+        def source(section):
+            return (ROOT/'paper/sections'/(section+'.tex')).read_text(encoding='utf8')
+        f, r = cells['forward'], cells['right']
+        n = f['n']
+        a, b, c = [cells[t]['n'] for t in TIMES]
+        six = joint['six']['CC'] + joint['six']['CI']
+        later = joint['later']['CC'] + joint['later']['IC']
+        self.assertIn('each displaced stream through each window close (6, 10 and 14~s)', source('statistics'))
+        self.assertIn(f"correct in {f['first']} forward and {r['first']} rightward trials. "
+                      f"At 14~s the counts were {f['final']} and {r['final']}", source('abstract'))
+        self.assertIn(f"{f['first']} forward and {r['first']} rightward signs were correct. "
+                      f"All {n} rightward trials warned at 6~s. Forward warnings first occurred at 6, 10 and 14~s "
+                      f"in {a}, {b} and {c} trials. At 6~s the forward fit gave {six} correct signs. "
+                      f"At the first forward warning the rightward fit gave {later}", source('results'))
+        self.assertIn(f"The forward warning came later in {b+c} of the {n} pairs. Comparing both fits at 6~s "
+                      f"reduced the forward advantage from {f['first']-r['first']} correct signs to "
+                      f"{six-r['first']}", source('discussion'))
+        self.assertIn(f"In the {n} paired encounters", source('conclusion'))
+        self.assertGreater(f['first'], r['first'])
+        self.assertLess(f['final'], r['final'])
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        self.assertIn(f"correct in {f['first']} forward and {r['first']} rightward trials. The forward "
+                      f"warning came later in {b+c} encounters. At 6~s the counts were {six} and {r['first']}", outline)
 
     def test_outline_populations_and_column_order(self):
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
