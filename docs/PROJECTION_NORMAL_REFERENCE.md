@@ -84,6 +84,8 @@ Here zero estimates the **report** component at the same first warning. The fina
 
 For forward shifts, zero fell within 5 m in 650 of 1,098 warnings against the report target, compared with [all 1,098](PROJECTION_NORMAL.md#would-reporting-zero-also-meet-the-criterion) against the imposed component alone. The same measurement was closer than zero to the report target in 995 warnings (90.62%). These are conditional comparisons. Only 1,098 of the 5,280 forward replays warned.
 
+The [control comparison](PROJECTION_NORMAL_CONTROL.md) shows why the counts above include warnings that also occurred in the unshifted stream. The archive replay below now verifies that joint table as well.
+
 ## Reproduction
 
     python -B -S -m airwatch.projection_normal_reference

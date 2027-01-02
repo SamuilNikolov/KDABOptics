@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from . import projection_normal_control as control
 from .distinct_study import read as archive
 from .field_scale import digest
 from .pixel_clock import GRID, RECEIPTS
@@ -74,7 +75,7 @@ def compare_tails(tails, ellipse):
     return Counter(t for _, t in joined)
 
 
-def visit(dbs, radio, trajectory, view, passage, config, counts, samples):
+def visit(dbs, radio, trajectory, view, passage, config, counts, samples, selection):
     origin, blocks, vectors, bearings = dbs
     camera, = origin.execute('SELECT camera FROM views WHERE id=?', (view,)).fetchone()
     eye = np.asarray(json.loads(camera)['cameras']['cam0']['enu'][:2], dtype=float)
@@ -95,6 +96,7 @@ def visit(dbs, radio, trajectory, view, passage, config, counts, samples):
     clause = " WHERE id=? AND clock='shared' AND axis=? AND shift=?"
     lateral = {}
     tails, ellipse = {a: set() for a in ARMS}, {}
+    unshifted = None
     for arm, (axis, m) in ARMS.items():
         key = view, axis, m
         masks, _, _ = cases(origin, blocks, vectors, view, axis, m)
@@ -112,6 +114,8 @@ def visit(dbs, radio, trajectory, view, passage, config, counts, samples):
         require(np.array_equal(masks, base) and np.array_equal(keep, np.isfinite(z)))
         delta, = origin.execute('SELECT delta FROM trials'+clause, key).fetchone()
         codes = windows(masks, unpack(delta, '<f8', 96, 3, 2))
+        if arm == 'control':
+            unshifted = codes
         decisions = list(measure(codes, b, z, keep))
         counts.update((arm, cutoff(s), '-', '-', '-', '-') for s in codes if 'W' not in s)
         pos = all_positions[CASES.index((axis, m)), ..., :2]
@@ -130,7 +134,13 @@ def visit(dbs, radio, trajectory, view, passage, config, counts, samples):
             for history, record in zip(at, obs, strict=True):
                 if abs(record[1]) > 5:
                     tails[arm].add((history, str(6+4*j)))
-                counts[arm, str(6+4*j), *map(str, comparison(record[0], record[1], record[-1]))] += 1
+                bins = tuple(map(str, comparison(record[0], record[1], record[-1])))
+                counts[arm, str(6+4*j), *bins] += 1
+                if arm in control.ARMS:
+                    # Attach the control only after measuring and scoring the displaced pairs.
+                    timing = control.classify(unshifted[history], codes[history])
+                    require(timing[0] == str(6+4*j))
+                    selection[arm, *timing, *bins[:2]] += 1
             samples[arm].append(obs)
             paired.append(obs)
         if axis == 'right':
@@ -156,6 +166,7 @@ def statistics(samples):
 
 def reconstruct(root):
     populations, samples = defaultdict(Counter), defaultdict(list)
+    selections = defaultdict(Counter)
     overlap = Counter()
     recordings = 0
     clock, path = root/'pixel-clock-v1.sqlite', root/'vectors-v1.sqlite'
@@ -165,7 +176,8 @@ def reconstruct(root):
         require(digest(path) == meta(radio)['hashes']['vectors'] == meta(dbs[0])['hashes']['vectors'])
         for view, passage, config, _ in views:
             stop()
-            joined = visit(dbs, radio, trajectory, view, passage, config, populations[passage], samples)
+            joined = visit(dbs, radio, trajectory, view, passage, config, populations[passage], samples,
+                           selections[passage])
             recordings += bool(joined)
             overlap.update(joined)
     cells = read('projection_vector_overlap')
@@ -180,25 +192,30 @@ def reconstruct(root):
     positions = {(int(r['scheduled']), int(r['control_warn'])): i
                  for i, r in enumerate(read('projection_vector_ellipse_groups'), 1)}
     require(len(positions) == len(populations) == 9)
-    rows = []
-    for c in populations.values():
+    rows, selected = [], []
+    for passage, c in populations.items():
         scheduled = sum(n for k, n in c.items() if k[0] == 'control')
         warned = sum(n for k, n in c.items() if k[0] == 'control' and k[1].isdigit())
         pos = positions[scheduled, warned]
         rows.extend(dict(zip(KEYS, (pos, *k), strict=True), encounters=n) for k, n in c.items())
-    return sorted(rows, key=lambda row: tuple(row[k] for k in KEYS)), list(statistics(samples))
+        selected.extend(dict(zip(control.KEYS, (pos, *k), strict=True), encounters=n)
+                        for k, n in selections[passage].items())
+    rows.sort(key=lambda row: tuple(row[k] for k in KEYS))
+    selected.sort(key=lambda row: tuple(row[k] for k in control.KEYS))
+    return rows, list(statistics(samples)), selected
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('archives', type=Path)
-    parser.add_argument('--write', type=Path, help='fresh folder for two aggregate tables')
+    parser.add_argument('--write', type=Path, help='fresh folder for three aggregate tables')
     args = parser.parse_args()
     outputs = reconstruct(args.archives)
-    report(*outputs)
+    report(*outputs[:2])
+    control.report(outputs[2])
     if args.write:
         args.write.mkdir(exist_ok=False)
-    for name, rows in zip((TABLE, SUMMARY), outputs, strict=True):
+    for name, rows in zip((TABLE, SUMMARY, control.TABLE), outputs, strict=True):
         if args.write:
             with (args.write/(name+'.csv')).open('x', encoding='utf8', newline='') as stream:
                 writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator='\n')
