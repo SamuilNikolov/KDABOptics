@@ -24,6 +24,8 @@ The abstract and Sections III-E and V-I now distinguish the timing and target ob
 
 A simulated fixed camera on the MicaPlex roof overlooks Daytona Beach International Airport. The optical tracker selects an aircraft without consulting the reports. The experiment projects simulated 1 Hz positions into the camera image and displaces copies of the reports while keeping the images, report noise and timing paired.
 
+The [measurement audit](OPTICAL_MEASUREMENT.md) traced both detector configurations to the archived replay. Removing type calls after detection preserved the 40 selections per profile, 16,203 Guarded observations and 16,182 Silhouette observations. The audit checks selection independence from the type call. Identification of the actual aircraft remains a separate question.
+
 * **Coverage and controls.** Of 15,840 scheduled four-report windows, 11,102 were usable. There were 756 warnings without displacement, or 6.81% of usable windows. Unavailable windows have no decision. [Primary comparison](REPORT_PROJECTION.md)
 * **Direction.** A 25 m rightward displacement triggered 10,346 new warnings, compared with 920 forward. This ordering held on all nine passages in 64 further simulations of report errors, losses and jitter. The camera viewed the aircraft nearly along their course. [Passage sensitivity](PROJECTION_MIX.md)
 * **Repeated renderings.** Among 894 windows with identical reports, identical exposure times and quiet controls across five settings, 878 warned for a 25 m rightward displacement and remained quiet for a 25 m forward displacement in every setting. Those 878 represent 27.7% of 3,168 scheduled comparisons and only three passages. [Matched outcomes](PROJECTION_SKY_OVERLAP.md)

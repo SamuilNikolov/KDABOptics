@@ -149,6 +149,27 @@ class Tables(unittest.TestCase):
         self.assertIn(f"{recordings} recordings gave {replays:,} replays", methods)
         self.assertIn(f"{windows:,} scheduled windows per displacement", methods)
 
+    def test_optical_supplement(self):
+        body = (ROOT/'docs/OPTICAL_MEASUREMENT.md').read_text(encoding='utf8')
+        with (ROOT/'docs/metrics/single_replay.csv').open(encoding='utf8') as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual(sorted(r['profile'] for r in rows), ['bundled', 'guarded'])
+        for r in rows:
+            self.assertEqual(r['shared'], r['archived'])
+            self.assertEqual(r['common'], r['exact'])
+            self.assertIn(f"{int(r['common']):,} exposures for each profile", body)
+            n = r['common_locks']
+            m = int(r['common_points'])
+            if r['profile'] == 'guarded':
+                self.assertIn(f"Guarded selected a track in {n} of {r['recordings']} recordings "
+                              f"and retained {m:,}", body)
+            else:
+                self.assertIn(f"Silhouette selected a track in {n} and retained {m:,}", body)
+        with (ROOT/'docs/metrics/training_phase.csv').open(encoding='utf8') as f:
+            overall, = (r for r in csv.DictReader(f) if r['group'] == 'all')
+        self.assertIn(f"{int(overall['training_frames']):,} cached examples from "
+                      f"{overall['training_clips']} clips", body)
+
     def test_schedule_and_tracking_sensitivity(self):
         design = (ROOT/'paper/sections/design.tex').read_text(encoding='utf8')
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')

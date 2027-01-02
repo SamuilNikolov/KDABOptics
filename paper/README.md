@@ -8,6 +8,8 @@ The [abstract](sections/abstract.tex) separates two questions. The first asks ho
 
 ## Verify the published evidence
 
+The [optical methods supplement](../docs/OPTICAL_MEASUREMENT.md) traces Section III-B from image differencing through the anchor fit and track selection. It includes numerical examples with synthetic inputs and a separate check against the private camera replay.
+
 From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11 or later. This command uses only the standard library. It checks all six numerical tables, the inputs and geometry of the three figures, the timing comparisons, citation order, internal references and agreement between the LaTeX files and the downloadable archive. Failed or skipped checks give a nonzero exit status.
 
 The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.
