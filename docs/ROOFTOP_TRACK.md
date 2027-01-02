@@ -9,6 +9,8 @@ python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json 
 python -B -S -m unittest airwatch.test_rooftop_track airwatch.test_rooftop_paired
 ~~~
 
+Version 3 adds a [score check](ROOFTOP_SCORE.md). It retains all the index checks below and recomputes both scores from the supplied image coordinates. Version 2 still accepts externally supplied scores.
+
 ## Freeze the observations before examining coordinates
 
 Use the [version 2 manifest](ROOFTOP_EPOCH.md) and [timestamp register](ROOFTOP_SOURCES.md). For each entry retain the complete sequence of detections on the chosen track, independently of the radio positions and any imposed displacement. Select the track with a strict lead and at least 15 appearances in the first two seconds. A tie or failure to select a track leaves the sequence empty. A reviewer must check the selection against the other tracks. The chosen track alone cannot establish that it led or that it followed the intended aircraft.

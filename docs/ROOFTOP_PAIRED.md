@@ -11,6 +11,8 @@ python -B -S -m unittest airwatch.test_rooftop_paired
 
 Use the [indexed outcomes](ROOFTOP_TRACK.md) for the pilot. The version 1 example below checks counts and masks only. Version 2 verifies the contributing exposure on the selected track as well.
 
+Use the [version 3 check](ROOFTOP_SCORE.md) when rectified anchors and projected positions are available. It verifies report keys and scores in addition to the exposure indices. All three examples are constructed.
+
 ## Inputs and ordering
 
 Use the version 2 manifest and timing source register for all splits, plus one private outcomes file in the form of the [constructed example](examples/synthetic_rooftop_paired.json). Keep field files under the ignored Results directory. The command reads the three files locally and prints only counts, rates and fixed categories. Do not publish small field groups without a separate disclosure review.

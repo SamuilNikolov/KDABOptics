@@ -171,6 +171,8 @@ For the [unavailable controls](../docs/PROJECTION_SUPPORT.md) in Section V-A, [t
 
 The [indexed pilot rehearsal](../docs/ROOFTOP_TRACK.md) checks the exposure assigned to each declared report. The timing rule is applied to the recording and to the selected track. Frame indices and report membership are checked separately from the warning itself. The test data are synthetic.
 
+The [score rehearsal](../docs/ROOFTOP_SCORE.md) checks Eq. (4) on the frames and updates selected under the proposed protocol in Section VI-D. The version 3 example reproduces the indexed outcomes from pixel coordinates and the focal length. The projections are constructed inputs. The example verifies the arithmetic and report membership only.
+
 ## Reading the signed timing result
 
 Sections IV-G and V-I compare the two extreme estimates obtained after one omission. The [outline](outline.pdf) reports net differences among 7,089 windows with the same reports, quiet controls and unequal timing errors. For each window we compared the mean absolute interval from simulated position time to selected exposure across its contributing reports. We made the timing comparison after fixing both sets of decisions. In the [paired results](../docs/PROJECTION_OMIT.md#reversing-the-direction-of-displacement) the closer alternative alone warned in 126 forward and 46 rearward comparisons. The farther alone warned in 89 and 98, respectively. Section VI-C relates these counts to the earlier image requested by a larger correction.

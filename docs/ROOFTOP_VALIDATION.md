@@ -55,6 +55,8 @@ Report timing coverage, exposure selection and warning stability separately. The
 
 Use the [indexed exposure check](ROOFTOP_TRACK.md). Freeze every detection on the selected track before comparing reported positions. Check the nearest exposure to the midpoint of the position interval first on the recording and again on that track, choosing the earlier frame on a tie. Require both choices to pass the timing test. Use the selected observation in both conditions. Two such pairs in a window suffice for timing coverage. The [nearest exposure test](ROOFTOP_EPOCH.md#does-the-nearest-exposure-stay-the-same) checks whether competing frames could alter the choice.
 
+For the nominal alignment, use the [projected score check](ROOFTOP_SCORE.md) to verify each warning against the indexed optical anchors, selected updates and both sets of projected coordinates. Retain all eligible updates even when one projection falls outside the image. Verify visibility and the imposed displacement separately from the score arithmetic.
+
 When a timing error is shared, apply one offset consistently to every affected comparison. Use the [timestamp solver](ROOFTOP_INTERVAL.md) to test nearest-exposure ties, tolerance and eligibility boundaries, and a point between successive boundaries using the measured exposure times. Recompute the decision using every contributing pair. The [simulated interval analysis](PROJECTION_INTERVAL.md) found changes even when both endpoints and the nominal alignment agreed. Report missing support separately from changes in the warning. Keep errors outside the common offset model explicit.
 
 ## 5. Report encounters before windows

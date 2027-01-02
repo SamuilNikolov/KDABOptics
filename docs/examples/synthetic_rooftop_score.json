@@ -1,0 +1,90 @@
+{
+  "version": 3,
+  "condition": "forward_25m",
+  "fixed_track_and_exposures": true,
+  "entries": [
+    {
+      "recording": "test-camera",
+      "flight": "test-flight",
+      "windows": [
+        {
+          "control": {
+            "mask": 7,
+            "score": 4,
+            "frames": [25, 35, 45, null]
+          },
+          "forward": {
+            "mask": 7,
+            "score": 5,
+            "frames": [25, 35, 45, null]
+          }
+        },
+        {
+          "control": {
+            "mask": 3,
+            "score": 5,
+            "frames": [65, 75, null, null]
+          },
+          "forward": {
+            "mask": 3,
+            "score": 4,
+            "frames": [65, 75, null, null]
+          }
+        },
+        {
+          "control": {
+            "mask": 7,
+            "score": 4,
+            "frames": [105, 115, 125, null]
+          },
+          "forward": {
+            "mask": 11,
+            "score": 6,
+            "frames": [105, 115, null, 135]
+          }
+        }
+      ],
+      "track_frames": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 25, 35, 45, 65, 75, 105, 115, 125, 135],
+      "anchors_px": [
+        [800, 500],
+        [802, 501],
+        [804, 502],
+        [806, 503],
+        [808, 504],
+        [810, 505],
+        [812, 506],
+        [814, 507],
+        [816, 508],
+        [818, 509],
+        [820, 510],
+        [822, 511],
+        [824, 512],
+        [826, 513],
+        [828, 514],
+        [850, 525],
+        [870, 535],
+        [890, 545],
+        [930, 565],
+        [950, 575],
+        [1010, 605],
+        [1030, 615],
+        [1050, 625],
+        [1070, 635]
+      ],
+      "projections_px": [
+        {"key": "pos1", "control": [882, 513], "forward": [874, 545]},
+        {"key": "pos2", "control": [902, 547], "forward": [894, 579]},
+        {"key": "pos3", "control": [922, 545], "forward": [914, 577]},
+        null,
+        {"key": "pos5", "control": [978, 597], "forward": [930, 613]},
+        {"key": "pos6", "control": [950, 607], "forward": [950, 591]},
+        null,
+        null,
+        {"key": "pos9", "control": [1026, 605], "forward": [1010, 653]},
+        {"key": "pos10", "control": [1062, 615], "forward": [1030, 663]},
+        {"key": "pos11", "control": [1098, 625], "forward": null},
+        {"key": "pos12", "control": null, "forward": [1070, 683]}
+      ]
+    }
+  ]
+}
