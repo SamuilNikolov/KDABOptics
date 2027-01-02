@@ -131,6 +131,8 @@ At the oblique site, 100 ms of unreported age also [changed warnings for lateral
 
 The [threshold margin check](VIEW_AGE_MARGIN.md) traced all these changes to the four paths with greater speed and longer midpoint range. For the opposed shift the nominal score had a median of 6.16 on those paths and 11.57 on the other six. The change in the residual vector had a median length of about 1.46 units in both groups.
 
+The [image localization plan](VIEW_LOCALIZATION_PLAN.md) asks whether the advantage of the oblique analytical view survives a bounded error in the image point. The [calculation](../airwatch/view_localization.py) tests whether the same perturbation can keep the original reports quiet and make the displaced reports warn. It assumes fixed observations and cannot establish tracking performance on the ten paths.
+
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [version 2 timing example](ROOFTOP_EPOCH.md) derives a position interval per update from a separate timestamp or an independent bound on age at first receipt. All examples are synthetic. An independent reference trajectory is necessary for absolute position errors.
 
 The [portable archive check](../paper/README.md#check-that-the-pdf-downloads-match-the-source-archive) reproduced the twelve manuscript pages and the outline from the published ZIP in a clean offline build. All thirteen page images matched at 120 dpi.

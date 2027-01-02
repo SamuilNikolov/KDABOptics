@@ -199,6 +199,8 @@ To check a local rebuild, run `python -B paper/build.py Results/CheckA --source-
 
 ## What a new camera comparison would measure
 
+The [image localization analysis plan](../docs/VIEW_LOCALIZATION_PLAN.md) asks how far the analytical difference between sites can move when the same bounded image error affects original and shifted reports. The [geometric checks](../airwatch/test_view_localization.py) run without NumPy using `python -B -S -m unittest airwatch.test_view_localization`.
+
 Sections IV-I, V-L and VI-C distinguish two questions. The nine simulated passages compare a rightward and a forward shift in the same recorded view. The [analytical calculation](../docs/VIEW_GEOMETRY.md) holds the forward shift fixed and compares sites on ten different paths. The two percentage point differences use different samples and timing corrections. Subtracting them would have no direct interpretation.
 
 The [paired transitions](../docs/VIEW_DIRECTION.md) in Section V-L compare two separate displacements. In 2,015 of the 2,045 windows that gained a forward warning at the oblique site, the rightward displacement still triggered a warning at both sites. Those counts require both controls to be quiet. The [signed distance](../docs/VIEW_BEARING.md) instead uses all 2,843 usable windows, including control warnings. Its 15.74 m median absolute change came from a purely forward shift, with no added lateral error. The bearing was exact. A single bearing measures displacement normal to the line of sight, which generally differs from displacement normal to the course.
