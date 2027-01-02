@@ -18,7 +18,7 @@
 Selecting a track near the reported position could hide the error under investigation. We selected one track from imagery alone and withheld a decision on ties. The camera framed one intended aircraft.
 
 \parthead{II}{Observation model}
-Motion along the viewing ray leaves the image position unchanged. Report age can also mask a displacement. On a straight approach at 70~m/s, an unaccounted delay of 100~ms offsets a 7~m forward shift.
+At 70~m/s on a straight approach, 100~ms of extra report age masks a 7~m forward shift.
 
 \parthead{III}{Simulation and paired comparisons}
 A simulated rooftop camera at Daytona Beach International Airport supplied 55 recordings of nine nearly head-on passages. All nine shared motion with detector development. We reused 864 simulated report histories across the recordings. Stereo projections of other aircraft supplied 480 pooled age estimates.
@@ -44,7 +44,7 @@ Correct sign at 14~s, same 498 encounters with both warnings & 368 & 459\\
 
 \textbf{Detection.} The rightward shift produced more new warnings on all nine passages. The difference was 59.51 percentage points of scheduled windows (50.98--64.65 after single omissions). Over 64 repeats with new reports it averaged 59.74 points (standard deviation 0.36), or 51.40 points with equal passage weights. Five recordings supplied 391 of 756 unshifted warnings. Six supplied 519 of 920 new forward warnings.
 
-\textbf{Direction.} In the 498 paired encounters the first fit at a warning gave 402 correct forward and 286 correct rightward signs. The forward warning came later in 380 encounters. With exact bearings, median absolute errors on unshifted encounters were 71.58~m along the mean bearing and 1.09~m across it.
+\textbf{Direction.} Per scheduled replay the rightward shift gave more warnings with the correct sign on eight passages and tied on one. Among warnings its fraction correct was lower on six. In the 498 paired encounters the first fit at a warning gave 402 correct forward and 286 correct rightward signs. The forward warning came later in 380 encounters.
 
 \textbf{Attribution.} An ideal observer knew the trajectory, nominal position epochs and error covariance. Over twelve scheduled receipts, the probability of distinguishing 100~ms of extra age from nominal timing was 91.14\%. Against a rearward shift proportional to horizontal speed it was 50.56\%. Each comparison assumed equal prior probabilities.
 
@@ -56,5 +56,5 @@ On ten other paths with exact image points, a 25~m forward shift gave 160 new wa
 For the proposed MicaPlex rooftop test, survey the camera, bound the exposure and report times independently and verify aircraft identity without using the discrepancy. Retain unmatched observations in the coverage counts.
 
 \parthead{VII}{Conclusion}
-The camera was more sensitive to lateral shifts on these approaches. A discrepancy alone cannot establish spoofing.
+With exact bearings, median absolute errors on complete unshifted encounters were 71.58~m along the mean bearing and 1.09~m across it. A discrepancy alone cannot establish spoofing.
 \end{document}

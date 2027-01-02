@@ -1,6 +1,8 @@
 \subsection{What a warning establishes}
 At 25~m rightward every usable window warned, yet nearly three in ten windows lacked a comparison. Larger shifts can move reports outside the image (Fig.~\ref{fig:response}C).
 
+On the last passage in Fig.~\ref{fig:sign}, all ten forward warnings gave the correct sign. The other 950 replays gave no forward warning. The rightward shift triggered a warning in all 960 replays and the fit gave 706 correct signs. Conditioning on a warning thus reversed the comparison on this passage.
+
 The forward warning came later in 380 of the 498 pairs. Comparing both fits at 6~s reduced the forward advantage from 116 correct signs to 12. Inclusion still depended on later observations.
 
 For fixed rank-two $A$, a shift $\mathbf h$ changes the estimate by $GA\mathbf h=\mathbf h$. Nearly parallel bearings can still leave large errors.
@@ -54,4 +56,6 @@ In simulation we rotated both displacement axes by a common angle of $0^\circ$, 
 
 Of 920 forward gains at zero, 59 persisted at all nine angles. Each pixel coordinate is a ratio of quadratics in $\tan(\alpha/2)$ for rotation $\alpha$. With positive depth coefficients, ratios of corresponding Bernstein coefficients bound each coordinate. We bisected the interval to bound the mean residual in~(\ref{eq:score}). Only 58 gains persisted throughout $\pm10^\circ$, compared with 732 throughout $\pm1^\circ$. All 10,346 rightward gains persisted throughout $\pm10^\circ$. Actual course errors remain unknown.
 
-\emph{Evaluation.} Gains and losses require identical reports. We will compare pooled rates per scheduled window with flight and session means and report gains on common quiet controls. Estimating absolute errors and false alarm rates requires independently timed reference trajectories of known accuracy.
+\emph{Evaluation.} Gains and losses require identical reports. We will compare pooled rates per scheduled window with flight and session means and report gains on common quiet controls. For each imposed shift we will record the time of the first warning, the number of usable pairs and the sign of the estimate at that time. We will distinguish missing coverage, a quiet decision and a warning with the wrong sign.
+
+A shift added to a received report gives a known change relative to that report. It leaves the original position and timing errors unknown. Estimating absolute errors and false alarm rates requires independently timed reference trajectories of known accuracy.

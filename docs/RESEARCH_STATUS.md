@@ -10,7 +10,7 @@ In the [498 complete encounters](PROJECTION_VECTOR_SIGN.md) with new warnings un
 
 On the [full schedule](PROJECTION_VECTOR_SCHEDULE.md), the first warning gave the correct sign in 691 of 5,280 forward replays (13.09%) and 2,401 of 5,280 rightward replays (45.47%). These counts include controls that warned at the same or an earlier time. In 602 unshifted replays at least one window warned. A further 1,441 had no usable window.
 
-The [passage breakdown](PROJECTION_VECTOR_SCHEDULE.md#how-much-did-pooling-conceal) shows why the two pooled fractions among warnings can be misleading. The forward counts ranged from one correct sign in 99 warnings on one passage to ten in ten on another. Rightward trials gave more warnings with the correct sign on eight of nine passages, with one tie. The difference per scheduled replay fell from 32.39 to 26.12 percentage points with equal passage weights.
+[Figure 3](../paper/manuscript.pdf#page=8) compares [passage rates](PROJECTION_VECTOR_SCHEDULE.md#how-much-did-pooling-conceal) with and without conditioning on a warning. A rightward shift yielded a warning with the correct sign more often on eight passages and equally often on one. Among replays that warned, the rightward fraction was lower on six passages. On one passage all ten forward warnings gave the correct sign, but the other 950 replays had no forward warning. The rightward shift gave 706 correct signs in 960 warnings. This comparison uses each stream's first warning.
 
 The [one-page outline](../paper/outline.pdf) separates new warnings per window and per encounter, signs at first warning across the full schedule and signs at the end of the paired encounters. It identifies the information available to the ideal observer and distinguishes the ten additional paths with exact image points from the proposed rooftop test.
 
@@ -133,13 +133,13 @@ The [threshold margin check](VIEW_AGE_MARGIN.md) traced all these changes to the
 
 The next evaluation needs unseen rendered paths and a [synchronized rooftop pilot](ROOFTOP_VALIDATION.md). Section VI-D proposes using withheld landmarks, independent timing checks, blinded track review and explicit counts of missing observations. The [version 2 timing example](ROOFTOP_EPOCH.md) derives a position interval per update from a separate timestamp or an independent bound on age at first receipt. All examples are synthetic. An independent reference trajectory is necessary for absolute position errors.
 
-The [portable archive check](../paper/README.md#check-that-the-pdf-downloads-match-the-source-archive) reproduced the eleven manuscript pages and the outline from the published ZIP in a clean offline build. All twelve page images matched at 120 dpi. An older revision with the same page counts failed the comparison.
+The [portable archive check](../paper/README.md#check-that-the-pdf-downloads-match-the-source-archive) reproduced the twelve manuscript pages and the outline from the published ZIP in a clean offline build. All thirteen page images matched at 120 dpi.
 
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.
 
-All eleven manuscript pages and the one-page outline were inspected after compilation. The source package includes all three vector figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,143 aggregate rows across 15 tables and three evidence plot inputs. The following focused checks cover the paper, recording schedule and track-selection analyses. Replaying individual optical observations requires the private archives.
+All twelve manuscript pages and the one-page outline were inspected after compilation. The source package includes four vector figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,143 aggregate rows across 15 tables and three original evidence plot inputs. Separate [figure tests](../airwatch/test_projection_figure.py) check the nine passage contrasts and summary rows in Fig. 3. Replaying individual optical observations requires the private archives.
 
 ~~~powershell
 python -B -S -m airwatch.paper_audit

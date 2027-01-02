@@ -14,6 +14,8 @@ Section IV-E specifies the window cutoffs. Sections V-G and VI-A describe the re
 
 The [passage breakdown](../docs/PROJECTION_VECTOR_SCHEDULE.md#how-much-did-pooling-conceal) gives each passage its own denominator. The [calculation](../airwatch/projection_vector_schedule.py) reports equal means and separates the contribution of warning frequency from that of the sign among warnings. The same command checks that correct and incorrect counts in the [complete quiet subset](../docs/metrics/projection_vector_first_groups.csv) fit inside the counts on the full schedule.
 
+In [Fig. 3](../airwatch/projection_sign_figure.py), each horizontal row gives one passage, ordered by the difference in correct signs per scheduled replay. Both panels plot rightward minus forward differences on the same scale. Squares denote negative differences, circles positive differences or a tie. The last two rows compare pooling with an equal mean of passage rates. Section VI-A explains the result for the passage with ten forward warnings in 960 replays. The [checks](../airwatch/test_projection_figure.py) verify the data order, denominators, signs, rounding and manuscript claims. Regenerate the plot with `python -B -m airwatch.projection_sign_figure Results/FirstSigns.pdf` using a fresh output name.
+
 ## Verify the published evidence
 
 Section III-E explains how incomplete observations supplied all 480 corrections in the outline. The [numerical checks](../airwatch/test_paper_tables.py) verify the 642 usable turn combinations and the split between three and four contributing aircraft.
@@ -34,17 +36,17 @@ The [paired sign table](../docs/metrics/projection_vector_sign_paired.csv) retai
 
 Section VI relates these results to the proposed [rooftop protocol](../docs/ROOFTOP_VALIDATION.md). The [timing example](../docs/ROOFTOP_EPOCH.md) derives the interval from age and receipt bounds. The public checks evaluate the limiting 50 ms separation and a shift that exceeds it. All input times in that example are constructed.
 
-From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11 or later. This command uses only the standard library. It checks all six numerical tables, the inputs and geometry of the three figures, the timing comparisons, citation order, internal references and agreement between the LaTeX files and the downloadable archive. Failed or skipped checks give a nonzero exit status.
+From the repository root, run `python -I -S -B paper/verify.py` with Python 3.11 or later. This command uses only the standard library. It checks all six numerical tables, the inputs and geometry of the four figures, the timing comparisons, citation order, internal references and agreement between the LaTeX files and the downloadable archive. Failed or skipped checks give a nonzero exit status.
 
 The checks reconcile published aggregates. They cannot establish optical identity or replay individual decisions from the images and simulated reports. Those steps need the private recordings, detector weights and replay archives. The PDF checks cover file structure and package contents. Rebuilding the document and visually inspecting the typeset pages are separate steps.
 
-The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 7, 8, 9, 9 and 10. Figures 1–3 are introduced on pages 3, 3 and 5 and appear on pages 4, 5 and 8.
+The [source check](../airwatch/test_paper_package.py) also verifies that each figure and table is introduced in numerical order before its LaTeX environment. Top-of-column placement can move a table ahead of its first reference. After a rebuild, compare the first reference and caption in reading order. In this draft the first references to Tables I–VI are on pages 3, 3, 3, 5, 5 and 6, with the tables on pages 6, 7, 8, 9, 9 and 10. Figures 1–4 are introduced on pages 3, 3, 4 and 5 and appear on pages 4, 5, 8 and 10. The reference list begins in the second column of page 12. Check the column break in `main.tex` after edits that change pagination.
 
 ### Check that the PDF downloads match the source archive
 
 For an offline [page comparison](verify_release.py), run `python -B -S -m paper.verify_release` from the repository root with Tectonic, Poppler's `pdfinfo` and `pdftoppm` on the command path. First populate the TeX cache using the build procedure below. The check uses the local cache only. It verifies the archive file list and source bytes, compiles both entry points from a fresh temporary directory, checks upright US Letter pages and compares each rendered RGB page at 120 dpi against its published counterpart.
 
-On the preparation system, Tectonic 0.17.0 and Poppler 26.11.0 reproduced all eleven manuscript pages and the one-page outline. An earlier revision with the same page counts failed at the first changed page in each document. Differences in the TeX environment can affect layout. A mismatch calls for inspection. Pixel agreement at this resolution does not verify PDF metadata, embedded fonts, conference compliance or the underlying measurements. Inspect the pages visually after each revision.
+On the preparation system, Tectonic 0.17.0 and Poppler 26.11.0 reproduced all twelve manuscript pages and the one-page outline. Differences in the TeX environment can affect layout. A mismatch calls for inspection. Pixel agreement at this resolution does not verify PDF metadata, embedded fonts, conference compliance or the underlying measurements. Inspect the pages visually after each revision.
 
 ## Build
 
@@ -54,9 +56,9 @@ Run from the repository root with Python, Matplotlib, and Tectonic. Choose a new
 python -B paper/build.py Results/PlansReview
 ```
 
-Open `outline.pdf` and `main.pdf` in the output directory. The accompanying `PLANS-LaTeX.zip` contains both LaTeX entry points, section files, references and three vector figures. It can be opened as an independent LaTeX project. Select `main.tex` for the paper. To build just the portable package, add `--source-only`. To compile offline after caching TeX resources, use `--cached`.
+Open `outline.pdf` and `main.pdf` in the output directory. The accompanying `PLANS-LaTeX.zip` contains both LaTeX entry points, section files, references and four vector figures. It can be opened as an independent LaTeX project. Select `main.tex` for the paper. To build just the portable package, add `--source-only`. To compile offline after caching TeX resources, use `--cached`.
 
-The eleven-page draft uses US Letter, two columns and the prescribed margins. The [IEEE/ION PLANS preparation instructions](https://www.ion.org/plans/author-resource-center-preparation.cfm) allow up to twelve pages. The author block remains a placeholder. This is a working copy.
+The twelve-page draft uses US Letter, two columns and the prescribed margins. The [IEEE/ION PLANS preparation instructions](https://www.ion.org/plans/author-resource-center-preparation.cfm) allow up to twelve pages. The author block remains a placeholder. This is a working copy.
 
 Sections III-E, IV-G and V-I describe and evaluate the [report age estimate](../docs/PROJECTION_CLOCK_AUDIT.md). Its calibration uses separate analytical stereo turns of the other aircraft. The target camera selects a track from imagery alone. Of 37,823 matched requests, 37,630 selected an exposure within 25 ms of the request and 10,100 within 25 ms of the position epoch. These repeated comparisons precede window screening. The [public timing summaries](../docs/metrics/projection_clock_audit.csv) distinguish the 480 estimates from their reuse across histories and recordings.
 
@@ -143,7 +145,7 @@ The nine passages each have 96 simulated report histories. Reusing these across 
 
 ## Figure verification
 
-Fig. 1 uses the [two-sided displacement curves](../docs/metrics/projection_thresholds.csv). Fig. 2 illustrates the [signed distance calculation](../airwatch/bearing_figure.py) for straight, level flight. Fig. 3 uses the separate [analytical camera comparison](../docs/metrics/view_geometry.csv). Run `python -B -S -m unittest airwatch.test_projection_figure airwatch.test_bearing_figure` to check the two numerical series and the diagram geometry.
+Fig. 1 uses the [two-sided displacement curves](../docs/metrics/projection_thresholds.csv). Fig. 2 illustrates the [signed distance calculation](../airwatch/bearing_figure.py) for straight, level flight. Fig. 3 compares [first warnings on each passage](../docs/PROJECTION_VECTOR_SCHEDULE.md#how-much-did-pooling-conceal). Fig. 4 uses the separate [analytical camera comparison](../docs/metrics/view_geometry.csv). Run `python -B -S -m unittest airwatch.test_projection_figure airwatch.test_bearing_figure` to check the three numerical series and the diagram geometry.
 
 At 39° and 70 m/s in Fig. 2, the perpendicular distance for a 25 m rightward shift decreases from 19.43 to 15.02 m when the report is 100 ms older. For the 25 m leftward shift the magnitude increases to 23.83 m. This example holds course and speed fixed. Section V-L uses the actual simulated motion, position errors and both image coordinates for its [lateral timing comparison](../docs/VIEW_LATERAL_AGE.md). The sign of a horizontal contribution alone does not determine the warning.
 

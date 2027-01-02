@@ -118,7 +118,7 @@ We compared aircraft tracks selected from images without ADS-B input with the pr
 
 ## Manuscript figures and supplementary plots
 
-The figure numbers below identify the original evidence plots. In the [manuscript](../paper/manuscript.pdf), Fig. 1 is the response plot, Fig. 2 is the bearing diagram and Fig. 3 is the analytical site comparison labeled S1 below. The time-to-alert and availability plots are supplementary.
+The figure numbers below identify the original evidence plots. In the [manuscript](../paper/manuscript.pdf), Fig. 1 is the response plot, Fig. 2 is the bearing diagram, Fig. 3 shows [first warnings by passage](PROJECTION_VECTOR_SCHEDULE.md#how-much-did-pooling-conceal) and Fig. 4 is the analytical site comparison labeled S1 below. The time-to-alert and availability plots are supplementary.
 
 The new bearing diagram follows the horizontal projection in Section IV-D. Run `python -B -S -m unittest airwatch.test_bearing_figure` to verify the perpendicular projection, lateral sign reversal and marked example. To regenerate the vector figure, run `python -B -m airwatch.bearing_figure Results/Bearing.pdf` with a fresh output path.
 

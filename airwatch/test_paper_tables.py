@@ -881,6 +881,11 @@ class Tables(unittest.TestCase):
         body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
         outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
         values = table('ageinfo')
+        conclusion = (ROOT/'paper/sections/conclusion.tex').read_text(encoding='utf8')
+        self.assertIn(rf"{values['Positions alone'][1]}\% with equal priors. Adding hypothetical age "
+                      rf"measurements with 100~ms standard deviation raised this probability to "
+                      rf"{values['With independent timing errors'][1]}\% for independent errors but only "
+                      rf"{values['With a common timing offset'][1]}\% for a shared offset", conclusion)
         conditions = {'With independent timing errors': '0.0',
                       'With half the variance shared': '0.5',
                       'With a common timing offset': '1.0'}
@@ -1130,7 +1135,7 @@ class Tables(unittest.TestCase):
         self.assertEqual(sum(windows), int(control['windows']))
         self.assertEqual(sum(windows[2:]), int(control['usable']))
         self.assertEqual(requests, scored + windows[1])
-        self.assertIn(f"{windows[0]:,} had no pair and {windows[1]:,} had only one", body)
+        self.assertIn(f"Of {sum(windows):,} windows, {windows[0]:,} had no pair and {windows[1]:,} had one.", body)
         self.assertIn(f"The {sum(windows[2:]):,} usable windows contained {scored:,} pairs", body)
 
     def test_position_epoch_agreement_within_windows(self):

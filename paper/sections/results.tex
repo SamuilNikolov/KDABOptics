@@ -95,9 +95,9 @@ Of 2,971 complete quiet controls, 498 warned for the forward shift and all 2,971
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/ideal.pdf}
-\caption{Analytical calculation on ten additional flight paths. Each bar uses 2,880 scheduled windows. Geometry alone retains packet loss. Known epoch adds position error but uses the true measurement time. Nominal age corrects for 500~ms while leaving jitter unresolved. The last two cases apply an extra delay or omit the correction. All image positions in this figure are exact.}
-\label{fig:ideal}
+\includegraphics[width=\textwidth]{figures/sign.pdf}
+\caption{Correct sign at the first warning for a 25~m shift. Each row above the rule gives one simulated passage. The plots show rightward minus forward differences in percentage points. Panel A divides the correct counts by the number of scheduled replays. Panel B divides each count by the number of warnings for that shift. The last row averages passage rates. Both panels include trials with a warning in the unshifted control.}
+\label{fig:sign}
 \end{figure*}
 
 \subsection{Magnitude and sign of a lateral discrepancy}
@@ -113,6 +113,8 @@ With exact bearings at the simulated position epoch, 82 of 756 unshifted warning
 All 3,445 complete unshifted replays gave a rank-two fit with median singular value ratio 78.2. Median fitted length was 72.65~m, or 71.59~m with exact bearings at the simulated position epoch. In the latter case median absolute components along and across the mean true horizontal bearing were 71.58 and 1.09~m.
 
 At the first warning the fitted sign was correct in 691 of 1,098 forward trials (62.93\%) and 2,401 of 3,839 rightward trials (62.54\%). In 478 and 250 trials, respectively, the control warned at or before that decision. A warning with the correct sign occurred in 13.09\% and 45.47\% of all replays, respectively.
+
+The rightward shift gave more correct signs per scheduled replay on eight passages and tied on one (Fig.~\ref{fig:sign}A). The pooled difference of 32.39 percentage points fell to 26.12 with equal passage weights. Among trials that warned, the rightward fraction was higher on three passages and lower on six (Fig.~\ref{fig:sign}B). The forward fit was correct in one of 99 warnings on one passage and ten of ten on another.
 
 In the 498 encounters with new warnings under both shifts, the final fit gave the correct sign in 368 forward and 459 rightward trials.
 
@@ -167,7 +169,7 @@ In 7,089 of the 9,530 windows, one alignment was closer. The closer alignment ga
 
 \emph{Exposure and position times.} Of 37,823 matches before screening, 37,630 fell within 25~ms of the request and 10,100 within 25~ms of the position epoch. The corresponding mean absolute differences were 8.87 and 57.46~ms. With 100~ms of additional age the latter rose to 109.94~ms on the same exposures.
 
-Of the 15,840 scheduled windows, 4,451 had no pair and 287 had only one. The 11,102 usable windows contained 37,536 pairs. Every pair met the 50~ms tolerance relative to the request. Relative to the position epoch, all pairs met it in 3,053 windows, some in 4,854 and none in 3,195. The last group included 261 of 756 control warnings and 282 of 920 new forward warnings. With 100~ms of added age, 7,739 windows had no pair within tolerance.
+Of 15,840 windows, 4,451 had no pair and 287 had one. The 11,102 usable windows contained 37,536 pairs. Every pair met the 50~ms tolerance relative to the request. Relative to the position epoch, all pairs met it in 3,053 windows, some in 4,854 and none in 3,195. The last group included 261 of 756 control warnings and 282 of 920 new forward warnings. With 100~ms of added age, 7,739 windows had no pair within tolerance.
 
 \emph{Sensitivity to frame choice.} The nearest recorded frame lacked the selected track in 240 pairs across 200 usable windows. Omitting these pairs left 47 windows unusable, including three control warnings. Two of the 153 rescored controls acquired warnings. New warnings fell from 920 to 919 forward and from 10,346 to 10,300 rightward at 25~m.
 
@@ -235,6 +237,13 @@ With a common timing offset & 69.13 & 69.16\\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/ideal.pdf}
+\caption{Analytical calculation on ten additional flight paths. Each bar uses 2,880 scheduled windows. Geometry alone retains packet loss. Known epoch adds position error but uses the true measurement time. Nominal age corrects for 500~ms while leaving jitter unresolved. The last two cases apply an extra delay or omit the correction. All image positions in this figure are exact.}
+\label{fig:ideal}
+\end{figure*}
 
 \subsection{Information supplied by a separate age measurement}
 The ideal observer distinguished the delay from the original reports with probability 91.14\% over twelve scheduled receipts. Against the speed-dependent shift this fell to 50.56\% (50.49--50.62\% on omitting one passage). Against a fixed 7~m rearward shift it was 75.31\%.
