@@ -27,6 +27,8 @@ For example, a receipt at 3.800 s with a 2 ms allowance and age between 292 and 
 
 If evidence is absent, use null. To record the reason, supply just a `basis` of `receipt_only`, `last_contact`, `source_update`, `assumed_age` or `target_fit`. None dates a position independently. An undated update can still be the last new update in its receipt bin. The program leaves that slot unresolved instead of reverting to an older report. Keep these records for an explicitly conditional [timing sensitivity analysis](ROOFTOP_INTERVAL.md).
 
+The [worked example in Section VI-D](../paper/sections/discussion.tex) uses that 3.490–3.510 s interval. A nominal exposure midpoint of 3.515 s with an allowance of ±25 ms gives a possible interval from 3.490 to 3.540 s. The largest separation is 50 ms, so the pair meets the inclusive limit. Moving the midpoint 1 ms later makes the separation 51 ms. The [test](../airwatch/test_rooftop_nearest.py) checks the endpoints against the timing inventory and also exercises the first microsecond beyond the limit. The calculation uses hypothetical times.
+
 ## Does the nearest exposure stay the same?
 
 The [timing inventory](../airwatch/rooftop_schedule.py) now counts two subsets without changing any decision or denominator. `stable_nearest_pairs` counts bounded pairs for which the same exposure wins throughout the timing intervals. `two_stable_windows` requires at least two such pairs in a scheduled window. This does not fix the remaining reports, the selected optical track or the warning. Neither count affects readiness for review.

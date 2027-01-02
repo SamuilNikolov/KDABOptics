@@ -6,11 +6,11 @@
 
 The [64 further simulations](PROJECTION_TRUE_TIME_REPEATS.md) changed the target reports while preserving the original nine passages, optical tracks and donor clocks. With four quiet controls the difference between the changes in forward warning rate averaged 2.25 percentage points, with a standard deviation of 0.24. Giving the passages equal weight raised the mean to 3.99 points.
 
-The [control selection check](PROJECTION_TIMING_SELECTION.md) in Sections V-I and VI-A retains all matched reports. Counting every warning for 25 m forward gave a mean difference of 2.14 points. Counting only new warnings relative to each condition's control gave 1.90 points. All three comparisons gave positive differences in all repeats. For 25 m rightward, changes in new warnings came entirely from the controls. Changes in unshifted warnings had no consistent sign. These comparisons cannot determine the cause of a discrepancy.
+The [control selection check](PROJECTION_TIMING_SELECTION.md) in Sections V-I and VI-C retains all matched reports. Counting every warning for 25 m forward gave a mean difference of 2.14 points. Counting only new warnings relative to each condition's control gave 1.90 points. All three comparisons gave positive differences in all repeats. For 25 m rightward, changes in new warnings came entirely from the controls. Changes in unshifted warnings had no consistent sign. These comparisons cannot determine the cause of a discrepancy.
 
 Section IV now identifies the populations for [Tables I–VI](../paper/README.md#verify-the-published-evidence) before the results. Section V-I reports how often the images contributing to a warning fell within 50 ms of the simulated position epochs. Section VI-D proposes an independent [interval check](ROOFTOP_EPOCH.md) for the pilot. The synthetic timing records verify the procedure only.
 
-Section VI-D and the [rooftop protocol](ROOFTOP_VALIDATION.md) distinguish timing coverage, frame selection and warning stability. A [three-report example](ROOFTOP_EPOCH.md#two-stable-pairs-can-accompany-a-change-in-the-warning) retains two exposures and all three reports while the third frame changes the warning. No camera or radio records from the rooftop enter this check.
+Section VI-D and the [rooftop protocol](ROOFTOP_VALIDATION.md) distinguish timing coverage, frame selection and warning stability. The [worked example](ROOFTOP_EPOCH.md) shows how a 1 ms change takes the largest possible separation from 50 to 51 ms. A [three-report example](ROOFTOP_EPOCH.md#two-stable-pairs-can-accompany-a-change-in-the-warning) retains two exposures and all three reports while the third frame changes the warning. Both use constructed measurements.
 
 Section V-I reports a different pattern on the [simulated optical tracks](PROJECTION_FRAME_SUPPORT.md). Over ±25 ms, 825 of 828 persistent new forward warnings retained their reports with no exposure choice fixed throughout. The supplementary analysis at ±1 ms found no fixed pair in 397 of the original 920 forward warnings. The discrete clock schedule puts some requests exactly midway between frames. The frequency of such ties on the roof remains unknown.
 
@@ -61,7 +61,7 @@ The next evaluation needs unseen rendered paths and a [synchronized rooftop pilo
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.
 
-All ten manuscript pages and the one-page outline were inspected after compilation. The source package includes all three vector figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,143 aggregate rows across 15 tables and three evidence plot inputs. The following focused checks cover the paper, recording schedule and track-selection analyses. Replaying individual optical observations requires the private archives.
+All eleven manuscript pages and the one-page outline were inspected after compilation. The source package includes all three vector figures and the corresponding LaTeX files. The [public audit](PAPER_EVIDENCE.md#verify-the-public-evidence) checks 4,143 aggregate rows across 15 tables and three evidence plot inputs. The following focused checks cover the paper, recording schedule and track-selection analyses. Replaying individual optical observations requires the private archives.
 
 ~~~powershell
 python -B -S -m airwatch.paper_audit

@@ -1,8 +1,10 @@
 """Directly enumerate exposure and receipt choices on a small synthetic clock."""
 from itertools import combinations, combinations_with_replacement, product
+from pathlib import Path
 import unittest
 
 from .rooftop_interval import partition
+from .rooftop_manifest import represented_epoch
 from .rooftop_schedule import Packet, TOLERANCE, inventory, pair, stable_nearest
 
 
@@ -18,6 +20,25 @@ def oracle(times, interval, frame_error, receipt_error):
 
 
 class NearestTest(unittest.TestCase):
+    def test_paper_bounded_age_example(self):
+        body = (Path(__file__).resolve().parents[1]/'paper/sections/discussion.tex').read_text(encoding='utf8')
+        receipt, error = 3_800_000, 2_000
+        evidence = dict(basis='independent_age', record='example', age_us=[292_000, 308_000])
+        _, state = represented_epoch(evidence, receipt, error)
+        corners = [receipt+j-a for j, a in product((-error, error), evidence['age_us'])]
+        self.assertEqual(state, (min(corners), max(corners)))
+        self.assertEqual(state, (3_490_000, 3_510_000))
+        p = Packet('one', receipt, state)
+        for dt, expected in ((0, 'bounded_pair'), (1, 'pair_sensitive'), (1_000, 'pair_sensitive')):
+            frame = 3_515_000+dt
+            span = max(abs(frame+d-t) for d, t in product((-25_000, 25_000), corners))
+            self.assertEqual(span, TOLERANCE+dt)
+            self.assertEqual(pair([frame], 2_000_000, p, 25_000, error, True), expected)
+        for phrase in (r'3.800\pm0.002', '292 and 308~ms', '[3.490,3.510]', r'3.515\pm0.025',
+                       'Moving its midpoint 1~ms later violates the bound', r'$(k-1,k]$~s',
+                       r'$k=3,\ldots,14$'):
+            self.assertIn(phrase, body)
+
     def test_two_fixed_pairs_do_not_fix_the_warning(self):
         requests = (2_500_000, 3_500_000, 4_500_000)
         receipts = tuple(t+300_000 for t in requests)
