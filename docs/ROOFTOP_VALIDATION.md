@@ -31,6 +31,8 @@ The [joint sensitivity analysis](PROJECTION_ALIGNMENT.md) applied both proposed 
 
 ## 3. Preserve the time represented by each report
 
+Review the [timestamp sources](ROOFTOP_SOURCES.md) alongside the manifest. Record which event each field dates, how it was converted, which clocks it shares with other records and whether its error allowance covers a common offset. Check both the number of bounded pairs and the number of windows supported by at least two of them. A loss of pairs need not change window coverage.
+
 Use the [version 2 timing record](ROOFTOP_EPOCH.md) for the pilot. Preserve the clock conversion and timestamp allowances separately. Link each new position to an independently documented epoch or a bound on age at first receipt. If neither exists, retain the slot as undated. The [simulation audit](PROJECTION_CLOCK_AUDIT.md) shows why even a close match to the requested image time is insufficient.
 
 The U.S. ADS-B Out requirement specifies **at least** one position and velocity transmission per second in flight or moving on the surface. Its total measurement-to-transmission limit is 2.0 s, with compensation required for latency above 0.6 s. Those limits do not establish receiver or API delivery time. The simulated 1 Hz cadence, 500 ms common age, jitter and loss are experiment settings. [14 CFR § 91.227(e)](https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-C/section-91.227#p-91.227(e))

@@ -8,6 +8,8 @@
 
 Section V-J reports [timing-only power](PROJECTION_AGE_DECISION.md). This calculation fixes the chance of mistaking a 100 ms delay for a speed-dependent rearward shift at 5% per nonempty sequence. For twelve scheduled updates and 100 ms standard deviation, the chance of identifying the shift when present was 93.32% with independent errors, 38.34% with half the variance shared and 25.95% with a common offset. These are conditional model probabilities. No independent timing device was evaluated.
 
+The [proposed rooftop audit](ROOFTOP_SOURCES.md) now checks which event each timestamp describes and records shared clock references. Removing six of twelve time bounds in the generated example leaves all three windows eligible because each retains two pairs. Three missing bounds in the same window instead reduce coverage to two windows. These are software checks only.
+
 [Section V-I](../paper/README.md#timing-comparisons-in-sections-iv-and-v) follows the comparisons from 37,823 matched pairs to 37,536 pairs used in a score. The 11,092 windows usable under all allowed frame choices and the 10,710 matched by report index across timing rules answer different questions.
 
 [Table IV](PROJECTION_TRUE_TIME.md) retains 9,992 of the 10,710 matches with four quiet controls. After adding 100 ms of age, the net loss for a 25 m forward shift fell from 241 with estimated timing to nine with exact timing. This difference of 232 warnings is 2.32 percentage points. Only ten windows lost a warning under both rules.

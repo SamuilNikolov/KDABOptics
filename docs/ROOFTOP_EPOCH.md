@@ -10,6 +10,8 @@ Preserve unmodified camera exposures, independent clock marks, receiver logs, so
 
 The software checks the supplied arithmetic and event order. It cannot verify the private records themselves, detect an undocumented delay, or certify clock independence. Unchecked timestamps stay unknown. Keep measurements of camera delivery and processing delay separate from exposure times.
 
+The [timing source register](ROOFTOP_SOURCES.md) checks these references against a separate description of the events and clock dependencies. The basic manifest check accepts the declared roles. Use the register to identify inconsistent declarations before comparing positions.
+
 ## Version 2 fields
 
 Use one manifest for every split. Start from the synthetic example. Retain the [version 1](ROOFTOP_MANIFEST.md#manifest-version-1) geometry, grouping, link, coverage and clock fields with the changes below. Use integer microseconds on the same local reference time axis, except for raw camera readings. All bounds are inclusive. Use worst-case allowances, rounded outward. A standard deviation by itself cannot establish such a bound.

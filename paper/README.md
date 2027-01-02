@@ -36,6 +36,8 @@ The eleven-page draft uses US Letter, two columns and the prescribed margins. Th
 
 Sections III-E, IV-G and V-I describe and evaluate the [report age estimate](../docs/PROJECTION_CLOCK_AUDIT.md). Its calibration uses separate analytical stereo turns of the other aircraft. The target camera selects a track from imagery alone. Of 37,823 matched requests, 37,630 selected an exposure within 25 ms of the request and 10,100 within 25 ms of the position epoch. These repeated comparisons precede window screening. The [public timing summaries](../docs/metrics/projection_clock_audit.csv) distinguish the 480 estimates from their reuse across histories and recordings.
 
+For the proposed rooftop procedure, run the [source review](../docs/ROOFTOP_SOURCES.md) on the generated manifest and register. It compares timestamp meanings before repeating the interval check. The [examples](../airwatch/test_rooftop_sources.py) include a receiver timestamp used as a position epoch, missing age evidence and clock dependencies shared by the camera and receiver.
+
 ## Timing comparisons in Sections IV and V
 
 The [timing of contributing pairs](../docs/PROJECTION_EPOCH_SUPPORT.md) in Section V-I describes the original decisions after scoring. Of 37,823 matches, 287 were isolated in windows with no other pair. In 3,195 of 11,102 usable windows, no pair met the 50 ms tolerance against the simulated position epoch. Verify the 40 aggregate rows with `python -B -S -m airwatch.projection_epoch_support`. Section VI-D proposes a separate [field check](../docs/ROOFTOP_EPOCH.md) requiring time bounds derived independently of the observed discrepancy. No field results enter these counts.

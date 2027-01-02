@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "record": "synthetic-exposure-checks",
+      "event": "exposure",
+      "clock_groups": ["camera", "reference"],
+      "uncertainty": "outer_bound",
+      "independent_of_target_fit": true
+    },
+    {
+      "record": "synthetic-receiver",
+      "event": "first_receipt",
+      "clock_groups": ["receiver", "reference"],
+      "uncertainty": "outer_bound",
+      "independent_of_target_fit": true
+    },
+    {
+      "record": "synthetic-source-clock",
+      "event": "position_epoch",
+      "clock_groups": ["position-source"],
+      "uncertainty": "outer_bound",
+      "independent_of_target_fit": true
+    },
+    {
+      "record": "synthetic-age-check",
+      "event": "age_at_first_receipt",
+      "clock_groups": ["receiver", "independent-check"],
+      "uncertainty": "outer_bound",
+      "independent_of_target_fit": true
+    }
+  ]
+}
