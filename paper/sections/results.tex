@@ -152,6 +152,36 @@ Both perturbations together left 9,058 windows usable and quiet under all three 
 
 On 11,092 matched windows, 100~ms of additional age reduced new forward warnings from 920 to 698, with 250 losses and 28 gains. Varying requests independently by $\pm25$~ms gave net reductions of 79 to 373 and rearward increases of 37 to 349, consistent with~(\ref{eq:age}).
 
+Matching across both timing rules and both ages left 10,710 windows. With added age, control warnings rose from 671 to 685 using estimated epochs and fell from 657 to 650 using exact epochs. All four controls were quiet in 9,992 windows.
+
+\begin{table}[t]
+\caption{Changes in warnings for a 25~m forward shift when report age increased by 100~ms}
+\label{tab:epoch}
+\centering
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Exact position epoch} & \\
+\cmidrule(lr){2-5}
+Estimated epoch & Neither & Gained & Lost & Both & Total\\
+\midrule
+Neither & 9,010 & 10 & 13 & 55 & 9,088\\
+Gained & 0 & 0 & 0 & 0 & 0\\
+Lost & 68 & 5 & 10 & 158 & 241\\
+Both & 0 & 1 & 2 & 660 & 663\\
+\midrule
+Total & 9,078 & 16 & 25 & 873 & 9,992\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.97\columnwidth}\footnotesize
+Each window had four quiet controls. Neither and Both refer to warnings at neither or both ages. Gained and Lost indicate a warning only at increased or nominal age, respectively.
+\end{minipage}
+\end{table}
+
+In these windows forward warnings fell from 904 to 663 with estimated epochs and from 898 to 889 with exact epochs (Table~\ref{tab:epoch}). The smaller net loss conceals two distinct outcomes. Of the 241 windows that lost a warning under estimated timing, 158 warned at both ages with exact timing and 68 at neither. Only ten lost a warning under both rules.
+
 At fixed image times the delay and speed-dependent shift gave different decisions in 5 of 11,102 windows. Each added 42 warnings, 40 in common. The median shift was 6.42~m over 37,536 pairs.
 
 \subsection{Information supplied by a separate age measurement}

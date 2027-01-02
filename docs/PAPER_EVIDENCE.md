@@ -1,6 +1,6 @@
 # When does a rooftop camera reveal a displaced ADS-B report?
 
-The [exact timestamp replay](PROJECTION_TRUE_TIME.md) uses the nearest measured exposure at the simulated position epoch on the frozen track. The [timing rule comparison](metrics/projection_true_time.csv) holds the reports fixed. The [age comparison](metrics/projection_true_time_age.csv) holds the timing rule fixed. Use `python -B -S -m unittest airwatch.test_projection_true_time_summary` to check the public counts.
+The [exact timestamp replay](PROJECTION_TRUE_TIME.md) uses the nearest measured exposure at the simulated position epoch on the frozen track. The [timing rule comparison](metrics/projection_true_time.csv) holds the reports fixed. The [age comparison](metrics/projection_true_time_age.csv) holds the timing rule fixed. The [joint outcomes](metrics/projection_true_time_joint.csv) supply Table IV. Use `python -B -S -m unittest airwatch.test_projection_true_time_summary airwatch.test_projection_true_time_joint airwatch.test_paper_tables` to check all cells and margins against the published aggregates. Reconstructing the pairing itself requires the original archives.
 
 The [timing of contributing pairs](PROJECTION_EPOCH_SUPPORT.md) links 37,823 selected exposures to 37,536 pairs in usable windows. Run `python -B -S -m airwatch.projection_epoch_support` to reconcile the [40 public rows](metrics/projection_epoch_support.csv) with the original warning totals. The comparison labels outcomes after scoring. No simulated epochs entered track selection.
 
@@ -66,7 +66,7 @@ The [signed decomposition](PROJECTION_TERMS.md) verifies the three terms of the 
 
 The [directional threshold comparison](PROJECTION_AXIS_CUTOFF.md) separates the effect of using the horizontal coordinate from that of changing the calibration. Within 10,183 windows where both controls were quiet, a 25 m forward change triggered 1,872 warnings with the horizontal score and 592 with the norm.
 
-The [height comparison](PROJECTION_HEIGHT.md) isolates the effect of a change in the up coordinate. Table III uses [three calibrated scores](PROJECTION_WEIGHT.md), so its common quiet set is seven windows smaller than in the two-score comparison. The [joint tolerance study](PROJECTION_WEIGHT_MARGIN.md) repeats the comparison over all proposed exposure choices and translations. The [table checks](../airwatch/test_paper_tables.py) verify all five numerical tables against public summaries.
+The [height comparison](PROJECTION_HEIGHT.md) isolates the effect of a change in the up coordinate. Table III uses [three calibrated scores](PROJECTION_WEIGHT.md), so its common quiet set is seven windows smaller than in the two-score comparison. The [joint tolerance study](PROJECTION_WEIGHT_MARGIN.md) repeats the comparison over all proposed exposure choices and translations. The [table checks](../airwatch/test_paper_tables.py) verify all six numerical tables against public summaries.
 
 The [encounter analysis](PROJECTION_ENCOUNTER.md) groups the three disjoint blocks of a history. Of 3,445 unchanged Guarded replays with complete evidence, 474 warned at least once. These histories reuse the nine recorded passages. The [comparison by completeness](PROJECTION_COMPLETENESS.md) traces 94 of 128 warnings in partial replays to a single recording.
 
@@ -162,7 +162,7 @@ The [joint outcomes by direction and site](VIEW_DIRECTION.md) give the overlap b
 
 The [lateral timing comparison](VIEW_LATERAL_AGE.md) uses the same 2,692 windows. The [sign](../airwatch/view_aspect.py) is determined by the course relative to the bearing. Each path supplies both lateral shifts. The [counts](metrics/view_lateral_age.csv) report changes by left and right and by the sign relative to the added delay. Run `python -B -m airwatch.view_lateral_age` to repeat the calculation.
 
-The [margin diagnostic](VIEW_AGE_MARGIN.md) underlies Table V. It compares each nominal score with the length of the residual change under added age. It uses the two previously defined speed groups and does not change the threshold. The [four oblique rows](metrics/view_age_margin.csv) group the same 2,692 windows twice, once per shift. The table tests reconcile gains and losses with the pooled lateral comparison for each sign. Recompute all twelve rows with `python -B -m airwatch.view_age_margin`.
+The [margin diagnostic](VIEW_AGE_MARGIN.md) underlies Table VI. It compares each nominal score with the length of the residual change under added age. It uses the two previously defined speed groups and does not change the threshold. The [four oblique rows](metrics/view_age_margin.csv) group the same 2,692 windows twice, once per shift. The table tests reconcile gains and losses with the pooled lateral comparison for each sign. Recompute all twelve rows with `python -B -m airwatch.view_age_margin`.
 
 ```powershell
 python -B -m airwatch.view_geometry

@@ -1,6 +1,8 @@
 # Research status · 2 January 2027
 
-**Manuscript revision in progress.** The ten-page paper traces the age correction from other aircraft to each selected exposure. Section V-I reports how often the images contributing to a warning fell within 50 ms of the simulated position epochs. Section VI-D proposes an independent [interval check](ROOFTOP_EPOCH.md) for the pilot. The synthetic timing records verify the procedure only.
+**Manuscript revision in progress.** [Table IV](PROJECTION_TRUE_TIME.md) follows 9,992 simulated windows with four quiet controls. With an extra 100 ms of report age, a 25 m forward shift lost 241 warnings and gained none under estimated timing. Supplying the simulated position epochs for exposure selection gave 25 losses and 16 gains. Only ten windows lost a warning under both rules. The result is conditional on the original nine passages and their repeated report histories.
+
+Section V-I also reports how often the images contributing to a warning fell within 50 ms of the simulated position epochs. Section VI-D proposes an independent [interval check](ROOFTOP_EPOCH.md) for the pilot. The synthetic timing records verify the procedure only.
 
 [Manuscript](../paper/manuscript.pdf) · [One-page outline](../paper/outline.pdf) · [Editable LaTeX with figures](../paper/PLANS-LaTeX.zip) · [Build instructions](../paper/README.md) · [Evidence index](PAPER_EVIDENCE.md) · [Ticket history](TICKETS.md)
 

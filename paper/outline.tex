@@ -24,7 +24,7 @@ At 70~m/s, 100~ms of extra age moves the report 7~m aft. Its bearing can move to
 Replay 96 histories per passage. Separate nine development passages from ten paths with range proportional to speed.
 
 \parthead{IV}{Statistical analysis}
-Compare warnings per scheduled and usable window. Vary 15 ambiguous track choices. Check 13,613 exact ties involving 1,491 distinct exposure pairs. Redraw reports and omit each passage in turn.
+Vary 15 track choices. Check 13,613 exact ties involving 1,491 distinct exposure pairs. Omit each passage in turn.
 
 \parthead{V}{Results}
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r r@{}}
@@ -32,6 +32,7 @@ Compare warnings per scheduled and usable window. Vary 15 ambiguous track choice
 Comparison & \multicolumn{2}{r}{Paired results}\\
 \midrule
 New warnings at 25~m, same images & 920 forward & 10,346 rightward\\
+Net 25~m forward losses with 100~ms extra age, 9,992 windows & 241 with estimates & 9 with exact times\\
 Right warns, forward quiet in all five scenes at 25~m & 878 of 894 eligible & 3,168 scheduled\\
 New warnings in 2,971 complete quiet replays & 498 forward & 2,971 rightward\\
 Median absolute error at 25~m, bearing plane & 1.69~m left & 1.68~m right\\
@@ -51,7 +52,7 @@ Of 37,823 matches, 37,630 fell within 25~ms of the request and 10,100 within 25~
 
 Rightward shifts produced more new warnings on all nine passages. The gap was 59.51 percentage points of scheduled windows (50.98--64.65 after single omissions). Over 64 repeats it averaged 59.74 points (standard deviation 0.36), or 51.40 points with equal passage weights.
 
-By 4~s, 268 forward and 3,375 rightward step responses preceded the control. Of these, 197 and 3,318 met the deadline at every common time offset from $-125$ to $+25$~ms.
+By 4~s, 268 forward and 3,375 rightward warnings preceded controls. At all offsets, 197 and 3,318 met the deadline.
 
 An ideal observer identified 100~ms of delay against nominal timing with probability 91.14\% and against a speed-dependent shift with 50.56\%. Adding age measurements (100~ms standard deviation) raised the latter to 94.29\% for independent errors and 69.16\% for a shared offset.
 

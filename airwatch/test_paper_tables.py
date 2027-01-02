@@ -37,6 +37,33 @@ def table(stem):
 
 
 class Tables(unittest.TestCase):
+    def test_age_transitions_on_the_same_windows(self):
+        from .projection_true_time_joint import JOINT, STATES, check, read
+        cells = check(read(JOINT))
+        labels = ('Neither', 'Gained', 'Lost', 'Both')
+        counts = {}
+        for label, a in zip(labels, STATES):
+            row = [cells['along', 25, a, b] for b in STATES]
+            counts[label] = row + [sum(row)]
+        counts['Total'] = [sum(col) for col in zip(*counts.values())]
+        self.assertEqual(table('epoch'), {k: tuple(f'{n:,}' for n in row)
+                                          for k, row in counts.items()})
+        body = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        data = read(ROOT/'docs/metrics/projection_true_time_age.csv')
+        ctrl, = [r for r in data if r['axis'] == 'control']
+        self.assertIn(f"both ages left {int(ctrl['estimated_n']):,} windows", body)
+        n = counts['Total'][-1]
+        self.assertEqual(n, cells['control', 0, 'quiet', 'quiet'])
+        self.assertIn(f'All four controls were quiet in {n:,} windows', body)
+        for rule, totals in [('estimated', [counts[l][-1] for l in labels]),
+                             ('exact', counts['Total'][:4])]:
+            self.assertIn(f"from {ctrl[rule+'_before']} to {ctrl[rule+'_after']} using {rule}", body)
+            _, gained, lost, both = totals
+            self.assertIn(f'from {lost+both} to {gained+both} with {rule}', body)
+        self.assertIn(f"{n:,} windows & {counts['Lost'][-1]-counts['Gained'][-1]} with estimates "
+                      f"& {counts['Total'][2]-counts['Total'][1]} with exact times", outline)
+
     def test_replication_and_motion_overlap(self):
         design = (ROOT/'paper/sections/design.tex').read_text(encoding='utf8')
         methods = (ROOT/'paper/sections/statistics.tex').read_text(encoding='utf8')
