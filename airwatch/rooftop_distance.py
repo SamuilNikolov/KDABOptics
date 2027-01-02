@@ -3,9 +3,12 @@ from dataclasses import dataclass
 from fractions import Fraction as Q
 from math import isqrt
 
-from .rooftop_first_sign import horizontal_normal
 from .rooftop_manifest import require
-from .rooftop_projection import dot
+from .rooftop_projection import dot, horizontal_normal
+
+
+BANDS = ('zero', 'boundary')+tuple(s+str(k) for s in ('negative_', 'positive_') for k in range(1, 5))
+MISSING = ('vertical', 'unresolved_axis')
 
 
 def exact(x):
@@ -114,3 +117,35 @@ def signed_band(interval):
         return ('positive_' if x > 0 else 'negative_')+str(1+index)
 
     return code(lo) if code(lo) == code(hi) else 'boundary'
+
+
+def record(counts, arm, measured, shifts):
+    """Keep only fixed categories. The measurement has already been made."""
+    reason, result = measured
+    require((arm == 'control') == (not shifts))
+    if reason is not None:
+        require(reason in MISSING and result is None)
+        counts[arm, 'distance', reason] += 1
+        return
+    counts[arm, 'distance', signed_band(result.distance)] += 1
+    if shifts:
+        series = 'fixed' if len(set(shifts)) == 1 else 'varying'
+        counts[arm, 'change', series, signed_band(result.effect(shifts))] += 1
+
+
+def summarize(counts, arm):
+    """Report one measurement or a reason for withholding it at each first warning."""
+    measured = {k: counts[arm, 'distance', k] for k in BANDS}
+    missing = {k: counts[arm, 'distance', k] for k in MISSING}
+    available = sum(measured.values())
+    require(available+sum(missing.values()) == counts[arm, 'warned'])
+    result = dict(available=available, missing=missing, measured_m=measured)
+    if arm != 'control':
+        changes = {}
+        for series in ('fixed', 'varying'):
+            changes[series] = {k: counts[arm, 'change', series, k] for k in BANDS}
+            require(sum(changes[series].values()) <= counts[arm, series])
+        require(sum(sum(d.values()) for d in changes.values()) == available)
+        require(missing['vertical'] == counts[arm, 'vertical'])
+        result['imposed_change_m'] = changes
+    return result

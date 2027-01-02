@@ -1,11 +1,12 @@
-"""Fit one horizontal discrepancy on a frozen prefix. No original coordinates enter the fit."""
+"""Measure each stream at its first warning. Only the scorer receives the imposed shifts."""
 from collections import Counter, defaultdict
 from fractions import Fraction
 from math import fsum
 
+from . import rooftop_distance
 from .rooftop_direction import ARMS, percent
 from .rooftop_manifest import require
-from .rooftop_projection import cross, displacement, dot, vector
+from .rooftop_projection import displacement, dot, horizontal_normal, vector
 from .rooftop_score import squared
 
 
@@ -16,16 +17,6 @@ GATES = ('ambiguous', 'unlinked', 'unfrozen', 'failed_screen', 'short_video_pref
          'no_bounded_window', 'no_track_window', 'eligible')
 CLOSES = (6, 10, 14)
 ORDER = ('earlier', 'same', 'none_through_warning')
-
-
-def horizontal_normal(view, anchor):
-    """Unnormalized bearing normal. Invert the supplied axes even if slightly rounded."""
-    a, b, c = view.axes
-    image = (anchor[0]-view.principal[0], anchor[1]-view.principal[1], view.focal)
-    # Columns of the adjugate. The common determinant cancels in the projector.
-    columns = cross(b, c), cross(c, a), cross(a, b)
-    east, north = (dot(image, (col[j] for col in columns)) for j in (0, 1))
-    return north, -east
 
 
 def rank_two(determinant, count):
@@ -97,13 +88,14 @@ def prefix(view, positions, blocks, arm):
         for bit, (projected, anchor) in pairs[arm].items():
             item = positions[4*j+bit]
             e, n, z = vector(item['enu_m'], 3)
-            de, dn = shift = displacement(vector(item['course_en'], 2), arm)
-            report = e+de, n+dn
+            report = e, n
+            if arm != 'control':
+                de, dn = shift = displacement(vector(item['course_en'], 2), arm)
+                report = e+de, n+dn
+                shifts.append(shift)
             require(view.project((*report, z)) == projected)
             observations.append((anchor, report))
-            shifts.append(shift)
-    fit = estimate(view, observations)
-    return len(observations), len(set(shifts)) == 1, outcome(fit, shifts)
+    return observations, shifts
 
 
 def audit(view, positions, windows, gate, counts):
@@ -125,12 +117,16 @@ def audit(view, positions, windows, gate, counts):
             if first is None:
                 first = j
                 result[arm, 'warned'] = result[arm, CLOSES[j]] = 1
+                observations, shifts = prefix(view, positions, windows[:j+1], arm)
+                measured = rooftop_distance.estimate(view, observations)
+                rooftop_distance.record(result, arm, measured, shifts)
+                result[arm, 'pairs', len(observations)] = 1
                 if arm == 'control':
                     control = first
                 else:
-                    n, fixed, key = prefix(view, positions, windows[:j+1], arm)
-                    result[arm, 'pairs', n] = result[arm, key] = 1
-                    result[arm, 'fixed' if fixed else 'varying'] = 1
+                    key = outcome(estimate(view, observations), shifts)
+                    result[arm, key] = 1
+                    result[arm, 'fixed' if len(set(shifts)) == 1 else 'varying'] = 1
                     order = ('none_through_warning' if control is None or control > j else
                              'same' if control == j else 'earlier')
                     result[arm, order] = 1
@@ -160,13 +156,15 @@ def summarize(rows):
         w = report['warned']
         report['first_close_s'] = bins(CLOSES)
         require(sum(report['first_close_s'].values()) == w)
+        report['prefix_pairs'] = {i: total[arm, 'pairs', i] for i in range(2, 13)}
+        require(sum(report['prefix_pairs'].values()) == w)
+        report['transverse'] = rooftop_distance.summarize(total, arm)
         if arm == 'control':
             continue
         outcomes = bins(FIXED+VARYING+UNAVAILABLE)
         order = bins(ORDER)
-        pairs = {i: total[arm, 'pairs', i] for i in range(2, 13)}
         courses = bins(('fixed', 'varying'))
-        require(all(sum(d.values()) == w for d in (outcomes, order, pairs, courses)))
+        require(all(sum(d.values()) == w for d in (outcomes, order, courses)))
         defined = sum(outcomes[key] for key in FIXED)
         require(defined <= courses['fixed'] and sum(outcomes[key] for key in VARYING) <= courses['varying'])
         positive = outcomes['fixed_positive']
@@ -175,7 +173,7 @@ def summarize(rows):
             return (fsum(percent(sum(row[arm, 'fixed_positive'] for row in entries), len(entries))
                          for entries in group.values())/len(group) if group else None)
 
-        report.update(prefix_pairs=pairs, shifts_at_warning=courses, sign=outcomes, control_order=order,
+        report.update(shifts_at_warning=courses, sign=outcomes, control_order=order,
                       fixed_fits=defined, fixed_positive_pct=dict(
                           per_entry=percent(positive, n), per_warning=percent(positive, w),
                           per_fixed_fit=percent(positive, defined),

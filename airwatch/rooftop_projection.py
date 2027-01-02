@@ -23,6 +23,16 @@ def cross(a, b):
     return a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]
 
 
+def horizontal_normal(view, anchor):
+    """Unnormalized bearing normal. Invert the supplied axes even if slightly rounded."""
+    a, b, c = view.axes
+    image = (anchor[0]-view.principal[0], anchor[1]-view.principal[1], view.focal)
+    # Columns of the adjugate. The common determinant cancels in the projector.
+    columns = cross(b, c), cross(c, a), cross(a, b)
+    east, north = (dot(image, (col[j] for col in columns)) for j in (0, 1))
+    return north, -east
+
+
 @dataclass(frozen=True)
 class Camera:
     center: tuple

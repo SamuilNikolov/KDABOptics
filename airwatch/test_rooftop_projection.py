@@ -139,6 +139,10 @@ class ProjectionRehearsalTests(unittest.TestCase):
         with redirect_stdout(text):
             self.assertEqual(main(list(map(str, FILES))), 0)
         self.assertIn('projection_support', text.getvalue())
+        self.assertIn('transverse', text.getvalue())
+        self.assertNotIn('24.9389', text.getvalue())
+        self.assertNotIn('9.9581', text.getvalue())
+        self.assertNotIn('test-flight', text.getvalue())
         self.assertNotIn('test-camera', text.getvalue())
         self.assertNotIn('5020', text.getvalue())
         self.p[0]['enu_m'] = 'SENSITIVE-EXAMPLE'

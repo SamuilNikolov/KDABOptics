@@ -157,6 +157,8 @@ In the [exploratory zero comparison](PROJECTION_NORMAL.md#would-reporting-zero-a
 
 The [rooftop distance protocol](ROOFTOP_DISTANCE.md) separates the measurement from the known change on a shifted copy and error against independently timed reference positions. On fixed pairs the reference error bound depends on the sum of the reference radii and the observed bearings. Hand examples and 176 generated sets verify the calculation. There are no measured rooftop trajectories in this comparison.
 
+The [paired rehearsal](ROOFTOP_DISTANCE.md#constructed-example) reports +9.96 m at the original warning and −24.94 m on the forward copy of the constructed encounter. Different warning times give five and three pairs, respectively. The [command](../airwatch/rooftop_paired.py) keeps counts in fixed categories and makes no field accuracy claim.
+
 ## Verification
 
 Run `python -I -S -B paper/verify.py` from the repository root for the [public manuscript checks](../paper/README.md#verify-the-published-evidence). These require only standard Python. The longer list below also exercises calculations that use numerical libraries.

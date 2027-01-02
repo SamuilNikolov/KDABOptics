@@ -1,12 +1,13 @@
 """Rehearse the first warning on the frozen version 4 camera and synthetic inputs."""
 from copy import deepcopy
-from math import hypot
+from math import atan, cos, hypot, sin
 from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-from . import rooftop_first_sign as first
+from . import rooftop_distance as distance, rooftop_first_sign as first
 from .rooftop_paired import compare, load
+from .test_rooftop_first_sign import view
 
 
 EXAMPLES = Path(__file__).resolve().parents[1]/'docs/examples'
@@ -77,6 +78,37 @@ class FirstWarning(unittest.TestCase):
         self.assertIsNone(r['fixed_positive_pct']['per_warning'])
         self.assertIsNone(r['fixed_positive_pct']['per_fixed_fit'])
 
+    def test_transverse_three_streams_and_independent_geometry(self):
+        with patch.object(distance, 'estimate', wraps=distance.estimate) as observer:
+            data = self.checked()
+        self.assertEqual(observer.call_count, 2)
+        printed = (EXAMPLES.parent/'ROOFTOP_DISTANCE.md').read_text(encoding='utf8')
+        # At 5 km north one pixel here represents 0.625 m east.
+        # The control only moves away from the ray in its second window.
+        for call, offsets, name, band in zip(observer.call_args_list,
+                                             ((0, 0, 0, -25, -25), (25, 25, 25)),
+                                             ('control', 'forward'), ('positive_2', 'negative_3'), strict=True):
+            self.assertFalse(call.kwargs)
+            cam, pairs = call.args
+            self.assertEqual(len(pairs), len(offsets))
+            self.assertEqual(data[name]['prefix_pairs'][len(pairs)], 1)
+            self.assertEqual([x-10-(u-960)*5/8 for ((u, _), (x, _)) in pairs], list(offsets))
+            angles = [atan((u-960)/8000) for ((u, _), _) in pairs]
+            length = hypot(sum(map(sin, angles)), sum(map(cos, angles)))
+            expected = -sum(dx*cos(a) for dx, a in zip(offsets, angles, strict=True))/length
+            display = f'{expected:+.2f}'.replace('-', '−')
+            k, = [t for t, n in data[name]['first_close_s'].items() if n]
+            row = (('Original', '—') if name == 'control' else ('Forward', display))
+            self.assertIn(f'| {row[0]} | {k} s | {len(pairs)} | {display} | {row[1]} |', printed)
+            for value in distance.estimate(cam, pairs)[1].distance:
+                self.assertAlmostEqual(float(value), expected, places=11)
+            self.assertEqual(data[name]['transverse']['measured_m'][band], 1)
+        self.assertNotIn('imposed_change_m', data['control']['transverse'])
+        self.assertEqual(data['forward']['transverse']['imposed_change_m']['fixed']['negative_3'], 1)
+        self.assertEqual(data['right']['transverse']['available'], 0)
+        self.assertIn('| Rightward | Quiet | — | — | — |', printed)
+        self.assertEqual(sum(data['right']['transverse']['missing'].values()), 0)
+
     def test_no_later_positions_or_control_information_in_fit(self):
         original = self.checked()
         for p in self.pos[4:]:
@@ -114,6 +146,8 @@ class FirstWarning(unittest.TestCase):
         f = self.checked()['forward']
         self.assertEqual(f['control_order']['same'], 1)
         self.assertEqual(f['sign']['fixed_nonpositive'], 1)
+        self.assertEqual(f['transverse']['measured_m']['positive_3'], 1)
+        self.assertEqual(f['transverse']['imposed_change_m']['fixed']['negative_3'], 1)
         self.assertEqual(f['fixed_positive_pct']['per_fixed_fit'], 0)
 
     def test_turn_and_rightward_equivalence(self):
@@ -130,6 +164,9 @@ class FirstWarning(unittest.TestCase):
         f = self.checked()['forward']
         self.assertEqual(f['shifts_at_warning'], dict(fixed=0, varying=1))
         self.assertEqual(f['sign']['varying_mixed'], 1)
+        self.assertEqual(f['transverse']['measured_m']['negative_4'], 1)
+        self.assertEqual(f['transverse']['imposed_change_m']['varying']['negative_2'], 1)
+        self.assertEqual(sum(f['transverse']['imposed_change_m']['fixed'].values()), 0)
         self.assertEqual(f['fixed_positive_pct']['per_warning'], 0)
         self.assertIsNone(f['fixed_positive_pct']['per_fixed_fit'])
 
@@ -138,7 +175,26 @@ class FirstWarning(unittest.TestCase):
         self.rescore()
         f = self.checked()['forward']
         self.assertEqual((f['warned'], f['sign']['rank_deficient'], f['fixed_fits']), (1, 1, 0))
+        self.assertEqual(f['transverse']['available'], 1)
+        self.assertEqual(f['transverse']['measured_m']['negative_4'], 1)
         self.assertIsNone(f['fixed_positive_pct']['per_fixed_fit'])
+
+    def test_warning_survives_bearing_failure(self):
+        cam = view([[1, 0, 0], [0, 1, 0], [0, 0, 1]])
+        arms = ('control', 'forward', 'right')
+        counts = {arm+'_'+key: 1 for arm in arms for key in ('usable', 'warnings')}
+        positions = [dict(enu_m=[50, 20, 130], course_en=[1, 0])]*2+[None]*10
+        pixels = {arm: cam.project(p) for arm, p in zip(arms, ((50, 20, 130), (75, 20, 130),
+                                                                (50, -5, 130)), strict=True)}
+        for u, reason in ((1100, 'vertical'), (900, 'unresolved_axis')):
+            block = {a: {0: (px, (1300, 1100)), 1: (px, (u, 1100))} for a, px in pixels.items()}
+            windows = [block]+[{a: {} for a in arms} for _ in range(2)]
+            row = first.audit(cam, positions, windows, 'eligible', counts)
+            info = first.summarize([('flight', 'session', row)])
+            for name in arms:
+                self.assertEqual(info[name]['warned'], 1)
+                self.assertEqual(info[name]['transverse']['missing'][reason], 1)
+                self.assertEqual(info[name]['transverse']['available'], 0)
 
     def test_ineligible_optical_entry_is_retained(self):
         self.row['positions'] = self.pos = [None]*12
@@ -149,6 +205,7 @@ class FirstWarning(unittest.TestCase):
             self.assertEqual(result['screening'][link], 1)
             for arm in ('control', 'forward', 'right'):
                 self.assertEqual(result[arm]['no_usable'], 1)
+                self.assertEqual(result[arm]['transverse']['available'], 0)
         self.encounter['link'] = 'independent'
         self.segment['frozen'] = False
         self.assertEqual(self.checked()['screening']['unfrozen'], 1)
@@ -167,6 +224,7 @@ class FirstWarning(unittest.TestCase):
         result = self.checked()
         self.assertEqual((result['screening']['eligible'], result['control']['warned'],
                           result['forward']['no_usable'], result['right']['no_usable']), (1, 1, 1, 1))
+        self.assertEqual(result['control']['transverse']['measured_m']['positive_2'], 1)
         self.row['track_frames'].pop(0)
         self.row['anchors_px'].pop(0)
         self.pos[:] = [None]*12
@@ -193,6 +251,14 @@ class FirstWarning(unittest.TestCase):
         self.assertEqual(rates['per_entry_equal_flight'], 20)
         self.assertEqual(rates['per_entry_equal_session'], 25)
         self.assertEqual(set(first.summarize([])['right']['fixed_positive_pct'].values()), {None})
+        a['forward', 'distance', 'negative_3'] = 0
+        with self.assertRaises(ValueError):
+            first.summarize(rows)
+        a['forward', 'distance', 'negative_3'] = 1
+        a['forward', 'change', 'fixed', 'negative_3'] = 0
+        with self.assertRaises(ValueError):
+            first.summarize(rows)
+        a['forward', 'change', 'fixed', 'negative_3'] = 1
         a['forward', 'fixed_positive'] = 0
         with self.assertRaises(ValueError):
             first.summarize(rows)

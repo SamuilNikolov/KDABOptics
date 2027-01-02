@@ -41,7 +41,7 @@ Thus the estimation error on fixed pairs can be evaluated directly from the refe
 For independently timed reference positions $\tilde{\mathbf r}_i$, document a horizontal error radius $\rho_i$ in meters for each pair. The radius must include time alignment, interpolation, point registration and position uncertainty in the common frame. If only a speed bound $v_i$ and a time bound $\delta_i$ are available for the temporal term, include $v_i\delta_i$ with the other bounds. With the camera and observed axes fixed, the triangle inequality gives
 
 $$
-|e_\perp-F(\tilde{\mathbf r}-\mathbf c)|\leq \frac{\sum_i \rho_i}{L}.
+\left\lvert e_\perp-F(\tilde{\mathbf r}-\mathbf c)\right\rvert\leq \frac{\sum_i \rho_i}{L}.
 $$
 
 Each normal has unit length, so this statement requires no independence between the errors. It requires simultaneous bounds, which marginal standard deviations do not supply. It does not cover uncertainty in the observed axis itself. Withhold the absolute error comparison if the reference record, timing limits or independent association are missing. No independent rooftop trajectory is available here.
@@ -49,6 +49,32 @@ Each normal has unit length, so this statement requires no independence between 
 ## A sign check
 
 Consider two northward bearings with the same horizontal direction. Both original reports lie 30 m west of the rays. The original measurement is +30 m. Adding 25 m east changes it by −25 m to +5 m. Now suppose an independent reference places the aircraft 2 m east of each ray. The displaced report is then 7 m west of the reference. The estimation error is $5-7=-2$ m. Reference radii of 1 m and 3 m widen the error bounds to $[-4,0]$ m. No reference positions were needed to measure +5 m.
+
+## Read the pilot output
+
+Run the [version 4 comparison](../airwatch/rooftop_paired.py) below. Its inputs describe one artificial encounter. Real observations and identifying information must stay in the private analysis.
+
+    python -B -S -m airwatch.rooftop_paired docs/examples/synthetic_rooftop_v2.json docs/examples/synthetic_timing_sources.json docs/examples/synthetic_rooftop_projection.json --landmarks docs/examples/synthetic_rooftop_landmarks.json
+
+Read **paired**, the split, **first_sign**, the stream name, then **transverse**. Check the screen, survey and warning counts before interpreting the result. The command keeps only counts in fixed categories. A separate disclosure review is still needed for small groups.
+
+* **available** counts first warnings with a defined component. Together with the two **missing** categories, vertical rays and an unresolved horizontal axis, it accounts for every first warning. Entries with no usable window and usable entries without a warning stay outside this denominator.
+* **measured_m** counts the signed estimates. The suffixes 1 through 4 give absolute magnitudes in (0, 5], (5, 10], (10, 25] and above 25 m. A negative or positive prefix gives the sign. Exact zero has its own category. An arithmetic interval crossing a boundary contributes to **boundary**. These are counts of measurements, not counts of errors.
+* **imposed_change_m** uses the same bins for the known change on the displaced stream's own pairs. The fixed and varying counts together sum to **available**. The original reports have no such field. The command has no independent reference input and therefore gives no accuracy estimate. The separate reference calculation above requires private, aligned positions and documented bounds.
+
+### Constructed example
+
+| Stream | First warning | Pairs through warning | Measured (m) | Imposed change (m) |
+|---|---:|---:|---:|---:|
+| Original | 10 s | 5 | +9.96 | — |
+| Forward | 6 s | 3 | −24.94 | −24.94 |
+| Rightward | Quiet | — | — | — |
+
+The numbers in the table are calculated from the public artificial inputs and rounded here for illustration. The command counts one positive observation in bin 2 for the original and one negative observation in bin 3 for the forward copy. The unshifted reports agree with the first three anchors, so the imposed change and the measurement coincide on these three pairs. At the original warning two later pairs contribute. Subtracting +9.96 m from −24.94 m would compare different observations.
+
+The [integration tests](../airwatch/test_rooftop_warning.py) independently reconstruct the angles from the camera intrinsics. They also move the original reports 50 m west, reversing the sign of the measured distance on the forward copy while keeping the imposed change negative. Later data cannot alter an earlier measurement on the same screened pairs. Missing course does not suppress the original estimate. Coincident rays can prevent the vector fit while leaving the signed component available.
+
+    python -B -S -m unittest airwatch.test_rooftop_warning airwatch.test_rooftop_projection
 
 ## Reproduce the checks
 

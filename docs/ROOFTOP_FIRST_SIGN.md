@@ -66,6 +66,8 @@ The example gives a forward warning at 6 s from three pairs. Two forward windows
 
 The [integration tests](../airwatch/test_rooftop_warning.py) change later positions and membership without changing the forward prefix. They also move the first forward warning to 14 s. A single pair in the first window then increases the fit count from four to five without changing the first warning time. Other tests change the direction during the fit, retain rank failures and compare pooled, flight and session means.
 
+The [signed distance output](ROOFTOP_DISTANCE.md#read-the-pilot-output) uses the same observations. It also reports counts for the original stream, even if a course is missing. A vector fit may fail for parallel rays while the signed component remains available. The private command reports bins and no individual distances.
+
 ## Reproduce the estimator checks
 
 The [horizontal fit](../airwatch/rooftop_first_sign.py) uses the inverse of the declared camera axes. The common determinant cancels when the horizontal normal is normalized. This handles rounded axes accepted by the [projection check](ROOFTOP_PROJECTION.md) without treating the transpose as an exact inverse.
