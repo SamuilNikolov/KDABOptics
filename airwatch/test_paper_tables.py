@@ -393,9 +393,34 @@ class Tables(unittest.TestCase):
                       f"{r[rule, 'Z']:,} rightward trials. Only {f[rule, 'P']} and {r[rule, 'P']} intervals, "
                       f"respectively, lay wholly above zero. The ellipses excluded the origin at all "
                       f"{r[rule, 'origin']:,} rightward warnings and at {c[rule, 'origin']} of {c['warn']} "
-                      f"control warnings. One passage accounted for {peak[8]} of these {c[rule, 'origin']} "
-                      f"exclusions. It also supplied {peak[10]} of {f[rule, 'N']} wholly negative forward "
-                      f"intervals and {peak[12]} of {r[rule, 'N']} wholly negative rightward intervals.", results)
+                      f"control warnings.", results)
+        self.assertEqual(peak[8], peak[10])
+        self.assertEqual(peak[8], peak[12])
+
+    def test_overlap_at_same_cutoffs(self):
+        from .projection_vector_overlap import GROUPS, TABLE, USES, read, reuse, summarize
+        by_set = summarize(read(TABLE), read(GROUPS))
+        used = reuse(read(USES), by_set)
+        main = by_set['selected']
+        pooled = main+by_set['remaining']
+        n = pooled[1, 1, 1]
+        self.assertEqual((main['same'], main['recordings'], main['histories'], main['peak']), (n, 1, n, n))
+        self.assertEqual(n, main['triple_control_quiet'])
+        self.assertEqual(n, main['forward', 'triple', 'zero', 'Q']+main['forward', 'triple', 'below', 'Q'])
+        remaining = main['right', 'triple', 'zero', 'W']
+        self.assertEqual(n-remaining, main['right', 'triple', 'above', 'W'])
+        self.assertEqual(n-remaining, 1)
+        forward = pooled['forward', 'measured', 'below']
+        right = pooled['right', 'measured', 'below']
+        outline = (ROOT/'paper/outline.tex').read_text(encoding='utf8')
+        results = (ROOT/'paper/sections/results.tex').read_text(encoding='utf8')
+        self.assertIn(f"One recording supplied {n} of {right} wholly negative rightward intervals.", outline)
+        self.assertIn(f"Of {forward} forward and {right} rightward intervals wholly below zero, {n} in each set "
+                      f"came from the same replays of one recording. All {n} control ellipses excluded the origin. "
+                      f"The three streams first warned together in each replay. The fits drew on "
+                      f"{used['exposures']} distinct exposures.", results)
+        self.assertIn(f"cleared every control and forward warning. All {n} rightward warnings persisted, but "
+                      f"{remaining} projected intervals now contained zero and only one lay above it.", results)
 
     def test_direction_at_warning_and_common_cutoffs(self):
         from .projection_vector_first import TABLE, GROUPS, TIMES, read, summarize
